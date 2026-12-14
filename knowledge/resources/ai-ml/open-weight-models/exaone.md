@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-EXAONE-AI-Model-License-Agreement-1.1-NC
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -66,6 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Hugging Face Transformers documentation for EXAONE MoE describes a 236B MoE (23B active) natively supporting a 256K context window.", "source_url": "https://huggingface.co/docs/transformers/model_doc/exaone_moe", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face Transformers documentation for EXAONE 4.5 states the context window supports up to 256K tokens.", "source_url": "https://huggingface.co/docs/transformers/model_doc/exaone4_5", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:exaone: license.spdx (source: https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE).'
+    source_url: https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "context_window_tokens is recorded as 262144 for EXAONE 4.5/MoE per Transformers docs; earlier and Deep generations differ, so confirm per checkpoint."
   - "max_output_tokens is recorded conservatively as 8192, not as a hard checkpoint cap; confirm generation limits in your serving stack."

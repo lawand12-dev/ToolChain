@@ -20,7 +20,7 @@ links:
   documentation: "https://docs.posit.co/ide/user/"
   repository: "https://github.com/rstudio/rstudio"
 license:
-  spdx: null
+  spdx: AGPL-3.0-only
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-002", claim: "Official RStudio documentation documents RStudio's official product/documentation surface.", source_url: "https://docs.posit.co/ide/user/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Plans section: Open Source Edition listed Free under AGPL v3, and RStudio Desktop Pro described as a commercial license for organizations that cannot use AGPL software; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://posit.co/products/open-source/rstudio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2026.11.1 confirmed via Posit RStudio docs landing: 'You are viewing version 2026.11.1. Verify that this is the latest version.' (official repo tag v2026.11.1+204 agrees). (accessed 2026-12-12).", "source_url": "https://docs.posit.co/ide/user/", "source_tier": "tier1_official_primary", "version_scope": "2026.11.1", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:rstudio: license.spdx (source: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING).'
+    source_url: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check posit.co before citing one."
   - "No single SPDX identifier is recorded here; RStudio editions mix open-source and commercial terms, so check Posit licensing before redistribution."

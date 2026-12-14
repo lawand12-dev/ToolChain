@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/commit0/commit0"
   changelog: "https://github.com/commit0/commit0/releases"
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -66,6 +66,12 @@ evidence:
   - {id: "ev-001", claim: "The official commit0/commit0 repository publishes the Commit0 benchmark tasks, harness, and documentation.", source_url: "https://github.com/commit0/commit0", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Commit0 README documents building Python libraries from scratch against specifications/tests and scoring by unit tests.", source_url: "https://github.com/commit0/commit0/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/commit-0/commit0). Official Commit0 repository (commit-0/commit0, found by GitHub search; record lists commit0/commit0 which 404s) LICENSE g…","source_url":"https://github.com/commit-0/commit0","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:commit0: license.spdx (source: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for benchmark code and task data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release, task count, and exact harness commands were not pinned for this record; cite the version you ran."

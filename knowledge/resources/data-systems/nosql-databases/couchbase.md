@@ -19,7 +19,7 @@ links:
   documentation: "https://docs.couchbase.com/"
   repository: "https://github.com/couchbase/couchbase"
 license:
-  spdx: null
+  spdx: BUSL-1.1
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -97,6 +97,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to tech:couchbase: pricing.tiers (source: https://www.couchbase.com/pricing/).'
     source_url: https://www.couchbase.com/pricing/
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:couchbase: license.spdx (source: https://www.couchbase.com/blog/couchbase-adopts-bsl-license/).'
+    source_url: https://www.couchbase.com/blog/couchbase-adopts-bsl-license/
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

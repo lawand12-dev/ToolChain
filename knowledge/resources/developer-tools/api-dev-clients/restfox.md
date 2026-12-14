@@ -20,7 +20,7 @@ links:
   documentation: null
   repository: "https://github.com/restfox/restfox"
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-002", claim: "RestFox repository documents RestFox's official product/documentation surface.", source_url: "https://github.com/restfox/restfox", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.42.0 confirmed via Official GitHub flawiddsouza/Restfox release v0.42.0, first on the releases page (record's restfox/restfox repo URL is stale/not found). (accessed 2026-12-12).", "source_url": "https://github.com/flawiddsouza/Restfox/releases/tag/v0.42.0", "source_tier": "tier1_official_primary", "version_scope": "0.42.0", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official Restfox repo (flawiddsouza/Restfox; record repo URL 404s) is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/flawiddsouza/restfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:restfox: license.spdx (source: https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check restfox.dev before citing one."
   - "No single SPDX identifier is recorded here; check the RestFox repository licence before redistributing builds."

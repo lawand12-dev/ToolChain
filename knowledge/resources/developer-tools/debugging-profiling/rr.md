@@ -19,7 +19,7 @@ links:
   official_site: "https://rr-project.org/"
   repository: "https://github.com/rr-debugger/rr"
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:rr: license.spdx (source: https://raw.githubusercontent.com/rr-debugger/rr/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/rr-debugger/rr/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check rr-project.org before citing one."
   - "No single SPDX identifier is recorded here; check the rr repository licence file before redistributing rr."

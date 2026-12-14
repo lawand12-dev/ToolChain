@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:swe-bench-verified: license.spdx (source: https://raw.githubusercontent.com/princeton-nlp/SWE-bench/main/LICENSE).'
+    source_url: https://raw.githubusercontent.com/princeton-nlp/SWE-bench/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A licence expression specific to the Verified dataset files was not pinned in this record; confirm terms before redistributing data."
   - "Repository link is intentionally null here: the shared SWE-bench repository is already claimed by resource:swe-bench, so this record avoids a duplicate repository claim."

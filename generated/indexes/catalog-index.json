@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:49:46.000Z",
+  "generated_at": "2026-12-14T13:50:50.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -1646,7 +1646,7 @@
       ],
       "summary": "Benchmark evaluating LLM agents that build Python libraries from scratch given specifications and tests, scored by unit-test pass rate.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -1953,7 +1953,7 @@
       ],
       "summary": "Harvard's introduction to computer science course covering C, Python, SQL, and web technologies through lectures and problem sets.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CC-BY-NC-SA-4.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -2607,7 +2607,7 @@
       ],
       "summary": "MIT course teaching the practical developer tools omitted from CS curricula, including the shell, editors, version control, debugging, profiling, and related workflows.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CC-BY-NC-SA-4.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3039,7 +3039,7 @@
       ],
       "summary": "Community roadmaps visualising developer learning paths and recommended resources for tracks such as frontend, backend, DevOps, and AI.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3164,7 +3164,7 @@
       ],
       "summary": "Reading-comprehension dataset of 100,000+ questions over Wikipedia passages with extractive span answers (SQuAD 1.1), plus unanswerable questions in v2.0.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CC-BY-SA-4.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3251,7 +3251,7 @@
       ],
       "summary": "Human-validated 500-instance subset of SWE-bench pairing real GitHub issues with deterministic Docker test harnesses for coding-agent evaluation.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3294,7 +3294,7 @@
       ],
       "summary": "Method and dataset that synthetically generates SWE-bench-style bug-fixing instances from Python repositories to train software agents.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3313,7 +3313,7 @@
       ],
       "summary": "Open-source study guide covering scalable system design topics (load balancing, caching, databases, queuing) with diagrams and interview exercises.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CC-BY-4.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3452,7 +3452,7 @@
       ],
       "summary": "Open-source community collection of data-structure and algorithm implementations with explanations across many programming languages, for learning and reference.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -3717,7 +3717,7 @@
       ],
       "summary": "Book series diving deep into core JavaScript mechanisms such as scope, closures, this and prototypes, types, async patterns, and modern ES features beyond syntax basics.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "CC-BY-NC-ND-4.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -8939,7 +8939,7 @@
       ],
       "summary": "Embeddable key-value database library (Oracle Berkeley DB) providing BTree, Hash, Queue, and Recno access methods with cursors, secondary indexes, locking, transactions, and replication in-process.",
       "latest_stable": "18.1",
-      "license_spdx": null,
+      "license_spdx": "Sleepycat",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -9473,7 +9473,7 @@
       ],
       "summary": "BigScience 176B-parameter multilingual and multitask language model trained on ROOTS, released for research-oriented self-hosting under a usage-based licence.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-BigScience-BLOOM-RAIL-1.0",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -10505,7 +10505,7 @@
       ],
       "summary": "Evolutionary systems programming language extending C with modern safety, generics, and metaprogramming while retaining C interoperability.",
       "latest_stable": "0.8.7",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "experimental",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -13006,7 +13006,7 @@
       ],
       "summary": "Google CodeGemma open-weight code models (2B/7B) fine-tuned from Gemma for code completion and chat, with 8192-token context.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Gemma-Terms-of-Use",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -14428,7 +14428,7 @@
       ],
       "summary": "Distributed document and key-value database combining JSON documents, SQL++ querying, and in-memory caching with multi-document transactions.",
       "latest_stable": "8.0.4",
-      "license_spdx": null,
+      "license_spdx": "BUSL-1.1",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -16468,7 +16468,7 @@
       ],
       "summary": "Free lightweight game engine with a compact editor and Lua scripting for 2D games and interactive content on mobile, desktop, HTML5, and consoles.",
       "latest_stable": "1.14.2",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Defold-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -16747,7 +16747,7 @@
       ],
       "summary": "Dependabot is GitHub's hosted bot/service that opens pull requests to update dependencies and alerts on vulnerable versions across many package ecosystems.",
       "latest_stable": "0.408.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -17141,7 +17141,7 @@
       ],
       "summary": "Open-source AI agent/application platform with visual workflow studio, RAG knowledge pipelines, and multi-deployment publishing.",
       "latest_stable": "1.21.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Dify-Open-Source-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -17201,7 +17201,7 @@
       ],
       "summary": "Source-available headless CMS and data platform that wraps SQL databases with an instant REST and GraphQL API, admin app, and access control.",
       "latest_stable": "12.7.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Monospace-Sustainable-Core-License-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -18778,7 +18778,7 @@
       ],
       "summary": "Distributed search and analytics engine storing JSON documents with Lucene indexing, powering full-text search, observability, and vector retrieval.",
       "latest_stable": "9.6.0",
-      "license_spdx": null,
+      "license_spdx": "AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -19974,7 +19974,7 @@
       ],
       "summary": "LG AI Research open-weight LLM family (EXAONE 4.x and EXAONE MoE) for multilingual reasoning and agentic tool use with a documented 256K context.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-EXAONE-AI-Model-License-Agreement-1.1-NC",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -24591,7 +24591,7 @@
       ],
       "summary": "Self-hosted log-management platform capturing, parsing, indexing (OpenSearch), searching, and alerting on machine logs through a web UI, with content packs, pipelines, and enterprise extensions.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "SSPL-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -25799,7 +25799,7 @@
       ],
       "summary": "Heap memory profiler for Linux that traces allocations with stack traces and reports hotspots, leaks, and allocation churn through a GUI analysis tool.",
       "latest_stable": "1.3.0",
-      "license_spdx": null,
+      "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -26953,7 +26953,7 @@
       ],
       "summary": "Tencent Hunyuan family of open-weight Chinese LLMs spanning small dense models to large MoE flagships with long context.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Tencent-Hunyuan-Community-License-Agreement",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -27847,7 +27847,7 @@
       ],
       "summary": "JetBrains Java and JVM-focused IDE with deep refactoring, integrated debugger, build tools, and framework-aware code assistance for large codebases.",
       "latest_stable": "2026.3.1",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -29883,7 +29883,7 @@
       ],
       "summary": "Elastic's browser-based data-visualisation and management interface for Elasticsearch data: Discover search, dashboards, canvas/maps, observability/security UIs, and stack administration against Elasticsearch clusters.",
       "latest_stable": "9.6.0",
-      "license_spdx": null,
+      "license_spdx": "AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -32214,7 +32214,7 @@
       ],
       "summary": "Memory-mapped embeddable key-value database providing ACID transactions, ordered cursors, and copy-on-write B-tree storage in-process.",
       "latest_stable": "1.0.1",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-OpenLDAP-Public-License-2.8",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -36609,7 +36609,7 @@
       ],
       "summary": "NVIDIA open hybrid Mamba-Transformer MoE family for agentic reasoning; the documented Nemotron 3 Super deployment records a 256K context window.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-NVIDIA-Open-Model-License-Agreement",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -37407,7 +37407,7 @@
       ],
       "summary": "Nmap is a network discovery and security auditing tool that maps hosts and services and probes them for open ports, service banners, OS hints, and scripted checks.",
       "latest_stable": "7.993",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Nmap-Public-Source-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -38875,7 +38875,7 @@
       ],
       "summary": "Self-hosted AI interface connecting any model behind one workspace UI with chat, RAG, tools, functions, and admin controls.",
       "latest_stable": "0.14.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Open-WebUI-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -45034,7 +45034,7 @@
       ],
       "summary": "Python bindings to PDFium.",
       "latest_stable": "5.15.2",
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0 OR BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -45715,7 +45715,7 @@
       ],
       "summary": "Qt project-file build tool reading .pro/.pri files to generate Makefiles and IDE projects for Qt C++ applications across platforms.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -48256,7 +48256,7 @@
       ],
       "summary": "Offline-first API client for REST, GraphQL, and other HTTP workflows that keeps requests, environments, and collections locally without an account.",
       "latest_stable": "0.42.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -48891,7 +48891,7 @@
       ],
       "summary": "RPM package format and manager for building, installing, and querying binary and source packages on Fedora, RHEL, and related Linux distributions.",
       "latest_stable": "6.1.1",
-      "license_spdx": null,
+      "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -48933,7 +48933,7 @@
       ],
       "summary": "Record-and-replay debugger for Linux that records nondeterministic execution once and lets you debug the recording deterministically under a greatly enhanced GDB.",
       "latest_stable": "5.10.0",
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -49015,7 +49015,7 @@
       ],
       "summary": "Posit's integrated development environment for R and Python data work, combining editing, execution panes, plots, and publishing tools for Shiny and Quarto.",
       "latest_stable": "2026.11.1",
-      "license_spdx": null,
+      "license_spdx": "AGPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -49116,7 +49116,7 @@
       ],
       "summary": "Dynamic object-oriented scripting language prized for expressive syntax and productivity in web applications and automation scripts.",
       "latest_stable": "4.0.10",
-      "license_spdx": null,
+      "license_spdx": "BSD-2-Clause OR Ruby",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -57994,7 +57994,7 @@
       ],
       "summary": "High-performance Ruby implementation on the GraalVM Truffle framework that compiles Ruby to native code for fast server-side execution.",
       "latest_stable": "40.1.1",
-      "license_spdx": null,
+      "license_spdx": "EPL-2.0 OR GPL-2.0-only OR LGPL-2.1-only",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -58902,7 +58902,7 @@
       ],
       "summary": "Lightweight high-performance HTML renderer SDK for embedding web UI in games and native desktop applications with a small footprint.",
       "latest_stable": "1.3.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-Ultralight-Free-License-Agreement-V1",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -59186,7 +59186,7 @@
       ],
       "summary": "Proprietary high-fidelity 3D game engine with a visual editor, Blueprint visual scripting, and a C++ gameplay framework for PC, console, mobile, and VR.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"

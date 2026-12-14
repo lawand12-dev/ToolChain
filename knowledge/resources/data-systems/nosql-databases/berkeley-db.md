@@ -12,7 +12,7 @@ tags: ["nosql", "embedded", "acid", "self-hosted"]
 maintainer: {name: "Oracle Corporation", type: "company", url: "https://docs.oracle.com/database/bdb181/html/index.html"}
 links: {official_site: "https://docs.oracle.com/database/bdb181/html/index.html", documentation: "https://docs.oracle.com/database/bdb181/html/gsg/C/index.html", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Sleepycat
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-003", claim: "Oracle Berkeley DB 18.1 index lists Library 18.1.32 (February 19, 2019) with C/C++/Java APIs plus transaction-processing and replication guides.", source_url: "https://docs.oracle.com/database/bdb181/html/index.html", source_tier: "tier1_official_primary", version_scope: "18.1.32", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 18.1 confirmed via Oracle Berkeley DB downloads page lists the current product download as 'Berkeley DB 18.1' (V997917-01.zip); the record's docs link is the bdb181 (18.1) manual set. (accessed 2026-12-12).", "source_url": "https://www.oracle.com/database/technologies/related/berkeleydb-downloads.html", "source_tier": "tier1_official_primary", "version_scope": "18.1", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Oracle dual licensing: open source license permits use at no charge under redistribution/source conditions; otherwise purchase a license, pricing by contacting Oracle (no amount on page). (accessed 2026-12-12).", "source_url": "https://www.oracle.com/database/technologies/related/berkeleydb/berkeleydb-licensing.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:berkeley-db: license.spdx (source: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE).'
+    source_url: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "SPDX is null: from 18.1, OTN packages are AGPL v3 but OSDC packages use the Oracle Master Agreement, and pre-18.1 releases used older terms; confirm exact package terms."
   - "Latest release and support status are not pinned here; fetched docs are 18.1.32 (Feb 2019). Check Oracle downloads/support before new adoption."

@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/kamranahmedse/roadmap.sh"
   changelog: "https://github.com/kamranahmedse/roadmap.sh/releases"
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -59,6 +59,12 @@ evidence:
   - {id: "ev-001", claim: "The official kamranahmedse/roadmap.sh repository publishes the roadmap.sh website and roadmap content.", source_url: "https://github.com/kamranahmedse/roadmap.sh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official roadmap.sh roadmaps page lists developer learning-path roadmaps across tracks.", source_url: "https://roadmap.sh/roadmaps", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official premium page states the free plan gives one-time allowances (20 AI chats, 2 AI courses with 5 lessons, 2 guides, 2 roadmaps, 2 quizzes) and Pro removes those limits. (accessed 2026-12-12).", "source_url": "https://roadmap.sh/premium", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:roadmapsh: license.spdx (source: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license).'
+    source_url: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for site code/content was not pinned for this record on 2026-12-11; confirm in the repository before redistributing roadmap content."
   - "Exact current roadmap catalogue (tracks/topics) changes over time and was not pinned for this record; check the roadmaps page."

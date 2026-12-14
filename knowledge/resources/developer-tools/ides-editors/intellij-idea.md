@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/JetBrains/intellij-community"
   changelog: "https://www.jetbrains.com/idea/whatsnew/"
 license:
-  spdx: null
+  spdx: Apache-2.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -62,6 +62,12 @@ evidence:
   - {id: "ev-003", claim: "Official JetBrains page listing IntelliJ IDEA release changes and new-version highlights.", source_url: "https://www.jetbrains.com/idea/whatsnew/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 2026.3.1 confirmed via Official JetBrains IntelliJ IDEA download page: 'Version: 2026.3.1, Build: 263.8311.190'. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/download/", "source_tier": "tier1_official_primary", "version_scope": "2026.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Free unified download includes former Community Edition functionality plus 30-day Ultimate trial; Ultimate is a paid subscription per JetBrains pages. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:intellij-idea: license.spdx (source: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version number and Community versus Ultimate feature boundaries were not verified as a pinned release on 2026-12-11."
   - "Openssf score and advisory posture were not verified for this record."

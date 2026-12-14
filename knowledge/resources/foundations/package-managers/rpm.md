@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
+license: {spdx: "GPL-2.0-or-later", status: "unknown", evidence_ids: ["ev-001"]}
 pricing: {model: "free", summary: "RPM is free open-source software; component licences vary (GPL/LGPL family) across the RPM codebase.", status: "verified", evidence_ids: ["ev-001"]}
 platforms: ["linux"]
 languages: ["C"]
@@ -46,6 +46,12 @@ evidence:
   - {id: "ev-001", claim: "The rpm-software-management/rpm repository presents RPM under GPL/LGPL-family component licences rather than one single SPDX licence for all parts.", source_url: "https://github.com/rpm-software-management/rpm", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "RPM documentation describes RPM as a package manager for building, installing, querying, and verifying software packages.", source_url: "https://rpm.org/user_doc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 6.1.1 confirmed via GitHub releases/latest redirects to tag rpm-6.1.1-release in official rpm-software-management/rpm repo; recorded dotted numeric form. (accessed 2026-12-12).", "source_url": "https://github.com/rpm-software-management/rpm/releases/tag/rpm-6.1.1-release", "source_tier": "tier1_official_primary", "version_scope": "6.1.1", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:rpm: license.spdx (source: https://raw.githubusercontent.com/rpm-software-management/rpm/HEAD/COPYING).'
+    source_url: https://raw.githubusercontent.com/rpm-software-management/rpm/HEAD/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded: RPM components mix GPL-2.0-or-later (tools) and LGPL-2.0-or-later (librpm) terms."
   - "The exact latest stable RPM minor was not recorded; check rpm.org before scripting rpm output formats."

@@ -20,7 +20,7 @@ links:
   documentation: "https://github.com/donnemartin/system-design-primer/blob/master/README.md"
   repository: "https://github.com/donnemartin/system-design-primer"
 license:
-  spdx: null
+  spdx: CC-BY-4.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official donnemartin/system-design-primer repository contains the System Design Primer study guide and exercises.", source_url: "https://github.com/donnemartin/system-design-primer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The primer README covers scalability topics including load balancing, DNS, caching, databases, indexing, and queues with diagrams.", source_url: "https://github.com/donnemartin/system-design-primer/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repo License section provides code/resources under Creative Commons Attribution 4.0 International (CC BY 4.0), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/donnemartin/system-design-primer", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:system-design-primer: license.spdx (source: https://raw.githubusercontent.com/donnemartin/system-design-primer/HEAD/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/donnemartin/system-design-primer/HEAD/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A single licence expression for the guide text and code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing material."
   - "The guide reflects classic interview-oriented patterns; newer managed and serverless building blocks need supplementary reading."

@@ -1,0 +1,486 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "Stricter license-text pass on wave-license + wave-github-license residuals (official license text / model & dataset cards fetched 2026-12-14)",
+  "drafts": [
+    {
+      "record_id": "resource:cs50",
+      "observed_at": "2026-12-14",
+      "source_url": "https://cs50.harvard.edu/x/license/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-SA-4.0",
+          "evidence_note": "Official CS50 license page states: 'This course is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license.'"
+        }
+      }
+    },
+    {
+      "record_id": "resource:swe-bench-verified",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/princeton-nlp/SWE-bench/main/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Official princeton-nlp/SWE-bench repository LICENSE fetched this session is MIT License text (Copyright 2023 Carlos E Jimenez et al.); SWE-bench Verified is the verified subset of that project. The HF dataset card itself carries no license field."
+        }
+      }
+    },
+    {
+      "record_id": "resource:thealgorithms",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/TheAlgorithms/Python/master/LICENSE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Flagship official TheAlgorithms/Python repository LICENSE.md fetched this session is headed 'MIT License' (Copyright 2016-2022 TheAlgorithms and contributors) with full MIT grant text."
+        }
+      }
+    },
+    {
+      "record_id": "tech:berkeley-db",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Sleepycat",
+          "evidence_note": "Berkeley DB LICENSE fetched this session states the redistribution conditions (source accompaniment for redistributions) of the Sleepycat License; Oracle's Berkeley DB licensing page describes its OSI-certified open source license (dual with commercial). SPDX identifier for this license text is Sleepycat."
+        }
+      }
+    },
+    {
+      "record_id": "tech:bloom",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huggingface.co/bigscience/bloom/raw/main/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-BigScience-BLOOM-RAIL-1.0",
+          "evidence_note": "Official bigscience/bloom model card fetched this session: frontmatter 'license: bigscience-bloom-rail-1.0' and body '**License:** RAIL License v1.0' with link to the BLOOM License."
+        }
+      }
+    },
+    {
+      "record_id": "tech:codegemma",
+      "observed_at": "2026-12-14",
+      "source_url": "https://gemma.ai/resources/terms/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Gemma-Terms-of-Use",
+          "evidence_note": "HF API for google/codegemma-7b fetched this session lists cardData license 'gemma'; Google's official terms page fetched via Context.dev is titled 'Gemma Terms of Use' and states the terms apply to Gemma models listed in its Appendix."
+        }
+      }
+    },
+    {
+      "record_id": "tech:exaone",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-EXAONE-AI-Model-License-Agreement-1.1-NC",
+          "evidence_note": "Official LG-AI-EXAONE/EXAONE-3.0 LICENSE fetched this session is headed 'EXAONE AI Model License Agreement 1.1 - NC' between Licensee and LG Management Development Institute Co., Ltd."
+        }
+      }
+    },
+    {
+      "record_id": "tech:hunyuan",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huggingface.co/tencent/HunyuanVideo/raw/main/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Tencent-Hunyuan-Community-License-Agreement",
+          "evidence_note": "Official tencent/HunyuanVideo LICENSE fetched this session is headed 'TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT' governing Tencent Hunyuan Works."
+        }
+      }
+    },
+    {
+      "record_id": "tech:nemotron",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Instruct/raw/main/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-NVIDIA-Open-Model-License-Agreement",
+          "evidence_note": "Official NVIDIA Nemotron model card fetched this session: frontmatter license_name 'nvidia-open-model-license' and body 'released under the NVIDIA Open Model License Agreement' (nvidia-open-model-license-agreement-june-2024.pdf)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:nmap",
+      "observed_at": "2026-12-14",
+      "source_url": "https://nmap.org/npsl/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Nmap-Public-Source-License",
+          "evidence_note": "Official Nmap NPSL page fetched this session is headed 'Nmap Public Source License' and states license goals including prohibiting redistribution within proprietary products (separate Nmap OEM license)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:qmake",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0",
+          "evidence_note": "qt/qtbase REUSE.toml fetched this session annotates paths '**tools/**' and 'util/**' (which include the qmake tool sources) with SPDX-License-Identifier 'LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:unreal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Official Epic Unreal Engine End User License Agreement PDF fetched this session states it details rights related to 'Epic's proprietary computer software program known as Unreal Engine'."
+        }
+      }
+    },
+    {
+      "record_id": "resource:commit0",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Recorded repo commit0/commit0 returns 404; the project now lives at commit-0/commit0 (GitHub search). Its LICENSE fetched this session (Copyright 2024 Wenting Zhao) is full MIT grant text."
+        }
+      }
+    },
+    {
+      "record_id": "resource:missing-semester",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/missing-semester/missing-semester/HEAD/license.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-SA-4.0",
+          "evidence_note": "Repository license.md (lowercase, missed by prior 2-path pass) fetched this session: 'All the content in this course, including the website source code, lecture notes, exercises, and lecture videos is licensed under CC BY-NC-SA 4.0.'"
+        }
+      }
+    },
+    {
+      "record_id": "resource:roadmapsh",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Proprietary",
+          "evidence_note": "Recorded repo kamranahmedse/roadmap.sh is 404; GitHub API shows the project transferred to nilbuild/developer-roadmap. Its 'license' file fetched via GitHub MCP this session states everything is copyright-protected, allowed for personal use only, no other purpose including publishing content without prior consent (all rights reserved)."
+        }
+      }
+    },
+    {
+      "record_id": "resource:squad",
+      "observed_at": "2026-12-14",
+      "source_url": "https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-SA-4.0",
+          "evidence_note": "Official rajpurkar/squad dataset card fetched this session: frontmatter 'license: cc-by-sa-4.0' and body 'The dataset is distributed under the CC BY-SA 4.0 license.' Recorded GitHub repo rajpurkar/SQuAD is 404."
+        }
+      }
+    },
+    {
+      "record_id": "resource:swe-smith",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/SWE-bench/SWE-smith/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Recorded repo SWE-smith/SWE-smith is 404; project now at SWE-bench/SWE-smith (GitHub search). Its LICENSE fetched this session is headed 'MIT License' (Copyright 2025 John Yang)."
+        }
+      }
+    },
+    {
+      "record_id": "resource:system-design-primer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/donnemartin/system-design-primer/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-4.0",
+          "evidence_note": "LICENSE.txt (missed by prior 2-path pass) fetched this session: 'Creative Commons Attribution 4.0 International License (CC BY 4.0)' for code and resources in the repository."
+        }
+      }
+    },
+    {
+      "record_id": "resource:you-dont-know-js",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "CC-BY-NC-ND-4.0",
+          "evidence_note": "LICENSE.txt (missed by prior 2-path pass) fetched this session is headed 'Attribution-NonCommercial-NoDerivatives 4.0 International' (full CC BY-NC-ND 4.0 legal text)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:c3",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/c3lang/c3c/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Recorded repo c3lang/c3 is 404; GitHub search shows the C3 compiler repo renamed to c3lang/c3c. Its LICENSE fetched this session (Copyright 2022-2026 Christoffer Lerno and contributors) is full MIT grant text."
+        }
+      }
+    },
+    {
+      "record_id": "tech:couchbase",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.couchbase.com/blog/couchbase-adopts-bsl-license/",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BUSL-1.1",
+          "evidence_note": "Official Couchbase blog fetched via Context.dev this session: 'Couchbase adopts Business Source License (BSL 1.1) with release of source code to Couchbase Server 7... changing our source code license from Apache 2.0 to the Business Source License version 1.1.' SPDX id BUSL-1.1; applies to Server 7+ source (earlier source was Apache-2.0)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:defold",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Defold-License",
+          "evidence_note": "LICENSE.txt fetched this session is headed 'Defold License / Version 1.0, May 2020' with full terms; repo NOTICE states 'Licensed under the Defold License version 1.0'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dependabot",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/dependabot/dependabot-core/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Recorded repo github/dependabot-core is 404; GitHub search shows it transferred to dependabot/dependabot-core. Its LICENSE fetched this session is headed 'MIT License' (Copyright GitHub, Inc.)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dify",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Dify-Open-Source-License",
+          "evidence_note": "LICENSE fetched this session is headed '# Open Source License' and states 'Dify is licensed under a modified version of the Apache License 2.0, with additional conditions' (multi-tenant and LOGO/copyright conditions requiring a commercial license)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:directus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/directus/directus/HEAD/license",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Monospace-Sustainable-Core-License-1.0",
+          "evidence_note": "Lowercase 'license' file fetched this session is headed 'Monospace Sustainable Core License, Version 1.0' with 'Abbreviation MSCL-1.0-GPL' (Copyright 2026 Monospace Inc.)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:elasticsearch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/elastic/elasticsearch/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0",
+          "evidence_note": "LICENSE.txt fetched this session: source is covered by a triple license (AGPL v3.0 only, SSPL v1, Elastic License 2.0) by default throughout the repository (or Apache-2.0-compatible / Elastic-only per file header; x-pack is Elastic-2.0 only)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:graylog",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "SSPL-1.0",
+          "evidence_note": "Recorded repo Graylog2/graylog is 404; GitHub search shows Graylog2/graylog2-server. Its LICENSE fetched this session is the Server Side Public License VERSION 1 (2018); README states Graylog is released under version 1 of the SSPL."
+        }
+      }
+    },
+    {
+      "record_id": "tech:heaptrack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/KDE/heaptrack/HEAD/LICENSES/GPL-2.0-or-later.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-2.0-or-later",
+          "evidence_note": "Heaptrack's own sources carry 'SPDX-License-Identifier: GPL-2.0-or-later' (fetched src/interpret/heaptrack_interpret.cpp header); LICENSES/GPL-2.0-or-later.txt fetched this session is the corresponding GPLv2-or-later text. Other LICENSES entries cover bundled third-party components."
+        }
+      }
+    },
+    {
+      "record_id": "tech:intellij-idea",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Apache-2.0",
+          "evidence_note": "JetBrains/intellij-community LICENSE.txt fetched this session ('JETBRAINS OPEN-SOURCE BUILD TERMS') states the open-source builds consist of open source software 'SUBJECT TO THE APACHE 2.0 LICENSE'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kibana",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0",
+          "evidence_note": "LICENSE.txt fetched this session: source is covered by a triple license (AGPL v3.0 only, SSPL v1, Elastic License 2.0) by default throughout the repository (or Apache-2.0-compatible / Elastic-only per file header; x-pack is Elastic-2.0 only)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:lmdb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-OpenLDAP-Public-License-2.8",
+          "evidence_note": "libraries/liblmdb/LICENSE fetched this session is headed 'The OpenLDAP Public License / Version 2.8, 17 August 2003'; mdb.c header states redistribution only as authorized by the OpenLDAP Public License."
+        }
+      }
+    },
+    {
+      "record_id": "tech:open-webui",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Open-WebUI-License",
+          "evidence_note": "LICENSE fetched this session is headed 'Open WebUI License' (BSD-3-Clause text plus an additional material branding condition); LICENSE_NOTICE states code modified after the specified commit is licensed under the Open WebUI License."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/pypdfium2-team/pypdfium2/HEAD/pyproject.toml",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "Apache-2.0 OR BSD-3-Clause",
+          "evidence_note": "Official repository pyproject.toml fetched this session carries the header 'SPDX-License-Identifier: Apache-2.0 OR BSD-3-Clause' for the package."
+        }
+      }
+    },
+    {
+      "record_id": "tech:restfox",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "Recorded repo restfox/restfox is 404; GitHub search shows the project at flawiddsouza/Restfox. Its LICENSE fetched this session is headed 'MIT License' (Copyright 2022 Flawid D'Souza)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rpm",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/rpm-software-management/rpm/HEAD/COPYING",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "GPL-2.0-or-later",
+          "evidence_note": "COPYING fetched this session states: 'In SPDX terms, the entire code base is licensed GPL-2.0-or-later, with the exception that lib and rpmio subdirectories may instead be considered LGPL-2.0-or-later.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rr",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/rr-debugger/rr/HEAD/LICENSE",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "MIT",
+          "evidence_note": "LICENSE fetched this session opens with rr's own MIT grant text (Copyright 2013 Mozilla Foundation / VMware / Google). Later blocks are explicitly scoped to third-party files (e.g. 'applies only to files under third-party/gdb')."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rstudio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "AGPL-3.0-only",
+          "evidence_note": "COPYING fetched this session: 'Unless you have received this program directly from Posit Software pursuant to a commercial license agreement, then RStudio is licensed to you under the AGPLv3' (full AGPL version 3 text follows; no or-later grant stated)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ruby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "BSD-2-Clause OR Ruby",
+          "evidence_note": "COPYING fetched this session: 'You can redistribute it and/or modify it under either the terms of the 2-clause BSDL, or the conditions below' (Ruby License conditions); SPDX identifier for the latter is Ruby."
+        }
+      }
+    },
+    {
+      "record_id": "tech:truffleruby",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "EPL-2.0 OR GPL-2.0-only OR LGPL-2.1-only",
+          "evidence_note": "LICENCE.md fetched this session: 'made available to you under the terms of any one of the following three licenses: Eclipse Public License version 2.0, or GNU General Public License version 2, or GNU Lesser General Public License version 2.1' (no or-later grant stated)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ultralight",
+      "observed_at": "2026-12-14",
+      "source_url": "https://raw.githubusercontent.com/ultralight-ux/Ultralight/HEAD/license/LICENSE.txt",
+      "fields": {
+        "license.spdx": {
+          "before": null,
+          "draft_after": "LicenseRef-Ultralight-Free-License-Agreement-V1",
+          "evidence_note": "license/LICENSE.txt fetched this session is headed 'ULTRALIGHT FREE LICENSE AGREEMENT - V1'; README table classifies Ultralight/UltralightCore as Proprietary (source available with license) and the agreement excludes source code."
+        }
+      }
+    }
+  ]
+}

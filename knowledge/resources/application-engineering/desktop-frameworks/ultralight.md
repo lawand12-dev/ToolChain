@@ -13,7 +13,7 @@ maintainer: {name: "Ultralight", type: "company", url: "https://ultralightjs.com
 external_ids: {github_repo: "ultralight-ux/Ultralight"}
 links: {official_site: "https://ultralightjs.com", documentation: "https://ultralig.ht", repository: "https://github.com/ultralight-ux/Ultralight", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-Ultralight-Free-License-Agreement-V1
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:ultralight: license.spdx (source: https://raw.githubusercontent.com/ultralight-ux/Ultralight/HEAD/license/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/ultralight-ux/Ultralight/HEAD/license/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Ultralight downloads."
   - "Current commercial pricing and license tiers were not verified in this revision."

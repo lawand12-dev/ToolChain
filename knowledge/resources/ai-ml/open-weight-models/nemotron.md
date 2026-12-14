@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-NVIDIA-Open-Model-License-Agreement
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002", "ev-003"]
 pricing:
@@ -67,6 +67,12 @@ evidence:
   - {"id": "ev-001", "claim": "NVIDIA's Nemotron 3 research page describes the Nano/Super/Ultra hybrid MoE family with context length up to 1M tokens.", "source_url": "https://research.nvidia.com/labs/nemotron/Nemotron-3/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Amazon Bedrock's Nemotron 3 Super 120B model card lists a 256K context window and 32K max output tokens for that deployment.", "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-super-3-120b.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "The Nemotron-3-8B-Base-4k Hugging Face card describes an 8B base checkpoint with a 4096-token context length.", "source_url": "https://huggingface.co/nvidia/nemotron-3-8b-base-4k", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:nemotron: license.spdx (source: https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Instruct/raw/main/README.md).'
+    source_url: https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Instruct/raw/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "context_window_tokens is recorded as 262144, matching the documented Nemotron 3 Super hosted deployment; other checkpoints range from 4096 (8B base) to 1M (Ultra), so confirm per checkpoint."
   - "Licence terms vary by checkpoint (for example NVIDIA community terms on some bases); the exact SPDX identifier was not pinned for the family."

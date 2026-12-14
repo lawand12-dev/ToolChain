@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: SSPL-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:graylog: license.spdx (source: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact per-component licence/SPDX (open core vs enterprise), latest stable release, and OpenSearch/Elasticsearch version support are not pinned here; check official Graylog docs/repo."
 spec:

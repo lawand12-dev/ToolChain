@@ -1,0 +1,372 @@
+[
+  {
+    "record_id": "resource:chatbot-arena",
+    "field": "license.spdx",
+    "reason": "Mixed component licenses (prompts CC-BY, model outputs CC-BY-NC) and official LMSYS HF dataset is gated (401 fetched this session); no single license for the resource."
+  },
+  {
+    "record_id": "resource:cifar-10",
+    "field": "license.spdx",
+    "reason": "Official University of Toronto CIFAR page fetched this session states no license for the dataset; HF 'unknown' metadata is not an official license statement."
+  },
+  {
+    "record_id": "resource:claude-md",
+    "field": "license.spdx",
+    "reason": "Rules-file convention for a proprietary tool; no license for the convention stated officially (stricter pass: convention category, residual)."
+  },
+  {
+    "record_id": "resource:codewars",
+    "field": "license.spdx",
+    "reason": "Official Codewars site fetched in prior wave states no SPDX license; stricter pass found no license text to draft (platform terms are not a license grant)."
+  },
+  {
+    "record_id": "resource:continue-rules",
+    "field": "license.spdx",
+    "reason": "Rules-file convention; official Continue page states no license for the convention."
+  },
+  {
+    "record_id": "resource:copilot-instructions",
+    "field": "license.spdx",
+    "reason": "Repository-instruction convention for a proprietary tool; no license concept stated officially."
+  },
+  {
+    "record_id": "resource:cursor-rules",
+    "field": "license.spdx",
+    "reason": "Rules-file convention; official Cursor docs state no license for the convention."
+  },
+  {
+    "record_id": "resource:exercism",
+    "field": "license.spdx",
+    "reason": "Official Exercism docs page fetched via Context.dev this session states different licenses are used per repository/content (MIT, AGPL 3.0, CC BY-NC-SA 4.0); no single license for the resource."
+  },
+  {
+    "record_id": "resource:imagenet",
+    "field": "license.spdx",
+    "reason": "Custom research-only terms with no redistribution, no named license (official page fetch failed this session: connection reset); research-use-only without a named license is residual per stricter pass."
+  },
+  {
+    "record_id": "resource:kiro-steering",
+    "field": "license.spdx",
+    "reason": "Steering-file convention for a proprietary tool; no license stated officially."
+  },
+  {
+    "record_id": "resource:mnist",
+    "field": "license.spdx",
+    "reason": "Official LeCun MNIST page fetched this session specifies no license; HF package MIT metadata is not an official license statement by the dataset author."
+  },
+  {
+    "record_id": "resource:oauth-2-specification",
+    "field": "license.spdx",
+    "reason": "IETF standard (RFC 6749); standards documents have no SPDX software license to draft."
+  },
+  {
+    "record_id": "resource:openid-connect-specification",
+    "field": "license.spdx",
+    "reason": "OpenID Connect specification (standard); no software license stated for an associated artifact."
+  },
+  {
+    "record_id": "resource:roo-rules",
+    "field": "license.spdx",
+    "reason": "Rules-file convention; prior wave found the official Apache-2.0 statement refers to the Roo Code product, not unambiguously to the rules convention."
+  },
+  {
+    "record_id": "resource:teach-yourself-cs",
+    "field": "license.spdx",
+    "reason": "Official teachyourselfcs.com page (fetched via Context.dev this session) states no license; similarly named GitHub repos are unrelated forks."
+  },
+  {
+    "record_id": "resource:trae-rules",
+    "field": "license.spdx",
+    "reason": "Rules-file convention for a proprietary tool; no license stated officially."
+  },
+  {
+    "record_id": "resource:wikitext",
+    "field": "license.spdx",
+    "reason": "Official Salesforce/wikitext HF card fetched this session is internally inconsistent: frontmatter lists cc-by-sa-3.0 and gfdl while body states CC BY-SA 4.0; no single consistent version to draft."
+  },
+  {
+    "record_id": "resource:windsurf-rules",
+    "field": "license.spdx",
+    "reason": "Rules-file convention; official Windsurf docs state no license for the convention."
+  },
+  {
+    "record_id": "resource:wmt",
+    "field": "license.spdx",
+    "reason": "Workshop data pools multiple datasets/licenses; official page states no single SPDX license."
+  },
+  {
+    "record_id": "tech:apl",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:arm-gnu",
+    "field": "license.spdx",
+    "reason": "Arm GNU Toolchain mixes GPL/LGPL/BSD component licenses with no single SPDX id (prior wave: official page 403)."
+  },
+  {
+    "record_id": "tech:assembly",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:c",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:cobol",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:cpp",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:deps-dev",
+    "field": "license.spdx",
+    "reason": "Official deps.dev page presents a free Google service with no license disclosed; no license text fetched."
+  },
+  {
+    "record_id": "tech:devto",
+    "field": "license.spdx",
+    "reason": "No proprietary/software license for the DEV.to platform stated on the official page (prior wave); pricing signals alone are not license-text evidence."
+  },
+  {
+    "record_id": "tech:dtrace",
+    "field": "license.spdx",
+    "reason": "Official dtrace.org page states no open-source license (prior wave); implementations fall under differing licenses (CDDL/BSD/GPL per fork), no single id."
+  },
+  {
+    "record_id": "tech:editorconfig",
+    "field": "license.spdx",
+    "reason": "Official editorconfig.org CC BY 3.0 statement covers the website content, not the EditorConfig specification/product; footer/content licenses are rejected per task."
+  },
+  {
+    "record_id": "tech:forth",
+    "field": "license.spdx",
+    "reason": "Programming language record; GPL statement applies to the Gforth implementation, not the Forth language itself."
+  },
+  {
+    "record_id": "tech:fortran",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:gcloud",
+    "field": "license.spdx",
+    "reason": "Google Cloud SDK docs licenses fetched in prior wave apply to page content/code samples; no product license text fetched in this stricter pass."
+  },
+  {
+    "record_id": "tech:gluon",
+    "field": "license.spdx",
+    "reason": "Official GluonHQ page fetched in prior wave states no license or commercial terms; inconclusive."
+  },
+  {
+    "record_id": "tech:hack",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:internlm2",
+    "field": "license.spdx",
+    "reason": "Official internlm/internlm2-7b card fetched this session names only code as Apache-2.0; model weights license is unnamed ('fully open... apply for a commercial license') with no verbatim license name to LicenseRef."
+  },
+  {
+    "record_id": "tech:isabelle",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "field": "license.spdx",
+    "reason": "Official webkit.org licensing page fetched via Context.dev this session states portions are under LGPL and BSD; mixed portion licenses, no single SPDX id confidently applicable."
+  },
+  {
+    "record_id": "tech:jsonrpc",
+    "field": "license.spdx",
+    "reason": "JSON-RPC specification (standard); no SPDX software license stated."
+  },
+  {
+    "record_id": "tech:lepton",
+    "field": "license.spdx",
+    "reason": "No official license/pricing evidence obtained: prior wave official hostname fetch failed (WEBSITE_NOT_FOUND/curl 000); Context.dev search this session returned only third-party listings, no official license text."
+  },
+  {
+    "record_id": "tech:ltrace",
+    "field": "license.spdx",
+    "reason": "Record has no official_site/documentation (SourceForge link only, prior wave). GitLab maintainer mirror COPYING (GPLv2 text) fetched this session does not establish only/or-later scope or official-repo identity confidently enough to draft."
+  },
+  {
+    "record_id": "tech:mqtt",
+    "field": "license.spdx",
+    "reason": "MQTT specification page displays no license statement (standard)."
+  },
+  {
+    "record_id": "tech:objective-c",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:odata",
+    "field": "license.spdx",
+    "reason": "OData specification (standard); no SPDX software license stated."
+  },
+  {
+    "record_id": "tech:pascal",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:prolog",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:raku",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:raml",
+    "field": "license.spdx",
+    "reason": "RAML specification (standard); no SPDX software license stated."
+  },
+  {
+    "record_id": "tech:rexx",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:sbcl",
+    "field": "license.spdx",
+    "reason": "sbcl COPYING fetched this session (sbcl/sbcl) describes mixed public-domain / FreeBSD-licence code plus MIT-licensed CityHash part; no single named license to draft."
+  },
+  {
+    "record_id": "tech:scheme",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:slsa",
+    "field": "license.spdx",
+    "reason": "Official slsa.dev site states no explicit license declaration (prior wave); framework/specification record."
+  },
+  {
+    "record_id": "tech:soap",
+    "field": "license.spdx",
+    "reason": "W3C SOAP standard; no SPDX software license applies."
+  },
+  {
+    "record_id": "tech:spice",
+    "field": "license.spdx",
+    "reason": "Official ngspice page fetched in prior wave mentions only the documentation license; Context.dev site search this session returned no ngspice.com license page; code license unverified."
+  },
+  {
+    "record_id": "tech:sql",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:verilog",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:vhdl",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:visual-basic",
+    "field": "license.spdx",
+    "reason": "Programming language/standard; no software license applies to the language itself."
+  },
+  {
+    "record_id": "tech:wave",
+    "field": "license.spdx",
+    "reason": "Official wave.webaim.org page fetched in prior wave states no license; inconclusive."
+  },
+  {
+    "record_id": "resource:glue",
+    "field": "license.spdx",
+    "reason": "nyu-mll/glue-baselines root listing fetched this session has no license file; HF glue dataset card metadata is 'other' (research terms, unnamed license)."
+  },
+  {
+    "record_id": "resource:javascript30",
+    "field": "license.spdx",
+    "reason": "wesbos/JavaScript30 root listing fetched this session contains no license file (only a lesson folder named 'Copying'); no license text fetched."
+  },
+  {
+    "record_id": "resource:webassembly-specification",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD fetched this session lists different licenses per top-level directory (document/specification W3C, spectec/interpreter/test Apache-2.0, proposals CC0, papers CC-BY-4.0); no single repo-wide license."
+  },
+  {
+    "record_id": "skill:composio-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "ComposioHQ/awesome-claude-skills root listing fetched this session contains no license file; GitHub license endpoint 404."
+  },
+  {
+    "record_id": "skill:travisvn-awesome-claude-skills",
+    "field": "license.spdx",
+    "reason": "travisvn/awesome-claude-skills root listing fetched this session contains no license file; GitHub license endpoint 404."
+  },
+  {
+    "record_id": "skill:vercel-agent-skills",
+    "field": "license.spdx",
+    "reason": "vercel-labs/agent-skills root listing fetched this session contains no license file; GitHub license endpoint 404."
+  },
+  {
+    "record_id": "tech:awk",
+    "field": "license.spdx",
+    "reason": "onetrueawk/awk LICENSE fetched this session is custom Lucent Technologies 1997 permissive text with no named license title to LicenseRef and no standard SPDX id confidently mappable."
+  },
+  {
+    "record_id": "tech:balena",
+    "field": "license.spdx",
+    "reason": "Recorded repo balena-os/balenaos returns 404 (GitHub API + raw fetched this session); no successor repo with license text confidently established for this record."
+  },
+  {
+    "record_id": "tech:j",
+    "field": "license.spdx",
+    "reason": "jsoftware/jsource license.txt fetched this session offers dual licensing: a commercial license from Jsoftware OR GNU GPL version 3; no single license applies."
+  },
+  {
+    "record_id": "tech:kate",
+    "field": "license.spdx",
+    "reason": "KDE/kate has no single repo-wide license statement: REUSE LICENSES dir holds multiple texts and per-file headers vary (e.g. apps/kate/main.cpp fetched this session is LGPL-2.0-or-later); no single SPDX id to draft."
+  },
+  {
+    "record_id": "tech:lisp",
+    "field": "license.spdx",
+    "reason": "Recorded repo sbcl/sbcl COPYING fetched this session describes mixed public-domain / FreeBSD-licence code plus an MIT part; language record with no single named license."
+  },
+  {
+    "record_id": "tech:openbmc",
+    "field": "license.spdx",
+    "reason": "LICENSE at HEAD fetched this session contains only symlink-target text 'upstream-layers/openembedded-core/LICENSE' (41 chars), not license terms; underlying layers carry differing licenses."
+  },
+  {
+    "record_id": "tech:openssh",
+    "field": "license.spdx",
+    "reason": "openssh-portable LICENCE fetched this session summarizes many component licenses ('all components are under a BSD licence, or a licence more free') with per-component texts; no single SPDX id."
+  },
+  {
+    "record_id": "tech:paypal",
+    "field": "license.spdx",
+    "reason": "Recorded repo paypal/CheckoutNodeJs returns 404 (API/raw/MCP search this session: zero results); no successor repo license text fetched."
+  },
+  {
+    "record_id": "tech:qt",
+    "field": "license.spdx",
+    "reason": "Qt is multi-licensed per module (LGPL/GPL/commercial plus BSD/CC0 for parts): qtbase REUSE.toml fetched this session shows differing per-path SPDX identifiers with no single framework-wide license."
+  },
+  {
+    "record_id": "tech:stable-diffusion",
+    "field": "license.spdx",
+    "reason": "Recorded repo Stability-AI/stablediffusion returns 404 (API/raw this session). CompVis/stable-diffusion is a different repository and was not substituted; no license text fetched for the recorded repo."
+  }
+]

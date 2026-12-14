@@ -13,7 +13,7 @@ maintainer: {name: "Directus", type: "company", url: "https://directus.io"}
 external_ids: {github_repo: "directus/directus"}
 links: {official_site: "https://directus.io", documentation: "https://directus.io/docs", repository: "https://github.com/directus/directus", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-Monospace-Sustainable-Core-License-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -96,6 +96,12 @@ evidence:
     claim: 'Staging draft evidence: context draft applied to tech:directus: pricing.tiers (source: https://directus.com/pricing).'
     source_url: https://directus.com/pricing
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:directus: license.spdx (source: https://raw.githubusercontent.com/directus/directus/HEAD/license).'
+    source_url: https://raw.githubusercontent.com/directus/directus/HEAD/license
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

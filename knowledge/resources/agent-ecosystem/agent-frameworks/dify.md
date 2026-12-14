@@ -23,7 +23,7 @@ links:
   pricing: "https://dify.ai/pricing"
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-Dify-Open-Source-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -124,6 +124,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:dify: license.spdx (source: https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier is recorded: the modified Apache-2.0 terms (multi-tenant and branding/LOGO conditions) are not clean Apache-2.0."
   - "Monthly-equivalent Cloud prices were not pinned; only annual per-workspace prices above were observed."

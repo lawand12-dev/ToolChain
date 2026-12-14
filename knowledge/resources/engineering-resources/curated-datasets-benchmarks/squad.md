@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/rajpurkar/SQuAD"
   changelog: null
 license:
-  spdx: null
+  spdx: CC-BY-SA-4.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official SQuAD repository/explorer provides train and dev JSON for v1.1 (answerable) and v2.0 (adds unanswerable questions) over Wikipedia passages.", source_url: "https://github.com/rajpurkar/SQuAD", source_tier: "tier1_official_primary", version_scope: "v1.1 / v2.0 datasets", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Rajpurkar et al. (arXiv:1606.05250) introduced SQuAD as 100,000+ crowd-sourced questions on Wikipedia articles with span answers.", source_url: "https://arxiv.org/abs/1606.05250", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official SQuAD site offers dataset downloads distributed under CC BY-SA 4.0 (Training Set v2.0 40 MB, Dev Set v2.0 4 MB), per official site page. (accessed 2026-12-12).", "source_url": "https://rajpurkar.github.io/SQuAD-explorer/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:squad: license.spdx (source: https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md).'
+    source_url: https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "A single licence expression covering Wikipedia passages, questions, answers, and repository code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "Cite v1.1 vs v2.0 explicitly; v2.0 includes unanswerable questions scored differently (HasAns/NoAns), so numbers are not interchangeable."

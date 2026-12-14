@@ -13,7 +13,7 @@ maintainer: {name: "Defold", type: "company", url: "https://defold.com"}
 external_ids: {github_repo: "defold/defold"}
 links: {official_site: "https://defold.com", documentation: "https://defold.com/manuals/", repository: "https://github.com/defold/defold", changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-Defold-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -66,6 +66,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:defold: license.spdx (source: https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable editor version was not verified in this revision; check the official Defold download page."
   - "Exact licence terms for commercial and revenue cases were not verified in this revision."

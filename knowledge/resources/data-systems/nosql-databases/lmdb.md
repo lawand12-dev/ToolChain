@@ -20,7 +20,7 @@ links:
   documentation: "https://lmdb.tech/doc/"
   repository: "https://github.com/LMDB/lmdb"
 license:
-  spdx: null
+  spdx: LicenseRef-OpenLDAP-Public-License-2.8
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
@@ -68,6 +68,12 @@ evidence:
   - {id: ev-002, claim: "Official LMDB documentation covers transactions, named databases, cursors, and memory-mapped operation.", source_url: "https://lmdb.tech/doc/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.0.1 confirmed via Official LMDB GitHub tags page: newest tag LMDB_1.0.1 listed first, above LMDB_1.0.0 and the 0.9.x maintenance line (0.9.36). (accessed 2026-12-12).", "source_url": "https://github.com/LMDB/lmdb/tags", "source_tier": "tier1_official_primary", "version_scope": "1.0.1", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: LMDB LICENSE file is the OpenLDAP Foundation licence document with redistribution conditions; no price is charged for the library under those terms (exact SPDX identifier still pending in record). (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/LMDB/lmdb/mdb.master3/libraries/liblmdb/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:lmdb: license.spdx (source: https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE).'
+    source_url: https://raw.githubusercontent.com/LMDB/lmdb/HEAD/libraries/liblmdb/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SPDX identifier for the OpenLDAP Public License was not verified; license.spdx is intentionally null."

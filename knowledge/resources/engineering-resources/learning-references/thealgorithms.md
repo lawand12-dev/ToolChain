@@ -20,7 +20,7 @@ links:
   repository: null
   changelog: null
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "The official TheAlgorithms GitHub organisation describes an open-source resource for learning data structures and algorithms in any programming language, across many repositories.", source_url: "https://github.com/TheAlgorithms", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official The Algorithms website presents itself as an open-source learning resource for algorithms and data structures implemented in many languages.", source_url: "https://the-algorithms.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Site describes The Algorithms as an open source resource/library for learning algorithms, per official site page. (accessed 2026-12-12).", "source_url": "https://the-algorithms.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:thealgorithms: license.spdx (source: https://raw.githubusercontent.com/TheAlgorithms/Python/master/LICENSE.md).'
+    source_url: https://raw.githubusercontent.com/TheAlgorithms/Python/master/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single canonical repository exists for the whole collection (per-language repositories), so repository is null; many listed repositories show MIT, but licence terms were not pinned as one expression."
   - "Coverage, quality, and update recency vary per language repository; cite the specific repository and commit you used."

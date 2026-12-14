@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/SWE-smith/SWE-smith"
   changelog: "https://github.com/SWE-smith/SWE-smith/releases"
 license:
-  spdx: null
+  spdx: MIT
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The official SWE-smith/SWE-smith repository publishes the SWE-smith dataset generation code and documentation.", source_url: "https://github.com/SWE-smith/SWE-smith", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-smith README documents generating synthetic SWE-bench-style instances by synthesizing bugs in Python repositories.", source_url: "https://github.com/SWE-smith/SWE-smith/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official SWE-bench/SWE-smith repo is MIT licensed ('MIT. Check LICENSE'), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/SWE-bench/SWE-smith", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:swe-smith: license.spdx (source: https://raw.githubusercontent.com/SWE-bench/SWE-smith/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/SWE-bench/SWE-smith/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence expression for code and generated dataset was not verified for this record on 2026-12-11; confirm in the repository before redistributing data."
   - "Latest stable release and dataset version were not pinned for this record; cite the dataset revision you trained on."

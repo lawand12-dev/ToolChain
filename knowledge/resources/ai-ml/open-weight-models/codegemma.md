@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-Gemma-Terms-of-Use
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Google states Gemma models are trained on an 8192-token context and describes CodeGemma 2B/7B code fine-tunes.", "source_url": "https://developers.googleblog.com/en/gemma-explained-overview-gemma-model-family-architectures/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Google publishes CodeGemma checkpoints on Hugging Face for download.", "source_url": "https://huggingface.co/google/codegemma-7b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:codegemma: license.spdx (source: https://gemma.ai/resources/terms/).'
+    source_url: https://gemma.ai/resources/terms/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Context window 8192 is the Gemma-family training length confirmed for CodeGemma; confirm per variant before relying on it."
   - "max_output_tokens is recorded as 4096, a conservative generation budget within the shared context, not a reported architecture cap; verify per variant."

@@ -12,7 +12,7 @@ tags: ["cross-platform", "desktop", "mobile"]
 maintainer: {name: "Epic Games", type: "company", url: "https://www.unrealengine.com"}
 links: {official_site: "https://www.unrealengine.com", documentation: "https://dev.epicgames.com/documentation/en-us/unreal-engine", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: Proprietary
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Epic Games describes Unreal Engine on its official site under proprietary licence terms; no single SPDX licence expression applies.", source_url: "https://www.unrealengine.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Unreal Engine documentation covers the editor, Blueprints, C++ gameplay framework, rendering, and platform deployment.", source_url: "https://dev.epicgames.com/documentation/en-us/unreal-engine", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:unreal: license.spdx (source: https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf).'
+    source_url: https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable engine version was not verified in this revision; check the Epic Games Launcher or official Unreal releases."
   - "Exact current royalty, subscription, and seat terms for your revenue band were not verified in this revision."

@@ -17,7 +17,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "freemium", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++", "Qt"]
@@ -45,6 +45,12 @@ evidence:
   - {"id": "ev-001", "claim": "qmake ships with Qt, whose components are offered under GPL/LGPL/commercial terms depending on module and edition.", "source_url": "https://www.qt.io/licensing", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Qt documentation describes qmake as reading .pro project files and generating makefiles or IDE projects for Qt applications.", "source_url": "https://doc.qt.io/qt-6/qmake-manual.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Qt pricing page sells Qt commercial license subscriptions online (e.g. Qt for Small Business, 12-month term-based subscriptions in FAQ); no qmake-specific amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.qt.io/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:qmake: license.spdx (source: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml).'
+    source_url: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Qt/qmake licensing varies by module and edition (GPL/LGPL/commercial); verify terms for your Qt distribution before redistributing."
   - "qmake versions track Qt releases rather than an independent scheme; no separate latest_stable is recorded."

@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-Tencent-Hunyuan-Community-License-Agreement
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Tencent publishes Hunyuan checkpoints including the Hy3 flagship on Hugging Face under tencent/Hy3.", "source_url": "https://huggingface.co/tencent/Hy3", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Tencent presents the Hunyuan model family on its official Hunyuan site.", "source_url": "https://hunyuan.tencent.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:hunyuan: license.spdx (source: https://huggingface.co/tencent/HunyuanVideo/raw/main/LICENSE).'
+    source_url: https://huggingface.co/tencent/HunyuanVideo/raw/main/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "context_window_tokens is recorded as 128000, a conservative floor: Hunyuan-Large instruct reports 128K while pretrained/Hy3 checkpoints report 256K; confirm per checkpoint."
   - "Licence is Tencent per-checkpoint community/custom terms (some releases differ) and is not pinned to a single SPDX identifier here."

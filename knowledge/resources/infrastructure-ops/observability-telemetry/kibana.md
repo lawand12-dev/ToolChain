@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: AGPL-3.0-only OR SSPL-1.0 OR Elastic-2.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -114,6 +114,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:kibana: license.spdx (source: https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/elastic/kibana/HEAD/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence/plan boundary per Kibana feature and artifact, latest stable release, and Elasticsearch version compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

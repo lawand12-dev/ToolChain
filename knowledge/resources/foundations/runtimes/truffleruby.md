@@ -18,7 +18,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "EPL-2.0 OR GPL-2.0-only OR LGPL-2.1-only", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model": "open_source_free", "summary": "Licence terms for the pinned TruffleRuby release were not recorded in this record; check the repository licence files.", "status": "verified", "evidence_ids": ["ev-001"]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Ruby"]
@@ -48,6 +48,12 @@ evidence:
   - {"id": "ev-002", "claim": "GraalVM language documentation presents Ruby support via TruffleRuby for running and compiling Ruby applications on GraalVM.", "source_url": "https://www.graalvm.org/languages/ruby/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 40.1.1 confirmed via Official TruffleRuby GitHub releases: 'TruffleRuby 40.1.1' marked Latest (tag graal-40.1.1). (accessed 2026-12-12).", "source_url": "https://github.com/oracle/truffleruby/releases", "source_tier": "tier1_official_primary", "version_scope": "40.1.1", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Licence section: made available under EPL version 2.0, or GPL version 2, or LGPL version 2.1; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/truffleruby/truffleruby", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:truffleruby: license.spdx (source: https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md).'
+    source_url: https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned TruffleRuby release in the repository."
   - "Which C extensions and gems your application needs were not recorded; verify compatibility against the pinned release."

@@ -19,7 +19,7 @@ links:
   changelog: null
   pricing: null
   security_advisories: null
-license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
+license: {"spdx": "BSD-2-Clause OR Ruby", "status": "unknown", "evidence_ids": ["ev-001"]}
 pricing: {"model":"open_source_free","summary":"Ruby is free software under the ruby/ruby COPYING terms (2-clause BSDL or GPL options named in that file).","status":"unknown","evidence_ids":["ev-002","ev-005"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Copyrighted free software per COPYING in the official ruby/ruby repository."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Ruby"]
@@ -58,6 +58,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:ruby: license.spdx (source: https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING).'
+    source_url: https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Ruby is distributed under the Ruby License with a GPL option rather than a single SPDX identifier, so license.spdx is left null."
   - "The exact latest stable Ruby minor release was not recorded; check ruby-lang.org downloads before pinning."

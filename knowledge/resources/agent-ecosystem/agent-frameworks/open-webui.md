@@ -23,7 +23,7 @@ links:
   pricing: null
   security_advisories: "https://github.com/open-webui/open-webui/security"
 license:
-  spdx: null
+  spdx: LicenseRef-Open-WebUI-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -102,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:open-webui: license.spdx (source: https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE).'
+    source_url: https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier is recorded: LICENSE_History/prior-license files and the clause-4 branding condition mean the current LICENSE is custom."
   - "Enterprise/sovereign pricing was not pinned here; the free tier is the self-hosted install."

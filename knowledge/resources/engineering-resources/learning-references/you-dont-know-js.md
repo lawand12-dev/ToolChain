@@ -21,7 +21,7 @@ links:
   repository: "https://github.com/getify/You-Dont-Know-JS"
   changelog: null
 license:
-  spdx: null
+  spdx: CC-BY-NC-ND-4.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:you-dont-know-js: license.spdx (source: https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt).'
+    source_url: https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence/access terms vary by edition and format and were not pinned for this record on 2026-12-11; confirm in the repository before redistributing book text."
   - "Which edition's book titles/order to follow was not pinned for this record; check the repository contents for the edition you read."

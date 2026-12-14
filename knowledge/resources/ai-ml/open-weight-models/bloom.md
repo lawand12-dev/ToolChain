@@ -21,7 +21,7 @@ links:
   pricing: null
   security_advisories: null
 license:
-  spdx: null
+  spdx: LicenseRef-BigScience-BLOOM-RAIL-1.0
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -65,6 +65,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "BigScience BLOOM model card describes a 176B multilingual multitask model trained on ROOTS with a 2048-token context.", "source_url": "https://huggingface.co/bigscience/bloom", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face Transformers documentation describes the BLOOM model architecture and loading for generation.", "source_url": "https://huggingface.co/docs/transformers/model_doc/bloom", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:bloom: license.spdx (source: https://huggingface.co/bigscience/bloom/raw/main/README.md).'
+    source_url: https://huggingface.co/bigscience/bloom/raw/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "BLOOM is released under the BigScience RAIL licence, which is not an SPDX licence; spdx is left null rather than inventing a code (see model card)."
   - "max_output_tokens is set conservatively equal to the 2048-token context window; BLOOM base checkpoints have no separate documented API output cap."
