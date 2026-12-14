@@ -69,7 +69,15 @@ fit:
   - statement: Short 4K context and NC licence limit where it fits versus modern Apache families.
     evidence_ids:
     - ev-002
-relationships: []
+relationships:
+- target_id: tech:transformers
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card Loading the Model code: "from transformers import AutoModelForCausalLM, AutoTokenizer" loading Upstage/SOLAR-10.7B-Instruct-v1.0'
+  status: verified
+  evidence_ids:
+    - ev-004
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -97,6 +105,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: relationship draft applied to tech:solar-10-7b: works_with -> tech:transformers (source: https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/raw/main/README.md). Model card Loading the Model code: "from transformers import AutoMod…'
+  source_url: https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - 'Licence split matters: instruct checkpoint CC-BY-NC-4.0, base SOLAR-10.7B-v1.0 Apache-2.0 (per card). This record''s spdx is the instruct checkpoint''s.'

@@ -71,7 +71,15 @@ fit:
   - statement: Licence, not capability, is the binding constraint for most production uses.
     evidence_ids:
     - ev-001
-relationships: []
+relationships:
+- target_id: tech:cohere-api
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: Cohere models docs table lists Live model command-r-plus-08-2024 ("update of the Command R+ model") served via Cohere Chat endpoints.
+  status: verified
+  evidence_ids:
+    - ev-004
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -99,6 +107,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: relationship draft applied to tech:command-r-plus: works_with -> tech:cohere-api (source: https://docs.cohere.com/docs/models). Cohere models docs table lists Live model command-r-plus-08-2024 ("update of the Command R+ model") served…'
+  source_url: https://docs.cohere.com/docs/models
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - HF checkpoint files return 401 unauthenticated, so config-level fields come from Cohere's official docs table (128k/4k for both R+ variants).
 - Original command-r-plus API alias deprecated 2025-09-15 per Cohere docs; HF weights remain the artifact recorded here.

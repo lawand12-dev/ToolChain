@@ -70,7 +70,15 @@ fit:
   - statement: Custom-licence freedom needs human legal review versus Apache/MIT families.
     evidence_ids:
     - ev-001
-relationships: []
+relationships:
+- target_id: tech:transformers
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card Getting started code: "from transformers import AutoModelForCausalLM, AutoTokenizer" loading tiiuae/Falcon3-7B-Instruct'
+  status: verified
+  evidence_ids:
+    - ev-003
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -92,6 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: relationship draft applied to tech:falcon3: works_with -> tech:transformers (source: https://huggingface.co/tiiuae/Falcon3-7B-Instruct/raw/main/README.md). Model card Getting started code: "from transformers import AutoModelForCausalLM…'
+  source_url: https://huggingface.co/tiiuae/Falcon3-7B-Instruct/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - 'spdx recorded as LicenseRef-Falcon-LLM-License-2.0 because HF declares license: other with license_name falcon-llm-license; no SPDX id exists.'

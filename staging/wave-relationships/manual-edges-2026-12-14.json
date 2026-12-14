@@ -1,0 +1,185 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "record_id": "plugin:opencode-plugins",
+      "target_id": "tech:opencode",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "OpenCode plugins docs (opencode.ai/docs/plugins): \"Add npm packages or local plugin directories to OpenCode in opencode.json\" - plugins extend OpenCode.",
+      "source_url": "https://opencode.ai/docs/plugins/",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:command-r-plus",
+      "target_id": "tech:cohere-api",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Cohere models docs table lists Live model command-r-plus-08-2024 (\"update of the Command R+ model\") served via Cohere Chat endpoints.",
+      "source_url": "https://docs.cohere.com/docs/models",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "resource:cursor-rules",
+      "target_id": "tech:cursor",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Cursor rules docs (cursor.com/docs/rules): \"/create-rule in chat... Agent generates the rule file with proper frontmatter and saves it to .cursor/rules\" - Cursor agent rules format.",
+      "source_url": "https://cursor.com/docs/rules",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:falcon3",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card Getting started code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading tiiuae/Falcon3-7B-Instruct",
+      "source_url": "https://huggingface.co/tiiuae/Falcon3-7B-Instruct/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:lmdeploy",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"Try it with LMDeploy for 200K-context inference\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"To load the InternLM2 7B Chat model using Transformers, use the following code: from transformers import AutoTokenizer, AutoModelForCausalLM\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card vLLM Launch section: \"Launch OpenAI compatible server with vLLM ... python -m vllm.entrypoints.openai.api_server --model internlm/internlm2-chat-7b\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:olmo-2",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card Installation: \"OLMo 2 will be supported in the next version of Transformers ... You can use OLMo with the standard HuggingFace transformers library\"",
+      "source_url": "https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:phi-4",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card section \"With transformers\": transformers.pipeline(\"text-generation\", model=\"microsoft/phi-4\")",
+      "source_url": "https://huggingface.co/microsoft/phi-4/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:llama-cpp",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:mlc-llm",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" (MLC named; catalog record MLC LLM)",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:mlx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:onnx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:sglang",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card vLLM and SGLang section: \"python -m sglang.launch_server --model-path HuggingFaceTB/SmolLM3-3B\"",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"The modeling code for SmolLM3 is available in transformers v4.53.0\" plus from transformers import AutoModelForCausalLM loading code",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"You can also load the model with the latest vllm\" and \"vllm serve HuggingFaceTB/SmolLM3-3B\"",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:solar-10-7b",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card Loading the Model code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Upstage/SOLAR-10.7B-Instruct-v1.0",
+      "source_url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:ollama",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README Ollama section: \"You can run Yi-1.5 models on Ollama locally\"",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Yi model (Cookbook-linked code)",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README vLLM section: \"python -m vllm.entrypoints.openai.api_server --model 01-ai/Yi-1.5-9B-Chat\"",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    }
+  ]
+}

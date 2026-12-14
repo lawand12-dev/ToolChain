@@ -76,7 +76,15 @@ fit:
   tradeoffs:
   - statement: 'Plugins are arbitrary code execution inside your agent host: package provenance and version pinning are your responsibility.'
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+- target_id: tech:opencode
+  relation: integrates_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'OpenCode plugins docs (opencode.ai/docs/plugins): "Add npm packages or local plugin directories to OpenCode in opencode.json" - plugins extend OpenCode.'
+  status: verified
+  evidence_ids:
+    - ev-005
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -106,6 +114,12 @@ evidence:
   claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/anomalyco/opencode). anomalyco/opencode LICENSE fetched via GitHub MCP is the MIT License, and plugins load as local or npm packages with no…'
   source_url: https://github.com/anomalyco/opencode
   source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
+- id: ev-005
+  claim: 'Staging draft evidence: relationship draft applied to plugin:opencode-plugins: integrates_with -> tech:opencode (source: https://opencode.ai/docs/plugins/). OpenCode plugins docs (opencode.ai/docs/plugins): "Add npm packages or local plugin directories to Ope…'
+  source_url: https://opencode.ai/docs/plugins/
+  source_tier: tier2_registry_advisory
   version_scope: null
   observed_at: '2026-12-14'
 unknowns:

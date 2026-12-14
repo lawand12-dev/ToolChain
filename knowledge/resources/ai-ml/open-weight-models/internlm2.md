@@ -69,7 +69,31 @@ fit:
   - statement: Capability is strong for its size, but licence friction is real versus Apache families.
     evidence_ids:
     - ev-001
-relationships: []
+relationships:
+- target_id: tech:lmdeploy
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card: "Try it with LMDeploy for 200K-context inference"'
+  status: conditional
+  evidence_ids:
+    - ev-003
+- target_id: tech:transformers
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card: "To load the InternLM2 7B Chat model using Transformers, use the following code: from transformers import AutoTokenizer, AutoModelForCausalLM"'
+  status: verified
+  evidence_ids:
+    - ev-004
+- target_id: tech:vllm
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card vLLM Launch section: "Launch OpenAI compatible server with vLLM ... python -m vllm.entrypoints.openai.api_server --model internlm/internlm2-chat-7b"'
+  status: verified
+  evidence_ids:
+    - ev-005
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -91,6 +115,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: relationship draft applied to tech:internlm2: works_with -> tech:lmdeploy (source: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md). Model card: "Try it with LMDeploy for 200K-context inference"'
+  source_url: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
+- id: ev-004
+  claim: 'Staging draft evidence: relationship draft applied to tech:internlm2: works_with -> tech:transformers (source: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md). Model card: "To load the InternLM2 7B Chat model using Transformers, use the…'
+  source_url: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
+- id: ev-005
+  claim: 'Staging draft evidence: relationship draft applied to tech:internlm2: works_with -> tech:vllm (source: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md). Model card vLLM Launch section: "Launch OpenAI compatible server with vLLM ... python…'
+  source_url: https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - 'Licence spdx unknown by design: HF card says license: other (code Apache-2.0; weights academic-open + free commercial on application). Do not reduce this to Apache-2.0 for the weights.'
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.

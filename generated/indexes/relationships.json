@@ -2766,7 +2766,19 @@
     "incoming": []
   },
   "plugin:opencode-plugins": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:opencode",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenCode plugins docs (opencode.ai/docs/plugins): \"Add npm packages or local plugin directories to OpenCode in opencode.json\" - plugins extend OpenCode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "plugin:roo-code": {
@@ -4146,7 +4158,19 @@
     ]
   },
   "resource:cursor-rules": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cursor rules docs (cursor.com/docs/rules): \"/create-rule in chat... Agent generates the rule file with proper frontmatter and saves it to .cursor/rules\" - Cursor agent rules format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "resource:claude-md",
@@ -37129,6 +37153,18 @@
         ]
       },
       {
+        "source_id": "tech:command-r-plus",
+        "target_id": "tech:cohere-api",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cohere models docs table lists Live model command-r-plus-08-2024 (\"update of the Command R+ model\") served via Cohere Chat endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:instructor",
         "target_id": "tech:cohere-api",
         "relation": "requires",
@@ -37570,7 +37606,19 @@
     "incoming": []
   },
   "tech:command-r-plus": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:cohere-api",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cohere models docs table lists Live model command-r-plus-08-2024 (\"update of the Command R+ model\") served via Cohere Chat endpoints.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:commander": {
@@ -43727,6 +43775,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "resource:cursor-rules",
+        "target_id": "tech:cursor",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Cursor rules docs (cursor.com/docs/rules): \"/create-rule in chat... Agent generates the rule file with proper frontmatter and saves it to .cursor/rules\" - Cursor agent rules format.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -62051,7 +62111,19 @@
     "incoming": []
   },
   "tech:falcon3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Getting started code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading tiiuae/Falcon3-7B-Instruct",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:fast-csv": {
@@ -85652,7 +85724,41 @@
     "incoming": []
   },
   "tech:internlm2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:lmdeploy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"Try it with LMDeploy for 200K-context inference\"",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"To load the InternLM2 7B Chat model using Transformers, use the following code: from transformers import AutoTokenizer, AutoModelForCausalLM\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card vLLM Launch section: \"Launch OpenAI compatible server with vLLM ... python -m vllm.entrypoints.openai.api_server --model internlm/internlm2-chat-7b\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:interpret": {
@@ -99518,6 +99624,18 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:llama-cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
@@ -100501,7 +100619,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:internlm2",
+        "target_id": "tech:lmdeploy",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"Try it with LMDeploy for 200K-context inference\"",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ]
   },
   "tech:localai": {
     "outgoing": [
@@ -108229,7 +108360,20 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:mlc-llm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" (MLC named; catalog record MLC LLM)",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:mlflow": {
     "outgoing": [
@@ -108827,6 +108971,18 @@
         "status": "verified",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:mlx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ]
@@ -122580,11 +122736,35 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:yi-1-5",
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README Ollama section: \"You can run Yi-1.5 models on Ollama locally\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
       }
     ]
   },
   "tech:olmo-2": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Installation: \"OLMo 2 will be supported in the next version of Transformers ... You can use OLMo with the standard HuggingFace transformers library\"",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:omegaconf": {
@@ -122963,6 +123143,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:onnx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -124543,6 +124735,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "plugin:opencode-plugins",
+        "target_id": "tech:opencode",
+        "relation": "integrates_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "OpenCode plugins docs (opencode.ai/docs/plugins): \"Add npm packages or local plugin directories to OpenCode in opencode.json\" - plugins extend OpenCode.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
       {
         "source_id": "resource:opencode-config",
         "target_id": "tech:opencode",
@@ -133736,7 +133940,19 @@
     ]
   },
   "tech:phi-4": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card section \"With transformers\": transformers.pipeline(\"text-generation\", model=\"microsoft/phi-4\")",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:phoenix": {
@@ -173265,6 +173481,18 @@
         ]
       },
       {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:sglang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card vLLM and SGLang section: \"python -m sglang.launch_server --model-path HuggingFaceTB/SmolLM3-3B\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:tensorrt-llm",
         "target_id": "tech:sglang",
         "relation": "alternative_to",
@@ -175211,7 +175439,85 @@
     "incoming": []
   },
   "tech:smollm3": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:llama-cpp",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:mlc-llm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" (MLC named; catalog record MLC LLM)",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:mlx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:onnx",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:sglang",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card vLLM and SGLang section: \"python -m sglang.launch_server --model-path HuggingFaceTB/SmolLM3-3B\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"The modeling code for SmolLM3 is available in transformers v4.53.0\" plus from transformers import AutoModelForCausalLM loading code",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"You can also load the model with the latest vllm\" and \"vllm serve HuggingFaceTB/SmolLM3-3B\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:snowflake": {
@@ -175839,7 +176145,19 @@
     ]
   },
   "tech:solar-10-7b": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Loading the Model code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Upstage/SOLAR-10.7B-Instruct-v1.0",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:solar2d": {
@@ -192305,6 +192623,18 @@
         ]
       },
       {
+        "source_id": "tech:falcon3",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Getting started code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading tiiuae/Falcon3-7B-Instruct",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
         "source_id": "tech:fastchat",
         "target_id": "tech:transformers",
         "relation": "requires",
@@ -192415,6 +192745,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:internlm2",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"To load the InternLM2 7B Chat model using Transformers, use the following code: from transformers import AutoTokenizer, AutoModelForCausalLM\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -192612,6 +192954,18 @@
         ]
       },
       {
+        "source_id": "tech:olmo-2",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Installation: \"OLMo 2 will be supported in the next version of Transformers ... You can use OLMo with the standard HuggingFace transformers library\"",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:onnx-runtime",
         "target_id": "tech:transformers",
         "relation": "works_with",
@@ -192673,6 +193027,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:phi-4",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card section \"With transformers\": transformers.pipeline(\"text-generation\", model=\"microsoft/phi-4\")",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
         ]
       },
       {
@@ -192765,6 +193131,30 @@
         ]
       },
       {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"The modeling code for SmolLM3 is available in transformers v4.53.0\" plus from transformers import AutoModelForCausalLM loading code",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:solar-10-7b",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card Loading the Model code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Upstage/SOLAR-10.7B-Instruct-v1.0",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:speechbrain",
         "target_id": "tech:transformers",
         "relation": "requires",
@@ -192852,6 +193242,18 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-013"
+        ]
+      },
+      {
+        "source_id": "tech:yi-1-5",
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Yi model (Cookbook-linked code)",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -203789,6 +204191,18 @@
         ]
       },
       {
+        "source_id": "tech:internlm2",
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card vLLM Launch section: \"Launch OpenAI compatible server with vLLM ... python -m vllm.entrypoints.openai.api_server --model internlm/internlm2-chat-7b\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:kimi",
         "target_id": "tech:vllm",
         "relation": "integrates_with",
@@ -203975,6 +204389,18 @@
         ]
       },
       {
+        "source_id": "tech:smollm3",
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Model card: \"You can also load the model with the latest vllm\" and \"vllm serve HuggingFaceTB/SmolLM3-3B\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:starcoder-2",
         "target_id": "tech:vllm",
         "relation": "integrates_with",
@@ -204054,6 +204480,18 @@
         "evidence_ids": [
           "ev-001",
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yi-1-5",
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README vLLM section: \"python -m vllm.entrypoints.openai.api_server --model 01-ai/Yi-1.5-9B-Chat\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ]
@@ -210841,7 +211279,41 @@
     "incoming": []
   },
   "tech:yi-1-5": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ollama",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README Ollama section: \"You can run Yi-1.5 models on Ollama locally\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-003"
+        ]
+      },
+      {
+        "target_id": "tech:transformers",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Yi model (Cookbook-linked code)",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:vllm",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Official Yi repo README vLLM section: \"python -m vllm.entrypoints.openai.api_server --model 01-ai/Yi-1.5-9B-Chat\"",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:yii": {

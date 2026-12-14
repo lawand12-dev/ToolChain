@@ -72,7 +72,15 @@ fit:
   tradeoffs:
   - statement: 'Vendor-specific format: rules optimized for Cursor do not transfer verbatim to other agents, and precedence vs AGENTS.md/legacy files varies by client.'
     evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+- target_id: tech:cursor
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Cursor rules docs (cursor.com/docs/rules): "/create-rule in chat... Agent generates the rule file with proper frontmatter and saves it to .cursor/rules" - Cursor agent rules format.'
+  status: verified
+  evidence_ids:
+    - ev-004
 security:
   execution_model: static_reference
   osv_ecosystem: null
@@ -96,6 +104,12 @@ evidence:
   claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://docs.grok.com/build/agents-window/rules). cursor.com/docs/rules now redirects to Cursor''s rules docs stating project rules live in .cursor/rules as .md…'
   source_url: https://docs.grok.com/build/agents-window/rules
   source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
+- id: ev-004
+  claim: 'Staging draft evidence: relationship draft applied to resource:cursor-rules: works_with -> tech:cursor (source: https://cursor.com/docs/rules). Cursor rules docs (cursor.com/docs/rules): "/create-rule in chat... Agent generates the rule file with proper front…'
+  source_url: https://cursor.com/docs/rules
+  source_tier: tier2_registry_advisory
   version_scope: null
   observed_at: '2026-12-14'
 unknowns:

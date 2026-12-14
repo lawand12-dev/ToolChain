@@ -71,7 +71,15 @@ fit:
   - statement: Openness/transparency trades against raw capability versus closed frontier models.
     evidence_ids:
     - ev-001
-relationships: []
+relationships:
+- target_id: tech:transformers
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card Installation: "OLMo 2 will be supported in the next version of Transformers ... You can use OLMo with the standard HuggingFace transformers library"'
+  status: conditional
+  evidence_ids:
+    - ev-004
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -99,6 +107,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-004
+  claim: 'Staging draft evidence: relationship draft applied to tech:olmo-2: works_with -> tech:transformers (source: https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md). Model card Installation: "OLMo 2 will be supported in the next version of Transforme…'
+  source_url: https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - Context/max-output values recorded here are for the OLMo-2-1124-7B checkpoint (config-verified); other family sizes differ - check their config.json.

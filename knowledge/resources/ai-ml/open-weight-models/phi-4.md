@@ -70,7 +70,15 @@ fit:
   - statement: Small-model efficiency trades against the large context of frontier families.
     evidence_ids:
     - ev-001
-relationships: []
+relationships:
+- target_id: tech:transformers
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Model card section "With transformers": transformers.pipeline("text-generation", model="microsoft/phi-4")'
+  status: verified
+  evidence_ids:
+    - ev-003
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -92,6 +100,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: relationship draft applied to tech:phi-4: works_with -> tech:transformers (source: https://huggingface.co/microsoft/phi-4/raw/main/README.md). Model card section "With transformers": transformers.pipeline("text-generation", model="micr…'
+  source_url: https://huggingface.co/microsoft/phi-4/raw/main/README.md
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - Tool-calling and structured-output support were not verified from the checked card/config; left null.
