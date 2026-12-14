@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "style-loader"
 aliases: []
-summary: "style loader module for webpack."
+summary: style-loader injects CSS into the DOM for webpack, though it is deprecated because webpack now injects CSS into the DOM itself and no longer needs it.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -74,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack-contrib/style-loader). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/webpack-contrib/style-loader
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack-contrib/style-loader). README: ''Inject CSS into the DOM.'' and warning ''style-loader is deprecated - webpack injects CSS into the DOM itself and no longer needs it.'''
+    source_url: https://github.com/webpack-contrib/style-loader
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

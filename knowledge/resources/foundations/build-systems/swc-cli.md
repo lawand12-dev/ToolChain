@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "@swc/cli"
 aliases: []
-summary: "CLI for the swc project."
+summary: '@swc/cli is a command line interface for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.'
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -90,6 +90,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/swc-project/pkgs). README for swc-project/pkgs describes “CLI for the swc project.”; install tokens seen: npm.'
+    source_url: https://github.com/swc-project/pkgs
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/swc-project/pkgs). README: ''Various npm packages for the SWC project.'' ''- @swc/cli: A command line interface for swc.'''
     source_url: https://github.com/swc-project/pkgs
     source_tier: tier1_official_primary
     version_scope: null

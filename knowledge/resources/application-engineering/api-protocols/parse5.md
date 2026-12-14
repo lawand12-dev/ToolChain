@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "parse5"
 aliases: []
-summary: "HTML parser and serializer."
+summary: parse5 is an HTML parsing and serialization toolset for Node.js, compliant with the WHATWG HTML Living Standard, and describes itself as the fastest spec-compliant HTML parser for Node.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/parse5). npm time: major 0 last published 2014-03-03; major 2 first published 2015-12-07; zero publishes since || npm time: major 1 last publishe…'
     source_url: https://registry.npmjs.org/parse5
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://parse5.js.org). Official site: ''HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.'' and ''It''s the fastest spec-compliant HTML parser…'
+    source_url: https://parse5.js.org
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

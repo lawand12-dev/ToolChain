@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "mcp"
 aliases: []
-summary: "Model Context Protocol SDK."
+summary: The MCP Python SDK is the official Python SDK for the Model Context Protocol.
 primary_category: "agent-ecosystem"
 subcategory: "agent-frameworks"
 tags: ["open-source"]
@@ -151,6 +151,12 @@ evidence:
   - id: ev-014
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/modelcontextprotocol/python-sdk). README for modelcontextprotocol/python-sdk describes “Model Context Protocol SDK.”; model/capabilities taken from README feature…'
     source_url: https://github.com/modelcontextprotocol/python-sdk
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://py.sdk.modelcontextprotocol.io/). Official Python SDK site metadata: ''The official Python SDK for the Model Context Protocol''.'
+    source_url: https://py.sdk.modelcontextprotocol.io/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

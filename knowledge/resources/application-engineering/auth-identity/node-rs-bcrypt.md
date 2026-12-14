@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@node-rs/bcrypt"
 aliases: []
-summary: "Rust bcrypt binding."
+summary: '@node-rs/bcrypt is listed in the node-rs packages table as the fastest bcrypt implementation, binding Rust crates to Node.js via napi-rs.'
 primary_category: "application-engineering"
 subcategory: "auth-identity"
 tags: ["open-source"]
@@ -56,6 +56,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40node-rs%2Fbcrypt). npm time: major 0 last published 2020-09-04; major 2 first published 2026-10-06; zero publishes since'
     source_url: https://registry.npmjs.org/%40node-rs%2Fbcrypt
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/napi-rs/node-rs). README: ''Make rust crates binding to Node.js use napi-rs'' and Packages table row: ''`@node-rs/bcrypt` | Fastest bcrypt implementation''.'
+    source_url: https://github.com/napi-rs/node-rs
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

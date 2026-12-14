@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "redux-thunk"
 aliases: []
-summary: "Thunk middleware for Redux."
+summary: Redux Thunk is thunk middleware for Redux, allowing writing functions with logic inside that can interact with a Redux store's dispatch and getState methods.
 primary_category: "application-engineering"
 subcategory: "state-data-fetching"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/redux-thunk). npm time: major 0 last published 2015-07-13; major 3 first published 2023-01-17; zero publishes since || npm time: major 1 last pub…'
     source_url: https://registry.npmjs.org/redux-thunk
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/reduxjs/redux-thunk). README: ''Thunk middleware for Redux. It allows writing functions with logic inside that can interact with a Redux store''s dispatch and getState met…'
+    source_url: https://github.com/reduxjs/redux-thunk
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

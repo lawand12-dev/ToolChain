@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "rsa"
 aliases: []
-summary: "Pure-Python RSA implementation."
+summary: Python-RSA is a pure-Python RSA implementation supporting encryption and decryption, signing and verifying signatures, and key generation according to PKCS#1 version 1.5.
 primary_category: "application-engineering"
 subcategory: "auth-identity"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/sybrenstuvel/python-rsa). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/sybrenstuvel/python-rsa
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://stuvel.eu/rsa). Official site: ''Python-RSA is a pure-Python RSA implementation. It supports encryption and decryption, signing and verifying signatures, and key generation accordin…'
+    source_url: https://stuvel.eu/rsa
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

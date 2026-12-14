@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "parso"
 aliases: []
-summary: "A Python Parser package."
+summary: Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions, and can list multiple syntax errors in a Python file.
 primary_category: "developer-tools"
 subcategory: "ides-editors"
 tags: ["open-source"]
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/davidhalter/parso). README (repository page excerpt): ''Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions (in mul…'
+    source_url: https://github.com/davidhalter/parso
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

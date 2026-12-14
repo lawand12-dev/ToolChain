@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "playwright-stealth"
 aliases: []
-summary: "Make your playwright instance stealthy."
+summary: playwright_stealth is a fork of a port of puppeteer-extra-plugin-stealth with improvements, added features and a cleaned-up API surface, described as a proof-of-concept starting point.
 primary_category: "quality-security"
 subcategory: "browser-e2e-testing"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/playwright-stealth/json). pypi releases: major 1 last published 2023-09-08; major 2 first published 2025-06-18; zero publishes since'
     source_url: https://pypi.org/pypi/playwright-stealth/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Mattwmaster58/playwright_stealth). README: ''Fork of AtuboDad''s port of puppeteer-extra-plugin-stealth, with some improvements.'' and ''Consider this a proof-of-concept sta…'
+    source_url: https://github.com/Mattwmaster58/playwright_stealth
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

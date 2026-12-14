@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "postcss-load-config"
 aliases: []
-summary: "Autoload Config for PostCSS."
+summary: postcss-load-config autoloads PostCSS config, supporting config files such as package.json, .postcssrc and .postcssrc.js or postcss.config.js.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss-load-config). npm time: major 1 last published 2017-02-13; major 2 first published 2018-07-10; zero publishes since || npm time: major 2…'
     source_url: https://registry.npmjs.org/postcss-load-config
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/postcss/postcss-load-config). Repository page metadata: ''Autoload Config for PostCSS.'' README Usage lists config formats ''package.json'', ''.postcssrc'', ''.postcssrc.js or…'
+    source_url: https://github.com/postcss/postcss-load-config
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

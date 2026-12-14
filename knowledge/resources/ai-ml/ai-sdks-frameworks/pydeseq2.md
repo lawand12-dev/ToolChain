@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pydeseq2"
 aliases: []
-summary: "A python implementation of DESeq2."
+summary: PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written in R, working on AnnData objects.
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
 tags: ["python"]
@@ -123,6 +123,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pydeseq2.readthedocs.io/). Official docs: ''PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written…'
+    source_url: https://pydeseq2.readthedocs.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

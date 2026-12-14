@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "sse-starlette"
 aliases: []
-summary: "SSE plugin for Starlette."
+summary: sse-starlette is a production-ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.
 primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["open-source"]
@@ -79,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/sse-starlette/json). pypi releases: major 0 last published 2022-01-25; major 2 first published 2024-01-25; zero publishes since || pypi releases: majo…'
     source_url: https://pypi.org/pypi/sse-starlette/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sysid/sse-starlette). README: ''Production ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.'' (heading: ''Server-Sent…'
+    source_url: https://github.com/sysid/sse-starlette
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

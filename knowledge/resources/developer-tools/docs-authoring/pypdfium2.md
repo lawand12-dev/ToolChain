@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pypdfium2"
 aliases: []
-summary: "Python bindings to PDFium."
+summary: pypdfium2 is an ABI-level Python 3 binding to PDFium, a library for PDF rendering, inspection, manipulation and creation.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["python"]
@@ -76,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pypdfium2/json). pypi releases: major 0 last published 2022-02-28; major 5 first published 2025-02-03; zero publishes since || pypi releases: major 1…'
     source_url: https://pypi.org/pypi/pypdfium2/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pypdfium2-team/pypdfium2). README: ''pypdfium2 is an ABI-level Python 3 binding to PDFium, a powerful and liberal-licensed library for PDF rendering, inspection, manipula…'
+    source_url: https://github.com/pypdfium2-team/pypdfium2
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

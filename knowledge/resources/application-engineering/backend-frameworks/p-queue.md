@@ -5,7 +5,7 @@ record_revision: 3
 kind: "library"
 name: "p-queue"
 aliases: []
-summary: "Promise queue with concurrency control."
+summary: p-queue is a promise queue with concurrency control, with highlights including concurrency limits, priorities, rate limiting, timeouts and cancellation.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -54,6 +54,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/p-queue). npm time: major 0 last published 2016-11-17; major 3 first published 2018-08-29; zero publishes since || npm time: major 1 last publish…'
     source_url: https://registry.npmjs.org/p-queue
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/p-queue). README (repository page excerpt): ''Promise queue with concurrency control'' and Highlights list ''Concurrency limit'', ''Priorities'', ''Rate limiting'',…'
+    source_url: https://github.com/sindresorhus/p-queue
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

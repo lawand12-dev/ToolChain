@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pygame-ce"
 aliases: []
-summary: "Python Game Development."
+summary: pygame - Community Edition is a free open-source Python library for multimedia applications (like games), built on top of the SDL library.
 primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pyga.me/). Official pygame-ce site: ''pygame - Community Edition is a free open-source Python library for multimedia applications (like games). Built on top of the excellent SDL lib…'
+    source_url: https://pyga.me/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

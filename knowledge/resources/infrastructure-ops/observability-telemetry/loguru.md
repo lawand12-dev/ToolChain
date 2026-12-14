@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "loguru"
 aliases: []
-summary: "Python logging made (stupidly) simple."
+summary: Loguru is a library which aims to bring enjoyable logging in Python and to make Python logging less painful.
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -125,6 +125,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://loguru.readthedocs.io/en/stable/index.html). Official docs: ''Loguru is a library which aims to bring enjoyable logging in Python.'' and ''this library is intended to make Python logg…'
+    source_url: https://loguru.readthedocs.io/en/stable/index.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

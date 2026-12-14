@@ -5,7 +5,7 @@ record_revision: 2
 kind: "developer_tool"
 name: "nextra"
 aliases: []
-summary: "Next.js and MDX based site generator."
+summary: Nextra is a simple, powerful and flexible site generation framework with everything you love from Next.js.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -151,6 +151,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-014
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/shuding/nextra). README for shuding/nextra describes “Next.js and MDX based site generator.” (heading: Nextra); install tokens seen: npm, pnpm.'
+    source_url: https://github.com/shuding/nextra
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/shuding/nextra). README: ''Simple, powerful and flexible site generation framework with everything you love from Next.js.'''
     source_url: https://github.com/shuding/nextra
     source_tier: tier1_official_primary
     version_scope: null

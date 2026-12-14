@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "omegaconf"
 aliases: []
-summary: "A flexible configuration library."
+summary: OmegaConf is a hierarchical configuration system supporting merging configurations from multiple sources providing a consistent API.
 primary_category: "infrastructure-ops"
 subcategory: "secrets-config"
 tags: ["open-source"]
@@ -125,6 +125,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hydra-ecosystem/omegaconf). README: ''OmegaConf is a hierarchical configuration system, with support for merging configurations from multiple sources (YAML config files,…'
+    source_url: https://github.com/hydra-ecosystem/omegaconf
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

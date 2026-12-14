@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "oracledb"
 aliases: []
-summary: "Python interface to Oracle Database."
+summary: python-oracledb is an open-source Python extension module allowing Python programs to connect directly to Oracle Database with no extra libraries needed.
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -159,6 +159,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/oracledb/json). pypi releases: major 1 last published 2023-10-10; major 3 first published 2025-03-03; zero publishes since'
     source_url: https://pypi.org/pypi/oracledb/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-017
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/oracle/python-oracledb). README: ''The python-oracledb driver is the widely used, open-source Python extension module allowing Python programs to connect directly to Orac…'
+    source_url: https://github.com/oracle/python-oracledb
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

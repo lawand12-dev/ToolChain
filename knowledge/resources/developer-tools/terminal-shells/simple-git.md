@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "simple-git"
 aliases: []
-summary: "Simple GIT interface for node.js."
+summary: simple-git is a lightweight interface for running git commands in any Node.js application.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/steveukx/git-js). README for steveukx/git-js describes “Simple GIT interface for node.js.” (heading: Simple Git); install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/steveukx/git-js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/steveukx/git-js). README (repository page excerpt): ''A light weight interface for running git commands in any node.js application.'''
     source_url: https://github.com/steveukx/git-js
     source_tier: tier1_official_primary
     version_scope: null

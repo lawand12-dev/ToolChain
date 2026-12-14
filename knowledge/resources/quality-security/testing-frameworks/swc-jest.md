@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "@swc/jest"
 aliases: []
-summary: "swc integration for jest."
+summary: '@swc/jest is a Jest transformer for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.'
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     observed_at: "2026-12-14"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/swc-project/pkgs). README for swc-project/pkgs describes “swc integration for jest.” (heading: @swc/pkgs); install tokens seen: npm.'
+    source_url: https://github.com/swc-project/pkgs
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/swc-project/pkgs). README: ''Various npm packages for the SWC project.'' ''- @swc/jest: A jest transformer for swc.'''
     source_url: https://github.com/swc-project/pkgs
     source_tier: tier1_official_primary
     version_scope: null

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "postcss-loader"
 aliases: []
-summary: "PostCSS loader for webpack."
+summary: postcss-loader is a loader for webpack to process CSS using PostCSS, requiring webpack v5 for the current version.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss-loader). npm time: major 2 last published 2018-07-10; major 4 first published 2020-09-07; zero publishes since || npm time: major 3 last…'
     source_url: https://registry.npmjs.org/postcss-loader
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/postcss-loader). README: ''A loader to process CSS using PostCSS.'' and ''You need webpack v5 to use the latest version.'''
+    source_url: https://github.com/webpack/postcss-loader
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

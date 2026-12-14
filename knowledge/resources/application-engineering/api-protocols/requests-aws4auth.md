@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "requests-aws4auth"
 aliases: []
-summary: "AWS4 authentication for Requests."
+summary: requests-aws4auth provides Amazon Web Services version 4 authentication for the Python Requests library, for all AWS services that support AWS auth v4.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/requests-aws4auth/json). pypi releases: major 0 last published 2016-02-07; major 1 first published 2020-06-06; zero publishes since'
     source_url: https://pypi.org/pypi/requests-aws4auth/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/tedder/requests-aws4auth). README.rst: ''Amazon Web Services version 4 authentication for the Python Requests library.'' and ''Requests authentication for all AWS services…'
+    source_url: https://github.com/tedder/requests-aws4auth
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

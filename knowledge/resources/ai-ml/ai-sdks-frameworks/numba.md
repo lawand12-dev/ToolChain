@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "numba"
 aliases: []
-summary: "compiling Python code using LLVM."
+summary: Numba is an open source JIT compiler that translates a subset of Python and NumPy code into fast machine code using LLVM at runtime.
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
 tags: ["open-source"]
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://numba.pydata.org). Official site metadata: ''Numba is an open source JIT compiler that translates a subset of Python and NumPy code into fast machine code.'' and ''Numba translates Py…'
+    source_url: https://numba.pydata.org
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

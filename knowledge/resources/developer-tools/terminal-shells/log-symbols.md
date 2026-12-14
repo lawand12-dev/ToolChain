@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "log-symbols"
 aliases: []
-summary: "Colored symbols for various log levels."
+summary: log-symbols provides colored symbols for various log levels.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/log-symbols). npm time: major 1 last published 2015-02-24; major 2 first published 2017-07-19; zero publishes since || npm time: major 2 last pub…'
     source_url: https://registry.npmjs.org/log-symbols
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/log-symbols). GitHub repository page (README heading): ''Colored symbols for various log levels.'''
+    source_url: https://github.com/sindresorhus/log-symbols
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

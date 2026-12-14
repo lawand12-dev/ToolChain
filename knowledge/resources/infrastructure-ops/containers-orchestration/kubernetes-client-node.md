@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Kubernetes Client (Node)"
 aliases: []
-summary: "NodeJS client for kubernetes."
+summary: The JavaScript client for Kubernetes is implemented in TypeScript for server-side use with Node, callable from either JavaScript or TypeScript.
 primary_category: "infrastructure-ops"
 subcategory: "containers-orchestration"
 tags: ["open-source"]
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/kubernetes-client/javascript). README: ''The Javascript clients for Kubernetes is implemented in typescript, but can be called from either Javascript or Typescript. The c…'
+    source_url: https://github.com/kubernetes-client/javascript
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

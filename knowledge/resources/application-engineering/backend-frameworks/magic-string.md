@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "magic-string"
 aliases: []
-summary: "Modify strings, generate sourcemaps."
+summary: magic-string is a small, fast utility for manipulating strings and generating sourcemaps, making light modifications to source code.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Rich-Harris/magic-string). README: ''Suppose you have some source code. You want to make some light modifications to it'' and ''It''s a small, fast utility for manipulating…'
+    source_url: https://github.com/Rich-Harris/magic-string
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

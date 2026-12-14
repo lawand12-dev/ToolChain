@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "nodeenv"
 aliases: []
-summary: "Node.js virtual environment builder."
+summary: nodeenv is a tool to create isolated Node.js environments whose installation directories do not share libraries with other nodeenv environments.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ekalinin/nodeenv). README.rst: ''nodeenv (node.js virtual environment) is a tool to create isolated node.js environments.'' and ''doesn''t share libraries with other node.js…'
+    source_url: https://github.com/ekalinin/nodeenv
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

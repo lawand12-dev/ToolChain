@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "sqlparse"
 aliases: []
-summary: "A non-validating SQL parser."
+summary: sqlparse is a non-validating SQL parser for Python that splits scripts into statements, formats them, and walks their token tree, accepting any input without validating it.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://sqlparse.readthedocs.io/). Official docs: ''A non-validating SQL parser for Python. Split scripts into statements, format them, and walk their token tree.'' and ''It accepts any input…'
+    source_url: https://sqlparse.readthedocs.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "ptyprocess"
 aliases: []
-summary: "Run a subprocess in a pseudo terminal."
+summary: ptyprocess lets you launch a subprocess in a pseudo terminal (pty) and interact with both the process and its pty, for cases where piping stdin and stdout is not enough.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pexpect/ptyprocess). README.rst: ''Launch a subprocess in a pseudo terminal (pty), and interact with both the process and its pty.'' and ''Sometimes, piping stdin and stdou…'
+    source_url: https://github.com/pexpect/ptyprocess
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

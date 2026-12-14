@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pyfiglet"
 aliases: []
-summary: "Pure-python FIGlet implementation."
+summary: pyfiglet is a full port of FIGlet into pure Python that takes ASCII text and renders it in ASCII art fonts.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pwaller/pyfiglet). README: ''pyfiglet is a full port of FIGlet into pure python. It takes ASCII text and renders it in ASCII art fonts''.'
+    source_url: https://github.com/pwaller/pyfiglet
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

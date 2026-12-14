@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "msgpack"
 aliases: []
-summary: "MessagePack serializer."
+summary: msgpack for Python implements MessagePack, an efficient format for inter-language data exchange.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://msgpack-python.readthedocs.io/). Official msgpack-python docs: ''MessagePack is a efficient format for inter language data exchange.'''
+    source_url: https://msgpack-python.readthedocs.io/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

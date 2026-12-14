@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "madge"
 aliases: []
-summary: "Create graphs from module dependencies."
+summary: Madge is a developer tool for generating a visual graph of your module dependencies and finding circular dependencies.
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -90,6 +90,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pahen/madge). README for pahen/madge describes “Create graphs from module dependencies.” (heading: Examples); install tokens seen: npm, homebrew, apt.'
+    source_url: https://github.com/pahen/madge
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pahen/madge). README: ''Madge is a developer tool for generating a visual graph of your module dependencies, finding circular dependencies, and giving you other useful in…'
     source_url: https://github.com/pahen/madge
     source_tier: tier1_official_primary
     version_scope: null

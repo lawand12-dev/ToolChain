@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "scanpy"
 aliases: []
-summary: "Single-Cell Analysis in Python."
+summary: Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata, including preprocessing, visualization, clustering, trajectory inference and differential expression testing.
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
 tags: ["open-source"]
@@ -205,6 +205,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-021
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://scanpy.scverse.org/). Official site: ''Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata. It includes preprocessing, visualizati…'
+    source_url: https://scanpy.scverse.org/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

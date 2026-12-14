@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pytest-cov"
 aliases: []
-summary: "Pytest plugin for measuring coverage."
+summary: pytest-cov provides coverage functionality as a pytest plugin, with extras over `coverage run` such as automatic erasing and combination of .coverage files.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-cov/json). pypi releases: major 0 last published 2010-07-05; major 2 first published 2015-07-28; zero publishes since || pypi releases: major 1…'
     source_url: https://pypi.org/pypi/pytest-cov/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pytest-dev/pytest-cov). README.rst: ''This plugin provides coverage functionality as a pytest plugin. Compared to just using coverage run this plugin does some extras: Au…'
+    source_url: https://github.com/pytest-dev/pytest-cov
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

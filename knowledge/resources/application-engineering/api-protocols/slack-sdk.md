@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "slack-sdk"
 aliases: []
-summary: "The Slack API Platform SDK for Python."
+summary: The Slack Python SDK has corresponding packages for Slack APIs that are small and powerful independently and work seamlessly together, including Web API, Webhooks, Socket Mode and OAuth packages.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://docs.slack.dev/tools/python-slack-sdk/). Official Slack docs: ''The Slack Python SDK has corresponding packages for Slack APIs. They are small and powerful when used independently,…'
+    source_url: https://docs.slack.dev/tools/python-slack-sdk/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

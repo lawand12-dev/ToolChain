@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tables"
 aliases: []
-summary: "Hierarchical datasets for Python."
+summary: PyTables is a package for managing hierarchical datasets, designed to efficiently cope with extremely large amounts of data, built on the HDF5 library and the NumPy package.
 primary_category: "data-systems"
 subcategory: "lakehouse-formats"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/PyTables/PyTables). README.rst title ''PyTables: hierarchical datasets in Python'' and ''PyTables is a package for managing hierarchical datasets, designed to efficiently c…'
+    source_url: https://github.com/PyTables/PyTables
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

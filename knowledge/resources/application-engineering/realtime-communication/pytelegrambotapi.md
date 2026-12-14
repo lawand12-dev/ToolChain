@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pyTelegramBotAPI"
 aliases: []
-summary: "Python Telegram bot API."
+summary: pyTelegramBotAPI provides TeleBot, a synchronous and asynchronous implementation of the Telegram Bot API.
 primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["open-source"]
@@ -139,6 +139,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyTelegramBotAPI/json). pypi releases: major 0 last published 2015-10-26; major 3 first published 2017-05-25; zero publishes since || pypi releases: m…'
     source_url: https://pypi.org/pypi/pyTelegramBotAPI/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pytba.readthedocs.org). Official docs: ''TeleBot is synchronous and asynchronous implementation of Telegram Bot API.'''
+    source_url: https://pytba.readthedocs.org
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

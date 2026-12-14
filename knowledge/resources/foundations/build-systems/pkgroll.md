@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "pkgroll"
 aliases: []
-summary: "Zero-config rollup bundler."
+summary: pkgroll is a JavaScript package bundler powered by Rollup that automatically builds your package from entry-points defined in package.json, with no config necessary.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -124,6 +124,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pkgroll). npm time: major 1 last published 2023-09-23; major 3 first published 2026-09-21; zero publishes since'
     source_url: https://registry.npmjs.org/pkgroll
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-013
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/privatenumber/pkgroll). README: ''pkgroll is a JavaScript package bundler powered by Rollup that automatically builds your package from entry-points defined in package.js…'
+    source_url: https://github.com/privatenumber/pkgroll
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

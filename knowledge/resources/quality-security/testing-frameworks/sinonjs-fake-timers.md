@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@sinonjs/fake-timers"
 aliases: []
-summary: "Fake JavaScript timers."
+summary: '@sinonjs/fake-timers is a JavaScript implementation of the timer APIs along with a clock instance that controls the flow of time, used to simulate passing time in automated tests.'
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sinonjs/fake-timers). README: ''JavaScript implementation of the timer APIs; setTimeout, clearTimeout, setImmediate... along with a clock instance that controls the flow…'
+    source_url: https://github.com/sinonjs/fake-timers
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

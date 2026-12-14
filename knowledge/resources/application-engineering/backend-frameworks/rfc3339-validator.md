@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "rfc3339-validator"
 aliases: []
-summary: "A pure python RFC3339 validator."
+summary: rfc3339-validator is a pure Python RFC3339 validator library.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/naimetti/rfc3339-validator). README: ''A pure python RFC3339 validator'' (under the rfc3339-validator heading).'
+    source_url: https://github.com/naimetti/rfc3339-validator
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

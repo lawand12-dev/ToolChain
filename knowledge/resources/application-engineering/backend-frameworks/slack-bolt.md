@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "slack-bolt"
 aliases: []
-summary: "The Bolt Framework for Python."
+summary: Bolt for Python is a Python framework to build Slack apps with the latest Slack platform features.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -61,6 +61,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/slackapi/bolt-python). README for slackapi/bolt-python describes “The Bolt Framework for Python.”; model/capabilities taken from README feature descriptions and in…'
     source_url: https://github.com/slackapi/bolt-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://docs.slack.dev/tools/bolt-python/). Official Slack docs metadata: ''Bolt for Python is a Python framework to build Slack apps with the latest Slack platform features.'''
+    source_url: https://docs.slack.dev/tools/bolt-python/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

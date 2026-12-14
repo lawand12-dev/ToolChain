@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "schema-utils"
 aliases: []
-summary: "webpack Validation Utils."
+summary: schema-utils is a package for validating options in loaders and plugins for webpack.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/schema-utils). npm time: major 0 last published 2018-08-07; major 3 first published 2020-10-05; zero publishes since || npm time: major 1 last pu…'
     source_url: https://registry.npmjs.org/schema-utils
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/schema-utils). README: ''Package for validate options in loaders and plugins.'' (under the schema-utils heading).'
+    source_url: https://github.com/webpack/schema-utils
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pyinstrument"
 aliases: []
-summary: "Call stack profiler for Python."
+summary: Pyinstrument is a Python profiler, a tool to help you optimize your code and make it faster by finding the slowest part of your program.
 primary_category: "developer-tools"
 subcategory: "debugging-profiling"
 tags: ["open-source"]
@@ -154,6 +154,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyinstrument/json). pypi releases: major 0 last published 2017-06-11; major 3 first published 2018-12-09; zero publishes since || pypi releases: major…'
     source_url: https://pypi.org/pypi/pyinstrument/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-016
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/joerick/pyinstrument). README.rst: ''Pyinstrument is a Python profiler. A profiler is a tool to help you optimize your code - make it faster.'' and ''Pyinstrument helps you…'
+    source_url: https://github.com/joerick/pyinstrument
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

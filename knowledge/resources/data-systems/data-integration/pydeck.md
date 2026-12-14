@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pydeck"
 aliases: []
-summary: "Widget for deck.gl maps."
+summary: pydeck is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupyter environment, for large-scale interactive data visualization in Python.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["python"]
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/visgl/deck.gl). README at bindings/pydeck/README.md: ''The pydeck library is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupy…'
+    source_url: https://github.com/visgl/deck.gl
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

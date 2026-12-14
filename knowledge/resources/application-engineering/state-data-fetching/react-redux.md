@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "react-redux"
 aliases: []
-summary: "Official React bindings for Redux."
+summary: React Redux provides the official React bindings for Redux, described as performant and flexible.
 primary_category: "application-engineering"
 subcategory: "state-data-fetching"
 tags: ["open-source"]
@@ -89,6 +89,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-redux). npm time: major 0 last published 2015-08-17; major 6 first published 2018-09-20; zero publishes since || npm time: major 1 last pub…'
     source_url: https://registry.npmjs.org/react-redux
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/reduxjs/react-redux). README: ''Official React bindings for Redux. Performant and flexible.'''
+    source_url: https://github.com/reduxjs/react-redux
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

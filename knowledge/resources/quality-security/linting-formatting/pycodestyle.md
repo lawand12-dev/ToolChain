@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pycodestyle"
 aliases: []
-summary: "Python style guide checker."
+summary: pycodestyle, formerly pep8, is a tool to check Python code against some of the style conventions in PEP 8.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["python"]
@@ -72,6 +72,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pycodestyle.pycqa.org/). Official docs: ''Python style guide checker'' and ''pycodestyle (formerly pep8) is a tool to check your Python code against some of the style conventions in P…'
+    source_url: https://pycodestyle.pycqa.org/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pdfminer.six"
 aliases: []
-summary: "PDF parser and analyzer."
+summary: pdfminer.six is a community-maintained fork of PDFMiner, a tool for extracting information from PDF documents that focuses on getting and analyzing text data.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -79,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pdfminer-six/json). pypi releases: major 20140915 last published 2014-09-19; major 20151013 first published 2015-10-13; zero publishes since || pypi r…'
     source_url: https://pypi.org/pypi/pdfminer-six/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pdfminer/pdfminer.six). README.rst: ''Pdfminer.six is a community maintained fork of the original PDFMiner. It is a tool for extracting information from PDF documents. It…'
+    source_url: https://github.com/pdfminer/pdfminer.six
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

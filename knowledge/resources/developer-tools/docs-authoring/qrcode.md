@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "qrcode"
 aliases: []
-summary: "QR Code image generator."
+summary: 'qrcode is a pure Python QR Code generator: a standard install uses pypng to generate PNG files and can also render QR codes directly to the console.'
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -79,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/qrcode/json). pypi releases: major 1 last published 2011-11-27; major 3 first published 2013-06-25; zero publishes since || pypi releases: major 2 las…'
     source_url: https://pypi.org/pypi/qrcode/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/lincolnloop/python-qrcode). README.rst: ''Pure python QR Code generator'' ''Generate QR codes. A standard install uses pypng to generate PNG files and can also render QR co…'
+    source_url: https://github.com/lincolnloop/python-qrcode
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

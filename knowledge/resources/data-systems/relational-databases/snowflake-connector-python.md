@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "snowflake-connector-python"
 aliases: []
-summary: "Snowflake DB driver for Python."
+summary: The Snowflake Connector for Python conforms to the Python DB API 2.0 specification and provides an interface for developing Python applications that can connect to Snowflake.
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -129,6 +129,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/snowflake-connector-python/json). pypi releases: major 1 last published 2019-10-05; major 3 first published 2023-01-27; zero publishes since || pypi r…'
     source_url: https://pypi.org/pypi/snowflake-connector-python/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/snowflakedb/drivers). README at python/README.md: ''This package includes the Snowflake Connector for Python, which conforms to the Python DB API 2.0 specification.'' and…'
+    source_url: https://github.com/snowflakedb/drivers
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

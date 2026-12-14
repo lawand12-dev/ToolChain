@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "prosemirror-view"
 aliases: []
-summary: "ProseMirror's view component."
+summary: prosemirror-view is a core ProseMirror module that exports the editor view, which renders the current document in the browser and handles user events.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://code.haverbeke.berlin/prosemirror/prosemirror-view). README: ''This module exports the editor view, which renders the current document in the browser, and handles user events.'''
+    source_url: https://code.haverbeke.berlin/prosemirror/prosemirror-view
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

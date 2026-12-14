@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "log4js"
 aliases: []
-summary: "Port of Log4js to work with node."
+summary: log4js-node is a conversion of the log4js framework to work with Node.js, with appenders including colored console, file, SMTP and TCP.
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -83,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/log4js). npm time: major 0 last published 2016-07-17; major 3 first published 2018-07-15; zero publishes since || npm time: major 1 last publishe…'
     source_url: https://registry.npmjs.org/log4js
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://log4js-node.github.io/log4js-node/). Official site: ''A port of log4js to node.js'' and ''This is a conversion of the log4js framework to work with node.'' Features list includes ''colo…'
+    source_url: https://log4js-node.github.io/log4js-node/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

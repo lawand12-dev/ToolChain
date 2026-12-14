@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "OpenTelemetry API"
 aliases: []
-summary: "Public API for OpenTelemetry."
+summary: The OpenTelemetry API for JavaScript package provides everything needed to interact with the OpenTelemetry API, including TypeScript interfaces, enums, and no-op implementations.
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/open-telemetry/opentelemetry-js). README at api/README.md: ''This package provides everything needed to interact with the OpenTelemetry API, including all TypeScript inte…'
+    source_url: https://github.com/open-telemetry/opentelemetry-js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

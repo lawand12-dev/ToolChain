@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "minimist"
 aliases: []
-summary: "parse argument options."
+summary: minimist is a module to parse argument options, described as the guts of optimist's argument parser without the fanciful decoration.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/minimistjs/minimist). README: ''parse argument options'' and ''This module is the guts of optimist''s argument parser without all the fanciful decoration.'''
+    source_url: https://github.com/minimistjs/minimist
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

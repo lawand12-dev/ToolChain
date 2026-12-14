@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pytest-timeout"
 aliases: []
-summary: "pytest plugin to abort hanging tests."
+summary: pytest-timeout times each test and terminates it when it takes too long, showing a stack dump of all threads running at the time.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-timeout/json). pypi releases: major 0 last published 2015-08-14; major 2 first published 2021-10-10; zero publishes since || pypi releases: maj…'
     source_url: https://pypi.org/pypi/pytest-timeout/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pytest-dev/pytest-timeout). README (repository page excerpt): ''This plugin will time each test and terminate it when it takes too long.'' and ''when aborting it will show…'
+    source_url: https://github.com/pytest-dev/pytest-timeout
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

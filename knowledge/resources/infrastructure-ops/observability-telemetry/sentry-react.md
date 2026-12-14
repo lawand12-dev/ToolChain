@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Sentry React SDK"
 aliases: []
-summary: "Official Sentry SDK for React.js."
+summary: '@sentry/react is the official Sentry SDK for monitoring React applications, with React-specific features documented.'
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40sentry%2Freact). npm time: major 5 last published 2021-01-13; major 7 first published 2022-04-11; zero publishes since || npm time: major 6 la…'
     source_url: https://registry.npmjs.org/%40sentry%2Freact
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/getsentry/sentry-javascript). README at packages/react/README.md: ''# Official Sentry SDK for ReactJS'' ''The official Sentry SDK for monitoring React applications.'' Docume…'
+    source_url: https://github.com/getsentry/sentry-javascript
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

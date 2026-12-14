@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "lz4"
 aliases: []
-summary: "LZ4 Bindings for Python."
+summary: python-lz4 provides Python bindings for the LZ4 compression library, covering the frame format and block format specifications.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -93,6 +93,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/lz4/json). pypi releases: major 0 last published 2018-02-14; major 3 first published 2019-12-28; zero publishes since || pypi releases: major 1 last p…'
     source_url: https://pypi.org/pypi/lz4/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python-lz4/python-lz4). README.rst: ''This package provides python bindings for the LZ4 compression library'' and ''cover the frame format, and the block format specificati…'
+    source_url: https://github.com/python-lz4/python-lz4
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "Razorpay Node SDK"
 aliases: []
-summary: "Official Node SDK for Razorpay API."
+summary: The Razorpay Node SDK is the official Node.js library for the Razorpay API.
 primary_category: "application-engineering"
 subcategory: "commerce-platforms"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/razorpay). npm time: major 0 last published 2016-09-28; major 2 first published 2018-06-14; zero publishes since'
     source_url: https://registry.npmjs.org/razorpay
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/razorpay/razorpay-node). README: ''Razorpay Node SDK'' ''Official nodejs library for Razorpay API.'''
+    source_url: https://github.com/razorpay/razorpay-node
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

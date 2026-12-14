@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "PyOpenGL"
 aliases: []
-summary: "Standard OpenGL bindings for Python."
+summary: PyOpenGL is the cross-platform Python binding to OpenGL and related APIs, built on ctypes with an optional compiled dispatch layer.
 primary_category: "application-engineering"
 subcategory: "game-development"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://mcfletch.github.io/pyopengl/documentation/index.html). Official docs: ''PyOpenGL is the cross-platform Python binding to OpenGL and related APIs. The binding is built on ctypes, wit…'
+    source_url: https://mcfletch.github.io/pyopengl/documentation/index.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

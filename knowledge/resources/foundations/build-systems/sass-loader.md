@@ -5,7 +5,7 @@ record_revision: 2
 kind: "runtime_toolchain"
 name: "sass-loader"
 aliases: []
-summary: "Sass loader for webpack."
+summary: sass-loader loads a Sass/SCSS file and compiles it to CSS for webpack.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/sass-loader). npm time: major 0 last published 2015-04-03; major 4 first published 2016-06-27; zero publishes since || npm time: major 1 last pub…'
     source_url: https://registry.npmjs.org/sass-loader
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/sass-loader). README: ''Loads a Sass/SCSS file and compiles it to CSS.'' (under the sass-loader heading).'
+    source_url: https://github.com/webpack/sass-loader
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

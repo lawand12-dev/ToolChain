@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "run-applescript"
 aliases: []
-summary: "Run AppleScript and get the result."
+summary: run-applescript lets you run AppleScript and get the result, with runAppleScript returning a Promise with the script result.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/run-applescript). npm time: major 1 last published 2014-08-18; major 2 first published 2015-10-05; zero publishes since || npm time: major 2 last…'
     source_url: https://registry.npmjs.org/run-applescript
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/run-applescript). README (repository page excerpt): ''Run AppleScript and get the result'' and ''runAppleScript(script, options?) Returns a Promise with the sc…'
+    source_url: https://github.com/sindresorhus/run-applescript
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

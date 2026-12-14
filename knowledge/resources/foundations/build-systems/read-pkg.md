@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "read-pkg"
 aliases: []
-summary: "Read a package.json file."
+summary: read-pkg reads a package.json file, returning a promise with the parsed JSON from readPackage and the parsed JSON from readPackageSync.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/read-pkg). npm time: major 1 last published 2015-09-05; major 2 first published 2016-09-28; zero publishes since || npm time: major 2 last publis…'
     source_url: https://registry.npmjs.org/read-pkg
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/read-pkg). README (repository page excerpt): ''Read a package.json file'' and ''readPackage(options?) Returns a Promise with the parsed JSON.'' ''readPackageSync…'
+    source_url: https://github.com/sindresorhus/read-pkg
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

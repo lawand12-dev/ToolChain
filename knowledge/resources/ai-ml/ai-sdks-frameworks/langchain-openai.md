@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@langchain/openai"
 aliases: []
-summary: "OpenAI integrations for LangChain.js."
+summary: The @langchain/openai package contains the LangChain.js integrations for OpenAI through their SDK, including the ChatOpenAI class for OpenAI models.
 primary_category: "ai-ml"
 subcategory: "ai-sdks-frameworks"
 tags: ["open-source"]
@@ -68,6 +68,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/langchain-ai/langchainjs). README at libs/providers/langchain-openai/README.md: ''This package contains the LangChain.js integrations for OpenAI through their SDK.'' and ''…'
+    source_url: https://github.com/langchain-ai/langchainjs
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

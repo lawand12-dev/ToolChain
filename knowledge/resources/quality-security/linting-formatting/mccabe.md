@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "mccabe"
 aliases: []
-summary: "McCabe checker, plugin for flake8."
+summary: mccabe is a script to check McCabe complexity and provides a plugin for flake8, the Python code checker.
 primary_category: "quality-security"
 subcategory: "linting-formatting"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
     observed_at: "2026-12-14"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pycqa/mccabe). README for pycqa/mccabe describes “McCabe checker, plugin for flake8.”; install tokens seen: pip.'
+    source_url: https://github.com/pycqa/mccabe
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pycqa/mccabe). README.rst: ''McCabe complexity checker'' ''Ned''s script to check McCabe complexity. This module provides a plugin for flake8, the Python code checker.'''
     source_url: https://github.com/pycqa/mccabe
     source_tier: tier1_official_primary
     version_scope: null

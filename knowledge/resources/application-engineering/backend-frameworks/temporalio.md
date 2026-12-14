@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "temporalio"
 aliases: []
-summary: "Temporal.io Python SDK."
+summary: The Temporal Python SDK helps develop Temporal applications by building Workflows, Activities, and Workers, connecting to Temporal Services, and setting up a testing suite.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -97,6 +97,12 @@ evidence:
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/temporalio/sdk-python). README for temporalio/sdk-python describes “Temporal.io Python SDK.”; model/capabilities taken from README feature descriptions and install…'
     source_url: https://github.com/temporalio/sdk-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://docs.temporal.io/docs/python). Official Temporal Python docs metadata: ''Explore Temporal Python SDK feature guides to master developing Temporal Applications. Build Workflows, Acti…'
+    source_url: https://docs.temporal.io/docs/python
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

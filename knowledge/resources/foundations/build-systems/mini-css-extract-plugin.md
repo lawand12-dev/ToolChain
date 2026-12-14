@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "mini-css-extract-plugin"
 aliases: []
-summary: "extracts CSS into separate files."
+summary: mini-css-extract-plugin extracts CSS into separate files, creating a CSS file for each JS file that contains CSS.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/webpack/mini-css-extract-plugin). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/webpack/mini-css-extract-plugin
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/mini-css-extract-plugin). README: ''This plugin extracts CSS into separate files. It creates a CSS file for each JS file that contains CSS.'''
+    source_url: https://github.com/webpack/mini-css-extract-plugin
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

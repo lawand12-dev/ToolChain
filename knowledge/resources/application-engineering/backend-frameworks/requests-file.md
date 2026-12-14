@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "requests-file"
 aliases: []
-summary: "File transport adapter for Requests."
+summary: Requests-File is a transport adapter for use with the Requests Python library to allow local filesystem access via file:// URLs.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/requests-file/json). pypi releases: major 1 last published 2020-04-25; major 2 first published 2024-01-29; zero publishes since'
     source_url: https://pypi.org/pypi/requests-file/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://codeberg.org/dashea/requests-file). Official Codeberg page: ''Requests-File is a transport adapter for use with the Requests Python library to allow local filesystem access via file…'
+    source_url: https://codeberg.org/dashea/requests-file
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

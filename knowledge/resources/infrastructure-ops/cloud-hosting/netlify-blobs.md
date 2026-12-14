@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@netlify/blobs"
 aliases: []
-summary: "TypeScript client for Netlify Blobs."
+summary: '@netlify/blobs is the TypeScript client for Netlify Blobs, one of the packages in the Netlify Primitives monorepo.'
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40netlify%2Fblobs). npm time: major 0 last published 2023-06-27; major 8 first published 2024-07-04; zero publishes since || npm time: major 1 l…'
     source_url: https://registry.npmjs.org/%40netlify%2Fblobs
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/netlify/primitives). README Packages table: ''@netlify/blobs | TypeScript client for Netlify Blobs''; root README: ''Implementation of different Netlify platform primitives.'''
+    source_url: https://github.com/netlify/primitives
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

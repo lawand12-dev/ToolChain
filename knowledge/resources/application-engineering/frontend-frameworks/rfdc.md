@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "rfdc"
 aliases: []
-summary: "Really Fast Deep Clone."
+summary: rfdc provides really fast deep cloning of JavaScript objects, via a clone(obj) function returned by require('rfdc').
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/davidmarkclements/rfdc). Repository page metadata: ''Really Fast Deep Clone.'' README API: "require(''rfdc'')(opts) => clone(obj) => obj2".'
+    source_url: https://github.com/davidmarkclements/rfdc
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

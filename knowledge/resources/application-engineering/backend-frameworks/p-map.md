@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "p-map"
 aliases: []
-summary: "Map over promises concurrently."
+summary: p-map maps over promises concurrently, useful when you need to run promise-returning and async functions multiple times with different inputs concurrently.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/p-map). npm time: major 1 last published 2017-09-12; major 2 first published 2018-09-17; zero publishes since || npm time: major 2 last published…'
     source_url: https://registry.npmjs.org/p-map
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/p-map). README (repository page excerpt): ''Map over promises concurrently'' and ''Useful when you need to run promise-returning & async functions multiple tim…'
+    source_url: https://github.com/sindresorhus/p-map
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

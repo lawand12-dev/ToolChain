@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "srvx"
 aliases: []
-summary: "Universal Server (srvx package)."
+summary: srvx is a universal server based on web standards that works with Node.js, Deno and Bun.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://srvx.h3.dev). Official site: ''Universal Server'' ''Based on web standards. Works with Node.js, Deno and Bun.'''
+    source_url: https://srvx.h3.dev
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

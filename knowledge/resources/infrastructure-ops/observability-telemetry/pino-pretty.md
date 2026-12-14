@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pino-pretty"
 aliases: []
-summary: "Prettifier for Pino log lines."
+summary: pino-pretty is a basic prettifier for Pino log lines, an ndjson formatter for development that applies extra formatting considering log level and timestamp.
 primary_category: "infrastructure-ops"
 subcategory: "observability-telemetry"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pino-pretty). npm time: major 1 last published 2018-04-07; major 4 first published 2020-04-01; zero publishes since || npm time: major 2 last pub…'
     source_url: https://registry.npmjs.org/pino-pretty
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pinojs/pino-pretty). README (repository page excerpt): ''Basic prettifier for Pino log lines.'' and ''This module provides a basic ndjson formatter to be used in developmen…'
+    source_url: https://github.com/pinojs/pino-pretty
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

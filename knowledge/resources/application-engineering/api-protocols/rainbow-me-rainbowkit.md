@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@rainbow-me/rainbowkit"
 aliases: []
-summary: "The best way to connect a wallet."
+summary: RainbowKit is a React library that makes it easy to add wallet connection to your dapp, with out-of-the-box wallet management.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -62,6 +62,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/rainbow-me/rainbowkit). README: ''RainbowKit is a React library that makes it easy to add wallet connection to your dapp.'' and ''Out-of-the-box wallet management''.'
+    source_url: https://github.com/rainbow-me/rainbowkit
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

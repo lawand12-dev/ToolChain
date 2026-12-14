@@ -1,0 +1,22 @@
+[
+  {
+    "record_id": "tech:antlr4-python3-runtime",
+    "reason": "Record has no official_site, documentation, or repository link available to fetch (links null in catalog pool entry); no fetched page to ground a summary in this session."
+  },
+  {
+    "record_id": "tech:octokit-rest",
+    "reason": "Catalog repository https://github.com/octokit/rest returned 404 from GitHub in this session: 'GET https://api.github.com/repos/octokit/rest: 404 Not Found'; record has no official_site and its README could not be fetched."
+  },
+  {
+    "record_id": "tech:poetry-core",
+    "reason": "Fetched root README of https://github.com/python-poetry/poetry describes the Poetry application ('Python packaging and dependency management made easy'), not the poetry-core PEP 517 backend package, and path src/poetry/core does not exist in that repository in this session; no package-specific description fetched."
+  },
+  {
+    "record_id": "tech:spdx-correct",
+    "reason": "Catalog repository https://github.com/jslicense/spdx-correct returned 404 from GitHub in this session: 'GET https://api.github.com/repos/jslicense/spdx-correct: 404 Not Found'; record has no official_site and its README could not be fetched."
+  },
+  {
+    "record_id": "tech:spdx-expression-parse",
+    "reason": "Catalog repository https://github.com/jslicense/spdx-expression-parse returned 404 from GitHub in this session: 'GET https://api.github.com/repos/jslicense/spdx-expression-parse: 404 Not Found'; record has no official_site and its README could not be fetched."
+  }
+]

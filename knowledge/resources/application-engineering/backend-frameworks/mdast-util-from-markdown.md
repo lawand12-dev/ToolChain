@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "mdast-util-from-markdown"
 aliases: []
-summary: "mdast utility to parse markdown."
+summary: mdast-util-from-markdown is a utility that takes markdown input and turns it into an mdast syntax tree.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mdast-util-from-markdown). npm time: major 0 last published 2021-02-03; major 2 first published 2023-07-09; zero publishes since'
     source_url: https://registry.npmjs.org/mdast-util-from-markdown
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/syntax-tree/mdast-util-from-markdown). README (repository page excerpt): ''This package is a utility that takes markdown input and turns it into an mdast syntax tree.'''
+    source_url: https://github.com/syntax-tree/mdast-util-from-markdown
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

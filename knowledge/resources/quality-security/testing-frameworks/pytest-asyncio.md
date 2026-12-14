@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pytest-asyncio"
 aliases: []
-summary: "Pytest support for asyncio."
+summary: pytest-asyncio is a pytest plugin that facilitates testing of code that uses the asyncio library, providing support for coroutines as test functions.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -67,6 +67,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-asyncio). README for pytest-dev/pytest-asyncio describes “Pytest support for asyncio.”; install tokens seen: pip.'
     source_url: https://github.com/pytest-dev/pytest-asyncio
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pytest-asyncio.readthedocs.io). Official docs: ''pytest-asyncio is a pytest plugin. It facilitates testing of code that uses the asyncio library.'' and ''pytest-asyncio provides suppo…'
+    source_url: https://pytest-asyncio.readthedocs.io
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

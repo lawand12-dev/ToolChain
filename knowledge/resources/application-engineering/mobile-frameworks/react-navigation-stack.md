@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "React Navigation Stack"
 aliases: []
-summary: "Stack navigator for React Navigation."
+summary: The React Navigation Stack Navigator provides a way for your app to transition between screens where each new screen is placed on top of a stack.
 primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["open-source"]
@@ -111,6 +111,12 @@ evidence:
   - id: ev-010
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Stack navigator for React Navigation.”; model/capabilities taken from R…'
     source_url: https://github.com/react-navigation/react-navigation
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://reactnavigation.org/docs/stack-navigator/). Official docs: ''Stack Navigator provides a way for your app to transition between screens where each new screen is placed on top of a st…'
+    source_url: https://reactnavigation.org/docs/stack-navigator/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

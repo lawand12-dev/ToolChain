@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tabulate"
 aliases: []
-summary: "Pretty-print tabular data."
+summary: python-tabulate pretty-prints tabular data in Python, as a library and a command-line utility, for printing small tables with just one function call.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/astanin/python-tabulate). README.rst: ''Pretty-print tabular data in Python, a library and a command-line utility.'' and ''printing small tables without hassle: just one fu…'
+    source_url: https://github.com/astanin/python-tabulate
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "framework"
 name: "React Navigation Drawer"
 aliases: []
-summary: "Drawer navigator for React Navigation."
+summary: The React Navigation Drawer Navigator renders a navigation drawer on the side of the screen which can be opened and closed via gestures.
 primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["open-source"]
@@ -121,6 +121,12 @@ evidence:
   - id: ev-011
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Drawer navigator for React Navigation.”; model/capabilities taken from…'
     source_url: https://github.com/react-navigation/react-navigation
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://reactnavigation.org/docs/drawer-navigator/). Official docs: ''Drawer Navigator renders a navigation drawer on the side of the screen which can be opened and closed via gestures.'''
+    source_url: https://reactnavigation.org/docs/drawer-navigator/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

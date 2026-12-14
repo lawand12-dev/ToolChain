@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "prosemirror-state"
 aliases: []
-summary: "ProseMirror editor state."
+summary: prosemirror-state is a core ProseMirror module that implements the editor state, which tracks the current document and selection and managed plugins.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -73,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/ProseMirror/prosemirror-state). GitHub repo archived (archived_at absent)'
     source_url: https://github.com/ProseMirror/prosemirror-state
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/prosemirror/prosemirror-state). README: ''This module implements the editor state, which tracks the current document and selection, and managed plugins.'''
+    source_url: https://github.com/prosemirror/prosemirror-state
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "python-socketio"
 aliases: []
-summary: "Socket.IO server and client for Python."
+summary: python-socketio implements Socket.IO clients and servers that can run standalone or integrated with a variety of Python web frameworks.
 primary_category: "application-engineering"
 subcategory: "realtime-communication"
 tags: ["open-source"]
@@ -89,6 +89,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-socketio/json). pypi releases: major 0 last published 2016-01-16; major 2 first published 2018-06-28; zero publishes since || pypi releases: ma…'
     source_url: https://pypi.org/pypi/python-socketio/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://python-socketio.readthedocs.io/). Official docs: ''This projects implements Socket.IO clients and servers that can run standalone or integrated with a variety of Python web framewor…'
+    source_url: https://python-socketio.readthedocs.io/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

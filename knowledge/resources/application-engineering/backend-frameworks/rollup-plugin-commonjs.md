@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@rollup/plugin-commonjs"
 aliases: []
-summary: "Convert CommonJS modules to ES2015."
+summary: '@rollup/plugin-commonjs is a Rollup plugin to convert CommonJS modules to ES6, so they can be included in a Rollup bundle.'
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -85,6 +85,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40rollup%2Fplugin-commonjs). npm time: major 11 last published 2020-04-12; major 19 first published 2021-05-07; zero publishes since || npm time…'
     source_url: https://registry.npmjs.org/%40rollup%2Fplugin-commonjs
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/rollup/plugins). README at packages/commonjs/README.md: ''A Rollup plugin to convert CommonJS modules to ES6, so they can be included in a Rollup bundle''.'
+    source_url: https://github.com/rollup/plugins
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "markdown-it-py"
 aliases: []
-summary: "Python port of markdown-it."
+summary: markdown-it-py is a Python port of the well-used markdown-it and some of its associated plugins.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -179,6 +179,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/markdown-it-py/json). pypi releases: major 0 last published 2021-02-06; major 3 first published 2023-06-03; zero publishes since || pypi releases: maj…'
     source_url: https://pypi.org/pypi/markdown-it-py/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-019
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://markdown-it-py.readthedocs.io). Official docs: ''This is a Python port of the well used markdown-it, and some of its associated plugins.'''
+    source_url: https://markdown-it-py.readthedocs.io
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

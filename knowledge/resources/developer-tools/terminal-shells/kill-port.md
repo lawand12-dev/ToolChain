@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "kill-port"
 aliases: []
-summary: "Kill process running on given port."
+summary: kill-port kills the process running on a given port, via a JavaScript API and CLI.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -50,6 +50,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-004
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/tiaanduplessis/kill-port). README for tiaanduplessis/kill-port describes “Kill process running on given port.” (heading: Table of Contents); install tokens seen: n…'
+    source_url: https://github.com/tiaanduplessis/kill-port
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/tiaanduplessis/kill-port). README: ''Kill process running on given port'' (tagline under the kill-port heading).'
     source_url: https://github.com/tiaanduplessis/kill-port
     source_tier: tier1_official_primary
     version_scope: null

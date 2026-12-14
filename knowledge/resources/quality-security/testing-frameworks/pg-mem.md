@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "pg-mem"
 aliases: []
-summary: "A memory version of postgres."
+summary: pg-mem is an experimental in-memory emulation of a Postgres database, an in-memory Postgres DB instance for unit tests that works in Node or the browser.
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -76,6 +76,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/oguimbal/pg-mem). README for oguimbal/pg-mem describes “A memory version of postgres.” (heading: 📐 Usage); install tokens seen: npm.'
+    source_url: https://github.com/oguimbal/pg-mem
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/oguimbal/pg-mem). README (repository page excerpt): ''pg-mem is an experimental in-memory emulation of a postgres database.'' and ''It works both in Node or in the browser.…'
     source_url: https://github.com/oguimbal/pg-mem
     source_tier: tier1_official_primary
     version_scope: null

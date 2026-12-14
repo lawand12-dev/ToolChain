@@ -1,0 +1,1386 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-summary2 official_site (Context.dev web-scrape) and GitHub README (MCP get_file_contents) evidence",
+  "drafts": [
+    {
+      "record_id": "tech:kill-port",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tiaanduplessis/kill-port",
+      "fields": {
+        "summary": {
+          "before": "Kill process running on given port.",
+          "draft_after": "kill-port kills the process running on a given port, via a JavaScript API and CLI.",
+          "evidence_note": "README: 'Kill process running on given port' (tagline under the kill-port heading)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kubernetes-client-node",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/kubernetes-client/javascript",
+      "fields": {
+        "summary": {
+          "before": "NodeJS client for kubernetes.",
+          "draft_after": "The JavaScript client for Kubernetes is implemented in TypeScript for server-side use with Node, callable from either JavaScript or TypeScript.",
+          "evidence_note": "README: 'The Javascript clients for Kubernetes is implemented in typescript, but can be called from either Javascript or Typescript. The client is implemented for server-side use with Node.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:langchain-openai",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/langchain-ai/langchainjs",
+      "fields": {
+        "summary": {
+          "before": "OpenAI integrations for LangChain.js.",
+          "draft_after": "The @langchain/openai package contains the LangChain.js integrations for OpenAI through their SDK, including the ChatOpenAI class for OpenAI models.",
+          "evidence_note": "README at libs/providers/langchain-openai/README.md: 'This package contains the LangChain.js integrations for OpenAI through their SDK.' and 'This package contains the ChatOpenAI class, which is the recommended way to interface with the OpenAI series of models.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:lark",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/lark-parser/lark",
+      "fields": {
+        "summary": {
+          "before": "a modern parsing library.",
+          "draft_after": "Lark is a parsing toolkit for Python, built with a focus on ergonomics, performance and modularity, capable of parsing all context-free languages.",
+          "evidence_note": "README: 'Lark is a parsing toolkit for Python, built with a focus on ergonomics, performance and modularity. Lark can parse all context-free languages.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:less",
+      "observed_at": "2026-12-14",
+      "source_url": "https://lesscss.org",
+      "fields": {
+        "summary": {
+          "before": "Leaner CSS (less package).",
+          "draft_after": "Less, which stands for Leaner Style Sheets, is a backwards-compatible language extension for CSS, and Less.js is the JavaScript tool that converts Less styles to CSS styles.",
+          "evidence_note": "Official Less documentation (linked from the less README): 'Less (which stands for Leaner Style Sheets) is a backwards-compatible language extension for CSS. This is the official documentation for Less, the language and Less.js, the JavaScript tool that converts your Less styles to CSS styles.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:log-symbols",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/log-symbols",
+      "fields": {
+        "summary": {
+          "before": "Colored symbols for various log levels.",
+          "draft_after": "log-symbols provides colored symbols for various log levels.",
+          "evidence_note": "GitHub repository page (README heading): 'Colored symbols for various log levels.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:log4js",
+      "observed_at": "2026-12-14",
+      "source_url": "https://log4js-node.github.io/log4js-node/",
+      "fields": {
+        "summary": {
+          "before": "Port of Log4js to work with node.",
+          "draft_after": "log4js-node is a conversion of the log4js framework to work with Node.js, with appenders including colored console, file, SMTP and TCP.",
+          "evidence_note": "Official site: 'A port of log4js to node.js' and 'This is a conversion of the log4js framework to work with node.' Features list includes 'coloured console logging', 'file appender', 'SMTP appender', 'TCP appender'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:loguru",
+      "observed_at": "2026-12-14",
+      "source_url": "https://loguru.readthedocs.io/en/stable/index.html",
+      "fields": {
+        "summary": {
+          "before": "Python logging made (stupidly) simple.",
+          "draft_after": "Loguru is a library which aims to bring enjoyable logging in Python and to make Python logging less painful.",
+          "evidence_note": "Official docs: 'Loguru is a library which aims to bring enjoyable logging in Python.' and 'this library is intended to make Python logging less painful'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:lz4",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-lz4/python-lz4",
+      "fields": {
+        "summary": {
+          "before": "LZ4 Bindings for Python.",
+          "draft_after": "python-lz4 provides Python bindings for the LZ4 compression library, covering the frame format and block format specifications.",
+          "evidence_note": "README.rst: 'This package provides python bindings for the LZ4 compression library' and 'cover the frame format, and the block format specifications'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:madge",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pahen/madge",
+      "fields": {
+        "summary": {
+          "before": "Create graphs from module dependencies.",
+          "draft_after": "Madge is a developer tool for generating a visual graph of your module dependencies and finding circular dependencies.",
+          "evidence_note": "README: 'Madge is a developer tool for generating a visual graph of your module dependencies, finding circular dependencies, and giving you other useful info.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:magic-string",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Rich-Harris/magic-string",
+      "fields": {
+        "summary": {
+          "before": "Modify strings, generate sourcemaps.",
+          "draft_after": "magic-string is a small, fast utility for manipulating strings and generating sourcemaps, making light modifications to source code.",
+          "evidence_note": "README: 'Suppose you have some source code. You want to make some light modifications to it' and 'It's a small, fast utility for manipulating strings and generating sourcemaps.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:markdown-it-py",
+      "observed_at": "2026-12-14",
+      "source_url": "https://markdown-it-py.readthedocs.io",
+      "fields": {
+        "summary": {
+          "before": "Python port of markdown-it.",
+          "draft_after": "markdown-it-py is a Python port of the well-used markdown-it and some of its associated plugins.",
+          "evidence_note": "Official docs: 'This is a Python port of the well used markdown-it, and some of its associated plugins.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:markdownify",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/matthewwithanm/python-markdownify",
+      "fields": {
+        "summary": {
+          "before": "Convert HTML to markdown.",
+          "draft_after": "markdownify is a Python package that converts HTML to Markdown, for example via `from markdownify import markdownify as md`.",
+          "evidence_note": "README.rst Usage: 'Convert some HTML to Markdown:' with example 'from markdownify import markdownify as md'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mccabe",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pycqa/mccabe",
+      "fields": {
+        "summary": {
+          "before": "McCabe checker, plugin for flake8.",
+          "draft_after": "mccabe is a script to check McCabe complexity and provides a plugin for flake8, the Python code checker.",
+          "evidence_note": "README.rst: 'McCabe complexity checker' 'Ned's script to check McCabe complexity. This module provides a plugin for flake8, the Python code checker.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mcp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://py.sdk.modelcontextprotocol.io/",
+      "fields": {
+        "summary": {
+          "before": "Model Context Protocol SDK.",
+          "draft_after": "The MCP Python SDK is the official Python SDK for the Model Context Protocol.",
+          "evidence_note": "Official Python SDK site metadata: 'The official Python SDK for the Model Context Protocol'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:mdast-util-from-markdown",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/syntax-tree/mdast-util-from-markdown",
+      "fields": {
+        "summary": {
+          "before": "mdast utility to parse markdown.",
+          "draft_after": "mdast-util-from-markdown is a utility that takes markdown input and turns it into an mdast syntax tree.",
+          "evidence_note": "README (repository page excerpt): 'This package is a utility that takes markdown input and turns it into an mdast syntax tree.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:meow",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/meow",
+      "fields": {
+        "summary": {
+          "before": "CLI app helper (meow package).",
+          "draft_after": "meow is a CLI app helper that parses arguments, converts flags to camelCase, negates flags with the --no- prefix, and outputs version and help text.",
+          "evidence_note": "Repository page: 'CLI app helper.' README Features: 'Parses arguments', 'Converts flags to camelCase', 'Negates flags when using the --no- prefix', 'Outputs version when --version', 'Outputs description and supplied help text when --help'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:micromatch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/micromatch/micromatch",
+      "fields": {
+        "summary": {
+          "before": "Glob matching for javascript/node.js.",
+          "draft_after": "Micromatch is glob matching for javascript/node.js, a replacement and faster alternative to minimatch and multimatch.",
+          "evidence_note": "README: 'Glob matching for javascript/node.js. A replacement and faster alternative to minimatch and multimatch.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mini-css-extract-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/mini-css-extract-plugin",
+      "fields": {
+        "summary": {
+          "before": "extracts CSS into separate files.",
+          "draft_after": "mini-css-extract-plugin extracts CSS into separate files, creating a CSS file for each JS file that contains CSS.",
+          "evidence_note": "README: 'This plugin extracts CSS into separate files. It creates a CSS file for each JS file that contains CSS.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:minimist",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/minimistjs/minimist",
+      "fields": {
+        "summary": {
+          "before": "parse argument options.",
+          "draft_after": "minimist is a module to parse argument options, described as the guts of optimist's argument parser without the fanciful decoration.",
+          "evidence_note": "README: 'parse argument options' and 'This module is the guts of optimist's argument parser without all the fanciful decoration.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:mkdirp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/isaacs/node-mkdirp",
+      "fields": {
+        "summary": {
+          "before": "Recursively mkdir, like mkdir -p.",
+          "draft_after": "mkdirp recursively creates directories, like `mkdir -p`, but in Node.js.",
+          "evidence_note": "GitHub repository page metadata: 'Recursively mkdir, like `mkdir -p`, but in node.js'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:msgpack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://msgpack-python.readthedocs.io/",
+      "fields": {
+        "summary": {
+          "before": "MessagePack serializer.",
+          "draft_after": "msgpack for Python implements MessagePack, an efficient format for inter-language data exchange.",
+          "evidence_note": "Official msgpack-python docs: 'MessagePack is a efficient format for inter language data exchange.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:napi-rs-canvas",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Brooooooklyn/canvas",
+      "fields": {
+        "summary": {
+          "before": "Canvas for Node.js with skia backend.",
+          "draft_after": "@napi-rs/canvas is a Google Skia binding to Node.js via Node-API, with 0 system dependencies.",
+          "evidence_note": "README: 'Google Skia binding to Node.js via Node-API, 0 System dependencies!'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:netlify-blobs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/netlify/primitives",
+      "fields": {
+        "summary": {
+          "before": "TypeScript client for Netlify Blobs.",
+          "draft_after": "@netlify/blobs is the TypeScript client for Netlify Blobs, one of the packages in the Netlify Primitives monorepo.",
+          "evidence_note": "README Packages table: '@netlify/blobs | TypeScript client for Netlify Blobs'; root README: 'Implementation of different Netlify platform primitives.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:nextra",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/shuding/nextra",
+      "fields": {
+        "summary": {
+          "before": "Next.js and MDX based site generator.",
+          "draft_after": "Nextra is a simple, powerful and flexible site generation framework with everything you love from Next.js.",
+          "evidence_note": "README: 'Simple, powerful and flexible site generation framework with everything you love from Next.js.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:node-rs-bcrypt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/napi-rs/node-rs",
+      "fields": {
+        "summary": {
+          "before": "Rust bcrypt binding.",
+          "draft_after": "@node-rs/bcrypt is listed in the node-rs packages table as the fastest bcrypt implementation, binding Rust crates to Node.js via napi-rs.",
+          "evidence_note": "README: 'Make rust crates binding to Node.js use napi-rs' and Packages table row: '`@node-rs/bcrypt` | Fastest bcrypt implementation'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:nodeenv",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ekalinin/nodeenv",
+      "fields": {
+        "summary": {
+          "before": "Node.js virtual environment builder.",
+          "draft_after": "nodeenv is a tool to create isolated Node.js environments whose installation directories do not share libraries with other nodeenv environments.",
+          "evidence_note": "README.rst: 'nodeenv (node.js virtual environment) is a tool to create isolated node.js environments.' and 'doesn't share libraries with other node.js virtual environments'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:numba",
+      "observed_at": "2026-12-14",
+      "source_url": "https://numba.pydata.org",
+      "fields": {
+        "summary": {
+          "before": "compiling Python code using LLVM.",
+          "draft_after": "Numba is an open source JIT compiler that translates a subset of Python and NumPy code into fast machine code using LLVM at runtime.",
+          "evidence_note": "Official site metadata: 'Numba is an open source JIT compiler that translates a subset of Python and NumPy code into fast machine code.' and 'Numba translates Python functions to optimized machine code at runtime using the industry-standard LLVM compiler library.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ofetch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/unjs/ofetch",
+      "fields": {
+        "summary": {
+          "before": "A better fetch API (ofetch package).",
+          "draft_after": "ofetch is a better fetch API that works on Node, browser, and workers.",
+          "evidence_note": "README: 'A better fetch API. Works on node, browser, and workers.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:omegaconf",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hydra-ecosystem/omegaconf",
+      "fields": {
+        "summary": {
+          "before": "A flexible configuration library.",
+          "draft_after": "OmegaConf is a hierarchical configuration system supporting merging configurations from multiple sources providing a consistent API.",
+          "evidence_note": "README: 'OmegaConf is a hierarchical configuration system, with support for merging configurations from multiple sources (YAML config files, dataclasses/objects and CLI arguments) providing a consistent API regardless of how the configuration was created.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:opentelemetry-api",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/open-telemetry/opentelemetry-js",
+      "fields": {
+        "summary": {
+          "before": "Public API for OpenTelemetry.",
+          "draft_after": "The OpenTelemetry API for JavaScript package provides everything needed to interact with the OpenTelemetry API, including TypeScript interfaces, enums, and no-op implementations.",
+          "evidence_note": "README at api/README.md: 'This package provides everything needed to interact with the OpenTelemetry API, including all TypeScript interfaces, enums, and no-op implementations.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:oracledb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/oracle/python-oracledb",
+      "fields": {
+        "summary": {
+          "before": "Python interface to Oracle Database.",
+          "draft_after": "python-oracledb is an open-source Python extension module allowing Python programs to connect directly to Oracle Database with no extra libraries needed.",
+          "evidence_note": "README: 'The python-oracledb driver is the widely used, open-source Python extension module allowing Python programs to connect directly to Oracle Database with no extra libraries needed.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:p-map",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/p-map",
+      "fields": {
+        "summary": {
+          "before": "Map over promises concurrently.",
+          "draft_after": "p-map maps over promises concurrently, useful when you need to run promise-returning and async functions multiple times with different inputs concurrently.",
+          "evidence_note": "README (repository page excerpt): 'Map over promises concurrently' and 'Useful when you need to run promise-returning & async functions multiple times with different inputs concurrently.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:p-queue",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/p-queue",
+      "fields": {
+        "summary": {
+          "before": "Promise queue with concurrency control.",
+          "draft_after": "p-queue is a promise queue with concurrency control, with highlights including concurrency limits, priorities, rate limiting, timeouts and cancellation.",
+          "evidence_note": "README (repository page excerpt): 'Promise queue with concurrency control' and Highlights list 'Concurrency limit', 'Priorities', 'Rate limiting', 'Timeouts', 'Cancellation with AbortSignal'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:parse5",
+      "observed_at": "2026-12-14",
+      "source_url": "https://parse5.js.org",
+      "fields": {
+        "summary": {
+          "before": "HTML parser and serializer.",
+          "draft_after": "parse5 is an HTML parsing and serialization toolset for Node.js, compliant with the WHATWG HTML Living Standard, and describes itself as the fastest spec-compliant HTML parser for Node.",
+          "evidence_note": "Official site: 'HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.' and 'It's the fastest spec-compliant HTML parser for Node to date.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:parso",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/davidhalter/parso",
+      "fields": {
+        "summary": {
+          "before": "A Python Parser package.",
+          "draft_after": "Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions, and can list multiple syntax errors in a Python file.",
+          "evidence_note": "README (repository page excerpt): 'Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions (in multiple Python versions). Parso is also able to list multiple syntax errors in your python file.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:path-to-regexp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pillarjs/path-to-regexp",
+      "fields": {
+        "summary": {
+          "before": "Express style path to RegExp utility.",
+          "draft_after": "path-to-regexp turns a path string such as `/user/:name` into a regular expression.",
+          "evidence_note": "README (repository page excerpt): 'Turn a path string such as `/user/:name` into a regular expression.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pdfminer-six",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pdfminer/pdfminer.six",
+      "fields": {
+        "summary": {
+          "before": "PDF parser and analyzer.",
+          "draft_after": "pdfminer.six is a community-maintained fork of PDFMiner, a tool for extracting information from PDF documents that focuses on getting and analyzing text data.",
+          "evidence_note": "README.rst: 'Pdfminer.six is a community maintained fork of the original PDFMiner. It is a tool for extracting information from PDF documents. It focuses on getting and analyzing text data.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pg-mem",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/oguimbal/pg-mem",
+      "fields": {
+        "summary": {
+          "before": "A memory version of postgres.",
+          "draft_after": "pg-mem is an experimental in-memory emulation of a Postgres database, an in-memory Postgres DB instance for unit tests that works in Node or the browser.",
+          "evidence_note": "README (repository page excerpt): 'pg-mem is an experimental in-memory emulation of a postgres database.' and 'It works both in Node or in the browser.' About: 'An in memory postgres DB instance for your unit tests'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pg-promise",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/vitaly-t/pg-promise",
+      "fields": {
+        "summary": {
+          "before": "PostgreSQL interface for Node.js.",
+          "draft_after": "pg-promise is a PostgreSQL interface for Node.js built on node-postgres, adding automatic connections and transactions and a powerful query-formatting engine.",
+          "evidence_note": "README.rst: 'PostgreSQL interface for Node.js' and 'Built on top of node-postgres, this library adds the following: Automatic connections, Automatic transactions, Powerful query-formatting engine + query generation'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pg8000",
+      "observed_at": "2026-12-14",
+      "source_url": "https://codeberg.org/tlocke/pg8000",
+      "fields": {
+        "summary": {
+          "before": "PostgreSQL interface library.",
+          "draft_after": "pg8000 is a pure-Python PostgreSQL driver that complies with DB-API 2.0.",
+          "evidence_note": "Official Codeberg page: 'pg8000 is a pure-Python PostgreSQL driver that complies with DB-API 2.0.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pino-pretty",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pinojs/pino-pretty",
+      "fields": {
+        "summary": {
+          "before": "Prettifier for Pino log lines.",
+          "draft_after": "pino-pretty is a basic prettifier for Pino log lines, an ndjson formatter for development that applies extra formatting considering log level and timestamp.",
+          "evidence_note": "README (repository page excerpt): 'Basic prettifier for Pino log lines.' and 'This module provides a basic ndjson formatter to be used in development... it will apply extra formatting by considering things like the log level and timestamp.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pint",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hgrecco/pint",
+      "fields": {
+        "summary": {
+          "before": "Physical quantities module.",
+          "draft_after": "Pint is a Python package to define, operate and manipulate physical quantities, allowing arithmetic operations between them and conversions between units.",
+          "evidence_note": "README.rst: 'Pint is a Python package to define, operate and manipulate physical quantities: the product of a numerical value and a unit of measurement. It allows arithmetic operations between them and conversions from and to different units.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pkgroll",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/privatenumber/pkgroll",
+      "fields": {
+        "summary": {
+          "before": "Zero-config rollup bundler.",
+          "draft_after": "pkgroll is a JavaScript package bundler powered by Rollup that automatically builds your package from entry-points defined in package.json, with no config necessary.",
+          "evidence_note": "README: 'pkgroll is a JavaScript package bundler powered by Rollup that automatically builds your package from entry-points defined in package.json. No config necessary!'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:playwright-stealth",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Mattwmaster58/playwright_stealth",
+      "fields": {
+        "summary": {
+          "before": "Make your playwright instance stealthy.",
+          "draft_after": "playwright_stealth is a fork of a port of puppeteer-extra-plugin-stealth with improvements, added features and a cleaned-up API surface, described as a proof-of-concept starting point.",
+          "evidence_note": "README: 'Fork of AtuboDad's port of puppeteer-extra-plugin-stealth, with some improvements.' and 'Consider this a proof-of-concept starting point.' and 'added some features, and cleaned up the API surface'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:plumbum",
+      "observed_at": "2026-12-14",
+      "source_url": "https://plumbum.readthedocs.io/",
+      "fields": {
+        "summary": {
+          "before": "Plumbum: shell combinators library.",
+          "draft_after": "Plumbum is a small yet feature-rich library for shell script-like programs in Python, mimicking shell syntax with shell combinators while staying Pythonic and cross-platform.",
+          "evidence_note": "Official docs: 'Plumbum is a small yet feature-rich library for shell script-like programs in Python.' and 'attempts to mimic the shell syntax (shell combinators) where it makes sense, while keeping it all Pythonic and cross-platform'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss-import",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/postcss/postcss-import",
+      "fields": {
+        "summary": {
+          "before": "PostCSS plugin to import CSS files.",
+          "draft_after": "postcss-import is a PostCSS plugin to transform `@import` rules by inlining content from local files, node modules or web_modules.",
+          "evidence_note": "README: 'PostCSS plugin to transform `@import` rules by inlining content. This plugin can consume local files, node modules or web_modules.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss-load-config",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/postcss/postcss-load-config",
+      "fields": {
+        "summary": {
+          "before": "Autoload Config for PostCSS.",
+          "draft_after": "postcss-load-config autoloads PostCSS config, supporting config files such as package.json, .postcssrc and .postcssrc.js or postcss.config.js.",
+          "evidence_note": "Repository page metadata: 'Autoload Config for PostCSS.' README Usage lists config formats 'package.json', '.postcssrc', '.postcssrc.js or postcss.config.js'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:postcss-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/postcss-loader",
+      "fields": {
+        "summary": {
+          "before": "PostCSS loader for webpack.",
+          "draft_after": "postcss-loader is a loader for webpack to process CSS using PostCSS, requiring webpack v5 for the current version.",
+          "evidence_note": "README: 'A loader to process CSS using PostCSS.' and 'You need webpack v5 to use the latest version.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:prosemirror-model",
+      "observed_at": "2026-12-14",
+      "source_url": "https://code.haverbeke.berlin/prosemirror/prosemirror-model",
+      "fields": {
+        "summary": {
+          "before": "ProseMirror's document model.",
+          "draft_after": "prosemirror-model is a core ProseMirror module that implements ProseMirror's document model, along with the mechanisms needed to support schemas.",
+          "evidence_note": "README: 'This module implements ProseMirror's document model, along with the mechanisms needed to support schemas.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:prosemirror-state",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/prosemirror/prosemirror-state",
+      "fields": {
+        "summary": {
+          "before": "ProseMirror editor state.",
+          "draft_after": "prosemirror-state is a core ProseMirror module that implements the editor state, which tracks the current document and selection and managed plugins.",
+          "evidence_note": "README: 'This module implements the editor state, which tracks the current document and selection, and managed plugins.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:prosemirror-view",
+      "observed_at": "2026-12-14",
+      "source_url": "https://code.haverbeke.berlin/prosemirror/prosemirror-view",
+      "fields": {
+        "summary": {
+          "before": "ProseMirror's view component.",
+          "draft_after": "prosemirror-view is a core ProseMirror module that exports the editor view, which renders the current document in the browser and handles user events.",
+          "evidence_note": "README: 'This module exports the editor view, which renders the current document in the browser, and handles user events.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ptyprocess",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pexpect/ptyprocess",
+      "fields": {
+        "summary": {
+          "before": "Run a subprocess in a pseudo terminal.",
+          "draft_after": "ptyprocess lets you launch a subprocess in a pseudo terminal (pty) and interact with both the process and its pty, for cases where piping stdin and stdout is not enough.",
+          "evidence_note": "README.rst: 'Launch a subprocess in a pseudo terminal (pty), and interact with both the process and its pty.' and 'Sometimes, piping stdin and stdout is not enough.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pycodestyle",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pycodestyle.pycqa.org/",
+      "fields": {
+        "summary": {
+          "before": "Python style guide checker.",
+          "draft_after": "pycodestyle, formerly pep8, is a tool to check Python code against some of the style conventions in PEP 8.",
+          "evidence_note": "Official docs: 'Python style guide checker' and 'pycodestyle (formerly pep8) is a tool to check your Python code against some of the style conventions in PEP 8.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pydeck",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/visgl/deck.gl",
+      "fields": {
+        "summary": {
+          "before": "Widget for deck.gl maps.",
+          "draft_after": "pydeck is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupyter environment, for large-scale interactive data visualization in Python.",
+          "evidence_note": "README at bindings/pydeck/README.md: 'The pydeck library is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupyter environment.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pydeseq2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pydeseq2.readthedocs.io/",
+      "fields": {
+        "summary": {
+          "before": "A python implementation of DESeq2.",
+          "draft_after": "PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written in R, working on AnnData objects.",
+          "evidence_note": "Official docs: 'PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written in R. It works on AnnData objects'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyfiglet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pwaller/pyfiglet",
+      "fields": {
+        "summary": {
+          "before": "Pure-python FIGlet implementation.",
+          "draft_after": "pyfiglet is a full port of FIGlet into pure Python that takes ASCII text and renders it in ASCII art fonts.",
+          "evidence_note": "README: 'pyfiglet is a full port of FIGlet into pure python. It takes ASCII text and renders it in ASCII art fonts'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pygame-ce",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pyga.me/",
+      "fields": {
+        "summary": {
+          "before": "Python Game Development.",
+          "draft_after": "pygame - Community Edition is a free open-source Python library for multimedia applications (like games), built on top of the SDL library.",
+          "evidence_note": "Official pygame-ce site: 'pygame - Community Edition is a free open-source Python library for multimedia applications (like games). Built on top of the excellent SDL library.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyinstrument",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/joerick/pyinstrument",
+      "fields": {
+        "summary": {
+          "before": "Call stack profiler for Python.",
+          "draft_after": "Pyinstrument is a Python profiler, a tool to help you optimize your code and make it faster by finding the slowest part of your program.",
+          "evidence_note": "README.rst: 'Pyinstrument is a Python profiler. A profiler is a tool to help you optimize your code - make it faster.' and 'Pyinstrument helps you find it (the slowest part of your program).'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pymysql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/PyMySQL/PyMySQL",
+      "fields": {
+        "summary": {
+          "before": "Pure Python MySQL Driver.",
+          "draft_after": "PyMySQL is a pure-Python MySQL and MariaDB client library based on PEP 249.",
+          "evidence_note": "README: 'This package contains a pure-Python MySQL and MariaDB client library, based on PEP 249.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyopengl",
+      "observed_at": "2026-12-14",
+      "source_url": "https://mcfletch.github.io/pyopengl/documentation/index.html",
+      "fields": {
+        "summary": {
+          "before": "Standard OpenGL bindings for Python.",
+          "draft_after": "PyOpenGL is the cross-platform Python binding to OpenGL and related APIs, built on ctypes with an optional compiled dispatch layer.",
+          "evidence_note": "Official docs: 'PyOpenGL is the cross-platform Python binding to OpenGL and related APIs. The binding is built on ctypes, with an optional compiled dispatch layer beside it'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pypdfium2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pypdfium2-team/pypdfium2",
+      "fields": {
+        "summary": {
+          "before": "Python bindings to PDFium.",
+          "draft_after": "pypdfium2 is an ABI-level Python 3 binding to PDFium, a library for PDF rendering, inspection, manipulation and creation.",
+          "evidence_note": "README: 'pypdfium2 is an ABI-level Python 3 binding to PDFium, a powerful and liberal-licensed library for PDF rendering, inspection, manipulation and creation.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytelegrambotapi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pytba.readthedocs.org",
+      "fields": {
+        "summary": {
+          "before": "Python Telegram bot API.",
+          "draft_after": "pyTelegramBotAPI provides TeleBot, a synchronous and asynchronous implementation of the Telegram Bot API.",
+          "evidence_note": "Official docs: 'TeleBot is synchronous and asynchronous implementation of Telegram Bot API.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-asyncio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pytest-asyncio.readthedocs.io",
+      "fields": {
+        "summary": {
+          "before": "Pytest support for asyncio.",
+          "draft_after": "pytest-asyncio is a pytest plugin that facilitates testing of code that uses the asyncio library, providing support for coroutines as test functions.",
+          "evidence_note": "Official docs: 'pytest-asyncio is a pytest plugin. It facilitates testing of code that uses the asyncio library.' and 'pytest-asyncio provides support for coroutines as test functions.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-cov",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pytest-dev/pytest-cov",
+      "fields": {
+        "summary": {
+          "before": "Pytest plugin for measuring coverage.",
+          "draft_after": "pytest-cov provides coverage functionality as a pytest plugin, with extras over `coverage run` such as automatic erasing and combination of .coverage files.",
+          "evidence_note": "README.rst: 'This plugin provides coverage functionality as a pytest plugin. Compared to just using coverage run this plugin does some extras: Automatic erasing and combination of .coverage files and default reporting.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pytest-timeout",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pytest-dev/pytest-timeout",
+      "fields": {
+        "summary": {
+          "before": "pytest plugin to abort hanging tests.",
+          "draft_after": "pytest-timeout times each test and terminates it when it takes too long, showing a stack dump of all threads running at the time.",
+          "evidence_note": "README (repository page excerpt): 'This plugin will time each test and terminate it when it takes too long.' and 'when aborting it will show a stack dump of all thread running at the time'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-socketio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://python-socketio.readthedocs.io/",
+      "fields": {
+        "summary": {
+          "before": "Socket.IO server and client for Python.",
+          "draft_after": "python-socketio implements Socket.IO clients and servers that can run standalone or integrated with a variety of Python web frameworks.",
+          "evidence_note": "Official docs: 'This projects implements Socket.IO clients and servers that can run standalone or integrated with a variety of Python web frameworks.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyzmq",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pyzmq.readthedocs.org",
+      "fields": {
+        "summary": {
+          "before": "Python bindings for 0MQ.",
+          "draft_after": "PyZMQ is the Python bindings for ØMQ, with documentation containing notes on developing PyZMQ and an overview of the ØMQ API in Python.",
+          "evidence_note": "Official docs: 'PyZMQ is the Python bindings for ØMQ.' and 'This documentation currently contains notes on some important aspects of developing PyZMQ and an overview of what the ØMQ API looks like in Python.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:qrcode",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/lincolnloop/python-qrcode",
+      "fields": {
+        "summary": {
+          "before": "QR Code image generator.",
+          "draft_after": "qrcode is a pure Python QR Code generator: a standard install uses pypng to generate PNG files and can also render QR codes directly to the console.",
+          "evidence_note": "README.rst: 'Pure python QR Code generator' 'Generate QR codes. A standard install uses pypng to generate PNG files and can also render QR codes directly to the console.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rainbow-me-rainbowkit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/rainbow-me/rainbowkit",
+      "fields": {
+        "summary": {
+          "before": "The best way to connect a wallet.",
+          "draft_after": "RainbowKit is a React library that makes it easy to add wallet connection to your dapp, with out-of-the-box wallet management.",
+          "evidence_note": "README: 'RainbowKit is a React library that makes it easy to add wallet connection to your dapp.' and 'Out-of-the-box wallet management'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rapidfuzz",
+      "observed_at": "2026-12-14",
+      "source_url": "https://rapidfuzz.github.io/RapidFuzz/",
+      "fields": {
+        "summary": {
+          "before": "rapid fuzzy string matching.",
+          "draft_after": "RapidFuzz is a Python library for comparing strings and finding the closest matches in large collections, with a C++ core using algorithmic optimizations and SIMD.",
+          "evidence_note": "Official site: 'RapidFuzz is a Python library for comparing strings and finding the closest matches in large collections.' and 'A C++ core with algorithmic optimizations and SIMD.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:razorpay",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/razorpay/razorpay-node",
+      "fields": {
+        "summary": {
+          "before": "Official Node SDK for Razorpay API.",
+          "draft_after": "The Razorpay Node SDK is the official Node.js library for the Razorpay API.",
+          "evidence_note": "README: 'Razorpay Node SDK' 'Official nodejs library for Razorpay API.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-drawer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://reactnavigation.org/docs/drawer-navigator/",
+      "fields": {
+        "summary": {
+          "before": "Drawer navigator for React Navigation.",
+          "draft_after": "The React Navigation Drawer Navigator renders a navigation drawer on the side of the screen which can be opened and closed via gestures.",
+          "evidence_note": "Official docs: 'Drawer Navigator renders a navigation drawer on the side of the screen which can be opened and closed via gestures.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-navigation-stack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://reactnavigation.org/docs/stack-navigator/",
+      "fields": {
+        "summary": {
+          "before": "Stack navigator for React Navigation.",
+          "draft_after": "The React Navigation Stack Navigator provides a way for your app to transition between screens where each new screen is placed on top of a stack.",
+          "evidence_note": "Official docs: 'Stack Navigator provides a way for your app to transition between screens where each new screen is placed on top of a stack.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-qr-code",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/rosskhanas/react-qr-code",
+      "fields": {
+        "summary": {
+          "before": "React QR code SVG component.",
+          "draft_after": "react-qr-code is a QR code component for React that also works with React Native using React Native SVG.",
+          "evidence_note": "README: 'A component for React. This library works with React and React Native (using React Native SVG).'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:react-redux",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/reduxjs/react-redux",
+      "fields": {
+        "summary": {
+          "before": "Official React bindings for Redux.",
+          "draft_after": "React Redux provides the official React bindings for Redux, described as performant and flexible.",
+          "evidence_note": "README: 'Official React bindings for Redux. Performant and flexible.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:read-pkg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/read-pkg",
+      "fields": {
+        "summary": {
+          "before": "Read a package.json file.",
+          "draft_after": "read-pkg reads a package.json file, returning a promise with the parsed JSON from readPackage and the parsed JSON from readPackageSync.",
+          "evidence_note": "README (repository page excerpt): 'Read a package.json file' and 'readPackage(options?) Returns a Promise with the parsed JSON.' 'readPackageSync(options?) Returns the parsed JSON.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:redshift-connector",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/aws/amazon-redshift-python-driver",
+      "fields": {
+        "summary": {
+          "before": "Redshift interface library.",
+          "draft_after": "redshift_connector is the Amazon Redshift connector for Python, a pure Python connector implementing the Python Database API Specification 2.0 with IAM and IdP authentication support.",
+          "evidence_note": "README.rst: 'redshift_connector is the Amazon Redshift connector for Python.' and 'This pure Python connector implements Python Database API Specification 2.0.' Supported features include 'IAM authentication' and 'Identity provider (IdP) authentication'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:redux-thunk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/reduxjs/redux-thunk",
+      "fields": {
+        "summary": {
+          "before": "Thunk middleware for Redux.",
+          "draft_after": "Redux Thunk is thunk middleware for Redux, allowing writing functions with logic inside that can interact with a Redux store's dispatch and getState methods.",
+          "evidence_note": "README: 'Thunk middleware for Redux. It allows writing functions with logic inside that can interact with a Redux store's dispatch and getState methods.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:reportlab",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.reportlab.com/",
+      "fields": {
+        "summary": {
+          "before": "The Reportlab Toolkit.",
+          "draft_after": "ReportLab is a PDF toolkit for generating PDF documents, with ReportLab describing its solutions to generate rich, attractive and fully bespoke PDF documents at incredible speeds.",
+          "evidence_note": "Official site metadata: 'We build solutions to generate rich, attractive and fully bespoke PDF documents at incredible speeds.' and site text 'marries the ReportLab PDF toolkit to a robust platfom'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:requests-aws4auth",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tedder/requests-aws4auth",
+      "fields": {
+        "summary": {
+          "before": "AWS4 authentication for Requests.",
+          "draft_after": "requests-aws4auth provides Amazon Web Services version 4 authentication for the Python Requests library, for all AWS services that support AWS auth v4.",
+          "evidence_note": "README.rst: 'Amazon Web Services version 4 authentication for the Python Requests library.' and 'Requests authentication for all AWS services that support AWS auth v4'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:requests-file",
+      "observed_at": "2026-12-14",
+      "source_url": "https://codeberg.org/dashea/requests-file",
+      "fields": {
+        "summary": {
+          "before": "File transport adapter for Requests.",
+          "draft_after": "Requests-File is a transport adapter for use with the Requests Python library to allow local filesystem access via file:// URLs.",
+          "evidence_note": "Official Codeberg page: 'Requests-File is a transport adapter for use with the Requests Python library to allow local filesystem access via file:// URLs.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:rfc3339-validator",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/naimetti/rfc3339-validator",
+      "fields": {
+        "summary": {
+          "before": "A pure python RFC3339 validator.",
+          "draft_after": "rfc3339-validator is a pure Python RFC3339 validator library.",
+          "evidence_note": "README: 'A pure python RFC3339 validator' (under the rfc3339-validator heading)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rfdc",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/davidmarkclements/rfdc",
+      "fields": {
+        "summary": {
+          "before": "Really Fast Deep Clone.",
+          "draft_after": "rfdc provides really fast deep cloning of JavaScript objects, via a clone(obj) function returned by require('rfdc').",
+          "evidence_note": "Repository page metadata: 'Really Fast Deep Clone.' README API: \"require('rfdc')(opts) => clone(obj) => obj2\"."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rollup-plugin-commonjs",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/rollup/plugins",
+      "fields": {
+        "summary": {
+          "before": "Convert CommonJS modules to ES2015.",
+          "draft_after": "@rollup/plugin-commonjs is a Rollup plugin to convert CommonJS modules to ES6, so they can be included in a Rollup bundle.",
+          "evidence_note": "README at packages/commonjs/README.md: 'A Rollup plugin to convert CommonJS modules to ES6, so they can be included in a Rollup bundle'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rsa",
+      "observed_at": "2026-12-14",
+      "source_url": "https://stuvel.eu/rsa",
+      "fields": {
+        "summary": {
+          "before": "Pure-Python RSA implementation.",
+          "draft_after": "Python-RSA is a pure-Python RSA implementation supporting encryption and decryption, signing and verifying signatures, and key generation according to PKCS#1 version 1.5.",
+          "evidence_note": "Official site: 'Python-RSA is a pure-Python RSA implementation. It supports encryption and decryption, signing and verifying signatures, and key generation according to PKCS#1 version 1.5.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:run-applescript",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/run-applescript",
+      "fields": {
+        "summary": {
+          "before": "Run AppleScript and get the result.",
+          "draft_after": "run-applescript lets you run AppleScript and get the result, with runAppleScript returning a Promise with the script result.",
+          "evidence_note": "README (repository page excerpt): 'Run AppleScript and get the result' and 'runAppleScript(script, options?) Returns a Promise with the script result.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sass-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/sass-loader",
+      "fields": {
+        "summary": {
+          "before": "Sass loader for webpack.",
+          "draft_after": "sass-loader loads a Sass/SCSS file and compiles it to CSS for webpack.",
+          "evidence_note": "README: 'Loads a Sass/SCSS file and compiles it to CSS.' (under the sass-loader heading)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:scanpy",
+      "observed_at": "2026-12-14",
+      "source_url": "https://scanpy.scverse.org/",
+      "fields": {
+        "summary": {
+          "before": "Single-Cell Analysis in Python.",
+          "draft_after": "Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata, including preprocessing, visualization, clustering, trajectory inference and differential expression testing.",
+          "evidence_note": "Official site: 'Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata. It includes preprocessing, visualization, clustering, trajectory inference and differential expression testing.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:schema",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/keleshev/schema",
+      "fields": {
+        "summary": {
+          "before": "Simple data validation library.",
+          "draft_after": "schema is a library for validating Python data structures, such as those obtained from config-files, forms, external services or command-line parsing.",
+          "evidence_note": "README.rst: 'schema is a library for validating Python data structures, such as those obtained from config-files, forms, external services or command-line parsing, converted from JSON/YAML (or something else) to Python data-types.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:schema-utils",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/schema-utils",
+      "fields": {
+        "summary": {
+          "before": "webpack Validation Utils.",
+          "draft_after": "schema-utils is a package for validating options in loaders and plugins for webpack.",
+          "evidence_note": "README: 'Package for validate options in loaders and plugins.' (under the schema-utils heading)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:sentry-browser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/getsentry/sentry-javascript",
+      "fields": {
+        "summary": {
+          "before": "Official Sentry SDK for browsers.",
+          "draft_after": "The @sentry/browser package is the official Sentry SDK for monitoring JavaScript applications in the browser.",
+          "evidence_note": "README at packages/browser/README.md: 'The official Sentry SDK for monitoring JavaScript applications in the browser.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sentry-react",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/getsentry/sentry-javascript",
+      "fields": {
+        "summary": {
+          "before": "Official Sentry SDK for React.js.",
+          "draft_after": "@sentry/react is the official Sentry SDK for monitoring React applications, with React-specific features documented.",
+          "evidence_note": "README at packages/react/README.md: '# Official Sentry SDK for ReactJS' 'The official Sentry SDK for monitoring React applications.' Documentation list includes 'React-specific features'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:set-cookie-parser",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/nfriedly/set-cookie-parser",
+      "fields": {
+        "summary": {
+          "before": "Parses set-cookie headers into objects.",
+          "draft_after": "set-cookie-parser parses set-cookie headers into JavaScript objects, accepting a header value, an array of values, a Node.js response object, or a fetch() Response object.",
+          "evidence_note": "README: 'Parses set-cookie headers into JavaScript objects' and 'Accepts a single set-cookie header value, an array of set-cookie header values, a Node.js response object, or a fetch() Response object'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:simple-git",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/steveukx/git-js",
+      "fields": {
+        "summary": {
+          "before": "Simple GIT interface for node.js.",
+          "draft_after": "simple-git is a lightweight interface for running git commands in any Node.js application.",
+          "evidence_note": "README (repository page excerpt): 'A light weight interface for running git commands in any node.js application.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sinonjs-fake-timers",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sinonjs/fake-timers",
+      "fields": {
+        "summary": {
+          "before": "Fake JavaScript timers.",
+          "draft_after": "@sinonjs/fake-timers is a JavaScript implementation of the timer APIs along with a clock instance that controls the flow of time, used to simulate passing time in automated tests.",
+          "evidence_note": "README: 'JavaScript implementation of the timer APIs; setTimeout, clearTimeout, setImmediate... along with a clock instance that controls the flow of time.' and 'can be used to simulate passing time in automated tests'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:slack-bolt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.slack.dev/tools/bolt-python/",
+      "fields": {
+        "summary": {
+          "before": "The Bolt Framework for Python.",
+          "draft_after": "Bolt for Python is a Python framework to build Slack apps with the latest Slack platform features.",
+          "evidence_note": "Official Slack docs metadata: 'Bolt for Python is a Python framework to build Slack apps with the latest Slack platform features.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:slack-sdk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.slack.dev/tools/python-slack-sdk/",
+      "fields": {
+        "summary": {
+          "before": "The Slack API Platform SDK for Python.",
+          "draft_after": "The Slack Python SDK has corresponding packages for Slack APIs that are small and powerful independently and work seamlessly together, including Web API, Webhooks, Socket Mode and OAuth packages.",
+          "evidence_note": "Official Slack docs: 'The Slack Python SDK has corresponding packages for Slack APIs. They are small and powerful when used independently, and work seamlessly when used together, too.' Features table lists Web API, Webhooks, Socket Mode, OAuth packages."
+        }
+      }
+    },
+    {
+      "record_id": "tech:slugify",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/simov/slugify",
+      "fields": {
+        "summary": {
+          "before": "Slugifies a String (slugify package).",
+          "draft_after": "slugify is a vanilla ES2015 JavaScript slugify library with no dependencies that coerces foreign symbols to their English equivalent, working in browsers and CommonJS/AMD loaders.",
+          "evidence_note": "README feature list: 'Vanilla ES2015 JavaScript', 'No dependencies', 'Coerces foreign symbols to their English equivalent', 'Works in the browser (window.slugify) and AMD/CommonJS-flavored module loaders'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:snowflake-connector-python",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/snowflakedb/drivers",
+      "fields": {
+        "summary": {
+          "before": "Snowflake DB driver for Python.",
+          "draft_after": "The Snowflake Connector for Python conforms to the Python DB API 2.0 specification and provides an interface for developing Python applications that can connect to Snowflake.",
+          "evidence_note": "README at python/README.md: 'This package includes the Snowflake Connector for Python, which conforms to the Python DB API 2.0 specification.' and 'provides an interface for developing Python applications that can connect to Snowflake and perform all standard operations'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-license-ids",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/jslicense/spdx-license-ids",
+      "fields": {
+        "summary": {
+          "before": "A list of SPDX license identifiers.",
+          "draft_after": "spdx-license-ids is a list of SPDX license identifiers, with a Node.js API exposing all license IDs except the currently deprecated ones.",
+          "evidence_note": "README: 'A list of SPDX license identifiers' and the Node.js API returns all license IDs except for the currently deprecated ones."
+        }
+      }
+    },
+    {
+      "record_id": "tech:sqlparse",
+      "observed_at": "2026-12-14",
+      "source_url": "https://sqlparse.readthedocs.io/",
+      "fields": {
+        "summary": {
+          "before": "A non-validating SQL parser.",
+          "draft_after": "sqlparse is a non-validating SQL parser for Python that splits scripts into statements, formats them, and walks their token tree, accepting any input without validating it.",
+          "evidence_note": "Official docs: 'A non-validating SQL parser for Python. Split scripts into statements, format them, and walk their token tree.' and 'It accepts any input without validating it'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:srvx",
+      "observed_at": "2026-12-14",
+      "source_url": "https://srvx.h3.dev",
+      "fields": {
+        "summary": {
+          "before": "Universal Server (srvx package).",
+          "draft_after": "srvx is a universal server based on web standards that works with Node.js, Deno and Bun.",
+          "evidence_note": "Official site: 'Universal Server' 'Based on web standards. Works with Node.js, Deno and Bun.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:sse-starlette",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sysid/sse-starlette",
+      "fields": {
+        "summary": {
+          "before": "SSE plugin for Starlette.",
+          "draft_after": "sse-starlette is a production-ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.",
+          "evidence_note": "README: 'Production ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.' (heading: 'Server-Sent Events for Starlette and FastAPI')."
+        }
+      }
+    },
+    {
+      "record_id": "tech:strip-ansi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/chalk/strip-ansi",
+      "fields": {
+        "summary": {
+          "before": "Strip ANSI escape codes from a string.",
+          "draft_after": "strip-ansi strips ANSI escape codes from a string, a module in a family that also includes a CLI version and a streaming version.",
+          "evidence_note": "README (repository page excerpt): 'Strip ANSI escape codes from a string' and Usage list includes 'strip-ansi-cli - CLI for this module' and 'strip-ansi-stream - Streaming version of this module'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:style-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack-contrib/style-loader",
+      "fields": {
+        "summary": {
+          "before": "style loader module for webpack.",
+          "draft_after": "style-loader injects CSS into the DOM for webpack, though it is deprecated because webpack now injects CSS into the DOM itself and no longer needs it.",
+          "evidence_note": "README: 'Inject CSS into the DOM.' and warning 'style-loader is deprecated - webpack injects CSS into the DOM itself and no longer needs it.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swc-cli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/swc-project/pkgs",
+      "fields": {
+        "summary": {
+          "before": "CLI for the swc project.",
+          "draft_after": "@swc/cli is a command line interface for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.",
+          "evidence_note": "README: 'Various npm packages for the SWC project.' '- @swc/cli: A command line interface for swc.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:swc-jest",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/swc-project/pkgs",
+      "fields": {
+        "summary": {
+          "before": "swc integration for jest.",
+          "draft_after": "@swc/jest is a Jest transformer for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.",
+          "evidence_note": "README: 'Various npm packages for the SWC project.' '- @swc/jest: A jest transformer for swc.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ta",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/bukosabino/ta",
+      "fields": {
+        "summary": {
+          "before": "Technical Analysis Library in Python.",
+          "draft_after": "ta is a Technical Analysis library in Python for feature engineering from financial time series datasets (Open, Close, High, Low, Volume), built on Pandas and NumPy.",
+          "evidence_note": "README: 'It is a Technical Analysis library useful to do feature engineering from financial time series datasets (Open, Close, High, Low, Volume). It is built on Pandas and Numpy.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tables",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/PyTables/PyTables",
+      "fields": {
+        "summary": {
+          "before": "Hierarchical datasets for Python.",
+          "draft_after": "PyTables is a package for managing hierarchical datasets, designed to efficiently cope with extremely large amounts of data, built on the HDF5 library and the NumPy package.",
+          "evidence_note": "README.rst title 'PyTables: hierarchical datasets in Python' and 'PyTables is a package for managing hierarchical datasets, designed to efficiently cope with extremely large amounts of data. It is built on top of the HDF5 library and the NumPy package.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tabulate",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/astanin/python-tabulate",
+      "fields": {
+        "summary": {
+          "before": "Pretty-print tabular data.",
+          "draft_after": "python-tabulate pretty-prints tabular data in Python, as a library and a command-line utility, for printing small tables with just one function call.",
+          "evidence_note": "README.rst: 'Pretty-print tabular data in Python, a library and a command-line utility.' and 'printing small tables without hassle: just one function call'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:tapable",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/tapable",
+      "fields": {
+        "summary": {
+          "before": "Just a little module for plugins.",
+          "draft_after": "Tapable exposes many Hook classes, which can be used to create hooks for plugins.",
+          "evidence_note": "README: 'The tapable package exposes many Hook classes, which can be used to create hooks for plugins.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporalio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.temporal.io/docs/python",
+      "fields": {
+        "summary": {
+          "before": "Temporal.io Python SDK.",
+          "draft_after": "The Temporal Python SDK helps develop Temporal applications by building Workflows, Activities, and Workers, connecting to Temporal Services, and setting up a testing suite.",
+          "evidence_note": "Official Temporal Python docs metadata: 'Explore Temporal Python SDK feature guides to master developing Temporal Applications. Build Workflows, Activities, and Workers, connect to Temporal Services, set up a testing suite'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporalio-client",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/temporalio/sdk-typescript",
+      "fields": {
+        "summary": {
+          "before": "Temporal.io SDK Client sub-package.",
+          "draft_after": "The Temporal TypeScript SDK is a framework for authoring workflows and activities using TypeScript or JavaScript, with @temporalio/client providing client-level features such as starting or interacting with Workflows.",
+          "evidence_note": "README: 'Temporal TypeScript SDK is the framework for authoring workflows and activities using either the TypeScript or JavaScript programming languages.' Installation note: client packages are 'for client-level features, e.g. starting or interracting with Workflows'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:temporalio-worker",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/temporalio/sdk-typescript",
+      "fields": {
+        "summary": {
+          "before": "Temporal.io SDK Worker sub-package.",
+          "draft_after": "The Temporal TypeScript SDK is a framework for authoring workflows and activities using TypeScript or JavaScript, with @temporalio/worker providing worker-level features including running Workflows, Activities and Nexus Operations.",
+          "evidence_note": "README: 'Temporal TypeScript SDK is the framework for authoring workflows and activities using either the TypeScript or JavaScript programming languages.' Installation note: worker packages are 'for worker-level features, including running Workflows, Activities and Nexus Operations'."
+        }
+      }
+    }
+  ]
+}

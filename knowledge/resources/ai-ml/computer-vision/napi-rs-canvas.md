@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@napi-rs/canvas"
 aliases: []
-summary: "Canvas for Node.js with skia backend."
+summary: '@napi-rs/canvas is a Google Skia binding to Node.js via Node-API, with 0 system dependencies.'
 primary_category: "ai-ml"
 subcategory: "computer-vision"
 tags: ["open-source"]
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Brooooooklyn/canvas). README: ''Google Skia binding to Node.js via Node-API, 0 System dependencies!'''
+    source_url: https://github.com/Brooooooklyn/canvas
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

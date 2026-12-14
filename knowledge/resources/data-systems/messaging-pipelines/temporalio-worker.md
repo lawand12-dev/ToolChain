@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@temporalio/worker"
 aliases: []
-summary: "Temporal.io SDK Worker sub-package."
+summary: The Temporal TypeScript SDK is a framework for authoring workflows and activities using TypeScript or JavaScript, with @temporalio/worker providing worker-level features including running Workflows, Activities and Nexus Operations.
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["open-source"]
@@ -115,6 +115,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/temporalio/sdk-typescript). README: ''Temporal TypeScript SDK is the framework for authoring workflows and activities using either the TypeScript or JavaScript programmin…'
+    source_url: https://github.com/temporalio/sdk-typescript
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

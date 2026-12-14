@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "spdx-license-ids"
 aliases: []
-summary: "A list of SPDX license identifiers."
+summary: spdx-license-ids is a list of SPDX license identifiers, with a Node.js API exposing all license IDs except the currently deprecated ones.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -64,6 +64,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jslicense/spdx-license-ids). README: ''A list of SPDX license identifiers'' and the Node.js API returns all license IDs except for the currently deprecated ones.'
+    source_url: https://github.com/jslicense/spdx-license-ids
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

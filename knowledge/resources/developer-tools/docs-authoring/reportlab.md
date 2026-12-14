@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "reportlab"
 aliases: []
-summary: "The Reportlab Toolkit."
+summary: ReportLab is a PDF toolkit for generating PDF documents, with ReportLab describing its solutions to generate rich, attractive and fully bespoke PDF documents at incredible speeds.
 primary_category: "developer-tools"
 subcategory: "docs-authoring"
 tags: ["open-source"]
@@ -63,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/reportlab/json). pypi releases: major 2 last published 2013-04-04; major 4 first published 2023-05-04; zero publishes since || pypi releases: major 3…'
     source_url: https://pypi.org/pypi/reportlab/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.reportlab.com/). Official site metadata: ''We build solutions to generate rich, attractive and fully bespoke PDF documents at incredible speeds.'' and site text ''marries the Repo…'
+    source_url: https://www.reportlab.com/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

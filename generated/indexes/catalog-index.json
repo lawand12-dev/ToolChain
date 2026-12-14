@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:33:06.000Z",
+  "generated_at": "2026-12-14T17:33:58.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -29898,7 +29898,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Kill process running on given port.",
+      "summary": "kill-port kills the process running on a given port, via a JavaScript API and CLI.",
       "latest_stable": "2.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -30519,7 +30519,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "NodeJS client for kubernetes.",
+      "summary": "The JavaScript client for Kubernetes is implemented in TypeScript for server-side use with Node, callable from either JavaScript or TypeScript.",
       "latest_stable": "2.0.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -30760,7 +30760,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "OpenAI integrations for LangChain.js.",
+      "summary": "The @langchain/openai package contains the LangChain.js integrations for OpenAI through their SDK, including the ChatOpenAI class for OpenAI models.",
       "latest_stable": "1.8.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -30975,7 +30975,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "a modern parsing library.",
+      "summary": "Lark is a parsing toolkit for Python, built with a focus on ergonomics, performance and modularity, capable of parsing all context-free languages.",
       "latest_stable": "1.3.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -31211,7 +31211,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Leaner CSS (less package).",
+      "summary": "Less, which stands for Leaner Style Sheets, is a backwards-compatible language extension for CSS, and Less.js is the JavaScript tool that converts Less styles to CSS styles.",
       "latest_stable": "4.9.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -32356,7 +32356,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Colored symbols for various log levels.",
+      "summary": "log-symbols provides colored symbols for various log levels.",
       "latest_stable": "7.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -32373,7 +32373,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Port of Log4js to work with node.",
+      "summary": "log4js-node is a conversion of the log4js framework to work with Node.js, with appenders including colored console, file, SMTP and TCP.",
       "latest_stable": "6.9.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -32474,7 +32474,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python logging made (stupidly) simple.",
+      "summary": "Loguru is a library which aims to bring enjoyable logging in Python and to make Python logging less painful.",
       "latest_stable": "0.8.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -32898,7 +32898,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "LZ4 Bindings for Python.",
+      "summary": "python-lz4 provides Python bindings for the LZ4 compression library, covering the frame format and block format specifications.",
       "latest_stable": "4.4.5",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -32974,7 +32974,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Create graphs from module dependencies.",
+      "summary": "Madge is a developer tool for generating a visual graph of your module dependencies and finding circular dependencies.",
       "latest_stable": "8.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33056,7 +33056,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Modify strings, generate sourcemaps.",
+      "summary": "magic-string is a small, fast utility for manipulating strings and generating sourcemaps, making light modifications to source code.",
       "latest_stable": "1.4.5",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33385,7 +33385,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python port of markdown-it.",
+      "summary": "markdown-it-py is a Python port of the well-used markdown-it and some of its associated plugins.",
       "latest_stable": "4.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33402,7 +33402,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Convert HTML to markdown.",
+      "summary": "markdownify is a Python package that converts HTML to Markdown, for example via `from markdownify import markdownify as md`.",
       "latest_stable": "1.2.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33754,7 +33754,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "McCabe checker, plugin for flake8.",
+      "summary": "mccabe is a script to check McCabe complexity and provides a plugin for flake8, the Python code checker.",
       "latest_stable": "0.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33771,7 +33771,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Model Context Protocol SDK.",
+      "summary": "The MCP Python SDK is the official Python SDK for the Model Context Protocol.",
       "latest_stable": "2.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -33843,7 +33843,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "mdast utility to parse markdown.",
+      "summary": "mdast-util-from-markdown is a utility that takes markdown input and turns it into an mdast syntax tree.",
       "latest_stable": "2.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -34279,7 +34279,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "CLI app helper (meow package).",
+      "summary": "meow is a CLI app helper that parses arguments, converts flags to camelCase, negates flags with the --no- prefix, and outputs version and help text.",
       "latest_stable": "14.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -34522,7 +34522,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Glob matching for javascript/node.js.",
+      "summary": "Micromatch is glob matching for javascript/node.js, a replacement and faster alternative to minimatch and multimatch.",
       "latest_stable": "4.0.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -34646,7 +34646,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "extracts CSS into separate files.",
+      "summary": "mini-css-extract-plugin extracts CSS into separate files, creating a CSS file for each JS file that contains CSS.",
       "latest_stable": "2.10.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -34740,7 +34740,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "parse argument options.",
+      "summary": "minimist is a module to parse argument options, described as the guts of optimist's argument parser without the fanciful decoration.",
       "latest_stable": "1.2.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -35090,7 +35090,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Recursively mkdir, like mkdir -p.",
+      "summary": "mkdirp recursively creates directories, like `mkdir -p`, but in Node.js.",
       "latest_stable": "3.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -35968,7 +35968,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "MessagePack serializer.",
+      "summary": "msgpack for Python implements MessagePack, an efficient format for inter-language data exchange.",
       "latest_stable": "1.2.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -36446,7 +36446,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Canvas for Node.js with skia backend.",
+      "summary": "@napi-rs/canvas is a Google Skia binding to Node.js via Node-API, with 0 system dependencies.",
       "latest_stable": "1.2.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -36916,7 +36916,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript client for Netlify Blobs.",
+      "summary": "@netlify/blobs is the TypeScript client for Netlify Blobs, one of the packages in the Netlify Primitives monorepo.",
       "latest_stable": "11.1.13",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -37107,7 +37107,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Next.js and MDX based site generator.",
+      "summary": "Nextra is a simple, powerful and flexible site generation framework with everything you love from Next.js.",
       "latest_stable": "4.6.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -37507,7 +37507,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Rust bcrypt binding.",
+      "summary": "@node-rs/bcrypt is listed in the node-rs packages table as the fastest bcrypt implementation, binding Rust crates to Node.js via napi-rs.",
       "latest_stable": "2.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -37524,7 +37524,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Node.js virtual environment builder.",
+      "summary": "nodeenv is a tool to create isolated Node.js environments whose installation directories do not share libraries with other nodeenv environments.",
       "latest_stable": "1.12.0",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -37913,7 +37913,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "compiling Python code using LLVM.",
+      "summary": "Numba is an open source JIT compiler that translates a subset of Python and NumPy code into fast machine code using LLVM at runtime.",
       "latest_stable": "0.68.1",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -38466,7 +38466,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A better fetch API (ofetch package).",
+      "summary": "ofetch is a better fetch API that works on Node, browser, and workers.",
       "latest_stable": "1.5.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -38621,7 +38621,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A flexible configuration library.",
+      "summary": "OmegaConf is a hierarchical configuration system supporting merging configurations from multiple sources providing a consistent API.",
       "latest_stable": "2.4.0",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -39644,7 +39644,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Public API for OpenTelemetry.",
+      "summary": "The OpenTelemetry API for JavaScript package provides everything needed to interact with the OpenTelemetry API, including TypeScript interfaces, enums, and no-op implementations.",
       "latest_stable": "1.10.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -39897,7 +39897,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python interface to Oracle Database.",
+      "summary": "python-oracledb is an open-source Python extension module allowing Python programs to connect directly to Oracle Database with no extra libraries needed.",
       "latest_stable": "26.2.0",
       "license_spdx": "UPL-1.0 OR Apache-2.0",
       "software_status": "active",
@@ -40400,7 +40400,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Map over promises concurrently.",
+      "summary": "p-map maps over promises concurrently, useful when you need to run promise-returning and async functions multiple times with different inputs concurrently.",
       "latest_stable": "7.1.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -40417,7 +40417,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Promise queue with concurrency control.",
+      "summary": "p-queue is a promise queue with concurrency control, with highlights including concurrency limits, priorities, rate limiting, timeouts and cancellation.",
       "latest_stable": "10.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41007,7 +41007,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "HTML parser and serializer.",
+      "summary": "parse5 is an HTML parsing and serialization toolset for Node.js, compliant with the WHATWG HTML Living Standard, and describes itself as the fastest spec-compliant HTML parser for Node.",
       "latest_stable": "8.1.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41062,7 +41062,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A Python Parser package.",
+      "summary": "Parso is a Python parser that supports error recovery and round-trip parsing for different Python versions, and can list multiple syntax errors in a Python file.",
       "latest_stable": "0.8.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41268,7 +41268,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Express style path to RegExp utility.",
+      "summary": "path-to-regexp turns a path string such as `/user/:name` into a regular expression.",
       "latest_stable": "9.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41451,7 +41451,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PDF parser and analyzer.",
+      "summary": "pdfminer.six is a community-maintained fork of PDFMiner, a tool for extracting information from PDF documents that focuses on getting and analyzing text data.",
       "latest_stable": "20260107",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41708,7 +41708,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A memory version of postgres.",
+      "summary": "pg-mem is an experimental in-memory emulation of a Postgres database, an in-memory Postgres DB instance for unit tests that works in Node or the browser.",
       "latest_stable": "3.0.14",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41725,7 +41725,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PostgreSQL interface for Node.js.",
+      "summary": "pg-promise is a PostgreSQL interface for Node.js built on node-postgres, adding automatic connections and transactions and a powerful query-formatting engine.",
       "latest_stable": "12.9.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -41742,7 +41742,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PostgreSQL interface library.",
+      "summary": "pg8000 is a pure-Python PostgreSQL driver that complies with DB-API 2.0.",
       "latest_stable": "1.31.8",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -42243,7 +42243,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Prettifier for Pino log lines.",
+      "summary": "pino-pretty is a basic prettifier for Pino log lines, an ndjson formatter for development that applies extra formatting considering log level and timestamp.",
       "latest_stable": "13.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -42282,7 +42282,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Physical quantities module.",
+      "summary": "Pint is a Python package to define, operate and manipulate physical quantities, allowing arithmetic operations between them and conversions between units.",
       "latest_stable": "0.26.2",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -42401,7 +42401,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Zero-config rollup bundler.",
+      "summary": "pkgroll is a JavaScript package bundler powered by Rollup that automatically builds your package from entry-points defined in package.json, with no config necessary.",
       "latest_stable": "2.29.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -42559,7 +42559,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Make your playwright instance stealthy.",
+      "summary": "playwright_stealth is a fork of a port of puppeteer-extra-plugin-stealth with improvements, added features and a cleaned-up API surface, described as a proof-of-concept starting point.",
       "latest_stable": "2.0.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -42687,7 +42687,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Plumbum: shell combinators library.",
+      "summary": "Plumbum is a small yet feature-rich library for shell script-like programs in Python, mimicking shell syntax with shell combinators while staying Pythonic and cross-platform.",
       "latest_stable": "2.0.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -43064,7 +43064,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PostCSS plugin to import CSS files.",
+      "summary": "postcss-import is a PostCSS plugin to transform `@import` rules by inlining content from local files, node modules or web_modules.",
       "latest_stable": "17.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -43081,7 +43081,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Autoload Config for PostCSS.",
+      "summary": "postcss-load-config autoloads PostCSS config, supporting config files such as package.json, .postcssrc and .postcssrc.js or postcss.config.js.",
       "latest_stable": "6.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -43098,7 +43098,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PostCSS loader for webpack.",
+      "summary": "postcss-loader is a loader for webpack to process CSS using PostCSS, requiring webpack v5 for the current version.",
       "latest_stable": "8.2.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -43988,7 +43988,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "ProseMirror's document model.",
+      "summary": "prosemirror-model is a core ProseMirror module that implements ProseMirror's document model, along with the mechanisms needed to support schemas.",
       "latest_stable": "1.25.13",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44005,7 +44005,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "ProseMirror editor state.",
+      "summary": "prosemirror-state is a core ProseMirror module that implements the editor state, which tracks the current document and selection and managed plugins.",
       "latest_stable": "1.4.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44022,7 +44022,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "ProseMirror's view component.",
+      "summary": "prosemirror-view is a core ProseMirror module that exports the editor view, which renders the current document in the browser and handles user events.",
       "latest_stable": "1.44.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44188,7 +44188,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Run a subprocess in a pseudo terminal.",
+      "summary": "ptyprocess lets you launch a subprocess in a pseudo terminal (pty) and interact with both the process and its pty, for cases where piping stdin and stdout is not enough.",
       "latest_stable": "0.7.0",
       "license_spdx": "ISC",
       "software_status": "active",
@@ -44571,7 +44571,7 @@
       "tags": [
         "python"
       ],
-      "summary": "Python style guide checker.",
+      "summary": "pycodestyle, formerly pep8, is a tool to check Python code against some of the style conventions in PEP 8.",
       "latest_stable": "2.15.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44664,7 +44664,7 @@
       "tags": [
         "python"
       ],
-      "summary": "Widget for deck.gl maps.",
+      "summary": "pydeck is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupyter environment, for large-scale interactive data visualization in Python.",
       "latest_stable": "0.9.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44681,7 +44681,7 @@
       "tags": [
         "python"
       ],
-      "summary": "A python implementation of DESeq2.",
+      "summary": "PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written in R, working on AnnData objects.",
       "latest_stable": "0.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44698,7 +44698,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pure-python FIGlet implementation.",
+      "summary": "pyfiglet is a full port of FIGlet into pure Python that takes ASCII text and renders it in ASCII art fonts.",
       "latest_stable": "1.0.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44736,7 +44736,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python Game Development.",
+      "summary": "pygame - Community Edition is a free open-source Python library for multimedia applications (like games), built on top of the SDL library.",
       "latest_stable": "2.5.8",
       "license_spdx": "GNU Library or Lesser General Public License (LGPL)",
       "software_status": "active",
@@ -44804,7 +44804,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Call stack profiler for Python.",
+      "summary": "Pyinstrument is a Python profiler, a tool to help you optimize your code and make it faster by finding the slowest part of your program.",
       "latest_stable": "5.1.4",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -44913,7 +44913,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pure Python MySQL Driver.",
+      "summary": "PyMySQL is a pure-Python MySQL and MariaDB client library based on PEP 249.",
       "latest_stable": "1.2.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -44964,7 +44964,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Standard OpenGL bindings for Python.",
+      "summary": "PyOpenGL is the cross-platform Python binding to OpenGL and related APIs, built on ctypes with an optional compiled dispatch layer.",
       "latest_stable": "3.1.10",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -45032,7 +45032,7 @@
       "tags": [
         "python"
       ],
-      "summary": "Python bindings to PDFium.",
+      "summary": "pypdfium2 is an ABI-level Python 3 binding to PDFium, a library for PDF rendering, inspection, manipulation and creation.",
       "latest_stable": "5.15.2",
       "license_spdx": "Apache-2.0 OR BSD-3-Clause",
       "software_status": "active",
@@ -45206,7 +45206,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python Telegram bot API.",
+      "summary": "pyTelegramBotAPI provides TeleBot, a synchronous and asynchronous implementation of the Telegram Bot API.",
       "latest_stable": "4.38.0",
       "license_spdx": "GNU General Public License v2 (GPLv2)",
       "software_status": "active",
@@ -45244,7 +45244,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pytest support for asyncio.",
+      "summary": "pytest-asyncio is a pytest plugin that facilitates testing of code that uses the asyncio library, providing support for coroutines as test functions.",
       "latest_stable": "1.5.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -45261,7 +45261,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pytest plugin for measuring coverage.",
+      "summary": "pytest-cov provides coverage functionality as a pytest plugin, with extras over `coverage run` such as automatic erasing and combination of .coverage files.",
       "latest_stable": "7.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -45312,7 +45312,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "pytest plugin to abort hanging tests.",
+      "summary": "pytest-timeout times each test and terminates it when it takes too long, showing a stack dump of all threads running at the time.",
       "latest_stable": "2.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -45526,7 +45526,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Socket.IO server and client for Python.",
+      "summary": "python-socketio implements Socket.IO clients and servers that can run standalone or integrated with a variety of Python web frameworks.",
       "latest_stable": "5.19.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -45653,7 +45653,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python bindings for 0MQ.",
+      "summary": "PyZMQ is the Python bindings for ØMQ, with documentation containing notes on developing PyZMQ and an overview of the ØMQ API in Python.",
       "latest_stable": "27.3.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -45747,7 +45747,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "QR Code image generator.",
+      "summary": "qrcode is a pure Python QR Code generator: a standard install uses pypng to generate PNG files and can also render QR codes directly to the console.",
       "latest_stable": "8.2",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -46244,7 +46244,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "The best way to connect a wallet.",
+      "summary": "RainbowKit is a React library that makes it easy to add wallet connection to your dapp, with out-of-the-box wallet management.",
       "latest_stable": "2.2.11",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -46361,7 +46361,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "rapid fuzzy string matching.",
+      "summary": "RapidFuzz is a Python library for comparing strings and finding the closest matches in large collections, with a C++ core using algorithmic optimizations and SIMD.",
       "latest_stable": "3.14.7",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -46454,7 +46454,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Official Node SDK for Razorpay API.",
+      "summary": "The Razorpay Node SDK is the official Node.js library for the Razorpay API.",
       "latest_stable": "2.9.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47143,7 +47143,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Drawer navigator for React Navigation.",
+      "summary": "The React Navigation Drawer Navigator renders a navigation drawer on the side of the screen which can be opened and closed via gestures.",
       "latest_stable": "7.14.6",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47194,7 +47194,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Stack navigator for React Navigation.",
+      "summary": "The React Navigation Stack Navigator provides a way for your app to transition between screens where each new screen is placed on top of a stack.",
       "latest_stable": "7.12.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47245,7 +47245,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "React QR code SVG component.",
+      "summary": "react-qr-code is a QR code component for React that also works with React Native using React Native SVG.",
       "latest_stable": "2.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47262,7 +47262,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Official React bindings for Redux.",
+      "summary": "React Redux provides the official React bindings for Redux, described as performant and flexible.",
       "latest_stable": "9.3.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47422,7 +47422,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Read a package.json file.",
+      "summary": "read-pkg reads a package.json file, returning a promise with the parsed JSON from readPackage and the parsed JSON from readPackageSync.",
       "latest_stable": "10.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -47657,7 +47657,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Redshift interface library.",
+      "summary": "redshift_connector is the Amazon Redshift connector for Python, a pure Python connector implementing the Python Database API Specification 2.0 with IAM and IdP authentication support.",
       "latest_stable": "2.2.0",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -47732,7 +47732,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Thunk middleware for Redux.",
+      "summary": "Redux Thunk is thunk middleware for Redux, allowing writing functions with logic inside that can interact with a Redux store's dispatch and getState methods.",
       "latest_stable": "3.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -48064,7 +48064,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "The Reportlab Toolkit.",
+      "summary": "ReportLab is a PDF toolkit for generating PDF documents, with ReportLab describing its solutions to generate rich, attractive and fully bespoke PDF documents at incredible speeds.",
       "latest_stable": "5.1.3",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -48100,7 +48100,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "AWS4 authentication for Requests.",
+      "summary": "requests-aws4auth provides Amazon Web Services version 4 authentication for the Python Requests library, for all AWS services that support AWS auth v4.",
       "latest_stable": "1.4.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -48117,7 +48117,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "File transport adapter for Requests.",
+      "summary": "Requests-File is a transport adapter for use with the Requests Python library to allow local filesystem access via file:// URLs.",
       "latest_stable": "3.0.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -48423,7 +48423,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A pure python RFC3339 validator.",
+      "summary": "rfc3339-validator is a pure Python RFC3339 validator library.",
       "latest_stable": "0.1.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -48440,7 +48440,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Really Fast Deep Clone.",
+      "summary": "rfdc provides really fast deep cloning of JavaScript objects, via a clone(obj) function returned by require('rfdc').",
       "latest_stable": "1.4.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -48779,7 +48779,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Convert CommonJS modules to ES2015.",
+      "summary": "@rollup/plugin-commonjs is a Rollup plugin to convert CommonJS modules to ES6, so they can be included in a Rollup bundle.",
       "latest_stable": "29.1.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -48948,7 +48948,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pure-Python RSA implementation.",
+      "summary": "Python-RSA is a pure-Python RSA implementation supporting encryption and decryption, signing and verifying signatures, and key generation according to PKCS#1 version 1.5.",
       "latest_stable": "4.9.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -49196,7 +49196,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Run AppleScript and get the result.",
+      "summary": "run-applescript lets you run AppleScript and get the result, with runAppleScript returning a Promise with the script result.",
       "latest_stable": "7.1.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -49765,7 +49765,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Sass loader for webpack.",
+      "summary": "sass-loader loads a Sass/SCSS file and compiles it to CSS for webpack.",
       "latest_stable": "17.1.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -49894,7 +49894,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Single-Cell Analysis in Python.",
+      "summary": "Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata, including preprocessing, visualization, clustering, trajectory inference and differential expression testing.",
       "latest_stable": "1.13.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -49911,7 +49911,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Simple data validation library.",
+      "summary": "schema is a library for validating Python data structures, such as those obtained from config-files, forms, external services or command-line parsing.",
       "latest_stable": "0.7.8",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -49928,7 +49928,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "webpack Validation Utils.",
+      "summary": "schema-utils is a package for validating options in loaders and plugins for webpack.",
       "latest_stable": "4.8.7",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -50609,7 +50609,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Official Sentry SDK for browsers.",
+      "summary": "The @sentry/browser package is the official Sentry SDK for monitoring JavaScript applications in the browser.",
       "latest_stable": "11.27.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -50643,7 +50643,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Official Sentry SDK for React.js.",
+      "summary": "@sentry/react is the official Sentry SDK for monitoring React applications, with React-specific features documented.",
       "latest_stable": "11.27.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -50851,7 +50851,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Parses set-cookie headers into objects.",
+      "summary": "set-cookie-parser parses set-cookie headers into JavaScript objects, accepting a header value, an array of values, a Node.js response object, or a fetch() Response object.",
       "latest_stable": "4.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -51388,7 +51388,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Simple GIT interface for node.js.",
+      "summary": "simple-git is a lightweight interface for running git commands in any Node.js application.",
       "latest_stable": "4.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -51574,7 +51574,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Fake JavaScript timers.",
+      "summary": "@sinonjs/fake-timers is a JavaScript implementation of the timer APIs along with a clock instance that controls the flow of time, used to simulate passing time in automated tests.",
       "latest_stable": "15.5.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -51718,7 +51718,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "The Bolt Framework for Python.",
+      "summary": "Bolt for Python is a Python framework to build Slack apps with the latest Slack platform features.",
       "latest_stable": "1.31.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -51735,7 +51735,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "The Slack API Platform SDK for Python.",
+      "summary": "The Slack Python SDK has corresponding packages for Slack APIs that are small and powerful independently and work seamlessly together, including Web API, Webhooks, Socket Mode and OAuth packages.",
       "latest_stable": "3.51.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -51846,7 +51846,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Slugifies a String (slugify package).",
+      "summary": "slugify is a vanilla ES2015 JavaScript slugify library with no dependencies that coerces foreign symbols to their English equivalent, working in browsers and CommonJS/AMD loaders.",
       "latest_stable": "1.6.9",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -51999,7 +51999,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Snowflake DB driver for Python.",
+      "summary": "The Snowflake Connector for Python conforms to the Python DB API 2.0 specification and provides an interface for developing Python applications that can connect to Snowflake.",
       "latest_stable": "5.4.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -52710,7 +52710,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A list of SPDX license identifiers.",
+      "summary": "spdx-license-ids is a list of SPDX license identifiers, with a Node.js API exposing all license IDs except the currently deprecated ones.",
       "latest_stable": "3.0.24",
       "license_spdx": "CC0-1.0",
       "software_status": "active",
@@ -53304,7 +53304,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A non-validating SQL parser.",
+      "summary": "sqlparse is a non-validating SQL parser for Python that splits scripts into statements, formats them, and walks their token tree, accepting any input without validating it.",
       "latest_stable": "0.6.1",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -53387,7 +53387,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Universal Server (srvx package).",
+      "summary": "srvx is a universal server based on web standards that works with Node.js, Deno and Bun.",
       "latest_stable": "1.0.10",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -53404,7 +53404,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "SSE plugin for Starlette.",
+      "summary": "sse-starlette is a production-ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.",
       "latest_stable": "3.7.1",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -54158,7 +54158,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Strip ANSI escape codes from a string.",
+      "summary": "strip-ansi strips ANSI escape codes from a string, a module in a family that also includes a CLI version and a streaming version.",
       "latest_stable": "7.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -54329,7 +54329,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "style loader module for webpack.",
+      "summary": "style-loader injects CSS into the DOM for webpack, though it is deprecated because webpack now injects CSS into the DOM itself and no longer needs it.",
       "latest_stable": "4.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -54884,7 +54884,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "CLI for the swc project.",
+      "summary": "@swc/cli is a command line interface for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.",
       "latest_stable": "0.8.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -54901,7 +54901,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "swc integration for jest.",
+      "summary": "@swc/jest is a Jest transformer for swc, one of the various npm packages for the SWC project listed in the @swc/pkgs repository.",
       "latest_stable": "0.2.39",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55218,7 +55218,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Technical Analysis Library in Python.",
+      "summary": "ta is a Technical Analysis library in Python for feature engineering from financial time series datasets (Open, Close, High, Low, Volume), built on Pandas and NumPy.",
       "latest_stable": "0.11.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55294,7 +55294,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Hierarchical datasets for Python.",
+      "summary": "PyTables is a package for managing hierarchical datasets, designed to efficiently cope with extremely large amounts of data, built on the HDF5 library and the NumPy package.",
       "latest_stable": "3.11.1",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -55311,7 +55311,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Pretty-print tabular data.",
+      "summary": "python-tabulate pretty-prints tabular data in Python, as a library and a command-line utility, for printing small tables with just one function call.",
       "latest_stable": "0.10.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55643,7 +55643,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Just a little module for plugins.",
+      "summary": "Tapable exposes many Hook classes, which can be used to create hooks for plugins.",
       "latest_stable": "2.3.6",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55907,7 +55907,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Temporal.io Python SDK.",
+      "summary": "The Temporal Python SDK helps develop Temporal applications by building Workflows, Activities, and Workers, connecting to Temporal Services, and setting up a testing suite.",
       "latest_stable": "1.38.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55924,7 +55924,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Temporal.io SDK Client sub-package.",
+      "summary": "The Temporal TypeScript SDK is a framework for authoring workflows and activities using TypeScript or JavaScript, with @temporalio/client providing client-level features such as starting or interacting with Workflows.",
       "latest_stable": "1.28.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -55941,7 +55941,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Temporal.io SDK Worker sub-package.",
+      "summary": "The Temporal TypeScript SDK is a framework for authoring workflows and activities using TypeScript or JavaScript, with @temporalio/worker providing worker-level features including running Workflows, Activities and Nexus Operations.",
       "latest_stable": "1.28.0",
       "license_spdx": "MIT",
       "software_status": "active",

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "pg-promise"
 aliases: []
-summary: "PostgreSQL interface for Node.js."
+summary: pg-promise is a PostgreSQL interface for Node.js built on node-postgres, adding automatic connections and transactions and a powerful query-formatting engine.
 primary_category: "data-systems"
 subcategory: "relational-databases"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pg-promise). npm time: major 0 last published 2015-04-16; major 4 first published 2016-04-24; zero publishes since || npm time: major 1 last publ…'
     source_url: https://registry.npmjs.org/pg-promise
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/vitaly-t/pg-promise). README.rst: ''PostgreSQL interface for Node.js'' and ''Built on top of node-postgres, this library adds the following: Automatic connections, Automati…'
+    source_url: https://github.com/vitaly-t/pg-promise
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

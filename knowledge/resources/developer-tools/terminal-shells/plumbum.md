@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "plumbum"
 aliases: []
-summary: "Plumbum: shell combinators library."
+summary: Plumbum is a small yet feature-rich library for shell script-like programs in Python, mimicking shell syntax with shell combinators while staying Pythonic and cross-platform.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/plumbum/json). pypi releases: major 0 last published 2012-05-11; major 2 first published 2026-06-04; zero publishes since'
     source_url: https://pypi.org/pypi/plumbum/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://plumbum.readthedocs.io/). Official docs: ''Plumbum is a small yet feature-rich library for shell script-like programs in Python.'' and ''attempts to mimic the shell syntax (shell comb…'
+    source_url: https://plumbum.readthedocs.io/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
