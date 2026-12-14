@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 22.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "22.8", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-07-08"}, {major: "2", status: "unknown", released_at: "2015-07-20"}, {major: "3", status: "unknown", released_at: "2015-12-07"}, {major: "4", status: "unknown", released_at: "2016-04-26"}, {major: "5", status: "unknown", released_at: "2016-07-14"}, {major: "6", status: "unknown", released_at: "2017-05-19"}, {major: "7", status: "unknown", released_at: "2017-07-25"}, {major: "8", status: "unknown", released_at: "2017-09-01"}, {major: "9", status: "unknown", released_at: "2017-12-08"}, {major: "10", status: "unknown", released_at: "2018-03-02"}, {major: "11", status: "unknown", released_at: "2018-08-29"}, {major: "12", status: "unknown", released_at: "2019-08-29"}, {major: "13", status: "unknown", released_at: "2020-10-07"}, {major: "20", status: "unknown", released_at: "2023-01-01"}, {major: "21", status: "unknown", released_at: "2024-03-06"}, {major: "22", status: "current", released_at: "2025-03-15"}]}
+versions: {"scheme":"semver","latest_stable":"22.8","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-07-08"},{"major":"2","status":"eol","released_at":"2015-07-20"},{"major":"3","status":"eol","released_at":"2015-12-07"},{"major":"4","status":"eol","released_at":"2016-04-26"},{"major":"5","status":"eol","released_at":"2016-07-14"},{"major":"6","status":"eol","released_at":"2017-05-19"},{"major":"7","status":"eol","released_at":"2017-07-25"},{"major":"8","status":"eol","released_at":"2017-09-01"},{"major":"9","status":"eol","released_at":"2017-12-08"},{"major":"10","status":"eol","released_at":"2018-03-02"},{"major":"11","status":"eol","released_at":"2018-08-29"},{"major":"12","status":"eol","released_at":"2019-08-29"},{"major":"13","status":"eol","released_at":"2020-10-07"},{"major":"20","status":"unknown","released_at":"2023-01-01"},{"major":"21","status":"unknown","released_at":"2024-03-06"},{"major":"22","status":"current","released_at":"2025-03-15"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: We have made you a wrapper you can't refuse."
@@ -105,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-telegram-bot/json). pypi releases: major 1 last published 2015-07-15; major 6 first published 2017-05-19; zero publishes since || pypi releases…'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

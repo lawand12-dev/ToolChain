@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-05-05"
+      status: eol
+      released_at: '2017-05-05'
     - major: '2'
-      status: unknown
-      released_at: "2019-03-10"
+      status: eol
+      released_at: '2019-03-10'
     - major: '3'
       status: current
-      released_at: "2025-01-25"
+      released_at: '2025-01-25'
 fit:
   use_when:
     - {statement: "You build 2D Python games and want a modern window, sprite, camera, and GUI API without engine lock-in.", evidence_ids: ["ev-002"]}
@@ -223,6 +223,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/arcade/json). pypi releases: major 1 last published 2019-11-03; major 3 first published 2025-01-24; zero publishes since || pypi releases: major 2 las…'
+    source_url: https://pypi.org/pypi/arcade/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Arcade releases."
   - "Arcade major-version API migration specifics were not pinned in this revision."

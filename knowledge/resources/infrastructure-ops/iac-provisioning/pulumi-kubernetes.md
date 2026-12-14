@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.35.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.35.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-01-14"}, {major: "1", status: "unknown", released_at: "2019-09-04"}, {major: "2", status: "unknown", released_at: "2020-04-16"}, {major: "3", status: "unknown", released_at: "2021-04-19"}, {major: "4", status: "current", released_at: "2023-07-19"}]}
+versions: {"scheme":"semver","latest_stable":"4.35.2","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2019-01-14"},{"major":"1","status":"eol","released_at":"2019-09-04"},{"major":"2","status":"eol","released_at":"2020-04-16"},{"major":"3","status":"unknown","released_at":"2021-04-19"},{"major":"4","status":"current","released_at":"2023-07-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Pulumi provider for deploying Kubernetes resources."
@@ -71,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40pulumi%2Fkubernetes). npm registry @pulumi/kubernetes@4.35.2 (main/types/exports inspected) plus README for pulumi/pulumi-kubernetes describing “Pulumi…'
     source_url: https://registry.npmjs.org/%40pulumi%2Fkubernetes
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40pulumi%2Fkubernetes). npm time: major 1 last published 2020-08-26; major 4 first published 2023-06-23; zero publishes since || npm time: major…'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fkubernetes
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

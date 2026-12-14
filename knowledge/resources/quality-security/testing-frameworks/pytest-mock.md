@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.17.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-07-17"}, {major: "1", status: "unknown", released_at: "2016-05-19"}, {major: "2", status: "unknown", released_at: "2020-01-04"}, {major: "3", status: "current", released_at: "2020-03-31"}]}
+versions: {"scheme":"semver","latest_stable":"3.17.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-07-17"},{"major":"1","status":"unknown","released_at":"2016-05-19"},{"major":"2","status":"unknown","released_at":"2020-01-04"},{"major":"3","status":"current","released_at":"2020-03-31"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Thin-wrapper around the mock package for easier use with pytest."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-mock). README for pytest-dev/pytest-mock describes “Thin-wrapper around the mock package for easier use with pytest.”; install tokens seen: pip.'
     source_url: https://github.com/pytest-dev/pytest-mock
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-mock/json). pypi releases: major 0 last published 2016-02-23; major 2 first published 2020-01-04; zero publishes since'
+    source_url: https://pypi.org/pypi/pytest-mock/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: null}, {major: "1", status: "unknown", released_at: "2008-08-06"}, {major: "2", status: "unknown", released_at: "2012-03-28"}, {major: "3", status: "unknown", released_at: "2026-10-21"}, {major: "4", status: "current", released_at: "2026-11-01"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"1","status":"eol","released_at":"2008-08-06"},{"major":"2","status":"unknown","released_at":"2012-03-28"},{"major":"3","status":"unknown","released_at":"2026-10-21"},{"major":"4","status":"current","released_at":"2026-11-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Extensions to the standard datetime module including parsing and relativedelta."
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-dateutil/json). pypi releases: major 1 last published 2010-11-08; major 2 first published 2012-03-28; zero publishes since'
+    source_url: https://pypi.org/pypi/python-dateutil/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

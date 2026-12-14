@@ -38,40 +38,40 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2019-02-06"
+      released_at: '2019-02-06'
     - major: '12'
-      status: unknown
-      released_at: "2019-02-19"
+      status: eol
+      released_at: '2019-02-19'
     - major: '13'
-      status: unknown
-      released_at: "2019-09-13"
+      status: eol
+      released_at: '2019-09-13'
     - major: '14'
-      status: unknown
-      released_at: "2019-12-04"
+      status: eol
+      released_at: '2019-12-04'
     - major: '15'
-      status: unknown
-      released_at: "2020-07-03"
+      status: eol
+      released_at: '2020-07-03'
     - major: '16'
-      status: unknown
-      released_at: "2021-03-25"
+      status: eol
+      released_at: '2021-03-25'
     - major: '17'
-      status: unknown
-      released_at: "2021-05-12"
+      status: eol
+      released_at: '2021-05-12'
     - major: '18'
-      status: unknown
-      released_at: "2021-10-08"
+      status: eol
+      released_at: '2021-10-08'
     - major: '19'
-      status: unknown
-      released_at: "2021-11-19"
+      status: eol
+      released_at: '2021-11-19'
     - major: '20'
-      status: unknown
-      released_at: "2022-04-29"
+      status: eol
+      released_at: '2022-04-29'
     - major: '21'
       status: unknown
-      released_at: "2023-03-31"
+      released_at: '2023-03-31'
     - major: '22'
       status: current
-      released_at: "2025-05-29"
+      released_at: '2025-05-29'
 fit:
   use_when:
     - {statement: "You want GitHub's own design language, components, and tokens for documentation or developer-facing products.", evidence_ids: ["ev-002"]}
@@ -100,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40primer%2Fcss). npm time: major 12 last published 2019-09-24; major 16 first published 2021-03-10; zero publishes since || npm time: major 13 l…'
+    source_url: https://registry.npmjs.org/%40primer%2Fcss
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Primer releases."
   - "Which Primer packages your stack needs (@primer/css vs @primer/react) was not pinned in this revision."

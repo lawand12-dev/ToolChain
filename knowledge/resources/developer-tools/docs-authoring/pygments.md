@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.21.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.21.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2006-10-30"}, {major: "1", status: "unknown", released_at: "2008-11-23"}, {major: "2", status: "current", released_at: "2014-11-09"}]}
+versions: {"scheme":"semver","latest_stable":"2.21.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-10-30"},{"major":"1","status":"eol","released_at":"2008-11-23"},{"major":"2","status":"current","released_at":"2014-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Syntax highlighting package used by documentation generators, terminals and web highlighting."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pygments/json). pypi releases: major 0 last published 2008-08-24; major 2 first published 2014-10-16; zero publishes since || pypi releases: major 1 l…'
+    source_url: https://pypi.org/pypi/pygments/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

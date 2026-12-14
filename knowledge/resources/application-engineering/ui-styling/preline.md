@@ -50,20 +50,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2022-05-17"
+      status: eol
+      released_at: '2022-05-17'
     - major: '2'
       status: unknown
-      released_at: "2023-11-06"
+      released_at: '2023-11-06'
     - major: '3'
       status: unknown
-      released_at: "2025-03-04"
+      released_at: '2025-03-04'
     - major: '4'
       status: unknown
-      released_at: "2026-01-28"
+      released_at: '2026-01-28'
     - major: '5'
       status: current
-      released_at: "2026-08-21"
+      released_at: '2026-08-21'
 fit:
   use_when:
     - {statement: "You build with Tailwind CSS and want Preline components with hs-* JavaScript behaviours.", evidence_ids: ["ev-002"]}
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/preline). npm time: major 1 last published 2023-06-10; major 3 first published 2025-03-04; zero publishes since'
+    source_url: https://registry.npmjs.org/preline
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
   - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."

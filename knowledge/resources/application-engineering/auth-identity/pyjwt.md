@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.15.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.15.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-02-24"}, {major: "1", status: "unknown", released_at: "2015-03-18"}, {major: "2", status: "current", released_at: "2020-12-22"}]}
+versions: {"scheme":"semver","latest_stable":"2.15.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-24"},{"major":"1","status":"eol","released_at":"2015-03-18"},{"major":"2","status":"current","released_at":"2020-12-22"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: JSON Web Token implementation in Python for signing and verifying tokens."
@@ -66,6 +66,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyjwt/json). pypi releases: major 0 last published 2015-02-18; major 2 first published 2020-11-02; zero publishes since || pypi releases: major 1 last…'
+    source_url: https://pypi.org/pypi/pyjwt/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

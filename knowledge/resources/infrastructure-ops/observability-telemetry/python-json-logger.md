@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-02-25"}, {major: "2", status: "unknown", released_at: "2020-09-26"}, {major: "3", status: "unknown", released_at: "2024-12-12"}, {major: "4", status: "current", released_at: "2025-10-06"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-02-25"},{"major":"2","status":"eol","released_at":"2020-09-26"},{"major":"3","status":"unknown","released_at":"2024-12-12"},{"major":"4","status":"current","released_at":"2025-10-06"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: JSON Log Formatter for the Python Logging Package."
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-json-logger/json). pypi releases: major 0 last published 2019-03-29; major 2 first published 2020-09-26; zero publishes since || pypi releases:…'
+    source_url: https://pypi.org/pypi/python-json-logger/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

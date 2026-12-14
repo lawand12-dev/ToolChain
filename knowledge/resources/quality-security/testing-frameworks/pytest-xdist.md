@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-10-25"}, {major: "1", status: "unknown", released_at: "2010-01-18"}, {major: "2", status: "unknown", released_at: "2020-08-14"}, {major: "3", status: "current", released_at: "2022-10-25"}]}
+versions: {"scheme":"semver","latest_stable":"3.9.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2022-10-25"},{"major":"1","status":"eol","released_at":"2010-01-18"},{"major":"2","status":"unknown","released_at":"2020-08-14"},{"major":"3","status":"current","released_at":"2022-10-25"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: pytest xdist plugin for distributed testing, most importantly across multiple CPUs."
@@ -88,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-xdist). README for pytest-dev/pytest-xdist describes “pytest xdist plugin for distributed testing, most importantly across multiple CPUs.”; insta…'
     source_url: https://github.com/pytest-dev/pytest-xdist
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-xdist/json). pypi releases: major 1 last published 2020-07-27; major 3 first published 2022-10-25; zero publishes since'
+    source_url: https://pypi.org/pypi/pytest-xdist/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

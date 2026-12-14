@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-04-18"
+      status: eol
+      released_at: '2013-04-18'
     - major: '1'
       status: current
-      released_at: "2018-09-27"
+      released_at: '2018-09-27'
     - major: '2'
       status: unknown
-      released_at: "2020-10-25"
+      released_at: '2020-10-25'
 fit:
   use_when:
     - {statement: "You maintain a Ractive app built on its templates, components, and two-way binding model.", evidence_ids: ["ev-002"]}
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ractive). npm time: major 0 last published 2019-02-04; major 2 first published 2020-10-25; zero publishes since'
+    source_url: https://registry.npmjs.org/ractive
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable ractive version was not pinned in this revision; check official Ractive releases."
   - "Exact current release activity level was not pinned beyond maintenance status here."

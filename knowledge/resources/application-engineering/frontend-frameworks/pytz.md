@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.6", lts: null, tracked_majors: [{major: "2013", status: "unknown", released_at: "2013-10-01"}, {major: "2014", status: "unknown", released_at: "2014-03-14"}, {major: "2015", status: "unknown", released_at: "2015-03-23"}, {major: "2016", status: "unknown", released_at: "2016-03-14"}, {major: "2017", status: "unknown", released_at: "2017-03-30"}, {major: "2018", status: "unknown", released_at: "2018-02-09"}, {major: "2019", status: "unknown", released_at: "2019-04-10"}, {major: "2020", status: "unknown", released_at: "2020-04-28"}, {major: "2021", status: "unknown", released_at: "2021-02-01"}, {major: "2022", status: "unknown", released_at: "2022-03-20"}, {major: "2023", status: "unknown", released_at: "2023-03-25"}, {major: "2024", status: "unknown", released_at: "2024-02-02"}, {major: "2025", status: "unknown", released_at: "2025-01-31"}, {major: "2026", status: "current", released_at: "2026-03-03"}]}
+versions: {"scheme":"semver","latest_stable":"2026.6","lts":null,"tracked_majors":[{"major":"2013","status":"eol","released_at":"2013-10-01"},{"major":"2014","status":"eol","released_at":"2014-03-14"},{"major":"2015","status":"eol","released_at":"2015-03-23"},{"major":"2016","status":"eol","released_at":"2016-03-14"},{"major":"2017","status":"eol","released_at":"2017-03-30"},{"major":"2018","status":"eol","released_at":"2018-02-09"},{"major":"2019","status":"eol","released_at":"2019-04-10"},{"major":"2020","status":"eol","released_at":"2020-04-28"},{"major":"2021","status":"eol","released_at":"2021-02-01"},{"major":"2022","status":"eol","released_at":"2022-03-20"},{"major":"2023","status":"unknown","released_at":"2023-03-25"},{"major":"2024","status":"unknown","released_at":"2024-02-02"},{"major":"2025","status":"unknown","released_at":"2025-01-31"},{"major":"2026","status":"current","released_at":"2026-03-03"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: World timezone definitions, modern and historical."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytz/json). pypi releases: major 2013 last published 2014-01-03; major 2015 first published 2015-03-23; zero publishes since || pypi releases: major 2…'
+    source_url: https://pypi.org/pypi/pytz/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

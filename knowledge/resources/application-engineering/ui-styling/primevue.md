@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-12-04"
+      status: eol
+      released_at: '2018-12-04'
     - major: '1'
-      status: unknown
-      released_at: "2020-01-13"
+      status: eol
+      released_at: '2020-01-13'
     - major: '2'
-      status: unknown
-      released_at: "2020-07-06"
+      status: eol
+      released_at: '2020-07-06'
     - major: '3'
       status: unknown
-      released_at: "2020-10-11"
+      released_at: '2020-10-11'
     - major: '4'
       status: unknown
-      released_at: "2024-07-03"
+      released_at: '2024-07-03'
     - major: '5'
       status: current
-      released_at: "2026-07-15"
+      released_at: '2026-07-15'
 fit:
   use_when:
     - {statement: "You build a Vue app and want PrimeTek themed components including data tables, dialogs, menus, and form controls.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/primevue). npm time: major 0 last published 2018-12-04; major 2 first published 2020-05-15; zero publishes since || npm time: major 1 last publis…'
+    source_url: https://registry.npmjs.org/primevue
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable primevue version was not pinned in this revision; check official PrimeVue and PrimeUI releases."
   - "Exact current PrimeUI licence and migration terms were not pinned in this revision."

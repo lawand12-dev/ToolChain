@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2019-06-16"
+      status: eol
+      released_at: '2019-06-16'
     - major: '2'
       status: unknown
-      released_at: "2023-12-08"
+      released_at: '2023-12-08'
     - major: '3'
       status: current
-      released_at: "2026-11-05"
+      released_at: '2026-11-05'
 fit:
   use_when:
     - {statement: "You create 2D retro games in Python and want built-in sprite, tilemap, sound, and music editors.", evidence_ids: ["ev-002"]}
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyxel/json). pypi releases: major 1 last published 2023-07-08; major 3 first published 2026-11-05; zero publishes since'
+    source_url: https://pypi.org/pypi/pyxel/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pyxel releases."
   - "Current supported Python and platform packaging specifics were not pinned in this revision."

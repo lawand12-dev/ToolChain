@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.5.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2008-04-11"}, {major: "16", status: "unknown", released_at: "2016-03-19"}, {major: "17", status: "unknown", released_at: "2017-04-20"}, {major: "18", status: "unknown", released_at: "2018-05-16"}, {major: "19", status: "unknown", released_at: "2019-01-21"}, {major: "20", status: "unknown", released_at: "2020-11-27"}, {major: "21", status: "unknown", released_at: "2021-09-28"}, {major: "22", status: "unknown", released_at: "2022-01-29"}, {major: "23", status: "unknown", released_at: "2023-01-02"}, {major: "24", status: "unknown", released_at: "2024-01-23"}, {major: "25", status: "unknown", released_at: "2025-01-12"}, {major: "26", status: "current", released_at: "2026-03-15"}]}
+versions: {"scheme":"semver","latest_stable":"26.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2008-04-11"},{"major":"16","status":"eol","released_at":"2016-03-19"},{"major":"17","status":"eol","released_at":"2017-04-20"},{"major":"18","status":"eol","released_at":"2018-05-16"},{"major":"19","status":"eol","released_at":"2019-01-21"},{"major":"20","status":"eol","released_at":"2020-11-27"},{"major":"21","status":"eol","released_at":"2021-09-28"},{"major":"22","status":"eol","released_at":"2022-01-29"},{"major":"23","status":"eol","released_at":"2023-01-02"},{"major":"24","status":"unknown","released_at":"2024-01-23"},{"major":"25","status":"unknown","released_at":"2025-01-12"},{"major":"26","status":"current","released_at":"2026-03-15"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python wrapper module around the OpenSSL library."
@@ -67,6 +67,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyopenssl/json). pypi releases: major 0 last published 2015-04-14; major 17 first published 2017-04-20; zero publishes since || pypi releases: major 1…'
+    source_url: https://pypi.org/pypi/pyopenssl/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

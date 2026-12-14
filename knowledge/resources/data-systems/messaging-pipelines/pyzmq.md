@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 27.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "27.3.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2010-08-29"}, {major: "13", status: "unknown", released_at: "2013-02-21"}, {major: "14", status: "unknown", released_at: "2013-10-28"}, {major: "15", status: "unknown", released_at: "2015-11-04"}, {major: "16", status: "unknown", released_at: "2016-10-10"}, {major: "17", status: "unknown", released_at: "2018-02-10"}, {major: "18", status: "unknown", released_at: "2019-02-19"}, {major: "19", status: "unknown", released_at: "2020-02-25"}, {major: "20", status: "unknown", released_at: "2020-11-13"}, {major: "21", status: "unknown", released_at: "2021-01-14"}, {major: "22", status: "unknown", released_at: "2021-01-28"}, {major: "23", status: "unknown", released_at: "2022-05-19"}, {major: "24", status: "unknown", released_at: "2022-09-15"}, {major: "25", status: "unknown", released_at: "2023-01-12"}, {major: "26", status: "unknown", released_at: "2024-04-15"}, {major: "27", status: "current", released_at: "2025-06-13"}]}
+versions: {"scheme":"semver","latest_stable":"27.3.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2010-08-29"},{"major":"13","status":"eol","released_at":"2013-02-21"},{"major":"14","status":"eol","released_at":"2013-10-28"},{"major":"15","status":"eol","released_at":"2015-11-04"},{"major":"16","status":"eol","released_at":"2016-10-10"},{"major":"17","status":"eol","released_at":"2018-02-10"},{"major":"18","status":"eol","released_at":"2019-02-19"},{"major":"19","status":"eol","released_at":"2020-02-25"},{"major":"20","status":"eol","released_at":"2020-11-13"},{"major":"21","status":"eol","released_at":"2021-01-14"},{"major":"22","status":"eol","released_at":"2021-01-28"},{"major":"23","status":"eol","released_at":"2022-05-19"},{"major":"24","status":"eol","released_at":"2022-09-15"},{"major":"25","status":"eol","released_at":"2023-01-12"},{"major":"26","status":"unknown","released_at":"2024-04-15"},{"major":"27","status":"current","released_at":"2025-06-13"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python bindings for 0MQ."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyzmq/json). pypi releases: major 2 last published 2013-01-05; major 15 first published 2015-11-04; zero publishes since || pypi releases: major 13 la…'
+    source_url: https://pypi.org/pypi/pyzmq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

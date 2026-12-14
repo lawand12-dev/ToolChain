@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.56.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.56.0", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2021-06-15"}, {major: "5", status: "unknown", released_at: "2022-03-23"}, {major: "6", status: "unknown", released_at: "2023-08-28"}, {major: "7", status: "current", released_at: "2025-07-18"}]}
+versions: {"scheme":"semver","latest_stable":"7.56.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-06-15"},{"major":"5","status":"eol","released_at":"2022-03-23"},{"major":"6","status":"unknown","released_at":"2023-08-28"},{"major":"7","status":"current","released_at":"2025-07-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Pulumi package for creating and managing Amazon Web Services (AWS) cloud resources."
@@ -61,6 +61,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40pulumi%2Faws). npm registry @pulumi/aws@7.56.0 (main/types/exports inspected) plus README for pulumi/pulumi-aws describing “A Pulumi package for creatin…'
     source_url: https://registry.npmjs.org/%40pulumi%2Faws
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40pulumi%2Faws). npm time: major 4 last published 2022-03-11; major 6 first published 2023-06-14; zero publishes since || npm time: major 5 last…'
+    source_url: https://registry.npmjs.org/%40pulumi%2Faws
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

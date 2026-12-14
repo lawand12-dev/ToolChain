@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-08-12"
+      status: eol
+      released_at: '2014-08-12'
     - major: '1'
-      status: unknown
-      released_at: "2017-06-05"
+      status: eol
+      released_at: '2017-06-05'
     - major: '2'
       status: unknown
-      released_at: "2020-05-05"
+      released_at: '2020-05-05'
     - major: '3'
       status: current
-      released_at: "2022-10-26"
+      released_at: '2022-10-26'
 fit:
   use_when:
     - {statement: "You want small, optional CSS modules for grids, forms, and buttons without a JavaScript component framework.", evidence_ids: ["ev-002"]}
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/purecss). npm time: major 0 last published 2017-01-06; major 2 first published 2020-05-02; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/purecss
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pure CSS releases."
   - "Current release cadence of the pure-css/pure repository was not pinned in this revision."

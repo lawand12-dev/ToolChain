@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2011-11-07"
+      status: eol
+      released_at: '2011-11-07'
     - major: '1'
-      status: unknown
-      released_at: "2017-03-10"
+      status: eol
+      released_at: '2017-03-10'
     - major: '2'
       status: unknown
-      released_at: "2017-11-06"
+      released_at: '2017-11-06'
     - major: '3'
       status: current
-      released_at: "2026-09-27"
+      released_at: '2026-09-27'
 fit:
   use_when:
     - statement: "Maintaining existing jQuery/QUnit suites that must keep passing in place."
@@ -124,6 +124,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/qunit). npm time: major 0 last published 2017-03-10; major 3 first published 2024-07-12; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/qunit
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable QUnit version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Current maintenance cadence and Node/browser runner support were not pinned here; verify the pinned major."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.3.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-05-17"}, {major: "3", status: "unknown", released_at: "2022-12-23"}, {major: "4", status: "unknown", released_at: "2024-01-19"}, {major: "5", status: "unknown", released_at: "2024-09-17"}, {major: "6", status: "unknown", released_at: "2025-08-11"}, {major: "7", status: "current", released_at: "2026-11-06"}]}
+versions: {"scheme":"semver","latest_stable":"7.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-05-17"},{"major":"3","status":"unknown","released_at":"2022-12-23"},{"major":"4","status":"unknown","released_at":"2024-01-19"},{"major":"5","status":"unknown","released_at":"2024-09-17"},{"major":"6","status":"unknown","released_at":"2025-08-11"},{"major":"7","status":"current","released_at":"2026-11-06"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pure-Python PDF library for merging, splitting, extracting text and forms."
@@ -99,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pypdf/json). pypi releases: major 1 last published 2014-05-17; major 3 first published 2022-12-23; zero publishes since'
+    source_url: https://pypi.org/pypi/pypdf/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

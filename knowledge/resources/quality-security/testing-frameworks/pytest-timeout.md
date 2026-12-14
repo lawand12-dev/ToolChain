@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-02-27"}, {major: "1", status: "unknown", released_at: "2015-11-15"}, {major: "2", status: "current", released_at: "2021-10-10"}]}
+versions: {"scheme":"semver","latest_stable":"2.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-02-27"},{"major":"1","status":"eol","released_at":"2015-11-15"},{"major":"2","status":"current","released_at":"2021-10-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: pytest plugin to abort hanging tests."
@@ -62,6 +62,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-timeout). README for pytest-dev/pytest-timeout describes “pytest plugin to abort hanging tests.”; install tokens seen: pip; config files named in…'
     source_url: https://github.com/pytest-dev/pytest-timeout
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-timeout/json). pypi releases: major 0 last published 2015-08-14; major 2 first published 2021-10-10; zero publishes since || pypi releases: maj…'
+    source_url: https://pypi.org/pypi/pytest-timeout/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:
