@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {"npm_package":"@octokit/rest","github_repo":"octokit/rest.js"}
 links:
   official_site: null
-  documentation: https://github.com/octokit/rest.js#readme
+  documentation: https://octokit.github.io/rest.js/
   repository: "https://github.com/octokit/rest.js"
   changelog: null
   pricing: null
