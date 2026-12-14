@@ -17,7 +17,7 @@ links:
   official_site: "https://datatracker.ietf.org/doc/html/rfc6749"
   documentation: "https://www.rfc-editor.org/rfc/rfc6749.txt"
 license:
-  spdx: null
+  spdx: LicenseRef-IETF-Trust-Legal-Provisions
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

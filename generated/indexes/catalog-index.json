@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:55:44.000Z",
+  "generated_at": "2026-12-14T17:56:37.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -2753,7 +2753,7 @@
       ],
       "summary": "IETF standard defining the OAuth 2.0 authorization framework: actors, flows, access tokens, and refresh tokens for delegated API authorization.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-IETF-Trust-Legal-Provisions",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -2855,7 +2855,7 @@
       ],
       "summary": "Identity layer on OAuth 2.0 (OpenID Connect Core 1.0) adding ID Tokens, UserInfo, and discovery so clients can verify user authentication.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-OpenID-Foundation-Specification-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -29141,7 +29141,7 @@
       ],
       "summary": "Lightweight remote procedure call protocol using JSON-encoded requests, responses, and notifications over transports such as HTTP and WebSockets.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-JSON-RPC-Specification-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"
@@ -35878,7 +35878,7 @@
       ],
       "summary": "Lightweight publish-subscribe messaging protocol for telemetry and commands between constrained devices, brokers, and applications.",
       "latest_stable": "5.0",
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-OASIS-Document-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-12"
@@ -38430,7 +38430,7 @@
       ],
       "summary": "OASIS standard protocol for building and consuming RESTful data APIs with rich querying, entity models, and JSON or XML representations over HTTP.",
       "latest_stable": null,
-      "license_spdx": null,
+      "license_spdx": "LicenseRef-OASIS-Document-License",
       "software_status": "active",
       "verification_status": "partially_verified",
       "last_verified_at": "2026-12-11"

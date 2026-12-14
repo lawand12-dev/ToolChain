@@ -14,7 +14,7 @@ links:
   official_site: "https://mqtt.org"
   documentation: "https://mqtt.org/getting-started/"
 license:
-  spdx: null
+  spdx: LicenseRef-OASIS-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -67,6 +67,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "5.0"
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:mqtt: license.spdx (source: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html).'
+    source_url: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns: []
 spec:
   resource_subtype: "open_standard"

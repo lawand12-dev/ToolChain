@@ -17,7 +17,7 @@ links:
   official_site: "https://openid.net/specs/openid-connect-core-1_0.html"
   documentation: "https://openid.net/developers/specs/"
 license:
-  spdx: null
+  spdx: LicenseRef-OpenID-Foundation-Specification-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:

@@ -1,0 +1,66 @@
+{
+ "observed_at": "2026-12-14",
+ "source": "license.spdx wave-license8 custom-grant pass on the 47 residuals in staging/wave-license7/residual.json: official pages and official specification documents fetched 2026-12-14 via shell (Python urllib/curl) and webfetch, one official-page fetch minimum per record. Drafted LicenseRef-<ShortName> ONLY where the fetched official page verbatim grants concrete permissions under a named license/grant with no SPDX equivalent (OAuth 2.0 under the IETF Trust Legal Provisions/BCP 78 document regime, excluding its extracted-code-only Simplified BSD term; OpenID Connect under the OIDF copyright license; JSON-RPC, MQTT and OData specifications under their document notices, MQTT/OData sharing the OASIS notice token). Spec-document records whose fetched pages merely say free/open-source with no named grant, license a manual/component/product/website/docs instead of the record subject, state mixed or conflicting terms, or were unreachable this session remain residual with verbatim quotes/errors in staging/wave-license8/residual.json. In particular tech:raml remains residual: raml.org/legal states the RAML language 'can be used freely without a license' and documentation is under 'Creative Commons BY-SA' with no version stated (rechecked raml-spec repo this session; no version found).",
+ "drafts": [
+  {
+   "record_id": "resource:oauth-2-specification",
+   "observed_at": "2026-12-14",
+   "source_url": "https://datatracker.ietf.org/doc/html/rfc6749",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "LicenseRef-IETF-Trust-Legal-Provisions",
+     "evidence_note": "wave-license8 custom-grant pass: official RFC 6749 HTML fetched this session (HTTP 200) states verbatim 'Copyright Notice Copyright (c) 2012 IETF Trust and the persons identified as the document authors. All rights reserved. This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents ( http://trustee.ietf.org/license-info ) in effect on the date of publication of this document. Please review these documents carefully, as they describe your rights and restrictions with respect to this document.' The IETF Trust Legal Provisions page fetched this session (https://trustee.ietf.org/license-info/ -> https://trustee.ietf.org/documents/trust-legal-provisions/, HTTP 200) states verbatim 'These Legal Provisions describe the rights and licenses that the IETF Trust grants to others with respect to such IETF Contributions and IETF Documents'. Record subject is the RFC 6749 specification document itself (standard_body IETF, spec_version RFC 6749), so the document grant is the named IETF Trust Legal Provisions / BCP 78 regime, which has no SPDX equivalent. Scope note: the same RFC page separately states verbatim 'Code Components extracted from this document must include Simplified BSD License text as described in Section 4.e of the Trust Legal Provisions' — that Simplified BSD term governs extracted code only and is NOT drafted as this specification record's license. Drafted LicenseRef-IETF-Trust-Legal-Provisions."
+    }
+   }
+  },
+  {
+   "record_id": "resource:openid-connect-specification",
+   "observed_at": "2026-12-14",
+   "source_url": "https://openid.net/specs/openid-connect-core-1_0.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "LicenseRef-OpenID-Foundation-Specification-License",
+     "evidence_note": "wave-license8 custom-grant pass: official OpenID Connect Core 1.0 specification HTML fetched this session (HTTP 200), Appendix C Notices, states verbatim 'Copyright (c) 2023 The OpenID Foundation. The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft or Final Specification solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts and Final Specifications based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.' Record subject is this specification (standard_body OpenID Foundation, spec_version OpenID Connect Core 1.0). The OIDF copyright license is a named grantor grant with concrete permissions and purpose/attribution limits, with no SPDX equivalent. Drafted LicenseRef-OpenID-Foundation-Specification-License."
+    }
+   }
+  },
+  {
+   "record_id": "tech:jsonrpc",
+   "observed_at": "2026-12-14",
+   "source_url": "https://www.jsonrpc.org/specification",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "LicenseRef-JSON-RPC-Specification-License",
+     "evidence_note": "wave-license8 custom-grant pass: official specification page fetched this session (HTTP 200) states verbatim 'Copyright (C) 2007-2010 by the JSON-RPC Working Group This document and translations of it may be used to implement JSON-RPC, it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way. The limited permissions granted above are perpetual and will not be revoked.' Record subject is the JSON-RPC specification (maintainer JSON-RPC community, official_site jsonrpc.org). Concrete permission text under the JSON-RPC Working Group notice, with no SPDX equivalent (the no-modification condition excludes the plain BSD/CC templates). Drafted LicenseRef-JSON-RPC-Specification-License."
+    }
+   }
+  },
+  {
+   "record_id": "tech:mqtt",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "LicenseRef-OASIS-Document-License",
+     "evidence_note": "wave-license8 custom-grant pass: mqtt.org fetched this session states no license, so the official OASIS MQTT Version 5.0 specification document (record standard_body OASIS Open, spec_version/latest_stable 5.0) was fetched this session (HTTP 200). Its Notices state verbatim 'Copyright © OASIS Open 2019. All Rights Reserved. All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the \"OASIS IPR Policy\"). The full Policy may be found at the OASIS website. This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English. The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.' Concrete permission text under the named OASIS IPR Policy notice, with no SPDX equivalent. Drafted LicenseRef-OASIS-Document-License (same OASIS document-notice token as tech:odata)."
+    }
+   }
+  },
+  {
+   "record_id": "tech:odata",
+   "observed_at": "2026-12-14",
+   "source_url": "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html",
+   "fields": {
+    "license.spdx": {
+     "before": null,
+     "draft_after": "LicenseRef-OASIS-Document-License",
+     "evidence_note": "wave-license8 custom-grant pass: odata.org fetched this session states no license, so the official OASIS OData Version 4.01 specification document (record standard_body OASIS, official_site odata.org) was fetched this session (HTTP 200). Its Notices state verbatim 'Copyright © OASIS Open 2020. All Rights Reserved. All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the \"OASIS IPR Policy\"). The full Policy may be found at the OASIS website. This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English. The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.' Concrete permission text under the named OASIS IPR Policy notice, with no SPDX equivalent. Drafted LicenseRef-OASIS-Document-License (same OASIS document-notice token as tech:mqtt)."
+    }
+   }
+  }
+ ]
+}

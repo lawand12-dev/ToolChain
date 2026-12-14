@@ -12,7 +12,7 @@ tags: ["open-standard", "api-first", "typed"]
 maintainer: {name: "OASIS", type: "foundation", url: "https://www.odata.org"}
 links: {official_site: "https://www.odata.org", documentation: "https://www.odata.org/documentation/", repository: null, changelog: null, pricing: null, security_advisories: null}
 license:
-  spdx: null
+  spdx: LicenseRef-OASIS-Document-License
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
@@ -56,6 +56,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "OData presents the Open Data Protocol at odata.org as an OASIS standard for RESTful data APIs.", source_url: "https://www.odata.org", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "OData documentation defines entity models, URL conventions, query options, and JSON/XML representations for V4 services.", source_url: "https://www.odata.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:odata: license.spdx (source: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html).'
+    source_url: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current OASIS OData edition and errata were not pinned in this revision; check docs.oasis-open.org for the edition implemented."
   - "Exact implementation profiles (for example SAP Gateway or Microsoft Dynamics) were not verified in this revision."
