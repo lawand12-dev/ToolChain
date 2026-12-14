@@ -23,6 +23,13 @@ pricing:
   summary: "Hosted CDP billed by tracked users/events with entry tiers; verify current MTU/event pricing on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free permanently, capped at 1,000 visitors (MTUs).
+    - name: Team
+      price_usd_month: 120
+      summary: $120/month base fee includes first 10,000 MTUs; overages $12 per 1,000 MTUs (10,001-25,000), $11 per 1,000 MTUs (25,001-100,000), $10 per 1,000 MTUs (over 100,000).
 platforms: ["cloud", "linux", "macos", "windows", "ios", "android"]
 languages: ["TypeScript", "JavaScript", "Python", "Java", "Swift", "Kotlin", "Ruby", "PHP"]
 software_status: {state: "active", replaced_by: null, note: "Hosted customer data infrastructure: collection sources and destination routing are vendor-operated; not self-hostable as a service."}
@@ -74,6 +81,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:segment: versions.latest_stable (source: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0).'
     source_url: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:segment: pricing.tiers (source: https://www.twilio.com/en-us/products/connections/pricing).'
+    source_url: https://www.twilio.com/en-us/products/connections/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

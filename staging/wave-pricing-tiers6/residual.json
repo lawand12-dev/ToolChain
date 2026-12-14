@@ -1,0 +1,107 @@
+[
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "New channels tried this session (cap 2 fetches): tabnine.com/pricing scrape still redirects to Tricentis contact-us quoting \"our sales team is here to help\"; official Tabnine docs subscription-plans page fetched this session lists plan names with no prices (\"Last updated 2 years ago\"); no numeric tiers on official pages.",
+    "url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "New channels tried this session (cap 2 fetches): official cloud.aquasec.com Unit Calculator fetched this session shows unit counts only (\"0 resources x 5 units/resource\", \"0 Units\") with no USD rates; aquasec.com/pricing re-scrape still states only \"Pricing is based on the number of code repositories.\" and \"Pricing is based on the number of workloads, such as AWS EC2 instances, Fargate containers, Lambda functions, etc.\"",
+    "url": "https://www.aquasec.com/pricing/"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "defunct: official Equinix docs shutdown page fetched this session states \"Equinix Metal was sunset on June 30, 2026\" and \"June 30, 2026 was the last day to access Metal instances\"; no pricing tiers (product shut down, successor pricing not drafted onto old record).",
+    "url": "https://docs.equinix.com/goodbye-metal/"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "New channels tried this session (cap 2 fetches): official Hazelcast Cloud docs (serverless-cluster) fetched this session states Cloud Standard \"clusters are billed monthly only for the amount of storage that you use\" with no numeric rates; hazelcast.com/pricing re-scrape still states \"Reach out to us for pricing details on the Hazelcast platform.\"",
+    "url": "https://hazelcast.com/pricing/"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "New channel tried this session (cap 2 fetches incl. site-scoped search): marqo.ai/pricing scrape still redirects to /book-demo (\"Book a 30-minute demo\"); site:marqo.ai search found no official pricing tiers or numeric prices.",
+    "url": "https://www.marqo.ai/book-demo"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "defunct: official Patronus docs page fetched this session states \"The LLM evaluation platform documented on this site is retired and no longer offered. Its evaluation API, SDKs, evaluators, Lynx, GLIDER and Percival are all retired.\"; no pricing tiers fetched (retired product, not drafted).",
+    "url": "https://docs.patronus.ai/docs?redirect_uri=/docs/usage-based-pricing"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "New channel tried this session (cap 2 fetches incl. site-scoped search): picovoice.ai/pricing scrape still redirects to /contact/ quoting \"Contact our sales experts about on-device AI SDKs for real-time voice, language, and vision understanding.\"; official docs FAQ found via search states extended use requires contacting sales; no numeric prices.",
+    "url": "https://picovoice.ai/contact/"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "New channel tried this session: official Palo Alto Networks Prisma Cloud Enterprise Edition Credit Guide landing page fetched this session describes only \"the Prisma Cloud Enterprise Edition credit model, cloud security module bundles, and individual module credit requirements\" (gated PDF download); site-scoped search found no numeric per-credit USD prices on official pages.",
+    "url": "https://www.paloaltonetworks.com/resources/guides/prisma-cloud-enterprise-edition-licensing-guide"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "New channel tried this session (cap 2 fetches incl. site-scoped search): superglue.ai/pricing re-scrape still quote-only, quoting \"We agree the price with each firm, based on the number of seats and the expected usage, with an annual license. Talk to us and we put a quote together\"; no numeric prices.",
+    "url": "https://superglue.ai/pricing/"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "New channel tried this session (cap 2 fetches incl. site-scoped search): wiz.io/pricing re-scrape still custom-quote only (\"get a custom quote\"; \"we'll get you a customized quote ASAP\" in page description); no numeric prices for Wiz One/Wiz Go/a la carte on official pages.",
+    "url": "https://www.wiz.io/pricing"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "New vendor-store channels tried this session (cap 2 fetches): e-shop.iar.com fetched this session is an Eclipse-plugin download page, not a price store; iar.com/buy scrape redirects to the Contact sales page (iar.com/about/contact/sales) listing regional sales contacts with no prices; official how-to-buy page names User/Capacity licenses with no numeric prices.",
+    "url": "https://www.iar.com/buy"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "New channel tried this session: pachyderm.com/pricing re-scrape failed again with decisive error \"WEBSITE_ACCESS_ERROR: The page could not be retrieved or had no usable content. Check that the URL is publicly reachable, then retry.\"; site:pachyderm.com search returned only WEBSITE_ACCESS_ERROR results, so no verified tiers.",
+    "url": "https://www.pachyderm.com/pricing"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "defunct/renamed: official Palo Alto Networks Cortex XCOR page fetched this session (successor) states \"Cortex XCOR operates on a flexible, credit-based consumption model\" with rates for Data Processed/Data Persisted but no numeric USD rates; per rules successor pricing is not drafted onto the old Chronosphere record.",
+    "url": "https://www.paloaltonetworks.com/cortex/xcor"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "New channels tried this session: official Keeper pricing page re-scrape returned empty highlights (JS pricing not in fetched excerpts); official Secrets Manager page found via site-scoped search states it \"is licensed on a per-user, per-year basis\" and \"For detailed pricing or a custom quote, contact our sales team\" with no numeric Secrets Manager rate; catalog record is Keeper Secrets Manager, so password-manager plan prices from the official blog table were not drafted onto it.",
+    "url": "https://www.keepersecurity.com/pricing/business-and-enterprise.html"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "defunct: official OpenAI video-generation guide fetched this session states \"The Sora 2 models and Videos API were shut down on September 24, 2026 and are no longer available. No one-to-one replacement API is available.\"; no pricing tiers fetched.",
+    "url": "https://developers.openai.com/api/docs/guides/video-generation"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "New channel tried this session: official DEV Organizations page (core.forem.com/organizations, fetched this session) lists \"Standard Organization Free on DEV\" and \"Pro Organization Early access\" with \"Start free\" but no numeric Pro price; dev.to/pricing previously redirected to a loading profile page with tiers=[].",
+    "url": "https://dev.to/organizations"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "New channel tried this session: successor homepage theagi.company re-fetched this session shows only \"Talk to us\" / \"Book a call\" actions for AGI-0/platform; official shop.theagi.company found via search is a merch shop (\"buy merch\"), not product pricing; no numeric tiers fetched.",
+    "url": "https://theagi.company/"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "New channel tried this session (cap 2 fetches incl. site-scoped search): official Orca pricing-model blog fetched this session states \"simple, predictable pricing based on the number of cloud workloads you need to protect\" (one SKU, no tiers) with no numeric per-workload USD rate.",
+    "url": "https://orca.security/resources/blog/cloud-security-simple-pricing/"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "Official site retry this session (bytewax.io/pricing) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; site:bytewax.io search results likewise show hostname no longer exists; no official pricing page fetched.",
+    "url": "https://bytewax.io/pricing"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "Official site retry this session (www.lepton.ai/pricing) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; site-scoped search found only third-party acquisition reports (not used for tier facts); no official Lepton pricing page fetched.",
+    "url": "https://www.lepton.ai/pricing"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "Official site retry this session (ultralightjs.com/pricing) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; site:ultralightjs.com search returned no results; no official pricing page fetched.",
+    "url": "https://ultralightjs.com/pricing"
+  }
+]

@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary hyperscale cloud billed by product usage, region, and plan; current prices belong on official Tencent Cloud pricing/docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Pay-as-you-go per service (representative COS unit pricing quoted in USD): STANDARD storage 0.016 USD/GB/month, STANDARD_IA storage 0.018 USD/GB/month, STANDARD read/write requests 0.002 USD per 10k requests.'
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:tencent: license.spdx (source: https://www.tencentcloud.com/pricing).'
     source_url: https://www.tencentcloud.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:tencent: pricing.tiers (source: https://www.tencentcloud.com/document/product/436/40099?lang=en).'
+    source_url: https://www.tencentcloud.com/document/product/436/40099?lang=en
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

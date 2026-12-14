@@ -26,6 +26,16 @@ pricing:
   summary: "GaussDB is a proprietary Huawei offering; license and commercial terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Centralized (Single)
+      price_usd_month: null
+      summary: $1,396.22 USD/year (for reference only), general-purpose configuration shown on the international product page.
+    - name: Centralized (1 primary + 2 standby)
+      price_usd_month: null
+      summary: $4,188.66 USD/year (for reference only) for enterprises with moderate data volumes and high reliability requirements.
+    - name: Distributed (Combined)
+      price_usd_month: null
+      summary: $23,320.71 USD/year (for reference only) for enterprise applications requiring scalability.
 platforms: ["linux", "cloud"]
 languages: ["SQL"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:gaussdb: license.spdx (source: https://www.huawei.com/en/products/database/gaussdb).'
     source_url: https://www.huawei.com/en/products/database/gaussdb
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:gaussdb: pricing.tiers (source: https://www.huaweicloud.com/intl/en-us/product/gaussdb.html).'
+    source_url: https://www.huaweicloud.com/intl/en-us/product/gaussdb.html
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

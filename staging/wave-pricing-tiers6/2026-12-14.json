@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:segment",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.twilio.com/en-us/products/connections/pricing",
+      "context_request_id": "09e6aa38-963a-4dba-b943-ffc78df92b0e",
+      "evidence_note": "Official Twilio Segment Connections pricing page fetched this session states: \"Free covers 1,000 visitors at $0. Team starts at $120/month for 10,000, then adds $10 per 1,000 visitors beyond that. Business is custom volume — contact sales for a quote.\"; official Twilio Help Center Team-plan page fetched this session adds tiered MTU overages: \"$12 per 1,000 MTUs\" (10,001-25,000), \"$11 per 1,000 MTUs\" (25,001-100,000), \"$10 per 1,000 MTUs\" (over 100,000).",
+      "tiers_draft": [
+        {
+          "name": "Free",
+          "price_usd_month": 0,
+          "summary": "Free permanently, capped at 1,000 visitors (MTUs)."
+        },
+        {
+          "name": "Team",
+          "price_usd_month": 120,
+          "summary": "$120/month base fee includes first 10,000 MTUs; overages $12 per 1,000 MTUs (10,001-25,000), $11 per 1,000 MTUs (25,001-100,000), $10 per 1,000 MTUs (over 100,000)."
+        }
+      ],
+      "review_note": "Official Twilio Segment Connections pricing page fetched this session states: \"Free covers 1,000 visitors at $0. Team starts at $120/month for 10,000, then adds $10 per 1,000 visitors beyond that. Business is custom volume — contact sales for a quote.\"; official Twilio Help Center Team-plan page fetched this session adds tiered MTU overages: \"$12 per 1,000 MTUs\" (10,001-25,000), \"$11 per 1,000 MTUs\" (25,001-100,000), \"$10 per 1,000 MTUs\" (over 100,000)."
+    },
+    {
+      "record_id": "tech:tencent",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.tencentcloud.com/document/product/436/40099?lang=en",
+      "context_request_id": "b1fd5e77-9127-4638-ad45-0fc6fbb5aa1b",
+      "evidence_note": "Official Tencent Cloud COS docs page (Storage Usage Fees, fetched this session) quotes USD list prices in billing examples: \"STANDARD storage usage: 0.016 USD/GB/month\", \"STANDARD_IA storage usage fees are calculated as 0.018 USD/GB/month\", \"STANDARD storage read request, write request: 0.002 USD/10k requests\"; usage-only, single Usage tier with monthly price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Pay-as-you-go per service (representative COS unit pricing quoted in USD): STANDARD storage 0.016 USD/GB/month, STANDARD_IA storage 0.018 USD/GB/month, STANDARD read/write requests 0.002 USD per 10k requests."
+        }
+      ],
+      "review_note": "Official Tencent Cloud COS docs page (Storage Usage Fees, fetched this session) quotes USD list prices in billing examples: \"STANDARD storage usage: 0.016 USD/GB/month\", \"STANDARD_IA storage usage fees are calculated as 0.018 USD/GB/month\", \"STANDARD storage read request, write request: 0.002 USD/10k requests\"; usage-only, single Usage tier with monthly price null."
+    },
+    {
+      "record_id": "tech:gaussdb",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.huaweicloud.com/intl/en-us/product/gaussdb.html",
+      "context_request_id": "359db5df-e260-41f0-b09b-1b4844748dc0",
+      "evidence_note": "Official Huawei Cloud international GaussDB product page fetched this session lists USD annual reference prices: \"Centralized (Single) $1,396.22 USD/year (for reference only)\", \"Centralized (1 primary + 2 standby) $4,188.66 USD/year (for reference only)\", \"Distributed (Combined) $23,320.71 USD/year (for reference only)\"; annual prices, so monthly prices are null. No currency conversion applied.",
+      "tiers_draft": [
+        {
+          "name": "Centralized (Single)",
+          "price_usd_month": null,
+          "summary": "$1,396.22 USD/year (for reference only), general-purpose configuration shown on the international product page."
+        },
+        {
+          "name": "Centralized (1 primary + 2 standby)",
+          "price_usd_month": null,
+          "summary": "$4,188.66 USD/year (for reference only) for enterprises with moderate data volumes and high reliability requirements."
+        },
+        {
+          "name": "Distributed (Combined)",
+          "price_usd_month": null,
+          "summary": "$23,320.71 USD/year (for reference only) for enterprise applications requiring scalability."
+        }
+      ],
+      "review_note": "Official Huawei Cloud international GaussDB product page fetched this session lists USD annual reference prices: \"Centralized (Single) $1,396.22 USD/year (for reference only)\", \"Centralized (1 primary + 2 standby) $4,188.66 USD/year (for reference only)\", \"Distributed (Combined) $23,320.71 USD/year (for reference only)\"; annual prices, so monthly prices are null. No currency conversion applied."
+    }
+  ]
+}
