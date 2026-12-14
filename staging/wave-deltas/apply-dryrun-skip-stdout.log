@@ -1,0 +1,26 @@
+{
+  "mode": "dry-run",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/wave-deltas/version-drafts.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [
+    "versions.tracked_majors"
+  ],
+  "applied": [],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 0,
+    "applied_records": 0,
+    "applied_fields": 0,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 0
+  }
+}

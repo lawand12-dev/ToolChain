@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-12-14",
+  "source": "generated/catalog.json (read-only)",
+  "criteria": "entry NOT strict-placeholder AND status in (eol,maintenance) AND no snapshot_path. No draft proposed; leader decides (snapshot creation vs status change).",
+  "summary": {
+    "records": 12,
+    "entries": 12,
+    "by_status": {
+      "eol": 5,
+      "maintenance": 7
+    },
+    "warnings_if_snapshots_added": "each listed entry currently warns (status!=current, no snapshot); adding snapshot_path clears 1/entry"
+  },
+  "records": [
+    {
+      "record_id": "mcp:puppeteer",
+      "scheme": "calver",
+      "latest_stable": "2025.5.12",
+      "entries": [
+        {
+          "major": "2025",
+          "status": "eol",
+          "released_at": null,
+          "eol_at": null,
+          "docs_url": "https://registry.npmjs.org/@modelcontextprotocol%2fserver-puppeteer",
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    },
+    {
+      "record_id": "tech:angular-cli",
+      "scheme": "semver",
+      "latest_stable": "22.3.1",
+      "entries": [
+        {
+          "major": "21",
+          "status": "maintenance",
+          "released_at": "2025-11-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:angular-material",
+      "scheme": "semver",
+      "latest_stable": "22.3.3",
+      "entries": [
+        {
+          "major": "21",
+          "status": "maintenance",
+          "released_at": "2025-11-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:apollo-server",
+      "scheme": "semver",
+      "latest_stable": "6.0.0",
+      "entries": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2022-10-10"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:autogen",
+      "scheme": "semver",
+      "latest_stable": "0.7.5",
+      "entries": [
+        {
+          "major": "0",
+          "status": "maintenance",
+          "released_at": "2025-09-30",
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    },
+    {
+      "record_id": "tech:hono",
+      "scheme": "semver",
+      "latest_stable": "5.0.1",
+      "entries": [
+        {
+          "major": "4",
+          "status": "maintenance",
+          "released_at": "2026-11-26",
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    },
+    {
+      "record_id": "tech:kubernetes",
+      "scheme": "semver",
+      "latest_stable": "1.37.2",
+      "entries": [
+        {
+          "major": "1.35",
+          "status": "maintenance",
+          "released_at": null,
+          "eol_at": "2027-02-28",
+          "docs_url": "https://kubernetes.io/docs/home/",
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    },
+    {
+      "record_id": "tech:nodejs",
+      "scheme": "semver",
+      "latest_stable": "26.7.0",
+      "entries": [
+        {
+          "major": "25",
+          "status": "eol",
+          "released_at": "2025-10-15",
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": "https://nodejs.org/en/about/releases/"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:npm",
+      "scheme": "semver",
+      "latest_stable": "12.2.3",
+      "entries": [
+        {
+          "major": "11",
+          "status": "maintenance",
+          "released_at": null,
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    },
+    {
+      "record_id": "tech:svelte",
+      "scheme": "semver",
+      "latest_stable": "5.60.2",
+      "entries": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": null,
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": "https://svelte.dev/docs/svelte/v5-migration-guide"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:traefik",
+      "scheme": "semver",
+      "latest_stable": "3.8.0",
+      "entries": [
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2024-02-12",
+          "eol_at": "2026-09-07",
+          "snapshot_path": null,
+          "migration_url": "https://doc.traefik.io/traefik/migration/v2-to-v3/"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vercel",
+      "scheme": "semver",
+      "latest_stable": "69.0.0",
+      "entries": [
+        {
+          "major": "58",
+          "status": "maintenance",
+          "released_at": null,
+          "eol_at": null,
+          "snapshot_path": null,
+          "migration_url": null
+        }
+      ]
+    }
+  ]
+}

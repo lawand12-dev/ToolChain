@@ -1,0 +1,21 @@
+records 3226, aliases 5305
+coverage no_spec            194
+coverage no_maintainer      18
+coverage no_relationships   498
+coverage license_unknown    523
+coverage version_unpinned   175
+coverage pricing_unknown    71
+coverage pricing_no_tiers   383
+errors   0
+warnings 7076
+  warn  mcp:aws-mcp: 0 is unknown without a version delta
+  warn  mcp:aws-mcp: 2025 is unknown without a version delta
+  warn  mcp:fetch: 0 is unknown without a version delta
+  warn  mcp:fetch: 2025 is unknown without a version delta
+  warn  mcp:git: 0 is unknown without a version delta
+  warn  mcp:git: 2025 is unknown without a version delta
+  warn  mcp:puppeteer: 2025 is eol without a version delta
+  warn  mcp:sqlite-mcp: 0 is unknown without a version delta
+  warn  mcp:time: 0 is unknown without a version delta
+  warn  mcp:time: 2025 is unknown without a version delta
+  ... 7066 more

@@ -1,0 +1,239 @@
+{
+  "generated_at": "2026-12-14",
+  "source": "generated/catalog.json (3226 records, read-only)",
+  "checker_logic": "scripts/check-catalog-quality.ts:89-93 warns iff status != 'current' and not snapshot_path",
+  "placeholder_definition_strict": "status=='unknown' AND no released_at AND no snapshot_path AND no migration_url",
+  "draft_scope": "class (a) records ONLY (all tracked_majors entries strict-placeholder)",
+  "census": {
+    "total_records": 3226,
+    "total_tracked_majors_entries": 8881,
+    "records_with_tracked_majors": 2306,
+    "status_totals": {
+      "unknown": 6552,
+      "current": 2291,
+      "eol": 8,
+      "supported": 16,
+      "maintenance": 14
+    },
+    "major_class_totals_mutually_exclusive": {
+      "plain_numeric": 8733,
+      "year_like_1970_2100": 135,
+      "weird_not_plain_integer": 13
+    },
+    "major_plain_integer_regex_total_^\\d+$": 8868,
+    "major_class_defs": {
+      "year_like_1970_2100": "^\\d+$ and 1970<=n<=2100",
+      "plain_numeric": "^\\d+$ and not year-like",
+      "weird_not_plain_integer": "not ^\\d+$ (dotted e.g. 1.0/3.2, date-like e.g. 2025-11-25)"
+    },
+    "entry_distribution_status_released_snapshot_majorclass": [
+      {
+        "status": "unknown",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 6365
+      },
+      {
+        "status": "current",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 2095
+      },
+      {
+        "status": "current",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 164
+      },
+      {
+        "status": "unknown",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "year_like_1970_2100",
+        "count": 110
+      },
+      {
+        "status": "unknown",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 77
+      },
+      {
+        "status": "current",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "year_like_1970_2100",
+        "count": 23
+      },
+      {
+        "status": "maintenance",
+        "has_released_at": true,
+        "has_snapshot_path": true,
+        "major_class": "plain_numeric",
+        "count": 7
+      },
+      {
+        "status": "current",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "weird_not_plain_integer",
+        "count": 5
+      },
+      {
+        "status": "maintenance",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 4
+      },
+      {
+        "status": "supported",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 4
+      },
+      {
+        "status": "supported",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 4
+      },
+      {
+        "status": "eol",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 3
+      },
+      {
+        "status": "eol",
+        "has_released_at": true,
+        "has_snapshot_path": true,
+        "major_class": "plain_numeric",
+        "count": 3
+      },
+      {
+        "status": "supported",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "weird_not_plain_integer",
+        "count": 3
+      },
+      {
+        "status": "supported",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "weird_not_plain_integer",
+        "count": 3
+      },
+      {
+        "status": "current",
+        "has_released_at": true,
+        "has_snapshot_path": true,
+        "major_class": "plain_numeric",
+        "count": 2
+      },
+      {
+        "status": "maintenance",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 2
+      },
+      {
+        "status": "supported",
+        "has_released_at": true,
+        "has_snapshot_path": true,
+        "major_class": "plain_numeric",
+        "count": 2
+      },
+      {
+        "status": "current",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "year_like_1970_2100",
+        "count": 1
+      },
+      {
+        "status": "current",
+        "has_released_at": true,
+        "has_snapshot_path": false,
+        "major_class": "weird_not_plain_integer",
+        "count": 1
+      },
+      {
+        "status": "eol",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "plain_numeric",
+        "count": 1
+      },
+      {
+        "status": "eol",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "year_like_1970_2100",
+        "count": 1
+      },
+      {
+        "status": "maintenance",
+        "has_released_at": false,
+        "has_snapshot_path": false,
+        "major_class": "weird_not_plain_integer",
+        "count": 1
+      }
+    ],
+    "record_classes": {
+      "a_all_placeholder": 0,
+      "b_mixed_placeholder_and_nonplaceholder": 28,
+      "c_all_nonplaceholder": 2278,
+      "empty_no_tracked_majors": 920,
+      "c_note": "c = non-empty tracked_majors with zero strict-placeholder entries (all entries non-placeholder)",
+      "empty_note": "empty = no tracked_majors at all; excluded from a/b/c",
+      "check_sum_a_b_c_empty": 3226
+    },
+    "warnings_replicated": {
+      "before": 6578,
+      "by_status": {
+        "unknown": 6552,
+        "eol": 5,
+        "supported": 14,
+        "maintenance": 7
+      },
+      "after_class_a_draft": 6578,
+      "cleared_by_class_a_draft": 0
+    },
+    "background_claim_check_DISCREPANCY": {
+      "claim_in_brief": "most unknown/eol/supported entries have released_at null (placeholder junk)",
+      "actual_unknown_entries": 6552,
+      "actual_unknown_with_released_at": 6475,
+      "actual_unknown_without_released_at": 77,
+      "strict_placeholder_entries_total": 77,
+      "strict_placeholder_entries_in_mixed_records_only": 77,
+      "warnings_from_strict_placeholder_entries_NOT_drafted": 77,
+      "all_unknown_ignoring_released_at_records_NOT_drafted_would_delete_real_released_at_dates": 10,
+      "conclusion": "brief premise does not hold on current catalog; class (a)=0 under stated definition, so draft is empty. Broadening definition would delete real per-major released_at dates (e.g. tech:twisted/tech:espnet) and was NOT done."
+    }
+  },
+  "summary": {
+    "draft_records": 0,
+    "entries_removed": 0,
+    "entries_preserved_from_same_record": 0,
+    "entries_synthesized": 0,
+    "warnings_before": 6578,
+    "warnings_after_class_a": 6578,
+    "warnings_cleared": 0
+  },
+  "validation": {
+    "all_after_majors_match_^\\d+(\\.\\d+)*$": true,
+    "validated_count": 0,
+    "note": "vacuous pass: 0 drafts. extract_major() tested separately in-session; no released_at/eol_at invented anywhere."
+  },
+  "drafts": []
+}

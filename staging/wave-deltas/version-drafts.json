@@ -1,0 +1,13 @@
+{
+  "api_diff": null,
+  "drafts": [],
+  "errors": [],
+  "limit": 500,
+  "observed_at": "2026-12-14",
+  "selection": {
+    "catalog_records": 3226,
+    "drafted": 0,
+    "failed": 0,
+    "selected": 0
+  }
+}

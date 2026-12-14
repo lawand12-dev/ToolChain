@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-14",
+  "candidates": [],
+  "generated_by": "scripts/draft-relationships.ts",
+  "limit": 500,
+  "summary": {
+    "by_relation": {},
+    "by_source": {
+      "collection": 0,
+      "eval-cooccurrence": 0,
+      "npm-dependency": 0
+    },
+    "candidates_total": 0,
+    "catalog_records": 3226,
+    "records_with_candidates": 0,
+    "selected_records": 498,
+    "zero_relationship_records": 498
+  }
+}
