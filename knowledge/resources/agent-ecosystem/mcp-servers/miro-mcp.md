@@ -29,6 +29,19 @@ pricing:
   model: "freemium"
   summary: "MCP requires a Miro account; Free plan has unlimited members with 3 editable boards, Starter $8/member/month billed yearly, Business $20/member/month billed yearly and Enterprise custom, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free for all users; includes 3 editable boards and 10 AI credits per month.
+    - name: Starter
+      price_usd_month: 8
+      summary: $8 per member/month, billed yearly; includes unlimited boards, 25 AI credits per member/month, and 500 MCP calls per day.
+    - name: Business
+      price_usd_month: 20
+      summary: $20 per member/month, billed yearly; includes 50 AI credits per member/month and 2,000 MCP calls per day.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing, from 30 members; includes AI credits starting from 2,500 per month, scaled by seat count, and 10,000 MCP calls per day.
 platforms: [cloud]
 languages: []
 software_status:

@@ -29,6 +29,22 @@ pricing:
   model: "freemium"
   summary: "Free to start; Developer usage from $0.004/min and Business/Devbox Plus $250/mo shown on official Namespace pricing page."
   status: verified
+  tiers:
+    - name: Developer
+      price_usd_month: null
+      summary: Pay as you go; no monthly commitment. Includes on-demand compute, Docker builds, Devboxes, managed GitHub runners, cloud image building, and cross-invocation caching.
+    - name: Team
+      price_usd_month: 100
+      summary: $100 per month; includes 100,000 unit minutes shared across CI and remote builds, 1,000 Docker builds, and increased concurrency; Devboxes are pay as you go and billed separately.
+    - name: Business
+      price_usd_month: 250
+      summary: $250 per month; includes 250,000 unit minutes shared across CI and remote builds, 2,500 Docker builds, high concurrency, and very large jobs and builds; Devboxes are pay as you go and billed separately.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes compute, Docker builds, Devboxes, audit log export, enterprise SSO, custom log and metric sinks, and very high build concurrency.
+    - name: Devbox Plus
+      price_usd_month: 250
+      summary: $250 per month; includes 50,000 Devbox Minutes, Linux/macOS/Windows, and 400GB-month storage; other usage is pay as you go.
 platforms: [cloud]
 languages: []
 software_status:

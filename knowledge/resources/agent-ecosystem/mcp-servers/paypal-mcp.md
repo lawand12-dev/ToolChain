@@ -29,6 +29,13 @@ pricing:
   model: "usage_based"
   summary: "Remote MCP follows PayPal account; standard domestic commercial transactions are 3.49% + fixed fee for PayPal Checkout per official PayPal fees page."
   status: verified
+  tiers:
+    - name: Plan 1
+      price_usd_month: 5
+      summary: 'Fixed-pricing example: $5 per month for a music streaming service.'
+    - name: Plan 2
+      price_usd_month: null
+      summary: 'Fixed-pricing example: $100 per year for a gym membership; no fixed monthly price is shown.'
 platforms: [cloud]
 languages: []
 software_status:

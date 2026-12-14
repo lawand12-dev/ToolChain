@@ -27,6 +27,19 @@ pricing:
   summary: "Prefect open source is Apache-2.0; Prefect Cloud hosted features are commercially licensed."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: Free forever; 2 users, up to 5 deployments, and 500 min of Prefect Serverless.
+    - name: Starter
+      price_usd_month: 100
+      summary: $100/month; 3 users, up to 20 deployments, and 75 hours of Prefect Serverless.
+    - name: Team
+      price_usd_month: 100
+      summary: $100/user/month; 4–8 users, up to 100 deployments, and 225 hours of Prefect Serverless.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; 5+ users, 2+ workspaces, and unlimited deployments.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python"]
 software_status:
@@ -78,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:prefect: pricing.tiers (source: https://www.prefect.io/pricing).'
+    source_url: https://www.prefect.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Prefect Cloud pricing and hosted feature limits were not verified in this record."

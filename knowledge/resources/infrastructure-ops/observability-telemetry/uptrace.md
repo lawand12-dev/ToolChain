@@ -31,6 +31,10 @@ pricing:
   summary: "Self-hosted open-core backend plus commercial cloud/enterprise tiers; exact license boundary and current prices are not pinned here — check official Uptrace docs/pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Uptrace Community Edition
+      price_usd_month: 0
+      summary: Self-hosted; free forever with no limits.
 platforms: ["linux", "cloud"]
 languages: ["Go"]
 software_status:
@@ -117,6 +121,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:uptrace: pricing.tiers (source: https://uptrace.dev/pricing).'
+    source_url: https://uptrace.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SPDX licensing for every Uptrace component/tier and current cloud pricing are not pinned here; verify on the official repository LICENSE and pricing pages before redistribution or budgeting."
 spec:

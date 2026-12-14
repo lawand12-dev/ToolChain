@@ -29,6 +29,25 @@ pricing:
   model: "freemium"
   summary: "Free $0/mo with 5,000 credits/month and no card; Launch $58/mo billed yearly $690 and Scale $458/mo billed yearly $5,490, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; 5,000 credits/month, 5 concurrent requests, community support, and no rollover.
+    - name: Build
+      price_usd_month: 16
+      summary: $16/month on annual billing ($190 billed yearly); 540K credits/year, 20 concurrent requests, email support, and top-ups.
+    - name: Launch
+      price_usd_month: 58
+      summary: $58/month on annual billing ($690 billed yearly); 3M credits/year, 50 concurrent requests, chat support, and top-ups.
+    - name: Growth
+      price_usd_month: 166
+      summary: $166/month on annual billing ($1,990 billed yearly); 14.4M credits/year, 100 concurrent requests, priority support, and residential network at scale.
+    - name: Scale
+      price_usd_month: 458
+      summary: $458/month on annual billing ($5,490 billed yearly); 60M credits/year, 200 to 400 concurrent requests, priority support, and committed capacity options.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing on committed volume; unlimited volume, custom concurrency (500 to 1000+), SLA, and dedicated account manager with premium support.
 platforms: [cloud]
 languages: ["TypeScript", "Python"]
 software_status:

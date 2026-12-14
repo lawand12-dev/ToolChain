@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary desktop runtime with free personal-use terms and paid commercial licensing; exact current terms/prices belong on official OrbStack pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Always free for personal, non-commercial use; run containers and Linux machines; community support.
+    - name: Pro
+      price_usd_month: 8
+      summary: $8 per user per month; business and commercial use; Debug Shell for container debugging, priority support, and batch organization purchases.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Companies with advanced needs; pricing not shown, contact sales; includes SAML SSO and invoice and PO payments.
 platforms: ["macos", "windows"]
 software_status:
   state: "active"

@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS priced on a usage-based model per the official pricing page; usage rates are not pinned in this entry."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Standard
+      price_usd_month: 5000
+      summary: Support package; includes Slack support channel, guided onboarding, help building custom agents, and 48-hour first response time.
+    - name: Advanced
+      price_usd_month: 10000
+      summary: Support package; includes Slack support channel, guided onboarding, help building custom agents, self-guided BYOC, help with BYOC deployments, security questionnaires and procurement, and 24-hour first response time.
+    - name: Premier
+      price_usd_month: 15000
+      summary: Support package; includes Slack support channel, guided onboarding, help building custom agents, self-guided BYOC, help with BYOC deployments, security questionnaires and procurement, priority feature requests, and 4-hour first response tim
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -93,6 +103,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:ellipsis: license.spdx (source: https://ellipsis.dev/pricing).'
     source_url: https://ellipsis.dev/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:ellipsis: pricing.tiers (source: https://www.ellipsis.dev/pricing).'
+    source_url: https://www.ellipsis.dev/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

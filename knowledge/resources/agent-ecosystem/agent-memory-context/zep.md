@@ -29,6 +29,16 @@ pricing:
   model: "freemium"
   summary: "Pricing: start free with 10,000 credits/month; Flex $125/month (50,000 credits) and Flex Plus $375/month (200,000 credits), Enterprise custom, per official pricing page."
   status: verified
+  tiers:
+    - name: Flex
+      price_usd_month: 125
+      summary: Billed monthly; credit-based, with 50,000 credits per month, then $25 per 10,000 credits. Auto-top-up at 20%; credits roll over for 30 days. Includes 600 requests per minute, 5 projects, 5 Context MCP Server seats, and 10 custom entity & ed
+    - name: Flex Plus
+      price_usd_month: 375
+      summary: Billed monthly; credit-based, with 200,000 credits per month, then $75 per 40,000 credits. Auto-top-up at 20%; credits roll over for 60 days. Includes 1,000 requests per minute, 10 projects, 15 Context MCP Server seats, and 20 custom entity
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom credits with negotiated rates; no fixed monthly price shown. Includes guaranteed rate limits with SLA, unlimited projects, custom Context MCP Server seats, and custom deployment options.
 platforms: [cloud, linux, macos, windows]
 languages: [Python, TypeScript]
 software_status:

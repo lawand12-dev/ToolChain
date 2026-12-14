@@ -29,6 +29,19 @@ pricing:
   model: "freemium"
   summary: "Free $0/month plan; Pro $18/month billed annually ($25 monthly) and Team $55/member/month billed annually ($60 monthly), per official StackBlitz pricing page."
   status: verified
+  tiers:
+    - name: Personal
+      price_usd_month: 0
+      summary: Free per month. Includes unlimited public projects, up to 1MB of file uploads per project, and community support.
+    - name: Pro
+      price_usd_month: 25
+      summary: $25 per month billed monthly, or $18 per month billed annually. For individuals; includes unlimited file uploads and localhost backend/API access.
+    - name: Teams
+      price_usd_month: 60
+      summary: $60 per member per month billed monthly, or $55 per member per month billed annually. For teams of up to 10 users; includes collaboration on private collections and organization repositories.
+    - name: Enterprise & Self-hosted
+      price_usd_month: null
+      summary: Custom pricing; for teams of more than 10 users. Contact sales for increased security, customization, and self-hosting options.
 platforms: [cloud, browser]
 languages: [JavaScript, TypeScript]
 software_status:

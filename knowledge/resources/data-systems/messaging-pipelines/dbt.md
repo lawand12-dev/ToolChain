@@ -28,6 +28,19 @@ pricing:
   summary: "dbt Core is Apache-2.0 open source; dbt Cloud hosted features are commercially licensed."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: Free; one Developer seat, 3,000 successful models built per month, and 1 project.
+    - name: Starter
+      price_usd_month: 100
+      summary: $100 per user/month; five developer seats, 15,000 successful models built per month, 5,000 queried metrics per month, and 1 project.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom Developer seat count, 100,000 successful models built per month, 20,000 queried metrics per month, and 30 projects.
+    - name: Enterprise+
+      price_usd_month: null
+      summary: Custom pricing; custom Developer seat count, 100,000 successful models built per month, 20,000 queried metrics per month, and unlimited projects.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python", "SQL"]
 software_status:
@@ -219,6 +232,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: context draft applied to tech:dbt: pricing.tiers (source: https://www.getdbt.com/pricing).'
+    source_url: https://www.getdbt.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "dbt Cloud pricing and edition feature boundaries were not verified in this record."

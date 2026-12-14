@@ -21,6 +21,16 @@ pricing:
   summary: "MIT-licensed open-source engine; hosted editor plans and pricing were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free per month; unlimited public projects and public teammates, free app hosting, and 1GB storage.
+    - name: Personal
+      price_usd_month: 15
+      summary: $15 per month; designed for individuals, unlimited private projects, and 10GB storage.
+    - name: Organization
+      price_usd_month: 50
+      summary: $50 per seat per month; designed for businesses, unlimited private projects, team management, and 50GB storage.
 platforms: ["browser", "linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -70,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:playcanvas: pricing.tiers (source: https://playcanvas.com/plans).'
+    source_url: https://playcanvas.com/plans
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable playcanvas engine version was not verified in this revision; check official PlayCanvas releases."
   - "Hosted editor pricing, seats, and publishing terms were not verified in this revision; check playcanvas.com plans."

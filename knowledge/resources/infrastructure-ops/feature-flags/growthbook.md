@@ -31,6 +31,19 @@ pricing:
   summary: "MIT-licensed open-core project free to self-host; GrowthBook Cloud tiers are separate commercial offerings with their own pricing."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free cloud plan; up to 3 users and 1 project, with unlimited feature flags, experiments, and traffic.
+    - name: Pro
+      price_usd_month: 40
+      summary: $40 per seat per month; up to 30 users and 3 projects, with unlimited feature flags, experiments, and traffic.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing tailored to scale and licensing requirements; cloud and self-hosted options with enterprise features and support.
+    - name: Open Source
+      price_usd_month: 0
+      summary: Free self-hosted plan; unlimited users, 1 project, and unlimited feature flags, experiments, and traffic.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 languages: ["TypeScript"]
 software_status:
@@ -94,6 +107,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:growthbook: versions.latest_stable (source: https://github.com/growthbook/growthbook/releases/tag/v5.2.1).'
     source_url: https://github.com/growthbook/growthbook/releases/tag/v5.2.1
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:growthbook: pricing.tiers (source: https://www.growthbook.io/pricing).'
+    source_url: https://www.growthbook.io/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

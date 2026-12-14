@@ -31,6 +31,40 @@ pricing:
   summary: "Proprietary hosted platform billed by usage; current plan prices belong on official pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month; includes $5 of usage each month. Up to 3 Machines and 3 Sprites, 1 user; Developer Managed Postgres paid from the included $5; community support.
+    - name: Pay As You Go
+      price_usd_month: 0
+      summary: $0/month plus usage, billed monthly; no minimum spend. Up to 100 Machines and 100 Sprites, invite your whole team; email support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and limits; custom limits on Machines, Sprites and volumes, volume discounts on committed spend, and reserved capacity.
+    - name: Developer
+      price_usd_month: 4
+      summary: Managed Postgres cluster plan, $4/month; shared-1x · 256MB. Includes storage up to 5GB and pauses after 15 minutes without a client.
+    - name: Basic
+      price_usd_month: 38
+      summary: Managed Postgres cluster plan, $38/month; shared-2x · 1GB. Includes high availability, automated backups, connection pooling and point-in-time restore.
+    - name: Starter
+      price_usd_month: 72
+      summary: Managed Postgres cluster plan, $72/month; shared-2x · 2GB. Includes high availability, automated backups, connection pooling and point-in-time restore.
+    - name: Launch
+      price_usd_month: 282
+      summary: Managed Postgres cluster plan, $282/month; performance-2x · 8GB. Includes high availability, automated backups, connection pooling and point-in-time restore.
+    - name: Scale
+      price_usd_month: 962
+      summary: Managed Postgres cluster plan, $962/month; performance-4x · 32GB. Includes high availability, automated backups, connection pooling and point-in-time restore.
+    - name: Performance
+      price_usd_month: 1922
+      summary: Managed Postgres cluster plan, $1,922/month; performance-8x · 64GB. Includes high availability, automated backups, connection pooling and point-in-time restore.
+    - name: Standard
+      price_usd_month: 29
+      summary: Support plan, $29/month; 36-hour first response time and technical architecture support.
+    - name: Premium
+      price_usd_month: 199
+      summary: Support plan, $199/month; 24-hour first response (1 hour for urgent issues), dedicated Slack channel and quarterly Solutions Architecture sessions.
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: "active"
@@ -92,6 +126,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:fly-io: versions.latest_stable (source: https://github.com/superfly/flyctl/releases/tag/v0.5.33).'
     source_url: https://github.com/superfly/flyctl/releases/tag/v0.5.33
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:fly-io: pricing.tiers (source: https://fly.io/pricing/).'
+    source_url: https://fly.io/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

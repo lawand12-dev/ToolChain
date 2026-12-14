@@ -22,6 +22,19 @@ pricing:
   summary: "Core MIT-licensed open-source editor; Tiptap Cloud/collaboration and pro extensions are paid. Verify current cloud pricing on tiptap.dev."
   status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Start
+      price_usd_month: 49
+      summary: $49/month billed monthly ($588 annually); includes up to 500 cloud documents and 2 developer licenses.
+    - name: Team
+      price_usd_month: 149
+      summary: $149/month billed monthly ($1,788 annually); includes up to 5,000 cloud documents and 5 developer licenses.
+    - name: Business
+      price_usd_month: 999
+      summary: $999/month billed monthly ($11,988 annually); includes up to 50,000 cloud documents and 10 developer licenses.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes higher limits and cloud or on-premises deployment.
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Headless ProseMirror-based editor: core MIT, some collaboration/cloud extensions paid — licence split matters."}
@@ -55,6 +68,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:tiptap: pricing.tiers (source: https://tiptap.dev/pricing).'
+    source_url: https://tiptap.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Which extensions are core-MIT vs paid Cloud/pro features changes over time; verify on tiptap.dev before adopting collaboration features."
   - "Exact latest stable patch version was not pinned in this revision."

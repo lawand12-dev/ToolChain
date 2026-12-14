@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS with a free self-serve pay-as-you-go option per the official pricing page; exact usage rates are not pinned here."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay As You Go
+      price_usd_month: 0
+      summary: Free to start with 10,000 credits; then usage-based at $0.01 per additional credit. No contract or monthly platform fee.
+    - name: Growth
+      price_usd_month: null
+      summary: Custom per-credit pricing for teams scaling document volume; custom credit volume and volume discounts available.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom per-credit pricing for organizations operating at scale; includes BYOC or Hybrid deployments and custom agreements.
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -93,6 +103,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:extend: license.spdx (source: https://extend.ai/pricing).'
     source_url: https://extend.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:extend: pricing.tiers (source: https://www.extend.ai/pricing).'
+    source_url: https://www.extend.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

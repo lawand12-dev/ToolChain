@@ -29,6 +29,37 @@ pricing:
   model: "usage_based"
   summary: "Credit-based plans: Freelance $49/mo (250,000 credits), Startup $99/mo, Business $249/mo and Business + $599/mo, per official pricing page."
   status: verified
+  tiers:
+    - name: Hobby
+      price_usd_month: 19
+      summary: Monthly plan; 75,000 API credits and 25 concurrent requests.
+    - name: Freelance
+      price_usd_month: 49
+      summary: Monthly plan; 250,000 API credits and 50 concurrent requests.
+    - name: Startup
+      price_usd_month: 99
+      summary: Monthly plan; 1,000,000 API credits and 100 concurrent requests.
+    - name: Business
+      price_usd_month: 249
+      summary: Monthly plan; 3,000,000 API credits and 200 concurrent requests.
+    - name: Business +
+      price_usd_month: 599
+      summary: Monthly plan; 8,000,000 API credits and 400 concurrent requests.
+    - name: Enterprise 14
+      price_usd_month: 999
+      summary: Monthly plan; 14,000,000 API credits and 500 concurrent requests.
+    - name: Enterprise 24
+      price_usd_month: 1599
+      summary: Monthly plan; 24,000,000 API credits and 600 concurrent requests.
+    - name: Enterprise 41
+      price_usd_month: 2399
+      summary: Monthly plan; 41,000,000 API credits and 700 concurrent requests.
+    - name: Enterprise 69
+      price_usd_month: 3599
+      summary: Monthly plan; 69,000,000 API credits and 800 concurrent requests.
+    - name: Enterprise 120
+      price_usd_month: 5799
+      summary: Monthly plan; 120,000,000 API credits and 900 concurrent requests.
 platforms: [cloud]
 languages: []
 software_status:

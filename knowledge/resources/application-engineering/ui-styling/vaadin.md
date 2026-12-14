@@ -21,6 +21,16 @@ pricing:
   summary: "Vaadin combines freely available core components with commercial Pro components and platform subscriptions; per-component terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; $0 per developer per month. Includes the Vaadin framework and open-source UI components.
+    - name: Pro
+      price_usd_month: 175
+      summary: $175 per developer per month. Includes all commercial UI components and TestBench for automated cross-browser testing.
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: Custom pricing; app-based with unlimited seats, licensed per application per year. Includes 15 years of maintenance per major release, Migration Toolkit, and enterprise support and assurances.
 platforms: ["browser", "linux", "macos", "windows", "cloud"]
 languages: ["Java", "TypeScript"]
 software_status:
@@ -72,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:vaadin: pricing.tiers (source: https://vaadin.com/pricing).'
+    source_url: https://vaadin.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

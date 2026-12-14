@@ -29,6 +29,22 @@ pricing:
   summary: "Usage- or credit-based hosted pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Plus
+      price_usd_month: 30
+      summary: $30/month; 10,000 credits; includes Luma and third-party image and video models, guest collaborator edit access, and commercial use. Yearly billing is $300 ($25/month).
+    - name: Pro
+      price_usd_month: 90
+      summary: $90/month; 40,000 credits and 4x usage with Luma Agents, plus everything in Plus. Yearly billing is $900 ($75/month).
+    - name: Ultra
+      price_usd_month: 300
+      summary: $300/month; 150,000 credits and 15x usage with Luma Agents, plus everything in Pro. Yearly billing is $3,000 ($250/month).
+    - name: Team
+      price_usd_month: null
+      summary: Contact us for pricing; includes everything in regular plans, plus team member management, projects and team-wide sharing, usage analytics, shared team credits, and SSO.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Contact us for pricing; includes everything in Team, plus enterprise commitments, dedicated education and training, and custom fine-tuning.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

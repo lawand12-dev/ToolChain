@@ -21,6 +21,40 @@ pricing:
   summary: "Proprietary hosted service with a free tier and paid usage-based plans; current tiers and limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Sandbox
+      price_usd_month: 0
+      summary: Free; 200k messages per day and 100 concurrent connections; Standard support.
+    - name: Startup
+      price_usd_month: 49
+      summary: $49/month; 1 million messages per day and 500 concurrent connections; Standard support.
+    - name: Pro
+      price_usd_month: 99
+      summary: $99/month; 4 million messages per day and 2,000 concurrent connections; Standard support.
+    - name: Business
+      price_usd_month: 299
+      summary: $299/month; 10 million messages per day and 5,000 concurrent connections; Premium support.
+    - name: Premium
+      price_usd_month: 499
+      summary: $499/month; 20 million messages per day and 10,000 concurrent connections; Premium support.
+    - name: Growth
+      price_usd_month: 699
+      summary: $699/month; 40 million messages per day and 15,000 concurrent connections; Premium support.
+    - name: Plus
+      price_usd_month: 899
+      summary: $899/month; 60 million messages per day and 20,000 concurrent connections; Premium support.
+    - name: Growth Plus
+      price_usd_month: 1199
+      summary: $1,199/month; 90 million messages per day and 30,000 concurrent connections; Premium support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom plan; scale to millions of connections and messages; contact sales for details.
+    - name: Standard
+      price_usd_month: null
+      summary: Support package; price shown as “See fixed plans.” Includes extensive product documentation, product tutorials, 24/7 platform monitoring, and best-effort response times.
+    - name: Priority
+      price_usd_month: null
+      summary: Support package; from $3,000/month. Includes extensive product documentation, product tutorials, 24/7 platform monitoring, and target 1-hour response times.
 platforms: ["cloud", "browser", "ios", "android"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -61,6 +95,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:pusher: versions.latest_stable (source: https://github.com/pusher/pusher-js/releases/tag/v8.6.0).'
     source_url: https://github.com/pusher/pusher-js/releases/tag/v8.6.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:pusher: pricing.tiers (source: https://pusher.com/channels/pricing/).'
+    source_url: https://pusher.com/channels/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

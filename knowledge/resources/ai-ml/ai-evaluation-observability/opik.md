@@ -31,6 +31,25 @@ pricing:
   summary: "Hosted Opik offering with an open-source self-hostable server; exact hosted tiers were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Open Source
+      price_usd_month: 0
+      summary: Free; self-hosted. Unlimited spans and unlimited retention.
+    - name: Free Cloud
+      price_usd_month: 0
+      summary: Free plan; up to 10 team members, 25k spans per month, and 60-day data retention.
+    - name: Pro Cloud
+      price_usd_month: 19
+      summary: $19 per month; up to 50 team members, 100k spans per month, and 60-day data retention.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited team members and custom usage plans.
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan for MLOps; 1 platform user, fair usage policy, and 100GB data usage.
+    - name: Pro
+      price_usd_month: 19
+      summary: $19 per user/month; up to 10 users, 1,500 training hours included, and 500GB data usage included.
 platforms: ["cloud", "linux"]
 languages: ["Python", "TypeScript"]
 software_status:
@@ -80,6 +99,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:opik: pricing.tiers (source: https://www.comet.com/site/pricing/).'
+    source_url: https://www.comet.com/site/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted tiers, retention, and self-host topology requirements change over time; verify current terms at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

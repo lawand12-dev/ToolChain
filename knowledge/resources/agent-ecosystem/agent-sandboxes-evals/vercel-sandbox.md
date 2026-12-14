@@ -37,6 +37,16 @@ pricing:
   model: usage_based
   summary: Hosted sandbox usage is billed under Vercel plans (Active CPU pricing documented); exact rates/limits were not pinned here.
   status: unknown
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: 'Free within included usage quotas: 5 active CPU hours, 420 GB-hours memory, 5,000 creations, 20 GB data transfer, 15 GB lifetime snapshot and drive storage, and 30 GB/month drive reads and writes; usage beyond quotas pauses sandbox creation'
+    - name: Pro
+      price_usd_month: null
+      summary: Usage-based billing, applied to the $20/month credit; after it is exhausted, usage is billed at metered rates. Includes 10,000 concurrent sandboxes and a maximum 24-hour session duration.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and quotas; contact sales. Usage-based charges at listed rates; includes 10,000 concurrent sandboxes and a maximum 24-hour session duration.
 platforms:
 - cloud
 languages:

@@ -24,6 +24,19 @@ pricing:
   model: "freemium"
   summary: "Proprietary commercial VCS; server licensing is per-seat/per-deployment and exact current terms were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; for up to 5 users, with 20 workspaces, 3 Git repos, and 3 lifetime support cases.
+    - name: Cloud
+      price_usd_month: 39
+      summary: Billed monthly at $39 per user/month; teams up to 100, with 64GiB storage included and unlimited P4 workspaces and support cases.
+    - name: Scale
+      price_usd_month: null
+      summary: Billed annually; contact sales for pricing. Unlimited P4 workspaces, support cases, and Git repos; for teams ready for business.
+    - name: Platform
+      price_usd_month: null
+      summary: Billed annually; contact sales for pricing. Includes everything in Scale, plus P4 DAM and P4 Plan.
 platforms: ["linux", "macos", "windows"]
 languages: ["C++"]
 software_status:
@@ -62,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:perforce: license.spdx (source: https://www.perforce.com/products/helix-core).'
     source_url: https://www.perforce.com/products/helix-core
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:perforce: pricing.tiers (source: https://www.perforce.com/products/p4/pricing).'
+    source_url: https://www.perforce.com/products/p4/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -21,6 +21,25 @@ pricing:
   summary: "ORY combines open-source components with paid enterprise/cloud offerings; confirm current ORY stack pricing and component licensing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Ory Network Developer
+      price_usd_month: 0
+      summary: Free; usage-based pricing with no included usage charges; 1 member, 2 development environments.
+    - name: Ory Network Production
+      price_usd_month: null
+      summary: $770/year; usage-based, with $21.00 included monthly credit; 1 production environment, 3 staging environments, and 5 development environments.
+    - name: Ory Network Growth
+      price_usd_month: null
+      summary: $9,350/year; usage-based, with $255.00 included monthly credit; 2 production environments, 5 staging environments, and 20 development environments.
+    - name: Ory Network Enterprise
+      price_usd_month: null
+      summary: Custom pricing; usage-based, with enterprise usage pricing on request; custom production, staging, and development environment limits; includes multi-region deployments and a 99.99% uptime SLA.
+    - name: Ory Continuous Security License
+      price_usd_month: null
+      summary: Custom quote; self-hosted plan for continuous CVE patch delivery with guaranteed CVE resolution SLAs.
+    - name: Ory Enterprise License
+      price_usd_month: null
+      summary: Custom quote; self-hosted plan with full hosting control, multi-region deployment flexibility, premium enterprise integrations, and support with SLAs.
 platforms: ["linux", "macos", "windows", "cloud", "browser"]
 languages: ["Go"]
 software_status:
@@ -81,6 +100,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:ory: pricing.tiers (source: https://www.ory.com/pricing).'
+    source_url: https://www.ory.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

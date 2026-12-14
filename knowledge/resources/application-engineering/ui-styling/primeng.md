@@ -21,6 +21,16 @@ pricing:
   summary: "PrimeNG LICENSE.md separates community terms from commercial LTS terms; verify the exact terms for your version before use."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: basic
+      price_usd_month: 24
+      summary: '$24 monthly. Essential package with core features; includes simple budget management, fundamental investment tools, and limited support. Limits shown: up to 10 components and high request limits of 10.'
+    - name: pro
+      price_usd_month: 64
+      summary: '$64 monthly. Advanced features and enhanced performance; includes advanced budget management, expanded investment options, and priority customer support. Limits shown: unlimited components and high request limits of 20.'
+    - name: premium
+      price_usd_month: 130
+      summary: '$130 monthly. Offers comprehensive financial analysis tools, personalized investment strategies, and 24/7 live support. Limits shown: unlimited components and unlimited high request limits.'
 platforms: ["browser"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -76,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: context draft applied to tech:primeng: pricing.tiers (source: https://diamond.primeng.dev/landing/pricing).'
+    source_url: https://diamond.primeng.dev/landing/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact licence terms applicable to a given PrimeNG major/version (community versus LTS) were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeNG releases."

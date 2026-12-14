@@ -29,6 +29,19 @@ pricing:
   model: "usage_based"
   summary: "$5 free credits to get started, then pay only for minutes used; per-minute rates vary by model/telephony components on official pricing page."
   status: verified
+  tiers:
+    - name: No Success Package
+      price_usd_month: null
+      summary: 'Usage-only: pre-paid $0.05/min Vapi hosting, with model costs passed through at cost; includes 2 organizations, 1 Vapi phone number, 4 concurrent calls, and 14 days raw data retention.'
+    - name: Core
+      price_usd_month: 29
+      summary: $29/month, pre-paid and auto-renewing; includes 2 organizations, 5 Vapi phone numbers, 10 concurrent calls, and 30 days raw data retention.
+    - name: Pro
+      price_usd_month: null
+      summary: 10% of Vapi hosting fee, with a $999/month minimum; includes 10 organizations, 10 Vapi phone numbers, 30 concurrent calls, and 180 days raw data retention.
+    - name: Premier
+      price_usd_month: null
+      summary: Custom pricing; direct sales only. Includes elevated organizations, concurrency, and data retention, with a custom number of Vapi phone numbers.
 platforms: [cloud]
 languages: []
 software_status:

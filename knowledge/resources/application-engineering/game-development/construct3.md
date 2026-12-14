@@ -20,6 +20,16 @@ pricing:
   summary: "Construct 3 is sold under Scirra subscription/licence plans; current prices, tiers, and export rights were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free Plan
+      price_usd_month: 0
+      summary: Free forever; limits include 500 players, 2 login providers, 10 MB storage, and 10 achievements.
+    - name: Pro Plan
+      price_usd_month: 19.9
+      summary: $19.90+ USD/month (plus VAT); includes 50K players, 3 API keys, 50 GB storage, and 100,000 monthly translation characters. Additional capacity is charged monthly.
+    - name: Business Plan
+      price_usd_month: 99
+      summary: $99+ USD/month (plus VAT); includes 500K players, 10 API keys, 500 GB storage, and 500,000 monthly translation characters. Additional capacity is charged monthly.
 platforms: ["browser", "windows", "macos"]
 languages: ["JavaScript"]
 software_status:
@@ -61,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:construct3: license.spdx (source: https://www.construct.net/en/make-games/buy-construct).'
     source_url: https://www.construct.net/en/make-games/buy-construct
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:construct3: pricing.tiers (source: https://www.construct.net/en/game-services/pricing).'
+    source_url: https://www.construct.net/en/game-services/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

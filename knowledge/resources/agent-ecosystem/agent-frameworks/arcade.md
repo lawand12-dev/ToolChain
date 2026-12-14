@@ -30,6 +30,16 @@ pricing:
   model: "freemium"
   summary: "Free $0 plan with 2,000 tool calls/month; Team is $25/month platform fee plus $0.01 per tool call, Enterprise uses annual bundles, per official Arcade pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per month; $0 platform fee, with 2,000 tool calls per month. Fully managed on Arcade Cloud; community support on Discord and GitHub.
+    - name: Team
+      price_usd_month: 25
+      summary: $25 per month platform fee, plus usage; tool calls cost $0.01 each. Fully managed on Arcade Cloud; next-business-day email support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Custom platform pricing includes annual bundles of tool calls, with discounted rates for additional calls as usage scales. Flexible deployment options; 24/7 SLA-backed support, dedicated FDE and account team, and SSO, RBAC, audit logs, and '
 platforms: [cloud]
 languages: ["Python", "TypeScript"]
 software_status:

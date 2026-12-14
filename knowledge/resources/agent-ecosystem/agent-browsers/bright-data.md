@@ -34,6 +34,19 @@ pricing:
   model: "usage_based"
   summary: "Per-product usage/subscription pricing; Scraper Studio is pay-for-successful-requests with free tier available, per official pricing page (no single tier price in highlights)."
   status: verified
+  tiers:
+    - name: Free Tier
+      price_usd_month: null
+      summary: 5K credits/month; includes 1GB per month. No credit card required; expert support.
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Usage-based at $8/GB, with no monthly commitment; built-in proxies and unlocking, Puppeteer/Playwright/Selenium support, unlimited concurrent sessions, and expert support.
+    - name: Scale
+      price_usd_month: 499
+      summary: $499/month; includes 71 GB, built-in proxies and unlocking, Puppeteer/Playwright/Selenium support, unlimited concurrent browsers, and expert support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom packages with custom pricing; includes a dedicated account manager, Premium SLA, priority support, tailored onboarding, SSO, and audit logs.
 platforms:
 - cloud
 languages: []

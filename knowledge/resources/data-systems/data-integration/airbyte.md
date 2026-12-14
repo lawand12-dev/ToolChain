@@ -27,6 +27,22 @@ pricing:
   summary: "Self-hosted open-core deployment and hosted Cloud plans are offered separately; pricing and license boundaries were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Airbyte Core
+      price_usd_month: 0
+      summary: Free to self-host; self-managed, with no usage limits stated.
+    - name: Standard
+      price_usd_month: 20
+      summary: Volume-based, pay for data synced; starts at $20/month with 5 credits included (about 1 GB of syncs).
+    - name: Plus
+      price_usd_month: 189
+      summary: Billed through monthly credit packages; starts at $189/month for 40 credits. Includes up to 2 workspaces and syncs as often as every 15 minutes.
+    - name: Pro
+      price_usd_month: null
+      summary: Custom capacity-based pricing using Data Workers; syncs as often as every 5 minutes.
+    - name: Enterprise Flex
+      price_usd_month: null
+      summary: Custom capacity-based pricing using Data Workers; hybrid, on-prem, multi-cloud, or multi-region deployment.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python", "Java"]
 software_status:
@@ -86,6 +102,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:airbyte: license.spdx (source: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:airbyte: pricing.tiers (source: https://airbyte.com/pricing).'
+    source_url: https://airbyte.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

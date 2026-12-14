@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: "Proprietary", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "freemium", summary: "Proprietary Keil editions (Community free for non-commercial use; Essential/Professional paid for commercial use) under Arm licence terms.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {model: "freemium", summary: "Proprietary Keil editions (Community free for non-commercial use; Essential/Professional paid for commercial use) under Arm licence terms.", status: "unknown", evidence_ids: ["ev-001"], "tiers": [{name: "Keil MDK v6 Essential", price_usd_month: 99, summary: "$99 per license per month; one license required per user, including service accounts. Automatically renewing subscription with support and maintenance; legacy tools are not included."}]}
 platforms: ["windows"]
 languages: ["C", "C++"]
 software_status:
@@ -49,6 +49,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:keil: license.spdx (source: https://www.keil.arm.com/).'
     source_url: https://www.keil.arm.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:keil: pricing.tiers (source: https://store.arm.com/mdk-6/essentials/?billingInterval=monthly).'
+    source_url: https://store.arm.com/mdk-6/essentials/?billingInterval=monthly
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,13 @@ pricing:
   summary: "Proprietary SaaS billed by build minutes/plan/seats; current prices belong on official Codefresh pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; includes 10 projects, 10 machines, and 5 concurrent tasks.
+    - name: Platform
+      price_usd_month: null
+      summary: $4,000 for the first year, billed as a flat annual price, with unlimited projects and machines. From year 2, annual renewal is based on adoption, at $150 per project or machine before volume discounts.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +98,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:codefresh: license.spdx (source: https://codefresh.io/pricing/).'
     source_url: https://codefresh.io/pricing/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:codefresh: pricing.tiers (source: https://octopus.com/pricing/overview).'
+    source_url: https://octopus.com/pricing/overview
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

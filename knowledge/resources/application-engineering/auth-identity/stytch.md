@@ -21,6 +21,13 @@ pricing:
   summary: "Hosted SaaS with usage-based pricing; confirm current Stytch pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: 0
+      summary: $0/month base price; usage-based charges apply. Includes 10,000 monthly active users and AI agents, unlimited organizations, 5 SSO or SCIM connections, and 1,000 M2M tokens; additional connections cost $125 each.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Includes volume discounts and enterprise support, with unlimited organizations and SSO or SCIM connections.
 platforms: ["cloud", "browser"]
 languages: ["JavaScript", "TypeScript"]
 software_status:

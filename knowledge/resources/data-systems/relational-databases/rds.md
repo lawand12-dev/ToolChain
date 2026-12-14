@@ -26,6 +26,22 @@ pricing:
   summary: "Amazon RDS is a proprietary AWS managed service billed by usage; instance and storage pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free tier
+      price_usd_month: 0
+      summary: 'Free for up to 12 months for eligible signups before July 15, 2025: up to 750 hours per month on select single-AZ databases, plus 20 GB monthly General Purpose SSD storage and 20 GB monthly automated backup storage. For signups after that d'
+    - name: Free Plan
+      price_usd_month: 0
+      summary: AWS Free Tier plan; offers $100 in credits and up to an additional $100 in credits for activating foundational AWS services, valid for up to 12 months.
+    - name: Paid Plan
+      price_usd_month: null
+      summary: AWS Free Tier plan; offers $100 in credits and up to an additional $100 in credits for activating foundational AWS services, valid for up to 12 months.
+    - name: Amazon RDS On-Demand Instances
+      price_usd_month: null
+      summary: Pay for compute capacity per hour the DB instance runs; no long-term commitment.
+    - name: Amazon RDS Reserved Instances
+      price_usd_month: null
+      summary: Reserve a DB instance for a one- or three-year term for a discount versus On-Demand; payment options are No Upfront, Partial Upfront, and All Upfront.
 platforms: ["cloud"]
 languages: ["SQL"]
 software_status:
@@ -68,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:rds: license.spdx (source: https://aws.amazon.com/rds/).'
     source_url: https://aws.amazon.com/rds/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:rds: pricing.tiers (source: https://aws.amazon.com/rds/pricing/).'
+    source_url: https://aws.amazon.com/rds/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

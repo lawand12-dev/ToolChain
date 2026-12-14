@@ -29,6 +29,16 @@ pricing:
   summary: "IBM Cloud usage-based pricing by model and compute unit; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free Toolbox playground
+      price_usd_month: 0
+      summary: Free; includes up to 300,000 foundation-model tokens per month, 20 Compute Usage Hours (CUH) per month, and 100 text-extraction documents per month.
+    - name: Essentials (Pay-as-you-go)
+      price_usd_month: null
+      summary: Pay-as-you-go production deployments; starting at USD 0/month. Feature charges include usage-based rates; advanced support with SLAs starts at USD 200 per month.
+    - name: Standard (Pay-as-you-go)
+      price_usd_month: null
+      summary: Pay-as-you-go enterprise production; starting at USD 1,110/month. Feature charges include usage-based rates; advanced support with SLAs starts at USD 200 per month.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:watsonx: license.spdx (source: https://www.ibm.com/products/watsonx-ai).'
     source_url: https://www.ibm.com/products/watsonx-ai
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:watsonx: pricing.tiers (source: https://www.ibm.com/products/watsonx-ai/pricing).'
+    source_url: https://www.ibm.com/products/watsonx-ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

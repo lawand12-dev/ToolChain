@@ -31,6 +31,22 @@ pricing:
   summary: "Apache-2.0 connector free to run; a Cloudflare account is required and Zero Trust/Access features beyond basic Tunnel are billed per official Cloudflare plans, not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Network & CDN plan; $0/month for personal or hobby projects that aren't business-critical.
+    - name: Pro
+      price_usd_month: 25
+      summary: Network & CDN plan; $20/month billed annually, or $25/month billed monthly; for professional websites that aren't business-critical.
+    - name: Business
+      price_usd_month: 250
+      summary: Network & CDN plan; $200/month billed annually, or $250/month billed monthly; for small businesses operating online.
+    - name: Contract
+      price_usd_month: null
+      summary: Network & CDN plan; custom pricing, billed annually; for mission-critical applications that are core to your business.
+    - name: Pay-as-you-go
+      price_usd_month: 7
+      summary: SASE / Zero Trust plan; $7 per user/month for teams over 50 solving narrow SSE use cases without enterprise support; no user limit.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Go"]
 software_status:
@@ -123,6 +139,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:cloudflared: pricing.tiers (source: https://www.cloudflare.com/plans/).'
+    source_url: https://www.cloudflare.com/plans/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest cloudflared release and current Zero Trust/Tunnel plan limits are not pinned here; check cloudflare/cloudflared releases and official Cloudflare docs/pricing before production exposure."
 spec:

@@ -29,6 +29,22 @@ pricing:
   summary: "Usage- or credit-based hosted pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/mo; includes 3 videos a month, watermarked, up to 1 minute each.
+    - name: Creator
+      price_usd_month: 29
+      summary: $29/mo monthly (or $24/mo billed yearly); 600 credits, videos up to 30 minutes, and 1080p export.
+    - name: Pro
+      price_usd_month: 49
+      summary: Starts at $49/mo; 1,000 credits and videos up to 30 minutes. Pro tiers vary by monthly credit allocation, up to 100,000 credits/mo at $4,300/mo.
+    - name: Business
+      price_usd_month: 149
+      summary: $149/mo; includes 1,500 credits, videos up to 60 minutes, and team features; additional team members cost $20/seat/month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Credit volume is set to usage, with no maximum video length.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

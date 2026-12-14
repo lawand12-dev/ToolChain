@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": "Open-source Mender client and server core are free; hosted and enterprise features are paid, exact tiers not recorded.", "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": "Open-source Mender client and server core are free; hosted and enterprise features are paid, exact tiers not recorded.", "status": "unknown", "evidence_ids": ["ev-002"], "tiers": [{name: "Free", price_usd_month: 0, summary: "Free and open source; core Mender over-the-air update features and Mender Hub community forum. No device limit or billing basis stated."}, {name: "Basic", price_usd_month: 34, summary: "$34/month for up to 50 devices; for small teams."}, {name: "Professional", price_usd_month: 291, summary: "$291/month for up to 250 devices; for small-to-medium businesses."}, {name: "Enterprise", price_usd_month: null, summary: "Custom pricing; for medium-to-large enterprises, tailored to requirements, device count, and SLA parameters."}]}
 platforms: ["linux", "cloud"]
 languages: ["Go"]
 software_status:
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:mender: pricing.tiers (source: https://mender.io/pricing/plans).'
+    source_url: https://mender.io/pricing/plans
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Mender release was not recorded; check docs.mender.io before integrating a client."
   - "Which Mender features require hosted or enterprise plans was not recorded."

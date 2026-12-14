@@ -28,6 +28,22 @@ pricing:
   summary: "Realm local SDKs are open source; MongoDB Atlas Device Sync and related hosted services are billed separately and were not verified here."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/hour; free forever. 512MB storage, shared RAM, and shared vCPU.
+    - name: Flex
+      price_usd_month: null
+      summary: $0.011/hour, usage-based, up to $30/month. 5GB storage, shared RAM, shared vCPU.
+    - name: Dedicated
+      price_usd_month: null
+      summary: $0.08/hour; starts at $56.94/month. 10GB–4TB storage, 2GB–768GB RAM, and 2–96 vCPUs.
+    - name: Atlas Infinite
+      price_usd_month: null
+      summary: $0.09/hour. Up to 128TB storage per HA shard, 1M+ IOPS burst performance; available on M10+ dedicated clusters.
+    - name: MongoDB Enterprise Advanced
+      price_usd_month: null
+      summary: Self-managed offering; pricing is not shown. Includes MongoDB Enterprise Server, Ops Manager and Cloud Manager, Kubernetes Operator, enterprise security features, and support.
 platforms: ["ios", "android", "macos", "windows", "linux"]
 languages: ["Swift", "Kotlin", "Java", "JavaScript", "C++"]
 software_status:
@@ -82,6 +98,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:realm: pricing.tiers (source: https://www.mongodb.com/pricing).'
+    source_url: https://www.mongodb.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MongoDB stewardship terms for Realm: which SDKs and Atlas Device Sync features remain supported was not verified in this record."

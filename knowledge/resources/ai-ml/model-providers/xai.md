@@ -29,6 +29,28 @@ pricing:
   summary: "Usage-based per-token API billing for Grok models; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month; limited AI usage, including limited Chat requests and Grok Build agent requests.
+    - name: Plus
+      price_usd_month: 8
+      summary: $8/month; shared AI usage pool; includes Grok Chat, Grok Build, and Grok API access.
+    - name: Premium
+      price_usd_month: 30
+      summary: $30/month; 4x more usage compared to Plus; includes Grok Bot, latest Grok models, AI images and videos, code and app hosting, AI code review, and cloud agents and automations.
+    - name: Super
+      price_usd_month: 100
+      summary: $100/month; 15x more usage compared to Plus, higher usage limits, early access to new features, and faster responses at peak times.
+    - name: Ultra
+      price_usd_month: 200
+      summary: $200/month; 50x more usage compared to Plus, highest usage limits, earliest access to new features, priority access at peak times, and a team of experts for the hardest questions.
+    - name: Teams
+      price_usd_month: null
+      summary: Billing basis and limits not shown; recommended for professionals collaborating with others.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom plan; contact sales about custom rate limits, dedicated infrastructure, SSO, compliance requirements, and volume pricing.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +91,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:xai: license.spdx (source: https://x.ai/legal/terms-of-service-enterprise).'
     source_url: https://x.ai/legal/terms-of-service-enterprise
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:xai: pricing.tiers (source: https://grok.com/pricing).'
+    source_url: https://grok.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

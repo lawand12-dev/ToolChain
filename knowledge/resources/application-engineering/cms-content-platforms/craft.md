@@ -21,6 +21,19 @@ pricing:
   summary: "Craft CMS requires a commercial licence for production use; current pricing and edition terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Solo
+      price_usd_month: 0
+      summary: Self-hosted; free forever. For a website for you or a friend; one user account.
+    - name: Team
+      price_usd_month: null
+      summary: Self-hosted; $279 per project, including one year of updates; updates are $99/year after that. For a small team; up to five user accounts and one user group.
+    - name: Pro
+      price_usd_month: null
+      summary: Self-hosted; $399 per project, including one year of updates; updates are $99/year after that. For professional business or organization projects; unlimited user accounts and user groups.
+    - name: Enterprise
+      price_usd_month: null
+      summary: For projects with specific licensing requirements; pricing is not shown. Includes first-party SAML SSO, custom license agreement, procurement support, and dedicated premium support.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["PHP"]
 software_status:
@@ -77,6 +90,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:craft: license.spdx (source: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/craftcms/cms/HEAD/LICENSE.md
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:craft: pricing.tiers (source: https://craftcms.com/pricing).'
+    source_url: https://craftcms.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

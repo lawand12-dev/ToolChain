@@ -29,6 +29,25 @@ pricing:
   summary: "Splunk Platform pricing is quote-based via sales (activity, workload or ingest); Observability Cloud separately lists Free to 15 hosts, Essentials $95/host/month and Premier $150/host/month."
   status: "verified"
   evidence_ids: ["ev-002", "ev-003"]
+  tiers:
+    - name: Essentials Edition
+      price_usd_month: null
+      summary: Splunk Enterprise Security edition; activity-based, workload, or ingest pricing; quote required. Human-led, AI-accelerated defense; includes Artificial Intelligence, SIEM, Threat Intelligence, Detection Studio, and Exposure Analytics.
+    - name: Premier Edition
+      price_usd_month: null
+      summary: Splunk Enterprise Security edition; activity-based, workload, or ingest pricing; quote required. Adaptive, autonomous defense; includes Essentials capabilities plus SOAR, UEBA, and Automated Threat Analysis.
+    - name: Free Edition
+      price_usd_month: 0
+      summary: Observability Cloud edition; free, with up to 15 hosts and no time limit.
+    - name: Infrastructure Edition
+      price_usd_month: null
+      summary: AppDynamics edition; starts at $6 per vCPU/month, billed annually. Includes Infrastructure Monitoring.
+    - name: Premium Edition
+      price_usd_month: null
+      summary: AppDynamics edition; starts at $33 per host/month, billed annually. Includes Infrastructure Monitoring, Application Performance Monitoring, Database Monitoring, and Log Observability.
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: AppDynamics edition; starts at $50 per host/month, billed annually. Includes Premium Edition capabilities plus Transaction Analytics.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

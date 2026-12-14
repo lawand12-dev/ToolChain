@@ -36,6 +36,40 @@ pricing:
   model: usage_based
   summary: Fly.io Machines are usage-billed hosted VMs; exact per-machine pricing/regions were not pinned here.
   status: unknown
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free monthly plan; includes $5 of usage, up to 3 Machines and 3 Sprites, 1 user, and community support.
+    - name: Pay As You Go
+      price_usd_month: 0
+      summary: $0/month plus usage, billed monthly; no minimum spend, up to 100 Machines and 100 Sprites, and email support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and limits; includes custom limits on Machines, Sprites, and volumes, volume discounts on committed spend, and reserved capacity.
+    - name: Developer
+      price_usd_month: 4
+      summary: Managed Postgres cluster plan at $4/month; shared-1x CPU, 256MB RAM, includes up to 5GB storage, and pauses after 15 minutes without a client.
+    - name: Basic
+      price_usd_month: 38
+      summary: Managed Postgres cluster plan at $38/month; shared-2x CPU, 1GB RAM; includes high availability, automated backups, connection pooling, and point-in-time restore.
+    - name: Starter
+      price_usd_month: 72
+      summary: Managed Postgres cluster plan at $72/month; shared-2x CPU, 2GB RAM; includes high availability, automated backups, connection pooling, and point-in-time restore.
+    - name: Launch
+      price_usd_month: 282
+      summary: Managed Postgres cluster plan at $282/month; performance-2x CPU, 8GB RAM; includes high availability, automated backups, connection pooling, and point-in-time restore.
+    - name: Scale
+      price_usd_month: 962
+      summary: Managed Postgres cluster plan at $962/month; performance-4x CPU, 32GB RAM; includes high availability, automated backups, connection pooling, and point-in-time restore.
+    - name: Performance
+      price_usd_month: 1922
+      summary: Managed Postgres cluster plan at $1,922/month; performance-8x CPU, 64GB RAM; includes high availability, automated backups, connection pooling, and point-in-time restore.
+    - name: Standard
+      price_usd_month: 29
+      summary: Support plan at $29/month; 36-hour first response time and technical architecture support.
+    - name: Premium
+      price_usd_month: 199
+      summary: Support plan at $199/month; 24-hour first response, 1-hour first response for urgent issues, dedicated Slack support, and quarterly Solutions Architecture sessions.
 platforms:
 - cloud
 languages:

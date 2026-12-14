@@ -25,6 +25,19 @@ pricing:
   summary: "Proprietary managed service billed by usage; pricing tiers and credit rules were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan for low data volumes; includes up to 500,000 MAR for connections, 3,500 MAR for activations, and 5,000 monthly model runs for transformations.
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based pricing; core platform features, unlimited users, 15-minute syncs, and 700+ fully managed connectors.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Usage-based pricing; includes Standard features plus 1-minute syncs, enterprise database connectors, custom roles, and hybrid deployment.
+    - name: Business Critical
+      price_usd_month: null
+      summary: Usage-based pricing; includes Enterprise features plus customer-managed encryption keys, PCI DSS Level 1 certification, and private networking options.
 platforms: ["cloud"]
 software_status:
   state: active

@@ -29,6 +29,22 @@ pricing:
   model: "freemium"
   summary: "Free $0 plan with $5/month free usage and no credit card; Starter $19/mo + pay-as-you-go, Scale $199/mo and Business $999/mo, per official Apify pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Monthly plan; includes $5 prepaid usage, 16 GB Actor RAM, and 5 max concurrent runs.
+    - name: Starter
+      price_usd_month: 19
+      summary: $19/month plus pay as you go; includes $19 prepaid usage, 64 GB Actor RAM, and 32 max concurrent runs.
+    - name: Scale
+      price_usd_month: 199
+      summary: $199/month plus pay as you go; includes $199 prepaid usage, 256 GB Actor RAM, and 128 max concurrent runs.
+    - name: Business
+      price_usd_month: 999
+      summary: $999/month plus pay as you go; includes $999 prepaid usage, 512 GB Actor RAM, and 256 max concurrent runs.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited prepaid usage, with custom compute-unit pricing, Actor RAM, and concurrent runs.
 platforms: [cloud]
 languages: ["JavaScript", "Python"]
 software_status:

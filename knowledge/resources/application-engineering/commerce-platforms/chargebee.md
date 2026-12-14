@@ -29,6 +29,31 @@ pricing:
   summary: "Flow is volume-based from $0 + 0.80% of invoicing volume ($99 + 0.65% shown at higher volume) including 100M usage events/month; Enterprise, CPQ and RevRec tiers are demo/quote-gated."
   status: "verified"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Chargebee Billing — Flow
+      price_usd_month: null
+      summary: 'Usage-based: first $250K in cumulative billing free, then 0.75%; up to 100M usage events per month.'
+    - name: Chargebee Billing — Enterprise
+      price_usd_month: null
+      summary: Custom pricing; up to 500M usage events per month, with multi-entity management and enterprise features.
+    - name: Chargebee CPQ Lite
+      price_usd_month: 0
+      summary: Free for the first 50 quotes; available exclusively to Chargebee Billing customers.
+    - name: Chargebee CPQ
+      price_usd_month: null
+      summary: Contact sales for pricing; full CPQ features, including multi-product and multi-year ramped quotes.
+    - name: Chargebee RevRec — Performance
+      price_usd_month: null
+      summary: Request pricing; available only to Chargebee Billing customers; includes automated revenue recognition and supports up to 5 users.
+    - name: Chargebee RevRec — Enterprise
+      price_usd_month: null
+      summary: Custom quote; includes enterprise revenue recognition features and supports up to 10 users.
+    - name: Chargebee Growth — Starter
+      price_usd_month: 0
+      summary: Free; exclusively for Chargebee Billing customers; includes 1 growth experiment.
+    - name: Chargebee Growth — Enterprise
+      price_usd_month: null
+      summary: Custom pricing based on number of active subscribers; includes unlimited growth experiments.
 platforms: ["linux", "macos", "windows", "browser", "ios", "android", "cloud"]
 software_status:
   state: "active"
@@ -92,6 +117,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:chargebee: license.spdx (source: https://www.chargebee.com/pricing).'
     source_url: https://www.chargebee.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:chargebee: pricing.tiers (source: https://www.chargebee.com/pricing/).'
+    source_url: https://www.chargebee.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

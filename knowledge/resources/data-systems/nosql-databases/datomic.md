@@ -26,6 +26,13 @@ pricing:
   summary: "Datomic is proprietary software sold by subscription for On-Prem and Cloud; pricing terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Datomic Free Edition
+      price_usd_month: 0
+      summary: Free and redistributable.
+    - name: Datomic Pro
+      price_usd_month: null
+      summary: Perpetual license, priced yearly and paid upfront based on production processes (transactors + peers); development and testing do not count. First 12 months of maintenance included; subsequent maintenance is approximately 50% of the license
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Clojure", "Datalog"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:datomic: license.spdx (source: https://building.nu.com/datomic-is-available-free-of-licensing-fees/).'
     source_url: https://building.nu.com/datomic-is-available-free-of-licensing-fees/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:datomic: pricing.tiers (source: https://blog.datomic.com/2012/07/editions-and-pricing.html).'
+    source_url: https://blog.datomic.com/2012/07/editions-and-pricing.html
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

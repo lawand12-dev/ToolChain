@@ -21,6 +21,19 @@ pricing:
   summary: "Open-source server under Apache-2.0; LiveKit Cloud is usage-priced, with current tiers not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Build
+      price_usd_month: 0
+      summary: $0/month; includes 1,000 agent session minutes, 5 concurrent agent sessions, 1 agent deployment, and 5,000 WebRTC minutes.
+    - name: Ship
+      price_usd_month: 50
+      summary: Starting at $50/month; includes 5,000 agent session minutes, 20 concurrent agent sessions, 2 agent deployments, and 150,000 WebRTC minutes.
+    - name: Scale
+      price_usd_month: 500
+      summary: Starting at $500/month; includes 50,000 agent session minutes, up to 600 concurrent agent sessions, 4 agent deployments, and 1.5M WebRTC minutes.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes everything in Scale, plus volume pricing, a shared Slack channel, SSO, and a support SLA.
 platforms: ["linux", "macos", "windows", "cloud", "browser", "ios", "android"]
 languages: ["Go", "TypeScript", "JavaScript"]
 software_status:
@@ -69,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:livekit: pricing.tiers (source: https://livekit.com/pricing).'
+    source_url: https://livekit.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable server version was not verified in this revision; check the official LiveKit releases."
   - "LiveKit Cloud pricing, region coverage, and participant limits were not verified in this revision."

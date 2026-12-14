@@ -21,6 +21,16 @@ pricing:
   summary: "Open-source self-hosted core under MIT; Strapi Cloud hosting and Enterprise features are paid, with current tiers not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 35
+      summary: $35 per project / month; 100k API requests, 50 GB asset storage, and 50 GB asset bandwidth.
+    - name: Pro
+      price_usd_month: 90
+      summary: $90 per project / month; 1M API requests, 250 GB asset storage, and 500 GB asset bandwidth.
+    - name: Business
+      price_usd_month: 450
+      summary: $450 per project / month; 10M API requests, 1,000 GB asset storage, and 1,000 GB asset bandwidth.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -70,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:strapi: pricing.tiers (source: https://strapi.io/pricing-cloud).'
+    source_url: https://strapi.io/pricing-cloud
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version and v5 migration specifics were not verified in this revision; check the official Strapi releases."
   - "Strapi Cloud and Enterprise plan pricing and feature boundaries were not verified in this revision."

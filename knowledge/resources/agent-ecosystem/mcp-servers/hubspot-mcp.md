@@ -34,6 +34,22 @@ pricing:
   model: "freemium"
   summary: "Remote MCP requires a HubSpot account; Marketing Hub pricing shows Free tools, Starter $7/mo, Professional $800/mo and Enterprise $3,600/mo in official table."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; for up to 2 users, with no credit card required.
+    - name: Starter
+      price_usd_month: 7
+      summary: Starts at $7/mo/seat with annual billing or $20/mo/seat with monthly billing; includes 500 HubSpot Credits and 1,000 marketing contacts.
+    - name: Professional
+      price_usd_month: 800
+      summary: 'Starts at $800/mo with annual commitment or $890/mo with monthly billing; includes 3 Core Seats, additional seats from $45/mo, 3,000 HubSpot Credits, and 2,000 marketing contacts. Required one-time onboarding fee: $3,000.'
+    - name: Enterprise
+      price_usd_month: 3600
+      summary: 'Starts at $3,600/mo; includes 5 Core Seats, additional seats from $75/mo, 5,000 HubSpot Credits, and 10,000 marketing contacts. Required one-time onboarding fee: $7,000.'
+    - name: HubSpot AEO
+      price_usd_month: 50
+      summary: $50/mo, or $45/mo with annual payment; tracks 25 prompts across 3 answer engines daily, with additional prompts available for purchase.
 platforms:
 - cloud
 languages: []

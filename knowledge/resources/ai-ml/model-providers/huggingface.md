@@ -29,6 +29,16 @@ pricing:
   summary: "Usage-based hosted inference pricing per provider/model; exact rates and free allowances were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: PRO Account
+      price_usd_month: 9
+      summary: $9/month; personal account. Includes 10× private storage capacity, 2× public storage capacity, $2 monthly inference credits, and 8× ZeroGPU quota with highest queue priority.
+    - name: Team
+      price_usd_month: 20
+      summary: $20/month per user. Includes SSO, Storage Regions, Audit Logs, Resource Groups, usage analytics, and other team features.
+    - name: Enterprise
+      price_usd_month: 500
+      summary: $500/month per user. Includes Team benefits, highest storage, bandwidth, and API rate limits, SCIM provisioning, advanced security, managed billing with annual commitments, compliance processes, and dedicated support.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +79,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:huggingface: license.spdx (source: https://huggingface.co/inference-providers).'
     source_url: https://huggingface.co/inference-providers
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:huggingface: pricing.tiers (source: https://huggingface.co/pricing).'
+    source_url: https://huggingface.co/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -28,6 +28,22 @@ pricing:
   summary: "libSQL is MIT-licensed and free to embed or self-host; Turso Cloud managed databases are billed by the vendor."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month; 100 databases, 5GB storage, 500 million monthly rows read, 10 million monthly rows written, and 3GB monthly syncs.
+    - name: Developer
+      price_usd_month: 4.99
+      summary: $4.99/month; unlimited databases, 9GB storage, 2.5 billion monthly rows read, 25 million monthly rows written, and 10GB monthly syncs; usage above included amounts is billed per unit.
+    - name: Scaler
+      price_usd_month: 24.92
+      summary: $24.92/month; unlimited databases, 24GB storage, 100 billion monthly rows read, 100 million monthly rows written, and 24GB monthly syncs; usage above included amounts is billed per unit.
+    - name: Pro
+      price_usd_month: 416.58
+      summary: $416.58/month; unlimited databases, 50GB storage, 250 billion monthly rows read, 250 million monthly rows written, and 100GB monthly syncs; usage above included amounts is billed per unit.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited databases, 50GB storage, 250 billion monthly rows read, 250 million monthly rows written, and 100GB monthly syncs.
 platforms: ["linux", "macos", "windows", "cloud", "edge"]
 languages: ["SQL", "Rust"]
 software_status:
@@ -76,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:turso: pricing.tiers (source: https://turso.tech/pricing).'
+    source_url: https://turso.tech/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Turso Cloud pricing and replication guarantees were not verified in this record."

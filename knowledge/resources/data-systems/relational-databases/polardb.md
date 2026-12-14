@@ -26,6 +26,19 @@ pricing:
   summary: "PolarDB is a commercial Alibaba Cloud service billed by specification and usage; edition pricing was not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic Plan
+      price_usd_month: 0
+      summary: Free; included with all Alibaba Cloud services.
+    - name: Developer Plan
+      price_usd_month: null
+      summary: USD 19.99 charged immediately after purchase; automatic renewal is optional. No monthly billing basis is stated.
+    - name: Business Plan
+      price_usd_month: null
+      summary: Charges are based on usage of cloud products; starting from USD 100.00. Automatic renewal is optional.
+    - name: Enterprise Plan
+      price_usd_month: null
+      summary: Charges are based on usage of cloud products; starting from USD 8,000.00. Consult your business manager for details.
 platforms: ["linux", "cloud"]
 languages: ["SQL", "MySQL dialect", "PostgreSQL dialect"]
 software_status:
@@ -69,6 +82,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:polardb: license.spdx (source: https://www.alibabacloud.com/product/polardb).'
     source_url: https://www.alibabacloud.com/product/polardb
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:polardb: pricing.tiers (source: https://www.alibabacloud.com/en/pricing?_p_lc=1).'
+    source_url: https://www.alibabacloud.com/en/pricing?_p_lc=1
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

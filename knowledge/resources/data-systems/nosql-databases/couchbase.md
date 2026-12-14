@@ -27,6 +27,28 @@ pricing:
   summary: "Couchbase Server offers community and enterprise editions under separate license terms; exact terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Capella free tier; includes 1 node and 8GB, with forum support.
+    - name: Basic
+      price_usd_month: null
+      summary: Capella, from $0.15 per node per hour (usage-based, not a fixed monthly price); 1-node minimum, with a 24-hour backup interval and 99.5% uptime SLA for multi-node clusters.
+    - name: Developer Pro
+      price_usd_month: null
+      summary: Capella, from $0.19 per node per hour (usage-based, not a fixed monthly price); 1-node minimum, three nodes for multiple availability zones, and up to 1-hour backup interval.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Capella, from $0.49 per node per hour (usage-based, not a fixed monthly price); 3-node cluster minimum, multiple availability zones, and up to 1-hour backup interval.
+    - name: Couchbase Enterprise
+      price_usd_month: null
+      summary: Server enterprise clusters; from $0.66 per node per hour via cloud marketplaces (usage-based, not a fixed monthly price).
+    - name: Operational Insights Enterprise
+      price_usd_month: null
+      summary: Real-time operational analytics for JSON; from $0.67 per node per hour via cloud marketplaces (usage-based, not a fixed monthly price).
+    - name: Couchbase Mobile
+      price_usd_month: null
+      summary: Mobile subscription; no fixed monthly price shown; includes Sync Gateway license and Couchbase Lite, with no data syncing fees.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL++", "Java", "Go"]
 software_status:
@@ -69,6 +91,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:couchbase: versions.latest_stable (source: https://www.couchbase.com/downloads/).'
     source_url: https://www.couchbase.com/downloads/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:couchbase: pricing.tiers (source: https://www.couchbase.com/pricing/).'
+    source_url: https://www.couchbase.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

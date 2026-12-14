@@ -24,6 +24,19 @@ pricing:
   model: "paid"
   summary: "Proprietary JetBrains product sold by subscription with trial terms; exact current plan pricing was not verified for this record."
   status: "unknown"
+  tiers:
+    - name: DataGrip Non-Commercial
+      price_usd_month: 0
+      summary: Free for individual, non-commercial development, including learning, open-source contributions without commercial benefits, content creation, and hobby development.
+    - name: DataGrip Commercial
+      price_usd_month: 10.9
+      summary: $10.90 per month for individual commercial development; organizations can get a quote. Includes a free 30-day trial and AI Free.
+    - name: All Products Pack
+      price_usd_month: 29.9
+      summary: $29.90 per month for individuals; organizations can get a quote. Includes 16 tools, including 10 IDEs, Air, 3 extensions, 2 profilers, and 10 JetBrains AI credits per 30 days.
+    - name: JetBrains AI Pro
+      price_usd_month: 10
+      summary: $10.00 per month; AI-powered companion for DataGrip.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java", "Kotlin"]
 software_status:
@@ -61,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:datagrip: license.spdx (source: https://www.jetbrains.com/datagrip/).'
     source_url: https://www.jetbrains.com/datagrip/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:datagrip: pricing.tiers (source: https://www.jetbrains.com/datagrip/buy/?section=personal&billing=monthly).'
+    source_url: https://www.jetbrains.com/datagrip/buy/?section=personal&billing=monthly
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

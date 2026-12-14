@@ -29,6 +29,19 @@ pricing:
   summary: "Hosted freemium platform tiers around DeepEval; exact plan limits were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; limited to 2 user seats, 1 project, 5 test runs per week, and 1 GB-month of trace spans.
+    - name: Starter
+      price_usd_month: 200
+      summary: $200 per organization per month; unlimited user seats, up to 5 projects, and 5 GB-months of trace spans, then $1 per GB-month ingested or retained.
+    - name: Team
+      price_usd_month: 2000
+      summary: $2,000 per organization per month; unlimited user seats and projects, and 75 GB-months of trace spans, then $1 per GB-month ingested or retained.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited user seats, projects, and GB-months of trace spans, plus unlimited online eval metric runs per month.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -70,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:confident-ai: license.spdx (source: https://www.confident-ai.com).'
     source_url: https://www.confident-ai.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:confident-ai: pricing.tiers (source: https://www.confident-ai.com/pricing).'
+    source_url: https://www.confident-ai.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -45,6 +45,28 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; limited usage every 5 hours and every week.
+    - name: Pro
+      price_usd_month: 20
+      summary: 'Per user/month: $20 billed monthly, or $17/month equivalent with annual billing ($200 billed upfront); more usage than Free.'
+    - name: Max
+      price_usd_month: 100
+      summary: Per user/month, billed monthly; 5x Pro usage every 5 hours and every week.
+    - name: Ultra
+      price_usd_month: 200
+      summary: Per user/month, billed monthly; 10x Pro weekly usage and no 5-hour limit for verified accounts.
+    - name: Team — Standard seat
+      price_usd_month: 25
+      summary: 'Per seat/month: $25 billed monthly or $20/month equivalent if billed annually; more usage than Pro. Team plans are for 2 to 150 people.'
+    - name: Team — Premium seat
+      price_usd_month: 125
+      summary: 'Per seat/month: $125 billed monthly or $100/month equivalent if billed annually; 5x more usage than Standard seats. Team plans are for 2 to 150 people.'
+    - name: Enterprise
+      price_usd_month: 20
+      summary: $20 per seat/month, billed annually, plus usage at API rates; 20-seat minimum.
 platforms:
   - cloud
   - edge
@@ -231,6 +253,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: context draft applied to tech:anthropic-api: pricing.tiers (source: https://claude.com/pricing).'
+    source_url: https://claude.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Exact per-million-token rates and regional Bedrock/Vertex availability vary over time per model release.
 spec:

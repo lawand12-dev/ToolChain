@@ -29,6 +29,16 @@ pricing:
   summary: "Usage-based per-minute pricing by model/feature tier; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Usage-based billing monthly on actual usage, with no minimum commitments, upfront fees, or contracts; transcription rates shown include $0.21/hr for AssemblyAI-STT-3.7 and $0.15/hr for Universal-2. Streaming starting limit is 100 sessions p
+    - name: Custom
+      price_usd_month: null
+      summary: Custom pricing for tailored rate limits, enhanced concurrency, and enterprise flexibility; contact sales.
+    - name: Free tier
+      price_usd_month: 0
+      summary: Free usage includes up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription; free plan allows up to 5 new streaming connections per minute.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON", "WebSocket"]
 software_status:

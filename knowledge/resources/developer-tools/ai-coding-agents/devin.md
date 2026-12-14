@@ -29,6 +29,22 @@ pricing:
   model: "freemium"
   summary: "Free, Pro, Max, Teams and Enterprise plans available; Teams is flat $80/month for up to 100 members and Max is $200/month in comparison table, per official Devin pricing page."
   status: verified
+  tiers:
+    - name: Teams
+      price_usd_month: 80
+      summary: Flat $80/month for up to 100 members, with no per-seat price; subscription goes to shared on-demand credits.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Unlimited seats and built to scale across your organization.
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month; light usage quota, limited model availability, unlimited inline edits and Tab completions.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20/month; increased usage quotas and 2 concurrent sessions in Free mode.
+    - name: Max
+      price_usd_month: 200
+      summary: $200/month; significantly higher quotas and 4 concurrent sessions in Free mode.
 platforms: [cloud]
 languages: []
 software_status:

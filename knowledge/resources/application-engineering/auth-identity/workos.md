@@ -20,6 +20,31 @@ pricing:
   summary: "Hosted identity pricing is plan- and usage-based; confirm current WorkOS pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pay as You Go
+      price_usd_month: null
+      summary: Usage-based; automatic volume discounts.
+    - name: Annual Credits
+      price_usd_month: null
+      summary: Custom pricing; annual pre-pay credits with discounts.
+    - name: First 1M MAUs
+      price_usd_month: 0
+      summary: Free for the first 1 million monthly active users.
+    - name: Each additional 1M MAUs
+      price_usd_month: null
+      summary: $2,500 per additional 1 million monthly active users.
+    - name: Per 50K additional checks
+      price_usd_month: null
+      summary: $100 per 50,000 additional checks.
+    - name: Standard (Free)
+      price_usd_month: 0
+      summary: Free support plan.
+    - name: Scale ($1,000/mo)
+      price_usd_month: 1000
+      summary: $1,000 per month; includes video call support and technical onboarding guidance. P1 response time is 1 business hour and P2 is 3 business hours.
+    - name: Enterprise (Custom)
+      price_usd_month: null
+      summary: Custom pricing; includes dedicated technical account management, quarterly architecture reviews, end-user configuration support, and 24×7×365 response time SLAs.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"

@@ -26,6 +26,16 @@ pricing:
   model: "freemium"
   summary: "Hosted SaaS plans including a free tier; exact current pricing was not pinned here."
   status: "unknown"
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free for everyone; $0/month. Includes 1 project, 1 published version, 7 days of documentation metrics, and 1 admin.
+    - name: Pro
+      price_usd_month: 250
+      summary: $250/month, billed annually. Includes 1 project, unlimited published versions, 5 admins ($20/additional admin), and all Starter features.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Contact Us; annual billing only. Unlimited seats, multiple combined projects, and all Pro features.
 platforms: ["browser"]
 languages: ["JavaScript"]
 software_status:

@@ -25,6 +25,19 @@ pricing:
   summary: "Algolia is a proprietary hosted service billed by usage; pricing tiers and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Elevate
+      price_usd_month: null
+      summary: Annual contract; custom, volume-based pricing. Custom search requests and records.
+    - name: Grow Plus
+      price_usd_month: 0
+      summary: Pay as you go, billed monthly; 10K search requests/month included, then $1.75 per additional 1K requests; 100K records included, then $0.40 per additional 1K records. 10,000 rules/index; 90 days analytics retention.
+    - name: Grow
+      price_usd_month: 0
+      summary: Pay as you go, billed monthly; 10K search requests/month included, then $0.50 per additional 1K requests; 100K records included, then $0.40 per additional 1K records. 10 rules/index; 30 days analytics retention.
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan; includes 10K search requests/month, 50K records, 5K recommendation requests/month, and 5K crawls/month.
 platforms: ["cloud", "browser"]
 languages: ["JavaScript", "Python"]
 software_status:
@@ -67,6 +80,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:algolia: license.spdx (source: https://www.algolia.com).'
     source_url: https://www.algolia.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:algolia: pricing.tiers (source: https://www.algolia.com/pricing).'
+    source_url: https://www.algolia.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted plans include a free tier; current limits and pricing were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per user/month; 1 user included (up to 5), 60 credits/month (15/day max), 1 design system.
+    - name: Pro
+      price_usd_month: 24
+      summary: $24 per user/month; 1 user included (up to 5), 500 monthly credits, up to 3 design systems.
+    - name: Team
+      price_usd_month: 40
+      summary: $40 per user/month; 1 user included (up to 20), 500 monthly credits, up to 3 design systems.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom user seats and credits, unlimited design systems.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -60,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:builder: license.spdx (source: https://www.builder.io/pricing).'
     source_url: https://www.builder.io/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:builder: pricing.tiers (source: https://www.builder.io/pricing?_host=www.builder.io).'
+    source_url: https://www.builder.io/pricing?_host=www.builder.io
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

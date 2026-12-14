@@ -26,6 +26,28 @@ pricing:
   summary: "Azure AI Search is a proprietary Azure managed service billed by usage; SKU and indexer pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Serverless
+      price_usd_month: null
+      summary: Usage-based billing for compute resources (Compute Units, billed per Compute Unit-Hour) and storage (GB, billed hourly); no upfront capacity planning. Listed rates are $0.2712 per compute-unit hour and $0.246 per GB-month, not fixed monthly
+    - name: Basic
+      price_usd_month: 73.73
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 15 indexes and 15 GB storage per scale unit; supports up to three scale units.
+    - name: Standard S1
+      price_usd_month: 245.28
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 50 indexes and 160 GB storage per scale unit.
+    - name: Standard S2
+      price_usd_month: 981.12
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 200 indexes and 512 GB storage per scale unit.
+    - name: Standard S3
+      price_usd_month: 1962.24
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 200 indexes and 1 TB storage per scale unit.
+    - name: Storage Optimized L1
+      price_usd_month: 2802.47
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 10 indexes and 2 TB storage per scale unit.
+    - name: Storage Optimized L2
+      price_usd_month: 5604.21
+      summary: Dedicated tier; base price per month for one scale unit and one replica. Includes 10 indexes and 4 TB storage per scale unit.
 platforms: ["cloud"]
 languages: ["REST", "Python"]
 software_status:
@@ -68,6 +90,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:azure-ai-search: license.spdx (source: https://azure.microsoft.com/en-us/products/ai-search).'
     source_url: https://azure.microsoft.com/en-us/products/ai-search
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:azure-ai-search: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/search/).'
+    source_url: https://azure.microsoft.com/en-us/pricing/details/search/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

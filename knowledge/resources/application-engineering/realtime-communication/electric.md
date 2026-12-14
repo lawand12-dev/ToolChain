@@ -21,6 +21,19 @@ pricing:
   summary: "Apache-2.0 open-source sync engine; any hosted Electric cloud pricing was not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: PAYG
+      price_usd_month: 0
+      summary: 'Pay as you go; $1 per 1M writes and $0.10 per GB-month of retention. Usage under $5/month is waived. Limits: 10 databases and 50 users per workspace.'
+    - name: Pro
+      price_usd_month: 249
+      summary: '$249/month, acting as prepaid usage credit; 10% discount ($0.90 per 1M writes and $0.09 per GB-month of retention). Limits: 50 databases and 50 users per workspace.'
+    - name: Scale
+      price_usd_month: 1999
+      summary: '$1,999/month, acting as prepaid usage credit, with a 6-month commitment; 20% discount ($0.80 per 1M writes and $0.08 per GB-month of retention). Limits: 200 databases and 50 users per workspace.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and commitment; custom usage rates. Unlimited databases and users per workspace; custom support and SLAs.
 platforms: ["linux", "macos", "windows", "cloud", "browser"]
 languages: ["TypeScript", "SQL"]
 software_status:
@@ -57,6 +70,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "ElectricSQL is distributed under the Apache License 2.0 in the electric-sql/electric repository on GitHub.", source_url: "https://github.com/electric-sql/electric", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ElectricSQL documentation covers Postgres logical replication, shapes, the HTTP sync API, and client integration patterns.", source_url: "https://electric-sql.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:electric: pricing.tiers (source: https://electric.ax/pricing).'
+    source_url: https://electric.ax/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Electric version was not verified in this revision; check the official Electric releases."
   - "Hosted Electric cloud pricing, limits, and Postgres version support details were not verified in this revision."

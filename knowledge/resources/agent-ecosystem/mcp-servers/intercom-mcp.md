@@ -34,6 +34,19 @@ pricing:
   model: "paid"
   summary: "Remote MCP requires an Intercom account; paid seat plans are Essential $29/seat/mo ($19 promo shown), Advanced $85/seat/mo and Expert $132/seat/mo, plus usage charges, per official pricing page."
   status: verified
+  tiers:
+    - name: Essential
+      price_usd_month: 19
+      summary: $19 per seat/month when paying annually; customer support for individuals, startups, and small businesses. Fin AI Agent costs $0.99 per outcome.
+    - name: Advanced
+      price_usd_month: 85
+      summary: $85 per seat/month when paying annually; includes 20 free Lite seats and automation and assignment tools. Fin AI Agent costs $0.99 per outcome.
+    - name: Expert
+      price_usd_month: 132
+      summary: $132 per seat/month when paying annually; includes 50 free Lite seats and collaboration and security features. Fin AI Agent costs $0.99 per outcome.
+    - name: Fin AI Agent
+      price_usd_month: null
+      summary: 'Usage-only: $0.99 per outcome with an existing helpdesk; no seat costs, and a minimum monthly commitment applies (e.g. 50 outcomes).'
 platforms:
 - cloud
 languages: []

@@ -26,6 +26,37 @@ pricing:
   model: "paid"
   summary: "Commercial Hex-Rays licences with edition tiers; exact terms were not pinned here."
   status: "unknown"
+  tiers:
+    - name: IDA Pro Essential
+      price_usd_month: null
+      summary: Annual subscription, starting at $1,099 per year; includes 2 cloud-based decompilers from the same family and support for more than 70 processor families.
+    - name: IDA Pro Expert
+      price_usd_month: null
+      summary: Annual subscription, starting at €4,999 per year; includes 2, 4, or 6 local decompilers of your choice and support for more than 70 processor families.
+    - name: IDA Pro Ultimate
+      price_usd_month: null
+      summary: Annual subscription, starting at $8,599 per year; includes all local decompilers, add-ons Private Lumina and Teams, and support for more than 70 processor families.
+    - name: IDA Pro Headless
+      price_usd_month: null
+      summary: Contact for pricing; includes all local decompilers for headless binary analysis and automated workflows.
+    - name: IDA Free
+      price_usd_month: 0
+      summary: Free; includes 2 cloud-based x86 32/64 decompilers and PC x86 32/64 disassemblers.
+    - name: IDA Home
+      price_usd_month: null
+      summary: $365 per year; includes 11 cloud-based decompilers, 70+ ISA disassemblers, and is for non-commercial use.
+    - name: IDA Classroom
+      price_usd_month: 0
+      summary: Free; includes 11 cloud-based decompilers and 70+ ISA disassemblers.
+    - name: IDA Pro Expert 2-4-6
+      price_usd_month: null
+      summary: 'Education pricing: $900 per year; includes 2, 4, or 6 local decompilers of your choice and more than 60 processor families.'
+    - name: IDA Classroom Free
+      price_usd_month: 0
+      summary: Free per year.
+    - name: IDA Pro with Classroom Discount
+      price_usd_month: null
+      summary: Starting at $330 per year; classroom-discount pricing.
 platforms: ["linux", "macos", "windows"]
 languages: ["Python"]
 software_status:
@@ -62,6 +93,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:ida-pro: license.spdx (source: https://hex-rays.com/ida-pro).'
     source_url: https://hex-rays.com/ida-pro
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:ida-pro: pricing.tiers (source: https://hex-rays.com/pricing).'
+    source_url: https://hex-rays.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

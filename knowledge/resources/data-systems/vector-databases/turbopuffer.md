@@ -26,6 +26,16 @@ pricing:
   summary: "Turbopuffer is a proprietary managed service billed by usage; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: launch
+      price_usd_month: 16
+      summary: $16/month minimum usage; usage-based pricing.
+    - name: scale
+      price_usd_month: 256
+      summary: $256/month minimum usage; usage-based pricing.
+    - name: enterprise
+      price_usd_month: 4096
+      summary: At least $4,096/month, with a 35% usage premium.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript", "REST API"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:turbopuffer: license.spdx (source: https://turbopuffer.com/).'
     source_url: https://turbopuffer.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:turbopuffer: pricing.tiers (source: https://turbopuffer.com/pricing).'
+    source_url: https://turbopuffer.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

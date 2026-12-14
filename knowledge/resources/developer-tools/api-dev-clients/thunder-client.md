@@ -25,6 +25,19 @@ pricing:
   model: "freemium"
   summary: "Proprietary freemium extension with free and paid tiers; exact current plan boundaries were not pinned here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per user/month; 50 requests per collection and 50 Collection Runner runs per user monthly.
+    - name: Starter
+      price_usd_month: 3
+      summary: $3 per user/month, billed annually; 250 Collection Runner runs per user monthly; unlimited requests per collection.
+    - name: Business
+      price_usd_month: 7
+      summary: $7 per user/month, billed annually; 500 Collection Runner runs per user monthly; unlimited requests per collection.
+    - name: Enterprise
+      price_usd_month: 16
+      summary: $16 per user/month, billed annually; unlimited Collection Runner runs and requests per collection.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript"]
 software_status:
@@ -63,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:thunder-client: license.spdx (source: https://www.thunderclient.com/).'
     source_url: https://www.thunderclient.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:thunder-client: pricing.tiers (source: https://www.thunderclient.com/pricing).'
+    source_url: https://www.thunderclient.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

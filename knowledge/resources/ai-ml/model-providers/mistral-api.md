@@ -29,6 +29,22 @@ pricing:
   summary: "Usage-based per-token API billing on La Plateforme; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan for a personal AI agent; limited messages, web searches, and coding sessions.
+    - name: Pro
+      price_usd_month: 14.99
+      summary: $14.99 per month excluding taxes; higher usage limits and all-day coding.
+    - name: Team
+      price_usd_month: 24.99
+      summary: $24.99 per user per month excluding taxes; up to 30GB storage per user, domain verification, and data export.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; private deployments with custom models, agents, workflows, audit logs, SAML SSO, and white label; contact sales.
+    - name: Vibe Education
+      price_usd_month: 0
+      summary: Free for verified students, valid up to 12 months.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +85,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:mistral-api: license.spdx (source: https://mistral.ai/pricing).'
     source_url: https://mistral.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:mistral-api: pricing.tiers (source: https://mistral.ai/pricing/).'
+    source_url: https://mistral.ai/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

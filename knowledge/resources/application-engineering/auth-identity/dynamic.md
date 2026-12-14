@@ -20,6 +20,13 @@ pricing:
   summary: "Hosted wallet-auth pricing is plan- and usage-based; current tiers, MAU limits, and embedded-wallet fees were not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Growth
+      price_usd_month: 249
+      summary: $249/month for up to 5,000 monthly active users (MAUs); each MAU beyond 5,000 costs an additional $0.05. Core platform features, Community Slack support, and rate limits apply.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes full access to the Dynamic platform, enterprise features and products, dedicated technical support, service uptime guarantees, transaction options, and bundle discounts.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +66,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:dynamic: license.spdx (source: https://www.dynamic.xyz).'
     source_url: https://www.dynamic.xyz
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:dynamic: pricing.tiers (source: https://www.fireblocks.com/dynamic-pricing).'
+    source_url: https://www.fireblocks.com/dynamic-pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

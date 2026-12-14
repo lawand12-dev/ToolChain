@@ -29,6 +29,16 @@ pricing:
   model: "freemium"
   summary: "Start free with Free Mode (up to 60 projects); paid tiers shown at $20/mo ($18/mo billed annually) and $100/mo ($90/mo billed annually), per official Replit pricing page."
   status: verified
+  tiers:
+    - name: Core
+      price_usd_month: 20
+      summary: $20 per month, or $18/month billed annually; for personal projects and simple apps. Includes up to 30 hours of chat and 60 projects on Free Mode, and $20 toward more powerful models.
+    - name: Pro
+      price_usd_month: 100
+      summary: $100 per month, or $90/month billed annually; for commercial and professional builds. Includes $100 toward most powerful models, up to 15 collaborators, and database rollback up to 28 days.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; enterprise-grade security and control, with SSO, SCIM and audit logs, advanced privacy controls, centralized security management, and dedicated premium support.
 platforms: [cloud, browser]
 languages: []
 software_status:

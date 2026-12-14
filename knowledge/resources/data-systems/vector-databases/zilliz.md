@@ -26,6 +26,19 @@ pricing:
   summary: "Zilliz Cloud is a proprietary managed service billed by usage; plan prices and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0; includes 5 GB storage, 2.5M vCUs per month, and up to 5 collections.
+    - name: Standard
+      price_usd_month: null
+      summary: Usage-based; from $0/month for Serverless or $126/month for Dedicated. Managed core APIs, backup, restore, and basic monitoring.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Dedicated pricing starts at $197/month; no fixed monthly price is specified. Includes 99.95% uptime SLA, audit logs, SSO, granular RBAC, multi-replica and elastic scaling, and enterprise support.
+    - name: Business Critical
+      price_usd_month: null
+      summary: Contact sales; no fixed monthly price shown. Includes global cluster availability and disaster recovery, advanced security, HIPAA eligibility, and priority support.
 platforms: ["cloud"]
 languages: ["Python", "Java", "Go"]
 software_status:
@@ -68,6 +81,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:zilliz: license.spdx (source: https://www.zilliz.com/cloud).'
     source_url: https://www.zilliz.com/cloud
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:zilliz: pricing.tiers (source: https://zilliz.com/pricing).'
+    source_url: https://zilliz.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

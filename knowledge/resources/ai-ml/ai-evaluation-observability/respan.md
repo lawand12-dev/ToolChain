@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS on a usage-based model with a free tier per the official pricing page; exact usage rates are not pinned in this entry."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; includes 100k logs, 1k scores, 5 datasets, 2 evaluators, 10 prompts, and unlimited seats in one workspace.
+    - name: Team
+      price_usd_month: 249
+      summary: $249 per month billed monthly, or $199 per month billed yearly; includes 100k logs, 10k scores, 5 members, and unlimited datasets, evaluators, and prompts. Additional seats are $15 per member.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom priced; includes custom packages, volume discounts, custom SLAs, a dedicated support engineer, and HIPAA BAA.
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -93,6 +103,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:respan: license.spdx (source: https://respan.ai/pricing).'
     source_url: https://respan.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:respan: pricing.tiers (source: https://www.respan.ai/pricing).'
+    source_url: https://www.respan.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

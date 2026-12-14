@@ -21,6 +21,19 @@ pricing:
   summary: "Self-hostable core can be run with your hosting costs; Directus Cloud and commercial terms are paid, with current tiers not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Core
+      price_usd_month: 89
+      summary: $89/mo billed yearly, or $99 monthly; includes 3 user seats, 25 collections, and 5 flows.
+    - name: Team
+      price_usd_month: 588
+      summary: '$588/mo billed yearly, or $698 monthly; includes 10 SSO seats, 50 collections, and 20 flows. The FAQ also lists different Team prices: $499/mo with an annual commitment or $599/mo rolling monthly.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom SSO seats and collections, unlimited flows, and custom-fit support, scale, and security.
+    - name: Grant
+      price_usd_month: 0
+      summary: Free self-hosted access for qualifying organizations, with no feature limits or artificial caps; cloud hosting is $99/mo.
 platforms: ["linux", "macos", "windows", "cloud", "browser"]
 languages: ["TypeScript", "JavaScript", "SQL"]
 software_status:
@@ -79,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:directus: pricing.tiers (source: https://directus.com/pricing).'
+    source_url: https://directus.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Directus releases."
   - "Exact licence expression per Directus version and Directus Cloud pricing were not verified in this revision."

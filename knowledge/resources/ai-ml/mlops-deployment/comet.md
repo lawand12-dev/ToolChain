@@ -29,6 +29,25 @@ pricing:
   summary: "Freemium hosted Comet platform (self-hosting also offered); exact tiers were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Open Source
+      price_usd_month: 0
+      summary: Free; self-hosted. Full AI observability and agent testing feature set.
+    - name: Free Cloud
+      price_usd_month: 0
+      summary: Free plan; up to 10 team members, 25k spans per month, and 60-day data retention.
+    - name: Pro Cloud
+      price_usd_month: 19
+      summary: $19 per month; up to 50 team members, 100k spans per month, and 60-day data retention.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited team members and custom usage plans.
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan; 1 platform user, generous free tier, and 100GB data usage.
+    - name: Pro
+      price_usd_month: 19
+      summary: $19 per user/month; up to 10 users, 1,500 training hours included, and 500GB data usage included.
 platforms: ["cloud", "linux"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -69,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:comet: license.spdx (source: https://www.comet.com).'
     source_url: https://www.comet.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:comet: pricing.tiers (source: https://www.comet.com/site/pricing/).'
+    source_url: https://www.comet.com/site/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

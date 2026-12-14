@@ -29,6 +29,22 @@ pricing:
   model: "freemium"
   summary: "Free $0/mo with 1,000 units; Prototyping $25/mo, Starter $140/mo and Scale $350/mo with per-unit overages, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month, billed annually; 1,000 units/month, 2 concurrent browsers, 2-minute maximum session, and requests pause when units run out.
+    - name: Prototyping
+      price_usd_month: 25
+      summary: $25/month, billed annually; 20,000 units/month, 10 concurrent browsers, 15-minute maximum session, and $0.0020 per-unit overages.
+    - name: Starter
+      price_usd_month: 140
+      summary: $140/month, billed annually; 180,000 units/month, 40 concurrent browsers, 30-minute maximum session, and $0.0017 per-unit overages.
+    - name: Scale
+      price_usd_month: 350
+      summary: $350/month billed annually or $500 monthly; 500,000 units/month, 100 concurrent browsers, 60-minute maximum session, and $0.0015 per-unit overages.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for large-scale deployments; millions of units, hundreds or thousands of concurrent browsers, and custom deployment and usage limits.
 platforms: [cloud]
 languages: ["TypeScript", "Python"]
 software_status:

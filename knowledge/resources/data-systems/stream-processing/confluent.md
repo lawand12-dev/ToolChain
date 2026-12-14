@@ -26,6 +26,19 @@ pricing:
   summary: "Confluent Platform and Confluent Cloud are commercial offerings; edition pricing was not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: 0
+      summary: 'Estimated monthly starting cost $0/month; usage-based billing: first eCKU free, then $0.14/eCKU-hour, $0.05/GB data in/out, and $0.08/GB-month storage. 1,500 partition limit; 5 TB storage limit.'
+    - name: Standard
+      price_usd_month: 385
+      summary: 'Estimated monthly starting cost $385/month; usage-based billing: $0.75/eCKU-hour, $0.035–$0.050/GB data in/out, and $0.08/GB-month storage. 2,500 partition limit; infinite storage.'
+    - name: Enterprise
+      price_usd_month: 895
+      summary: 'Estimated monthly starting cost $895/month; usage-based billing: $1.75–$2.25/eCKU-hour, $0.020–$0.050/GB data in/out, and $0.08/GB-month storage. 96,000 partition limit; infinite storage.'
+    - name: Freight
+      price_usd_month: 2300
+      summary: 'Estimated monthly starting cost $2,300/month; usage-based billing: $2.25/eCKU-hour (minimum 2 eCKUs), $0.014–$0.030/GB data in/out, and $0.03/GB-month storage. 50,000 partition limit; infinite storage.'
 platforms: ["linux", "cloud"]
 languages: ["Java", "SQL", "Python"]
 software_status:
@@ -69,6 +82,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:confluent: license.spdx (source: https://www.confluent.io/).'
     source_url: https://www.confluent.io/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:confluent: pricing.tiers (source: https://www.confluent.io/pricing/).'
+    source_url: https://www.confluent.io/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

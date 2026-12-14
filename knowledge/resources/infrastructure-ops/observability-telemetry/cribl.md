@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary platform priced by data volume/plan (cloud and self-managed deployments); current prices belong on official Cribl pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan; up to 1TB/day, unlimited pipelines and routes, and Community Support.
+    - name: Standard
+      price_usd_month: null
+      summary: Credits utilized at ingest; up to 5TB/day, Git backup, notifications, and 8×5 Support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Credits utilized at ingest; unlimited TB/day, multiple Workspaces, connected environments, RBAC & Federated Auth, and a dedicated 24×7 Support Team.
 platforms: ["linux", "windows", "cloud", "browser"]
 software_status:
   state: "active"
@@ -91,6 +101,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cribl: license.spdx (source: https://cribl.io/pricing).'
     source_url: https://cribl.io/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cribl: pricing.tiers (source: https://cribl.io/pricing/plan/).'
+    source_url: https://cribl.io/pricing/plan/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

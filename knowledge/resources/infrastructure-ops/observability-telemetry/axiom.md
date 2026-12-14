@@ -29,6 +29,13 @@ pricing:
   summary: "Proprietary SaaS billed by ingested data volume and retention; current prices belong on official Axiom pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Personal
+      price_usd_month: 0
+      summary: Free per month, permanent; 500 GB/mo data loading compute, 10 GB-hours query compute, 25 GB storage, and 30-day retention.
+    - name: Axiom Cloud
+      price_usd_month: 25
+      summary: $25/month platform fee plus usage, with no minimum commitment; includes 1 TB data loading compute, 100 GB-hours query compute, and 100 GB storage, with configurable retention.
 platforms: ["browser", "cloud", "linux", "macos", "windows"]
 software_status:
   state: "active"

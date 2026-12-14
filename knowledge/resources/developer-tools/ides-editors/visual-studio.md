@@ -26,6 +26,22 @@ pricing:
   model: "freemium"
   summary: "Free Community edition with paid Professional and Enterprise editions; terms vary by edition."
   status: "unknown"
+  tiers:
+    - name: Enterprise standard
+      price_usd_month: 499.92
+      summary: Per user/month, paid annually; renewal rate $214.09 per user/month after the first year. Includes Visual Studio Enterprise, Azure DevOps Basic + Test Plans, $150 monthly Azure credit, premium dev/test software, and Power BI Pro.
+    - name: Professional standard
+      price_usd_month: 99.99
+      summary: Per user/month, paid annually; renewal rate $66.59 per user/month after the first year. Includes Visual Studio Professional, Azure DevOps Basic, and $50 monthly Azure credit.
+    - name: Enterprise monthly
+      price_usd_month: 250
+      summary: Per user/month, billed month-to-month. Includes Visual Studio Enterprise and Azure DevOps Basic + Test Plans.
+    - name: Professional monthly
+      price_usd_month: 45
+      summary: Per user/month, billed month-to-month. Includes Visual Studio Professional and Azure DevOps Basic.
+    - name: IDE standalone
+      price_usd_month: null
+      summary: One-time purchase for $499; includes perpetual licensing without the other subscription benefits.
 platforms: ["windows"]
 languages: ["C#", "C++"]
 software_status:
@@ -64,6 +80,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:visual-studio: license.spdx (source: https://visualstudio.microsoft.com/).'
     source_url: https://visualstudio.microsoft.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:visual-studio: pricing.tiers (source: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions).'
+    source_url: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

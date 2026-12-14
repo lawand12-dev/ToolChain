@@ -43,6 +43,22 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-002"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Network & CDN plan; for personal or hobby projects that aren't business-critical. $0/month.
+    - name: Pro
+      price_usd_month: 20
+      summary: Network & CDN plan; for professional websites that aren't business-critical. $20/month billed annually, or $25/month billed monthly.
+    - name: Business
+      price_usd_month: 200
+      summary: Network & CDN plan for small businesses operating online. $200/month billed annually, or $250/month billed monthly.
+    - name: Contract
+      price_usd_month: null
+      summary: Network & CDN plan for mission-critical applications core to your business; custom pricing, billed annually.
+    - name: Pay-as-you-go
+      price_usd_month: 7
+      summary: SASE / Zero Trust plan for teams over 50 solving narrow SSE use cases without enterprise support; $7 per user/month, no user limit.
 platforms:
   - "cloud"
   - "linux"
@@ -196,6 +212,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: context draft applied to mcp:cloudflare: pricing.tiers (source: https://www.cloudflare.com/plans/).'
+    source_url: https://www.cloudflare.com/plans/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes."
 spec:

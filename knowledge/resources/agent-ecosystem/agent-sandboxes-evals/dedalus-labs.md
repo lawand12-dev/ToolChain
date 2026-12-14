@@ -29,6 +29,16 @@ pricing:
   summary: "Usage-based per-second billing for awake CPU/memory with free sleep is described officially; current rates are not pinned in this entry."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: $0/month; try Machines on a one-time $20 credit. CPU and memory are billed per second while active; up to 4 vCPU, 16 GiB RAM, 10 GiB storage, and 5 machines.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20/month, including $20 of compute credits each month. CPU and memory are billed per second while active; up to 8 vCPU, 32 GiB RAM, 20 GiB storage, and 20 machines.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; fleet-level infrastructure for teams. CPU, RAM, and storage limits are custom, with unlimited machines.
 platforms: ["cloud", "linux", "browser"]
 languages: ["Python"]
 software_status:

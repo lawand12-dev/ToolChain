@@ -34,6 +34,19 @@ pricing:
   model: "freemium"
   summary: "Free plan $0 with 5,000 credits; Startup at $30 and Scale $100/month with 100,000 credits, Enterprise on request; browser usage $0.10/hour, per official pricing page."
   status: verified
+  tiers:
+    - name: Startup
+      price_usd_month: 30
+      summary: $30 per month; includes $30 in usage (30,000 credits) each month for all four products, 25 concurrent sessions, and 30 days of data retention.
+    - name: Scale
+      price_usd_month: 100
+      summary: $100 per month; includes $100 in usage (100,000 credits) each month for all four products, 100 concurrent sessions, and 30 days of data retention.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and capacity, with volume pricing; custom credit allocations for all four products, 1,000+ concurrent sessions, and 180+ days of data retention.
+    - name: Free
+      price_usd_month: 0
+      summary: $0 to start; 5,000 credits included across all four products, 1 concurrent session, and 7 days of data retention.
 platforms:
 - cloud
 languages: []

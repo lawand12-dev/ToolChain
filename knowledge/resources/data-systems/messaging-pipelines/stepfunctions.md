@@ -26,6 +26,10 @@ pricing:
   summary: "AWS Step Functions is a proprietary AWS managed service billed by state transitions; pricing tiers and quotas were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free Tier
+      price_usd_month: 0
+      summary: 4,000 free state transitions per month; available indefinitely to new and existing AWS customers.
 platforms: ["cloud"]
 languages: ["AWS SDKs", "JSON"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:stepfunctions: license.spdx (source: https://aws.amazon.com/step-functions/).'
     source_url: https://aws.amazon.com/step-functions/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:stepfunctions: pricing.tiers (source: https://aws.amazon.com/step-functions/pricing/).'
+    source_url: https://aws.amazon.com/step-functions/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

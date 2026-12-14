@@ -29,6 +29,13 @@ pricing:
   model: "freemium"
   summary: "Free for individual developers with no credit card (10,000 events/month, up to 5 users); scaling/enterprise tiers include custom pricing, per official HoneyHive pricing page."
   status: verified
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: Free; no monthly billing price shown. Includes 10,000 events per month, up to 5 users, 1 workspace, and 30-day data retention.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; no fixed monthly price shown. Custom usage limits, unlimited users and workspaces, and custom data retention.
 platforms: [linux, macos, windows, cloud]
 languages: [Python, TypeScript]
 software_status:

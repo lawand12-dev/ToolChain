@@ -38,6 +38,16 @@ pricing:
   status: "verified"
   evidence_ids:
     - "ev-002"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; unlimited public/private repositories, 2,000 CI/CD minutes/month, and 500MB of Packages storage.
+    - name: Team
+      price_usd_month: 4
+      summary: $4 per user/month; 3,000 CI/CD minutes/month and 2GB of Packages storage.
+    - name: Enterprise
+      price_usd_month: 21
+      summary: $21 per user/month; 50,000 CI/CD minutes/month and 50GB of Packages storage.
 platforms:
   - "linux"
   - "macos"
@@ -142,6 +152,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:github-actions: pricing.tiers (source: https://github.com/pricing).'
+    source_url: https://github.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact per-minute pricing for larger GPU/ARM hosted runners changes periodically; verify on GitHub billing docs."
 spec:

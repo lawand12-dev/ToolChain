@@ -29,6 +29,25 @@ pricing:
   model: "freemium"
   summary: "Free plan renews 1,000 credits/month with no credit card; paid plans include $30/mo for 200,000 credits and $100/mo for 1,000,000 credits, per official Scrapfly pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 1,000 credits every month; every product, no credit card.
+    - name: Discovery
+      price_usd_month: 30
+      summary: $30/month prepaid for 200,000 API credits per month ($0.15 per 1,000 credits); 5 concurrent requests, 1-week log retention; no pay-as-you-go.
+    - name: Pro
+      price_usd_month: 100
+      summary: $100/month prepaid for 1,000,000 API credits per month ($0.10 per 1,000 credits); 20 concurrent requests, 2-week log retention; extra usage $3.50 per 10,000 credits.
+    - name: Startup
+      price_usd_month: 250
+      summary: $250/month prepaid for 2,500,000 API credits per month ($0.10 per 1,000 credits); 50 concurrent requests, 3-week log retention; extra usage $2.00 per 10,000 credits.
+    - name: Enterprise
+      price_usd_month: 500
+      summary: $500/month prepaid for 5,500,000 API credits per month ($0.09 per 1,000 credits); 100 concurrent requests, 4-week log retention; extra usage $1.20 per 10,000 credits.
+    - name: Custom
+      price_usd_month: null
+      summary: Negotiated volume contract with unlimited negotiated credits; committed concurrency, custom log retention, dedicated residential pools, and premium 24/7 support.
 platforms: [cloud]
 languages: []
 software_status:

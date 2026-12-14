@@ -35,6 +35,19 @@ pricing:
   model: "paid"
   summary: "Hosted Workspace MCP requires a paid Google Workspace plan; Starter/Standard/Plus/Enterprise are billed monthly in USD with a 14-day trial, per official pricing page."
   status: verified
+  tiers:
+    - name: Starter
+      price_usd_month: 7
+      summary: $7 per user/month, billed monthly; 30 GB pooled storage per person, 100 meeting participants, and maximum 300 users.
+    - name: Standard
+      price_usd_month: 14
+      summary: $14 per user/month, billed monthly; 2 TB pooled storage per person, 150 meeting participants, and maximum 300 users.
+    - name: Plus
+      price_usd_month: 22
+      summary: $22 per user/month, billed monthly; 5 TB pooled storage per person, 500 meeting participants, and maximum 300 users.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. 5 TB pooled storage per person or upgrade for more, 1,000 meeting participants, with no minimum or maximum user limit.
 platforms:
 - cloud
 languages: []

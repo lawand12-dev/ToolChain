@@ -23,6 +23,22 @@ pricing:
   summary: "Community grid is MIT-licensed/free; Enterprise features (row grouping, aggregation, server-side models) require a paid licence. Verify tiers on ag-grid.com/pricing."
   status: "verified"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: AG Grid Enterprise; no fixed monthly price shown. Online purchase for 1–10 developer licences for internal applications.
+    - name: Subscription with tailored pricing
+      price_usd_month: null
+      summary: AG Studio subscription with pricing tailored to the application and its scale; contact sales. For internal dashboards and customer-facing analytics.
+    - name: Enterprise Bundle
+      price_usd_month: null
+      summary: AG Grid Enterprise and AG Charts Enterprise together, including Integrated Charts; no fixed monthly price shown. Online purchase for 1–10 developer licences for internal applications.
+    - name: AG Grid Community
+      price_usd_month: 0
+      summary: Free and open source under the MIT licence, including for production use.
+    - name: AG Charts Community
+      price_usd_month: 0
+      summary: Free and open source under the MIT licence, including for production use.
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Licence split matters: ag-grid-community is MIT; ag-grid-enterprise features are commercially licensed separately."}
@@ -51,6 +67,12 @@ evidence:
   - {id: "ev-002", claim: "ag-grid/ag-grid repository and docs describe Community vs Enterprise feature split for the JavaScript data grid.", source_url: "https://www.ag-grid.com/javascript-data-grid/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"npm registry confirms ag-grid-community latest stable version 37.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ag-grid-community","source_tier":"tier2_registry_advisory","version_scope":"37.0.0","observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Tracked majors (37) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ag-grid-community", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:ag-grid: pricing.tiers (source: https://www.ag-grid.com/license-pricing/).'
+    source_url: https://www.ag-grid.com/license-pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Current Enterprise pricing tiers and per-developer terms were not pinned; check the official pricing page."
   - "Which advanced features sit in Enterprise vs Community changes per release; verify per feature before adopting."

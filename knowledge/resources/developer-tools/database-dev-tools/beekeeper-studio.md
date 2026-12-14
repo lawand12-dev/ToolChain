@@ -28,6 +28,22 @@ pricing:
   model: "freemium"
   summary: "Community Edition is GPL-3.0 free and open source; Ultimate adds commercial features under a separate EULA."
   status: "verified"
+  tiers:
+    - name: Indie
+      price_usd_month: 9
+      summary: $9 per user/month, billed yearly; one device and per-license user cap of 2.
+    - name: Professional
+      price_usd_month: 14
+      summary: $14 per user/month, billed yearly; multiple devices and per-license user cap of 20.
+    - name: Business
+      price_usd_month: 18
+      summary: $18 per user/month, billed yearly; unlimited devices and users per license. Invoice payment and upfront terms available with 5+ users.
+    - name: Community
+      price_usd_month: 0
+      summary: Free; full-featured edition with unlimited connections and no tab limits.
+    - name: Enterprise
+      price_usd_month: 4999
+      summary: Contact sales; starts at $4,999/month, with contract-specific MSA and uptime commitment.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -88,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:beekeeper-studio: pricing.tiers (source: https://www.beekeeperstudio.io/pricing/).'
+    source_url: https://www.beekeeperstudio.io/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus Ultimate feature boundaries change over time; verify current terms before standardising on Ultimate features."

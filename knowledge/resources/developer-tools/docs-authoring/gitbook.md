@@ -26,6 +26,19 @@ pricing:
   model: "freemium"
   summary: "Hosted SaaS plans including a free tier; exact current pricing was not pinned here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: For individuals; $0 per site/month. Includes 1 free user and unlimited page views.
+    - name: Essential
+      price_usd_month: 65
+      summary: For public, branded docs sites; $65 per site/month billed annually, or $79 per site/month monthly, plus $12 per user/month annually or $15 per user/month monthly. Includes 2,000 AI credits per site/month.
+    - name: Ultimate
+      price_usd_month: 249
+      summary: For centralized docs with AI; $249 per site/month billed annually, or $299 per site/month monthly, plus $12 per user/month annually or $15 per user/month monthly. Includes 10,000 AI credits per site/month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: For global teams scaling docs; custom pricing. Includes unlimited adaptive content and enterprise features.
 platforms: ["browser"]
 languages: []
 software_status:
@@ -63,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:gitbook: license.spdx (source: https://www.gitbook.com/).'
     source_url: https://www.gitbook.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:gitbook: pricing.tiers (source: https://www.gitbook.com/pricing).'
+    source_url: https://www.gitbook.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

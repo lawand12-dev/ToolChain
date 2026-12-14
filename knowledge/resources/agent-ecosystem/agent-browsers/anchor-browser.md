@@ -33,6 +33,22 @@ pricing:
   model: "freemium"
   summary: "Free plan includes 5 credits/month; $2,000/mo tier includes 2,000 credits/month and up to 200 concurrent browsers, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 5 credits per month; 0.1 credits per completed task; up to 5 concurrent browsers and up to 500 browser sessions.
+    - name: Starter
+      price_usd_month: 50
+      summary: $50/month; 50 credits per month, then $1.00 per credit overage; 0.1 credits per completed task; up to 25 concurrent browsers.
+    - name: Team
+      price_usd_month: 500
+      summary: $500/month; 500 credits per month, then $1.00 per credit overage; 0.1 credits per completed task; up to 50 concurrent browsers.
+    - name: Growth
+      price_usd_month: 2000
+      summary: $2,000/month; 2,000 credits per month, then $1.00 per credit overage; 0.1 credits per completed task; up to 200 concurrent browsers.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; 500+ concurrent browsers; includes implementation support and a dedicated Slack support channel.
 platforms:
 - cloud
 languages: []

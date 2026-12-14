@@ -23,6 +23,16 @@ pricing:
   summary: "Hosted location APIs are usage-billed per API request/map load with entry allowances; verify current rates on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Individual
+      price_usd_month: 50
+      summary: $50 per month; submit technical support tickets via web form, with a 3-business-day first response time.
+    - name: Business
+      price_usd_month: null
+      summary: 10% of monthly spend, with a $500/month minimum ($6,000/year); includes Individual benefits plus guaranteed first response in 1 or 3 business days for P2 or P3 tickets, 4-hour emergency response during support business hours, and tailored t
+    - name: Premium
+      price_usd_month: null
+      summary: Custom pricing; includes Business benefits plus private collaboration spaces, a dedicated Support Engineer, emergency response within 30 minutes, and other customized technical support.
 platforms: ["cloud", "browser", "ios", "android", "linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript", "Swift", "Kotlin", "Java"]
 software_status: {state: "active", replaced_by: null, note: "Hosted mapping/location service; map tiles and APIs require a Mapbox access token and are not self-hostable."}
@@ -54,6 +64,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:mapbox: versions.latest_stable (source: https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0).'
     source_url: https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:mapbox: pricing.tiers (source: https://www.mapbox.com/pricing).'
+    source_url: https://www.mapbox.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

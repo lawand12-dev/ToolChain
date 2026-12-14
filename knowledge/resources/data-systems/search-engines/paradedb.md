@@ -31,6 +31,16 @@ pricing:
   summary: "Community self-managed edition is free under AGPL-3.0; Cloud is in private preview with pricing on approval and Enterprise/BYOC are custom sales terms."
   status: "unknown"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Community
+      price_usd_month: 0
+      summary: Free forever; self-managed, single node with no read replicas; community support.
+    - name: Cloud
+      price_usd_month: null
+      summary: Fully managed; includes everything in Enterprise and one-click deployments. Access and pricing on approval; no fixed monthly price shown.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Self-managed; custom pricing. Includes everything in Community, read replica support, high availability, dedicated support and SLA.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL"]
 software_status:
@@ -115,6 +125,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:paradedb: pricing.tiers (source: https://www.paradedb.com/pricing).'
+    source_url: https://www.paradedb.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Cloud/Enterprise prices (private preview/on approval), supported Postgres version matrix, and backup/PITR specifics were not pinned here."
 spec:

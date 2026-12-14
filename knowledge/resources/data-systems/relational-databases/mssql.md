@@ -26,6 +26,40 @@ pricing:
   summary: "Microsoft SQL Server is proprietary commercial software; edition pricing and licensing terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: $15,123 open no-level estimated retail price; 2 core pack; volume licensing and hosting.
+    - name: Standard - per core
+      price_usd_month: null
+      summary: $3,945 open no-level estimated retail price; 2 core pack; volume licensing and hosting.
+    - name: Standard - server
+      price_usd_month: null
+      summary: $989 open no-level estimated retail price; server licensing; CALs required for each accessing user or device; volume licensing and hosting.
+    - name: Standard - CAL
+      price_usd_month: null
+      summary: $230 open no-level estimated retail price; CAL licensing; volume licensing and hosting.
+    - name: Developer
+      price_usd_month: 0
+      summary: Free download; per-user licensing.
+    - name: Web
+      price_usd_month: null
+      summary: Pricing available from hosting partner; hosting only; licensing model not applicable.
+    - name: Express
+      price_usd_month: 0
+      summary: Free download; licensing model not applicable.
+    - name: Standard per core
+      price_usd_month: 73
+      summary: Azure Arc-enabled SQL Server 2022 pay-as-you-go; $73 per core per month, or $0.100 per core per hour.
+    - name: Enterprise per core
+      price_usd_month: 274
+      summary: Azure Arc-enabled SQL Server 2022 pay-as-you-go; $274 per core per month, or $0.375 per core per hour.
+    - name: SQL Server Enterprise
+      price_usd_month: null
+      summary: $5,434/year; 2 core pack; volume licensing.
+    - name: SQL Server Standard
+      price_usd_month: null
+      summary: $1,418/year; 2 core pack; volume licensing.
 platforms: ["linux", "windows", "cloud"]
 languages: ["SQL", "T-SQL"]
 software_status:
@@ -68,6 +102,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:mssql: license.spdx (source: https://www.microsoft.com/en-us/sql-server).'
     source_url: https://www.microsoft.com/en-us/sql-server
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:mssql: pricing.tiers (source: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing).'
+    source_url: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

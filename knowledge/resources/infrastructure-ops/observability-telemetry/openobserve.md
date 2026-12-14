@@ -31,6 +31,19 @@ pricing:
   summary: "AGPL-3.0 open-source core free to self-host; OpenObserve Cloud/Enterprise editions are billed separately per official pricing and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Cloud Professional
+      price_usd_month: null
+      summary: 'Fully managed cloud, pay-as-you-go: $0.50/GB ingested (annual commitment; pay-as-you-go option $0.70/GB) plus $0.01/GB queried. Metrics retention: 15 months; non-metrics retention: 30 days.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for custom scale and compliance; volume discounts and BYOB.
+    - name: Open Source
+      price_usd_month: 0
+      summary: Self-hosted, full stack; free forever with no limits.
+    - name: Self-Hosted Professional
+      price_usd_month: 0
+      summary: Own infrastructure with enterprise controls; free for up to 50 GB/day ingestion, with sales contact for higher volumes or additional support.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Rust"]
 software_status:
@@ -108,6 +121,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:openobserve: pricing.tiers (source: https://openobserve.ai/pricing/).'
+    source_url: https://openobserve.ai/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact edition boundaries, Cloud/Enterprise pricing, and latest release are not pinned here; verify the repository LICENSE (AGPL-3.0 core) and official pricing before redistribution or budgeting."
 spec:

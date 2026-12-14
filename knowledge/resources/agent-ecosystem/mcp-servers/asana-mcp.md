@@ -34,6 +34,22 @@ pricing:
   model: "freemium"
   summary: "Hosted MCP requires an Asana account; Starter is $10.99/user/month billed annually ($13.49 billed monthly), with Advanced/Enterprise above, per official Asana pricing page."
   status: verified
+  tiers:
+    - name: Personal
+      price_usd_month: 0
+      summary: Free forever; for one or two people, with a 2-user limit.
+    - name: Starter
+      price_usd_month: 13.49
+      summary: $13.49 per user per month billed monthly, or $10.99 per user per month billed annually; no user seat limits.
+    - name: Advanced
+      price_usd_month: 30.49
+      summary: $30.49 per user per month billed monthly, or $24.99 per user per month billed annually; includes everything in Starter plus unlimited portfolios, goals, and resource management.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. For organizations scaling work across departments, with security features including SAML authentication and user provisioning (SCIM).
+    - name: Enterprise+
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Shown as a plan option for advanced security and compliance; no fixed monthly price is listed.
 platforms:
 - cloud
 languages: []

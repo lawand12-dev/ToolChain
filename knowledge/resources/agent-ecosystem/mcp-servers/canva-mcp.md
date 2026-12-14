@@ -29,6 +29,19 @@ pricing:
   model: "freemium"
   summary: "Remote MCP requires a Canva account; Canva Free is US$0/month and Pro is US$18/month for one person, Enterprise contact sales, per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0/month for one person; 1 Brand Kit, 5GB cloud storage, and limited AI allowance.
+    - name: Pro
+      price_usd_month: 18
+      summary: $18/month for one person; 5 Brand Kits, 100GB cloud storage, and high AI allowance.
+    - name: Business
+      price_usd_month: 25
+      summary: $25/month per person; 100 Brand Kits, 500GB cloud storage, and higher AI allowance.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Includes 1,000 Brand Kits, 1TB cloud storage, and higher AI allowance.
 platforms: [cloud]
 languages: []
 software_status:

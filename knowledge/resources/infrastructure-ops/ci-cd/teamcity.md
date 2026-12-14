@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary commercial CI licensed by agents/users (self-hosted) or subscription (TeamCity Cloud); current prices belong on official JetBrains pricing pages."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Professional
+      price_usd_month: 0
+      summary: Free forever; unlimited users, 3 build agents and 100 build configurations included.
+    - name: Enterprise
+      price_usd_month: null
+      summary: $2,399 per year; unlimited users, 3 build agents and unlimited build configurations included.
+    - name: Cloud
+      price_usd_month: 15
+      summary: $15 per committer per month (minimum 3); includes 120 GB storage, 600 GB monthly data transfer, 24,000 monthly build credits and unlimited users.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -97,6 +107,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:teamcity: license.spdx (source: https://www.jetbrains.com/help/teamcity/licensing-policy.html).'
     source_url: https://www.jetbrains.com/help/teamcity/licensing-policy.html
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:teamcity: pricing.tiers (source: https://www.jetbrains.com/teamcity/buy/).'
+    source_url: https://www.jetbrains.com/teamcity/buy/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

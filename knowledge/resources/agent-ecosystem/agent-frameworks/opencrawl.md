@@ -31,6 +31,22 @@ pricing:
   summary: "OpenCrawl Cloud lets every team ingest 100M tokens of session data free per month with no credit card; paid Cloud prices were not published on fetched pages. The core is Apache-2.0 open source and self-hostable."
   status: "unknown"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per month; 1,000 monthly workspace credits.
+    - name: Starter
+      price_usd_month: 20
+      summary: $20 per month; 3,200 credits per month.
+    - name: Team
+      price_usd_month: 100
+      summary: $100 per month; 13,000 credits per month.
+    - name: Startup
+      price_usd_month: 500
+      summary: $500 per month; 66,000 credits per month.
+    - name: Custom
+      price_usd_month: null
+      summary: Custom deployments with granular permissions, SIEM integrations, audit logs, multi-team organizations, and more; no fixed monthly price shown.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: []
 software_status:
@@ -132,6 +148,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:opencrawl: versions.latest_stable (source: https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0).'
     source_url: https://github.com/getopencrawl/opencrawl-core/releases/tag/v0.6.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: context draft applied to tech:opencrawl: pricing.tiers (source: https://getopencrawl.com/).'
+    source_url: https://getopencrawl.com/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

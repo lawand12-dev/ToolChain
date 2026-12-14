@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary cloud billed by server type, size, location, and runtime; current prices belong on official Kamatera pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: 4
+      summary: $4/month; 1 vCPU (2667 MHz), Type A – Availability, 1 GB RAM, 20 GB NVMe SSD storage, 5 TB internet traffic.
+    - name: Standard
+      price_usd_month: 25
+      summary: $25/month; 2 vCPU, Type B – General Purpose, 2 GB RAM, 20 GB NVMe SSD storage, 5 TB internet traffic.
+    - name: Pro
+      price_usd_month: 39
+      summary: $39/month; 2 vCPU, Type B – General Purpose, 4 GB RAM, 20 GB NVMe SSD storage, 5 TB internet traffic.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"

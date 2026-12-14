@@ -26,6 +26,22 @@ pricing:
   summary: "Cloudflare KV is a proprietary managed service billed by usage; plan limits and pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Network & CDN plan; $0/month. For personal or hobby projects that aren't business-critical.
+    - name: Pro
+      price_usd_month: 25
+      summary: Network & CDN plan; $25/month billed monthly, or $20/month billed annually. For professional websites that aren't business-critical.
+    - name: Business
+      price_usd_month: 250
+      summary: Network & CDN plan; $250/month billed monthly, or $200/month billed annually. For small businesses operating online.
+    - name: Contract
+      price_usd_month: null
+      summary: Network & CDN plan; custom pricing, billed annually. For mission-critical applications that are core to your business.
+    - name: Pay-as-you-go
+      price_usd_month: 7
+      summary: SASE / Zero Trust plan; $7 per user/month. For teams over 50 solving narrow SSE use cases without enterprise support; no user limit.
 platforms: ["cloud", "edge"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -68,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cloudflare-kv: license.spdx (source: https://www.cloudflare.com/product/workers-kv/).'
     source_url: https://www.cloudflare.com/product/workers-kv/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cloudflare-kv: pricing.tiers (source: https://www.cloudflare.com/plans/).'
+    source_url: https://www.cloudflare.com/plans/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

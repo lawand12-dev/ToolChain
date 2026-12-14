@@ -26,6 +26,16 @@ pricing:
   model: "freemium"
   summary: "Free edition with paid Pro licensing; exact current tiers were not pinned here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; standard feature set. No monthly billing basis or limits specified.
+    - name: Pro — Full feature set + 60 day support
+      price_usd_month: null
+      summary: $199 per user for the first year and $89 second year onwards, excluding VAT; full feature set with 60-day support. Per-user subscription pricing, not a fixed monthly price.
+    - name: Pro — Full feature set + premium support
+      price_usd_month: null
+      summary: $229 per user for the first year and $119 second year onwards, excluding VAT; full feature set with premium support during the full period. Per-user subscription pricing, not a fixed monthly price.
 platforms: ["linux", "macos", "windows"]
 languages: ["Java"]
 software_status:
@@ -63,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:dbvisualizer: license.spdx (source: https://www.dbvis.com/).'
     source_url: https://www.dbvis.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:dbvisualizer: pricing.tiers (source: https://www.dbvis.com/pricing/).'
+    source_url: https://www.dbvis.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

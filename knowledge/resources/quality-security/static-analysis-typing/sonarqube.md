@@ -31,6 +31,22 @@ pricing:
   summary: "Community edition is freely available; fuller editions and hosted SonarCloud are commercial. Exact terms vary by edition."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Team
+      price_usd_month: 34
+      summary: Starts at $34 monthly; paid upfront for analysis of up to 100k LOC, for teams under 50 developers. Includes SonarQube Team and Advanced Security during the trial.
+    - name: Gitar AI Code Review, Core Plan
+      price_usd_month: 20
+      summary: $20 per user per month, billed annually; unlimited public and private repositories.
+    - name: Enterprise
+      price_usd_month: null
+      summary: For teams over 50 developers; contact sales for pricing. Includes SonarQube Enterprise and other offerings, with some requiring additional subscriptions.
+    - name: OSS maintainers
+      price_usd_month: 0
+      summary: Free forever for public, OSI-licensed repositories; includes SonarQube for OSS and Gitar AI Code Review for OSS.
+    - name: Developers
+      price_usd_month: 0
+      summary: Free forever; SonarQube Team Plan for private projects up to 50k LOC, with no card or expiry.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Java", "Python", "JavaScript", "TypeScript", "Go", "C#"]
 software_status:
@@ -116,6 +132,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:sonarqube: pricing.tiers (source: https://www.sonarsource.com/plans-and-pricing/).'
+    source_url: https://www.sonarsource.com/plans-and-pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SPDX/license for the SonarQube edition you deploy was not pinned here; Community and commercial editions differ, so confirm terms before production use."
   - "Exact latest stable SonarQube version and official Docker image tag were not pinned in this entry; check SonarSource download/Docker Hub pages."

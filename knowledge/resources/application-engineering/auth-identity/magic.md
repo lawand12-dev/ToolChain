@@ -20,6 +20,16 @@ pricing:
   summary: "Hosted passwordless auth pricing is plan- and usage-based; current tiers, MAU limits, and wallet fees were not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: $0/mo; includes 1,000 Monthly Active Wallets and 50,000 signatures; additional usage is $0.045 per MAW and $0.005 per signature.
+    - name: Startup
+      price_usd_month: 99
+      summary: $99/mo; includes 2,500 Monthly Active Wallets and 50,000 signatures; additional usage is $0.04 per MAW and $0.005 per signature; up to 5 team seats.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; define Monthly Active Wallets and design a plan to fit organizational needs; contact sales for signature limits and pricing.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:magic: license.spdx (source: https://magic.link).'
     source_url: https://magic.link
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:magic: pricing.tiers (source: https://magic.link/pricing).'
+    source_url: https://magic.link/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

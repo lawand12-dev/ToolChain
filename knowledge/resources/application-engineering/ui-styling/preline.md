@@ -21,6 +21,19 @@ pricing:
   summary: "MIT-licensed open-source core components; Pro blocks, templates, and plugins are paid under a separate licence."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Open Source
+      price_usd_month: 0
+      summary: Free access for unlimited projects and developers; no account required.
+    - name: Pro
+      price_usd_month: null
+      summary: $249 one-time purchase with lifetime access; unlimited projects for one developer, including 780+ blocks, 21 premium templates with 207 pages, and 100 animated icons.
+    - name: Team
+      price_usd_month: null
+      summary: $459 one-time purchase with lifetime access; unlimited projects for up to 15 developers, including 780+ blocks, 21 premium templates with 207 pages, and 100 animated icons.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; lifetime access for one project and unlimited developers, with redistribution subject to custom license terms; includes Preline MCP with Enterprise deployment.
 platforms: ["browser"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -88,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:preline: pricing.tiers (source: https://preline.co/pricing/).'
+    source_url: https://preline.co/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Preline UI version was not verified in this revision; check official Preline UI releases."
   - "Exact Preline Pro pricing and Fair Use licence limits were not verified in this revision."

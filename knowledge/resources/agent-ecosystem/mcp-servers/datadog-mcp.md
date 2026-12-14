@@ -29,6 +29,52 @@ pricing:
   model: "usage_based"
   summary: "Remote MCP accesses Datadog products priced per host/user and usage; APM standalone is $36/host/month billed annually and extra containers are $0.002/container/hour, per official pricing page."
   status: verified
+  tiers:
+    - name: 1M-10M MFCRs
+      price_usd_month: 55
+      summary: $55 per month billed annually for 1 million Monthly Flag Configuration Requests (MFCRs); usage below 1 million monthly requests is free.
+    - name: 10M+ MFCRs
+      price_usd_month: null
+      summary: 'Usage-based, priced per additional 1 million MFCRs: $45 annual, $73 monthly, or $92 on-demand; contact Datadog for pricing.'
+    - name: APM
+      price_usd_month: 36
+      summary: $36 per host per month, billed annually; on-demand is available.
+    - name: APM Pro
+      price_usd_month: 41
+      summary: $41 per host per month, billed annually; on-demand is available.
+    - name: APM Enterprise
+      price_usd_month: 47
+      summary: $47 per host per month, billed annually; on-demand is available.
+    - name: On-Call
+      price_usd_month: 20
+      summary: $20 per seat per month; seats are billed independently.
+    - name: Incident Management
+      price_usd_month: 30
+      summary: $30 per seat per month; seats are billed independently.
+    - name: Incident Response bundle
+      price_usd_month: 40
+      summary: $40 per seat per month; one seat pool covers both On-Call and Incident Management.
+    - name: Product Analytics
+      price_usd_month: null
+      summary: Starting at $0.80 per 1,000 sessions per month on full traffic, billed annually or $1.20 on-demand; usage-based.
+    - name: Session Replay
+      price_usd_month: null
+      summary: Starting at $2.50 per 1,000 sessions per month, billed annually or $3.60 on-demand; usage-based.
+    - name: Export Pipelines
+      price_usd_month: null
+      summary: Starting at $0.10 per 1,000 sessions per month, billed annually or $0.15 on-demand; usage-based.
+    - name: RUM Measure
+      price_usd_month: null
+      summary: Starting at $0.15 per 1,000 sessions per month, billed annually or $0.22 on-demand; usage-based.
+    - name: RUM Investigate
+      price_usd_month: null
+      summary: Starting at $3 per 1,000 sessions per month, billed annually or $4.50 on-demand; usage-based.
+    - name: RUM Managed Archive
+      price_usd_month: null
+      summary: Usage-based per 1,000 sessions per month; 1-month storage is $0.20 billed annually or $0.30 on-demand, while other storage durations show contact-for-pricing.
+    - name: RUM Profiling
+      price_usd_month: null
+      summary: Starting at $3 per 1,000 sessions per month, billed annually or $4.50 on-demand; usage-based add-on to RUM Measure.
 platforms: [cloud]
 languages: []
 software_status:

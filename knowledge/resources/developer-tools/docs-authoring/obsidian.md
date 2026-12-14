@@ -25,6 +25,22 @@ pricing:
   model: "freemium"
   summary: "Free for personal use with optional commercial and supporter licences; proprietary terms were not pinned as one SPDX record here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free without limits; no sign-up required.
+    - name: Sync
+      price_usd_month: 4
+      summary: Per user, per month, billed annually; sync notes across devices, end-to-end encryption, version history, shared-vault collaboration, and priority support.
+    - name: Publish
+      price_usd_month: 8
+      summary: Per site, per month, billed annually; publish notes to the web with customizable theme, graph and full text search, and priority support.
+    - name: Catalyst
+      price_usd_month: null
+      summary: One-time payment of $25 USD; includes early beta access, community badges, and exclusive channels.
+    - name: Commercial
+      price_usd_month: null
+      summary: $50 USD per user, per year; supports development and features the organization.
 platforms: ["linux", "macos", "windows", "ios", "android"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -62,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:obsidian: license.spdx (source: https://obsidian.md/license).'
     source_url: https://obsidian.md/license
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:obsidian: pricing.tiers (source: https://obsidian.md/pricing).'
+    source_url: https://obsidian.md/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

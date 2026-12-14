@@ -20,6 +20,10 @@ pricing:
   summary: "Hosted RTC pricing is usage-based with free tiers; current rates and limits were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free support plan; no further limits specified.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +63,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:agora: license.spdx (source: https://www.agora.io).'
     source_url: https://www.agora.io
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:agora: pricing.tiers (source: https://www.agora.io/en/pricing/).'
+    source_url: https://www.agora.io/en/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

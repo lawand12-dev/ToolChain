@@ -25,6 +25,19 @@ pricing:
   summary: "Pinecone is a proprietary managed service billed by usage; plan prices and limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: 'Free; includes monthly usage allowances and a storage cap: up to 2 GB storage, 2M write units, 1M read units, and 1 GB egress per month; up to 5 indexes.'
+    - name: Builder
+      price_usd_month: 20
+      summary: $20/month flat; includes up to 10 GB storage, 5M write units, 2M read units, and 10 GB egress per month; up to 10 indexes per project.
+    - name: Standard
+      price_usd_month: 50
+      summary: Usage-based, with a $50 monthly minimum that usage counts toward; pay-as-you-go above it, with no monthly usage caps. Up to 20 indexes per project.
+    - name: Enterprise
+      price_usd_month: 500
+      summary: Usage-based, with a $500 monthly minimum that usage counts toward; pay-as-you-go above it, with no monthly usage caps. Up to 200 indexes per project; 99.95% uptime SLA with annual commitment.
 platforms: ["cloud"]
 languages: ["Python", "TypeScript"]
 software_status:
@@ -67,6 +80,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:pinecone: license.spdx (source: https://www.pinecone.io).'
     source_url: https://www.pinecone.io
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:pinecone: pricing.tiers (source: https://www.pinecone.io/pricing/).'
+    source_url: https://www.pinecone.io/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -29,6 +29,22 @@ pricing:
   summary: "Usage- or credit-based hosted pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic
+      price_usd_month: 0
+      summary: Free; 500 credits per month and 10 minutes of Studio video creation or dubbing.
+    - name: Starter
+      price_usd_month: 19
+      summary: $19 per month billed monthly, or $168 billed yearly ($14/month); 1,250 credits per month on monthly billing.
+    - name: Pro
+      price_usd_month: 89
+      summary: $89 per month billed monthly, or $708 billed yearly ($59/month); starts at 6,000 credits per month or 72,000 per year, with higher credit tiers available.
+    - name: Team
+      price_usd_month: 99
+      summary: '$99 per month billed monthly, or $948 billed yearly ($79/month); includes 6,000 credits per month or 72,000 per year and 1 paid member plus 2 additional members at no extra charge in the offer shown. Additional members are $20/month, up to '
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom tailored pricing with custom credit volumes and member count; contact sales.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

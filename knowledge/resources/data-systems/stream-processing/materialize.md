@@ -28,6 +28,19 @@ pricing:
   summary: "Materialize offers cloud and self-managed deployments under commercial terms; exact licensing and pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Cloud On-Demand
+      price_usd_month: null
+      summary: Pay-as-you-go, billed monthly for compute, storage, and networking; compute is $1.50 per Compute Credit in select regions. Includes chatbot and helpdesk ticket support and self-service setup.
+    - name: Cloud Capacity
+      price_usd_month: null
+      summary: Annual plan with prepaid spend for compute, storage, and networking; compute is $1.50 per Compute Credit in select regions. Includes volume discounts, priority support, a dedicated account team, and guided onboarding.
+    - name: Community License
+      price_usd_month: 0
+      summary: Self-managed, free forever; limited to 24 GiB memory and 48 GiB disk. Includes chatbot and Community Slack support and self-service setup.
+    - name: Enterprise License
+      price_usd_month: null
+      summary: Self-managed annual license based on memory and disk needs; unlimited scale. Includes a dedicated account team and guided onboarding and setup.
 platforms: ["linux", "cloud"]
 languages: ["SQL"]
 software_status:
@@ -80,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:materialize: pricing.tiers (source: https://materialize.com/materialize-pricing/).'
+    source_url: https://materialize.com/materialize-pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Materialize license terms for self-managed deployments and cloud pricing were not verified in this record."

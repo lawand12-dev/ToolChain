@@ -29,6 +29,16 @@ pricing:
   summary: "Commercial SaaS pricing mixes seats and traced-usage volume; exact tiers were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: $0 per seat per month, then pay as you go; 1 seat and up to 5k base traces/month included.
+    - name: Plus
+      price_usd_month: 39
+      summary: $39 per seat per month, then pay as you go; unlimited seats and up to 10k base traces/month included.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing, then pay as you go; custom seats and workspaces, with self-hosted and hybrid deployment options.
 platforms: ["cloud", "browser"]
 languages: ["Python", "TypeScript", "HTTP/JSON"]
 software_status:

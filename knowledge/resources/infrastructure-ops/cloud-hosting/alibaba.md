@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary cloud billed per resource, instance type, and region, often with negotiated contracts; current prices belong on official Alibaba Cloud pricing pages."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Basic Plan
+      price_usd_month: 0
+      summary: Included with all Alibaba Cloud services; free.
+    - name: Developer Plan
+      price_usd_month: null
+      summary: $19.99 is deducted immediately after purchase; automatic renewal is optional. No monthly billing basis is stated.
+    - name: Business Plan
+      price_usd_month: null
+      summary: Charges are based on usage of cloud products; automatic renewal is optional. Starting from USD 100.00.
+    - name: Enterprise Plan
+      price_usd_month: null
+      summary: Charges are based on usage of cloud products; consult your business manager for details. Starting from USD 8,000.00.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:alibaba: license.spdx (source: https://www.alibabacloud.com/).'
     source_url: https://www.alibabacloud.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:alibaba: pricing.tiers (source: https://www.alibabacloud.com/en/pricing?_p_lc=1).'
+    source_url: https://www.alibabacloud.com/en/pricing?_p_lc=1
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

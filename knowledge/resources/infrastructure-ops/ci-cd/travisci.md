@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS subscriptions by plan/build usage; current prices and any free allowances belong on official Travis CI plans docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: USAGE BASED
+      price_usd_month: 15
+      summary: $15 per month; 35,000 Linux build credits per month, 80 concurrent jobs, premium VMs available, and Linux customized images addon.
+    - name: UNLIMITED PLAN
+      price_usd_month: 78
+      summary: $78+ per month; unlimited build credits, collaborators, and repositories; 1 to 300 concurrent jobs; premium VMs available.
+    - name: SERVER
+      price_usd_month: 34
+      summary: $34 per month; on-premise or private cloud, Perforce and Subversion CI/CD, and premium support options.
 platforms: ["linux", "macos", "cloud", "browser"]
 languages: ["Ruby"]
 software_status:
@@ -92,6 +102,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:travisci: license.spdx (source: https://www.travis-ci.com).'
     source_url: https://www.travis-ci.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:travisci: pricing.tiers (source: https://www.travis-ci.com/pricing/).'
+    source_url: https://www.travis-ci.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

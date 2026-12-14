@@ -29,6 +29,25 @@ pricing:
   summary: "Usage-based hosted API/platform pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 5
+      summary: Monthly subscription; 100,000 audio points/month, 10 voice slots, 10 RPM.
+    - name: Standard
+      price_usd_month: 30
+      summary: Monthly subscription; 300,000 audio points/month, 100 voice slots, 50 RPM.
+    - name: Pro
+      price_usd_month: 99
+      summary: Monthly subscription; 1,100,000 audio points/month, 250 voice slots, 200 RPM.
+    - name: Scale
+      price_usd_month: 249
+      summary: Monthly subscription; 3,300,000 audio points/month, 500 voice slots, 500 RPM.
+    - name: Business
+      price_usd_month: 999
+      summary: Monthly subscription; 20,000,000 audio points/month, 800 voice slots, 800 RPM.
+    - name: Customer Pricing
+      price_usd_month: null
+      summary: Custom pricing; audio points as needed, unlimited RPM/TPM, priority access to model updates, and more voices and cloning options.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -68,6 +87,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:minimax: license.spdx (source: https://www.minimax.io).'
     source_url: https://www.minimax.io
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:minimax: pricing.tiers (source: https://platform.minimax.io/docs/pricing/overview).'
+    source_url: https://platform.minimax.io/docs/pricing/overview
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -37,6 +37,16 @@ pricing:
   model: usage_based
   summary: Hosted serverless/GPU compute is usage-billed by Modal; exact rates were not pinned here.
   status: unknown
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: $0 + compute per month; $30/month free compute credits, 3 workspace seats, 250 containers, 10 GPU concurrency, and 1 TiB/month free network egress.
+    - name: Team
+      price_usd_month: 250
+      summary: $250 + compute per month; $100/month free compute credits, unlimited seats, 10,000 containers, 50 GPU concurrency, and 10 TiB/month free network egress.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; volume-based discounts, unlimited seats, higher GPU concurrency, and 100 TiB/month free network egress.
 platforms:
 - cloud
 languages:

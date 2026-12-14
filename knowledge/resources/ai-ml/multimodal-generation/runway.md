@@ -29,6 +29,19 @@ pricing:
   summary: "Usage- or credit-based hosted pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; includes 125 one-time credits and 5GB asset storage.
+    - name: Standard
+      price_usd_month: 15
+      summary: $15/month, or $12/month billed annually ($144/year); 625 credits/month, up to 3 projects, and 20GB storage.
+    - name: Pro
+      price_usd_month: 35
+      summary: $35/month, or $28/month billed annually ($336/year); 2,250 credits/month, up to 5 projects, and 100GB storage.
+    - name: Max
+      price_usd_month: 95
+      summary: $95/month, or $76/month billed annually ($912/year); 9,500 credits/month, with unused credits rolling over for 1 month, up to 10 projects, and 500GB storage.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -69,6 +82,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:runway: license.spdx (source: https://runwayml.com/pricing).'
     source_url: https://runwayml.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:runway: pricing.tiers (source: https://runway.com/pricing).'
+    source_url: https://runway.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

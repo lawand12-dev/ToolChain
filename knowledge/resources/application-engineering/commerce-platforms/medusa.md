@@ -21,6 +21,19 @@ pricing:
   summary: "Open-source core under MIT; Medusa Cloud hosting and Enterprise features such as RBAC and SSO are paid, with current tiers not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Develop
+      price_usd_month: 29
+      summary: From $29/month; includes 600 compute hours/month, 10 GB/month data transfer, 1,000,000 edge requests/month, and 1 Cloud seat (additional usage and seats billed separately).
+    - name: Launch
+      price_usd_month: 99
+      summary: From $99/month; includes 1,000 compute hours/month, 40 GB/month data transfer, 5,000,000 edge requests/month, 3 preview environments, and 1 Cloud seat (additional usage and seats billed separately).
+    - name: Scale
+      price_usd_month: 299
+      summary: From $299/month; includes 2,800 compute hours/month, 100 GB/month data transfer, 10,000,000 edge requests/month, 5 preview environments, and 3 Cloud seats (additional usage and seats billed separately).
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; tailored license, support and SLAs, with custom resource limits and enterprise features.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -70,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:medusa: pricing.tiers (source: https://medusajs.com/pricing).'
+    source_url: https://medusajs.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Medusa patch version was not verified in this revision; check official Medusa releases."
   - "Medusa Cloud plan pricing and Enterprise Edition feature boundaries were not verified in this revision."

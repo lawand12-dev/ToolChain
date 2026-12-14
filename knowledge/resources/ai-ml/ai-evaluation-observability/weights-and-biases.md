@@ -29,6 +29,19 @@ pricing:
   summary: "Commercial SaaS plans (seat/volume based) for the hosted platform; exact tiers are on the official pricing page and were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; no per-seat billing specified. Personal development of AI applications and models; up to 5 model seats, 5 GB/month storage, and 1 GB/month Weave data ingestion.
+    - name: Pro
+      price_usd_month: 60
+      summary: Starts at $60/month, billed monthly; no per-seat basis specified. For professionals and early-stage teams under 50 employees; up to 10 model seats, 100 GB/month storage, and 1.5 GB/month Weave data ingestion.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom plans, invoiced annually upfront; no fixed monthly price. Customizable model seats and storage; additional Weave data ingestion is $0.20/MB.
+    - name: Academic
+      price_usd_month: 0
+      summary: Free Pro license; no per-seat billing specified. Up to 100 seats, 200 GB cloud storage, up to 25 GB/month Weave data ingestion, and unlimited tracked hours.
 platforms: ["cloud", "browser"]
 languages: ["Python", "HTTP/JSON"]
 software_status:
@@ -70,6 +83,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:weights-and-biases: license.spdx (source: https://wandb.ai/pricing).'
     source_url: https://wandb.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:weights-and-biases: pricing.tiers (source: https://www.coreweave.com/forge-pricing).'
+    source_url: https://www.coreweave.com/forge-pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

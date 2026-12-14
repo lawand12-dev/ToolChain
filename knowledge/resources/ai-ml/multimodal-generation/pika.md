@@ -29,6 +29,22 @@ pricing:
   summary: "Usage-based hosted API pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; credit packs available; 0 monthly credits, 2 parallel video and 2 parallel image/audio generations.
+    - name: Starter
+      price_usd_month: 10
+      summary: $10/month billed monthly or $8/month billed annually; 600 credits per month; 2 parallel video and 8 parallel image/audio generations.
+    - name: Creator
+      price_usd_month: 35
+      summary: $35/month billed monthly or $28/month billed annually; 2,600 credits per month; 8 parallel video and 32 parallel image/audio generations.
+    - name: Fancy
+      price_usd_month: 95
+      summary: From $95/month billed monthly or from $76/month billed annually; 8,550+ credits per month; unlimited parallel generations.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; credits per month are custom; includes unlimited parallel generations and dedicated support.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:
@@ -68,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:pika: license.spdx (source: https://pika.art).'
     source_url: https://pika.art
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:pika: pricing.tiers (source: https://pika.art/pricing).'
+    source_url: https://pika.art/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

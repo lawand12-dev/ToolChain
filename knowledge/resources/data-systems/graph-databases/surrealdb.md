@@ -27,6 +27,28 @@ pricing:
   summary: "SurrealDB licensing varies by version and offering; exact terms and cloud pricing were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: SurrealDB Earth; free with no card. Includes 3M requests, 10GB storage, and 100 database active hours per month; pauses at limits and keeps your data.
+    - name: Pro
+      price_usd_month: 15
+      summary: SurrealDB Earth; $15 per month per account at launch price. Includes 10M requests, 25GB storage, and 1,000 database active hours per month; usage above allowances is billed.
+    - name: Instance
+      price_usd_month: null
+      summary: SurrealDB Cloud; billed per node hour, from $0.021/hour. Start single-node and scale to multi-node clusters.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing for self-hosted deployments on your infrastructure; pricing follows your deployment.
+    - name: Standard
+      price_usd_month: null
+      summary: Support tier; business-hours coverage with an 8-hour Severity 1 response.
+    - name: Business Critical
+      price_usd_month: null
+      summary: Support tier; 24x7 coverage with a 2-hour Severity 1 response.
+    - name: Premium
+      price_usd_month: null
+      summary: Support tier; 24x7 coverage, a dedicated Slack channel, a named Technical Account Manager, and a 30-minute Severity 1 response.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SurrealQL", "Rust"]
 software_status:
@@ -85,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:surrealdb: pricing.tiers (source: https://surrealdb.com/pricing).'
+    source_url: https://surrealdb.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SurrealDB license terms for the version being deployed were not verified in this record."

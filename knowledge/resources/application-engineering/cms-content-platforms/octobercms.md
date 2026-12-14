@@ -21,6 +21,16 @@ pricing:
   summary: "October CMS installation requires a license key per official docs; confirm current October CMS pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: One Free License
+      price_usd_month: 0
+      summary: Free; one year of system updates included, extendable for $39/year afterwards.
+    - name: Buy a Single License
+      price_usd_month: null
+      summary: $39 per license; one year of system updates included, extendable for $39/year afterwards.
+    - name: Subscribe for Unlimited Licenses
+      price_usd_month: 26
+      summary: $26 per month, billed annually ($312 annually); unlimited licenses.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["PHP"]
 software_status:
@@ -79,6 +89,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:octobercms: license.spdx (source: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:octobercms: pricing.tiers (source: https://octobercms.com/pricing).'
+    source_url: https://octobercms.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

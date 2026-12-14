@@ -21,6 +21,19 @@ pricing:
   summary: "BSD-3-Clause open-source core; Saleor Cloud hosting and enterprise offerings are paid, with current tiers not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Sandboxes
+      price_usd_month: 0
+      summary: Forever Free; free development sandboxes with the full Saleor API.
+    - name: Select
+      price_usd_month: 1599
+      summary: '$1,599/month; up to $200,000 GMV monthly, then 0.8% from orders exceeding GMV. Annual option: $15,990 paid annually.'
+    - name: Volume
+      price_usd_month: 3999
+      summary: '$3,999/month; up to $1,000,000 GMV monthly, then 0.4% from orders exceeding GMV. Annual option: $39,990 paid annually.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: Negotiable/custom pricing; best unit economics for scale.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python"]
 software_status:
@@ -67,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:saleor: pricing.tiers (source: https://saleor.io/pricing).'
+    source_url: https://saleor.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Saleor patch version was not verified in this revision; check official Saleor releases."
   - "Exact Docker Compose quickstart commands and Saleor Cloud pricing were not pinned in this revision."

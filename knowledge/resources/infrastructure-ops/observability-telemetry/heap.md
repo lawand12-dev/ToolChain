@@ -29,6 +29,19 @@ pricing:
   summary: "Proprietary SaaS by plan/session volume with frontend autocapture pricing; current prices belong on official Heap pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free plan; up to 10k monthly sessions. Includes core analytics charts, unlimited enrichment sources, Guides integrations, 6 months data history, and SSO.
+    - name: Growth
+      price_usd_month: null
+      summary: No fixed monthly price shown; sign up and install the free snippet to get an estimate. Unlimited users and reports, chart customization, CSV exports, 12 months data history, and email support.
+    - name: Pro
+      price_usd_month: null
+      summary: Custom session pricing; contact sales. Includes Growth features plus account analytics, engagement matrix, report alerts, Session Replay as an add-on, and standard support.
+    - name: Premier
+      price_usd_month: null
+      summary: Custom session pricing; contact sales. Includes Pro features plus data warehouse integration, behavioral targeting, unlimited projects, advanced user permissions, dedicated CSM, standard support, and region-specific storage.
 platforms: ["browser", "ios", "android", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:heap: license.spdx (source: https://heap.io/pricing).'
     source_url: https://heap.io/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:heap: pricing.tiers (source: https://www.heap.io/pricing).'
+    source_url: https://www.heap.io/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -31,6 +31,16 @@ pricing:
   summary: "Hosted LangWatch offering with self-hostable open components; exact hosted tiers were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Developer
+      price_usd_month: 0
+      summary: €0, free forever; includes 50k events/month, 14-day data access, 2 users, 3 scenarios, 3 simulations, 3 custom evals, and community support.
+    - name: Growth
+      price_usd_month: null
+      summary: €29 per core seat/month, plus usage; includes 200k events/month, then €5 per 100k, 90-day retention (extra retention €3/GB), unlimited lite-users, simulations, evals, and prompts.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; hybrid, self-hosted, or on-prem with custom SSO/RBAC, audit logs and SLAs, compliance support, and marketplace billing.
 platforms: ["cloud", "linux"]
 languages: ["Python", "TypeScript"]
 software_status:
@@ -81,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:langwatch: pricing.tiers (source: https://langwatch.ai/pricing).'
+    source_url: https://langwatch.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Hosted tiers, retention, guardrail features, and self-host requirements change over time; verify current terms."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

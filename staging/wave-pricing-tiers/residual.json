@@ -1,0 +1,450 @@
+[
+  {
+    "record_id": "mcp:databricks-mcp",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "mcp:oracle-mcp",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "resource:roadmapsh",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:adyen",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:akamai",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:amazon-ec2",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:arangodb",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:aws",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:aws-kms",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:aws-lambda",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:bandwidth",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:berkeley-db",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:binary-ninja",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:bird",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:braintree",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:burp",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:chroma",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:cirrusci",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:cloud-sql",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:cloudant",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:codesandbox",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:codesandbox-sdk",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:cryengine",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:cursor",
+    "reason": "cursor.com/pricing redirects to grok.com/pricing; page lists Grok tiers, not Cursor tiers (verified via curl redirect + Context scrape)"
+  },
+  {
+    "record_id": "tech:daily",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:databricks",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:daytona",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:dbeaver",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:deepseek-api",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:dgraph",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:eventbridge",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:galileo",
+    "reason": "galileo.ai/pricing redirects to Splunk pricing; Agent Observability section names no Galileo tier (usage/spans pricing only, verified via Context scrape)"
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:gcp",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:gcp-secret-manager",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:grav",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:groq",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:hashicorp-vault",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:hashnode",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:highcharts",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:highlight",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:linode",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:moonshot",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:mysql",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:nodus-compute",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:novita",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:observe",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:oceanbase",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:oci",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:openai-api",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:oracle",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:paypal",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:perplexity",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:poolside",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:pubsub",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:qmake",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:qt",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:quickwit",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:redshift",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:replicate",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:routerplus",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:rpgmaker",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:runpod",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:s3-vectors",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:sambanova",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:scaleway",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:secrets-manager",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:sendgrid",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:signalwire",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:siliconflow",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:soapui",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "official pricing page (chatgpt.com/pricing via openai.com/sora context) lists ChatGPT plans, not Sora tiers, and extracted no fixed Sora monthly prices"
+  },
+  {
+    "record_id": "tech:starrocks",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:sublime-text",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:tencent",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:teradata",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:thunder-compute",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:together-ai",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:traefik",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:twilio",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:unsloth",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:veo",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:vonage",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:vorflux",
+    "reason": "no official pricing page with named tiers found via web-search+web-scrape (no pricing URL from search)"
+  },
+  {
+    "record_id": "tech:vultr",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  },
+  {
+    "record_id": "tech:wave",
+    "reason": "official pricing page(s) show no named tiers with fixed monthly prices (usage-based/unit pricing or contact-sales only)"
+  }
+]

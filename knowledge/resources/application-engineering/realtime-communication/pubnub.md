@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted realtime pricing is usage-based; current tiers and limits were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 forever; includes 200 MAU or 1M transactions, single-region processing, 1 GB storage with 7-day retention, 5 Function deployments (stopped after 7 days), up to 10 keysets, and 3 months usage history.
+    - name: Intro
+      price_usd_month: 25
+      summary: $25/month; includes 500 MAU and 1.5M transactions, single-region processing, up to 6 months message storage, 10 Function deployments, unlimited keysets, and 6 months usage history.
+    - name: Growth
+      price_usd_month: 98
+      summary: $98/month; includes 1,000 MAU and 3M transactions, multi-region processing, 30 Function deployments, and 12 months usage history.
+    - name: Pro
+      price_usd_month: null
+      summary: Custom pricing; tailored MAU packages, transaction limits, and usage allowances, with volume discounts; includes unlimited data storage and 24 months usage history.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:pubnub: license.spdx (source: https://www.pubnub.com).'
     source_url: https://www.pubnub.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:pubnub: pricing.tiers (source: https://www.pubnub.com/pricing/).'
+    source_url: https://www.pubnub.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

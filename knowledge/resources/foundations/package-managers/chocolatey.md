@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "Apache-2.0", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": "Open-source Apache-2.0 CLI is free; Chocolatey for Business licensed extensions are paid.", "status": "verified", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": "Open-source Apache-2.0 CLI is free; Chocolatey for Business licensed extensions are paid.", "status": "verified", "evidence_ids": ["ev-002"], "tiers": [{name: "Open Source", price_usd_month: 0, summary: "Free; no limit on machines."}, {name: "Pro (Individual)", price_usd_month: null, summary: "$96/year; personal named license for individuals, up to 8 personal machines."}, {name: "Business (C4B)", price_usd_month: null, summary: "For organizations; pricing starts at $18.00 per license per year, with a 100-node minimum for the $1,800 annual starting pack."}]}
 platforms: [windows]
 languages: ["PowerShell"]
 software_status:
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:chocolatey: pricing.tiers (source: https://chocolatey.org/pricing).'
+    source_url: https://chocolatey.org/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output."
   - "Which features require the licensed Chocolatey for Business tier was not recorded."

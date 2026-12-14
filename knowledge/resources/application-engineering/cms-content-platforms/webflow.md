@@ -20,6 +20,58 @@ pricing:
   summary: "Hosted site and workspace plans include free tiers; current limits and pricing were not verified in this revision."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free; for exploring and experimenting with Webflow. Includes 2 static pages, 1 GB bandwidth, and 50 form submissions.
+    - name: Basic
+      price_usd_month: 15
+      summary: Per site/month, billed yearly; for simple sites without a CMS. Includes 300 static pages and 10 GB bandwidth.
+    - name: Premium
+      price_usd_month: 25
+      summary: Per site/month, billed yearly; for content-rich sites. Includes CMS, 50 GB bandwidth, and code components.
+    - name: Team
+      price_usd_month: 2500
+      summary: Per month; annual contract required. Includes Site & Workspace, publishing workflows, governance, security and priority support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; flexible, customizable solution with enterprise scale, granular permissions, advanced governance and dedicated account management.
+    - name: Optimize
+      price_usd_month: 299
+      summary: Monthly, based on page views; selectable usage levels from 25,000 to 500,000 page views/month, with up to 5 concurrent optimizations.
+    - name: Analyze
+      price_usd_month: 9
+      summary: Monthly, based on sessions; selectable usage levels from 2,000 to 500,000 sessions/month.
+    - name: Localize Essential
+      price_usd_month: 9
+      summary: Monthly, based on number of locales; selectable 1–3 locales and includes 10,000 words per month.
+    - name: Localize Advanced
+      price_usd_month: 29
+      summary: Monthly, based on number of locales; selectable 1–10 locales and includes 50,000 words per month.
+    - name: Localize
+      price_usd_month: null
+      summary: Contact sales; for Enterprise, includes a custom number of locales and enterprise-scale localization features.
+    - name: Standard
+      price_usd_month: 29
+      summary: Per site/month, billed yearly; includes 500 ecommerce items and a 2% transaction fee.
+    - name: Plus
+      price_usd_month: 74
+      summary: Per site/month, billed yearly; includes 5,000 ecommerce items and 0% transaction fee.
+    - name: Advanced
+      price_usd_month: 212
+      summary: Per site/month, billed yearly; includes 15,000 ecommerce items and 0% transaction fee.
+    - name: Core
+      price_usd_month: 19
+      summary: Workspace plan, billed yearly; includes 10 staging sites, 300 pages per staged site, and 300 AI credits.
+    - name: Growth
+      price_usd_month: 49
+      summary: Workspace plan, billed yearly; includes unlimited staging sites, 400 AI credits, and advanced collaboration tools.
+    - name: Freelancer
+      price_usd_month: 16
+      summary: Workspace plan, billed yearly; includes 10 staging sites, 1 free client seat per site, and 300 AI credits.
+    - name: Agency
+      price_usd_month: 35
+      summary: Workspace plan, billed yearly; includes unlimited staging sites, 3 free client seats per site, and 400 AI credits.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"
@@ -59,6 +111,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:webflow: license.spdx (source: https://webflow.com).'
     source_url: https://webflow.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:webflow: pricing.tiers (source: https://webflow.com/pricing).'
+    source_url: https://webflow.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

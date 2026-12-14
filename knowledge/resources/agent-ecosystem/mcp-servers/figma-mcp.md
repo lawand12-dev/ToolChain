@@ -35,6 +35,19 @@ pricing:
   model: "freemium"
   summary: "MCP follows Figma account/seat plan; Starter gives free limited access and Professional/Organization/Enterprise are paid seat plans, per official Figma pricing page."
   status: verified
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free; limited access to Figma products. Includes unlimited drafts, UI kits and templates, and 150 AI credits/day (up to 500/month).
+    - name: Professional
+      price_usd_month: null
+      summary: 'Monthly or annual billing; per seat/month: Full $16, Dev $12, Collab $3. Includes unlimited files and projects for a single team, team-wide design libraries, and advanced Dev Mode inspection and MCP Server.'
+    - name: Organization
+      price_usd_month: null
+      summary: 'Billed annually; per seat/month: Full $55, Dev $25, Collab $5. Includes publishing resources across teams, shared libraries and fonts, and centralized admin tools.'
+    - name: Enterprise
+      price_usd_month: null
+      summary: 'Billed annually; per seat/month: Full $90, Dev $35, Collab $5. Includes custom team workspaces, design system theming and APIs, and SCIM seat management.'
 platforms:
 - cloud
 - macos

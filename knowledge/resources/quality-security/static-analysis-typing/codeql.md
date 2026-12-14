@@ -31,6 +31,16 @@ pricing:
   summary: "Code scanning is free for public repositories on GitHub; private-repo and local CLI use follows GitHub licensing terms."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Per-committer license
+      price_usd_month: 10
+      summary: $10 per active committer per month on enabled repositories; covers access to Code Quality and its listed capabilities.
+    - name: AI-powered work
+      price_usd_month: null
+      summary: Usage-based billing when AI-powered capabilities run on code-quality-enabled repositories, including Copilot code review, AI-assisted detection, and Copilot Autofix.
+    - name: Deterministic analysis
+      price_usd_month: null
+      summary: Uses GitHub Actions minutes for CodeQL-powered maintainability and reliability scans; no AI usage charges.
 platforms: ["linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript", "Python", "Java", "C#", "Go", "Rust"]
 software_status:
@@ -102,6 +112,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:codeql: license.spdx (source: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:codeql: pricing.tiers (source: https://blog.github.com/changelog/2026-06-16-github-code-quality-generally-available-july-20-2026/).'
+    source_url: https://blog.github.com/changelog/2026-06-16-github-code-quality-generally-available-july-20-2026/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

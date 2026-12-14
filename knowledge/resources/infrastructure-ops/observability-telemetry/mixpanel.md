@@ -29,6 +29,16 @@ pricing:
   summary: "Proprietary SaaS by plan and tracked event/user volume; current prices belong on official Mixpanel pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; unlimited seats, up to 1M events/month, 10K session replays/month, up to 1k MEU/month for experiments, and up to 10 active feature flags.
+    - name: Growth
+      price_usd_month: 0
+      summary: Starts at $0/month; event-based pricing with volume discounts. Includes unlimited seats, up to 20M events/month (first 1M free), 20K session replays/month included, and 5k MEU/month for experiments included.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes unlimited seats, up to 1T events/month, custom session replay and experiment/feature-flag volumes, and dedicated account support.
 platforms: ["browser", "ios", "android", "cloud", "linux", "macos"]
 software_status:
   state: "active"

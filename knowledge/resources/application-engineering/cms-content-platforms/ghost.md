@@ -21,6 +21,19 @@ pricing:
   summary: "Open-source self-hosted Ghost is MIT-licensed; hosted Ghost(Pro) plans are paid, with current tiers not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Starter
+      price_usd_month: 18
+      summary: $18 USD/month, billed yearly; for solo blogs and newsletters; includes 1,000 members.
+    - name: Publisher
+      price_usd_month: 29
+      summary: $29 USD/month, billed yearly; for custom publications; includes 3 staff users and 1,000 members.
+    - name: Business
+      price_usd_month: 199
+      summary: $199 USD/month, billed yearly; for teams scaling up; includes 15 staff users and 1,000 members.
+    - name: Custom
+      price_usd_month: null
+      summary: Custom pricing; for more complex needs; unlimited staff users and members.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript"]
 software_status:
@@ -70,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:ghost: pricing.tiers (source: https://ghost.org/pricing).'
+    source_url: https://ghost.org/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ghost releases."
   - "Ghost(Pro) hosted pricing and limits were not verified in this revision."

@@ -19,7 +19,7 @@ links:
   pricing: "https://www.balena.io/pricing/"
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": "balenaCloud offers free tiers and paid fleet plans; exact current pricing was not recorded.", "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": "balenaCloud offers free tiers and paid fleet plans; exact current pricing was not recorded.", "status": "unknown", "evidence_ids": ["ev-002"], "tiers": [{name: "Free", price_usd_month: 0, summary: "$0/month; up to 10 devices, unlimited team members, community forum support."}, {name: "Prototype", price_usd_month: 159, summary: "Billed monthly; 30 devices included, $3 per extra device/month, 1 user, private support."}, {name: "Pilot", price_usd_month: 329, summary: "Billed monthly; 60 devices included, $2 per extra device/month, 3 users, private support; volume-discount credits available."}, {name: "Production", price_usd_month: 1439, summary: "Billed monthly; 110 devices included, $2 per extra device/month, 5 users, premium and private support; volume-discount credits available."}, {name: "Enterprise", price_usd_month: null, summary: "Custom pricing; includes everything in Production plus dedicated account management, onboarding and training, quarterly product reviews, and 1-hour support-ticket response."}]}
 platforms: ["linux", "cloud", "cross-platform"]
 languages: ["JavaScript", "Shell"]
 software_status:
@@ -45,6 +45,12 @@ security: {"execution_model": "mixed", "osv_ecosystem": null, "openssf_scorecard
 evidence:
   - {"id": "ev-001", "claim": "balena's platform spans open-source components, balenaCloud, and device images with differing terms, so no single SPDX identifier was recorded.", "source_url": "https://www.balena.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "balena documentation describes managing fleets of connected edge devices, pushing container releases, and over-the-air updates.", "source_url": "https://docs.balena.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: context draft applied to tech:balena: pricing.tiers (source: https://www.balena.io/pricing).'
+    source_url: https://www.balena.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX identifier was recorded: balenaEngine, balenaOS, and balenaCloud carry different terms."
   - "Exact current balenaCloud pricing tiers were not recorded."

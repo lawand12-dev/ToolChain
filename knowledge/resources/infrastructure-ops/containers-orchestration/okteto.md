@@ -31,6 +31,16 @@ pricing:
   summary: "Apache-2.0 CLI is free; the separate Okteto platform offering is commercial — current tiers are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Starter
+      price_usd_month: 0
+      summary: Free; up to 5 users and 500 environments per month; one-year license.
+    - name: Scale
+      price_usd_month: null
+      summary: Contact us for pricing; priced per seat, not per environment, with unlimited users and environments.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Contact us for pricing; priced per seat, not per environment, with unlimited users and environments.
 platforms: ["linux", "macos", "windows"]
 languages: ["Go"]
 software_status:
@@ -108,6 +118,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:okteto: pricing.tiers (source: https://www.okteto.com/pricing/).'
+    source_url: https://www.okteto.com/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable Okteto CLI release, manifest fields per version, and current platform pricing/tiers are not pinned here; check official Okteto docs/releases."
 spec:

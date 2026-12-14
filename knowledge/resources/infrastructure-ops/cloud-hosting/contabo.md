@@ -29,6 +29,85 @@ pricing:
   summary: "Proprietary cloud billed by VPS/VDS/bare-metal plan, region, and add-ons; current prices belong on official Contabo VPS/pricing pages and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Cloud VPS 4
+      price_usd_month: null
+      summary: 24-month term; 4 vCPU cores, 8 GB RAM, 100 GB SSD, 200 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS 6
+      price_usd_month: null
+      summary: 24-month term; 6 vCPU cores, 12 GB RAM, 200 GB SSD / 100 GB NVMe, 300 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS 8
+      price_usd_month: null
+      summary: 24-month term; 8 vCPU cores, 24 GB RAM, 300 GB SSD / 150 GB NVMe, 600 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS 12
+      price_usd_month: null
+      summary: 24-month term; 12 vCPU cores, 48 GB RAM, 400 GB SSD / 200 GB NVMe, 800 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS 16
+      price_usd_month: null
+      summary: 24-month term; 16 vCPU cores, 64 GB RAM, 500 GB SSD / 250 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VPS 18
+      price_usd_month: null
+      summary: 24-month term; 18 vCPU cores, 96 GB RAM, 600 GB SSD / 300 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 4
+      price_usd_month: 13
+      summary: 24-month term; 4 AMD EPYC vCPU cores, 8 GB RAM, 150 GB NVMe, 500 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 6
+      price_usd_month: null
+      summary: 24-month term; 6 AMD EPYC vCPU cores, 12 GB RAM, 300 GB NVMe, 500 Mbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 8
+      price_usd_month: null
+      summary: 24-month term; 8 AMD EPYC vCPU cores, 24 GB RAM, 450 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 12
+      price_usd_month: null
+      summary: 24-month term; 12 AMD EPYC vCPU cores, 48 GB RAM, 600 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 16
+      price_usd_month: 76
+      summary: 24-month term; 16 AMD EPYC vCPU cores, 64 GB RAM, 750 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VPS Plus 18
+      price_usd_month: null
+      summary: 24-month term; 18 AMD EPYC vCPU cores, 96 GB RAM, 900 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VDS S
+      price_usd_month: 52
+      summary: 24-month term; 6 virtual AMD EPYC 7282 cores, 24 GB RAM, 180 GB NVMe, 250 Mbit/s port, unlimited traffic*.
+    - name: Cloud VDS M
+      price_usd_month: null
+      summary: 24-month term; 8 virtual AMD EPYC 7282 cores, 32 GB RAM, 240 GB NVMe, 500 Mbit/s port, unlimited traffic*.
+    - name: Cloud VDS L
+      price_usd_month: 92
+      summary: 24-month term; 12 virtual AMD EPYC 7282 cores, 48 GB RAM, 360 GB NVMe, 750 Mbit/s port, unlimited traffic*.
+    - name: Cloud VDS XL
+      price_usd_month: 124
+      summary: 24-month term; 16 virtual AMD EPYC 7282 cores, 64 GB RAM, 480 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Cloud VDS XXL
+      price_usd_month: null
+      summary: 24-month term; 24 virtual AMD EPYC 7282 cores, 96 GB RAM, 720 GB NVMe, 1 Gbit/s port, unlimited traffic*.
+    - name: Storage VPS 10
+      price_usd_month: null
+      summary: 24-month term; 2 vCPU cores, 4 GB RAM, 300 GB SSD, 200 Mbit/s port, unlimited traffic*.
+    - name: Storage VPS 20
+      price_usd_month: null
+      summary: 24-month term; 3 vCPU cores, 8 GB RAM, 400 GB SSD, 300 Mbit/s port, unlimited traffic*.
+    - name: Storage VPS 30
+      price_usd_month: null
+      summary: 24-month term; 6 vCPU cores, 18 GB RAM, 1 TB SSD, 600 Mbit/s port, unlimited traffic*.
+    - name: Storage VPS 40
+      price_usd_month: null
+      summary: 24-month term; 8 vCPU cores, 30 GB RAM, 1.2 TB SSD, 800 Mbit/s port, unlimited traffic*.
+    - name: Storage VPS 50
+      price_usd_month: null
+      summary: 24-month term; 14 vCPU cores, 50 GB RAM, 1.4 TB SSD, 1 Gbit/s port, unlimited traffic*.
+    - name: AMD Ryzen 12 Cores
+      price_usd_month: null
+      summary: 24-month term; 12 × 3.70 GHz AMD Ryzen 9 7900, 64 GB RAM (up to 128 GB), 1 TB NVMe, 1 Gbit/s port, unlimited traffic*; out of stock.
+    - name: AMD Genoa 24 Cores
+      price_usd_month: null
+      summary: 24-month term; 24 × 2.50 GHz (3.70 max) AMD EPYC 9224, 128 GB REG ECC (up to 768 GB), 2 × 1 TB SSD, 1 Gbit/s port, unlimited traffic*; out of stock.
+    - name: AMD Turin 32 Cores
+      price_usd_month: null
+      summary: 24-month term; 32 × 3.55 GHz (4.20 max) AMD EPYC 9355P, 128 GB RAM (up to 768 GB), 2 × 1 TB NVMe, 1 Gbit/s port (10 Gbit/s available), unlimited traffic*; out of stock.
+    - name: AMD Turin 64 Cores
+      price_usd_month: null
+      summary: 24-month term; 64 × 3.20 GHz (4.20 max) AMD EPYC 9555P, 192 GB RAM (up to 1152 GB), 2 × 1 TB NVMe, 1 Gbit/s port (10 Gbit/s available), unlimited traffic*; out of stock.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -91,6 +170,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:contabo: license.spdx (source: https://contabo.com/en-us/vps/).'
     source_url: https://contabo.com/en-us/vps/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:contabo: pricing.tiers (source: https://contabo.com/en-us/pricing/).'
+    source_url: https://contabo.com/en-us/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

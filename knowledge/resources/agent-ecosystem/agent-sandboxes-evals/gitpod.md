@@ -33,6 +33,13 @@ pricing:
   model: "enterprise"
   summary: "Official pricing URL redirects to Ona's contact-sales page; no public plan prices were shown in the scraped highlights."
   status: verified
+  tiers:
+    - name: Core
+      price_usd_month: 20
+      summary: Plans start from $20/month; pricing is based on usage with flexible billing options.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom solutions; pricing is based on usage with flexible billing options.
 platforms:
 - cloud
 languages: []

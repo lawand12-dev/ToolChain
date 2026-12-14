@@ -35,6 +35,16 @@ pricing:
   model: "freemium"
   summary: "Hosted MCP connects to Vercel projects; Hobby plan is free, Pro is paid with pay-as-you-go usage on top of included credit, Enterprise contact sales, per official Vercel pricing page."
   status: verified
+  tiers:
+    - name: Hobby
+      price_usd_month: 0
+      summary: Free; the perfect starting place for your web app.
+    - name: Pro
+      price_usd_month: 20
+      summary: $20/month; includes $20 of usage credit, Flat Rate CDN with traffic spike protection, advanced spend management, team collaboration and free viewer seats.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; critical security, performance, observability, platform SLAs, and support.
 platforms:
 - cloud
 languages: []

@@ -26,6 +26,13 @@ pricing:
   summary: "Stardog is a proprietary commercial platform; edition pricing and support terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Stardog Free
+      price_usd_month: 0
+      summary: Available at no cost as a renewable 1-year license; for exploring Stardog, including commercial use.
+    - name: Stardog Enterprise
+      price_usd_month: null
+      summary: Enterprise license for on-premises or cloud deployments; contact sales for pricing, with needs reviewed to recommend best practices.
 platforms: ["linux", "cloud"]
 languages: ["SPARQL", "SQL", "GraphQL"]
 software_status:
@@ -68,6 +75,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:stardog: license.spdx (source: https://www.stardog.com/).'
     source_url: https://www.stardog.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:stardog: pricing.tiers (source: https://www.stardog.com/pricing).'
+    source_url: https://www.stardog.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

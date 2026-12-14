@@ -20,6 +20,13 @@ pricing:
   summary: "Hosted identity pricing is plan- and usage-based; confirm current Frontegg pricing before budgeting."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: 0
+      summary: $0/month; billed based on monthly active users, with up to 7,500 monthly active users and 5 enterprise connections (SSO/SCIM); unlimited organizations, fully customized hosted login, and custom domain.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes everything in Pay as you go, plus add-ons, multiple environments, advanced fraud protection, 99.99% uptime SLA, and premium support.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"

@@ -27,6 +27,16 @@ pricing:
   model: "freemium"
   summary: "Freemium commercial service with paid plans for AI features; exact licence terms were not pinned as one SPDX record here."
   status: "unknown"
+  tiers:
+    - name: Start
+      price_usd_month: 0
+      summary: $0/month plus usage; pay-as-you-go usage, with $3.50 per agent hour. Up to 10 seats and $0 included usage.
+    - name: Scale
+      price_usd_month: 250
+      summary: $250/month per team plus usage; includes $150 monthly usage shared across the team, then pay as you go; $3.00 per agent hour. Up to 50 seats.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing and usage terms, with custom seats, committed usage pools and volume discounts; custom additional usage and volume pricing for agent hours.
 platforms: ["linux", "macos", "windows"]
 languages: ["Rust"]
 software_status:
@@ -60,6 +70,12 @@ evidence:
   - {id: "ev-001", claim: "Warp's official site presents Warp Terminal as an agent-ready terminal with block-based output; the public client repository carries mixed licence terms.", source_url: "https://www.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Warp documentation documents Warp Terminal's official product/documentation surface.", source_url: "https://docs.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms warpdotdev/warp latest stable version 0.2026.06.03.09.49.stable_00 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/warpdotdev/warp/releases/tag/v0.2026.06.03.09.49.stable_00","source_tier":"tier2_registry_advisory","version_scope":"0.2026.06.03.09.49.stable_00","observed_at":"2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:warp: pricing.tiers (source: https://www.warp.dev/pricing).'
+    source_url: https://www.warp.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check warp.dev before citing one."
   - "Licence is mixed (public client code under multiple terms plus commercial service terms); no single SPDX identifier is pinned here."

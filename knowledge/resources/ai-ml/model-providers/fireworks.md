@@ -29,6 +29,16 @@ pricing:
   summary: "Pay-as-you-go per-token pricing for serverless inference; exact per-model rates are on the official pricing page."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pro
+      price_usd_month: 8
+      summary: For individual developers; $8 per month. Includes open models, usage against your plan cap, and works with your AI tools.
+    - name: Team
+      price_usd_month: 10
+      summary: For teams, with usage per member; $10 per seat per month, up to 200 seats. Includes everything in Pro and higher usage per seat.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom terms and controls; contact sales for pricing. Includes SSO, SCIM and audit logs, groups and Model Policy, account, user and group limits, and custom terms and support.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python", "TypeScript"]
 software_status:

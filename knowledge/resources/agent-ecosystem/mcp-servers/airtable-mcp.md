@@ -34,6 +34,19 @@ pricing:
   model: "freemium"
   summary: "Hosted MCP follows Airtable account permissions with no separate MCP price shown; Airtable has a Free plan (500 AI credits/editor/month) and paid per-seat Team/Business/Enterprise plans per official pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; for individuals or very small teams. Up to 5 editors, 1,000 records per base, 1 GB attachments per base, and 100 automation runs.
+    - name: Team
+      price_usd_month: 20
+      summary: $20 per seat/month, billed annually; 50,000 records per base, 20 GB attachments per base, and 25,000 automation runs.
+    - name: Business
+      price_usd_month: 45
+      summary: $45 per seat/month, billed annually; 125,000 records per base, 100 GB attachments per base, and 100,000 automation runs.
+    - name: Enterprise Scale
+      price_usd_month: null
+      summary: Custom pricing; contact sales. 500,000 records per base, 1,000 GB attachments per base, and 500,000 automation runs.
 platforms:
 - cloud
 languages: []

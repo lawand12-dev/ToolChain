@@ -26,6 +26,19 @@ pricing:
   model: "enterprise"
   summary: "Subscription per-user licensing for Cloud and Data Center; exact tiers were not pinned here."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever for up to 10 users; includes up to 2 GB storage and Community Support.
+    - name: Standard
+      price_usd_month: 5.78
+      summary: $5.78 per user per month; up to 250,000 users per site, 250 GB storage, and 100 automation steps per user per month.
+    - name: Premium
+      price_usd_month: 11.16
+      summary: $11.16 per user per month; up to 250,000 users per site, unlimited storage, and 250 automation steps per user per month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Annual subscriptions only; contact sales for pricing. Up to 250,000 users per site, up to 150 sites, and 500 automation steps per user per month.
 platforms: ["browser", "linux", "windows"]
 languages: []
 software_status:
@@ -63,6 +76,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:confluence: license.spdx (source: https://www.atlassian.com/software/confluence).'
     source_url: https://www.atlassian.com/software/confluence
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:confluence: pricing.tiers (source: https://www.atlassian.com/software/confluence/pricing).'
+    source_url: https://www.atlassian.com/software/confluence/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

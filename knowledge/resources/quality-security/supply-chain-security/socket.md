@@ -31,6 +31,19 @@ pricing:
   summary: "Socket hosted/API tiers are separate from the CLI source; pricing was not pinned in this entry."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per dev seat/month; 1 dev seat, 1,000 scans/month, 500 API requests, and attack coverage of 2.
+    - name: Team
+      price_usd_month: 25
+      summary: $25 per dev seat/month; from 5 dev seats, 5,000 scans/month, 2,500 API requests, and unlimited attack coverage.
+    - name: Business
+      price_usd_month: 50
+      summary: $50 per dev seat/month; from 20 dev seats, unlimited scans/month, 10,000 API requests, and unlimited attack coverage.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom dev seats, unlimited scans/month and API requests, and unlimited attack coverage.
 platforms: ["linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -117,6 +130,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:socket: pricing.tiers (source: https://socket.dev/pricing).'
+    source_url: https://socket.dev/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Socket CLI version was not pinned in this entry; check the repository/releases before pinning."
   - "Exact licence terms for the CLI were not pinned here; confirm them in the repository if that matters for redistribution."

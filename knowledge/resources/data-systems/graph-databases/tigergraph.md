@@ -25,6 +25,22 @@ pricing:
   summary: "TigerGraph is a proprietary subscription platform; pricing tiers and node limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Savanna Free Trial
+      price_usd_month: 0
+      summary: $0 per GB/month for 24-7 service, US/Tier 1; up to 32 vCPUs and 256GB RAM per workspace, with 1 R/W workspace and 2 read-only workspaces.
+    - name: Savanna
+      price_usd_month: null
+      summary: $45 per GB/month for 24-7 service, US/Tier 1; up to 512 vCPUs and 4 TB RAM per workspace. Price is usage-based per GB, not a fixed monthly plan price.
+    - name: Savanna Business Critical
+      price_usd_month: null
+      summary: $126 per GB/month for 24-7 service, US/Tier 1; includes multi-zone availability and performance and 99.95% uptime. Price is usage-based per GB, not a fixed monthly plan price.
+    - name: TigerGraph Community
+      price_usd_month: 0
+      summary: Free; single server with up to 300 GB graph and vector storage.
+    - name: TigerGraph Enterprise
+      price_usd_month: null
+      summary: Business Critical; contact sales for pricing.
 platforms: ["linux", "cloud"]
 languages: ["GSQL", "Cypher"]
 software_status:
@@ -68,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:tigergraph: license.spdx (source: https://www.tigergraph.com).'
     source_url: https://www.tigergraph.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:tigergraph: pricing.tiers (source: https://www.tigergraph.com/pricing/).'
+    source_url: https://www.tigergraph.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

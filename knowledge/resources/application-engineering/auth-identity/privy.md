@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted auth and wallet pricing is plan- and usage-based; current tiers, MAU limits, and wallet fees were not verified here."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free monthly plan; 0–499 MAU, with 50K signatures and $1M transaction volume free every month.
+    - name: Core
+      price_usd_month: 299
+      summary: $299/month; 500–2,499 MAU.
+    - name: Scale
+      price_usd_month: 499
+      summary: $499/month; 2,500–9,999 MAU.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing per transaction or transacting wallet; signature-based pricing as low as $0.001/signature.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:privy: license.spdx (source: https://privy.io).'
     source_url: https://privy.io
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:privy: pricing.tiers (source: https://www.privy.io/pricing).'
+    source_url: https://www.privy.io/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

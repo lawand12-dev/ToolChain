@@ -31,6 +31,16 @@ pricing:
   summary: "Hosted Dependabot features are included/free for many public-repo uses; private-repo/advanced security terms are GitHub-plan dependent and not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 USD; includes unlimited public/private repositories, 2,000 CI/CD minutes/month, and 500 MB of Packages storage.
+    - name: Team
+      price_usd_month: 4
+      summary: $4 per user/month; includes 3,000 CI/CD minutes/month and 2 GB of Packages storage.
+    - name: Enterprise
+      price_usd_month: 21
+      summary: $21 per user/month; includes 50,000 CI/CD minutes/month and 50 GB of Packages storage.
 platforms: ["cloud"]
 languages: ["Ruby (service)"]
 software_status:
@@ -94,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:dependabot: versions.latest_stable (source: https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0).'
     source_url: https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:dependabot: pricing.tiers (source: https://github.com/pricing).'
+    source_url: https://github.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

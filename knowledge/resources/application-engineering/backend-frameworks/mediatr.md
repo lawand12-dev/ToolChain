@@ -32,6 +32,19 @@ pricing:
   summary: "Version-dependent: MediatR 13.0.0+ uses a dual RPL-1.5/commercial licence model per the official site; earlier versions remain under their original MIT/Apache terms. Confirm entitlement before upgrading."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Community
+      price_usd_month: 0
+      summary: Free; unlimited developers and deployments. Eligibility restrictions apply.
+    - name: Standard
+      price_usd_month: 80
+      summary: $80/month; team-based license for 1 to 10 developers, with unlimited deployments.
+    - name: Professional
+      price_usd_month: 150
+      summary: $150/month; team-based license for 11 to 50 developers, with unlimited deployments.
+    - name: Enterprise
+      price_usd_month: 640
+      summary: $640/month; team-based license for unlimited developers and deployments; includes priority bug fixes and priority email support.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["C#"]
 software_status:
@@ -132,6 +145,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:mediatr: license.spdx (source: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:mediatr: pricing.tiers (source: https://mediatr.io/).'
+    source_url: https://mediatr.io/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

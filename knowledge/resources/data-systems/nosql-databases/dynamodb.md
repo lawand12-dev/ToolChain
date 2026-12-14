@@ -26,6 +26,10 @@ pricing:
   summary: "DynamoDB is a proprietary AWS managed service billed by usage; pricing details were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: DynamoDB free tier
+      price_usd_month: 0
+      summary: 'Free monthly benefits per Region, per-payer account: 25 WCUs and 25 RCUs, 25 rWCUs for global tables deployed across two Regions, 25 GB storage, 2.5 million DynamoDB Streams read requests, and 1 GB data transfer out (15 GB for the first 12 '
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "AWS SDKs"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:dynamodb: license.spdx (source: https://aws.amazon.com/dynamodb/).'
     source_url: https://aws.amazon.com/dynamodb/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:dynamodb: pricing.tiers (source: https://aws.amazon.com/dynamodb/pricing/).'
+    source_url: https://aws.amazon.com/dynamodb/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

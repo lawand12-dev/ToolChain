@@ -20,6 +20,19 @@ pricing:
   summary: "Hosted Zoom pricing is plan and usage based; current rates, limits, and included entitlements were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Workplace Basic
+      price_usd_month: 0
+      summary: Free; includes meetings up to 40 minutes, limited AI notes/summary/chat, and Chat and Calendar.
+    - name: Workplace Pro
+      price_usd_month: 14.16
+      summary: Per user/month, billed annually as a single upfront charge; meetings up to 30 hours, 10 GB cloud storage, and expanded AI tools.
+    - name: Workplace Business
+      price_usd_month: 18.33
+      summary: Per user/month, billed annually as a single upfront charge; up to 300 meeting participants, custom branding, Scheduler, and expanded Whiteboard.
+    - name: Workplace Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Includes one-touch meeting rooms, workspace reservation, captions in 35+ languages, and governance features.
 platforms: ["cloud", "browser", "ios", "android"]
 software_status:
   state: "active"
@@ -59,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:zoom: license.spdx (source: https://zoom.us).'
     source_url: https://zoom.us
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:zoom: pricing.tiers (source: https://zoom.us/pricing).'
+    source_url: https://zoom.us/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

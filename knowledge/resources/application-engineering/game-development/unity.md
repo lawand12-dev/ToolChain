@@ -20,6 +20,19 @@ pricing:
   summary: "Proprietary engine with a free Personal tier and paid Pro and Enterprise licences; current revenue and seat terms were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Personal
+      price_usd_month: 0
+      summary: Free; for hobbyists and small indie teams, gaming and entertainment applications only. Includes a 1,000 monthly credit allowance for Unity AI tools.
+    - name: Pro
+      price_usd_month: 210
+      summary: $210 per month; billing basis is monthly, with no per-seat basis stated. Includes a 2,000 monthly credit allowance for Unity AI tools; required for businesses with over $200K in funding or annual revenue.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; requires sales. Includes a 3,000 monthly credit allowance for Unity AI tools; required for businesses with more than $25M in annual revenue.
+    - name: Unity Industry
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Required for qualifying industry applications when company total finances exceed $1,000,000 USD.
 platforms: ["linux", "macos", "windows", "ios", "android", "browser"]
 languages: ["C#", "C++"]
 software_status:
@@ -60,6 +73,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:unity: license.spdx (source: https://unity.com).'
     source_url: https://unity.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:unity: pricing.tiers (source: https://unity.com/products).'
+    source_url: https://unity.com/products
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

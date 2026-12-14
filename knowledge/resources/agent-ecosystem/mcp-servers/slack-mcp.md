@@ -35,6 +35,19 @@ pricing:
   model: "freemium"
   summary: "Hosted MCP requires a Slack workspace; paid plans are per user/month with $7.25 and $15 USD per user/month billed annually shown on official Slack pricing page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; includes 90 days of message history, up to 10 apps, and 1:1 meetings and external messages.
+    - name: Pro
+      price_usd_month: 4.38
+      summary: Per user/month when paying monthly; 50% off for 3 months, then standard monthly pricing is $8.75 per user. Unlimited message history and app integrations; group meetings and external messages.
+    - name: Business+
+      price_usd_month: 9
+      summary: Per user/month when paying monthly; 50% off for 3 months, then standard monthly pricing is $18 per user. Includes advanced AI and Slack CRM at no extra cost; Slackbot has 15 messages per user each week, with more available through sales.
+    - name: Enterprise+
+      price_usd_month: null
+      summary: Contact sales for pricing. Includes unlimited message history and app integrations, enterprise search, enterprise-grade AI, and enterprise administration and security features.
 platforms:
 - cloud
 languages: []

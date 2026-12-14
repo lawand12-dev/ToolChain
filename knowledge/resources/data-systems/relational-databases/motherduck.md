@@ -26,6 +26,16 @@ pricing:
   summary: "MotherDuck is a proprietary cloud service billed by usage; plan pricing and compute rates were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Lite
+      price_usd_month: 0
+      summary: $0 per org/month; up to 3 internal active users and 2 service accounts, 10 GB storage, and 10 hours of Pulse compute per month included.
+    - name: Business
+      price_usd_month: 250
+      summary: $250 per org/month plus usage; up to 10 internal active users and unlimited service accounts.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; unlimited internal active users and service accounts, with customized plans for large-scale deployments.
 platforms: ["cloud"]
 languages: ["SQL", "Python"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:motherduck: license.spdx (source: https://motherduck.com/).'
     source_url: https://motherduck.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:motherduck: pricing.tiers (source: https://motherduck.com/product/pricing/).'
+    source_url: https://motherduck.com/product/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -42,6 +42,19 @@ pricing:
   evidence_ids:
     - "ev-001"
     - "ev-002"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per seat/month; for individuals to organize personal projects and life; limited storage, with files up to 5 MB each.
+    - name: Plus
+      price_usd_month: 10
+      summary: $10 per seat/month; for small teams and professionals to work together; 256 GB file storage, files up to 5 GB each, 30-day page history, and 10 external guests.
+    - name: Business
+      price_usd_month: 20
+      summary: $20 per seat/month; for growing businesses to streamline teamwork; 512 GB file storage plus 5 GB per added seat, files up to 5 GB each, 90-day page history, 1,500 Standard credits and 500 Select credits per seat/month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; for organizations to operate with scalability, control, and security; custom file storage, page history, and AI credit amounts.
 platforms:
   - "cloud"
   - "linux"
@@ -222,6 +235,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: context draft applied to mcp:notion: pricing.tiers (source: https://www.notion.com/pricing).'
+    source_url: https://www.notion.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Local repository may be sunset by Notion; pin 2.6.2 if you depend on self-hosted stdio mode."
 spec:

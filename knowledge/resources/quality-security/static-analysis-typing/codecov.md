@@ -31,6 +31,19 @@ pricing:
   summary: "Hosted service with free tiers for qualifying open-source/small use; exact current limits were not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free. For open-source projects or single-user teams with small private repos; 1 user and up to 250 private-repo uploads per month, with unlimited public-repo uploads.
+    - name: Team
+      price_usd_month: 5
+      summary: $5 per user/month. Limited to 10 users; up to 2,500 private-repo uploads per month and unlimited public-repo uploads.
+    - name: Pro
+      price_usd_month: 12
+      summary: $12 per user/month. For any-sized team; unlimited users and uploads.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom user limit and unlimited private- and public-repo uploads.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python", "JavaScript", "Go", "Java"]
 software_status:
@@ -114,6 +127,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:codecov: pricing.tiers (source: https://about.codecov.io/pricing/).'
+    source_url: https://about.codecov.io/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Codecov CLI version was not pinned in this entry; check GitHub releases before pinning."
   - "Current free-tier limits and self-hosted availability were not pinned here; confirm on codecov.io pricing/docs."

@@ -29,6 +29,22 @@ pricing:
   summary: "Usage-based pricing by characters/audio minutes across tiers; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 20K credits/month and $1 prepaid agents/month; includes Text to Speech and Speech to Text.
+    - name: Pro
+      price_usd_month: 5
+      summary: 100K credits/month and $5 prepaid agents/month; adds commercial use license and instant voice cloning.
+    - name: Startup
+      price_usd_month: 49
+      summary: 1.25M credits/month and $49 prepaid agents/month; adds Pro voice cloning and organizations.
+    - name: Scale
+      price_usd_month: 299
+      summary: 8M credits/month and $299 prepaid agents/month; adds priority support and high concurrency limits.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom credits and agent usage with volume pricing; custom concurrency limits, DPAs and BAAs, shared Slack channel, SSO, and security questionnaires.
 platforms: ["cloud"]
 languages: ["Python", "HTTP/JSON", "WebSocket"]
 software_status:
@@ -69,6 +85,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:cartesia: license.spdx (source: https://cartesia.ai/pricing).'
     source_url: https://cartesia.ai/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:cartesia: pricing.tiers (source: https://www.cartesia.ai/pricing).'
+    source_url: https://www.cartesia.ai/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

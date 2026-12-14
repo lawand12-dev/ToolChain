@@ -29,6 +29,19 @@ pricing:
   summary: "Credit- or subscription-based hosted pricing; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; 50 song credits per day, upload up to 8 min of audio, shared creation queue; no commercial rights or monthly song downloads.
+    - name: Pro
+      price_usd_month: 10
+      summary: $10/month subscription; 2,500 song credits and 20 song downloads per month, commercial use rights, priority queue up to 10 songs at once. Annual billing is $96/year.
+    - name: Premier
+      price_usd_month: 30
+      summary: $30/month subscription; 10,000 song credits and 60 song downloads per month, commercial use rights, priority queue up to 10 songs at once. Annual billing is $288/year.
+    - name: Platinum
+      price_usd_month: 120
+      summary: $120/month subscription; 15,000 song credits, 20,000 visual credits, and 120 song downloads per month, commercial use rights, priority queue up to 10 songs at once. Annual billing is $1,200/year.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

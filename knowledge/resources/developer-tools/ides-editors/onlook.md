@@ -31,6 +31,13 @@ pricing:
   summary: "Free desktop download for Mac/Windows/Linux; team features are sold as custom-priced For Teams plans, not pinned in this entry."
   status: "unknown"
   evidence_ids: ["ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free to download; no billing basis or usage limits stated.
+    - name: For Teams
+      price_usd_month: null
+      summary: Custom pricing tailored to your team's needs; contact us or book a demo. No billing basis or limits stated.
 platforms: ["linux", "macos", "windows"]
 languages: ["TypeScript"]
 software_status:
@@ -117,6 +124,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:onlook: pricing.tiers (source: https://www.onlook.com/pricing).'
+    source_url: https://www.onlook.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Official documentation URL, current desktop version support matrix, and For Teams prices were not pinned here; check onlook.com/pricing and GitHub releases."
 spec:

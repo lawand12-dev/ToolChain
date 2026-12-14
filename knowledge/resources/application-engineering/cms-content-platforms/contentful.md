@@ -20,6 +20,25 @@ pricing:
   summary: "Proprietary hosted platform with a free tier and paid plans; current tiers, limits, and prices were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free forever; includes 10 users, 2 roles, 2 locales, 100K API calls/month, 50 GB/month CDN bandwidth, and 1 Starter Space.
+    - name: Lite
+      price_usd_month: 300
+      summary: $300/month; includes up to 20 users, 3 roles, 3 locales, 1M API calls/month, 100 GB/month CDN bandwidth, 1 Starter Space, and 1 Lite Space available for additional purchase.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom users, roles, locales, and CDN bandwidth; unlimited API calls/month and Spaces.
+    - name: Start
+      price_usd_month: null
+      summary: Contact sales; Personalization tier for Enterprise Platform plans, includes 100K monthly active profiles, 100 AI Suggestions, and 1 enabled Space.
+    - name: Core
+      price_usd_month: null
+      summary: Contact sales; Personalization tier for Enterprise Platform plans, includes 500K monthly active profiles, 500 AI Suggestions, and up to 5 enabled Spaces.
+    - name: Scale
+      price_usd_month: null
+      summary: Contact sales; Personalization tier for Enterprise Platform plans, includes 1M monthly active profiles, 1,000 AI Suggestions, and unlimited custom Spaces.
 platforms: ["cloud", "browser"]
 software_status:
   state: "active"

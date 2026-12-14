@@ -27,6 +27,19 @@ pricing:
   summary: "Redpanda core is Apache-2.0 open source; enterprise features and Redpanda Cloud are commercially licensed."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Serverless
+      price_usd_month: null
+      summary: Pay as you go or annual commit; supports up to 100 MB/s max write throughput, 300 MB/s max read throughput, and 5,000 partitions.
+    - name: Bring Your Own Cloud
+      price_usd_month: null
+      summary: Annual commitment; supports up to 2 GB/s max write throughput, 4 GB/s max read throughput, and 112,500 partitions.
+    - name: Enterprise Edition
+      price_usd_month: null
+      summary: 30-day trial; run your own Redpanda platform with limitless data storage. Pricing details are not shown.
+    - name: Community Edition
+      price_usd_month: 0
+      summary: Free for up to 50 CPU cores per corporate entity.
 platforms: ["linux", "macos", "windows", "cloud"]
 software_status:
   state: active
@@ -88,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:redpanda: pricing.tiers (source: https://www.redpanda.com/try-data-streaming).'
+    source_url: https://www.redpanda.com/try-data-streaming
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Redpanda enterprise feature licensing and Redpanda Cloud pricing were not verified in this record."

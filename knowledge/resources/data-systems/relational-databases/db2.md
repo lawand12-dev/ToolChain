@@ -26,6 +26,22 @@ pricing:
   summary: "IBM Db2 is proprietary commercial software; edition pricing and licensing terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Perpetually free tier; serverless trial configuration with single schema; 200 MB storage, up to 200 MB storage capacity, and 5 connections.
+    - name: Performance
+      price_usd_month: null
+      summary: Usage-based, billed hourly; starting at USD 630 per month. Dedicated compute and storage; 4 vCPUs and 50 GB starting capacity, up to 128 vCPUs, 40 TB storage and 196K IOPS; unlimited connections.
+    - name: Db2 AI Community
+      price_usd_month: 0
+      summary: Free entry point; Community license; 4 CPU cores and 16 GB memory; VPC for production and non-production, AU for non-production only.
+    - name: Db2 AI Standard
+      price_usd_month: null
+      summary: Production-ready, business-critical applications; standalone perpetual or monthly, or cartridge perpetual or subscription licensing; 16 CPU cores and 128 GB memory; VPC for production and non-production, AU for non-production only.
+    - name: Db2 AI Advanced
+      price_usd_month: null
+      summary: Fully featured for mission-critical workloads; standalone perpetual or monthly, or cartridge perpetual or subscription licensing; unlimited resources; VPC for production and non-production, AU for non-production, and AU (Sub Only) for produ
 platforms: ["linux", "windows", "cloud"]
 languages: ["SQL"]
 software_status:
@@ -68,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:db2: license.spdx (source: https://www.ibm.com/products/db2-database).'
     source_url: https://www.ibm.com/products/db2-database
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:db2: pricing.tiers (source: https://www.ibm.com/products/db2-database/pricing).'
+    source_url: https://www.ibm.com/products/db2-database/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

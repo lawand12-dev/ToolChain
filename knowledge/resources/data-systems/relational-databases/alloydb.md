@@ -26,6 +26,10 @@ pricing:
   summary: "AlloyDB is a proprietary Google Cloud managed service billed by usage; pricing and instance limits were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free Tier
+      price_usd_month: 0
+      summary: 'Monthly free allowance per billing account for the first 12 months: 50 compute units and 2 GB of storage; usage beyond it is billed.'
 platforms: ["cloud"]
 languages: ["SQL", "PostgreSQL"]
 software_status:
@@ -68,6 +72,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:alloydb: license.spdx (source: https://cloud.google.com/alloydb).'
     source_url: https://cloud.google.com/alloydb
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:alloydb: pricing.tiers (source: https://cloud.google.com/alloydb/pricing).'
+    source_url: https://cloud.google.com/alloydb/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

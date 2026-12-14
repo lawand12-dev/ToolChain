@@ -24,6 +24,19 @@ pricing:
   model: "freemium"
   summary: "Proprietary product with free and paid tiers; exact current plan terms were not verified for this record."
   status: "unknown"
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 per month; for individuals building and testing APIs. Includes 100 AI credits per month.
+    - name: Solo
+      price_usd_month: 12
+      summary: $12 per month billed monthly, or $9 per month billed annually; single-user plan for individuals. Includes 400 AI credits per month.
+    - name: Team
+      price_usd_month: 23
+      summary: $23 per user/month billed monthly, or $19 per user/month billed annually; for teams building and shipping APIs together. Includes 400 AI credits per user/month.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; contact sales. For organizations building, managing, and distributing APIs at scale; includes 800 AI credits per user/month pooled.
 platforms: ["linux", "macos", "windows", "browser"]
 languages: ["JavaScript"]
 software_status:
@@ -61,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:postman: license.spdx (source: https://www.postman.com/pricing).'
     source_url: https://www.postman.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:postman: pricing.tiers (source: https://www.postman.com/pricing/).'
+    source_url: https://www.postman.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

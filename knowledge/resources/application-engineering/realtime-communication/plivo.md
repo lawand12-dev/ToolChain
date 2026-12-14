@@ -20,6 +20,13 @@ pricing:
   summary: "Plivo APIs are usage based with possible trial credits; current rates, number costs, and limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Pay as you go
+      price_usd_month: null
+      summary: Usage-based, no fixed monthly price; includes $10 in free credits, U.S. and India coverage, SIP Trunking, Audio Streaming, AI Agents and Phone Numbers, 2 RPS, 50 call concurrency, and up to $2,500 of monthly usage.
+    - name: Enterprise
+      price_usd_month: 1000
+      summary: 'Starts at $1,000 per month; includes everything in Pay as you go, coverage across 190+ countries, SMS, WhatsApp and Verify API, shortcodes and custom sender IDs, custom pricing, volume discounts, billing intervals and concurrency, and BAA, '
 platforms: ["cloud"]
 software_status:
   state: "active"
@@ -58,6 +65,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:plivo: license.spdx (source: https://www.plivo.com).'
     source_url: https://www.plivo.com
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:plivo: pricing.tiers (source: https://www.plivo.com/pricing/).'
+    source_url: https://www.plivo.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

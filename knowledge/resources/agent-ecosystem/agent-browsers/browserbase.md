@@ -35,6 +35,19 @@ pricing:
   model: "freemium"
   summary: "Free plan $0/mo; Developer $20/mo then $0.12/browser hr and Startup $99/mo then $0.10/browser hr, Scale custom, per official pricing page."
   status: verified
+  tiers:
+    - name: Free Plan
+      price_usd_month: 0
+      summary: $0/month. Includes 3 concurrent browsers, 1 browser hour, 3 agent runs, 1,000 search calls, 1,000 fetch calls, and 15 minutes per session.
+    - name: Developer Plan
+      price_usd_month: 20
+      summary: $20/month. Includes 25 concurrent browsers, 100 browser hours (then $0.12/browser hour, billed per ms), 15 agent runs, 1,000 search calls, 1,000 fetch calls, and 1 GB of proxies; additional usage is billed at stated rates.
+    - name: Startup Plan
+      price_usd_month: 99
+      summary: $99/month. Includes 100 concurrent browsers, 500 browser hours (then $0.10/browser hour, billed per ms), 50 agent runs, 1,000 search calls, 10,000 fetch calls, and 5 GB of proxies; additional usage is billed at stated rates.
+    - name: Scale Plan
+      price_usd_month: null
+      summary: Custom pricing; contact sales. Includes 250+ concurrent browsers, 500+ browser hours, custom agent runs, 10,000+ search calls, 10,000+ fetch calls, and 5+ GB of proxies; several limits are usage-based.
 platforms:
 - cloud
 languages:

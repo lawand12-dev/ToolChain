@@ -27,6 +27,25 @@ pricing:
   summary: "TimescaleDB community features and Timescale Cloud are offered under separate terms; exact licensing boundaries were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Performance
+      price_usd_month: 30
+      summary: Standard services; compute starts at $30/month, with compute metered hourly and storage billed per GiB-month. Up to 4 services, 8 CPU and 32 GB memory per service, 16 TB storage, and 5K IOPS.
+    - name: Scale
+      price_usd_month: 36
+      summary: Standard services; compute starts at $36/month, with compute metered hourly and storage billed per GiB-month. Unlimited services, up to 32 CPU and 128 GB memory per service, 64 TB storage, and 40K IOPS.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Standard services; custom pricing and terms. Up to 64 CPU and 256 GB memory per service, 64 TB storage, and 80K IOPS.
+    - name: On Performance
+      price_usd_month: 39
+      summary: Fluid services; compute starts at $39/month, metered per minute, with storage billed per GiB-month. Up to 8 CPU, 64 GB memory, 16 TB storage, 6K IOPS, and 4 branches per service.
+    - name: On Scale
+      price_usd_month: 47
+      summary: Fluid services; compute starts at $47/month, metered per minute, with storage billed per GiB-month. Up to 32 CPU, 256 GB memory, 128 TB storage, 192K IOPS, and 10 branches per service.
+    - name: On Enterprise
+      price_usd_month: null
+      summary: Fluid services; custom pricing and terms, with compute metered per minute. Up to 32 CPU, 256 GB memory, 128 TB storage, 192K IOPS, and 10 branches per service.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["SQL", "PostgreSQL"]
 software_status:
@@ -82,6 +101,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:timescaledb: pricing.tiers (source: https://www.tigerdata.com/pricing).'
+    source_url: https://www.tigerdata.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact TimescaleDB licensing boundaries between community and enterprise features were not verified in this record."

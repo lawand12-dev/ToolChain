@@ -31,6 +31,25 @@ pricing:
   summary: "Freemium desktop app: free personal use with paid Pro/team features; current plans belong on official Lens pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; mobile includes a set number of scans each day and web includes one free scan per day.
+    - name: Weekly
+      price_usd_month: null
+      summary: Weekly billing; removes the daily scan cap and includes scan history and longer follow-up questions. Price not listed.
+    - name: Monthly
+      price_usd_month: null
+      summary: Monthly billing; removes the daily scan cap and includes scan history and longer follow-up questions. Price not listed.
+    - name: Yearly
+      price_usd_month: null
+      summary: Yearly billing; removes the daily scan cap and includes scan history and longer follow-up questions. Price not listed.
+    - name: Pro
+      price_usd_month: null
+      summary: Listed as an in-app purchase label; billing basis, limits, and price are not specified.
+    - name: Lifetime
+      price_usd_month: null
+      summary: Single payment with no renewals; includes the same feature access as other paid options. Price not listed.
 platforms: ["linux", "macos", "windows"]
 software_status:
   state: "active"
@@ -113,6 +132,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:lens: pricing.tiers (source: https://lensapp.io/pricing/).'
+    source_url: https://lensapp.io/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current Lens pricing tiers, licence terms for commercial use, and extension/updates policy are not pinned here; check official Lens docs/pricing before standardising a team on it."
 spec:

@@ -29,6 +29,25 @@ pricing:
   summary: "Credit-based hosted pricing by plan and generation; exact rates were not pinned in this record."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: 50 credits a month; about 12 full-mix or 8 multi-track generations a month; commercial license; unlimited downloads.
+    - name: Solo
+      price_usd_month: 12
+      summary: $12/mo; 660 credits/mo; about 165 full-mix or 110 multi-track generations a month, any length up to 6 minutes; commercial license; unlimited downloads.
+    - name: Session
+      price_usd_month: 30
+      summary: $30/mo; 1,800 credits/mo; about 450 full-mix or 300 multi-track generations a month, any length up to 6 minutes; commercial license; unlimited downloads.
+    - name: Producer
+      price_usd_month: 90
+      summary: $90/mo; 6,000 credits/mo; about 1,500 full-mix or 1,000 multi-track generations a month, any length up to 6 minutes; commercial license; unlimited downloads.
+    - name: Studio
+      price_usd_month: 199
+      summary: $199/mo; 14,000 credits/mo; about 3,500 full-mix or 2,333 multi-track generations a month, any length up to 6 minutes; commercial license; unlimited downloads.
+    - name: Enterprise license
+      price_usd_month: null
+      summary: Custom licensing; deploy audio models on your own infrastructure for commercial use; contact the team about licensing.
 platforms: ["cloud"]
 languages: ["HTTP/JSON", "Python"]
 software_status:

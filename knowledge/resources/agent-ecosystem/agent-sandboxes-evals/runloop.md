@@ -35,6 +35,16 @@ pricing:
   model: "usage_based"
   summary: "Pay only for what you use with usage-based compute billing on all plans; rates shown include $0.108/CPU-hr and $0.0252/GB-hr, per official Runloop pricing page."
   status: verified
+  tiers:
+    - name: Basic
+      price_usd_month: 0
+      summary: Free plan plus usage-based compute; includes 100 GB free storage, devboxes and blueprints, snapshots, and email support.
+    - name: Pro
+      price_usd_month: 250
+      summary: $250/month plus usage; includes 1 TB free storage, suspend and resume, repo connections, beta feature access, and Slack support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; includes reinforcement fine-tuning, priority support, VPC deployment, and custom free storage.
 platforms:
 - cloud
 languages:

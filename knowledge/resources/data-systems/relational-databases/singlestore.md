@@ -26,6 +26,16 @@ pricing:
   summary: "SingleStore offers cloud and self-managed editions under commercial terms; exact edition terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Shared
+      price_usd_month: 0
+      summary: Free for evaluation, development and non-production testing; includes 1 free shared cluster, all SQL and Programmability features, monitoring, and self-support.
+    - name: Standard
+      price_usd_month: null
+      summary: General-purpose production workloads; starts at $0.99/hr, with usage-based billing (clusters metered by the second); includes read-replicas, database branching, 30-day monitoring, and Standard Support.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Enhanced DR and security for customer-facing workloads; starts at $1.49/hr, with usage-based billing (clusters metered by the second); includes Standard features plus Online PITR, Smart DR, audit logging, and CMEK.
 platforms: ["linux", "cloud"]
 languages: ["SQL", "MySQL dialect"]
 software_status:
@@ -68,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:singlestore: license.spdx (source: https://www.singlestore.com/).'
     source_url: https://www.singlestore.com/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:singlestore: pricing.tiers (source: https://www.singlestore.com/pricing/).'
+    source_url: https://www.singlestore.com/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

@@ -21,6 +21,19 @@ pricing:
   summary: "Proprietary hosted platform with a free tier and paid usage-based plans; current tiers and limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; up to 500 MAUs, no commitment.
+    - name: Pro
+      price_usd_month: 29
+      summary: $29/month at 1K MAUs, billed annually; email support SLA under 1 business day and 99.999% uptime SLO.
+    - name: Business
+      price_usd_month: 349
+      summary: $349/month at 1K MAUs, billed annually; includes support and service-impaired SLAs, 99.999% uptime SLA, and listed business features.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing based around usage; custom number of MAUs, annual billing only, with volume discounts and enhanced support.
 platforms: ["cloud", "browser", "ios", "android", "linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript"]
 software_status:
@@ -61,6 +74,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:ably: versions.latest_stable (source: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0).'
     source_url: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:ably: pricing.tiers (source: https://ably.com/pricing).'
+    source_url: https://ably.com/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

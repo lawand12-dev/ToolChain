@@ -27,6 +27,16 @@ pricing:
   summary: "Dagster open source is Apache-2.0; Dagster+ cloud features are commercially licensed."
   status: verified
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Solo Plan
+      price_usd_month: 10
+      summary: $10 per month plus $0.040 per credit; serverless compute $0.010 per minute. 1 user, 1 code location, 1 deployment.
+    - name: Starter Plan
+      price_usd_month: 100
+      summary: $100 per month plus $0.035 per credit; serverless compute $0.010 per minute. Up to 3 users, 5 code locations, 1 deployment.
+    - name: Pro Plan
+      price_usd_month: null
+      summary: Contact Sales; custom serverless compute, unlimited code locations and deployments, plus cost tracking and insights, personalized onboarding support, a private Slack channel, uptime SLAs, and custom security questionnaires.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["Python"]
 software_status:
@@ -78,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:dagster: pricing.tiers (source: https://dagster.io/pricing).'
+    source_url: https://dagster.io/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Dagster+ cloud pricing and feature limits were not verified in this record."

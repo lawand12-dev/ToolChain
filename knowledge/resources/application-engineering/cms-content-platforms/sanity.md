@@ -21,6 +21,16 @@ pricing:
   summary: "Hosted platform with a free tier and paid usage-based plans; current tiers and limits were not verified in this record."
   status: "unknown"
   evidence_ids: ["ev-001"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: $0 forever; includes up to 20 user seats, 2 public-only datasets, 2 permission roles, and 10k documents.
+    - name: Growth
+      price_usd_month: 15
+      summary: $15 per seat per month; up to 50 seats, 5 roles, 2 private or public datasets, 25k documents, and pay-as-you-go for higher usage.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Custom pricing; custom number of seats, roles, datasets, usage quota, and historical retention.
 platforms: ["cloud", "browser"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -61,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:sanity: versions.latest_stable (source: https://github.com/sanity-io/sanity/releases/tag/v7.0.0).'
     source_url: https://github.com/sanity-io/sanity/releases/tag/v7.0.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:sanity: pricing.tiers (source: https://www.sanity.io/pricing).'
+    source_url: https://www.sanity.io/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

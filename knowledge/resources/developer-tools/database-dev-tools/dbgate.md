@@ -27,6 +27,34 @@ pricing:
   model: "freemium"
   summary: "GPL-3.0 core with commercial premium editions; exact edition boundaries were not pinned here."
   status: "unknown"
+  tiers:
+    - name: Premium
+      price_usd_month: 12
+      summary: $12 per month (or $120 per year); for 1 individual user, with unlimited connections and unlimited DbGate cloud storage.
+    - name: Team Premium
+      price_usd_month: null
+      summary: $15 per user per month (or $150 per user per year); for 2+ users.
+    - name: Community
+      price_usd_month: 0
+      summary: Free; 1 user, maximum 5 connections and 5 SQL files in DbGate Cloud.
+    - name: DbGate Central
+      price_usd_month: null
+      summary: $15 per user per month; includes a free 15-day trial.
+    - name: DbGate Shopify App
+      price_usd_month: null
+      summary: Starting at $3.90 per month; free demo available.
+    - name: Azure edition
+      price_usd_month: null
+      summary: Starting at $0.02 per hour; unlimited users, with pricing based on CPU count.
+    - name: AWS edition
+      price_usd_month: null
+      summary: Starting at $0.02 per hour; unlimited users, with pricing based on instance size.
+    - name: Academic edition
+      price_usd_month: 0
+      summary: Free for students and teachers; valid for one year, with free renewal upon confirmation of student or teacher status.
+    - name: DbGate Lite
+      price_usd_month: 0
+      summary: Free; runs locally in the browser, with data staying in the browser.
 platforms: ["linux", "macos", "windows", "browser"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -78,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: context draft applied to tech:dbgate: pricing.tiers (source: https://www.dbgate.io/pricing/).'
+    source_url: https://www.dbgate.io/pricing/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dbgate.io before citing one."
   - "Premium edition feature boundaries were not pinned here; check dbgate.io licensing before standardising on paid features."

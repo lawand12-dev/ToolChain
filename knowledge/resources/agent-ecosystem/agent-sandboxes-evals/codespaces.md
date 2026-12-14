@@ -29,6 +29,16 @@ pricing:
   model: "freemium"
   summary: "Free for individual use up to 60 hours/month (120 core hours on 2-core, 15 GB storage in free plan); pay-as-you-go after that, per official GitHub Codespaces page."
   status: verified
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Free; unlimited public/private repositories, 2,000 CI/CD minutes/month, and 500MB of Packages storage.
+    - name: Team
+      price_usd_month: 4
+      summary: $4 per user/month; 3,000 CI/CD minutes/month and 2GB of Packages storage.
+    - name: Enterprise
+      price_usd_month: 21
+      summary: $21 per user/month; 50,000 CI/CD minutes/month and 50GB of Packages storage.
 platforms: [cloud]
 languages: []
 software_status:
