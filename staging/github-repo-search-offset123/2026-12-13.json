@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-12-13",
+  "source": "GitHub API (api.github.com)",
+  "generated_by": "scripts/draft-github-repo-search.ts",
+  "summary": {
+    "observed_at": "2026-12-13",
+    "limit": 40,
+    "offset": 123,
+    "selected": 40,
+    "succeeded": 1,
+    "failed": 0,
+    "stopped_early_rate_limit": false,
+    "drafted": {
+      "links_repository": 1
+    },
+    "skipped_dupes": 0,
+    "skipped_by_reason": {
+      "ambiguous_multiple_exact_matches": 36,
+      "archived": 1,
+      "insufficient_evidence": 1,
+      "no_exact_match": 1
+    }
+  },
+  "runs": [
+    {
+      "observed_at": "2026-12-13",
+      "limit": 40,
+      "offset": 123,
+      "selected": 40,
+      "succeeded": 1,
+      "failed": 0,
+      "stopped_early_rate_limit": false,
+      "drafted": {
+        "links_repository": 1
+      },
+      "skipped_dupes": 0,
+      "skipped_by_reason": {
+        "ambiguous_multiple_exact_matches": 36,
+        "archived": 1,
+        "insufficient_evidence": 1,
+        "no_exact_match": 1
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "record_id": "resource:open-images",
+      "observed_at": "2026-12-13",
+      "source_url": "https://github.com/quiltdata/open-images",
+      "fields": {
+        "links.repository": {
+          "before": null,
+          "draft_after": "https://github.com/quiltdata/open-images",
+          "evidence_note": "GitHub search exact-name match for resource:open-images: quiltdata/open-images — \"Build an example image classifier using Google Open Images V4\" (search rank 1, acceptance rules v1)"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

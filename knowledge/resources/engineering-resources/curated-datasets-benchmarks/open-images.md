@@ -11,7 +11,7 @@ subcategory: "curated-datasets-benchmarks"
 tags: ["benchmark", "evaluation", "python", "reference"]
 maintainer: {name: "Open Images project (Google)", type: "company", url: "https://storage.googleapis.com/openimages/web/index.html"}
 external_ids: {}
-links: {official_site: "https://storage.googleapis.com/openimages/web/index.html", documentation: "https://storage.googleapis.com/openimages/web/download_v7.html", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://storage.googleapis.com/openimages/web/index.html", documentation: "https://storage.googleapis.com/openimages/web/download_v7.html", repository: "https://github.com/quiltdata/open-images", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: null
   status: "unknown"
@@ -52,6 +52,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Open Images V7 page lists 15,851,536 boxes on 600 classes, 2,785,498 segmentations on 350 classes and 3,284,280 relationships.", source_url: "https://storage.googleapis.com/openimages/web/index.html", source_tier: "tier1_official_primary", version_scope: "V7", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official V7 download page provides annotation files covering bounding boxes, segmentations, visual relationships, image labels and point labels.", source_url: "https://storage.googleapis.com/openimages/web/download_v7.html", source_tier: "tier1_official_primary", version_scope: "V7", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to resource:open-images: links.repository (source: https://github.com/quiltdata/open-images).'
+    source_url: https://github.com/quiltdata/open-images
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-13"
 unknowns:
   - "Licence terms for images versus annotations were not pinned to a single SPDX expression in this record; verify the current official terms before reuse."
   - "Exact latest stable edition beyond V7 was not pinned; cite the edition, split and annotation subset used with any score."

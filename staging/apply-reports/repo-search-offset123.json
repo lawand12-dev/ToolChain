@@ -1,0 +1,54 @@
+{
+  "mode": "apply",
+  "records_dir": "knowledge/resources",
+  "draft_files": [
+    "staging/github-repo-search-offset123/2026-12-13.json"
+  ],
+  "include_low_confidence": false,
+  "limit": null,
+  "skip_fields": [],
+  "applied": [
+    {
+      "record_id": "resource:open-images",
+      "path": "engineering-resources/curated-datasets-benchmarks/open-images.md",
+      "kind": "registry",
+      "fields": [
+        {
+          "field": "links.repository",
+          "before": null,
+          "draft_after": "https://github.com/quiltdata/open-images"
+        }
+      ],
+      "edges": [],
+      "evidence": {
+        "id": "ev-003",
+        "source_url": "https://github.com/quiltdata/open-images",
+        "source_tier": "tier2_registry_advisory",
+        "observed_at": "2026-12-13",
+        "appended": true
+      },
+      "evidences": [
+        {
+          "id": "ev-003",
+          "source_url": "https://github.com/quiltdata/open-images",
+          "source_tier": "tier2_registry_advisory",
+          "observed_at": "2026-12-13",
+          "appended": true
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "summary": {
+    "drafts_processed": 1,
+    "applied_records": 1,
+    "applied_fields": 1,
+    "applied_edges": 0,
+    "skipped_edges": 0,
+    "skipped_entries": 0,
+    "skipped_fields": 0,
+    "conflict_fields": 0,
+    "evidence_appended": 1
+  }
+}
