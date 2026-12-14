@@ -19,6 +19,7 @@ module.exports = {
         "source-adapters",
         "docs",
         "data",
+        "deps",
         "evals",
         "generated",
         "migrations",
