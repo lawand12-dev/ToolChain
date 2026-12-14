@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 6.0.5.8
   lts: null
   tracked_majors: []
 fit:
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:sciter: versions.latest_stable (source: https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags).'
+    source_url: https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Sciter downloads."
   - "Current commercial pricing and redistribution terms were not verified in this revision."

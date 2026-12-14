@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:sciter",
+      "observed_at": "2026-12-14",
+      "source_url": "https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.0.5.8",
+          "evidence_note": "Official Sciter download page (sciter.com/download/, Context-scraped this session): heading 'Sciter ( a.k.a Sciter.JS)', 'Sciter.JS is now mainstream version of former Sciter. Sciter.JS is the same engine that uses standard JavaScript instead of TIScript.', 'Download Sciter.JS SDK or check Sciter.JS SDK CHANGELOG file', separate 'Sciter.TIS' section noting 'its script feature set is frozen' (legacy split line excluded). Catalogued record name Sciter with alias Sciter.JS, so mainstream Sciter.JS is the catalogued product. Official Sciter.JS SDK changelog (gitlab.com/sciter-engine/sciter-js-sdk/-/raw/main/CHANGELOG.md fetched this session) newest-first headings '## 6.0.5.8', then '## 6.0.5.7', '## 6.0.5.6'; GitLab tags page (fetched) lists newest tag '6.0.5.8' Dec 03, 2026 with Release link, then 6.0.5.7 Dec 01, 2026, 6.0.5.6 Nov 25, 2026. Newest changelog heading/tag carries 6.0.5.8. Channel: official download-page-linked changelog/tags."
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:26:01.000Z",
+  "generated_at": "2026-12-14T18:27:49.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -50031,7 +50031,7 @@
         "components"
       ],
       "summary": "Embeddable HTML/CSS scripting engine for building lightweight cross-platform desktop UIs in C++, Rust, Go, and other host languages.",
-      "latest_stable": null,
+      "latest_stable": "6.0.5.8",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
