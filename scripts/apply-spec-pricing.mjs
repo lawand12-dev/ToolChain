@@ -120,7 +120,27 @@ function applyPricing(fm, parsed, draft, evId) {
   const cur = parsed.pricing ?? {};
   if (cur.model && cur.model !== "unknown") return "conflict: pricing.model already set";
   const pi = topIndex(fm, "pricing");
-  if (pi < 0) return "unsupported: no pricing block";
+  if (pi < 0) {
+    const block = {
+      pricing: {
+        model: p.model,
+        summary: p.summary,
+        status: "verified",
+        evidence_ids: [evId],
+        ...(p.tiers?.length ? { tiers: p.tiers } : {}),
+      },
+    };
+    fm.push(...yamlDump(block, { lineWidth: 100000 }).trimEnd().split("\n"));
+    appendEvidence(
+      fm,
+      evId,
+      `Staging draft evidence: pricing model set to ${p.model} from official pricing page (source: ${draft.source_url}). ${draft.evidence_note ?? ""}`,
+      draft.source_url,
+      "tier1_official_primary",
+      draft.observed_at,
+    );
+    return null;
+  }
   const line = fm[pi];
   const rest = line.slice("pricing:".length).trim();
   if (rest.startsWith("{")) {

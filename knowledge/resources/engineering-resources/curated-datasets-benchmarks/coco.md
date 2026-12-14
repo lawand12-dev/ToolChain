@@ -58,6 +58,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://cocodataset.org/#termsofuse). COCO Terms of Use state annotations and the website are licensed under Creative Commons Attribution 4.0, images remain un…'
+    source_url: https://cocodataset.org/#termsofuse
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "COCO image terms restrict use to research purposes, so no SPDX expression was pinned; confirm the current official terms before any commercial use."
   - "Exact split year and task (2017/2020, detection/segmentation/captioning) must be cited with any score; latest stable was not pinned."
@@ -68,6 +74,16 @@ spec:
   standard_body: "COCO consortium"
   spec_version: null
   last_major_update: null
+pricing:
+  model: open_source_free
+  summary: COCO annotations are CC BY 4.0 and downloadable from cocodataset.org; underlying Flickr images remain subject to Flickr terms.
+  status: verified
+  evidence_ids:
+    - ev-004
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: CC BY 4.0 annotations downloadable free; images governed by Flickr Terms of Use.
 ---
 
 # COCO

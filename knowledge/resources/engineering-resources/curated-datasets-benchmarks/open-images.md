@@ -64,6 +64,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://storage.googleapis.com/openimages/web/download_v7.html). Open Images V7 download page invites downloading training/test/validation images packaged in c…'
+    source_url: https://storage.googleapis.com/openimages/web/download_v7.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Licence terms for images versus annotations were not pinned to a single SPDX expression in this record; verify the current official terms before reuse."
   - "Exact latest stable edition beyond V7 was not pinned; cite the edition, split and annotation subset used with any score."
@@ -74,6 +80,16 @@ spec:
   standard_body: "Open Images project"
   spec_version: "V7"
   last_major_update: null
+pricing:
+  model: open_source_free
+  summary: Open Images V7 images and annotations are downloadable free from the official Google-hosted download page; image reuse follows source-image terms.
+  status: verified
+  evidence_ids:
+    - ev-005
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Packaged image/annotation downloads offered from the official Open Images V7 page.
 ---
 
 # Open Images

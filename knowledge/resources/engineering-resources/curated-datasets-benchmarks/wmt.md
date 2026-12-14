@@ -51,6 +51,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official WMT site describes the annual workshop shared tasks, test sets and evaluation for machine translation across language pairs.", source_url: "https://www.statmt.org/wmt23/", source_tier: "tier1_official_primary", version_scope: "WMT23 edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "sacreBLEU provides a standardised BLEU implementation and dataset signatures so MT scores are comparable across papers and systems.", source_url: "https://github.com/mjpost/sacreBLEU", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www2.statmt.org/wmt23/mtdata/). Official WMT23 MTData recipes page provides instructions for downloading WMT23 General MT task datasets via mtdata get-…","source_url":"https://www2.statmt.org/wmt23/mtdata/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "Data terms vary by edition, language pair and source corpus, so no single SPDX expression was pinned; check the edition page before reuse."
   - "Exact edition, language pair, test set and metric version were not pinned beyond the WMT23 example; cite them with any score."
@@ -61,6 +62,16 @@ spec:
   standard_body: "WMT workshop (statmt.org)"
   spec_version: "WMT23 example edition"
   last_major_update: null
+pricing:
+  model: open_source_free
+  summary: WMT shared-task datasets are released for download via official mtdata recipes on statmt.org; two listed datasets (CsEng2.0, CCMT) require login.
+  status: verified
+  evidence_ids:
+    - ev-003
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Datasets downloadable via official WMT23 mtdata recipes; login-required exceptions noted on that page.
 ---
 
 # WMT (Workshop on Machine Translation)
