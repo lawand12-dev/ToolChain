@@ -50,10 +50,10 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2023-12-04"
+      released_at: '2023-12-04'
     - major: '2'
-      status: unknown
-      released_at: "2024-06-03"
+      status: current
+      released_at: '2024-06-03'
 fit:
   use_when:
     - {"statement": "You are building or fine-tuning a Mamba/state-space sequence model in PyTorch on Nvidia GPUs.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -122,6 +122,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mamba-ssm/json). pypi info.version=2.3.2.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-cur…'
+    source_url: https://pypi.org/pypi/mamba-ssm/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "CUDA/PyTorch pairing and Mamba vs Mamba-2 block support vary by release; pin mamba-ssm with the training stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

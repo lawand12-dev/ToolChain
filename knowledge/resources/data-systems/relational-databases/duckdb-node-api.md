@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.1-r.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.0.1-r.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2024-10-23"}, {major: "2", status: "unknown", released_at: "2026-10-21"}]}
+versions: {"scheme":"semver","latest_stable":"2.0.1-r.1","lts":null,"tracked_majors":[{"major":"1","status":"unknown","released_at":"2024-10-23"},{"major":"2","status":"current","released_at":"2026-10-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: An API for using DuckDB in Node."
@@ -56,6 +56,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/duckdb/duckdb-node-neo). README: ''Node bindings to the DuckDB C API, plus a friendly API for using DuckDB in Node applications.'''
     source_url: https://github.com/duckdb/duckdb-node-neo
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40duckdb%2Fnode-api). npm dist-tags.latest=2.0.1-r.1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wav…'
+    source_url: https://registry.npmjs.org/%40duckdb%2Fnode-api
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

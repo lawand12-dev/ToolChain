@@ -58,7 +58,7 @@ versions:
       status: unknown
       released_at: '2023-12-28'
     - major: '7'
-      status: unknown
+      status: current
       released_at: '2025-12-14'
 fit:
   use_when:
@@ -91,6 +91,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsoa). npm time: major 0 last published 2016-10-14; major 2 first published 2017-10-22; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/tsoa
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsoa). npm dist-tags.latest=7.0.0-rc.0; first numeric component 7 equals max tracked major 7; RULE EXTENSION (leader-decision, wave-latest-curren…'
     source_url: https://registry.npmjs.org/tsoa
     source_tier: tier2_registry_advisory
     version_scope: null

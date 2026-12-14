@@ -1,0 +1,251 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:duckdb-node-api",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/%40duckdb%2Fnode-api",
+      "evidence_note": "npm dist-tags.latest=2.0.1-r.1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-current2): prerelease-suffixed latest '2.0.1-r.1' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2024-10-23"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-10-21"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:espnet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/espnet/json",
+      "evidence_note": "pypi info.version=202612.post1; first numeric component 202612 equals max tracked major 202612; RULE EXTENSION (leader-decision, wave-latest-current2): .postN-suffixed latest '202612.post1' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2020-05-02"
+        },
+        {
+          "major": "202204",
+          "status": "eol",
+          "released_at": "2022-04-12"
+        },
+        {
+          "major": "202205",
+          "status": "eol",
+          "released_at": "2022-05-28"
+        },
+        {
+          "major": "202207",
+          "status": "eol",
+          "released_at": "2022-08-02"
+        },
+        {
+          "major": "202209",
+          "status": "eol",
+          "released_at": "2022-10-04"
+        },
+        {
+          "major": "202211",
+          "status": "eol",
+          "released_at": "2022-12-11"
+        },
+        {
+          "major": "202301",
+          "status": "eol",
+          "released_at": "2023-02-01"
+        },
+        {
+          "major": "202304",
+          "status": "eol",
+          "released_at": "2023-05-01"
+        },
+        {
+          "major": "202308",
+          "status": "eol",
+          "released_at": "2023-08-03"
+        },
+        {
+          "major": "202310",
+          "status": "eol",
+          "released_at": "2023-10-25"
+        },
+        {
+          "major": "202402",
+          "status": "unknown",
+          "released_at": "2024-02-06"
+        },
+        {
+          "major": "202412",
+          "status": "unknown",
+          "released_at": "2024-12-04"
+        },
+        {
+          "major": "202506",
+          "status": "unknown",
+          "released_at": "2025-08-11"
+        },
+        {
+          "major": "202509",
+          "status": "unknown",
+          "released_at": "2025-09-13"
+        },
+        {
+          "major": "202511",
+          "status": "unknown",
+          "released_at": "2025-11-17"
+        },
+        {
+          "major": "202609",
+          "status": "unknown",
+          "released_at": "2026-09-02"
+        },
+        {
+          "major": "202610",
+          "status": "unknown",
+          "released_at": "2026-09-19"
+        },
+        {
+          "major": "202611",
+          "status": "unknown",
+          "released_at": "2026-10-23"
+        },
+        {
+          "major": "202612",
+          "status": "current",
+          "released_at": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:flash-attention",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/flash-attn/json",
+      "evidence_note": "pypi info.version=2.8.3.post2; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-current2): .postN-suffixed latest '2.8.3.post2' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2022-11-15"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2023-04-12"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2023-07-24"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:mamba",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/mamba-ssm/json",
+      "evidence_note": "pypi info.version=2.3.2.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-current2): .postN-suffixed latest '2.3.2.post1' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2023-12-04"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2024-06-03"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:petals",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/pypi/petals/json",
+      "evidence_note": "pypi info.version=2.2.0.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-current2): .postN-suffixed latest '2.2.0.post1' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2022-12-27"
+        },
+        {
+          "major": "1",
+          "status": "unknown",
+          "released_at": "2022-12-30"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2023-07-19"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:testcafe",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/%40testcafe%2Ftestcafe",
+      "evidence_note": "npm dist-tags.latest=1.0.0-alpha.1; first numeric component 1 equals max tracked major 1; RULE EXTENSION (leader-decision, wave-latest-current2): prerelease-suffixed latest '1.0.0-alpha.1' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2018-12-28"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:tsoa",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/tsoa",
+      "evidence_note": "npm dist-tags.latest=7.0.0-rc.0; first numeric component 7 equals max tracked major 7; RULE EXTENSION (leader-decision, wave-latest-current2): prerelease-suffixed latest '7.0.0-rc.0' counts by its first numeric component",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-07-12"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-10-26"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2017-10-22"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2020-01-08"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2022-04-29"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2023-01-05"
+        },
+        {
+          "major": "6",
+          "status": "unknown",
+          "released_at": "2023-12-28"
+        },
+        {
+          "major": "7",
+          "status": "current",
+          "released_at": "2025-12-14"
+        }
+      ]
+    }
+  ]
+}

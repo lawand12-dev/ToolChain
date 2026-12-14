@@ -50,13 +50,13 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2022-11-15"
+      released_at: '2022-11-15'
     - major: '1'
       status: unknown
-      released_at: "2023-04-12"
+      released_at: '2023-04-12'
     - major: '2'
-      status: unknown
-      released_at: "2023-07-24"
+      status: current
+      released_at: '2023-07-24'
 fit:
   use_when:
     - {"statement": "Your PyTorch training/inference is attention-bound and you run supported Nvidia GPUs with matching CUDA builds.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -95,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flash-attn/json). pypi info.version=2.8.3.post2; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-cu…'
+    source_url: https://pypi.org/pypi/flash-attn/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported GPU generations, CUDA/PyTorch pairings, and dtype/feature coverage vary by release; pin the exact wheel."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

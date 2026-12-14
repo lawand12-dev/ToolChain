@@ -103,7 +103,7 @@ versions:
       status: unknown
       released_at: '2026-10-23'
     - major: '202612'
-      status: unknown
+      status: current
       released_at: '2026-11-29'
 fit:
   use_when:
@@ -390,6 +390,12 @@ evidence:
     observed_at: "2026-12-14"
   - id: ev-030
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/espnet/json). pypi releases: major 0 last published 2022-02-08; major 202304 first published 2023-05-01; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/espnet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-031
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/espnet/json). pypi info.version=202612.post1; first numeric component 202612 equals max tracked major 202612; RULE EXTENSION (leader-decision, wave-la…'
     source_url: https://pypi.org/pypi/espnet/json
     source_tier: tier2_registry_advisory
     version_scope: null

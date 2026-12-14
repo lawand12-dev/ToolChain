@@ -50,13 +50,13 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2022-12-27"
+      released_at: '2022-12-27'
     - major: '1'
       status: unknown
-      released_at: "2022-12-30"
+      released_at: '2022-12-30'
     - major: '2'
-      status: unknown
-      released_at: "2023-07-19"
+      status: current
+      released_at: '2023-07-19'
 fit:
   use_when:
     - {"statement": "You want to run a 100B+ model without owning enough GPU memory by using the Petals swarm.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -215,6 +215,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/petals/json). pypi info.version=2.2.0.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-curren…'
+    source_url: https://pypi.org/pypi/petals/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported models, swarm availability, and latency vary by peer population; benchmark your exact model before relying on it."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
