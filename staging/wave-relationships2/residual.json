@@ -1,0 +1,890 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:humaneval",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:mmlu",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:purl-specification",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:webauthn-specification",
+    "reason": "Pass 2: benchmark/spec/learning resource; fetched official sources name no catalog record as an explicit integration, dependency or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "tech:aiofiles",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:antlr4-python3-runtime",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:async-timeout",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:await-to-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:backoff",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:basic-auth",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:big-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:billiard",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:botbuilder-core",
+    "reason": "Pass 2: README archive notice recommends the Microsoft 365 Agents SDK and ends Azure portal support; no catalog record exists for that SDK, so no valid target edge could be drafted."
+  },
+  {
+    "record_id": "tech:bracex",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:brotli",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:cachetools",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:chardet",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:citty",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:cjs-module-lexer",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:clone-deep",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:cloudpickle",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:cobe",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:colorama",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:consola",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:constructs",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:crypto-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:cytoscape",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:defusedxml",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:degit",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:devalue",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:devtools-protocol",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:dill",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:distlib",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:distro",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:docopt",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:durationpy",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:empathic",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:ete3",
+    "reason": "Pass 2: default-branch README now documents ete4 (ete3 PyPI record); its conda dependency list is for building ete4 from the repo, not evidence for the ete3 record."
+  },
+  {
+    "record_id": "tech:faker-js-faker",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:filelock",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:final-form",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:flatbuffers",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:formatjs-intl",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:fuse-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:giget",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:h3-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:hast-util-to-html",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:he",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:hpack",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:html2canvas",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:httptools",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:husky",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:hyperframe",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:idb",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:import-meta-resolve",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:invoke",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:isodate",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:itsdangerous",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:jmespath",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:json-schema",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:jsonpath-ng",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:jsonpointer",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:kleur",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:libphonenumber-js",
+    "reason": "Pass 2: fetched GitLab README describes a rewrite of Google Android libphonenumber (upstream not a catalog record) and Node usage notes only; no explicit catalog integration stated."
+  },
+  {
+    "record_id": "tech:libsodium-wrappers",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:lightweight-charts",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:make-dir",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:markupsafe",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:mathjax-full",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:mediapipe-tasks-vision",
+    "reason": "Pass 2: official MediaPipe Tasks pages list Web/Android/iOS/Python/Flutter platforms for MediaPipe Tasks generally; the @mediapipe/tasks-vision npm package is the Web/JS package and no clean catalog platform records (Android/iOS OS) exist for it."
+  },
+  {
+    "record_id": "tech:memoize-one",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:memory-cache",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:meshoptimizer",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:minisearch",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:mistune",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:mixpanel-browser",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:mkdirp",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:more-itertools",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:msgpack",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:nest-asyncio",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:nock",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:node-cache",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:node-forge",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:nodeenv",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:openpyxl",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:ormsgpack",
+    "reason": "Pass 2: README states ormsgpack was forked/derived from orjson, but it is a MessagePack library (different format) with no explicit replacement/comparison claim against orjson for its users; alternative_to not drafted."
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pandocfilters",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:papaparse",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pathspec",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pdfmake",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:phonenumbers",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:php",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:platformdirs",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:poetry-core",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:prismjs",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:prosemirror-model",
+    "reason": "Pass 2: no README fetched (repo at code.haverbeke.berlin README raw 404; npm readme field empty) and registry deps name no catalog record; sibling-package co-membership in the ProseMirror monorepo is not evidence."
+  },
+  {
+    "record_id": "tech:ptyprocess",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:py4j",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyasn1",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pycodestyle",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyfiglet",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyopengl",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:pyproj",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyproject-hooks",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pysam",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:python-dateutil",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:python-json-logger",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:python-multipart",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pytokens",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:pytz",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyyaml",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:pyzmq",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:quantlib",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:regex",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:rfc3339-validator",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:rfdc",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:ruamel-yaml",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "Pass 2: official Runware docs describe a ComfyUI integration, but no ComfyUI record exists in generated/catalog.json, so no valid target edge could be drafted."
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:sax",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:schema",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:scramp",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:set-cookie-parser",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:shiki",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:sigma",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:sinonjs-fake-timers",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "Pass 2: fetched README (repo from npm registry metadata) contains no integration/dependency statement naming a catalog record beyond TOML spec badge."
+  },
+  {
+    "record_id": "tech:solana-web3-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:solidity",
+    "reason": "Pass 2: official Solidity pages state contracts run on Ethereum, but no Ethereum record exists in generated/catalog.json, so no valid target edge could be drafted."
+  },
+  {
+    "record_id": "tech:sortedcontainers",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:spdx-license-ids",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:sqlparse",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:stripe-stripe-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:structlog",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:superstruct",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:sympy",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:syncpack",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tapable",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tenacity",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:termcolor",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:text-unidecode",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:threadpoolctl",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tinycss2",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:toml",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tomli",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tomlkit",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:toolz",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:traitlets",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:turndown",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tweenjs-tween-js",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tweetnacl",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:typedload",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:typeguard",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:tzlocal",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:ujson",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:ulid",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:uncalled-for",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:uritemplate",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:uvloop",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:valgrind",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:validate-npm-package-name",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:validator",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:validators",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:vega",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:w3lib",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:wcwidth",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:websocket-client",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:websockets",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:xlrd",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:xlsx",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:xmltodict",
+    "reason": "Pass 2: PyPI registry metadata lists this package only with dev/test/docs extras (e.g. pytest/sphinx/build under extra==dev/test/docs); no runtime requires/integration naming a catalog record. Dev/test/docs extras excluded as non-runtime."
+  },
+  {
+    "record_id": "tech:xxhash",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:yoctocolors",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  },
+  {
+    "record_id": "tech:zstandard",
+    "reason": "Pass 2: fetched README and/or registry metadata (npm/PyPI deps, peerDeps, optionalDeps, extras) and official docs where available; no explicit statement names a catalog record as a dependency or integration. Generic runtime/language mentions, test/dev/docs extras, badges, install examples and same-subcategory co-membership were excluded as non-evidence."
+  }
+]

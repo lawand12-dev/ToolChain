@@ -59,7 +59,19 @@ fit:
     - {statement: "Your terminal lacks image-protocol support and you do not need previews.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Very fast preview-rich terminal browsing, traded against learning Yazi keybindings and Lua plugin configuration.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:fzf
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:ripgrep
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:zoxide
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "terminal_shell"]
@@ -74,6 +86,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship integrates_with tech:fzf for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:ripgrep for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:zoxide for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

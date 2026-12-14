@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:bun
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
+  - target_id: tech:cloudflare-workers
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:deno
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:electron
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists oauth4webapi version 3.8.9 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/oauth4webapi", "source_tier": "tier2_registry_advisory", "version_scope": "3.8.9", "observed_at": "2026-12-12"}
@@ -49,6 +65,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:bun for tech:oauth4webapi: README Supported Runtimes list includes Bun ("supported JavaScript runtimes include ... Browsers, Bun, Cloudflare Workers, Deno, Electron, Node.js") (source:…'
+    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:cloudflare-workers for tech:oauth4webapi: README Supported Runtimes list includes Cloudflare Workers (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:deno for tech:oauth4webapi: README Supported Runtimes list includes Deno (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:electron for tech:oauth4webapi: README Supported Runtimes list includes Electron (source: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

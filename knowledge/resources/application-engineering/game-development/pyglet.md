@@ -43,7 +43,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pillow
+    relation: requires
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pyglet version 2.1.19 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pyglet/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.19", "observed_at": "2026-12-12"}
@@ -65,6 +69,12 @@ evidence:
   - id: ev-007
     claim: 'Staging draft evidence: registry draft applied to tech:pyglet: maintainer.name, maintainer.type, maintainer.url (source: https://pyglet.org/).'
     source_url: https://pyglet.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:pyglet: Official pyglet Programming Guide Requirements: "OpenGL and GLX - GDK 2.0+ or Pillow (required for loading images other than PNG and BMP)" (source:…'
+    source_url: https://github.com/pyglet/pyglet/wiki/Programming-Guide
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

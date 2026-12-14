@@ -63,7 +63,11 @@ fit:
   tradeoffs:
     - statement: "Complete flag lifecycle and experimentation tooling, traded against per-context SaaS billing and provider-specific SDK/targeting models."
       evidence_ids: ["ev-001", "ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:datadog
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -89,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship integrates_with tech:datadog for tech:launchdarkly: Official LaunchDarkly Datadog docs: "This topic explains the LaunchDarkly Datadog integrations available, including events, the Datadog dashboard widget, triggers, and…'
+    source_url: https://launchdarkly.com/docs/integrations/datadog
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current context allowances and prices change over time; check official LaunchDarkly pricing before budgeting."
 spec:

@@ -11252,6 +11252,15 @@
         ]
       },
       {
+        "source_id": "tech:truststore",
+        "target_id": "tech:aiohttp",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:vllm",
         "target_id": "tech:aiohttp",
         "relation": "requires",
@@ -12864,6 +12873,24 @@
         ]
       },
       {
+        "source_id": "tech:class-transformer",
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:cropperjs",
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:elf-state",
         "target_id": "tech:angular",
         "relation": "works_with",
@@ -12938,6 +12965,15 @@
         "conditions": "PrimeNG components are Angular components consumed in Angular applications.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:qr-code-styling",
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -23386,6 +23422,15 @@
         ]
       },
       {
+        "source_id": "tech:soupsieve",
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:trafilatura",
         "target_id": "tech:beautifulsoup4",
         "relation": "integrates_with",
@@ -27647,6 +27692,15 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:elysia",
         "target_id": "tech:bun",
         "relation": "requires",
@@ -27669,6 +27723,15 @@
         ]
       },
       {
+        "source_id": "tech:msgpackr",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:nodejs",
         "target_id": "tech:bun",
         "relation": "alternative_to",
@@ -27681,6 +27744,24 @@
         ]
       },
       {
+        "source_id": "tech:nodemailer",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:oauth4webapi",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:pnpm",
         "target_id": "tech:bun",
         "relation": "alternative_to",
@@ -27690,6 +27771,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:srvx",
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ]
@@ -30785,6 +30875,15 @@
         ]
       },
       {
+        "source_id": "tech:colorette",
+        "target_id": "tech:chalk",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:concurrently",
         "target_id": "tech:chalk",
         "relation": "requires",
@@ -32540,7 +32639,16 @@
     "incoming": []
   },
   "tech:class-transformer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:class-validator": {
@@ -33330,7 +33438,16 @@
     ]
   },
   "tech:cli-spinners": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:ora",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:nx",
@@ -35048,6 +35165,24 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nodemailer",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:oauth4webapi",
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -37336,7 +37471,16 @@
     ]
   },
   "tech:colorette": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:chalk",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:firebase-tools",
@@ -37936,7 +38080,16 @@
     "incoming": []
   },
   "tech:compare-versions": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react-native",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:shopify-shopify-api",
@@ -41897,7 +42050,32 @@
     ]
   },
   "tech:cropperjs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:cross-env": {
@@ -45501,6 +45679,15 @@
         "evidence_ids": [
           "ev-009"
         ]
+      },
+      {
+        "source_id": "tech:launchdarkly",
+        "target_id": "tech:datadog",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ]
   },
@@ -47121,7 +47308,16 @@
     ]
   },
   "tech:deck-gl-core": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:deck-gl-layers",
@@ -48975,6 +49171,42 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:ejs",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:msgpackr",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "source_id": "tech:oauth4webapi",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "source_id": "tech:srvx",
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -49333,7 +49565,16 @@
     "incoming": []
   },
   "tech:deprecated": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:sphinx",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:deltalake",
@@ -49826,7 +50067,16 @@
     ]
   },
   "tech:dexie": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:dgraph": {
@@ -53253,6 +53503,15 @@
         ]
       },
       {
+        "source_id": "tech:unified",
+        "target_id": "tech:docusaurus",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:vitepress",
         "target_id": "tech:docusaurus",
         "relation": "alternative_to",
@@ -53707,6 +53966,15 @@
         ]
       },
       {
+        "source_id": "tech:dotenv-expand",
+        "target_id": "tech:dotenv",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:eas-cli",
         "target_id": "tech:dotenv",
         "relation": "requires",
@@ -53763,7 +54031,16 @@
     ]
   },
   "tech:dotenv-expand": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:dotenv",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:blitzjs",
@@ -54055,11 +54332,29 @@
     "incoming": []
   },
   "tech:dprint": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:prettier",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:draco3d": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:threejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:three-stdlib",
@@ -54465,6 +54760,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-023"
+        ]
+      },
+      {
+        "source_id": "tech:sinclair-typebox",
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -56489,7 +56793,72 @@
     "incoming": []
   },
   "tech:ejs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:esbuild",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:hygen",
@@ -56867,6 +57236,15 @@
         "conditions": "Electron is the multi-process desktop framework alternative; NW.js uses a single Chromium/Node window model.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:oauth4webapi",
+        "target_id": "tech:electron",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -57488,6 +57866,15 @@
         ]
       },
       {
+        "source_id": "tech:shellcheck",
+        "target_id": "tech:emacs",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:vim",
         "target_id": "tech:emacs",
         "relation": "alternative_to",
@@ -57645,7 +58032,16 @@
     "incoming": []
   },
   "tech:emittery": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:ava",
@@ -58297,6 +58693,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-010"
+        ]
+      },
+      {
+        "source_id": "tech:ejs",
+        "target_id": "tech:esbuild",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -60691,6 +61096,15 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:express",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:elysia",
         "target_id": "tech:express",
         "relation": "alternative_to",
@@ -60879,6 +61293,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:polka",
+        "target_id": "tech:express",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -63023,6 +63446,15 @@
         "conditions": "Fastify uses Pino as its bundled logger, so Fastify services typically configure Pino options and destinations.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sinclair-typebox",
+        "target_id": "tech:fastify",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ]
@@ -67136,7 +67568,32 @@
     "incoming": []
   },
   "tech:formkit-auto-animate": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:solidjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:forth": {
@@ -68397,6 +68854,15 @@
         ]
       },
       {
+        "source_id": "tech:yazi",
+        "target_id": "tech:fzf",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:zoxide",
         "target_id": "tech:fzf",
         "relation": "alternative_to",
@@ -68668,7 +69134,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:unified",
+        "target_id": "tech:gatsby",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:gaussdb": {
     "outgoing": [
@@ -74835,6 +75311,15 @@
         ]
       },
       {
+        "source_id": "tech:less",
+        "target_id": "tech:graceful-fs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:react-native-community-cli",
         "target_id": "tech:graceful-fs",
         "relation": "requires",
@@ -76912,6 +77397,15 @@
         "conditions": "gRPC is binary service RPC over HTTP/2; OData is an HTTP data protocol with JSON or XML entity representations.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:protobuf",
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -83910,6 +84404,15 @@
         "evidence_ids": [
           "ev-005"
         ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:immer",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ]
   },
@@ -88688,7 +89191,16 @@
     ]
   },
   "tech:jsbarcode": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:jsdom": {
@@ -95751,7 +96263,16 @@
     "incoming": []
   },
   "tech:launchdarkly": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:datadog",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:flagd",
@@ -96236,7 +96757,24 @@
     ]
   },
   "tech:less": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:graceful-fs",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:make-dir",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:less-loader",
@@ -96405,6 +96943,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:lexical",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ]
@@ -99568,6 +100115,15 @@
         ]
       },
       {
+        "source_id": "tech:llvmlite",
+        "target_id": "tech:llvm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:mlir",
         "target_id": "tech:llvm",
         "relation": "works_with",
@@ -99594,7 +100150,16 @@
     ]
   },
   "tech:llvmlite": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:llvm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:darts",
@@ -102380,6 +102945,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-009"
+        ]
+      },
+      {
+        "source_id": "tech:less",
+        "target_id": "tech:make-dir",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       }
     ]
@@ -107255,7 +107829,16 @@
     ]
   },
   "tech:mitt": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:preact",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:mixpanel": {
@@ -107365,7 +107948,16 @@
     "incoming": []
   },
   "tech:mjml": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:mkdirp": {
@@ -108489,7 +109081,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:mobx",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:mocha": {
     "outgoing": [
@@ -109388,6 +109990,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       }
     ]
@@ -110489,7 +111100,24 @@
     ]
   },
   "tech:msgpackr": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:bull",
@@ -114679,6 +115307,15 @@
         ]
       },
       {
+        "source_id": "tech:qr-code-styling",
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:react",
         "target_id": "tech:nextjs",
         "relation": "works_with",
@@ -116132,7 +116769,16 @@
     ]
   },
   "tech:node-cron": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:cron-parser",
@@ -116705,6 +117351,15 @@
         ]
       },
       {
+        "source_id": "tech:emittery",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:es-module-lexer",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -116991,6 +117646,15 @@
         ]
       },
       {
+        "source_id": "tech:jsbarcode",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:jsdom",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -117205,6 +117869,15 @@
         ]
       },
       {
+        "source_id": "tech:nodemailer",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:npm",
         "target_id": "tech:nodejs",
         "relation": "works_with",
@@ -117214,6 +117887,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ofetch",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -117500,6 +118182,15 @@
         ]
       },
       {
+        "source_id": "tech:srvx",
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:strapi",
         "target_id": "tech:nodejs",
         "relation": "requires",
@@ -117730,7 +118421,32 @@
     ]
   },
   "tech:nodemailer": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:supertokens",
@@ -119498,6 +120214,15 @@
         ]
       },
       {
+        "source_id": "tech:orjson",
+        "target_id": "tech:numpy",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:outlines",
         "target_id": "tech:numpy",
         "relation": "requires",
@@ -120649,7 +121374,40 @@
     "incoming": []
   },
   "tech:oauth4webapi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:cloudflare-workers",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:electron",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:auth0-nextjs-auth0",
@@ -121342,7 +122100,16 @@
     "incoming": []
   },
   "tech:ofetch": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:analogjs",
@@ -121461,7 +122228,40 @@
     "incoming": []
   },
   "tech:ol": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:parcel",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ollama": {
@@ -126144,6 +126944,15 @@
         ]
       },
       {
+        "source_id": "tech:cli-spinners",
+        "target_id": "tech:ora",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:hygen",
         "target_id": "tech:ora",
         "relation": "requires",
@@ -126492,7 +127301,16 @@
     "incoming": []
   },
   "tech:orjson": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:numpy",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:arize-phoenix",
@@ -130353,6 +131171,15 @@
         ]
       },
       {
+        "source_id": "tech:xlsxwriter",
+        "target_id": "tech:pandas",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:yfinance",
         "target_id": "tech:pandas",
         "relation": "requires",
@@ -130805,7 +131632,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:ol",
+        "target_id": "tech:parcel",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:parlant": {
     "outgoing": [
@@ -134401,6 +135238,15 @@
         ]
       },
       {
+        "source_id": "tech:pyglet",
+        "target_id": "tech:pillow",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:pypdf",
         "target_id": "tech:pillow",
         "relation": "integrates_with",
@@ -136966,11 +137812,29 @@
         "evidence_ids": [
           "ev-013"
         ]
+      },
+      {
+        "source_id": "tech:xlsxwriter",
+        "target_id": "tech:polars",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ]
   },
   "tech:polka": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:express",
+        "relation": "alternative_to",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:polly": {
@@ -138600,6 +139464,15 @@
         ]
       },
       {
+        "source_id": "tech:yjs",
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:yugabytedb",
         "target_id": "tech:postgresql",
         "relation": "alternative_to",
@@ -139293,6 +140166,15 @@
         ]
       },
       {
+        "source_id": "tech:mitt",
+        "target_id": "tech:preact",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:omi",
         "target_id": "tech:preact",
         "relation": "alternative_to",
@@ -139496,6 +140378,15 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:dprint",
+        "target_id": "tech:prettier",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:editorconfig",
         "target_id": "tech:prettier",
@@ -141239,7 +142130,16 @@
     ]
   },
   "tech:protobuf": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:grpc",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "resource:swe-bench",
@@ -144595,6 +145495,15 @@
         ]
       },
       {
+        "source_id": "tech:pygame-ce",
+        "target_id": "tech:pygame",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:python-arcade",
         "target_id": "tech:pygame",
         "relation": "alternative_to",
@@ -144617,7 +145526,16 @@
     ]
   },
   "tech:pygame-ce": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pygame",
+        "relation": "alternative_to",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:moderngl-window",
@@ -144631,7 +145549,16 @@
     ]
   },
   "tech:pyglet": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pillow",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:moderngl-window",
@@ -146053,7 +146980,16 @@
     ]
   },
   "tech:pyperclip": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:deepeval",
@@ -150239,6 +151175,15 @@
         ]
       },
       {
+        "source_id": "tech:pyperclip",
+        "target_id": "tech:python",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:pyramid",
         "target_id": "tech:python",
         "relation": "requires",
@@ -153679,7 +154624,40 @@
     "incoming": []
   },
   "tech:qr-code-styling": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:angular",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:nextjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:qrcode": {
@@ -153824,6 +154802,15 @@
         "conditions": "Qt is a cross-platform toolkit including mobile/embedded; GTK focuses on desktop (GNOME) platforms.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:wireshark",
+        "target_id": "tech:qt",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
         ]
       }
     ]
@@ -154127,7 +155114,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:quill",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      }
+    ]
   },
   "tech:qunit": {
     "outgoing": [
@@ -156368,6 +157365,15 @@
         ]
       },
       {
+        "source_id": "tech:cropperjs",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:cyclejs",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -156387,6 +157393,24 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:deck-gl-core",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:dexie",
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -156493,6 +157517,15 @@
         "conditions": "Fluent UI React Components v9 are React components using Fluent tokens and CSS-in-JS theming.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:formkit-auto-animate",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -156867,6 +157900,15 @@
         "conditions": "PrimeReact components are React components consumed in React applications.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:qr-code-styling",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -157270,6 +158312,15 @@
         ]
       },
       {
+        "source_id": "tech:slate",
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:solidjs",
         "target_id": "tech:react",
         "relation": "alternative_to",
@@ -157608,6 +158659,15 @@
         "conditions": "XState integrates with React through @xstate/react bindings.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-011"
         ]
       },
       {
@@ -158054,6 +159114,15 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:compare-versions",
+        "target_id": "tech:react-native",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -160066,6 +161135,15 @@
         ]
       },
       {
+        "source_id": "tech:node-cron",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:phoenix",
         "target_id": "tech:redis",
         "relation": "works_with",
@@ -160193,6 +161271,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-001"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
         ]
       }
     ]
@@ -162126,6 +163213,15 @@
         ]
       },
       {
+        "source_id": "tech:truststore",
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:ultralytics",
         "target_id": "tech:requests",
         "relation": "requires",
@@ -163522,6 +164618,15 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:yazi",
+        "target_id": "tech:ripgrep",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
@@ -163796,12 +164901,30 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
         "source_id": "tech:nitropack",
         "target_id": "tech:rollup",
         "relation": "requires",
         "status": "unknown",
         "evidence_ids": [
           "ev-015"
+        ]
+      },
+      {
+        "source_id": "tech:ol",
+        "target_id": "tech:rollup",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -172631,7 +173754,32 @@
     ]
   },
   "tech:shellcheck": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:emacs",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:vim",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:actionlint",
@@ -173305,7 +174453,24 @@
     "incoming": []
   },
   "tech:sinclair-typebox": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:drizzle-orm",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:fastify",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:singer": {
@@ -173713,8 +174878,27 @@
     ]
   },
   "tech:slate": {
-    "outgoing": [],
-    "incoming": []
+    "outgoing": [
+      {
+        "target_id": "tech:react",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:slate",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-013"
+        ]
+      }
+    ]
   },
   "tech:slate-react": {
     "outgoing": [
@@ -174732,6 +175916,15 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:formkit-auto-animate",
+        "target_id": "tech:solidjs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:lingui-core",
         "target_id": "tech:solidjs",
         "relation": "works_with",
@@ -175098,7 +176291,16 @@
     ]
   },
   "tech:soupsieve": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:beautifulsoup4",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:beautifulsoup4",
@@ -176177,6 +177379,15 @@
         "status": "unknown",
         "evidence_ids": [
           "ev-018"
+        ]
+      },
+      {
+        "source_id": "tech:deprecated",
+        "target_id": "tech:sphinx",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -178409,7 +179620,32 @@
     ]
   },
   "tech:srvx": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:bun",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:deno",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:nodejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:analogjs",
@@ -181886,6 +183122,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:svelte",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-014"
         ]
       }
     ]
@@ -187105,6 +188350,15 @@
         ]
       },
       {
+        "source_id": "tech:draco3d",
+        "target_id": "tech:threejs",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:flame",
         "target_id": "tech:threejs",
         "relation": "alternative_to",
@@ -187808,7 +189062,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:tiptap",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-015"
+        ]
+      }
+    ]
   },
   "tech:titanium": {
     "outgoing": [
@@ -188694,11 +189958,29 @@
         "evidence_ids": [
           "ev-013"
         ]
+      },
+      {
+        "source_id": "tech:tomli-w",
+        "target_id": "tech:tomli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
       }
     ]
   },
   "tech:tomli-w": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:tomli",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:beanie",
@@ -192648,7 +193930,32 @@
     "incoming": []
   },
   "tech:truststore": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:aiohttp",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:requests",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:urllib3",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:ts-jest": {
@@ -196886,7 +198193,24 @@
     ]
   },
   "tech:unified": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:docusaurus",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:gatsby",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:astro-starlight",
@@ -198271,6 +199595,15 @@
         "evidence_ids": [
           "ev-022"
         ]
+      },
+      {
+        "source_id": "tech:truststore",
+        "target_id": "tech:urllib3",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
+        ]
       }
     ]
   },
@@ -199573,7 +200906,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:valtio",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-016"
+        ]
+      }
+    ]
   },
   "tech:vapi": {
     "outgoing": [
@@ -200768,7 +202111,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:shellcheck",
+        "target_id": "tech:vim",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:viper": {
     "outgoing": [
@@ -201237,6 +202590,15 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
         "source_id": "tech:electron",
         "target_id": "tech:vite",
         "relation": "works_with",
@@ -201278,6 +202640,15 @@
         "conditions": "Mapbox GL JS is commonly bundled by Vite frontend applications with CSS and worker handling configured.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:ol",
+        "target_id": "tech:vite",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -202966,6 +204337,15 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
         "source_id": "tech:emacs",
         "target_id": "tech:vscode",
         "relation": "alternative_to",
@@ -203082,6 +204462,15 @@
         ]
       },
       {
+        "source_id": "tech:mjml",
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:neovim",
         "target_id": "tech:vscode",
         "relation": "alternative_to",
@@ -203131,6 +204520,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:shellcheck",
+        "target_id": "tech:vscode",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
         ]
       },
       {
@@ -203379,6 +204777,15 @@
         ]
       },
       {
+        "source_id": "tech:cropperjs",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
         "source_id": "tech:element-plus",
         "target_id": "tech:vue",
         "relation": "requires",
@@ -203395,6 +204802,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:formkit-auto-animate",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -203515,6 +204931,15 @@
         "conditions": "PrimeVue components are Vue components consumed in Vue applications.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:qr-code-styling",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -203653,6 +205078,15 @@
         "conditions": "Vuex stores are Vue application state consumed by Vue components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:yjs",
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-017"
         ]
       }
     ]
@@ -205067,6 +206501,15 @@
         ]
       },
       {
+        "source_id": "tech:ejs",
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      },
+      {
         "source_id": "tech:less-loader",
         "target_id": "tech:webpack",
         "relation": "integrates_with",
@@ -205085,6 +206528,15 @@
         "status": "verified",
         "evidence_ids": [
           "ev-003"
+        ]
+      },
+      {
+        "source_id": "tech:ol",
+        "target_id": "tech:webpack",
+        "relation": "works_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
         ]
       },
       {
@@ -206935,7 +208387,16 @@
     "incoming": []
   },
   "tech:wireshark": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:qt",
+        "relation": "requires",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:charles",
@@ -208458,7 +209919,24 @@
     "incoming": []
   },
   "tech:xlsxwriter": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:pandas",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:polars",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": [
       {
         "source_id": "tech:pandas",
@@ -209202,7 +210680,32 @@
     ]
   },
   "tech:yazi": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:fzf",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:ripgrep",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:zoxide",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:yesod": {
@@ -209374,7 +210877,112 @@
     "incoming": []
   },
   "tech:yjs": {
-    "outgoing": [],
+    "outgoing": [
+      {
+        "target_id": "tech:immer",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:lexical",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:mobx",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:mongodb",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-008"
+        ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-009"
+        ]
+      },
+      {
+        "target_id": "tech:quill",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "target_id": "tech:react",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
+        "target_id": "tech:redis",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      },
+      {
+        "target_id": "tech:slate",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-013"
+        ]
+      },
+      {
+        "target_id": "tech:svelte",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-014"
+        ]
+      },
+      {
+        "target_id": "tech:tiptap",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-015"
+        ]
+      },
+      {
+        "target_id": "tech:valtio",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-016"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "integrates_with",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-017"
+        ]
+      }
+    ],
     "incoming": []
   },
   "tech:yo": {
@@ -210924,7 +212532,17 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:yazi",
+        "target_id": "tech:zoxide",
+        "relation": "integrates_with",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      }
+    ]
   },
   "tech:zrok": {
     "outgoing": [

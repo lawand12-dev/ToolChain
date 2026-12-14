@@ -1,0 +1,986 @@
+{
+  "observed_at": "2026-12-14",
+  "edges": [
+    {
+      "record_id": "tech:class-transformer",
+      "target_id": "tech:angular",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"Example how to use with angular 2 in [plunker]\" (dated Angular 2 example)",
+      "source_url": "https://raw.githubusercontent.com/typestack/class-transformer/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:cli-spinners",
+      "target_id": "tech:ora",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"You probably want to use one of these spinners through the ora package\"",
+      "source_url": "https://raw.githubusercontent.com/sindresorhus/cli-spinners/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:colorette",
+      "target_id": "tech:chalk",
+      "relation": "alternative_to",
+      "status": "conditional",
+      "evidence_note": "README: \"Colorette started out in 2015 ... as a lightweight alternative to Chalk\"",
+      "source_url": "https://raw.githubusercontent.com/jorgebucaran/colorette/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:compare-versions",
+      "target_id": "tech:react-native",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README intro: \"Runs in the browser as well as Node.js/React Native etc.\"",
+      "source_url": "https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "target_id": "tech:angular",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Related projects lists \"angular-cropperjs\" wrapper",
+      "source_url": "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Related projects lists \"cropperjs-react-wrapper (compatible with v2)\"",
+      "source_url": "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:cropperjs",
+      "target_id": "tech:vue",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Related projects lists \"vue-cropperjs\" wrapper",
+      "source_url": "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:deck-gl-core",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Official deck.gl React docs: \"This module integrates deck.gl with React\" (@deck.gl/react wraps @deck.gl/core Deck)",
+      "source_url": "https://deck.gl/docs/api-reference/react/overview",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:deprecated",
+      "target_id": "tech:sphinx",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README: docstring formats include deprecated.sphinx: \"reStructuredText directives (.. deprecated::)\" for Sphinx documentation",
+      "source_url": "https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:dexie",
+      "target_id": "tech:react",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "Official Dexie tutorial \"Get started with Dexie in React\" (dexie.org/docs/Tutorial/React) using Dexie with React components/useLiveQuery",
+      "source_url": "https://dexie.org/docs/Tutorial/React",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:dotenv-expand",
+      "target_id": "tech:dotenv",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_note": "README: \"expands environment variables ... on top of dotenv\" and \"Install it alongside dotenv\" (npm install dotenv dotenv-expand)",
+      "source_url": "https://raw.githubusercontent.com/dotenvx/dotenv-expand/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:dprint",
+      "target_id": "tech:prettier",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Plugins repos list: \"dprint-plugin-prettier - Prettier wrapper plugin\" (Prettier accessed through a dprint plugin)",
+      "source_url": "https://raw.githubusercontent.com/dprint/dprint/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:draco3d",
+      "target_id": "tech:threejs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README section \"three.js Renderer Example\": example of Draco-compressed geometry loaded via JS decoder using the three.js renderer",
+      "source_url": "https://raw.githubusercontent.com/google/draco/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:bun",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:deno",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:esbuild",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:express",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features list: \"Complies with the Express view system\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:rollup",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:vite",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:vscode",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README section \"IDE Integration with Syntax Highlighting\" lists \"VSCode:Javascript EJS\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ejs",
+      "target_id": "tech:webpack",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno\"",
+      "source_url": "https://raw.githubusercontent.com/mde/ejs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:emittery",
+      "target_id": "tech:nodejs",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README intro: \"It works in Node.js and the browser (using a bundler)\"",
+      "source_url": "https://raw.githubusercontent.com/sindresorhus/emittery/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:falcon3",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card Getting started code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading tiiuae/Falcon3-7B-Instruct",
+      "source_url": "https://huggingface.co/tiiuae/Falcon3-7B-Instruct/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:formkit-auto-animate",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README: \"You can use it with Vue, React, Solid or any other JavaScript application\"",
+      "source_url": "https://raw.githubusercontent.com/formkit/auto-animate/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:formkit-auto-animate",
+      "target_id": "tech:solidjs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"You can use it with Vue, React, Solid or any other JavaScript application\" (Solid named, catalog record is SolidJS)",
+      "source_url": "https://raw.githubusercontent.com/formkit/auto-animate/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:formkit-auto-animate",
+      "target_id": "tech:vue",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README: \"You can use it with Vue, React, Solid or any other JavaScript application\"",
+      "source_url": "https://raw.githubusercontent.com/formkit/auto-animate/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:lmdeploy",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"Try it with LMDeploy for 200K-context inference\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"To load the InternLM2 7B Chat model using Transformers, use the following code: from transformers import AutoTokenizer, AutoModelForCausalLM\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:internlm2",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card vLLM Launch section: \"Launch OpenAI compatible server with vLLM ... python -m vllm.entrypoints.openai.api_server --model internlm/internlm2-chat-7b\"",
+      "source_url": "https://huggingface.co/internlm/internlm2-chat-7b/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:jsbarcode",
+      "target_id": "tech:nodejs",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README intro: \"works in browsers and with Node.js\"",
+      "source_url": "https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:launchdarkly",
+      "target_id": "tech:datadog",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "Official LaunchDarkly Datadog docs: \"This topic explains the LaunchDarkly Datadog integrations available, including events, the Datadog dashboard widget, triggers, and RUM\"",
+      "source_url": "https://launchdarkly.com/docs/integrations/datadog",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:less",
+      "target_id": "tech:graceful-fs",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_note": "npm registry less@4.9.1 optionalDependencies: graceful-fs@^4.1.2",
+      "source_url": "https://registry.npmjs.org/less",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:less",
+      "target_id": "tech:make-dir",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_note": "npm registry less@4.9.1 optionalDependencies: make-dir@^5.1.0",
+      "source_url": "https://registry.npmjs.org/less",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:llvmlite",
+      "target_id": "tech:llvm",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README approach: \"A small C wrapper around the parts of the LLVM C++ API ... A ctypes Python wrapper around the C API\"",
+      "source_url": "https://raw.githubusercontent.com/numba/llvmlite/HEAD/README.rst",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:mitt",
+      "target_id": "tech:preact",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Examples & Demos lists a \"Preact + Mitt Codepen Demo\"",
+      "source_url": "https://raw.githubusercontent.com/developit/mitt/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:mjml",
+      "target_id": "tech:vscode",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README \"Applications and plugins\": \"Visual Studio Code plugin (MJML is included)\"",
+      "source_url": "https://raw.githubusercontent.com/mjmlio/mjml/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:msgpackr",
+      "target_id": "tech:bun",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README section \"Deno and Bun Usage\": \"msgpackr can be used like any other package on Bun\"",
+      "source_url": "https://raw.githubusercontent.com/kriszyp/msgpackr/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:msgpackr",
+      "target_id": "tech:deno",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README section \"Deno and Bun Usage\": \"Msgpackr modules ... can be loaded directly from the deno.land registry for msgpackr for use in Deno\"",
+      "source_url": "https://raw.githubusercontent.com/kriszyp/msgpackr/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:node-cron",
+      "target_id": "tech:redis",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Distributed Coordination: \"for high availability, plug in a Redis coordinator\" for distributed:true scheduling",
+      "source_url": "https://raw.githubusercontent.com/node-cron/node-cron/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:nodemailer",
+      "target_id": "tech:bun",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README Supported runtimes: \"The ES module build also runs on Bun (tested against the latest release)\"",
+      "source_url": "https://raw.githubusercontent.com/nodemailer/nodemailer/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:nodemailer",
+      "target_id": "tech:cloudflare-workers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README Supported runtimes: ES module build runs \"on Cloudflare Workers with the nodejs_compat compatibility flag\"",
+      "source_url": "https://raw.githubusercontent.com/nodemailer/nodemailer/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:nodemailer",
+      "target_id": "tech:nodejs",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README Supported runtimes: \"Nodemailer targets Node.js 20 and later\"",
+      "source_url": "https://raw.githubusercontent.com/nodemailer/nodemailer/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:oauth4webapi",
+      "target_id": "tech:bun",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Supported Runtimes list includes Bun (\"supported JavaScript runtimes include ... Browsers, Bun, Cloudflare Workers, Deno, Electron, Node.js\")",
+      "source_url": "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:oauth4webapi",
+      "target_id": "tech:cloudflare-workers",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Supported Runtimes list includes Cloudflare Workers",
+      "source_url": "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:oauth4webapi",
+      "target_id": "tech:deno",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Supported Runtimes list includes Deno",
+      "source_url": "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:oauth4webapi",
+      "target_id": "tech:electron",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README Supported Runtimes list includes Electron",
+      "source_url": "https://raw.githubusercontent.com/panva/oauth4webapi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ofetch",
+      "target_id": "tech:nodejs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README intro: \"A better fetch API. Works on node, browser, and workers\"",
+      "source_url": "https://raw.githubusercontent.com/unjs/ofetch/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ol",
+      "target_id": "tech:parcel",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"See the following examples for more detail on bundling OpenLayers with your application: Using Parcel (ol-parcel)\"",
+      "source_url": "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ol",
+      "target_id": "tech:rollup",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"See the following examples for more detail on bundling OpenLayers with your application: Using Rollup (ol-rollup)\"",
+      "source_url": "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ol",
+      "target_id": "tech:vite",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"See the following examples for more detail on bundling OpenLayers with your application: Using Vite (ol-vite)\"",
+      "source_url": "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:ol",
+      "target_id": "tech:webpack",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"See the following examples for more detail on bundling OpenLayers with your application: Using webpack (ol-webpack)\"",
+      "source_url": "https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:olmo-2",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card Installation: \"OLMo 2 will be supported in the next version of Transformers ... You can use OLMo with the standard HuggingFace transformers library\"",
+      "source_url": "https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:orjson",
+      "target_id": "tech:numpy",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README numpy section: \"orjson natively serializes numpy.ndarray and individual numpy.float64 ... orjson is compatible with both numpy v1 and v2\"",
+      "source_url": "https://raw.githubusercontent.com/ijl/orjson/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:phi-4",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card section \"With transformers\": transformers.pipeline(\"text-generation\", model=\"microsoft/phi-4\")",
+      "source_url": "https://huggingface.co/microsoft/phi-4/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:polka",
+      "target_id": "tech:express",
+      "relation": "alternative_to",
+      "status": "verified",
+      "evidence_note": "README: \"Polka is an extremely minimal, highly performant Express.js alternative\"",
+      "source_url": "https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:protobuf",
+      "target_id": "tech:grpc",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Official Protobuf Language Guide (Defining Services): \"gRPC works particularly well with Protobuf\" (statement about Protobuf generally; record is Python protobuf runtime)",
+      "source_url": "https://protobuf.dev/programming-guides/proto3/",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:pygame-ce",
+      "target_id": "tech:pygame",
+      "relation": "alternative_to",
+      "status": "conditional",
+      "evidence_note": "README: \"It is a fork of the upstream pygame project by its former core developers ... aims to offer more frequent releases, continuous bugfixes and enhancements\"",
+      "source_url": "https://raw.githubusercontent.com/pygame-community/pygame-ce/HEAD/README.rst",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:pyglet",
+      "target_id": "tech:pillow",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_note": "Official pyglet Programming Guide Requirements: \"OpenGL and GLX - GDK 2.0+ or Pillow (required for loading images other than PNG and BMP)\"",
+      "source_url": "https://github.com/pyglet/pyglet/wiki/Programming-Guide",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:pyperclip",
+      "target_id": "tech:python",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README intro: \"Pyperclip is a cross-platform Python module ... It works with Python 2 and 3\"",
+      "source_url": "https://raw.githubusercontent.com/asweigart/pyperclip/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:qr-code-styling",
+      "target_id": "tech:angular",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README links an \"Angular example (Codesandbox)\" for qr-code-styling",
+      "source_url": "https://raw.githubusercontent.com/kozakdenys/qr-code-styling/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:qr-code-styling",
+      "target_id": "tech:nextjs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README links a \"Next.js example (source)\" for qr-code-styling",
+      "source_url": "https://raw.githubusercontent.com/kozakdenys/qr-code-styling/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:qr-code-styling",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README links a \"React example (Codesandbox)\" for qr-code-styling",
+      "source_url": "https://raw.githubusercontent.com/kozakdenys/qr-code-styling/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:qr-code-styling",
+      "target_id": "tech:vue",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README links a \"Vue example (source)\" for qr-code-styling",
+      "source_url": "https://raw.githubusercontent.com/kozakdenys/qr-code-styling/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:shellcheck",
+      "target_id": "tech:emacs",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README editor integrations: \"Emacs, through Flycheck or Flymake\"",
+      "source_url": "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:shellcheck",
+      "target_id": "tech:vim",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README editor integrations: \"Vim, through ALE, Neomake, Syntastic\" (editor plugin integrations listed)",
+      "source_url": "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:shellcheck",
+      "target_id": "tech:vscode",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README editor integrations list: \"VSCode, through vscode-shellcheck\"",
+      "source_url": "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:sinclair-typebox",
+      "target_id": "tech:drizzle-orm",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Ecosystem table lists drizzle-typebox: \"Generates TypeBox types from Drizzle ORM schemas\"",
+      "source_url": "https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:sinclair-typebox",
+      "target_id": "tech:fastify",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Ecosystem table (packages offering framework integration support for TypeBox) lists fastify-type-provider-typebox: \"Fastify TypeBox integration with the Fastify Type Provider\"",
+      "source_url": "https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:slate",
+      "target_id": "tech:react",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Readme.md: \"a pluggable implementation of contenteditable built on top of React\"",
+      "source_url": "https://raw.githubusercontent.com/ianstormtaylor/slate/HEAD/Readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:llama-cpp",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:mlc-llm",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" (MLC named; catalog record MLC LLM)",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:mlx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:onnx",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "Model card: \"For local inference, you can use llama.cpp, ONNX, MLX, MLC and ExecuTorch\" with quantized checkpoints collection",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:sglang",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card vLLM and SGLang section: \"python -m sglang.launch_server --model-path HuggingFaceTB/SmolLM3-3B\"",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"The modeling code for SmolLM3 is available in transformers v4.53.0\" plus from transformers import AutoModelForCausalLM loading code",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:smollm3",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card: \"You can also load the model with the latest vllm\" and \"vllm serve HuggingFaceTB/SmolLM3-3B\"",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:solar-10-7b",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Model card Loading the Model code: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Upstage/SOLAR-10.7B-Instruct-v1.0",
+      "source_url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/raw/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:soupsieve",
+      "target_id": "tech:beautifulsoup4",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README Overview: \"Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4\"",
+      "source_url": "https://raw.githubusercontent.com/facelessuser/soupsieve/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:srvx",
+      "target_id": "tech:bun",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README intro: \"Universal Server based on web standards. Works with Deno, Bun and Node.js\"",
+      "source_url": "https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:srvx",
+      "target_id": "tech:deno",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README intro: \"Universal Server based on web standards. Works with Deno, Bun and Node.js\"",
+      "source_url": "https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:srvx",
+      "target_id": "tech:nodejs",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README intro: \"Universal Server based on web standards. Works with Deno, Bun and Node.js\"",
+      "source_url": "https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:tomli-w",
+      "target_id": "tech:tomli",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"Tomli-W is a Python library for writing TOML. It is a write-only counterpart to Tomli, which is a read-only TOML parser\"",
+      "source_url": "https://raw.githubusercontent.com/hukkin/tomli-w/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:truststore",
+      "target_id": "tech:aiohttp",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README example: \"Automatically works with urllib3, requests, aiohttp, and more\" via truststore.inject_into_ssl()",
+      "source_url": "https://raw.githubusercontent.com/sethmlarson/truststore/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:truststore",
+      "target_id": "tech:requests",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README example: \"Automatically works with urllib3, requests, aiohttp, and more\" via truststore.inject_into_ssl()",
+      "source_url": "https://raw.githubusercontent.com/sethmlarson/truststore/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:truststore",
+      "target_id": "tech:urllib3",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "README example: \"Automatically works with urllib3, requests, aiohttp, and more\" via truststore.inject_into_ssl()",
+      "source_url": "https://raw.githubusercontent.com/sethmlarson/truststore/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:unified",
+      "target_id": "tech:docusaurus",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"it is used in MDX, Gatsby, Docusaurus, etc.\"",
+      "source_url": "https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:unified",
+      "target_id": "tech:gatsby",
+      "relation": "works_with",
+      "status": "conditional",
+      "evidence_note": "README: \"it is used in MDX, Gatsby, Docusaurus, etc.\"",
+      "source_url": "https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:wireshark",
+      "target_id": "tech:qt",
+      "relation": "requires",
+      "status": "conditional",
+      "evidence_note": "README General Information: \"It uses Qt, a graphical user interface library, and libpcap and npcap as packet capture and filtering libraries\"",
+      "source_url": "https://raw.githubusercontent.com/wireshark/wireshark/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:xlsxwriter",
+      "target_id": "tech:pandas",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features list: \"Integration with Pandas and Polars\"",
+      "source_url": "https://raw.githubusercontent.com/jmcnamara/XlsxWriter/HEAD/README.rst",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:xlsxwriter",
+      "target_id": "tech:polars",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features list: \"Integration with Pandas and Polars\"",
+      "source_url": "https://raw.githubusercontent.com/jmcnamara/XlsxWriter/HEAD/README.rst",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yazi",
+      "target_id": "tech:fzf",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features: \"Integration with ripgrep, fd, fzf, zoxide, Rclone\"",
+      "source_url": "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yazi",
+      "target_id": "tech:ripgrep",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features: \"Integration with ripgrep, fd, fzf, zoxide, Rclone\"",
+      "source_url": "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yazi",
+      "target_id": "tech:zoxide",
+      "relation": "integrates_with",
+      "status": "verified",
+      "evidence_note": "README features: \"Integration with ripgrep, fd, fzf, zoxide, Rclone\"",
+      "source_url": "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:ollama",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README Ollama section: \"You can run Yi-1.5 models on Ollama locally\"",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:transformers",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README: \"from transformers import AutoModelForCausalLM, AutoTokenizer\" loading Yi model (Cookbook-linked code)",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yi-1-5",
+      "target_id": "tech:vllm",
+      "relation": "works_with",
+      "status": "verified",
+      "evidence_note": "Official Yi repo README vLLM section: \"python -m vllm.entrypoints.openai.api_server --model 01-ai/Yi-1.5-9B-Chat\"",
+      "source_url": "https://raw.githubusercontent.com/01-ai/Yi-1.5/main/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:immer",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists immer with binding immer-yjs",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:lexical",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists Lexical as (native) Yjs binding",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:mobx",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists \"React / Vue / Svelte / MobX\" with binding SyncedStore",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:mongodb",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Persistence Providers lists y-mongodb-provider: \"Adds persistent storage to a server with MongoDB\"",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:postgresql",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Persistence Providers lists y-postgresql: \"Provides persistent storage for a web server using PostgreSQL\"",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:quill",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists Quill with binding y-quill",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:react",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists React with binding react-yjs",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:redis",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Connection Providers lists y-redis among alternative backends to y-websocket in the Yjs providers list",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:slate",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists Slate with binding slate-yjs",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:svelte",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists \"React / Vue / Svelte / MobX\" with binding SyncedStore",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:tiptap",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists Tiptap with binding y-prosemirror",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:valtio",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists valtio with binding valtio-yjs",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "record_id": "tech:yjs",
+      "target_id": "tech:vue",
+      "relation": "integrates_with",
+      "status": "conditional",
+      "evidence_note": "README Bindings table lists \"React / Vue / Svelte / MobX\" with binding SyncedStore",
+      "source_url": "https://raw.githubusercontent.com/yjs/yjs/HEAD/README.md",
+      "observed_at": "2026-12-14"
+    }
+  ]
+}

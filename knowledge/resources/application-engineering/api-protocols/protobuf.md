@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:grpc
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists protobuf version 7.37.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/protobuf/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.37.0", "observed_at": "2026-12-12"}
@@ -52,6 +56,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:protobuf: maintainer.name, maintainer.type, maintainer.url (source: https://developers.google.com/protocol-buffers/).'
     source_url: https://developers.google.com/protocol-buffers/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:grpc for tech:protobuf: Official Protobuf Language Guide (Defining Services): "gRPC works particularly well with Protobuf" (statement about Protobuf generally; record is Python protobuf runtime) (source:…'
+    source_url: https://protobuf.dev/programming-guides/proto3/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

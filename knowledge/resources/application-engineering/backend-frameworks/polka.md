@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:express
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists polka version 0.5.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/polka", "source_tier": "tier2_registry_advisory", "version_scope": "0.5.2", "observed_at": "2026-12-12"}
@@ -60,6 +64,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship alternative_to tech:express for tech:polka: README: "Polka is an extremely minimal, highly performant Express.js alternative" (source: https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md).'
+    source_url: https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

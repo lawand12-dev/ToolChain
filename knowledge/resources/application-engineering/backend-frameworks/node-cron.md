@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:redis
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists node-cron version 4.6.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/node-cron", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.0", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship integrates_with tech:redis for tech:node-cron: README Distributed Coordination: "for high availability, plug in a Redis coordinator" for distributed:true scheduling (source:…'
+    source_url: https://raw.githubusercontent.com/node-cron/node-cron/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

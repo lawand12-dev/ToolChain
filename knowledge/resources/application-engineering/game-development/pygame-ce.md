@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:pygame
+    relation: alternative_to
+    status: conditional
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pygame-ce version 2.5.8 under license GNU Library or Lesser General Public License (LGPL) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pygame-ce/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.5.8", "observed_at": "2026-12-12"}
@@ -55,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship alternative_to tech:pygame for tech:pygame-ce: README: "It is a fork of the upstream pygame project by its former core developers ... aims to offer more frequent releases, continuous bugfixes and enhancements" (source:…'
+    source_url: https://raw.githubusercontent.com/pygame-community/pygame-ce/HEAD/README.rst
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

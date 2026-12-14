@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:parcel
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
+  - target_id: tech:rollup
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:vite
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:webpack
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists ol version 10.11.0 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ol", "source_tier": "tier2_registry_advisory", "version_scope": "10.11.0", "observed_at": "2026-12-12"}
@@ -49,6 +65,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:parcel for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Parcel (ol-parcel)" (source:…'
+    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:rollup for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Rollup (ol-rollup)" (source:…'
+    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:vite for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using Vite (ol-vite)" (source:…'
+    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:webpack for tech:ol: README: "See the following examples for more detail on bundling OpenLayers with your application: Using webpack (ol-webpack)" (source:…'
+    source_url: https://raw.githubusercontent.com/openlayers/openlayers/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

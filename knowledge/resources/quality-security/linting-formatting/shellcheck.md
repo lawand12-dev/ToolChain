@@ -59,7 +59,19 @@ fit:
   tradeoffs:
     - statement: "Catches real-world quoting and word-splitting bugs statically, but aggressive checks (SC2086) need codebase-wide adoption days."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:emacs
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-005"]
+  - target_id: tech:vim
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:vscode
+    relation: integrates_with
+    status: conditional
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -91,6 +103,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship integrates_with tech:emacs for tech:shellcheck: README editor integrations: "Emacs, through Flycheck or Flymake" (source: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:vim for tech:shellcheck: README editor integrations: "Vim, through ALE, Neomake, Syntastic" (editor plugin integrations listed) (source:…'
+    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:vscode for tech:shellcheck: README editor integrations list: "VSCode, through vscode-shellcheck" (source: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable ShellCheck version was not pinned in this entry; check GitHub releases before pinning."
   - "Editor/CI integration details vary by platform and need local verification."

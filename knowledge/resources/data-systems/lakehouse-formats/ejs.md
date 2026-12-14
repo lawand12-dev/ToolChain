@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:bun
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-005"]
+  - target_id: tech:deno
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-006"]
+  - target_id: tech:esbuild
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-007"]
+  - target_id: tech:express
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:rollup
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-009"]
+  - target_id: tech:vite
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-010"]
+  - target_id: tech:vscode
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:webpack
+    relation: works_with
+    status: conditional
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists ejs version 7.0.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ejs", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.2", "observed_at": "2026-12-12"}
@@ -49,6 +81,54 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:bun for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:deno for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:esbuild for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:express for tech:ejs: README features list: "Complies with the Express view system" (source: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:rollup for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship works_with tech:vite for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship integrates_with tech:vscode for tech:ejs: README section "IDE Integration with Syntax Highlighting" lists "VSCode:Javascript EJS" (source: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md).'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship works_with tech:webpack for tech:ejs: README: "as of v6.0, the published package imports cleanly under Rollup, Rolldown, tsdown, esbuild, Webpack, Vite, Browserify, Bun, and Deno" (source:…'
+    source_url: https://raw.githubusercontent.com/mde/ejs/HEAD/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
