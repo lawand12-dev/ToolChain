@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:atlaskit",
+      "observed_at": "2026-12-14",
+      "confidence": "low-incomplete",
+      "source_url": "https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md",
+      "evidence_note": "New angles checked this session: https://www.atlassian.com/software/atlaskit returns HTTP 404 ('The page returned HTTP 404.'), and the record-listed atlassian/atlaskit GitHub repo returns 404 via GitHub MCP after get_me ('GET https://api.github.com/repos/atlassian/atlaskit: 404 Not Found'). Official Atlaskit get-started page (atlaskit.atlassian.com/get-started) states 'Atlaskit is a collection of reusable packages designed for Atlassian products and experiences.' and 'Our public packages are available under the `@atlaskit` scope on npm.' The official Atlassian Frontend mirror README linked from that page states 'All packages in this repository are available as [individual npm packages](https://www.npmjs.com/org/atlaskit).' and under License: 'This repository is a monorepo, which means that different parts of this repository can have different licenses.' / 'The base level of the repository is licensed under [Apache 2.0](https://developer.atlassian.com/cloud/framework/atlassian-frontend/LICENSE). There are separate license files for each package that specifies the license restrictions.' / 'If you fork this repository, you can continue to use Atlassian Design Guidelines licensed packages only under the given license restrictions.' npm registry pages fetched this session for sampled current packages (@atlaskit/button 25.8.6, @atlaskit/css-reset, @atlaskit/tokens, @atlaskit/primitives, @atlaskit/icon, @atlaskit/theme, @atlaskit/editor-core, @atlaskit/media-core, @atlaskit/avatar, @atlaskit/logo, @atlaskit/badge, @atlaskit/spinner) all show license Apache-2.0, but the mirror's per-package/ADG restriction note means a single collection-wide licence is not evidenced, hence low-incomplete. No purchase price appears on the official pages checked; the pages do not state 'included/free with Atlassian products' pricing terms, so no included-with model is claimed.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Public @atlaskit npm packages under Apache 2.0 base licence with per-package licence files; some ADG-restricted packages. No purchase price stated on official pages.",
+        "tiers": [
+          {
+            "name": "Free",
+            "price_usd_month": 0,
+            "summary": "Public @atlaskit npm packages downloadable per official Atlaskit get-started and Atlassian Frontend mirror README (base Apache 2.0; per-package restrictions apply, notably Atlassian Design Guidelines packages)."
+          }
+        ]
+      }
+    }
+  ]
+}

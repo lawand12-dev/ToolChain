@@ -17,10 +17,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Atlaskit packages carry mixed per-package licensing; confirm the licence for each package version before production use."
+  model: "open_source_free"
+  summary: "Public @atlaskit npm packages under Apache 2.0 base licence with per-package licence files; some ADG-restricted packages. No purchase price stated on official pages."
   status: "unknown"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001","ev-006"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Public @atlaskit npm packages downloadable per official Atlaskit get-started and Atlassian Frontend mirror README (base Apache 2.0; per-package restrictions apply, notably Atlassian Design Guidelines packages).
 platforms: ["browser"]
 languages: ["TypeScript", "JavaScript"]
 software_status:
@@ -65,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md). New angles checked this session: https://www.atlassian.com/software/atlaskit r…'
+    source_url: https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence terms applicable to a given Atlaskit package and version were not pinned in this revision."
   - "Exact latest stable patch versions per package were not verified in this revision."
