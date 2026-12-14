@@ -1,0 +1,192 @@
+[
+  {
+    "record_id": "mcp:slack-mcp",
+    "reason": "Wave8 channel (repo-root manifest): catalog links.repository is null (checked generated/catalog.json this session) — guard 1 fails, no own repo/root manifest to fetch. Carried: hosted rolling MCP, prior fetch no version number.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:clickbench",
+    "reason": "Wave8: MCP get_file_contents root listing of ClickHouse/ClickBench (record links.repository) shows CHANGELOG.md/README.md/index.html and per-database directories (clickhouse/, duckdb/, mysql/, ...), no package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION at root — guard 1 (root manifest only) fails. Sample/benchmark caveat: no root manifest versions a ClickBench product, so nothing to draft even under sample rule.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:eshoponweb",
+    "reason": "Wave8: MCP root listing of dotnet-architecture/eShopOnWeb shows eShopOnWeb.sln/Everything.sln, Directory.Packages.props, global.json, azure.yaml, src/, tests/ — none of the allowed root manifests (package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION); *.csproj manifests are subpackage/non-listed types, excluded. Sample caveat: record describes the eShopOnWeb sample, but no allowed root manifest versions it — no draft.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Wave8: MCP root listing of spiffe/spiffe shows standards/, proposals/, community/, ssc/, Makefile, README.md — no package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION at root. Guard 1 fails; specs carry stability levels, no numeric version (carried).",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spring-petclinic",
+    "reason": "Wave8: root pom.xml fetched via MCP get_file_contents and raw.githubusercontent.com/spring-projects/spring-petclinic/main/pom.xml this session: '<groupId>org.springframework.samples</groupId> <artifactId>spring-petclinic</artifactId> <version>4.0.0-SNAPSHOT</version>'; parent block '<artifactId>spring-boot-starter-parent</artifactId> <version>4.2.0</version>' is NOT the project's own version. Sample caveat: record does describe this sample and pom versions the sample, BUT own version 4.0.0-SNAPSHOT is prerelease — guard 2 (numeric-dotted, non-prerelease) fails. No draft; leader note: only sample-app manifest in wave, blocked solely by SNAPSHOT.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "reason": "Wave8: MCP get_me first, then get_file_contents SWE-smith/SWE-smith verbatim error 'GET https://api.github.com/repos/SWE-smith/SWE-smith: 404 Not Found'; corroborated webfetch 'StatusCode: non 2xx status code (404 GET https://github.com/SWE-smith/SWE-smith)'. Record repo does not resolve — guard 1/3 fail, no manifest fetched.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails, no own repo/root manifest. Carried: rolling cloud service, no version page.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: rolling SaaS, docs sign-in wall (wave7).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:artichoke",
+    "reason": "Wave8: root Cargo.toml fetched via MCP: '[package] name = \"artichoke\" version = \"0.1.0-pre.0\"'; root package.json: '\"name\": \"@artichokeruby/artichoke\", \"version\": \"0.1.0-pre.0\", \"private\": true'. Both prerelease (-pre.0) — guard 2 fails, as predicted. No draft.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:augment-code",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: multi-component versions on separate lanes, no single product version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:composio",
+    "reason": "Wave8: root package.json fetched via MCP: '\"name\": \"composio\", \"version\": \"0.10.0-alpha.1\", \"private\": true' with '\"workspaces\": [\"ts/packages/core\", ..., \"python\"]' — private monorepo root and alpha prerelease. Root pyproject.toml has only '[tool.uv.workspace] members = [\"python\", \"python/providers/anthropic\", ...]', no [project] version. Guards 1 (monorepo root is not the product; subpackages excluded) and 2 fail.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:datomic",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried wave7: release table not labelled latest, editions version independently.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:ecos",
+    "reason": "Wave8 candidate checked: catalog links.repository is 'https://sourceware.org/git/ecos.git' — non-GitHub repo. Guard 3 requires manifest fetched via raw.githubusercontent.com or MCP get_file_contents this session; neither applies to a Sourceware git repo, so no compliant manifest fetch and no draft under this channel.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electric",
+    "reason": "Wave8: root package.json fetched via MCP: '\"description\": \"Electric SQL monorepo\", \"version\": \"0.0.0\"' with '\"private\": true', no package name — placeholder monorepo root (pnpm workspaces under packages/). Guard 1 fails: root manifest does not version the product; subpackage versions excluded.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electrode",
+    "reason": "Wave8: MCP root listing of electrode-io/electrode shows rush.json, packages/, samples/, tools/, docs/ — no package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION at root (Rush monorepo). Guard 1 fails.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "Wave8: root package.json fetched via MCP: '\"name\": \"fusionjs-monorepo\"' with '\"private\": true' and a long '\"workspaces\"' list (fusion-core, fusion-cli, fusion-react, ...) and no version field at all. Guard 1 fails (monorepo root, no product version).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: multiple concurrent version lines, no single latest_stable.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:github-copilot",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: rolling SaaS/editor feature, no product version string.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gluon",
+    "reason": "Wave8 candidate checked: catalog links.repository is null for Gluon Mobile — guard 1 fails (record's OWN repo required; a guessed GluonFX repo would violate draft-only-from-record rule). Carried wave7: only plugin version in multi-product docs, sibling product.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:go-fuzz",
+    "reason": "Wave8: MCP root listing of dvyukov/go-fuzz shows README.md, LICENSE, gen/, go-fuzz/, go-fuzz-build/, internal/, test/ — no package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION (and no go.mod); raw fetch 'https://raw.githubusercontent.com/dvyukov/go-fuzz/master/go.mod' returned '404: Not Found'. No allowed root manifest — guard 1 fails.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Wave8 candidate (tech:iar) checked: catalog links.repository is null — guard 1 fails, no own repo to fetch a root manifest from. Carried wave7: per-architecture tracks at different versions with 'x' labels, no single latest_stable.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: '15.0.x' selector labels, no exact latest patch stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: rolls with WebKit/Safari trunk, no own version string.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:jetpack-compose",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: per-artifact versions differ, no single Compose version on own docs.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:keystone",
+    "reason": "Wave8: root package.json fetched via MCP: '\"name\": \"@keystone-6/mono-repo\"', '\"description\": \"KeystoneJS monorepo for all the @keystone-6 packages\"', '\"private\": true', '\"version\": null'. Guard 1 fails: monorepo root carries no product version; subpackage versions excluded (carried wave7).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:laminas",
+    "reason": "Wave8 candidate checked: MCP get_file_contents laminas/laminas verbatim error 'GET https://api.github.com/repos/laminas/laminas: 404 Not Found'; corroborated webfetch 'StatusCode: non 2xx status code (404 GET https://github.com/laminas/laminas)'. Record links.repository does not resolve to a live repo — guards 1/3 fail, no manifest fetched. Separately versioned components (carried).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:lldb",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: no version string on own docs, parent LLVM not named for LLDB.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:metasploit",
+    "reason": "Wave8 candidate checked for root VERSION: MCP root listing of rapid7/metasploit-framework shows .ruby-version, Gemfile/gemspec, lib/, modules/ — no VERSION, package.json, pyproject.toml, Cargo.toml or pom.xml at root; raw 'https://raw.githubusercontent.com/rapid7/metasploit-framework/master/VERSION' returned '404: Not Found'. Version in lib/msf/core/framework.rb is a non-root path explicitly excluded by the root-manifest-only rule — guard 1 fails, no draft.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:openai-swarm",
+    "reason": "Wave8: root pyproject.toml fetched via MCP and raw.githubusercontent.com/openai/swarm/main/pyproject.toml (200) — entire body '[build-system] requires = [\"setuptools\"] build-backend = \"setuptools.build_meta\"', no [project] table/version. Root listing shows no VERSION/package.json/Cargo.toml/pom.xml (setup.cfg is not an allowed manifest type). Guard 1/2 fail: no version in allowed root manifest.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:polardb",
+    "reason": "Wave8: MCP get_file_contents polardb/polardb-postgresql verbatim error 'GET https://api.github.com/repos/polardb/polardb-postgresql: 404 Not Found'; corroborated webfetch 'StatusCode: non 2xx status code (404 GET https://github.com/polardb/polardb-postgresql)'. Record repo does not resolve — guards 1/3 fail. Carried: multi-engine per-component tracks.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:pub",
+    "reason": "Wave8: MCP root listing of dart-lang/pub shows pubspec.yaml/pubspec.lock, bin/, lib/, tool/ — the pub product itself is at root, but pubspec.yaml is NOT in the wave8 allowed manifest list (package.json, pyproject.toml [project], Cargo.toml package.version, pom.xml own <version>, VERSION file). No allowed root manifest — no draft under this channel; leader may open a pubspec channel separately. (Version not quoted: fetching it would be outside the specified channel.)",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sap-hana",
+    "reason": "Wave8: MCP root listing of sap-architecture/sap-hana shows README.md, CHANGELOG.md, CONTRIBUTING.md, export/, files/, images/, pages/ — no allowed root manifest; repo is an SAP architecture/docs collection, not a product release repo for SAP HANA itself. Guards 1/3 fail.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sciter",
+    "reason": "Wave8 candidate checked: MCP root listing of c-smile/sciter-sdk shows include/, doc/, demos*, samples/, premake5.lua, readme.txt — no package.json/pyproject.toml/Cargo.toml/pom.xml/VERSION at root. Guard 1 fails (any version macro under include/ is a non-root path). Carried: two lines (Sciter.JS vs frozen Sciter.TIS).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: multi-product API portal, per-API versions, no single platform version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sonarcloud",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: rolling SaaS, no version string.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:turbopack",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried: parent Next.js versions only, no standalone Turbopack version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails. Carried wave7: rolling SaaS, docs sign-in wall.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:confluence",
+    "reason": "Wave8: catalog links.repository is null — guard 1 fails; no own repo/root manifest. Carried: LEADER REJECTED prior flagged draft 11.1 (Data Center only; record covers Cloud + Data Center).",
+    "pkgs": []
+  }
+]
