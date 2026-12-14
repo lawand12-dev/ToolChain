@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:kubernetes for tech:etcd: etcd README: "etcd is frequently teamed with applications such as Kubernetes" in critical deployment scenarios. (source:…'
+    source_url: https://raw.githubusercontent.com/etcd-io/etcd/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed etcd service offerings and pricing were not verified in this record."
@@ -86,6 +92,11 @@ spec:
   query_languages: ["gRPC API", "REST API"]
   acid_support: false
   deployment_modes: ["self_hosted", "distributed"]
+relationships:
+  - target_id: tech:kubernetes
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 ---
 
 # etcd

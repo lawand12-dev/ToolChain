@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:wireguard for tech:tailscale: Tailscale engineering blog "How Tailscale works": "The data plane: WireGuard" - Tailscale builds its encrypted tunnels on the WireGuard package (userspace Go variant).…'
+    source_url: https://tailscale.com/blog/how-tailscale-works
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting."
 spec:
@@ -118,6 +124,11 @@ spec:
   sla_uptime: null
   free_tier_limits: null
   data_portability: "WireGuard tunnels/keys are portable concepts; tailnet ACLs, DNS, and device identities need re-provisioning elsewhere"
+relationships:
+  - target_id: tech:wireguard
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
 ---
 
 # Tailscale

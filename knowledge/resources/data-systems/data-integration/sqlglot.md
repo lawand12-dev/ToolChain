@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:postgresql
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:sqlite
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pandas
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sqlglot version 30.40.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sqlglot/json", "source_tier": "tier2_registry_advisory", "version_scope": "30.40.0", "observed_at": "2026-12-12"}
@@ -55,6 +67,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:postgresql for tech:sqlglot: README documents translating PostgreSQL (e.g. STRING_AGG) via sqlglot dialect support. (source: https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md).'
+    source_url: https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:sqlite for tech:sqlglot: README dialect support table lists SQLite as an officially supported dialect. (source: https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md).'
+    source_url: https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:pandas for tech:sqlglot: README states "the foundation can be easily integrated with fast compute kernels, such as Arrow and Pandas". (source:…'
+    source_url: https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

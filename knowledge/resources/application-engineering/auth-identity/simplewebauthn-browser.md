@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:simplewebauthn-server
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: resource:webauthn-specification
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @simplewebauthn/browser version 14.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@simplewebauthn%2fbrowser", "source_tier": "tier2_registry_advisory", "version_scope": "14.2.0", "observed_at": "2026-12-12"}
@@ -55,6 +63,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:simplewebauthn-server for tech:simplewebauthn-browser: Repo README presents @simplewebauthn/browser and @simplewebauthn/server as the paired client/server packages of SimpleWebAuthn. (source:…'
+    source_url: https://raw.githubusercontent.com/MasterKale/SimpleWebAuthn/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with resource:webauthn-specification for tech:simplewebauthn-browser: Repo README presents SimpleWebAuthn browser package as a WebAuthn framework/library implementing WebAuthn authentication in the browser. (source:…'
+    source_url: https://raw.githubusercontent.com/MasterKale/SimpleWebAuthn/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:prompt-toolkit
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists questionary version 2.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/questionary/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.1", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:prompt-toolkit for tech:questionary: PyPI requires_dist of questionary@2.1.1: prompt_toolkit<4.0,>=2.0 (source: https://pypi.org/pypi/questionary/json).'
+    source_url: https://pypi.org/pypi/questionary/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

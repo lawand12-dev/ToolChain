@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:vite
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @vitejs/plugin-react version 6.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vitejs%2fplugin-react", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.1", "observed_at": "2026-12-12"}
@@ -48,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship requires tech:vite for tech:vitejs-plugin-react: npm registry peerDependencies of @vitejs/plugin-react@6.3.1: vite@^8.0.0 (source: https://registry.npmjs.org/%40vitejs%2Fplugin-react).'
+    source_url: https://registry.npmjs.org/%40vitejs%2Fplugin-react
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

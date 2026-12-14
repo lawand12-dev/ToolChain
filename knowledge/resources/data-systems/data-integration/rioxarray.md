@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:rasterio
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:xarray
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:pyproj
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:numpy
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:scipy
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists rioxarray version 0.25.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/rioxarray/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.25.2", "observed_at": "2026-12-12"}
@@ -49,6 +69,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:rasterio for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: rasterio>=1.5.1 (source: https://pypi.org/pypi/rioxarray/json).'
+    source_url: https://pypi.org/pypi/rioxarray/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: xarray>=2026.2 (source: https://pypi.org/pypi/rioxarray/json).'
+    source_url: https://pypi.org/pypi/rioxarray/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:pyproj for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: pyproj>=3.7 (source: https://pypi.org/pypi/rioxarray/json).'
+    source_url: https://pypi.org/pypi/rioxarray/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:rioxarray: PyPI requires_dist of rioxarray@0.25.2: numpy>=2.1 (source: https://pypi.org/pypi/rioxarray/json).'
+    source_url: https://pypi.org/pypi/rioxarray/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:scipy for tech:rioxarray: PyPI extra "interp" of rioxarray@0.25.2 optionally pulls in scipy (source: https://pypi.org/pypi/rioxarray/json).'
+    source_url: https://pypi.org/pypi/rioxarray/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

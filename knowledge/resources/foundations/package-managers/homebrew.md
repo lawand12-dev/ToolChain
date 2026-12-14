@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship alternative_to tech:nix for tech:homebrew: Better Stack comparison guide titled "Homebrew vs Nix: Which Package Manager Should You Use?" explicitly compares the two package managers (dependency handling, reproducibility)…'
+    source_url: https://betterstack.com/community/guides/tools/homebrew-vs-nix/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Homebrew is a rolling-release tool with no single latest_stable version to record."
 spec:
@@ -58,6 +64,11 @@ spec:
   lockfile_formats: ["Brewfile"]
   supported_specs: ["Homebrew formulae", "Homebrew casks"]
   native_targets: ["darwin-arm64", "darwin-x64", "linux-x64"]
+relationships:
+  - target_id: tech:nix
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-004"]
 ---
 
 # Homebrew

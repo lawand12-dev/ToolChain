@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:types-react
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:types-react-dom
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:testing-library-dom
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @testing-library/react version 16.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2freact", "source_tier": "tier2_registry_advisory", "version_scope": "16.3.3", "observed_at": "2026-12-12"}
@@ -54,6 +70,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:react for tech:testing-library-react: npm registry peerDependencies of @testing-library/react@16.3.3: react@^18.0.0 || ^19.0.0 (source: https://registry.npmjs.org/%40testing-library%2Freact).'
+    source_url: https://registry.npmjs.org/%40testing-library%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:testing-library-react: npm registry marks optional peerDependency @types/react@^18.0.0 || ^19.0.0 for @testing-library/react@16.3.3 (explicitly supported framework integration)…'
+    source_url: https://registry.npmjs.org/%40testing-library%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:types-react-dom for tech:testing-library-react: npm registry marks optional peerDependency @types/react-dom@^18.0.0 || ^19.0.0 for @testing-library/react@16.3.3 (explicitly supported framework…'
+    source_url: https://registry.npmjs.org/%40testing-library%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:testing-library-dom for tech:testing-library-react: npm registry peerDependencies of @testing-library/react@16.3.3: @testing-library/dom@^10.0.0 (source: https://registry.npmjs.org/%40testing-library%2Freact).'
+    source_url: https://registry.npmjs.org/%40testing-library%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

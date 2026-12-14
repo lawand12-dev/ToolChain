@@ -48,7 +48,11 @@ fit:
     - {statement: "You expect a modern GPU terminal or a graphical SFTP file manager; PuTTY is a terminal client, not a file-manager GUI.", evidence_ids: ["ev-001"]}
   tradeoffs:
     - {statement: "A small, mature, self-contained SSH client with key tools, traded against a dated Windows GUI and registry-based session storage.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:winscp
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -59,6 +63,12 @@ evidence:
   - {id: "ev-001", claim: "Official PuTTY site presents PuTTY as a free SSH and Telnet implementation for Windows and Unix, with an xterm terminal emulator, written and maintained primarily by Simon Tatham.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PuTTY licence page states the PuTTY executables and source code are distributed under the MIT licence, with the full MIT-style permission text reproduced there.", source_url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.85 confirmed via Official PuTTY latest-release page: 'latest released version of PuTTY. Currently this is 0.85, released on 2026-08-16' (confirmed by curl over http and Context scrape over https). (accessed 2026-12-12).", "source_url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html", "source_tier": "tier1_official_primary", "version_scope": "0.85", "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: relationship alternative_to tech:winscp for tech:putty: Programming Cube comparison "PuTTY vs WinSCP: What is the Difference": "PuTTY and WinSCP are both popular tools used by IT professionals and developers to remotely access and…'
+    source_url: https://www.programmingcube.com/putty-vs-winscp/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check the official PuTTY site for the current release before citing a version."
   - "No canonical GitHub repository is claimed here (repository null); official distribution is via the project site and its mirrors."

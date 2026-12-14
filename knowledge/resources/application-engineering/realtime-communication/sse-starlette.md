@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:anyio
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:granian
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sse-starlette version 3.7.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sse-starlette/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.1", "observed_at": "2026-12-12"}
@@ -55,6 +63,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:sse-starlette: PyPI requires_dist of sse-starlette@3.8.0: anyio>=4.7.0 (source: https://pypi.org/pypi/sse-starlette/json).'
+    source_url: https://pypi.org/pypi/sse-starlette/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:granian for tech:sse-starlette: PyPI extra "granian" of sse-starlette@3.8.0 optionally pulls in granian>=2.3.1 (source: https://pypi.org/pypi/sse-starlette/json).'
+    source_url: https://pypi.org/pypi/sse-starlette/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:nuxt
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:vue
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:angular
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:emberjs
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:backbone
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists localforage version 1.10.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/localforage", "source_tier": "tier2_registry_advisory", "version_scope": "1.10.0", "observed_at": "2026-12-12"}
@@ -55,6 +75,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:nuxt for tech:localforage: README states framework drivers exist, listing a NuxtJS module (nuxt-community/localforage-module). (source:…'
+    source_url: https://raw.githubusercontent.com/localForage/localForage/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:localforage: README states "We have drivers for the following frameworks" including Vue. (source: https://raw.githubusercontent.com/localForage/localForage/master/README.md).'
+    source_url: https://raw.githubusercontent.com/localForage/localForage/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:angular for tech:localforage: README states "We have drivers for the following frameworks" including AngularJS/Angular 4+. (source:…'
+    source_url: https://raw.githubusercontent.com/localForage/localForage/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship works_with tech:emberjs for tech:localforage: README states "We have drivers for the following frameworks" including Ember. (source: https://raw.githubusercontent.com/localForage/localForage/master/README.md).'
+    source_url: https://raw.githubusercontent.com/localForage/localForage/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship works_with tech:backbone for tech:localforage: README states "We have drivers for the following frameworks" including Backbone. (source: https://raw.githubusercontent.com/localForage/localForage/master/README.md).'
+    source_url: https://raw.githubusercontent.com/localForage/localForage/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

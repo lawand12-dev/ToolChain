@@ -37,7 +37,35 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:huggingface-hub
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:jax
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:mlx
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:numpy
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:paddlepaddle
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:tensorflow
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:pytorch
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists safetensors version 0.8.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/safetensors/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.0", "observed_at": "2026-12-12"}
@@ -55,6 +83,48 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:huggingface-hub for tech:safetensors: PyPI extra "convert" of safetensors@0.8.0 optionally pulls in huggingface-hub>=1.4 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:jax for tech:safetensors: PyPI extra "jax" of safetensors@0.8.0 optionally pulls in jax>=0.3.25 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:mlx for tech:safetensors: PyPI extra "mlx" of safetensors@0.8.0 optionally pulls in mlx>=0.0.9 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:numpy for tech:safetensors: PyPI extra "numpy" of safetensors@0.8.0 optionally pulls in numpy>=1.24.6 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship integrates_with tech:paddlepaddle for tech:safetensors: PyPI extra "paddlepaddle" of safetensors@0.8.0 optionally pulls in paddlepaddle>=2.4.1 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship integrates_with tech:tensorflow for tech:safetensors: PyPI extra "pinned-tf" of safetensors@0.8.0 optionally pulls in tensorflow==2.18.0 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship integrates_with tech:pytorch for tech:safetensors: PyPI extra "torch" of safetensors@0.8.0 optionally pulls in torch>=2.4 (source: https://pypi.org/pypi/safetensors/json).'
+    source_url: https://pypi.org/pypi/safetensors/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

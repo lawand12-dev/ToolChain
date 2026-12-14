@@ -49,7 +49,11 @@ fit:
     - {statement: "You need federated sign-in through an identity provider; that deployment model is OpenID Connect over OAuth 2.0, not controller-controlled DIDs.", evidence_ids: ["ev-001"]}
   tradeoffs:
     - {statement: "Identifier control without a central registry, traded against per-method interoperability work and privacy/correlation risks implementers must manage.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:verifiable-credentials
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -66,6 +70,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:did-specification: license.spdx (source: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with resource:verifiable-credentials for resource:did-specification: DID Core spec privacy considerations cite Verifiable Credentials [VC-DATA-MODEL] as the means to transmit personal data instead of putting it in…'
+    source_url: https://www.w3.org/TR/did/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

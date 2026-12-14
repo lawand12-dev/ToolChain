@@ -37,7 +37,47 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:transformers
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:tokenizers
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:huggingface-hub
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:pytorch
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:numpy
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:scipy
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-012"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-013"]
+  - target_id: tech:datasets
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-014"]
+  - target_id: tech:accelerate
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists sentence-transformers version 6.3.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sentence-transformers/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.0", "observed_at": "2026-12-12"}
@@ -55,6 +95,66 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: transformers<6.0.0,>=5.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: tokenizers>=0.19 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: huggingface-hub<3.0.0,>=1.3.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: torch>=2.2 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: numpy>=1.24.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: scikit-learn>=1.1.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: scipy>=1.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:sentence-transformers: PyPI requires_dist of sentence-transformers@6.3.0: tqdm>=4.0.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship integrates_with tech:datasets for tech:sentence-transformers: PyPI extra "train" of sentence-transformers@6.3.0 optionally pulls in datasets>=2.16.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship integrates_with tech:accelerate for tech:sentence-transformers: PyPI extra "train" of sentence-transformers@6.3.0 optionally pulls in accelerate>=1.3.0 (source: https://pypi.org/pypi/sentence-transformers/json).'
+    source_url: https://pypi.org/pypi/sentence-transformers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:dompurify
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:html2canvas
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists jspdf version 4.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jspdf", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.1", "observed_at": "2026-12-12"}
@@ -55,6 +63,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:dompurify for tech:jspdf: npm registry optionalDependencies of jspdf@4.2.1: dompurify@^3.3.1 (optional integration the package uses when present) (source: https://registry.npmjs.org/jspdf).'
+    source_url: https://registry.npmjs.org/jspdf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:html2canvas for tech:jspdf: npm registry optionalDependencies of jspdf@4.2.1: html2canvas@^1.0.0-rc.5 (optional integration the package uses when present) (source: https://registry.npmjs.org/jspdf).'
+    source_url: https://registry.npmjs.org/jspdf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

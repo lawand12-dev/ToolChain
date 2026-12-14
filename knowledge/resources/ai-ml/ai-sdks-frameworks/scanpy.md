@@ -37,7 +37,67 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:anndata
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:h5py
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:joblib
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:matplotlib
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:networkx
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:numba
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:numpy
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-012"]
+  - target_id: tech:packaging
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pandas
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-014"]
+  - target_id: tech:scikit-learn
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-015"]
+  - target_id: tech:scipy
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-016"]
+  - target_id: tech:statsmodels
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-017"]
+  - target_id: tech:tqdm
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-018"]
+  - target_id: tech:zarr
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-019"]
+  - target_id: tech:dask
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-020"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists scanpy version 1.13.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/scanpy/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.13.0", "observed_at": "2026-12-12"}
@@ -55,6 +115,96 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:anndata for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: anndata>=0.12.14 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: h5py>=3.12.1 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: joblib (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: matplotlib>=3.10 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: networkx>=3.4 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:numba for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: numba>=0.61.2 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: numpy>=2.2.5 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: packaging>=25 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: pandas>=2.3 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: scikit-learn>=1.6 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-016
+    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: scipy>=1.15 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-017
+    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: statsmodels>=0.14.5 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-018
+    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: tqdm (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-019
+    claim: 'Staging draft evidence: relationship requires tech:zarr for tech:scanpy: PyPI requires_dist of scanpy@1.13.1: zarr>=3.2 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-020
+    claim: 'Staging draft evidence: relationship integrates_with tech:dask for tech:scanpy: PyPI extra "dask" of scanpy@1.13.1 optionally pulls in dask[array]>=2024.10 (source: https://pypi.org/pypi/scanpy/json).'
+    source_url: https://pypi.org/pypi/scanpy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

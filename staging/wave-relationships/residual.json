@@ -1,0 +1,1098 @@
+[
+  {
+    "record_id": "resource:arc-agi",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:humaneval",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:javascript-info",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:mmlu",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:purl-specification",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "resource:webauthn-specification",
+    "reason": "Benchmark/spec/learning resource: fetched/searched official sources name no catalog record as an explicit integration or alternative (same-subcategory co-membership is not evidence)."
+  },
+  {
+    "record_id": "tech:aiofiles",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:antlr4-python3-runtime",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:async-timeout",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:await-to-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:backoff",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:basic-auth",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:big-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:billiard",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:botbuilder-core",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:bracex",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:brotli",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cachetools",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:chardet",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:citty",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cjs-module-lexer",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:class-transformer",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cli-spinners",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:clone-deep",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cloudpickle",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cobe",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:colorama",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:colorette",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:compare-versions",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:compressorjs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:consola",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:constructs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cropperjs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:crypto-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:culori",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:currency-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:cytoscape",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:debounce",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:deck-gl-core",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:decorator",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:dedent",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:deep-equal",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:defusedxml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:degit",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:deprecated",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:devalue",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:devtools-protocol",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:dexie",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:dill",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:distlib",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:distro",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:docopt",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:dprint",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:draco3d",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:durationpy",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ejs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:emittery",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:empathic",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:env-paths",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ete3",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:faker-js-faker",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:falcon3",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:fast-xml-parser",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:figures",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:file-saver",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:filelock",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:final-form",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:flatbuffers",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:formatjs-intl",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:formkit-auto-animate",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:fuse-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:get-port",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:giget",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:googlemaps-js-api-loader",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:h3-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:hast-util-to-html",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:he",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:howler",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:hpack",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:html2canvas",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:httptools",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:husky",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:hyperframe",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:idb",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:import-meta-resolve",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:interactjs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:internlm2",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:invoke",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:io-ts",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:is-installed-globally",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:isodate",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:itsdangerous",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:jmespath",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:js-cookie",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:js-joda-core",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:jsbarcode",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:json-schema",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:json-stringify-safe",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:jsonpath-ng",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:jsonpointer",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:kill-port",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:kleur",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:launchdarkly",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:less",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:libphonenumber-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:libsodium-wrappers",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:lightweight-charts",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:llvmlite",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:lottie-web",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:make-dir",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:markupsafe",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mathjax-full",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mediapipe-tasks-vision",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:memoize-one",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:memory-cache",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:meow",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:meshoptimizer",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:minisearch",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mistune",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mitt",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mixpanel-browser",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mjml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:mkdirp",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:more-itertools",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:msgpack",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:msgpackr",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:multiformats",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:nest-asyncio",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:nock",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:node-cache",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:node-cron",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:node-forge",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:nodeenv",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:nodemailer",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:npm-normalize-package-bin",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:numeral",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:oauth4webapi",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ofetch",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ol",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:olmo-2",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:openpyxl",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:orjson",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ormsgpack",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:p-map",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:p-retry",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:p-timeout",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pandocfilters",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:papaparse",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pathspec",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pdfmake",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:phi-4",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:phonenumbers",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:php",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:platformdirs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:poetry-core",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:polka",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:prismjs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:prosemirror-model",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:protobuf",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ptyprocess",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:py4j",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyasn1",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pycodestyle",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyfiglet",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pygame-ce",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyglet",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyopengl",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyperclip",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyproj",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyproject-hooks",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pysam",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:python-dateutil",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:python-json-logger",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:python-multipart",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pytokens",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pytz",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyyaml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:pyzmq",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:qr-code-styling",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:quantlib",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:regex",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:rfc3339-validator",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:rfdc",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ruamel-yaml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:runware",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sax",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:schema",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:scramp",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:set-cookie-parser",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:shellcheck",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:shiki",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sigma",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sinclair-typebox",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sinonjs-fake-timers",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:slate",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:smol-toml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:smollm3",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:solana-web3-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:solar-10-7b",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:solidity",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:sortedcontainers",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:soupsieve",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:spdx-license-ids",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sqlparse",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:srvx",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:stripe-stripe-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:structlog",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:superstruct",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:sympy",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:syncpack",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tapable",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tenacity",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:termcolor",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:text-table",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:text-unidecode",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:threadpoolctl",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tinycss2",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:toml",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tomli",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tomli-w",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tomlkit",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:toolz",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:traitlets",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:truststore",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:turndown",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tweenjs-tween-js",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tweetnacl",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:typedload",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:typeguard",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:tzlocal",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ujson",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:ulid",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:uncalled-for",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:unified",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:uritemplate",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:uvloop",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:valgrind",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:validate-npm-package-name",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:validator",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:validators",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:vega",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:w3lib",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:wcwidth",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:websocket-client",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:websockets",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:wireshark",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:xlrd",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:xlsx",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:xlsxwriter",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:xmltodict",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:xxhash",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:yazi",
+    "reason": "No npm/PyPI package manifest to mine for dependencies, and official docs/README name no explicit integration with a catalog record."
+  },
+  {
+    "record_id": "tech:yi-1-5",
+    "reason": "Open-weight model: no fetched provider/platform docs explicitly name a catalog integration for this model; not asserted on co-membership alone."
+  },
+  {
+    "record_id": "tech:yjs",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:yoctocolors",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  },
+  {
+    "record_id": "tech:zstandard",
+    "reason": "Standalone package: registry dependencies/peers map to no catalog record, and fetched README/description name no explicit plugin/adapter/framework integration with a catalog record. Leaf utility with no evidence-backed edge."
+  }
+]

@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:vue
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:angular
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:emberjs
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists flatpickr version 4.6.13 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/flatpickr", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.13", "observed_at": "2026-12-12"}
@@ -49,6 +61,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:flatpickr: README states "Libraries available for React, Angular, Vue, Ember, and more". (source: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md).'
+    source_url: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:angular for tech:flatpickr: README states "Libraries available for React, Angular, Vue, Ember, and more". (source: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md).'
+    source_url: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:emberjs for tech:flatpickr: README states "Libraries available for React, Angular, Vue, Ember, and more". (source: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md).'
+    source_url: https://raw.githubusercontent.com/chmln/flatpickr/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

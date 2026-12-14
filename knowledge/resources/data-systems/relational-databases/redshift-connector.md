@@ -37,7 +37,51 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:scramp
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:pytz
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:beautifulsoup4
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:boto3
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:requests
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:lxml
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:packaging
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:setuptools
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-012"]
+  - target_id: tech:numpy
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-013"]
+  - target_id: tech:pandas
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-014"]
+  - target_id: tech:redshift
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists redshift-connector version 2.2.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/redshift-connector/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
@@ -49,6 +93,72 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:scramp for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: scramp<1.5.0,>=1.2.0 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: pytz>=2020.1 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: beautifulsoup4<5.0.0,>=4.13.5 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: boto3<2.0.0,>=1.42.22 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship requires tech:requests for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: requests<3.0.0,>=2.23.0 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: lxml<7.0.0,>=6.1.0 (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: packaging (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:redshift-connector: PyPI requires_dist of redshift-connector@2.2.0: setuptools (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship integrates_with tech:numpy for tech:redshift-connector: PyPI extra "full" of redshift-connector@2.2.0 optionally pulls in numpy (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-014
+    claim: 'Staging draft evidence: relationship integrates_with tech:pandas for tech:redshift-connector: PyPI extra "full" of redshift-connector@2.2.0 optionally pulls in pandas (source: https://pypi.org/pypi/redshift-connector/json).'
+    source_url: https://pypi.org/pypi/redshift-connector/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-015
+    claim: 'Staging draft evidence: relationship integrates_with tech:redshift for tech:redshift-connector: README presents the driver as a Python connector for Amazon Redshift. (source:…'
+    source_url: https://raw.githubusercontent.com/aws/amazon-redshift-python-driver/master/README.rst
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

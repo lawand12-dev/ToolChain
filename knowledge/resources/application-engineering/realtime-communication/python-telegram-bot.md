@@ -37,7 +37,27 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:httpcore
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:httpx
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:cachetools
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:cryptography
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:tornado
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists python-telegram-bot version 22.8 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-telegram-bot/json", "source_tier": "tier2_registry_advisory", "version_scope": "22.8", "observed_at": "2026-12-12"}
@@ -55,6 +75,36 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:httpcore for tech:python-telegram-bot: PyPI requires_dist of python-telegram-bot@22.8: httpcore>=1.0.9 (source: https://pypi.org/pypi/python-telegram-bot/json).'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:python-telegram-bot: PyPI requires_dist of python-telegram-bot@22.8: httpx<0.29,>=0.27 (source: https://pypi.org/pypi/python-telegram-bot/json).'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:cachetools for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in cachetools<8.0.0,>=7.0.0 (source: https://pypi.org/pypi/python-telegram-bot/json).'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:cryptography for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in cryptography!=3.4,!=3.4.1,!=3.4.2,!=3.4.3,>=39.0.1 (source:…'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship integrates_with tech:tornado for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in tornado~=6.5 (source: https://pypi.org/pypi/python-telegram-bot/json).'
+    source_url: https://pypi.org/pypi/python-telegram-bot/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

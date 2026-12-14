@@ -48,7 +48,11 @@ fit:
     - {statement: "You are on Linux or macOS, or need a headless server-side transfer tool; WinSCP is a Windows GUI application.", evidence_ids: ["ev-001"]}
   tradeoffs:
     - {statement: "A polished two-panel GUI file manager with editor and sync built in, traded against Windows-only availability and GUI-first automation.", evidence_ids: ["ev-001", "ev-003"]}
-relationships: []
+relationships:
+  - target_id: tech:putty
+    relation: alternative_to
+    status: verified
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,6 +64,12 @@ evidence:
   - {id: "ev-002", claim: "Official WinSCP licence page states WinSCP is free software under GPL version 3 or any later version, while the WinSCP .NET assembly uses the MPL separately.", source_url: "https://winscp.net/eng/docs/license", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Official WinSCP download and install pages describe the installer download, a Microsoft Store listing, and cooperation with PuTTY, PuTTYgen, and Pageant.", source_url: "https://winscp.net/eng/download.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 6.7.2 confirmed via Official WinSCP download page: 'WinSCP 6.7 Download' with 'Download WinSCP 6.7.2' as the current download. (accessed 2026-12-12).", "source_url": "https://winscp.net/eng/download.php", "source_tier": "tier1_official_primary", "version_scope": "6.7.2", "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship alternative_to tech:putty for tech:winscp: Programming Cube comparison "PuTTY vs WinSCP: What is the Difference": "PuTTY and WinSCP are both popular tools used by IT professionals and developers to remotely access and…'
+    source_url: https://www.programmingcube.com/putty-vs-winscp/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest-stable pin intentionally left null in this record; re-check winscp.net downloads for the current release before citing a version."
   - "No canonical repository URL is claimed here (repository null); use the official winscp.net site as the distribution source."

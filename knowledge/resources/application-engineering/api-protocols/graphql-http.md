@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:express
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:fastify
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:koa
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:netlify
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists graphql-http version 1.23.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/graphql-http", "source_tier": "tier2_registry_advisory", "version_scope": "1.23.1", "observed_at": "2026-12-12"}
@@ -55,6 +71,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:express for tech:graphql-http: README has a dedicated integration example section "With express". (source: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md).'
+    source_url: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:fastify for tech:graphql-http: README has a dedicated integration example section "With fastify". (source: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md).'
+    source_url: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:koa for tech:graphql-http: README has a dedicated integration example section "With Koa". (source: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md).'
+    source_url: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:netlify for tech:graphql-http: README has a dedicated integration example section "With Netlify Functions". (source: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md).'
+    source_url: https://raw.githubusercontent.com/graphql/graphql-http/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

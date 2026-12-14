@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:typescript
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists i18next version 27.2.12 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/i18next", "source_tier": "tier2_registry_advisory", "version_scope": "27.2.12", "observed_at": "2026-12-12"}
@@ -55,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:typescript for tech:i18next: npm registry marks optional peerDependency typescript@^5 || ^6 || ^7 for i18next@27.2.12 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/i18next
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

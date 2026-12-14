@@ -37,7 +37,39 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:azure
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:aws
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:gcp
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:azure-core
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:requests
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:lz4
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:boto3
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-012"]
+  - target_id: tech:paramiko
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists smart-open version 10.0.4 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/smart-open/json", "source_tier": "tier2_registry_advisory", "version_scope": "10.0.4", "observed_at": "2026-12-12"}
@@ -55,6 +87,54 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:azure for tech:smart-open: README states smart_open streams files "from/to storages such as S3, GCS, Azure Blob Storage, HDFS..." and lists Azure Blob Storage support. (source:…'
+    source_url: https://raw.githubusercontent.com/piskvorky/smart_open/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:aws for tech:smart-open: README lists supported URI schemes including "AWS S3 (and any S3-Compatible)". (source: https://raw.githubusercontent.com/piskvorky/smart_open/master/README.md).'
+    source_url: https://raw.githubusercontent.com/piskvorky/smart_open/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:gcp for tech:smart-open: README lists supported URI schemes including "Google Cloud Storage". (source: https://raw.githubusercontent.com/piskvorky/smart_open/master/README.md).'
+    source_url: https://raw.githubusercontent.com/piskvorky/smart_open/master/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:azure-core for tech:smart-open: PyPI extra "azure" of smart-open@10.0.4 optionally pulls in azure-core (source: https://pypi.org/pypi/smart-open/json).'
+    source_url: https://pypi.org/pypi/smart-open/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship integrates_with tech:requests for tech:smart-open: PyPI extra "http" of smart-open@10.0.4 optionally pulls in requests (source: https://pypi.org/pypi/smart-open/json).'
+    source_url: https://pypi.org/pypi/smart-open/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship integrates_with tech:lz4 for tech:smart-open: PyPI extra "lz4" of smart-open@10.0.4 optionally pulls in lz4 (source: https://pypi.org/pypi/smart-open/json).'
+    source_url: https://pypi.org/pypi/smart-open/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship integrates_with tech:boto3 for tech:smart-open: PyPI extra "s3" of smart-open@10.0.4 optionally pulls in boto3>=1.9.17 (source: https://pypi.org/pypi/smart-open/json).'
+    source_url: https://pypi.org/pypi/smart-open/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-013
+    claim: 'Staging draft evidence: relationship integrates_with tech:paramiko for tech:smart-open: PyPI extra "ssh" of smart-open@10.0.4 optionally pulls in paramiko>=3.2 (source: https://pypi.org/pypi/smart-open/json).'
+    source_url: https://pypi.org/pypi/smart-open/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,7 +37,23 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:protobuf
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:boto3
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:grpc
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:pydantic
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists temporalio version 1.38.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/temporalio/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.38.0", "observed_at": "2026-12-12"}
@@ -54,6 +70,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:temporalio: PyPI requires_dist of temporalio@1.38.0: protobuf<8.0.0,>=4.21.12 (source: https://pypi.org/pypi/temporalio/json).'
+    source_url: https://pypi.org/pypi/temporalio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:boto3 for tech:temporalio: PyPI extra "boto3" of temporalio@1.38.0 optionally pulls in boto3<2,>=1.26.0 (source: https://pypi.org/pypi/temporalio/json).'
+    source_url: https://pypi.org/pypi/temporalio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:grpc for tech:temporalio: PyPI extra "grpc" of temporalio@1.38.0 optionally pulls in grpcio<2,>=1.49.1 (source: https://pypi.org/pypi/temporalio/json).'
+    source_url: https://pypi.org/pypi/temporalio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:pydantic for tech:temporalio: PyPI extra "pydantic" of temporalio@1.38.0 optionally pulls in pydantic<3,>=2.0.0 (source: https://pypi.org/pypi/temporalio/json).'
+    source_url: https://pypi.org/pypi/temporalio/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -50,6 +50,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:phoenix for tech:elixir: Elixir homepage section "Use Elixir for Web development": "The Phoenix web framework delivers rapid development, LiveView adds real-time features..." (source:…'
+    source_url: https://elixir-lang.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Elixir minor release was not recorded; check elixir-lang.org changelog before pinning a version."
 spec:
@@ -61,6 +67,11 @@ spec:
   package_ecosystems: ["Hex"]
   interop_targets: ["Erlang libraries", "NIFs (native implemented functions)"]
   edition_or_spec: null
+relationships:
+  - target_id: tech:phoenix
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 ---
 
 # Elixir

@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:angular
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:react
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:vue
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @fullcalendar/core version 7.1.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@fullcalendar%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.5", "observed_at": "2026-12-12"}
@@ -55,6 +67,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:angular for tech:fullcalendar-core: README lists framework connectors including Angular (fullcalendar.io/docs/angular). (source:…'
+    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship works_with tech:react for tech:fullcalendar-core: README lists framework connectors including React (fullcalendar.io/docs/react). (source: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md).'
+    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:fullcalendar-core: README lists framework connectors including Vue. (source: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md).'
+    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -45,7 +45,11 @@ fit:
     - {statement: "Your deployment target is not Linux or your team cannot build/operate a C daemon.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Janus is flexible and battle-tested in gateways, but operating plugins, transports, and C builds is infrastructure work.", evidence_ids: ["ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:webrtc
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-003"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -55,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Janus Gateway is distributed under the GNU General Public License v2 or later in the meetecho/janus-gateway repository on GitHub.", source_url: "https://github.com/meetecho/janus-gateway/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Janus documentation describes the general-purpose WebRTC server, session plugins, transports, and configuration.", source_url: "https://janus.conf.meetecho.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship works_with tech:webrtc for tech:janus: Janus docs title/intro: "Janus - General purpose WebRTC server"; "implementing the means to set up a WebRTC media communication with a browser". (source:…'
+    source_url: https://janus.conf.meetecho.com/docs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Janus releases."
   - "Distribution package availability per Linux distribution was not pinned in this revision."

@@ -45,7 +45,11 @@ fit:
     - {statement: "You implement a public OAuth client: use the authorization-code-plus-PKCE profile from later RFCs, not bare RFC 6749 flows.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Universal delegated-authorization vocabulary and flows, traded against deliberately generic text that profiles must pin down.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:openid-connect-specification
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-003"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -53,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The IETF datatracker publishes RFC 6749 as the OAuth 2.0 Authorization Framework specification.", source_url: "https://datatracker.ietf.org/doc/html/rfc6749", source_tier: "tier1_official_primary", version_scope: "RFC 6749", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The RFC Editor text of RFC 6749 defines roles, authorization grants, access tokens, refresh tokens, and endpoints.", source_url: "https://www.rfc-editor.org/rfc/rfc6749.txt", source_tier: "tier1_official_primary", version_scope: "RFC 6749", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: relationship works_with resource:openid-connect-specification for resource:oauth-2-specification: OpenID Connect Core 1.0 Abstract: "OpenID Connect 1.0 is a simple identity layer on top of the OAuth 2.0 protocol" / "authentication…'
+    source_url: https://openid.net/specs/openid-connect-core-1_0.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "No single SPDX licence expression was verified for this RFC document for this record on 2026-12-11; follow IETF document rights terms for reproduction."
   - "Errata and successor profiles (for example PKCE and security best practices) modify deployments; cite the profile RFCs you implement alongside RFC 6749."

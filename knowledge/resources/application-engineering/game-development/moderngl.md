@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:numpy
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists moderngl version 5.13.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.13.0", "observed_at": "2026-12-12"}
@@ -55,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship works_with tech:numpy for tech:moderngl: README has a section "Easy to use with NumPy" showing moderngl buffers from NumPy arrays. (source: https://raw.githubusercontent.com/moderngl/moderngl/main/README.md).'
+    source_url: https://raw.githubusercontent.com/moderngl/moderngl/main/README.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

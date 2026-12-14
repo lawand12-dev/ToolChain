@@ -49,7 +49,11 @@ fit:
     - {statement: "You need federated user sign-in; OpenID Connect handles authentication, while VCs express verifiable claims exchanged in an issuer-holder-verifier model.", evidence_ids: ["ev-001"]}
   tradeoffs:
     - {statement: "Interoperable, privacy-aware credential exchange without a central identity provider, traded against securing-mechanism and business-rule complexity.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: resource:did-specification
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -66,6 +70,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:verifiable-credentials: license.spdx (source: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md).'
     source_url: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with resource:did-specification for resource:verifiable-credentials: VC Data Model spec: "many verifiable credentials will use DIDs, and software libraries implementing this specification will need to resolve DIDs"…'
+    source_url: https://w3c.github.io/vc-data-model/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:final-form
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:react
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-final-form version 7.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-final-form", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.1", "observed_at": "2026-12-12"}
@@ -55,6 +63,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:final-form for tech:react-final-form: npm registry peerDependencies of react-final-form@7.0.1: final-form@^5.0.0 (source: https://registry.npmjs.org/react-final-form).'
+    source_url: https://registry.npmjs.org/react-final-form
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-final-form: npm registry peerDependencies of react-final-form@7.0.1: react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 (source: https://registry.npmjs.org/react-final-form).'
+    source_url: https://registry.npmjs.org/react-final-form
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

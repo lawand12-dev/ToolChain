@@ -37,7 +37,15 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
+  - target_id: tech:types-react
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-easy-crop version 6.2.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-easy-crop", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.5", "observed_at": "2026-12-12"}
@@ -49,6 +57,18 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-easy-crop: npm registry peerDependencies of react-easy-crop@6.2.5: react@>=16.4.0 (source: https://registry.npmjs.org/react-easy-crop).'
+    source_url: https://registry.npmjs.org/react-easy-crop
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:react-easy-crop: npm registry marks optional peerDependency @types/react@* for react-easy-crop@6.2.5 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/react-easy-crop
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

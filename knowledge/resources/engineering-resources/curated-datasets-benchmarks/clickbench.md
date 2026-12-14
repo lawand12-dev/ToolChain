@@ -49,7 +49,11 @@ fit:
     - {statement: "You need vendor-neutral procurement numbers without reading each system's run configuration carefully.", evidence_ids: ["ev-002"]}
   tradeoffs:
     - {statement: "Reproducible cross-engine analytical timings from one query set, traded against configuration sensitivity and dataset-representativeness limits.", evidence_ids: ["ev-001", "ev-002"]}
-relationships: []
+relationships:
+  - target_id: tech:clickhouse
+    relation: works_with
+    status: verified
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "static_reference"
   permissions_required: ["filesystem_write", "database_load"]
@@ -61,6 +65,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:clickbench: license.spdx (source: https://raw.githubusercontent.com/ClickHouse/ClickBench/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/ClickHouse/ClickBench/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship works_with tech:clickhouse for resource:clickbench: README presents ClickBench as the analytical-database benchmark built by ClickHouse (run against ClickHouse and other analytical DBs). (source:…'
+    source_url: https://raw.githubusercontent.com/ClickHouse/ClickBench/main/README.md
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

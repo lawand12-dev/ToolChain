@@ -37,7 +37,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:redux
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists redux-thunk version 3.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/redux-thunk", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.0", "observed_at": "2026-12-12"}
@@ -49,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: relationship requires tech:redux for tech:redux-thunk: npm registry peerDependencies of redux-thunk@3.1.0: redux@^5.0.0 (source: https://registry.npmjs.org/redux-thunk).'
+    source_url: https://registry.npmjs.org/redux-thunk
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

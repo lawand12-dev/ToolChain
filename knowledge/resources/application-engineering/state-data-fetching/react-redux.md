@@ -37,7 +37,19 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:react
+    relation: requires
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:redux
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:types-react
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists react-redux version 9.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-redux", "source_tier": "tier2_registry_advisory", "version_scope": "9.3.1", "observed_at": "2026-12-12"}
@@ -55,6 +67,24 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-redux: npm registry peerDependencies of react-redux@9.3.1: react@^18.0 || ^19 (source: https://registry.npmjs.org/react-redux).'
+    source_url: https://registry.npmjs.org/react-redux
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:redux for tech:react-redux: npm registry marks optional peerDependency redux@^5.0.0 for react-redux@9.3.1 (explicitly supported framework integration) (source: https://registry.npmjs.org/react-redux).'
+    source_url: https://registry.npmjs.org/react-redux
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:react-redux: npm registry marks optional peerDependency @types/react@^18.2.25 || ^19 for react-redux@9.3.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/react-redux
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

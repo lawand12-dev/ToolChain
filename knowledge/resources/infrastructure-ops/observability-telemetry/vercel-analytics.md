@@ -37,7 +37,35 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:vue
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-006"]
+  - target_id: tech:nextjs
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-007"]
+  - target_id: tech:nuxt
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
+  - target_id: tech:react
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-009"]
+  - target_id: tech:svelte
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-010"]
+  - target_id: tech:sveltekit
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-011"]
+  - target_id: tech:remix
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "npm registry lists @vercel/analytics version 2.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@vercel%2fanalytics", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.1", "observed_at": "2026-12-12"}
@@ -55,6 +83,48 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: relationship integrates_with tech:vue for tech:vercel-analytics: npm registry marks optional peerDependency vue@^3 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: relationship integrates_with tech:nextjs for tech:vercel-analytics: npm registry marks optional peerDependency next@>= 13 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:nuxt for tech:vercel-analytics: npm registry marks optional peerDependency nuxt@>= 3 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: relationship integrates_with tech:react for tech:vercel-analytics: npm registry marks optional peerDependency react@^18 || ^19 || ^19.0.0-rc for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: relationship integrates_with tech:svelte for tech:vercel-analytics: npm registry marks optional peerDependency svelte@>= 4 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: relationship integrates_with tech:sveltekit for tech:vercel-analytics: npm registry marks optional peerDependency @sveltejs/kit@^1 || ^2 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: relationship integrates_with tech:remix for tech:vercel-analytics: npm registry marks optional peerDependency @remix-run/react@^2 for @vercel/analytics@2.0.1 (explicitly supported framework integration) (source:…'
+    source_url: https://registry.npmjs.org/%40vercel%2Fanalytics
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

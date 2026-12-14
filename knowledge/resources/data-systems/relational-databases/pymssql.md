@@ -43,7 +43,11 @@ fit:
   tradeoffs:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
-relationships: []
+relationships:
+  - target_id: tech:mssql
+    relation: integrates_with
+    status: verified
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {"id": "ev-001", "claim": "PyPI registry lists pymssql version 2.4.7 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pymssql/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.7", "observed_at": "2026-12-12"}
@@ -63,6 +67,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: relationship integrates_with tech:mssql for tech:pymssql: README title: "pymssql - DB-API interface to Microsoft SQL Server". (source: https://raw.githubusercontent.com/pymssql/pymssql/HEAD/README.rst).'
+    source_url: https://raw.githubusercontent.com/pymssql/pymssql/HEAD/README.rst
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
