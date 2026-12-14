@@ -53,6 +53,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2021-01-21'
+      snapshot_path: "knowledge/versions/tech-apache-superset/1.md"
+      migration_url: "https://pypi.org/pypi/apache-superset/json"
     - major: '2'
       status: unknown
       released_at: '2022-07-14'

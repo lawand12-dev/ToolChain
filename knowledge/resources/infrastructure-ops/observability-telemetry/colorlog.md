@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.12.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-05"},{"major":"1","status":"eol","released_at":"2012-10-11"},{"major":"2","status":"eol","released_at":"2013-09-06"},{"major":"3","status":"eol","released_at":"2017-07-25"},{"major":"4","status":"unknown","released_at":"2018-12-14"},{"major":"5","status":"unknown","released_at":"2021-04-13"},{"major":"6","status":"current","released_at":"2021-08-23"}]}
+versions: {"scheme":"semver","latest_stable":"6.12.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-05"},{"major":"1","status":"eol","released_at":"2012-10-11","snapshot_path":"knowledge/versions/tech-colorlog/1.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"2","status":"eol","released_at":"2013-09-06","snapshot_path":"knowledge/versions/tech-colorlog/2.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"3","status":"eol","released_at":"2017-07-25","snapshot_path":"knowledge/versions/tech-colorlog/3.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"4","status":"unknown","released_at":"2018-12-14"},{"major":"5","status":"unknown","released_at":"2021-04-13"},{"major":"6","status":"current","released_at":"2021-08-23"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Add colours to the output of Python's logging module."

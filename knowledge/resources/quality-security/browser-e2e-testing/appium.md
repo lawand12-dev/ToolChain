@@ -53,6 +53,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2014-05-03'
+      snapshot_path: "knowledge/versions/tech-appium/1.md"
+      migration_url: "https://registry.npmjs.org/appium"
     - major: '2'
       status: unknown
       released_at: '2023-07-05'

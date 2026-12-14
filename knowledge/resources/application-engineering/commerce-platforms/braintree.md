@@ -31,7 +31,7 @@ platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server SDK for the Braintree gateway (a PayPal service); hosted processing terms govern transactions."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.41.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-05-01"},{"major":"1","status":"eol","released_at":"2012-02-10"},{"major":"2","status":"unknown","released_at":"2017-02-09"},{"major":"3","status":"current","released_at":"2020-09-15"}]}
+versions: {"scheme":"semver","latest_stable":"3.41.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-05-01"},{"major":"1","status":"eol","released_at":"2012-02-10","snapshot_path":"knowledge/versions/tech-braintree/1.md","migration_url":"https://registry.npmjs.org/braintree"},{"major":"2","status":"unknown","released_at":"2017-02-09"},{"major":"3","status":"current","released_at":"2020-09-15"}]}
 fit:
   use_when:
     - {statement: "Checkouts that want Drop-in/Hosted Fields plus PayPal, Venmo, and Apple Pay acceptance behind one gateway tokenization flow.", evidence_ids: ["ev-002"]}

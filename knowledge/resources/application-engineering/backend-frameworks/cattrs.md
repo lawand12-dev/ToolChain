@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"26.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-11"},{"major":"1","status":"eol","released_at":"2020-01-03"},{"major":"22","status":"eol","released_at":"2022-04-03"},{"major":"23","status":"eol","released_at":"2023-05-30"},{"major":"24","status":"unknown","released_at":"2024-08-28"},{"major":"25","status":"unknown","released_at":"2025-05-31"},{"major":"26","status":"current","released_at":"2026-02-18"}]}
+versions: {"scheme":"semver","latest_stable":"26.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-11"},{"major":"1","status":"eol","released_at":"2020-01-03","snapshot_path":"knowledge/versions/tech-cattrs/1.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"22","status":"eol","released_at":"2022-04-03","snapshot_path":"knowledge/versions/tech-cattrs/22.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"23","status":"eol","released_at":"2023-05-30","snapshot_path":"knowledge/versions/tech-cattrs/23.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"24","status":"unknown","released_at":"2024-08-28"},{"major":"25","status":"unknown","released_at":"2025-05-31"},{"major":"26","status":"current","released_at":"2026-02-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Composable complex class support for attrs and dataclasses."

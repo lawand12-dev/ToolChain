@@ -50,12 +50,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2010-02-10'
+      snapshot_path: "knowledge/versions/tech-celery/1.md"
+      migration_url: "https://pypi.org/pypi/celery/json"
     - major: '2'
       status: eol
       released_at: '2010-07-02'
+      snapshot_path: "knowledge/versions/tech-celery/2.md"
+      migration_url: "https://pypi.org/pypi/celery/json"
     - major: '3'
       status: eol
       released_at: '2012-07-07'
+      snapshot_path: "knowledge/versions/tech-celery/3.md"
+      migration_url: "https://pypi.org/pypi/celery/json"
     - major: '4'
       status: unknown
       released_at: '2016-11-04'

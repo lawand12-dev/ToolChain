@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-22"},{"major":"1","status":"eol","released_at":"2015-10-25"},{"major":"2","status":"eol","released_at":"2018-09-18"},{"major":"3","status":"unknown","released_at":"2022-07-20"},{"major":"4","status":"unknown","released_at":"2023-06-29"},{"major":"5","status":"current","released_at":"2023-09-12"}]}
+versions: {"scheme":"semver","latest_stable":"5.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-22"},{"major":"1","status":"eol","released_at":"2015-10-25","snapshot_path":"knowledge/versions/tech-centrifuge/1.md","migration_url":"https://registry.npmjs.org/centrifuge"},{"major":"2","status":"eol","released_at":"2018-09-18","snapshot_path":"knowledge/versions/tech-centrifuge/2.md","migration_url":"https://registry.npmjs.org/centrifuge"},{"major":"3","status":"unknown","released_at":"2022-07-20"},{"major":"4","status":"unknown","released_at":"2023-06-29"},{"major":"5","status":"current","released_at":"2023-09-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JavaScript client SDK for bidirectional communication with Centrifugo and Centrifuge-based server from browser, NodeJS and React Native."

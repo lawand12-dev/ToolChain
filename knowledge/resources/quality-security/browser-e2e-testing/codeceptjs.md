@@ -52,9 +52,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-07-24'
+      snapshot_path: "knowledge/versions/tech-codeceptjs/1.md"
+      migration_url: "https://registry.npmjs.org/codeceptjs"
     - major: '2'
       status: eol
       released_at: '2018-12-26'
+      snapshot_path: "knowledge/versions/tech-codeceptjs/2.md"
+      migration_url: "https://registry.npmjs.org/codeceptjs"
     - major: '3'
       status: unknown
       released_at: '2020-09-30'

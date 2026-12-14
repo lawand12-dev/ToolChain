@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-08"},{"major":"2","status":"eol","released_at":"2016-06-10"},{"major":"3","status":"eol","released_at":"2016-07-03"},{"major":"4","status":"eol","released_at":"2017-04-24"},{"major":"5","status":"unknown","released_at":"2020-01-20"},{"major":"6","status":"current","released_at":"2026-04-28"}]}
+versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-08"},{"major":"2","status":"eol","released_at":"2016-06-10","snapshot_path":"knowledge/versions/tech-cbor2/2.md","migration_url":"https://pypi.org/pypi/cbor2/json"},{"major":"3","status":"eol","released_at":"2016-07-03","snapshot_path":"knowledge/versions/tech-cbor2/3.md","migration_url":"https://pypi.org/pypi/cbor2/json"},{"major":"4","status":"eol","released_at":"2017-04-24","snapshot_path":"knowledge/versions/tech-cbor2/4.md","migration_url":"https://pypi.org/pypi/cbor2/json"},{"major":"5","status":"unknown","released_at":"2020-01-20"},{"major":"6","status":"current","released_at":"2026-04-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: CBOR (de)serializer with extensive tag support."

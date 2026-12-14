@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-09-16'
+      snapshot_path: "knowledge/versions/tech-aiohttp/1.md"
+      migration_url: "https://pypi.org/pypi/aiohttp/json"
     - major: '2'
       status: unknown
       released_at: '2017-03-20'

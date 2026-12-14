@@ -55,6 +55,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2020-10-28'
+      snapshot_path: "knowledge/versions/tech-apisix/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-apisix/releases/2.15"
       eol_at: '2023-03-03'
     - major: '3'
       status: current

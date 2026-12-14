@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-01-27"},{"major":"1","status":"eol","released_at":"2014-08-14"},{"major":"2","status":"eol","released_at":"2015-10-08"},{"major":"3","status":"eol","released_at":"2021-03-07"},{"major":"4","status":"current","released_at":"2023-08-31"}]}
+versions: {"scheme":"semver","latest_stable":"4.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-01-27"},{"major":"1","status":"eol","released_at":"2014-08-14","snapshot_path":"knowledge/versions/tech-bundle-name/1.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"2","status":"eol","released_at":"2015-10-08","snapshot_path":"knowledge/versions/tech-bundle-name/2.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"3","status":"eol","released_at":"2021-03-07","snapshot_path":"knowledge/versions/tech-bundle-name/3.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"4","status":"current","released_at":"2023-08-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Get bundle name from a bundle identifier (macOS): com.apple.Safari → Safari."

@@ -48,9 +48,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-10-27'
+      snapshot_path: "knowledge/versions/tech-bullmq/1.md"
+      migration_url: "https://registry.npmjs.org/bullmq"
     - major: '2'
       status: eol
       released_at: '2022-09-21'
+      snapshot_path: "knowledge/versions/tech-bullmq/2.md"
+      migration_url: "https://registry.npmjs.org/bullmq"
     - major: '3'
       status: unknown
       released_at: '2022-10-25'

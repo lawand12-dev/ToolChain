@@ -53,6 +53,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2016-07-11'
+      snapshot_path: "knowledge/versions/tech-axe-core/2.md"
+      migration_url: "https://registry.npmjs.org/axe-core"
     - major: '3'
       status: unknown
       released_at: '2018-03-19'

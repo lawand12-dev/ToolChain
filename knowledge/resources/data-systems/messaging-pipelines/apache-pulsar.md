@@ -50,14 +50,20 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-10-26'
+      snapshot_path: "knowledge/versions/tech-apache-pulsar/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
       eol_at: '2024-01-11'
     - major: '3'
       status: eol
       released_at: '2023-05-03'
+      snapshot_path: "knowledge/versions/tech-apache-pulsar/3.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
       eol_at: '2024-12-05'
     - major: '4'
       status: eol
       released_at: '2024-10-21'
+      snapshot_path: "knowledge/versions/tech-apache-pulsar/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-pulsar/releases/2.11"
       eol_at: '2026-09-24'
     - major: '5'
       status: current

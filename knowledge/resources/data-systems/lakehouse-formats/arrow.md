@@ -50,42 +50,68 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-07-24'
+      snapshot_path: "knowledge/versions/tech-arrow/1.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '2'
       status: eol
       released_at: '2020-10-19'
+      snapshot_path: "knowledge/versions/tech-arrow/2.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '3'
       status: eol
       released_at: '2021-01-26'
+      snapshot_path: "knowledge/versions/tech-arrow/3.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '4'
       status: eol
       released_at: '2021-04-26'
+      snapshot_path: "knowledge/versions/tech-arrow/4.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '5'
       status: eol
       released_at: '2021-07-28'
+      snapshot_path: "knowledge/versions/tech-arrow/5.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '6'
       status: eol
       released_at: '2021-10-26'
+      snapshot_path: "knowledge/versions/tech-arrow/6.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '7'
       status: eol
       released_at: '2022-02-03'
+      snapshot_path: "knowledge/versions/tech-arrow/7.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '8'
       status: eol
       released_at: '2022-05-06'
+      snapshot_path: "knowledge/versions/tech-arrow/8.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '9'
       status: eol
       released_at: '2022-08-03'
+      snapshot_path: "knowledge/versions/tech-arrow/9.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '10'
       status: eol
       released_at: '2022-10-27'
+      snapshot_path: "knowledge/versions/tech-arrow/10.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '11'
       status: eol
       released_at: '2023-01-27'
+      snapshot_path: "knowledge/versions/tech-arrow/11.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '12'
       status: eol
       released_at: '2023-05-02'
+      snapshot_path: "knowledge/versions/tech-arrow/12.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '13'
       status: eol
       released_at: '2023-08-23'
+      snapshot_path: "knowledge/versions/tech-arrow/13.md"
+      migration_url: "https://pypi.org/pypi/pyarrow/json"
     - major: '14'
       status: unknown
       released_at: '2023-11-01'

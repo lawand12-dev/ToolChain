@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Canvas-based charts; official docs state MIT licence and first-class TypeScript typings with framework wrappers."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.6.3","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-01-07"},{"major":"2","status":"eol","released_at":"2016-04-09"},{"major":"3","status":"unknown","released_at":"2021-04-02"},{"major":"4","status":"current","released_at":"2022-11-14"}]}
+versions: {"scheme":"semver","latest_stable":"4.6.3","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-01-07"},{"major":"2","status":"eol","released_at":"2016-04-09","snapshot_path":"knowledge/versions/tech-chart-js/2.md","migration_url":"https://registry.npmjs.org/chart.js"},{"major":"3","status":"unknown","released_at":"2021-04-02"},{"major":"4","status":"current","released_at":"2022-11-14"}]}
 fit:
   use_when:
     - {statement: "Admin/dashboards needing standard bar/line/pie/doughnut/radar charts with a small, well-known API.", evidence_ids: ["ev-002"]}

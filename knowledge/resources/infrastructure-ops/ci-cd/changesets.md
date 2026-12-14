@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-05-06'
+      snapshot_path: "knowledge/versions/tech-changesets/1.md"
+      migration_url: "https://registry.npmjs.org/%40changesets%2Fcli"
     - major: '2'
       status: unknown
       released_at: '2019-09-13'

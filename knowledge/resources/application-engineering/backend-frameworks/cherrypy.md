@@ -42,30 +42,48 @@ versions:
     - major: '2'
       status: eol
       released_at: '2005-12-15'
+      snapshot_path: "knowledge/versions/tech-cherrypy/2.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '3'
       status: eol
       released_at: '2013-03-18'
+      snapshot_path: "knowledge/versions/tech-cherrypy/3.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '4'
       status: eol
       released_at: '2015-12-20'
+      snapshot_path: "knowledge/versions/tech-cherrypy/4.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '5'
       status: eol
       released_at: '2016-02-04'
+      snapshot_path: "knowledge/versions/tech-cherrypy/5.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '6'
       status: eol
       released_at: '2016-06-06'
+      snapshot_path: "knowledge/versions/tech-cherrypy/6.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '7'
       status: eol
       released_at: '2016-07-24'
+      snapshot_path: "knowledge/versions/tech-cherrypy/7.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '8'
       status: eol
       released_at: '2016-09-02'
+      snapshot_path: "knowledge/versions/tech-cherrypy/8.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '9'
       status: eol
       released_at: '2017-01-19'
+      snapshot_path: "knowledge/versions/tech-cherrypy/9.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '10'
       status: eol
       released_at: '2017-01-20'
+      snapshot_path: "knowledge/versions/tech-cherrypy/10.md"
+      migration_url: "https://pypi.org/pypi/cherrypy/json"
     - major: '11'
       status: unknown
       released_at: '2017-07-08'

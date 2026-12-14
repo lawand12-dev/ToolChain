@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-03"},{"major":"1","status":"eol","released_at":"2015-06-03"},{"major":"2","status":"eol","released_at":"2019-03-19"},{"major":"3","status":"eol","released_at":"2021-11-11"},{"major":"4","status":"eol","released_at":"2023-02-25"},{"major":"5","status":"current","released_at":"2025-10-02"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-03"},{"major":"1","status":"eol","released_at":"2015-06-03","snapshot_path":"knowledge/versions/tech-bip32/1.md","migration_url":"https://registry.npmjs.org/bip32"},{"major":"2","status":"eol","released_at":"2019-03-19","snapshot_path":"knowledge/versions/tech-bip32/2.md","migration_url":"https://registry.npmjs.org/bip32"},{"major":"3","status":"eol","released_at":"2021-11-11","snapshot_path":"knowledge/versions/tech-bip32/3.md","migration_url":"https://registry.npmjs.org/bip32"},{"major":"4","status":"eol","released_at":"2023-02-25","snapshot_path":"knowledge/versions/tech-bip32/4.md","migration_url":"https://registry.npmjs.org/bip32"},{"major":"5","status":"current","released_at":"2025-10-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: BIP32 hierarchical deterministic wallet library."

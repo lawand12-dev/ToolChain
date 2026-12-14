@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-03"},{"major":"1","status":"eol","released_at":"2016-12-07"},{"major":"2","status":"unknown","released_at":"2019-02-28"},{"major":"3","status":"current","released_at":"2024-04-30"}]}
+versions: {"scheme":"semver","latest_stable":"3.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-03"},{"major":"1","status":"eol","released_at":"2016-12-07","snapshot_path":"knowledge/versions/tech-cli-spinners/1.md","migration_url":"https://registry.npmjs.org/cli-spinners"},{"major":"2","status":"unknown","released_at":"2019-02-28"},{"major":"3","status":"current","released_at":"2024-04-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Spinners for use in the terminal."

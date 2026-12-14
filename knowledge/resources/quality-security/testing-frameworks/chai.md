@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-12-07"},{"major":"1","status":"eol","released_at":"2012-05-15"},{"major":"2","status":"eol","released_at":"2015-02-11"},{"major":"3","status":"eol","released_at":"2015-06-03"},{"major":"4","status":"unknown","released_at":"2017-05-26"},{"major":"5","status":"unknown","released_at":"2023-12-28"},{"major":"6","status":"current","released_at":"2025-08-22"}]}
+versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-12-07"},{"major":"1","status":"eol","released_at":"2012-05-15","snapshot_path":"knowledge/versions/tech-chai/1.md","migration_url":"https://registry.npmjs.org/chai"},{"major":"2","status":"eol","released_at":"2015-02-11","snapshot_path":"knowledge/versions/tech-chai/2.md","migration_url":"https://registry.npmjs.org/chai"},{"major":"3","status":"eol","released_at":"2015-06-03","snapshot_path":"knowledge/versions/tech-chai/3.md","migration_url":"https://registry.npmjs.org/chai"},{"major":"4","status":"unknown","released_at":"2017-05-26"},{"major":"5","status":"unknown","released_at":"2023-12-28"},{"major":"6","status":"current","released_at":"2025-08-22"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: BDD/TDD assertion library for node.js and the browser."

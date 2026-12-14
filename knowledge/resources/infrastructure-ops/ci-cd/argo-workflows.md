@@ -52,6 +52,8 @@ versions:
     - major: '3'
       status: eol
       released_at: '2021-03-30'
+      snapshot_path: "knowledge/versions/tech-argo-workflows/3.md"
+      migration_url: "https://endoflife.date/api/v1/products/argo-workflows/releases/3.7"
       eol_at: '2026-08-14'
     - major: '4'
       status: current

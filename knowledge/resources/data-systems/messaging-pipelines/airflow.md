@@ -49,6 +49,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2020-12-18'
+      snapshot_path: "knowledge/versions/tech-airflow/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/apache-airflow/releases/2"
       eol_at: '2026-04-22'
     - major: '3'
       status: current

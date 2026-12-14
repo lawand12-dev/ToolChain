@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2011-06-14'
+      snapshot_path: "knowledge/versions/tech-capybara/1.md"
+      migration_url: "https://rubygems.org/api/v1/versions/capybara.json"
     - major: '2'
       status: unknown
       released_at: '2012-11-14'

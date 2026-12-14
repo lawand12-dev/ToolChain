@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.0.1","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2013-05-13"},{"major":"3","status":"eol","released_at":"2014-12-10"},{"major":"4","status":"eol","released_at":"2017-09-27"},{"major":"5","status":"eol","released_at":"2017-10-13"},{"major":"6","status":"unknown","released_at":"2020-09-25"},{"major":"7","status":"current","released_at":"2025-04-21"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.1","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2013-05-13"},{"major":"3","status":"eol","released_at":"2014-12-10","snapshot_path":"knowledge/versions/tech-big-js/3.md","migration_url":"https://registry.npmjs.org/big.js"},{"major":"4","status":"eol","released_at":"2017-09-27","snapshot_path":"knowledge/versions/tech-big-js/4.md","migration_url":"https://registry.npmjs.org/big.js"},{"major":"5","status":"eol","released_at":"2017-10-13","snapshot_path":"knowledge/versions/tech-big-js/5.md","migration_url":"https://registry.npmjs.org/big.js"},{"major":"6","status":"unknown","released_at":"2020-09-25"},{"major":"7","status":"current","released_at":"2025-04-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Big.js small arbitrary precision decimal arithmetic library."
