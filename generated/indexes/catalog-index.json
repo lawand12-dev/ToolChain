@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:37:27.000Z",
+  "generated_at": "2026-12-14T17:42:05.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -15239,7 +15239,7 @@
         "desktop"
       ],
       "summary": "Anysphere's commercial AI-first code editor (VS Code-based) combining agent mode, codebase chat, tab completion, and MCP tool support in a GUI IDE.",
-      "latest_stable": null,
+      "latest_stable": "3.34",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "verified",
@@ -37149,7 +37149,7 @@
         "api-first"
       ],
       "summary": "Agent and edge-ingress platform exposing local services through secure tunnels with public HTTPS/TCP/TLS endpoints, authentication, traffic inspection, and policy controls for development and integrations.",
-      "latest_stable": null,
+      "latest_stable": "3.39.14",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",

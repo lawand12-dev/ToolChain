@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-unversioned7 Context.dev web-scrape evidence (official download pages, official release-notes/docs version pages; record's OWN official page fetched this session, newest/latest version stated verbatim)",
+  "drafts": [
+    {
+      "record_id": "tech:cursor",
+      "observed_at": "2026-12-14",
+      "source_url": "https://cursor.com/download",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.34",
+          "evidence_note": "Official Cursor download page (cursor.com/download, fetched 2026-12-14 via Context web-scrape): newest section heading '### 3.34Latest', with download URLs 'https://api2.cursor.sh/updates/download/golden/darwin-arm64/cursor/3.34' (and win32/linux '.../cursor/3.34' equivalents), followed by older sections '### 3.33', '### 3.32'. 3.34 is explicitly labelled Latest. Channel 1: official download page. The record changelog (cursor.com/changelog, prior waves) is date-only; the versioned desktop artifacts on the download page are the pin source."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ngrok",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ngrok.com/docs/gateway/agent/version-support-policy",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.39.14",
+          "evidence_note": "Official ngrok agent version-support-policy page (fetched 2026-12-14): table header '| Support Status | Release | Release Date | Latest | Active Support | End of Life |' with top row '| Active | 3.39x | 2026-04-27 | 3.39.14 | 2027-04-27 | 2027-06-27 |' — the Latest column gives the exact newest agent release. Corroborated same session on the official agent changelog (ngrok.com/docs/gateway/agent/changelog): newest entry 'ngrok Agent 3.39.14 [2026-12-11]' above 'ngrok Agent 3.39.13 [2026-10-22]'. NOT based on minimum-supported guidance (upgrade blog 'at least version 3.2'), which states a floor, not the latest. Channel 3 satisfied: page states the latest agent version number verbatim."
+        }
+      }
+    }
+  ]
+}

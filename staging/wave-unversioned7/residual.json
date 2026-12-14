@@ -1,0 +1,191 @@
+[
+  {
+    "record_id": "mcp:slack-mcp",
+    "reason": "Carried residual (no plausible version page under channels 1-5): hosted rolling MCP endpoint; record changelog (docs.slack.dev/changelog/2026/02/17/slack-mcp/, wave-unversioned5 fetch) 'Announcing the Slack MCP server and Real-time Search API' carries no version number; sidebar versions belong to other Slack products. No downloadable artifact.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:clickbench",
+    "reason": "Carried residual: benchmark harness/rules README has no ClickBench product version ('The benchmark was created in October 2013'); versions in harness belong to benchmarked DBMS products. Releases list empty. No plausible version page.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:eshoponweb",
+    "reason": "Carried residual: record changelog (github.com/dotnet-architecture/eShopOnWeb/releases) 'There aren't any releases here'; repository archived Jan 13, 2025. Archived reference app publishes no version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spiffe-specification",
+    "reason": "Carried residual: spiffe releases 'There aren't any releases here'; spiffe.io/docs/latest/spiffe-specs marks each spec with a stability level (e.g. 'stable'), no numeric specification version. SPIRE releases are a different product.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:spring-petclinic",
+    "reason": "Carried residual: record changelog (github.com/spring-projects/spring-petclinic/releases) 'There aren't any releases here'. Reference app publishes no own version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "resource:swe-smith",
+    "reason": "Carried residual: own README/releases URLs returned HTTP 404 verbatim (wave-unversioned5: 'The page returned HTTP 404.'). No product release/version evidence on own links.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:amazon-s3",
+    "reason": "Carried residual: rolling cloud service; docs.aws.amazon.com/s3/index.html (wave-unversioned5 fetch) has no product version string or dated release heading. No download/release page exists.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Channel 2 retried 2026-12-14: Context web-search 'site:docs.aquasec.com SaaS release information updates version' returned title 'Sign In to Aqua Security' for https://docs.aquasec.com/saas/release-information/saas-update-releases/; web-scrape of that URL fetched title 'Sign In to Aqua Security' with heading '# Sign In' and 'Sign In [Forgot password?](javascript:)' — sign-in wall, no version string. Rolling SaaS; no draft.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:artichoke",
+    "reason": "Refetched 2026-12-14 (artichokeruby.org): only version hit 'Currently **v0.1.0-pre.0** · [Previous releases](...)' — a pre-release build. Own page: 'Artichoke is pre-release software'. No stable release to pin as latest_stable.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:augment-code",
+    "reason": "Refetched 2026-12-14 (docs.augmentcode.com): filtered fetch returned no version/latest hits. Prior changelog fetch shows different components at different versions on separate lanes ('Auggie CLI 1.2.3 Release Notes' vs 'VSCode Extension 0.904.1 Release Notes') — no single product latest_stable (channel 4 monorepo rule).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:composio",
+    "reason": "Refetched 2026-12-14 (docs.composio.dev): filtered fetch returned no version/latest hits. Prior wave: own-repo releases are per-package ('@composio/cli@0.6.6') — sub-package version forbidden by channel 4; Platform/SDK/CLI/MCP surfaces have no single product version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:datomic",
+    "reason": "Channel 5 checked 2026-12-14: fetched https://docs.datomic.com/releases-pro.html — body contains NO 'latest'/'current' label (filtered fetch, zero hits). Newest table row is '| Datomic Pro | 2026/10/16 | 1.0.7745 | [Download](https://datomic-pro-downloads.s3.amazonaws.com/1.0.7745/datomic-pro-1.0.7745.zip) |' under heading '## Datomic Software' with curl 'https://datomic-pro-downloads.s3.amazonaws.com/1.0.7745/datomic-pro-1.0.7745.zip', plus a separate row '| Client API | 2026-07-10 | 1.0.91 |'. Page does not label the row latest/current (channel-5 condition not met), and editions version independently (releases.html: 'full history of change logs for Datomic Pro, Datomic Cloud, and Datomic Local') — no single cross-edition latest_stable. Residual.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:ecos",
+    "reason": "Carried residual: ecos.sourceware.org newest news item 'November 29, 2015 eCos license gains OSI approval'; docs-latest fetched (wave-unversioned5) with no numeric version. No plausible current version page.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electric",
+    "reason": "Refetched 2026-12-14 (electric-sql.com/docs, resolves to electric.ax/docs/sync/): filtered fetch returned no version/latest hits. Own repo is a per-package monorepo (prior wave: '@electric-sql/client@1.5.28', '@core/sync-service@1.8.1') — sub-package versions forbidden (channel 4).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:electrode",
+    "reason": "Carried residual: links.documentation (electrode.io/docs) fetched wave-unversioned5 returned HTTP 404 verbatim 'The page returned HTTP 404.'; homepage presents two platforms with no version string; monorepo sub-packages, releases empty.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:fusionjs",
+    "reason": "Refetched 2026-12-14 (fusionjs.com/docs): filtered fetch returned no version/latest hits. Prior wave: own-repo releases are date/codename monorepo tags ('releases/2022-10-25/194430/autumn-hill'); channel 4 single-product version not stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Carried residual: own docs list multiple concurrent version lines ('V2.0-10.x', 'V2.0-8.x', 'V2.0-3.x', 'GaussDB kernel 505/503/R2'; wave-scheme2: 'What's new in version V2.0-8.218.0' alongside V2.0-8.210.0) with no single exact latest_stable or 'Latest' label.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:github-copilot",
+    "reason": "Carried residual: rolling SaaS/editor feature; docs.github.com/copilot plans page (wave-unversioned5 fetch) has plans/models tables only, no Copilot product version string or dated release heading. No download page.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gluon",
+    "reason": "Refetched 2026-12-14 (gluonhq.com/products/mobile/, record official_site): filtered fetch returned zero version/latest hits. Prior wave: docs.gluonhq.com hits only 'Version 1.0.29 is the latest stable version of the plugin' for the GluonFX Maven plugin (sibling product in a multi-product doc set) — pinning it would conflate products. Residual.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:go-fuzz",
+    "reason": "Carried residual: repository (github.com/dvyukov/go-fuzz) 'No releases published'; README installs via 'go install ...@latest' only. No tagged stable version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Checked 2026-12-14 via Context web-search: site:iar.com / site:docs.iar.com results show per-architecture tracks at different versions — titles 'IAR Embedded Workbench for Arm 10.10.x' (docs.iar.com/ewarm/10.1x/en/index-en.html) and 'IAR Embedded Workbench for RISC-V 3.40.x' (docs.iar.com/ewriscv/3.4x/en/index-en.html), plus per-product update pages (EWARM 'upgrade to version 9.70'). Concurrent arch-specific lines with 'x' labels (not exact patches) — no single latest_stable for the generic record. Matches prior wave (docs.iar.com per-arch doc sets, no Embedded Workbench version number).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:informix",
+    "reason": "Refetched 2026-12-14 (ibm.com/products/informix, record official_site): filtered fetch returned zero version/latest hits. Prior wave: docs resolve to 'Informix Servers 15.0.x' selector ('15.0.x / 14.10.0 / 12.10.0') and IBM 'What's new' top heading 'What's new in IBM Informix version 15.0.1.x' mentioning 'version 15.0.1.13' in body text — no page states an exact patch as the latest release; 'x' labels are not exact versions.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:javascriptcore",
+    "reason": "Carried residual: docs.webkit.org JSC Deep Dive (wave-unversioned5 fetch) has no version string; JavaScriptCore rolls with WebKit/Safari trunk and channel 5 parent-platform version is not named for JSC itself.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:jetpack-compose",
+    "reason": "Carried residual: developer.android.com/compose pages have no version string; official AndroidX Compose releases table gives different stable versions per artifact (animation/foundation/material/runtime/ui 1.13.1, material3 1.5.0, compiler 1.5.15) — no single Compose version named on own docs (channel 5).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:keystone",
+    "reason": "Refetched 2026-12-14 (keystonejs.com homepage): only hits 'npm create keystone-app@latest' (a moving npm tag, not a version number) and testimonial 'what the team have done in version 6!'. Prior wave channel 4: own-repo latest release updates multiple packages at different versions ('@keystone-6/core@9.0.0', '@keystone-6/auth@11.0.0', '@keystone-6/fields-document@12.0.0') — no single product version stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:laminas",
+    "reason": "Refetched 2026-12-14 (docs.laminas.dev): only version hit 'migrate your applications to version 3!' in the laminas-mvc tutorial card — a component tutorial, not a framework version. Separately versioned components (Mezzio/MVC/Components), no single latest_stable.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:lldb",
+    "reason": "Carried residual: lldb.llvm.org tutorial/homepage (wave-unversioned5 fetches) have no version string or dated release heading; channel 5 parent LLVM version is not named in the record's own docs.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:metasploit",
+    "reason": "Refetched 2026-12-14 (docs.metasploit.com, canonical rapid7.github.io/metasploit-framework/): filtered fetch returned zero version/latest hits. Prior wave: docs offer 'Metasploit nightly installers' and historical 'Metasploit 5.0 Release Notes'; Downloads-by-Version lists stale metasploit-5.1.0; Rapid7 release-notes page states 'This document is no longer updated as of August 4, 2025' with Pro build ids, not a Framework version. No current Framework patch stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:openai-swarm",
+    "reason": "Carried residual: README (github.com/openai/swarm) 'Swarm (experimental, educational)' and 'Swarm is now replaced by the OpenAI Agents SDK'; no version string, releases list empty.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:polardb",
+    "reason": "Carried residual: multi-engine record with per-component version tracks (wave-scheme2 quotes: 'PolarSearch now offers versions 1.x and 3.x', 'database proxy version is 2.9.12 or later', 'PolarDB for MySQL 8.0 (version 8.0.1.1.15 and later)'); help portal (wave-unversioned5 fetch) lists branded engines with no version string and no 'Latest' label. No single PolarDB product version.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:pub",
+    "reason": "Refetched 2026-12-14 (dart.dev/tools/pub, canonical /tools/pub/packages): hits are example-dependency versions ('intl: ^0.20.3', 'vector_math 2.1.3') and generic tutorial wording ('upgrade your dependencies to the latest versions, use the dart pub upgrade command') — no statement that any Dart/pub version is the latest stable release, and no pub-own version (channel 5 analogue; prior wave rejected the 'Dart 3.14' site banner on the same grounds). Residual.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sap-hana",
+    "reason": "Refetched 2026-12-14 (sap.com/products/technology-platform/hana.html, canonical https://www.sap.com/products/data-cloud/hana.html, title 'SAP HANA Cloud'): only 'latest' hit is customer-story text 'leveraging the latest AI advancements' — no SPS/revision version. Prior wave: help.sap.com/docs/hana returned 'Sorry, we couldn't find that page' and the SAP HANA 2.0 what's-new page is stale SPS00-era content. No current version stated on official pages fetched.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sciter",
+    "reason": "Channel 1 refetched 2026-12-14 (sciter.com/download/): hits 'Sciter.JS is now mainstream version of former Sciter. Sciter.JS is the same engine that uses standard JavaScript instead of TIScript.' and forum-topic titles ('MFC/mixin application problems on version 6.0.*', '6.0.5.7, macOS: ...') — no download version label. Two lines (Sciter.JS mainstream vs frozen Sciter.TIS), no single latest_stable stated.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sinch",
+    "reason": "Carried residual: developers.sinch.com (wave-unversioned5 fetch) is a multi-product API portal with per-API versions ('Voice API v2', 'Voice API v1', SMS, WhatsApp, RCS...), no single platform version or dated newest release heading.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:sonarcloud",
+    "reason": "Carried residual: rolling SaaS; SonarQube Cloud docs (wave-unversioned5 fetch) 'SonarQube Cloud is a fully managed SaaS code analysis solution' with no version string or dated release heading.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:turbopack",
+    "reason": "Carried residual: nextjs.org Turbopack docs (wave-unversioned5 fetch) 'Turbopack is now the default bundler in Next.js'; its Version Changes table lists Next.js releases (top row v16.4.0) — parent-platform versions with no current standalone Turbopack version stated (channel 5).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "Channel 2 retried 2026-12-14: Context web-search 'site:docs.wiz.io release notes Wiz version' returned title 'Sign in - docs.wiz.io' for https://docs.wiz.io/wiz-docs/docs/release-notes; web-scrape of that URL fetched heading '# Sign in' with 'By logging in, you acknowledge that you have read and agree to the Wiz Privacy Policy...' — sign-in wall (prior wave verbatim error: 'StatusCode: non 2xx status code (429 GET https://docs.wiz.io/wiz-docs/docs/release-notes)'). wiz.io homepage is a marketing page with no version heading. Rolling SaaS; no draft from verbatim newest-version heading (none accessible).",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:confluence",
+    "reason": "LEADER REJECTED (was flagged draft 11.1): label is Data Center only; record covers Cloud + Data Center, Cloud unversioned. Mixed-edition pin not applied."
+  }
+]

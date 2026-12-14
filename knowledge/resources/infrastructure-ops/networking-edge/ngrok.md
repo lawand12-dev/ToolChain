@@ -53,7 +53,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 3.39.14
   lts: null
   tracked_majors: []
 fit:
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:ngrok: versions.latest_stable (source: https://ngrok.com/docs/gateway/agent/version-support-policy).'
+    source_url: https://ngrok.com/docs/gateway/agent/version-support-policy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current agent version, free/paid plan limits (domains, reserved endpoints, sessions), and regions are not pinned here; check official ngrok pricing/docs before relying on tunnels in production."
 spec:
