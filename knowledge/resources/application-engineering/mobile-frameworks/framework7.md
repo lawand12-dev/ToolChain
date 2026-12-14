@@ -42,24 +42,38 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-02-11'
+      snapshot_path: "knowledge/versions/tech-framework7/1.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '2'
       status: eol
       released_at: '2017-12-03'
+      snapshot_path: "knowledge/versions/tech-framework7/2.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '3'
       status: eol
       released_at: '2018-07-05'
+      snapshot_path: "knowledge/versions/tech-framework7/3.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '4'
       status: eol
       released_at: '2019-02-07'
+      snapshot_path: "knowledge/versions/tech-framework7/4.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '5'
       status: eol
       released_at: '2019-10-07'
+      snapshot_path: "knowledge/versions/tech-framework7/5.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '6'
       status: eol
       released_at: '2020-12-31'
+      snapshot_path: "knowledge/versions/tech-framework7/6.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '7'
       status: eol
       released_at: '2022-04-15'
+      snapshot_path: "knowledge/versions/tech-framework7/7.md"
+      migration_url: "https://registry.npmjs.org/framework7"
     - major: '8'
       status: unknown
       released_at: '2023-04-03'

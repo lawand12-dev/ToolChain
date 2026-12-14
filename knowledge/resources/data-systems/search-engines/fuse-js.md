@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-04-07"},{"major":"2","status":"eol","released_at":"2016-02-05"},{"major":"3","status":"eol","released_at":"2017-04-27"},{"major":"5","status":"eol","released_at":"2020-04-02"},{"major":"6","status":"eol","released_at":"2020-05-14"},{"major":"7","status":"current","released_at":"2023-10-25"}]}
+versions: {"scheme":"semver","latest_stable":"7.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-04-07"},{"major":"2","status":"eol","released_at":"2016-02-05","snapshot_path":"knowledge/versions/tech-fuse-js/2.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"3","status":"eol","released_at":"2017-04-27","snapshot_path":"knowledge/versions/tech-fuse-js/3.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"5","status":"eol","released_at":"2020-04-02","snapshot_path":"knowledge/versions/tech-fuse-js/5.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"6","status":"eol","released_at":"2020-05-14","snapshot_path":"knowledge/versions/tech-fuse-js/6.md","migration_url":"https://registry.npmjs.org/fuse.js"},{"major":"7","status":"current","released_at":"2023-10-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fuse.js lightweight fuzzy search library."

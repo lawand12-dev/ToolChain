@@ -42,12 +42,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2019-07-11'
+      snapshot_path: "knowledge/versions/tech-foal/1.md"
+      migration_url: "https://registry.npmjs.org/%40foal%2Fcore"
     - major: '2'
       status: eol
       released_at: '2020-11-27'
+      snapshot_path: "knowledge/versions/tech-foal/2.md"
+      migration_url: "https://registry.npmjs.org/%40foal%2Fcore"
     - major: '3'
       status: eol
       released_at: '2022-10-28'
+      snapshot_path: "knowledge/versions/tech-foal/3.md"
+      migration_url: "https://registry.npmjs.org/%40foal%2Fcore"
     - major: '4'
       status: unknown
       released_at: '2023-09-06'

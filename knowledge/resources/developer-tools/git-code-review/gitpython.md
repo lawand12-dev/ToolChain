@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-03-21"},{"major":"1","status":"eol","released_at":"2015-04-08"},{"major":"2","status":"unknown","released_at":"2016-04-22"},{"major":"3","status":"current","released_at":"2019-08-12"}]}
+versions: {"scheme":"semver","latest_stable":"3.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-03-21"},{"major":"1","status":"eol","released_at":"2015-04-08","snapshot_path":"knowledge/versions/tech-gitpython/1.md","migration_url":"https://pypi.org/pypi/gitpython/json"},{"major":"2","status":"unknown","released_at":"2016-04-22"},{"major":"3","status":"current","released_at":"2019-08-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: GitPython is a Python library used to interact with Git repositories."

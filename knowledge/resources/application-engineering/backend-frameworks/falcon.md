@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-05-11'
+      snapshot_path: "knowledge/versions/tech-falcon/1.md"
+      migration_url: "https://pypi.org/pypi/falcon/json"
     - major: '2'
       status: eol
       released_at: '2019-04-26'
+      snapshot_path: "knowledge/versions/tech-falcon/2.md"
+      migration_url: "https://pypi.org/pypi/falcon/json"
     - major: '3'
       status: unknown
       released_at: '2021-04-05'

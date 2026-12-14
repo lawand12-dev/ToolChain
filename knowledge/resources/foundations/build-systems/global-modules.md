@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-06"},{"major":"1","status":"eol","released_at":"2017-06-28"},{"major":"2","status":"current","released_at":"2018-12-15"}]}
+versions: {"scheme":"semver","latest_stable":"2.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-06"},{"major":"1","status":"eol","released_at":"2017-06-28","snapshot_path":"knowledge/versions/tech-global-modules/1.md","migration_url":"https://registry.npmjs.org/global-modules"},{"major":"2","status":"current","released_at":"2018-12-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The directory used by npm for globally installed npm modules."

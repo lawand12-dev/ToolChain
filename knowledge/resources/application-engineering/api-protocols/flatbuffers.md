@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.12.11 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"26.12.11","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-11"},{"major":"2","status":"eol","released_at":"2021-05-10"},{"major":"22","status":"eol","released_at":"2022-09-27"},{"major":"23","status":"eol","released_at":"2023-01-04"},{"major":"24","status":"unknown","released_at":"2024-03-07"},{"major":"25","status":"unknown","released_at":"2025-01-22"},{"major":"26","status":"current","released_at":"2026-12-12"}]}
+versions: {"scheme":"semver","latest_stable":"26.12.11","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-11"},{"major":"2","status":"eol","released_at":"2021-05-10","snapshot_path":"knowledge/versions/tech-flatbuffers/2.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"22","status":"eol","released_at":"2022-09-27","snapshot_path":"knowledge/versions/tech-flatbuffers/22.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"23","status":"eol","released_at":"2023-01-04","snapshot_path":"knowledge/versions/tech-flatbuffers/23.md","migration_url":"https://pypi.org/pypi/flatbuffers/json"},{"major":"24","status":"unknown","released_at":"2024-03-07"},{"major":"25","status":"unknown","released_at":"2025-01-22"},{"major":"26","status":"current","released_at":"2026-12-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The FlatBuffers serialization format for Python."

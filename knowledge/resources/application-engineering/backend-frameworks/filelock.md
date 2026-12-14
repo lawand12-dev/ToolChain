@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-07-06"},{"major":"1","status":"eol","released_at":"2015-04-07"},{"major":"2","status":"eol","released_at":"2015-05-29"},{"major":"3","status":"unknown","released_at":"2018-01-05"},{"major":"4","status":"current","released_at":"2026-09-17"}]}
+versions: {"scheme":"semver","latest_stable":"4.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-07-06"},{"major":"1","status":"eol","released_at":"2015-04-07","snapshot_path":"knowledge/versions/tech-filelock/1.md","migration_url":"https://pypi.org/pypi/filelock/json"},{"major":"2","status":"eol","released_at":"2015-05-29","snapshot_path":"knowledge/versions/tech-filelock/2.md","migration_url":"https://pypi.org/pypi/filelock/json"},{"major":"3","status":"unknown","released_at":"2018-01-05"},{"major":"4","status":"current","released_at":"2026-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A platform independent file lock."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-08-03"},{"major":"1","status":"eol","released_at":"2017-11-27"},{"major":"2","status":"eol","released_at":"2017-12-18"},{"major":"3","status":"eol","released_at":"2017-12-18"},{"major":"4","status":"eol","released_at":"2018-01-12"},{"major":"5","status":"current","released_at":"2025-06-07"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-08-03"},{"major":"1","status":"eol","released_at":"2017-11-27","snapshot_path":"knowledge/versions/tech-final-form/1.md","migration_url":"https://registry.npmjs.org/final-form"},{"major":"2","status":"eol","released_at":"2017-12-18","snapshot_path":"knowledge/versions/tech-final-form/2.md","migration_url":"https://registry.npmjs.org/final-form"},{"major":"3","status":"eol","released_at":"2017-12-18","snapshot_path":"knowledge/versions/tech-final-form/3.md","migration_url":"https://registry.npmjs.org/final-form"},{"major":"4","status":"eol","released_at":"2018-01-12","snapshot_path":"knowledge/versions/tech-final-form/4.md","migration_url":"https://registry.npmjs.org/final-form"},{"major":"5","status":"current","released_at":"2025-06-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Final Form framework-agnostic form state management."

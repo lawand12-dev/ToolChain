@@ -54,6 +54,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2022-06-09'
+      snapshot_path: "knowledge/versions/tech-giskard/1.md"
+      migration_url: "https://pypi.org/pypi/giskard/json"
     - major: '2'
       status: unknown
       released_at: '2023-11-06'

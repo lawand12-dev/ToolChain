@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.4.9 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.4.9","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-14"},{"major":"1","status":"eol","released_at":"2018-07-12"},{"major":"2","status":"current","released_at":"2019-03-08"}]}
+versions: {"scheme":"semver","latest_stable":"2.4.9","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-14"},{"major":"1","status":"eol","released_at":"2018-07-12","snapshot_path":"knowledge/versions/tech-formik/1.md","migration_url":"https://registry.npmjs.org/formik"},{"major":"2","status":"current","released_at":"2019-03-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Formik form management library for React."

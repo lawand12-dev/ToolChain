@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.12.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.12.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-01-28"},{"major":"2","status":"eol","released_at":"2017-02-01"},{"major":"3","status":"eol","released_at":"2018-02-08"},{"major":"4","status":"unknown","released_at":"2022-01-06"},{"major":"5","status":"current","released_at":"2025-02-19"}]}
+versions: {"scheme":"semver","latest_stable":"5.12.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-01-28"},{"major":"2","status":"eol","released_at":"2017-02-01","snapshot_path":"knowledge/versions/tech-fast-xml-parser/2.md","migration_url":"https://registry.npmjs.org/fast-xml-parser"},{"major":"3","status":"eol","released_at":"2018-02-08","snapshot_path":"knowledge/versions/tech-fast-xml-parser/3.md","migration_url":"https://registry.npmjs.org/fast-xml-parser"},{"major":"4","status":"unknown","released_at":"2022-01-06"},{"major":"5","status":"current","released_at":"2025-02-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Validate XML, Parse XML, Build XML without C/C++ based libraries."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-02-28"},{"major":"1","status":"eol","released_at":"2017-06-28"},{"major":"3","status":"eol","released_at":"2018-12-15"},{"major":"4","status":"current","released_at":"2024-08-17"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-02-28"},{"major":"1","status":"eol","released_at":"2017-06-28","snapshot_path":"knowledge/versions/tech-global-prefix/1.md","migration_url":"https://registry.npmjs.org/global-prefix"},{"major":"3","status":"eol","released_at":"2018-12-15","snapshot_path":"knowledge/versions/tech-global-prefix/3.md","migration_url":"https://registry.npmjs.org/global-prefix"},{"major":"4","status":"current","released_at":"2024-08-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Get the npm global path prefix."

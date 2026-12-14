@@ -46,6 +46,8 @@ versions:
     - major: '23'
       status: eol
       released_at: '2023-01-01'
+      snapshot_path: "knowledge/versions/tech-forgit/23.md"
+      migration_url: "https://api.github.com/repos/wfxr/forgit/releases?per_page=100&page=1"
     - major: '24'
       status: unknown
       released_at: '2024-01-01'

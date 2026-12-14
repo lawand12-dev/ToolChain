@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0.8","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-12"},{"major":"1","status":"eol","released_at":"2016-01-05"},{"major":"2","status":"eol","released_at":"2016-04-28"},{"major":"3","status":"eol","released_at":"2019-06-11"},{"major":"4","status":"eol","released_at":"2019-12-26"},{"major":"5","status":"current","released_at":"2024-01-13"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.8","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-12"},{"major":"1","status":"eol","released_at":"2016-01-05","snapshot_path":"knowledge/versions/tech-fast-csv/1.md","migration_url":"https://registry.npmjs.org/fast-csv"},{"major":"2","status":"eol","released_at":"2016-04-28","snapshot_path":"knowledge/versions/tech-fast-csv/2.md","migration_url":"https://registry.npmjs.org/fast-csv"},{"major":"3","status":"eol","released_at":"2019-06-11","snapshot_path":"knowledge/versions/tech-fast-csv/3.md","migration_url":"https://registry.npmjs.org/fast-csv"},{"major":"4","status":"eol","released_at":"2019-12-26","snapshot_path":"knowledge/versions/tech-fast-csv/4.md","migration_url":"https://registry.npmjs.org/fast-csv"},{"major":"5","status":"current","released_at":"2024-01-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CSV parser and writer."

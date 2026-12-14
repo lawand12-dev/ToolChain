@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2014-10-03'
+      snapshot_path: "knowledge/versions/tech-feathers/1.md"
+      migration_url: "https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2016-03-19'
+      snapshot_path: "knowledge/versions/tech-feathers/2.md"
+      migration_url: "https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2019-10-26'

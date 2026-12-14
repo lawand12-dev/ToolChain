@@ -49,12 +49,18 @@ versions:
     - major: '2'
       status: eol
       released_at: '2022-07-29'
+      snapshot_path: "knowledge/versions/tech-gel/2.md"
+      migration_url: "https://api.github.com/repos/geldata/gel/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2023-06-22'
+      snapshot_path: "knowledge/versions/tech-gel/3.md"
+      migration_url: "https://api.github.com/repos/geldata/gel/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2023-11-02'
+      snapshot_path: "knowledge/versions/tech-gel/4.md"
+      migration_url: "https://api.github.com/repos/geldata/gel/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2024-05-13'

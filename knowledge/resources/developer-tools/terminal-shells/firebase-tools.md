@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.39.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"15.39.0","lts":null,"tracked_majors":[{"major":"9","status":"eol","released_at":"2021-08-25"},{"major":"10","status":"eol","released_at":"2021-12-16"},{"major":"11","status":"eol","released_at":"2022-05-18"},{"major":"12","status":"eol","released_at":"2023-05-09"},{"major":"13","status":"unknown","released_at":"2023-12-06"},{"major":"14","status":"unknown","released_at":"2025-03-27"},{"major":"15","status":"current","released_at":"2025-12-10"}]}
+versions: {"scheme":"semver","latest_stable":"15.39.0","lts":null,"tracked_majors":[{"major":"9","status":"eol","released_at":"2021-08-25"},{"major":"10","status":"eol","released_at":"2021-12-16","snapshot_path":"knowledge/versions/tech-firebase-tools/10.md","migration_url":"https://registry.npmjs.org/firebase-tools"},{"major":"11","status":"eol","released_at":"2022-05-18","snapshot_path":"knowledge/versions/tech-firebase-tools/11.md","migration_url":"https://registry.npmjs.org/firebase-tools"},{"major":"12","status":"eol","released_at":"2023-05-09","snapshot_path":"knowledge/versions/tech-firebase-tools/12.md","migration_url":"https://registry.npmjs.org/firebase-tools"},{"major":"13","status":"unknown","released_at":"2023-12-06"},{"major":"14","status":"unknown","released_at":"2025-03-27"},{"major":"15","status":"current","released_at":"2025-12-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Command-Line Interface for Firebase."

@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.69.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.69.1","lts":null,"tracked_majors":[{"major":"1","status":"unknown","released_at":null},{"major":"2","status":"eol","released_at":"2013-12-16"},{"major":"3","status":"unknown","released_at":"2015-09-14"},{"major":"4","status":"current","released_at":"2019-08-22"}]}
+versions: {"scheme":"semver","latest_stable":"4.69.1","lts":null,"tracked_majors":[{"major":"1","status":"unknown","released_at":null},{"major":"2","status":"eol","released_at":"2013-12-16","snapshot_path":"knowledge/versions/tech-fonttools/2.md","migration_url":"https://pypi.org/pypi/fonttools/json"},{"major":"3","status":"unknown","released_at":"2015-09-14"},{"major":"4","status":"current","released_at":"2019-08-22"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Tools to manipulate font files."

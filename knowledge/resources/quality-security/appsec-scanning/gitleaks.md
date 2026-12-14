@@ -67,21 +67,33 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-07-21'
+      snapshot_path: "knowledge/versions/tech-gitleaks/1.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2019-04-17'
+      snapshot_path: "knowledge/versions/tech-gitleaks/2.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2019-11-15'
+      snapshot_path: "knowledge/versions/tech-gitleaks/3.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2020-02-27'
+      snapshot_path: "knowledge/versions/tech-gitleaks/4.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2020-07-24'
+      snapshot_path: "knowledge/versions/tech-gitleaks/5.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2020-08-12'
+      snapshot_path: "knowledge/versions/tech-gitleaks/6.md"
+      migration_url: "https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1"
     - major: '7'
       status: unknown
       released_at: '2020-12-02'
