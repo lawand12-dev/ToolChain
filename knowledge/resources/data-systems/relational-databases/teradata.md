@@ -26,6 +26,16 @@ pricing:
   summary: "Teradata Vantage is proprietary commercial software; licensing and cloud pricing terms were not verified in this record."
   status: unknown
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: 3-Year term commit
+      price_usd_month: null
+      summary: $1.50 committed price per Teradata Unit ($3.30 pay-as-you-go rate per Unit).
+    - name: 1-Year term commit
+      price_usd_month: null
+      summary: $2.10 committed price per Teradata Unit ($3.30 pay-as-you-go rate per Unit).
+    - name: Pay-as-you-go
+      price_usd_month: null
+      summary: $3.30 per Teradata Unit.
 platforms: ["linux", "cloud"]
 languages: ["SQL"]
 software_status:
@@ -74,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:teradata: versions.latest_stable (source: https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New).'
     source_url: https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:teradata: pricing.tiers (source: https://www.teradata.com/pricing/teradata-cloud-service-tables).'
+    source_url: https://www.teradata.com/pricing/teradata-cloud-service-tables
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

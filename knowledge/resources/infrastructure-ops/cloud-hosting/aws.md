@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed by usage across hundreds of services; current prices belong on official AWS pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based per service with no long-term contracts required; representative AWS Lambda unit pricing: $0.20 per million requests and $0.0000166667 per GB-second of compute.'
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -84,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:aws: license.spdx (source: https://aws.amazon.com/pricing/).'
     source_url: https://aws.amazon.com/pricing/
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:aws: pricing.tiers (source: https://aws.amazon.com/lambda/pricing/).'
+    source_url: https://aws.amazon.com/lambda/pricing/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

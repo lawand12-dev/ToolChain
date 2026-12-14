@@ -1,0 +1,186 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "mcp:oracle-mcp",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.oracle.com/autonomous-database/autonomous-database-on-dedicated-infrastructure/pricing/",
+      "context_request_id": "d09b7d00-647d-4192-be58-0a496c223eef",
+      "evidence_note": "Official Oracle Autonomous Database on Dedicated Infrastructure pricing page fetched this session (pricing subpage; the main oracle.com/autonomous-database/pricing/ serverless table Unit price cells are blank this session): \"Oracle Autonomous Transaction Processing–Dedicated–ECPU | $0.336 | ECPU per hour\", BYOL \"$0.0807\", Developer \"$0.00 | Instance per hour\"; per-hour unit pricing, so monthly prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Oracle Autonomous Transaction Processing–Dedicated–ECPU",
+          "price_usd_month": null,
+          "summary": "$0.336 per ECPU per hour."
+        },
+        {
+          "name": "Oracle Autonomous Data Warehouse–Dedicated–ECPU",
+          "price_usd_month": null,
+          "summary": "$0.336 per ECPU per hour."
+        },
+        {
+          "name": "Oracle Autonomous Transaction Processing - ECPU - BYOL",
+          "price_usd_month": null,
+          "summary": "$0.0807 per ECPU per hour, bring-your-own-license."
+        },
+        {
+          "name": "Oracle Autonomous Data Warehouse - ECPU - BYOL",
+          "price_usd_month": null,
+          "summary": "$0.0807 per ECPU per hour, bring-your-own-license."
+        },
+        {
+          "name": "Oracle Autonomous Transaction Processing - Dedicated - Developer",
+          "price_usd_month": null,
+          "summary": "$0.00 per instance per hour."
+        },
+        {
+          "name": "Oracle Autonomous Data Warehouse - Dedicated - Developer",
+          "price_usd_month": null,
+          "summary": "$0.00 per instance per hour."
+        }
+      ],
+      "review_note": "Official Oracle Autonomous Database on Dedicated Infrastructure pricing page fetched this session (pricing subpage; the main oracle.com/autonomous-database/pricing/ serverless table Unit price cells are blank this session): \"Oracle Autonomous Transaction Processing–Dedicated–ECPU | $0.336 | ECPU per hour\", BYOL \"$0.0807\", Developer \"$0.00 | Instance per hour\"; per-hour unit pricing, so monthly prices are null."
+    },
+    {
+      "record_id": "tech:aws",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://aws.amazon.com/lambda/pricing/",
+      "context_request_id": "77416b87-dc98-46be-a7a8-07779327e239",
+      "evidence_note": "Official AWS pricing overview fetched this session: \"With AWS you pay only for the individual services you need, for as long as you use them\"; representative AWS service pricing page (Lambda, linked from AWS pricing) fetched this session: \"Request charges: $0.20 per million requests\" and \"Monthly compute charges: 20M * $0.0000166667 = $333.34\" (per GB-s); usage-only, single Usage tier with monthly price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based per service with no long-term contracts required; representative AWS Lambda unit pricing: $0.20 per million requests and $0.0000166667 per GB-second of compute."
+        }
+      ],
+      "review_note": "Official AWS pricing overview fetched this session: \"With AWS you pay only for the individual services you need, for as long as you use them\"; representative AWS service pricing page (Lambda, linked from AWS pricing) fetched this session: \"Request charges: $0.20 per million requests\" and \"Monthly compute charges: 20M * $0.0000166667 = $333.34\" (per GB-s); usage-only, single Usage tier with monthly price null."
+    },
+    {
+      "record_id": "tech:gcp",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://cloud.google.com/storage/pricing",
+      "context_request_id": "a9f79034-2668-4afc-b98e-939241f9800d",
+      "evidence_note": "Official Google Cloud Compute Engine pricing page fetched this session: \"Prices on this page are listed in U.S. dollars (USD)\"; representative Google Cloud service pricing page (Cloud Storage, pricing subpage) fetched this session: \"Standard storage | $0.000027397 / 1 gibibyte hour\" and \"billed at $0.022 per GB per month for the us-central1 dual-region SKU\"; usage-only, single Usage tier with monthly price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Usage-based per service; representative Cloud Storage unit pricing: regional Standard storage $0.000027397 per GiB-hour, dual-region Standard storage $0.022 per GB per month per underlying region SKU."
+        }
+      ],
+      "review_note": "Official Google Cloud Compute Engine pricing page fetched this session: \"Prices on this page are listed in U.S. dollars (USD)\"; representative Google Cloud service pricing page (Cloud Storage, pricing subpage) fetched this session: \"Standard storage | $0.000027397 / 1 gibibyte hour\" and \"billed at $0.022 per GB per month for the us-central1 dual-region SKU\"; usage-only, single Usage tier with monthly price null."
+    },
+    {
+      "record_id": "tech:teradata",
+      "kind": "context",
+      "pricing_model_current": "enterprise",
+      "confidence": "medium",
+      "source_url": "https://www.teradata.com/pricing/teradata-cloud-service-tables",
+      "context_request_id": "0c1ca2ce-2db1-4acb-be5e-20b48012da28",
+      "evidence_note": "Official Teradata pricing page fetched this session says \"view the cloud services table\" for specific pricing; that linked cloud services table PDF fetched this session lists Teradata Unit Pricing: \"| 3-Year | $1.50 | $3.30 |\", \"| 1-Year | $2.10 | $3.30 |\", \"| Pay-as-you-go | $3.30 | $3.30 |\" under Committed Price per Unit / Pay-as-you-go Rate per Unit; per-unit pricing, so monthly prices are null.",
+      "tiers_draft": [
+        {
+          "name": "3-Year term commit",
+          "price_usd_month": null,
+          "summary": "$1.50 committed price per Teradata Unit ($3.30 pay-as-you-go rate per Unit)."
+        },
+        {
+          "name": "1-Year term commit",
+          "price_usd_month": null,
+          "summary": "$2.10 committed price per Teradata Unit ($3.30 pay-as-you-go rate per Unit)."
+        },
+        {
+          "name": "Pay-as-you-go",
+          "price_usd_month": null,
+          "summary": "$3.30 per Teradata Unit."
+        }
+      ],
+      "review_note": "Official Teradata pricing page fetched this session says \"view the cloud services table\" for specific pricing; that linked cloud services table PDF fetched this session lists Teradata Unit Pricing: \"| 3-Year | $1.50 | $3.30 |\", \"| 1-Year | $2.10 | $3.30 |\", \"| Pay-as-you-go | $3.30 | $3.30 |\" under Committed Price per Unit / Pay-as-you-go Rate per Unit; per-unit pricing, so monthly prices are null."
+    },
+    {
+      "record_id": "tech:scaleway",
+      "kind": "context",
+      "pricing_model_current": "usage_based",
+      "confidence": "medium",
+      "source_url": "https://www.scaleway.com/en/pricing/virtual-instances/",
+      "context_request_id": "626b3880-ddfb-4467-88ed-f6ddd5bc8d89",
+      "evidence_note": "Official Scaleway Virtual Instances pricing subpage (linked from scaleway.com/en/pricing/, fetched this session) lists EUR hourly rates: \"DEV1-S | 2 vCPUs | 2 GB | ... | €0.00898 /HOUR | ~€6.55 /MONTH\" and \"BASIC3-X2C-4G | ... | €0.03945 /HOUR | ~€28.79 /MONTH\"; Dedibox VPS pricing subpage fetched this session: \"starting at €4.99/month\"; prices are EUR with no conversion applied, so monthly USD prices are null and usage-only single Usage tier is drafted.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Billed per hour by instance type (EUR, quoted unconverted); e.g. DEV1-S €0.00898/hour (~€6.55/month), BASIC3-X2C-4G €0.03945/hour (~€28.79/month); Dedibox VPS starting at €4.99/month."
+        }
+      ],
+      "review_note": "Official Scaleway Virtual Instances pricing subpage (linked from scaleway.com/en/pricing/, fetched this session) lists EUR hourly rates: \"DEV1-S | 2 vCPUs | 2 GB | ... | €0.00898 /HOUR | ~€6.55 /MONTH\" and \"BASIC3-X2C-4G | ... | €0.03945 /HOUR | ~€28.79 /MONTH\"; Dedibox VPS pricing subpage fetched this session: \"starting at €4.99/month\"; prices are EUR with no conversion applied, so monthly USD prices are null and usage-only single Usage tier is drafted."
+    },
+    {
+      "record_id": "tech:typesense",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://cloud.typesense.org/pricing/calculator",
+      "context_request_id": "0487dd44-09fc-4de1-8622-a726c17f6ef4",
+      "evidence_note": "Official Typesense Cloud pricing calculator fetched this session with JSON extraction: \"Cluster $0.03 /hr\", \"Works out to $21.60 /month\", \"Bandwidth Out $0.09 /gb\"; page also states \"or start with a free cluster\"; usage-based hourly pricing varying by configured cluster, so single Usage tier with monthly price null.",
+      "tiers_draft": [
+        {
+          "name": "Usage",
+          "price_usd_month": null,
+          "summary": "Hourly cluster pricing from $0.03/hr (works out to $21.60/month for the configuration shown); bandwidth out $0.09/gb; free cluster tier available."
+        }
+      ],
+      "review_note": "Official Typesense Cloud pricing calculator fetched this session with JSON extraction: \"Cluster $0.03 /hr\", \"Works out to $21.60 /month\", \"Bandwidth Out $0.09 /gb\"; page also states \"or start with a free cluster\"; usage-based hourly pricing varying by configured cluster, so single Usage tier with monthly price null."
+    },
+    {
+      "record_id": "tech:qt",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.qt.io/development/qt-for-small-business",
+      "context_request_id": "78f4f9b9-735b-4504-986b-308aa600e94b",
+      "evidence_note": "Official Qt for Small Business pricing subpage fetched this session (main qt.io/pricing page lists no numeric prices in fetched excerpts): \"Qt for Application Development Enterprise has all the Qt features for mobile and desktop for small businesses for 546 EUR ($618) per year\" and \"Qt for Device Creation Professional ... just for 1090 EUR ($1090) per year\"; annual term-based prices, so monthly prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Qt for Application Development Enterprise (ADE-SB)",
+          "price_usd_month": null,
+          "summary": "$618 per year (546 EUR) for eligible small businesses; term-based (12 months), max 3 small business licenses per company."
+        },
+        {
+          "name": "Qt for Device Creation Professional (DCP-SB)",
+          "price_usd_month": null,
+          "summary": "$1090 per year (1090 EUR) for eligible small businesses; term-based (12 months), create both applications and devices."
+        }
+      ],
+      "review_note": "Official Qt for Small Business pricing subpage fetched this session (main qt.io/pricing page lists no numeric prices in fetched excerpts): \"Qt for Application Development Enterprise has all the Qt features for mobile and desktop for small businesses for 546 EUR ($618) per year\" and \"Qt for Device Creation Professional ... just for 1090 EUR ($1090) per year\"; annual term-based prices, so monthly prices are null."
+    },
+    {
+      "record_id": "tech:qmake",
+      "kind": "context",
+      "pricing_model_current": "freemium",
+      "confidence": "medium",
+      "source_url": "https://www.qt.io/development/qt-for-small-business",
+      "context_request_id": "78f4f9b9-735b-4504-986b-308aa600e94b",
+      "evidence_note": "Same official Qt pricing as tech:qt: Qt for Small Business pricing subpage fetched this session lists \"Qt for Application Development Enterprise ... 546 EUR ($618) per year\" and \"Qt for Device Creation Professional ... 1090 EUR ($1090) per year\" (qmake ships with Qt); annual term-based prices, so monthly prices are null.",
+      "tiers_draft": [
+        {
+          "name": "Qt for Application Development Enterprise (ADE-SB)",
+          "price_usd_month": null,
+          "summary": "$618 per year (546 EUR) for eligible small businesses; term-based (12 months), max 3 small business licenses per company."
+        },
+        {
+          "name": "Qt for Device Creation Professional (DCP-SB)",
+          "price_usd_month": null,
+          "summary": "$1090 per year (1090 EUR) for eligible small businesses; term-based (12 months), create both applications and devices."
+        }
+      ],
+      "review_note": "Same official Qt pricing as tech:qt: Qt for Small Business pricing subpage fetched this session lists \"Qt for Application Development Enterprise ... 546 EUR ($618) per year\" and \"Qt for Device Creation Professional ... 1090 EUR ($1090) per year\" (qmake ships with Qt); annual term-based prices, so monthly prices are null."
+    }
+  ]
+}

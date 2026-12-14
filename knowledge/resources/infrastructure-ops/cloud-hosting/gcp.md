@@ -29,6 +29,10 @@ pricing:
   summary: "Proprietary cloud billed by usage per service; current prices belong on official Google Cloud pricing docs and are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: 'Usage-based per service; representative Cloud Storage unit pricing: regional Standard storage $0.000027397 per GiB-hour, dual-region Standard storage $0.022 per GB per month per underlying region SKU.'
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -84,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:gcp: license.spdx (source: https://cloud.google.com/pricing).'
     source_url: https://cloud.google.com/pricing
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: context draft applied to tech:gcp: pricing.tiers (source: https://cloud.google.com/storage/pricing).'
+    source_url: https://cloud.google.com/storage/pricing
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

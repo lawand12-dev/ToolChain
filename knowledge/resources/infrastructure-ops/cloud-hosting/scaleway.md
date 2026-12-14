@@ -31,6 +31,10 @@ pricing:
   summary: "Proprietary cloud billed per instance, storage, and requests; the scaleway-cli client is open source but current service prices are not pinned here."
   status: "unknown"
   evidence_ids: ["ev-001", "ev-002"]
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Billed per hour by instance type (EUR, quoted unconverted); e.g. DEV1-S €0.00898/hour (~€6.55/month), BASIC3-X2C-4G €0.03945/hour (~€28.79/month); Dedibox VPS starting at €4.99/month.
 platforms: ["linux", "macos", "windows", "browser", "cloud"]
 software_status:
   state: "active"
@@ -99,6 +103,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:scaleway: versions.latest_stable (source: https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0).'
     source_url: https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:scaleway: pricing.tiers (source: https://www.scaleway.com/en/pricing/virtual-instances/).'
+    source_url: https://www.scaleway.com/en/pricing/virtual-instances/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

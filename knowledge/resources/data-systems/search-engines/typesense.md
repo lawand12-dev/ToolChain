@@ -40,6 +40,10 @@ pricing:
   status: verified
   evidence_ids:
     - ev-002
+  tiers:
+    - name: Usage
+      price_usd_month: null
+      summary: Hourly cluster pricing from $0.03/hr (works out to $21.60/month for the configuration shown); bandwidth out $0.09/gb; free cluster tier available.
 platforms:
   - linux
   - macos
@@ -157,6 +161,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: context draft applied to tech:typesense: pricing.tiers (source: https://cloud.typesense.org/pricing/calculator).'
+    source_url: https://cloud.typesense.org/pricing/calculator
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - Exact memory multiplier depends heavily on field faceting, infix indexing, and vector embedding dimensions and must be benchmarked on real documents.
 spec:

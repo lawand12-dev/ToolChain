@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0", "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "freemium", "summary": null, "status": "verified", "evidence_ids": ["ev-002"]}
+pricing: {"model": "freemium", "summary": null, "status": "verified", "evidence_ids": ["ev-002"], "tiers": [{name: "Qt for Application Development Enterprise (ADE-SB)", price_usd_month: null, summary: "$618 per year (546 EUR) for eligible small businesses; term-based (12 months), max 3 small business licenses per company."}, {name: "Qt for Device Creation Professional (DCP-SB)", price_usd_month: null, summary: "$1090 per year (1090 EUR) for eligible small businesses; term-based (12 months), create both applications and devices."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["C++", "Qt"]
 software_status:
@@ -49,6 +49,12 @@ evidence:
     claim: 'Staging draft evidence: registry draft applied to tech:qmake: license.spdx (source: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml).'
     source_url: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: context draft applied to tech:qmake: pricing.tiers (source: https://www.qt.io/development/qt-for-small-business).'
+    source_url: https://www.qt.io/development/qt-for-small-business
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
 unknowns:

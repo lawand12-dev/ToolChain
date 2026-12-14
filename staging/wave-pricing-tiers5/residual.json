@@ -1,0 +1,122 @@
+[
+  {
+    "record_id": "plugin:tabnine",
+    "reason": "Re-fetched once this session (contact-sales-only limit): tabnine.com/pricing redirect page (Tricentis contact-us) still quotes \"our sales team is here to help\" under \"Talk with a sales expert\"; JSON extraction: \"No numeric prices or named pricing tiers are listed.\"",
+    "url": "https://www.tricentis.com/contact-us?utm_source=www.tabnine.com&utm_medium=referral&utm_campaign=redirect"
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official Aqua Platform Pricing still states only \"Pricing is based on the number of code repositories.\" and \"Pricing is based on the number of workloads, such as AWS EC2 instances, Fargate containers, Lambda functions, etc.\" with Request a Trial / Get a Demo; no numeric rates or named price tiers.",
+    "url": "https://www.aquasec.com/pricing/"
+  },
+  {
+    "record_id": "tech:equinix-metal",
+    "reason": "Re-fetched once this session: metal.equinix.com/pricing/ redirect target docs.equinix.com/goodbye-metal/ is a shutdown FAQ (\"answers common questions about the shutdown of Equinix Metal on June 30, 2026\"; \"No. The last Metal invoices will be issued on July 2, 2026\"); no pricing tiers fetched.",
+    "url": "https://docs.equinix.com/goodbye-metal/"
+  },
+  {
+    "record_id": "tech:hazelcast",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official Hazelcast pricing page still states \"Let's discuss your requirements. Reach out to us for pricing details on the Hazelcast platform.\"; Hazelcast Cloud is pay-as-you-go or pre-paid credits with no numeric prices fetched.",
+    "url": "https://hazelcast.com/pricing/"
+  },
+  {
+    "record_id": "tech:marqo",
+    "reason": "Re-fetched once this session (contact-sales-only limit): marqo.ai/pricing redirect to /book-demo still demo-only (\"Book a 30-minute demo\"); JSON extraction: \"Contact/demo only; no numeric prices or named tiers stated.\"",
+    "url": "https://www.marqo.ai/book-demo"
+  },
+  {
+    "record_id": "tech:patronus",
+    "reason": "Re-fetched once this session (contact-sales-only limit): patronus.ai/pricing redirect to /contact still contact-only, quoting \"contact@patronus.ai\"; no pricing tiers or numeric prices fetched.",
+    "url": "https://www.patronus.ai/contact"
+  },
+  {
+    "record_id": "tech:picovoice",
+    "reason": "Re-fetched once this session (contact-sales-only limit): picovoice.ai/pricing redirect to /contact/ still contact-sales only, quoting \"Contact our sales experts about on-device AI SDKs for real-time voice, language, and vision understanding.\"; no numeric prices fetched.",
+    "url": "https://picovoice.ai/contact/"
+  },
+  {
+    "record_id": "tech:segment",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official Twilio Segment pricing still custom-volume only, quoting \"Contact sales for a custom quote.\" and \"CDP plans use custom volume pricing billed by invoice.\"; no numeric prices fetched.",
+    "url": "https://www.twilio.com/en-us/pricing/customer-data"
+  },
+  {
+    "record_id": "tech:prisma-cloud",
+    "reason": "Official Prisma Cloud page re-fetched this session: \"Prisma Cloud uses a credit-based licensing module\" and editions are deployment models (\"SaaS (Prisma Cloud Enterprise Edition) and Self-Hosted (Prisma Cloud Compute Edition)\") with no numeric prices; official docs search this session found no numeric Prisma Cloud credit prices.",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud"
+  },
+  {
+    "record_id": "tech:superglue",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official superglue pricing page still quote-only, quoting \"We agree the price with each firm, based on the number of seats and the expected usage, with an annual license. Talk to us and we put a quote together\"; no numeric prices.",
+    "url": "https://superglue.ai/pricing/"
+  },
+  {
+    "record_id": "tech:tencent",
+    "reason": "New channels tried this session: official Tencent Cloud pricing hub, CVM pricing subpage (tencentcloud.com/pricing/cvm) and COS pricing subpage (tencentcloud.com/pricing/cos?lang=en) expose only the JS price calculator with no numeric prices in fetched excerpts, and the CVM billing-overview docs page (document/product/213/2179) names billing modes (yearly/monthly, pay-as-you-go, spot) with no numeric USD prices; no Usage tier price can be quoted without conversion/guessing.",
+    "url": "https://www.tencentcloud.com/pricing"
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official Wiz Platform Pricing page still custom-quote only, quoting \"we'll get you a customized quote ASAP\"; named offerings (Wiz One, Wiz Go, À la Carte) show no numeric prices.",
+    "url": "https://www.wiz.io/pricing"
+  },
+  {
+    "record_id": "tech:iar",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official IAR how-to-buy page names \"User license — built for developers\" and \"Capacity license — built for CI/CD and automated builds\" but publishes no prices; iar.com/buy is a Contact sales page.",
+    "url": "https://www.iar.com/embedded-development-tools/how-to-buy"
+  },
+  {
+    "record_id": "tech:pachyderm",
+    "reason": "Official pachyderm.com/pricing re-scrape this session failed again with decisive error \"WEBSITE_ACCESS_ERROR: The page could not be retrieved or had no usable content.\"; site: search found no official Pachyderm pricing page with tiers, so no verified tiers.",
+    "url": "https://www.pachyderm.com/pricing"
+  },
+  {
+    "record_id": "tech:chronosphere",
+    "reason": "chronosphere.io/pricing re-scrape this session returned HTTP 404; official faqs page (found via search) describes pricing based on retained useful data / pipeline throughput with no numeric rates, and no official pricing subpage with tiers was fetched.",
+    "url": "https://chronosphere.io/pricing"
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "CNY-only → residual per rules: official Huawei Cloud GaussDB pricing page re-fetched this session is in Chinese and shows only a CNY example \"0.68元/小时\" (\"0.68*1=0.68元\"), with billing modes annual/monthly, on-demand hourly, spot; the intl/en-us GaussDB pricing URL returned HTTP 404; no USD prices, and no currency conversion applied.",
+    "url": "https://www.huaweicloud.com/product/gaussdb/pricing.html"
+  },
+  {
+    "record_id": "tech:keeper",
+    "reason": "New JSON/highlights channel tried this session: keepersecurity.com/pricing/business-and-enterprise.html returned empty highlights and tiers=[] (JS pricing content not in fetched excerpts), and keepersecurity.com/secrets-manager/ returned HTTP 404; no numeric Secrets Manager rates fetched from official pages.",
+    "url": "https://www.keepersecurity.com/pricing/business-and-enterprise.html"
+  },
+  {
+    "record_id": "tech:sora",
+    "reason": "New docs channels tried this session: developers.openai.com/api/docs/guides/video-generation states \"The Sora 2 models and Videos API were shut down on September 24, 2026 and are no longer available\" with no pricing, and developers.openai.com/api/docs/pricing highlights show token/tool rates with no Sora video-generation per-second rates.",
+    "url": "https://developers.openai.com/api/docs/guides/video-generation"
+  },
+  {
+    "record_id": "tech:devto",
+    "reason": "dev.to/pricing re-fetched this session still redirects to a profile page titled \"(Free Forever) — DEV Community Profile\" with only \"loading...\" content and tiers=[]; no official DEV pricing tiers fetched.",
+    "url": "https://dev.to/pricing"
+  },
+  {
+    "record_id": "tech:multion",
+    "reason": "Successor homepage theagi.company re-fetched this session shows only \"Talk to us\" / \"Book a call\" actions (\"AGI, Inc. builds fast, private action AI for your phone or computer\"); no pricing tiers or numeric prices fetched.",
+    "url": "https://theagi.company/"
+  },
+  {
+    "record_id": "tech:orca-security",
+    "reason": "Re-fetched once this session (contact-sales-only limit): official Orca Security homepage (orca.security/pricing returned HTTP 404 previously) is demo/contact only with repeated \"Get a Demo\" actions; extractor tiers=[] with no plan names or numeric prices.",
+    "url": "https://orca.security/"
+  },
+  {
+    "record_id": "tech:bytewax",
+    "reason": "Official site retry this session (bytewax.io/pricing, apex host) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official Bytewax pricing page fetched.",
+    "url": "https://www.bytewax.io/pricing"
+  },
+  {
+    "record_id": "tech:lepton",
+    "reason": "Official site retry this session (www.lepton.ai/pricing) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official Lepton AI pricing tiers fetched/verified this session.",
+    "url": "https://www.lepton.ai/pricing"
+  },
+  {
+    "record_id": "tech:ultralight",
+    "reason": "Official site retry this session (www.ultralightjs.com/pricing) failed with decisive error \"WEBSITE_NOT_FOUND: The URL's hostname does not exist. Check the URL for typos.\"; no official Ultralight pricing page fetched.",
+    "url": "https://ultralightjs.com/pricing"
+  }
+]

@@ -29,6 +29,25 @@ pricing:
   model: "usage_based"
   summary: "Managed MCP accesses Oracle Autonomous AI Database priced hourly per ECPU/instance plus storage per GB-month on official pricing page (amounts not in scraped highlights)."
   status: verified
+  tiers:
+    - name: Oracle Autonomous Transaction Processing–Dedicated–ECPU
+      price_usd_month: null
+      summary: $0.336 per ECPU per hour.
+    - name: Oracle Autonomous Data Warehouse–Dedicated–ECPU
+      price_usd_month: null
+      summary: $0.336 per ECPU per hour.
+    - name: Oracle Autonomous Transaction Processing - ECPU - BYOL
+      price_usd_month: null
+      summary: $0.0807 per ECPU per hour, bring-your-own-license.
+    - name: Oracle Autonomous Data Warehouse - ECPU - BYOL
+      price_usd_month: null
+      summary: $0.0807 per ECPU per hour, bring-your-own-license.
+    - name: Oracle Autonomous Transaction Processing - Dedicated - Developer
+      price_usd_month: null
+      summary: $0.00 per instance per hour.
+    - name: Oracle Autonomous Data Warehouse - Dedicated - Developer
+      price_usd_month: null
+      summary: $0.00 per instance per hour.
 platforms: [cloud]
 languages: ["SQL"]
 software_status:
