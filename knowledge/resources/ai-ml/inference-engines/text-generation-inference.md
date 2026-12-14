@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2023-02-03"
+      status: eol
+      released_at: '2023-02-03'
     - major: '1'
-      status: unknown
-      released_at: "2023-07-28"
+      status: eol
+      released_at: '2023-07-28'
     - major: '2'
-      status: unknown
-      released_at: "2024-04-12"
+      status: eol
+      released_at: '2024-04-12'
     - major: '3'
       status: current
-      released_at: "2024-12-09"
+      released_at: '2024-12-09'
 fit:
   use_when:
     - {"statement": "You want a production-ready Hugging Face-native server for an open-weight LLM with batching and quantization options.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -87,6 +87,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/huggingface/text-generation-inference). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/huggingface/text-generation-inference
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported models, quantisation formats, and hardware backends change per release; check the release notes for your model."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

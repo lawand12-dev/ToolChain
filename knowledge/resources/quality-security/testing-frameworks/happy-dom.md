@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 21.0.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "21.0.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-09-15"}, {major: "1", status: "unknown", released_at: "2020-10-04"}, {major: "2", status: "unknown", released_at: "2020-12-14"}, {major: "3", status: "unknown", released_at: "2022-04-26"}, {major: "4", status: "unknown", released_at: "2022-05-19"}, {major: "5", status: "unknown", released_at: "2022-05-31"}, {major: "6", status: "unknown", released_at: "2022-06-30"}, {major: "7", status: "unknown", released_at: "2022-10-05"}, {major: "8", status: "unknown", released_at: "2022-12-07"}, {major: "9", status: "unknown", released_at: "2023-04-01"}, {major: "10", status: "unknown", released_at: "2023-07-05"}, {major: "11", status: "unknown", released_at: "2023-09-06"}, {major: "12", status: "unknown", released_at: "2023-09-15"}, {major: "13", status: "unknown", released_at: "2024-01-10"}, {major: "14", status: "unknown", released_at: "2024-03-19"}, {major: "15", status: "unknown", released_at: "2024-08-21"}, {major: "16", status: "unknown", released_at: "2024-12-27"}, {major: "17", status: "unknown", released_at: "2025-02-05"}, {major: "18", status: "unknown", released_at: "2025-06-10"}, {major: "19", status: "unknown", released_at: "2025-09-28"}, {major: "20", status: "unknown", released_at: "2025-10-09"}, {major: "21", status: "current", released_at: "2026-10-11"}]}
+versions: {"scheme":"semver","latest_stable":"21.0.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-09-15"},{"major":"1","status":"eol","released_at":"2020-10-04"},{"major":"2","status":"eol","released_at":"2020-12-14"},{"major":"3","status":"eol","released_at":"2022-04-26"},{"major":"4","status":"eol","released_at":"2022-05-19"},{"major":"5","status":"eol","released_at":"2022-05-31"},{"major":"6","status":"eol","released_at":"2022-06-30"},{"major":"7","status":"eol","released_at":"2022-10-05"},{"major":"8","status":"eol","released_at":"2022-12-07"},{"major":"9","status":"eol","released_at":"2023-04-01"},{"major":"10","status":"eol","released_at":"2023-07-05"},{"major":"11","status":"eol","released_at":"2023-09-06"},{"major":"12","status":"eol","released_at":"2023-09-15"},{"major":"13","status":"unknown","released_at":"2024-01-10"},{"major":"14","status":"unknown","released_at":"2024-03-19"},{"major":"15","status":"unknown","released_at":"2024-08-21"},{"major":"16","status":"unknown","released_at":"2024-12-27"},{"major":"17","status":"unknown","released_at":"2025-02-05"},{"major":"18","status":"unknown","released_at":"2025-06-10"},{"major":"19","status":"unknown","released_at":"2025-09-28"},{"major":"20","status":"unknown","released_at":"2025-10-09"},{"major":"21","status":"current","released_at":"2026-10-11"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Happy DOM is a JavaScript implementation of a web browser without its graphical user interface."
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/happy-dom). npm time: major 0 last published 2020-05-14; major 3 first published 2022-04-26; zero publishes since || npm time: major 1 last publi…'
+    source_url: https://registry.npmjs.org/happy-dom
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

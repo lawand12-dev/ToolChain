@@ -49,23 +49,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '2021'
-      status: unknown
-      released_at: "2021-03-23"
+      status: eol
+      released_at: '2021-03-23'
     - major: '2022'
       status: unknown
-      released_at: "2022-03-22"
+      released_at: '2022-03-22'
     - major: '2023'
       status: unknown
-      released_at: "2023-05-31"
+      released_at: '2023-05-31'
     - major: '2024'
       status: unknown
-      released_at: "2024-03-06"
+      released_at: '2024-03-06'
     - major: '2025'
       status: unknown
-      released_at: "2025-02-06"
+      released_at: '2025-02-06'
     - major: '2026'
       status: current
-      released_at: "2026-02-23"
+      released_at: '2026-02-23'
 fit:
   use_when:
     - {"statement": "You deploy models on Intel CPU/GPU/NPU hardware and need optimised inference beyond a generic runtime.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -105,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/openvino/json). pypi releases: major 2021 last published 2021-11-17; major 2023 first published 2023-05-31; zero publishes since'
+    source_url: https://pypi.org/pypi/openvino/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported devices, operators, and conversion paths vary by OpenVINO release; pin runtime, converted IR, and device drivers as one tested set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

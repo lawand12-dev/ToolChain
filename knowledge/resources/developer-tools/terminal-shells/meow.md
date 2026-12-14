@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.1.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-10-12"}, {major: "2", status: "unknown", released_at: "2014-10-21"}, {major: "3", status: "unknown", released_at: "2015-01-23"}, {major: "4", status: "unknown", released_at: "2017-11-26"}, {major: "5", status: "unknown", released_at: "2018-04-25"}, {major: "6", status: "unknown", released_at: "2019-12-07"}, {major: "7", status: "unknown", released_at: "2020-05-07"}, {major: "8", status: "unknown", released_at: "2020-10-28"}, {major: "9", status: "unknown", released_at: "2021-01-07"}, {major: "10", status: "unknown", released_at: "2021-05-05"}, {major: "11", status: "unknown", released_at: "2022-10-11"}, {major: "12", status: "unknown", released_at: "2023-05-02"}, {major: "13", status: "unknown", released_at: "2023-12-22"}, {major: "14", status: "current", released_at: "2025-09-15"}]}
+versions: {"scheme":"semver","latest_stable":"14.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-10-12"},{"major":"2","status":"eol","released_at":"2014-10-21"},{"major":"3","status":"eol","released_at":"2015-01-23"},{"major":"4","status":"eol","released_at":"2017-11-26"},{"major":"5","status":"eol","released_at":"2018-04-25"},{"major":"6","status":"eol","released_at":"2019-12-07"},{"major":"7","status":"eol","released_at":"2020-05-07"},{"major":"8","status":"eol","released_at":"2020-10-28"},{"major":"9","status":"eol","released_at":"2021-01-07"},{"major":"10","status":"eol","released_at":"2021-05-05"},{"major":"11","status":"eol","released_at":"2022-10-11"},{"major":"12","status":"eol","released_at":"2023-05-02"},{"major":"13","status":"unknown","released_at":"2023-12-22"},{"major":"14","status":"current","released_at":"2025-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CLI app helper (meow package)."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/meow). npm time: major 1 last published 2014-10-12; major 4 first published 2017-11-26; zero publishes since || npm time: major 2 last published…'
+    source_url: https://registry.npmjs.org/meow
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

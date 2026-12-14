@@ -44,14 +44,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-02-23"
+      status: eol
+      released_at: '2021-02-23'
     - major: '1'
       status: unknown
-      released_at: "2021-05-10"
+      released_at: '2021-05-10'
     - major: '2'
       status: current
-      released_at: "2025-07-20"
+      released_at: '2025-07-20'
 fit:
   use_when:
     - {statement: "Async Python services store documents in MongoDB and want Pydantic models mapped to collections.", evidence_ids: ["ev-002"]}
@@ -262,6 +262,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/beanie/json). pypi releases: major 0 last published 2021-04-25; major 2 first published 2025-07-20; zero publishes since'
+    source_url: https://pypi.org/pypi/beanie/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Beanie v3 upgrade behaviour and migration compatibility across major versions were not verified in this record."

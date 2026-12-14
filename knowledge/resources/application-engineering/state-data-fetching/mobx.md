@@ -49,26 +49,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-02-19"
+      status: eol
+      released_at: '2016-02-19'
     - major: '2'
-      status: unknown
-      released_at: "2016-02-26"
+      status: eol
+      released_at: '2016-02-26'
     - major: '3'
-      status: unknown
-      released_at: "2017-01-09"
+      status: eol
+      released_at: '2017-01-09'
     - major: '4'
-      status: unknown
-      released_at: "2018-03-12"
+      status: eol
+      released_at: '2018-03-12'
     - major: '5'
-      status: unknown
-      released_at: "2018-06-07"
+      status: eol
+      released_at: '2018-06-07'
     - major: '6'
       status: unknown
-      released_at: "2020-09-30"
+      released_at: '2020-09-30'
     - major: '7'
       status: current
-      released_at: "2026-07-30"
+      released_at: '2026-07-30'
 fit:
   use_when:
     - {statement: "Your models are naturally object graphs that should react transparently when mutated through actions.", evidence_ids: ["ev-002"]}
@@ -97,6 +97,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mobx). npm time: major 0 last published 2016-02-19; major 4 first published 2018-02-27; zero publishes since || npm time: major 2 last published…'
+    source_url: https://registry.npmjs.org/mobx
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

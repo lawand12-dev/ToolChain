@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 27.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "27.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-01-03"}, {major: "17", status: "unknown", released_at: "2013-07-03"}, {major: "18", status: "unknown", released_at: "2013-08-27"}, {major: "19", status: "unknown", released_at: "2014-06-12"}, {major: "20", status: "unknown", released_at: "2019-11-09"}, {major: "21", status: "unknown", released_at: "2023-07-17"}, {major: "22", status: "unknown", released_at: "2024-04-16"}, {major: "23", status: "unknown", released_at: "2024-08-10"}, {major: "24", status: "unknown", released_at: "2026-01-23"}, {major: "25", status: "unknown", released_at: "2026-02-01"}, {major: "26", status: "unknown", released_at: "2026-05-05"}, {major: "27", status: "current", released_at: "2026-11-10"}]}
+versions: {"scheme":"semver","latest_stable":"27.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-01-03"},{"major":"17","status":"eol","released_at":"2013-07-03"},{"major":"18","status":"eol","released_at":"2013-08-27"},{"major":"19","status":"eol","released_at":"2014-06-12"},{"major":"20","status":"eol","released_at":"2019-11-09"},{"major":"21","status":"eol","released_at":"2023-07-17"},{"major":"22","status":"unknown","released_at":"2024-04-16"},{"major":"23","status":"unknown","released_at":"2024-08-10"},{"major":"24","status":"unknown","released_at":"2026-01-23"},{"major":"25","status":"unknown","released_at":"2026-02-01"},{"major":"26","status":"unknown","released_at":"2026-05-05"},{"major":"27","status":"current","released_at":"2026-11-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python WSGI HTTP server for Unix supporting pre-fork workers and production deployments."
@@ -165,6 +165,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/benoitc/gunicorn). README for benoitc/gunicorn describes “Python WSGI HTTP server for Unix supporting pre-fork workers and production deployments.”; install tokens…'
     source_url: https://github.com/benoitc/gunicorn
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-017
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/gunicorn/json). pypi releases: major 0 last published 2013-04-24; major 19 first published 2014-06-12; zero publishes since || pypi releases: major 17…'
+    source_url: https://pypi.org/pypi/gunicorn/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

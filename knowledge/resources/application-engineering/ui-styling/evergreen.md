@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2018-02-06"
+      status: eol
+      released_at: '2018-02-06'
     - major: '2'
-      status: unknown
-      released_at: "2018-02-20"
+      status: eol
+      released_at: '2018-02-20'
     - major: '3'
-      status: unknown
-      released_at: "2018-03-28"
+      status: eol
+      released_at: '2018-03-28'
     - major: '4'
-      status: unknown
-      released_at: "2018-10-16"
+      status: eol
+      released_at: '2018-10-16'
     - major: '5'
-      status: unknown
-      released_at: "2020-08-03"
+      status: eol
+      released_at: '2020-08-03'
     - major: '6'
       status: unknown
-      released_at: "2021-05-12"
+      released_at: '2021-05-12'
     - major: '7'
       status: current
-      released_at: "2023-01-17"
+      released_at: '2023-01-17'
 fit:
   use_when:
     - {statement: "You are building a React product interface and want Segment's accessible component set with theming primitives.", evidence_ids: ["ev-002"]}
@@ -86,6 +86,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/evergreen-ui). npm time: major 1 last published 2018-02-13; major 5 first published 2020-04-21; zero publishes since || npm time: major 2 last pu…'
+    source_url: https://registry.npmjs.org/evergreen-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Evergreen releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

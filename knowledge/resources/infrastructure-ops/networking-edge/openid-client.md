@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.9.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-07-08"}, {major: "1", status: "unknown", released_at: "2016-11-17"}, {major: "2", status: "unknown", released_at: "2018-04-12"}, {major: "3", status: "unknown", released_at: "2019-05-11"}, {major: "4", status: "unknown", released_at: "2020-09-09"}, {major: "5", status: "unknown", released_at: "2021-10-27"}, {major: "6", status: "current", released_at: "2024-10-15"}]}
+versions: {"scheme":"semver","latest_stable":"6.9.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-08"},{"major":"1","status":"eol","released_at":"2016-11-17"},{"major":"2","status":"eol","released_at":"2018-04-12"},{"major":"3","status":"eol","released_at":"2019-05-11"},{"major":"4","status":"eol","released_at":"2020-09-09"},{"major":"5","status":"unknown","released_at":"2021-10-27"},{"major":"6","status":"current","released_at":"2024-10-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: OAuth 2 / OpenID Connect Client API for JavaScript Runtimes."
@@ -69,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/openid-client). npm time: major 0 last published 2016-11-02; major 2 first published 2018-04-12; zero publishes since || npm time: major 1 last p…'
+    source_url: https://registry.npmjs.org/openid-client
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

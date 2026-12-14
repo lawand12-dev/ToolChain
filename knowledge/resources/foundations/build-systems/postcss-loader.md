@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.2.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2017-05-08"}, {major: "3", status: "unknown", released_at: "2018-08-08"}, {major: "4", status: "unknown", released_at: "2020-09-07"}, {major: "5", status: "unknown", released_at: "2021-02-02"}, {major: "6", status: "unknown", released_at: "2021-06-10"}, {major: "7", status: "unknown", released_at: "2022-05-18"}, {major: "8", status: "current", released_at: "2024-01-16"}]}
+versions: {"scheme":"semver","latest_stable":"8.2.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-05-08"},{"major":"3","status":"eol","released_at":"2018-08-08"},{"major":"4","status":"eol","released_at":"2020-09-07"},{"major":"5","status":"eol","released_at":"2021-02-02"},{"major":"6","status":"eol","released_at":"2021-06-10"},{"major":"7","status":"unknown","released_at":"2022-05-18"},{"major":"8","status":"current","released_at":"2024-01-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PostCSS loader for webpack."
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/postcss-loader). README for webpack/postcss-loader describes “PostCSS loader for webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/postcss-loader
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss-loader). npm time: major 2 last published 2018-07-10; major 4 first published 2020-09-07; zero publishes since || npm time: major 3 last…'
+    source_url: https://registry.npmjs.org/postcss-loader
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

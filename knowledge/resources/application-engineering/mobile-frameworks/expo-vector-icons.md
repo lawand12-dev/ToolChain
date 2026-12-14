@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.1.1", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2017-03-03"}, {major: "5", status: "unknown", released_at: "2017-05-17"}, {major: "6", status: "unknown", released_at: "2017-10-22"}, {major: "8", status: "unknown", released_at: "2018-10-03"}, {major: "9", status: "unknown", released_at: "2019-01-04"}, {major: "10", status: "unknown", released_at: "2019-03-13"}, {major: "11", status: "unknown", released_at: "2020-04-25"}, {major: "12", status: "unknown", released_at: "2020-12-02"}, {major: "13", status: "unknown", released_at: "2022-04-20"}, {major: "14", status: "unknown", released_at: "2024-01-05"}, {major: "15", status: "current", released_at: "2025-08-21"}]}
+versions: {"scheme":"semver","latest_stable":"15.1.1","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2017-03-03"},{"major":"5","status":"eol","released_at":"2017-05-17"},{"major":"6","status":"eol","released_at":"2017-10-22"},{"major":"8","status":"eol","released_at":"2018-10-03"},{"major":"9","status":"eol","released_at":"2019-01-04"},{"major":"10","status":"eol","released_at":"2019-03-13"},{"major":"11","status":"eol","released_at":"2020-04-25"},{"major":"12","status":"eol","released_at":"2020-12-02"},{"major":"13","status":"eol","released_at":"2022-04-20"},{"major":"14","status":"unknown","released_at":"2024-01-05"},{"major":"15","status":"current","released_at":"2025-08-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Expo vector icon fonts and components for React Native."
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40expo%2Fvector-icons). npm time: major 4 last published 2017-05-17; major 7 first published 2018-08-29; zero publishes since || npm time: major…'
+    source_url: https://registry.npmjs.org/%40expo%2Fvector-icons
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

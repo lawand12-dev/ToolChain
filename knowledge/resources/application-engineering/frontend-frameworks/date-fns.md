@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-10-06"
+      status: eol
+      released_at: '2014-10-06'
     - major: '1'
-      status: unknown
-      released_at: "2016-05-18"
+      status: eol
+      released_at: '2016-05-18'
     - major: '2'
-      status: unknown
-      released_at: "2019-08-20"
+      status: eol
+      released_at: '2019-08-20'
     - major: '3'
       status: unknown
-      released_at: "2023-12-18"
+      released_at: '2023-12-18'
     - major: '4'
       status: current
-      released_at: "2024-09-16"
+      released_at: '2024-09-16'
     - major: '5'
       status: unknown
-      released_at: "2026-05-29"
+      released_at: '2026-05-29'
 fit:
   use_when:
     - {statement: "You need immutable date arithmetic and formatting from small, named pure functions such as addDays, formatISO, and compareAsc.", evidence_ids: ["ev-002"]}
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/date-fns). npm time: major 0 last published 2015-09-29; major 2 first published 2017-06-20; zero publishes since || npm time: major 1 last publis…'
+    source_url: https://registry.npmjs.org/date-fns
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official date-fns releases."
   - "Timezone-adjacent packages such as @date-fns/tz were not pinned in this revision."

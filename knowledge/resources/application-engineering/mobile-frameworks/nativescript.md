@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-04-28"
+      status: eol
+      released_at: '2015-04-28'
     - major: '1'
-      status: unknown
-      released_at: "2015-04-29"
+      status: eol
+      released_at: '2015-04-29'
     - major: '2'
-      status: unknown
-      released_at: "2016-04-27"
+      status: eol
+      released_at: '2016-04-27'
     - major: '3'
-      status: unknown
-      released_at: "2017-05-22"
+      status: eol
+      released_at: '2017-05-22'
     - major: '4'
-      status: unknown
-      released_at: "2018-04-12"
+      status: eol
+      released_at: '2018-04-12'
     - major: '6'
       status: current
-      released_at: "2019-07-17"
+      released_at: '2019-07-17'
     - major: '7'
       status: unknown
-      released_at: "2020-09-03"
+      released_at: '2020-09-03'
 fit:
   use_when:
     - {statement: "You want truly native iOS/Android controls and direct platform API access from one TypeScript codebase.", evidence_ids: ["ev-002"]}
@@ -256,6 +256,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-022
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/nativescript). npm time: major 0 last published 2015-04-21; major 3 first published 2017-02-09; zero publishes since || npm time: major 1 last pu…'
+    source_url: https://registry.npmjs.org/nativescript
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official NativeScript releases."
   - "Exact current template/flavor support (plain TS, Vue, Angular) was not pinned in this revision."

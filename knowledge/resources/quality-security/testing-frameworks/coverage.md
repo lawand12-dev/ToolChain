@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.18.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: null}, {major: "3", status: "unknown", released_at: "2009-06-14"}, {major: "4", status: "unknown", released_at: "2015-09-20"}, {major: "5", status: "unknown", released_at: "2019-12-14"}, {major: "6", status: "unknown", released_at: "2021-10-03"}, {major: "7", status: "current", released_at: "2022-12-18"}]}
+versions: {"scheme":"semver","latest_stable":"7.18.0","lts":null,"tracked_majors":[{"major":"2","status":"unknown","released_at":null},{"major":"3","status":"eol","released_at":"2009-06-14"},{"major":"4","status":"eol","released_at":"2015-09-20"},{"major":"5","status":"eol","released_at":"2019-12-14"},{"major":"6","status":"unknown","released_at":"2021-10-03"},{"major":"7","status":"current","released_at":"2022-12-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Code coverage measurement for Python showing lines executed and missed by tests."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/coveragepy/coveragepy). README for coveragepy/coveragepy describes “Code coverage measurement for Python showing lines executed and missed by tests.”; install toke…'
     source_url: https://github.com/coveragepy/coveragepy
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/coverage/json). pypi releases: major 3 last published 2014-05-06; major 5 first published 2018-06-05; zero publishes since || pypi releases: major 4 l…'
+    source_url: https://pypi.org/pypi/coverage/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

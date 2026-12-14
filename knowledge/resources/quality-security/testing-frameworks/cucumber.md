@@ -48,26 +48,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '7'
-      status: unknown
-      released_at: "2020-12-21"
+      status: eol
+      released_at: '2020-12-21'
     - major: '8'
-      status: unknown
-      released_at: "2022-04-06"
+      status: eol
+      released_at: '2022-04-06'
     - major: '9'
-      status: unknown
-      released_at: "2023-02-27"
+      status: eol
+      released_at: '2023-02-27'
     - major: '10'
       status: unknown
-      released_at: "2023-10-09"
+      released_at: '2023-10-09'
     - major: '11'
       status: unknown
-      released_at: "2024-09-05"
+      released_at: '2024-09-05'
     - major: '12'
       status: unknown
-      released_at: "2025-07-13"
+      released_at: '2025-07-13'
     - major: '13'
       status: current
-      released_at: "2026-06-02"
+      released_at: '2026-06-02'
 fit:
   use_when:
     - statement: "A JavaScript/TypeScript team wants business-readable acceptance scenarios in Gherkin executed against real code."
@@ -217,6 +217,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40cucumber%2Fcucumber). npm time: major 7 last published 2022-01-10; major 9 first published 2023-02-27; zero publishes since || npm time: major…'
+    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable cucumber-js version was not pinned in this entry; check GitHub releases before pinning."
   - "This entry covers the JavaScript implementation only; other official Cucumber implementations (JVM, Ruby) use separate packages."

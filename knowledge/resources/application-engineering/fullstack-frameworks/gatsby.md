@@ -37,11 +37,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-07-22"
+      status: eol
+      released_at: '2015-07-22'
     - major: '1'
       status: current
-      released_at: "2017-07-06"
+      released_at: '2017-07-06'
 fit:
   use_when:
     - {statement: "You maintain an existing Gatsby site built on its GraphQL data layer and plugin ecosystem.", evidence_ids: ["ev-002"]}
@@ -271,6 +271,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/gatsby). npm time: major 0 last published 2017-06-15; major 3 first published 2021-02-05; zero publishes since'
+    source_url: https://registry.npmjs.org/gatsby
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Gatsby releases."
   - "The maintenance support horizon for Gatsby 5 was not pinned in this revision."

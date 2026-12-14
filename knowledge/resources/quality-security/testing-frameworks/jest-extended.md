@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-10-20"}, {major: "1", status: "unknown", released_at: "2021-10-11"}, {major: "2", status: "unknown", released_at: "2022-01-28"}, {major: "3", status: "unknown", released_at: "2022-07-09"}, {major: "4", status: "unknown", released_at: "2023-06-05"}, {major: "5", status: "unknown", released_at: "2025-05-18"}, {major: "6", status: "unknown", released_at: "2025-06-08"}, {major: "7", status: "current", released_at: "2025-11-05"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-10-20"},{"major":"1","status":"eol","released_at":"2021-10-11"},{"major":"2","status":"eol","released_at":"2022-01-28"},{"major":"3","status":"eol","released_at":"2022-07-09"},{"major":"4","status":"eol","released_at":"2023-06-05"},{"major":"5","status":"unknown","released_at":"2025-05-18"},{"major":"6","status":"unknown","released_at":"2025-06-08"},{"major":"7","status":"current","released_at":"2025-11-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Additional Jest matchers."
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jest-community/jest-extended). README for jest-community/jest-extended describes “Additional Jest matchers.” (heading: Problem); install tokens seen: npm.'
     source_url: https://github.com/jest-community/jest-extended
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jest-extended). npm time: major 0 last published 2020-01-27; major 1 first published 2021-10-11; zero publishes since || npm time: major 1 last p…'
+    source_url: https://registry.npmjs.org/jest-extended
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

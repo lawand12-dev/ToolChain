@@ -49,17 +49,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2022-04-11"
+      status: eol
+      released_at: '2022-04-11'
     - major: '1'
-      status: unknown
-      released_at: "2022-06-09"
+      status: eol
+      released_at: '2022-06-09'
     - major: '2'
       status: unknown
-      released_at: "2023-11-06"
+      released_at: '2023-11-06'
     - major: '3'
       status: current
-      released_at: "2026-08-26"
+      released_at: '2026-08-26'
 fit:
   use_when:
     - {"statement": "You need systematic ML model testing (bias, robustness, data issues) beyond accuracy metrics.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -88,6 +88,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/giskard/json). pypi releases: major 0 last published 2022-04-11; major 2 first published 2023-06-05; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/giskard/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Scan/evaluate APIs differ across major versions; pin the exact major and follow its docs rather than mixing versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

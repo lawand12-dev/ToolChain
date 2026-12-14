@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 8.5.35 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.5.35", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-12-17"}, {major: "1", status: "unknown", released_at: "2014-06-23"}, {major: "2", status: "unknown", released_at: "2014-07-23"}, {major: "3", status: "unknown", released_at: "2014-11-12"}, {major: "4", status: "unknown", released_at: "2014-12-30"}, {major: "5", status: "unknown", released_at: "2015-08-19"}, {major: "6", status: "unknown", released_at: "2017-05-06"}, {major: "7", status: "unknown", released_at: "2018-07-16"}, {major: "8", status: "current", released_at: "2020-09-15"}]}
+versions: {"scheme":"semver","latest_stable":"8.5.35","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-12-17"},{"major":"1","status":"eol","released_at":"2014-06-23"},{"major":"2","status":"eol","released_at":"2014-07-23"},{"major":"3","status":"eol","released_at":"2014-11-12"},{"major":"4","status":"eol","released_at":"2014-12-30"},{"major":"5","status":"eol","released_at":"2015-08-19"},{"major":"6","status":"eol","released_at":"2017-05-06"},{"major":"7","status":"unknown","released_at":"2018-07-16"},{"major":"8","status":"current","released_at":"2020-09-15"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: CSS transformation tool and parser used by Autoprefixer and many CSS build pipelines."
@@ -77,6 +77,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/postcss/postcss). README for postcss/postcss describes “CSS transformation tool and parser used by Autoprefixer and many CSS build pipelines.” (heading: PostCSS);…'
     source_url: https://github.com/postcss/postcss
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss). npm time: major 0 last published 2014-05-30; major 5 first published 2015-08-19; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/postcss
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-04-06"}, {major: "1", status: "unknown", released_at: "2014-08-13"}, {major: "2", status: "unknown", released_at: "2015-10-26"}, {major: "3", status: "unknown", released_at: "2017-03-11"}, {major: "4", status: "unknown", released_at: "2018-07-24"}, {major: "5", status: "unknown", released_at: "2019-04-05"}, {major: "6", status: "unknown", released_at: "2021-10-03"}, {major: "7", status: "current", released_at: "2023-06-04"}]}
+versions: {"scheme":"semver","latest_stable":"7.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-04-06"},{"major":"1","status":"eol","released_at":"2014-08-13"},{"major":"2","status":"eol","released_at":"2015-10-26"},{"major":"3","status":"eol","released_at":"2017-03-11"},{"major":"4","status":"eol","released_at":"2018-07-24"},{"major":"5","status":"eol","released_at":"2019-04-05"},{"major":"6","status":"eol","released_at":"2021-10-03"},{"major":"7","status":"current","released_at":"2023-06-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Get an available port."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/get-port). npm time: major 0 last published 2014-04-06; major 2 first published 2015-10-26; zero publishes since || npm time: major 1 last publis…'
+    source_url: https://registry.npmjs.org/get-port
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

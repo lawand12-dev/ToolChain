@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-04-11"}, {major: "1", status: "unknown", released_at: "2015-07-20"}, {major: "2", status: "unknown", released_at: "2016-09-03"}, {major: "3", status: "unknown", released_at: "2019-01-08"}, {major: "4", status: "current", released_at: "2026-09-28"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-11"},{"major":"1","status":"eol","released_at":"2015-07-20"},{"major":"2","status":"eol","released_at":"2016-09-03"},{"major":"3","status":"unknown","released_at":"2019-01-08"},{"major":"4","status":"current","released_at":"2026-09-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A generic, spec-compliant, thorough implementation of the OAuth request-signing logic."
@@ -93,6 +93,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/oauthlib/json). pypi releases: major 0 last published 2014-11-13; major 2 first published 2016-09-03; zero publishes since || pypi releases: major 1 l…'
+    source_url: https://pypi.org/pypi/oauthlib/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

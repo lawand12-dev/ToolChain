@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-11-12"}, {major: "1", status: "unknown", released_at: "2015-03-03"}, {major: "2", status: "unknown", released_at: "2016-02-11"}, {major: "3", status: "unknown", released_at: "2017-08-16"}, {major: "4", status: "current", released_at: "2018-03-13"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-11-12"},{"major":"1","status":"eol","released_at":"2015-03-03"},{"major":"2","status":"eol","released_at":"2016-02-11"},{"major":"3","status":"unknown","released_at":"2017-08-16"},{"major":"4","status":"current","released_at":"2018-03-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Passport authentication strategy using JSON Web Tokens."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/passport-jwt). npm time: major 0 last published 2015-03-03; major 3 first published 2017-08-16; zero publishes since || npm time: major 1 last pu…'
+    source_url: https://registry.npmjs.org/passport-jwt
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-07-30"
+      status: eol
+      released_at: '2021-07-30'
     - major: '1'
       status: current
-      released_at: "2022-03-31"
+      released_at: '2022-03-31'
     - major: '2'
       status: unknown
-      released_at: "2026-09-29"
+      released_at: '2026-09-29'
 fit:
   use_when:
     - {statement: "Your product is React-based and should follow IBM Carbon patterns, tokens, and components.", evidence_ids: ["ev-002"]}
@@ -103,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40carbon%2Freact). npm time: major 0 last published 2022-03-25; major 2 first published 2026-09-29; zero publishes since'
+    source_url: https://registry.npmjs.org/%40carbon%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Carbon releases."
   - "Carbon for Salesforce and other platform-specific variants were not pinned here."

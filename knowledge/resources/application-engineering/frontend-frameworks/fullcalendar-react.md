@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "7.1.5", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2019-04-24"}, {major: "5", status: "unknown", released_at: "2020-06-22"}, {major: "6", status: "unknown", released_at: "2022-12-14"}, {major: "7", status: "current", released_at: "2026-06-19"}]}
+versions: {"scheme":"semver","latest_stable":"7.1.5","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2019-04-24"},{"major":"5","status":"eol","released_at":"2020-06-22"},{"major":"6","status":"unknown","released_at":"2022-12-14"},{"major":"7","status":"current","released_at":"2026-06-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: FullCalendar React component for calendar views."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40fullcalendar%2Freact). npm time: major 4 last published 2020-05-28; major 6 first published 2022-08-03; zero publishes since || npm time: majo…'
+    source_url: https://registry.npmjs.org/%40fullcalendar%2Freact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

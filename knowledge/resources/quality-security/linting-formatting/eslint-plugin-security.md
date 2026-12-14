@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.2.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2023-01-11"}, {major: "2", status: "unknown", released_at: "2023-12-13"}, {major: "3", status: "current", released_at: "2024-04-10"}]}
+versions: {"scheme":"semver","latest_stable":"4.2.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2023-01-11"},{"major":"2","status":"unknown","released_at":"2023-12-13"},{"major":"3","status":"current","released_at":"2024-04-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Security rules for eslint."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/eslint-community/eslint-plugin-security). README for eslint-community/eslint-plugin-security describes “Security rules for eslint.” (heading: eslint-plugin-securit…'
     source_url: https://github.com/eslint-community/eslint-plugin-security
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-security). npm time: major 1 last published 2023-02-02; major 3 first published 2024-04-10; zero publishes since'
+    source_url: https://registry.npmjs.org/eslint-plugin-security
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

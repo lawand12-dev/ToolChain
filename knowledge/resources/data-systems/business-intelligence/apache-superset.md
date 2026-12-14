@@ -48,26 +48,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-09-18"
+      status: eol
+      released_at: '2019-09-18'
     - major: '1'
-      status: unknown
-      released_at: "2021-01-21"
+      status: eol
+      released_at: '2021-01-21'
     - major: '2'
       status: unknown
-      released_at: "2022-07-14"
+      released_at: '2022-07-14'
     - major: '3'
       status: unknown
-      released_at: "2023-09-18"
+      released_at: '2023-09-18'
     - major: '4'
       status: unknown
-      released_at: "2024-04-08"
+      released_at: '2024-04-08'
     - major: '5'
       status: unknown
-      released_at: "2025-06-23"
+      released_at: '2025-06-23'
     - major: '6'
       status: current
-      released_at: "2025-12-18"
+      released_at: '2025-12-18'
 fit:
   use_when:
     - statement: "You need SQL data exploration, charting, and dashboards over connected databases/warehouses in a self-hosted web app."
@@ -373,6 +373,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-031
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/apache-superset/json). pypi releases: major 0 last published 2021-03-01; major 2 first published 2022-07-14; zero publishes since || pypi releases: ma…'
+    source_url: https://pypi.org/pypi/apache-superset/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Production sizing, HA deployment, and upgrade cadence guidance were not pinned here; follow official installation docs."
 spec:

@@ -37,35 +37,35 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-12-10"
+      status: eol
+      released_at: '2014-12-10'
     - major: '1'
-      status: unknown
-      released_at: "2015-02-11"
+      status: eol
+      released_at: '2015-02-11'
     - major: '2'
-      status: unknown
-      released_at: "2017-12-03"
+      status: eol
+      released_at: '2017-12-03'
     - major: '3'
-      status: unknown
-      released_at: "2018-07-05"
+      status: eol
+      released_at: '2018-07-05'
     - major: '4'
-      status: unknown
-      released_at: "2019-02-07"
+      status: eol
+      released_at: '2019-02-07'
     - major: '5'
-      status: unknown
-      released_at: "2019-10-07"
+      status: eol
+      released_at: '2019-10-07'
     - major: '6'
-      status: unknown
-      released_at: "2020-12-31"
+      status: eol
+      released_at: '2020-12-31'
     - major: '7'
-      status: unknown
-      released_at: "2022-04-15"
+      status: eol
+      released_at: '2022-04-15'
     - major: '8'
       status: unknown
-      released_at: "2023-04-03"
+      released_at: '2023-04-03'
     - major: '9'
       status: current
-      released_at: "2025-11-25"
+      released_at: '2025-11-25'
 fit:
   use_when:
     - {statement: "You build a hybrid iOS/Android WebView app and want native-looking Framework7 components from HTML, CSS, and JavaScript.", evidence_ids: ["ev-002"]}
@@ -105,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/framework7). npm time: major 0 last published 2014-12-10; major 2 first published 2017-08-21; zero publishes since || npm time: major 1 last publ…'
+    source_url: https://registry.npmjs.org/framework7
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable framework7 version was not pinned in this revision; check official Framework7 releases."
   - "Exact wrapper package versions for React, Vue, or Svelte were not pinned in this revision."

@@ -47,17 +47,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2009-07-25"
+      status: eol
+      released_at: '2009-07-25'
     - major: '1'
-      status: unknown
-      released_at: "2009-07-25"
+      status: eol
+      released_at: '2009-07-25'
     - major: '2'
-      status: unknown
-      released_at: "2010-10-10"
+      status: eol
+      released_at: '2010-10-10'
     - major: '3'
-      status: unknown
-      released_at: "2014-06-02"
+      status: eol
+      released_at: '2014-06-02'
 fit:
   use_when:
     - statement: "A Ruby or Rails codebase wants readable BDD-style examples with built-in mocks, shared examples, and rich failure messages."
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/rspec/rspec-core). GitHub repo archived (archived_at absent)'
+    source_url: https://github.com/rspec/rspec-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable RSpec gem versions were not pinned in this entry; check official releases before pinning in CI."
   - "Whether the meta-gem version you pin matches rspec-core, rspec-mocks, and rspec-expectations versions needs per-release checks."

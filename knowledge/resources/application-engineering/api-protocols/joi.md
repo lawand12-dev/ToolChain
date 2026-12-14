@@ -37,56 +37,56 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2012-09-16"
+      status: eol
+      released_at: '2012-09-16'
     - major: '1'
-      status: unknown
-      released_at: "2013-08-16"
+      status: eol
+      released_at: '2013-08-16'
     - major: '2'
-      status: unknown
-      released_at: "2013-11-06"
+      status: eol
+      released_at: '2013-11-06'
     - major: '3'
-      status: unknown
-      released_at: "2014-04-08"
+      status: eol
+      released_at: '2014-04-08'
     - major: '4'
-      status: unknown
-      released_at: "2014-04-23"
+      status: eol
+      released_at: '2014-04-23'
     - major: '5'
-      status: unknown
-      released_at: "2014-11-30"
+      status: eol
+      released_at: '2014-11-30'
     - major: '6'
-      status: unknown
-      released_at: "2015-03-02"
+      status: eol
+      released_at: '2015-03-02'
     - major: '7'
-      status: unknown
-      released_at: "2015-11-01"
+      status: eol
+      released_at: '2015-11-01'
     - major: '8'
-      status: unknown
-      released_at: "2016-02-14"
+      status: eol
+      released_at: '2016-02-14'
     - major: '9'
-      status: unknown
-      released_at: "2016-07-09"
+      status: eol
+      released_at: '2016-07-09'
     - major: '10'
-      status: unknown
-      released_at: "2016-11-17"
+      status: eol
+      released_at: '2016-11-17'
     - major: '11'
-      status: unknown
-      released_at: "2017-09-14"
+      status: eol
+      released_at: '2017-09-14'
     - major: '12'
       status: unknown
-      released_at: "2017-10-14"
+      released_at: '2017-10-14'
     - major: '13'
-      status: unknown
-      released_at: "2017-10-14"
+      status: eol
+      released_at: '2017-10-14'
     - major: '14'
-      status: unknown
-      released_at: "2018-10-14"
+      status: eol
+      released_at: '2018-10-14'
     - major: '17'
       status: unknown
-      released_at: "2020-07-16"
+      released_at: '2020-07-16'
     - major: '18'
       status: current
-      released_at: "2025-08-03"
+      released_at: '2025-08-03'
 fit:
   use_when:
     - {statement: "You validate API payloads, config, or options with a rich schema language covering coercion, alternatives, and conditional rules.", evidence_ids: ["ev-002"]}
@@ -115,6 +115,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/joi). npm time: major 0 last published 2013-07-31; major 5 first published 2014-11-30; zero publishes since || npm time: major 1 last published 2…'
+    source_url: https://registry.npmjs.org/joi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Joi releases."
 spec:

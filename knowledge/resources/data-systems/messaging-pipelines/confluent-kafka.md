@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.16.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.16.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-05-24"}, {major: "1", status: "unknown", released_at: "2019-04-02"}, {major: "2", status: "current", released_at: "2023-01-24"}]}
+versions: {"scheme":"semver","latest_stable":"2.16.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-05-24"},{"major":"1","status":"eol","released_at":"2019-04-02"},{"major":"2","status":"current","released_at":"2023-01-24"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Confluent's Python client for Apache Kafka based on librdkafka."
@@ -297,6 +297,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-031
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/confluent-kafka/json). pypi releases: major 0 last published 2018-11-09; major 2 first published 2023-01-24; zero publishes since || pypi releases: ma…'
+    source_url: https://pypi.org/pypi/confluent-kafka/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

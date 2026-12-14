@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.26.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.26.6", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-04-17"}, {major: "1", status: "unknown", released_at: "2016-09-16"}, {major: "2", status: "unknown", released_at: "2019-10-27"}, {major: "3", status: "current", released_at: "2023-01-12"}]}
+versions: {"scheme":"semver","latest_stable":"3.26.6","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-04-17"},{"major":"1","status":"eol","released_at":"2016-09-16"},{"major":"2","status":"unknown","released_at":"2019-10-27"},{"major":"3","status":"current","released_at":"2023-01-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fast MySQL/MariaDB driver for Node with promises, pooling and prepared statements."
@@ -50,6 +50,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mysql2). npm time: major 0 last published 2015-06-22; major 2 first published 2019-10-13; zero publishes since || npm time: major 1 last publishe…'
+    source_url: https://registry.npmjs.org/mysql2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

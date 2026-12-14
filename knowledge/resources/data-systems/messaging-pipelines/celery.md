@@ -45,23 +45,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2009-04-27"
+      status: eol
+      released_at: '2009-04-27'
     - major: '1'
-      status: unknown
-      released_at: "2010-02-10"
+      status: eol
+      released_at: '2010-02-10'
     - major: '2'
-      status: unknown
-      released_at: "2010-07-02"
+      status: eol
+      released_at: '2010-07-02'
     - major: '3'
-      status: unknown
-      released_at: "2012-07-07"
+      status: eol
+      released_at: '2012-07-07'
     - major: '4'
       status: unknown
-      released_at: "2016-11-04"
+      released_at: '2016-11-04'
     - major: '5'
       status: current
-      released_at: "2020-09-24"
+      released_at: '2020-09-24'
 fit:
   use_when:
     - {statement: "Python applications need distributed background tasks with retries, routing, and result tracking across workers.", evidence_ids: ["ev-002"]}
@@ -243,6 +243,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/celery/json). pypi releases: major 0 last published 2010-02-05; major 3 first published 2012-07-07; zero publishes since || pypi releases: major 1 las…'
+    source_url: https://pypi.org/pypi/celery/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Celery broker and backend compatibility matrices were not verified in this record."

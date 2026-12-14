@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-10-25"
+      status: eol
+      released_at: '2013-10-25'
     - major: '1'
-      status: unknown
-      released_at: "2016-09-16"
+      status: eol
+      released_at: '2016-09-16'
     - major: '2'
       status: unknown
-      released_at: "2017-03-20"
+      released_at: '2017-03-20'
     - major: '3'
       status: current
-      released_at: "2018-02-12"
+      released_at: '2018-02-12'
 fit:
   use_when:
     - {statement: "You need concurrent async HTTP in Python — both client calls and/or a server — built on asyncio.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/aiohttp/json). pypi releases: major 0 last published 2016-08-02; major 3 first published 2018-02-08; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/aiohttp/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable aiohttp version was not verified in this revision; check the official aiohttp releases/changelog."
   - "Exact Python version floor for the adopted aiohttp release was not pinned in this revision."

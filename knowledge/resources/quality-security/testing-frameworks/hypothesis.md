@@ -47,26 +47,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-03-10"
+      status: eol
+      released_at: '2013-03-10'
     - major: '1'
-      status: unknown
-      released_at: "2015-03-27"
+      status: eol
+      released_at: '2015-03-27'
     - major: '2'
-      status: unknown
-      released_at: "2016-01-10"
+      status: eol
+      released_at: '2016-01-10'
     - major: '3'
-      status: unknown
-      released_at: "2016-02-17"
+      status: eol
+      released_at: '2016-02-17'
     - major: '4'
-      status: unknown
-      released_at: "2019-01-14"
+      status: eol
+      released_at: '2019-01-14'
     - major: '5'
       status: unknown
-      released_at: "2020-01-01"
+      released_at: '2020-01-01'
     - major: '6'
       status: current
-      released_at: "2021-01-08"
+      released_at: '2021-01-08'
 fit:
   use_when:
     - statement: "A Python codebase has invariants (parsers, codecs, arithmetic laws) that example-based tests miss edge cases for."
@@ -263,6 +263,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/hypothesis/json). pypi releases: major 0 last published 2015-03-26; major 4 first published 2019-01-14; zero publishes since || pypi releases: major 1…'
+    source_url: https://pypi.org/pypi/hypothesis/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Hypothesis version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Example-database and derandomize settings affect reproducibility in CI and need per-project conventions."

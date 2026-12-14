@@ -37,23 +37,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2014-09-19"
+      status: eol
+      released_at: '2014-09-19'
     - major: '2'
       status: unknown
-      released_at: "2015-02-16"
+      released_at: '2015-02-16'
     - major: '3'
-      status: unknown
-      released_at: "2016-03-11"
+      status: eol
+      released_at: '2016-03-11'
     - major: '4'
       status: unknown
-      released_at: "2017-03-02"
+      released_at: '2017-03-02'
     - major: '5'
       status: unknown
-      released_at: "2021-01-21"
+      released_at: '2021-01-21'
     - major: '6'
       status: current
-      released_at: "2025-04-11"
+      released_at: '2025-04-11'
 fit:
   use_when:
     - {statement: "You render HTML-heavy pages server-side and want a compile-to-JavaScript templating language with components.", evidence_ids: ["ev-002"]}
@@ -91,6 +91,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/marko). npm time: major 1 last published 2015-09-27; major 4 first published 2016-10-26; zero publishes since || npm time: major 3 last published…'
+    source_url: https://registry.npmjs.org/marko
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Marko releases."
   - "Exact Marko major-line support windows were not pinned in this revision."

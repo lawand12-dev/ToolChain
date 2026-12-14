@@ -37,38 +37,38 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-02-21"
+      status: eol
+      released_at: '2016-02-21'
     - major: '1'
-      status: unknown
-      released_at: "2016-03-17"
+      status: eol
+      released_at: '2016-03-17'
     - major: '2'
-      status: unknown
-      released_at: "2016-04-01"
+      status: eol
+      released_at: '2016-04-01'
     - major: '3'
-      status: unknown
-      released_at: "2016-11-15"
+      status: eol
+      released_at: '2016-11-15'
     - major: '4'
-      status: unknown
-      released_at: "2017-02-15"
+      status: eol
+      released_at: '2017-02-15'
     - major: '5'
-      status: unknown
-      released_at: "2018-08-07"
+      status: eol
+      released_at: '2018-08-07'
     - major: '6'
-      status: unknown
-      released_at: "2020-03-27"
+      status: eol
+      released_at: '2020-03-27'
     - major: '7'
-      status: unknown
-      released_at: "2021-10-14"
+      status: eol
+      released_at: '2021-10-14'
     - major: '8'
       status: unknown
-      released_at: "2022-06-01"
+      released_at: '2022-06-01'
     - major: '9'
       status: unknown
-      released_at: "2024-04-24"
+      released_at: '2024-04-24'
     - major: '10'
       status: current
-      released_at: "2025-10-03"
+      released_at: '2025-10-03'
 fit:
   use_when:
     - {statement: "You need fast structured JSON logging in Node.js services with child loggers, redaction, and serialisers for errors and requests.", evidence_ids: ["ev-002"]}
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pino). npm time: major 0 last published 2016-03-16; major 5 first published 2018-04-28; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/pino
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pino releases."
 spec:

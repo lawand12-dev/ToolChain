@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 21.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "21.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-02-14"}, {major: "1", status: "unknown", released_at: "2016-06-20"}, {major: "2", status: "unknown", released_at: "2017-07-07"}, {major: "3", status: "unknown", released_at: "2017-07-11"}, {major: "4", status: "unknown", released_at: "2017-10-04"}, {major: "5", status: "unknown", released_at: "2017-11-18"}, {major: "6", status: "unknown", released_at: "2018-01-09"}, {major: "7", status: "unknown", released_at: "2018-06-02"}, {major: "8", status: "unknown", released_at: "2021-11-17"}, {major: "11", status: "unknown", released_at: "2020-09-13"}, {major: "12", status: "unknown", released_at: "2021-02-23"}, {major: "13", status: "unknown", released_at: "2021-07-20"}, {major: "14", status: "unknown", released_at: "2021-10-26"}, {major: "15", status: "unknown", released_at: "2021-11-17"}, {major: "16", status: "unknown", released_at: "2021-12-26"}, {major: "17", status: "unknown", released_at: "2022-05-16"}, {major: "18", status: "unknown", released_at: "2023-10-20"}, {major: "19", status: "unknown", released_at: "2024-02-27"}, {major: "20", status: "unknown", released_at: "2025-09-25"}, {major: "21", status: "current", released_at: "2026-05-08"}]}
+versions: {"scheme":"semver","latest_stable":"21.3.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2016-02-14"},{"major":"1","status":"unknown","released_at":"2016-06-20"},{"major":"2","status":"unknown","released_at":"2017-07-07"},{"major":"3","status":"eol","released_at":"2017-07-11"},{"major":"4","status":"eol","released_at":"2017-10-04"},{"major":"5","status":"eol","released_at":"2017-11-18"},{"major":"6","status":"eol","released_at":"2018-01-09"},{"major":"7","status":"eol","released_at":"2018-06-02"},{"major":"8","status":"eol","released_at":"2021-11-17"},{"major":"11","status":"eol","released_at":"2020-09-13"},{"major":"12","status":"eol","released_at":"2021-02-23"},{"major":"13","status":"eol","released_at":"2021-07-20"},{"major":"14","status":"eol","released_at":"2021-10-26"},{"major":"15","status":"eol","released_at":"2021-11-17"},{"major":"16","status":"eol","released_at":"2021-12-26"},{"major":"17","status":"eol","released_at":"2022-05-16"},{"major":"18","status":"unknown","released_at":"2023-10-20"},{"major":"19","status":"unknown","released_at":"2024-02-27"},{"major":"20","status":"unknown","released_at":"2025-09-25"},{"major":"21","status":"current","released_at":"2026-05-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Lint your commit messages."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/conventional-changelog/commitlint). README for conventional-changelog/commitlint describes “Lint your commit messages.” (heading: Get Started | [Website](http); in…'
     source_url: https://github.com/conventional-changelog/commitlint
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40commitlint%2Fcli). npm time: major 3 last published 2017-09-05; major 8 first published 2019-05-24; zero publishes since || npm time: major 4…'
+    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

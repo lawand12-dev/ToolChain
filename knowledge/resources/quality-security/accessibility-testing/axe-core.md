@@ -48,17 +48,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2015-06-10"
+      status: eol
+      released_at: '2015-06-10'
     - major: '2'
-      status: unknown
-      released_at: "2016-07-11"
+      status: eol
+      released_at: '2016-07-11'
     - major: '3'
       status: unknown
-      released_at: "2018-03-19"
+      released_at: '2018-03-19'
     - major: '4'
       status: current
-      released_at: "2020-08-03"
+      released_at: '2020-08-03'
 fit:
   use_when:
     - statement: "A web team wants automated WCAG checks embedded in unit/E2E tests and CI against rendered pages/components."
@@ -122,6 +122,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/axe-core). npm time: major 1 last published 2015-09-04; major 3 first published 2017-08-09; zero publishes since || npm time: major 2 last publis…'
+    source_url: https://registry.npmjs.org/axe-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable axe-core version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Automated coverage percentage vs full WCAG conformance varies by page; manual testing still required."

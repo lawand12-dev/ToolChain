@@ -37,26 +37,26 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2018-03-27"
+      status: eol
+      released_at: '2018-03-27'
     - major: '3'
       status: unknown
-      released_at: "2018-05-04"
+      released_at: '2018-05-04'
     - major: '18'
       status: unknown
-      released_at: "2024-06-10"
+      released_at: '2024-06-10'
     - major: '19'
       status: unknown
-      released_at: "2024-12-03"
+      released_at: '2024-12-03'
     - major: '20'
       status: unknown
-      released_at: "2025-06-16"
+      released_at: '2025-06-16'
     - major: '21'
       status: unknown
-      released_at: "2025-12-17"
+      released_at: '2025-12-17'
     - major: '22'
       status: current
-      released_at: "2026-07-01"
+      released_at: '2026-07-01'
 fit:
   use_when:
     - {statement: "Your Angular app wants actions, state slices, and selectors with RxJS streams.", evidence_ids: ["ev-002"]}
@@ -95,6 +95,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40ngxs%2Fstore). npm time: major 2 last published 2018-04-05; major 18 first published 2024-06-10; zero publishes since'
+    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable NGXS version was not verified in this revision; check official NGXS releases."
   - "Exact @ngxs/store version per Angular major was not pinned in this revision; check the installed Angular major."

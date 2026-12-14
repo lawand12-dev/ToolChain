@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.12.11 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.12.11", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-06-11"}, {major: "2", status: "unknown", released_at: "2021-05-10"}, {major: "22", status: "unknown", released_at: "2022-09-27"}, {major: "23", status: "unknown", released_at: "2023-01-04"}, {major: "24", status: "unknown", released_at: "2024-03-07"}, {major: "25", status: "unknown", released_at: "2025-01-22"}, {major: "26", status: "current", released_at: "2026-12-12"}]}
+versions: {"scheme":"semver","latest_stable":"26.12.11","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-11"},{"major":"2","status":"eol","released_at":"2021-05-10"},{"major":"22","status":"eol","released_at":"2022-09-27"},{"major":"23","status":"eol","released_at":"2023-01-04"},{"major":"24","status":"unknown","released_at":"2024-03-07"},{"major":"25","status":"unknown","released_at":"2025-01-22"},{"major":"26","status":"current","released_at":"2026-12-12"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The FlatBuffers serialization format for Python."
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flatbuffers/json). pypi releases: major 1 last published 2020-03-12; major 2 first published 2021-05-10; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/flatbuffers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

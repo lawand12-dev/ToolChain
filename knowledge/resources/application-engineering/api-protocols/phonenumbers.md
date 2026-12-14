@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 9.0.45 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.0.45", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2013-12-16"}, {major: "6", status: "unknown", released_at: "2014-02-28"}, {major: "7", status: "unknown", released_at: "2014-11-02"}, {major: "8", status: "unknown", released_at: "2016-12-14"}, {major: "9", status: "current", released_at: "2025-03-04"}]}
+versions: {"scheme":"semver","latest_stable":"9.0.45","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2013-12-16"},{"major":"6","status":"eol","released_at":"2014-02-28"},{"major":"7","status":"eol","released_at":"2014-11-02"},{"major":"8","status":"unknown","released_at":"2016-12-14"},{"major":"9","status":"current","released_at":"2025-03-04"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python version of Google's common library for parsing, formatting, storing and validating international phone numbers."
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/phonenumbers/json). pypi releases: major 5 last published 2013-12-23; major 8 first published 2016-12-14; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/phonenumbers/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

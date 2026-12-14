@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-10-31"}, {major: "2", status: "unknown", released_at: "2014-12-17"}, {major: "3", status: "unknown", released_at: "2015-01-09"}, {major: "4", status: "unknown", released_at: "2015-10-21"}, {major: "5", status: "unknown", released_at: "2016-09-07"}, {major: "6", status: "unknown", released_at: "2018-06-03"}, {major: "7", status: "unknown", released_at: "2021-06-07"}, {major: "8", status: "unknown", released_at: "2022-02-21"}, {major: "9", status: "unknown", released_at: "2023-11-08"}, {major: "10", status: "current", released_at: "2026-11-29"}]}
+versions: {"scheme":"semver","latest_stable":"10.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-10-31"},{"major":"2","status":"eol","released_at":"2014-12-17"},{"major":"3","status":"eol","released_at":"2015-01-09"},{"major":"4","status":"eol","released_at":"2015-10-21"},{"major":"5","status":"eol","released_at":"2016-09-07"},{"major":"6","status":"eol","released_at":"2018-06-03"},{"major":"7","status":"eol","released_at":"2021-06-07"},{"major":"8","status":"eol","released_at":"2022-02-21"},{"major":"9","status":"unknown","released_at":"2023-11-08"},{"major":"10","status":"current","released_at":"2026-11-29"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: MQTT packet encoding and decoding library underpinning MQTT.js."
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mqtt-packet). npm time: major 1 last published 2014-11-11; major 5 first published 2016-09-07; zero publishes since || npm time: major 2 last pub…'
+    source_url: https://registry.npmjs.org/mqtt-packet
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

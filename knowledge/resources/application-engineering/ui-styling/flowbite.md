@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2022-02-02"
+      status: eol
+      released_at: '2022-02-02'
     - major: '2'
       status: unknown
-      released_at: "2023-10-26"
+      released_at: '2023-10-26'
     - major: '3'
       status: unknown
-      released_at: "2025-01-23"
+      released_at: '2025-01-23'
     - major: '4'
       status: unknown
-      released_at: "2025-11-12"
+      released_at: '2025-11-12'
     - major: '5'
       status: current
-      released_at: "2026-12-05"
+      released_at: '2026-12-05'
 fit:
   use_when:
     - {statement: "You build with Tailwind CSS and want ready interactive components with data-attribute behaviours.", evidence_ids: ["ev-002"]}
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/flowbite). npm time: major 1 last published 2023-08-01; major 3 first published 2024-11-23; zero publishes since'
+    source_url: https://registry.npmjs.org/flowbite
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Flowbite version was not verified in this revision; check official Flowbite releases."
   - "Exact latest stable flowbite version was not verified in this revision; check the Flowbite releases."

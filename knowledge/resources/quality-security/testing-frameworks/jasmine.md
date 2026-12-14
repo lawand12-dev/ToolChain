@@ -47,23 +47,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2014-01-24"
+      status: eol
+      released_at: '2014-01-24'
     - major: '3'
-      status: unknown
-      released_at: "2018-02-06"
+      status: eol
+      released_at: '2018-02-06'
     - major: '4'
       status: unknown
-      released_at: "2022-01-01"
+      released_at: '2022-01-01'
     - major: '5'
       status: unknown
-      released_at: "2023-05-13"
+      released_at: '2023-05-13'
     - major: '6'
       status: unknown
-      released_at: "2026-01-17"
+      released_at: '2026-01-17'
     - major: '7'
       status: current
-      released_at: "2026-08-15"
+      released_at: '2026-08-15'
 fit:
   use_when:
     - statement: "Existing AngularJS-era or framework-agnostic JS suites already written in Jasmine specs/spies."
@@ -120,6 +120,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jasmine-core). npm time: major 2 last published 2018-02-07; major 4 first published 2022-01-01; zero publishes since || npm time: major 3 last pu…'
+    source_url: https://registry.npmjs.org/jasmine-core
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Jasmine version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "jasmine-core, jasmine (Node), and jasmine-browser-runner versions move independently; pin the matching trio."

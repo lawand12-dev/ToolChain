@@ -38,67 +38,67 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2014-05-29"
+      released_at: '2014-05-29'
     - major: '1'
       status: unknown
-      released_at: "2014-05-29"
+      released_at: '2014-05-29'
     - major: '2'
       status: unknown
-      released_at: "2014-11-18"
+      released_at: '2014-11-18'
     - major: '3'
       status: unknown
-      released_at: "2015-11-03"
+      released_at: '2015-11-03'
     - major: '4'
-      status: unknown
-      released_at: "2016-11-29"
+      status: eol
+      released_at: '2016-11-29'
     - major: '5'
       status: unknown
-      released_at: "2017-12-01"
+      released_at: '2017-12-01'
     - major: '6'
       status: unknown
-      released_at: "2018-08-13"
+      released_at: '2018-08-13'
     - major: '7'
-      status: unknown
-      released_at: "2019-03-26"
+      status: eol
+      released_at: '2019-03-26'
     - major: '8'
-      status: unknown
-      released_at: "2020-08-12"
+      status: eol
+      released_at: '2020-08-12'
     - major: '9'
-      status: unknown
-      released_at: "2021-09-24"
+      status: eol
+      released_at: '2021-09-24'
     - major: '10'
-      status: unknown
-      released_at: "2021-10-25"
+      status: eol
+      released_at: '2021-10-25'
     - major: '11'
-      status: unknown
-      released_at: "2022-06-23"
+      status: eol
+      released_at: '2022-06-23'
     - major: '12'
-      status: unknown
-      released_at: "2022-06-27"
+      status: eol
+      released_at: '2022-06-27'
     - major: '13'
-      status: unknown
-      released_at: "2022-07-18"
+      status: eol
+      released_at: '2022-07-18'
     - major: '14'
-      status: unknown
-      released_at: "2022-10-11"
+      status: eol
+      released_at: '2022-10-11'
     - major: '15'
-      status: unknown
-      released_at: "2023-03-18"
+      status: eol
+      released_at: '2023-03-18'
     - major: '16'
       status: unknown
-      released_at: "2024-02-03"
+      released_at: '2024-02-03'
     - major: '17'
       status: unknown
-      released_at: "2024-03-05"
+      released_at: '2024-03-05'
     - major: '18'
       status: unknown
-      released_at: "2026-03-10"
+      released_at: '2026-03-10'
     - major: '19'
       status: unknown
-      released_at: "2026-04-14"
+      released_at: '2026-04-14'
     - major: '20'
       status: current
-      released_at: "2026-08-21"
+      released_at: '2026-08-21'
 fit:
   use_when:
     - {statement: "You are building a 2D browser game in vanilla JavaScript/TypeScript and want entities, tilemaps, physics, and WebAudio in one framework.", evidence_ids: ["ev-002"]}
@@ -127,6 +127,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/melonjs). npm time: major 4 last published 2017-06-15; major 7 first published 2019-03-26; zero publishes since || npm time: major 7 last publish…'
+    source_url: https://registry.npmjs.org/melonjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable melonjs patch version was not verified in this revision; check official MelonJS releases."
   - "Current release cadence was not pinned beyond the maintenance-era status recorded for this revision."

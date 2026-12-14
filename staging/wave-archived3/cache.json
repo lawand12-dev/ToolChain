@@ -1,0 +1,2157 @@
+{
+  "AppsFlyerSDK/appsflyer-react-native-plugin": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Avaiga/taipy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "BridgeAR/safe-stable-stringify": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Comcast/react-data-grid": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "DevExpress/testcafe": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "EnableSecurity/wafw00f": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "FormidableLabs/victory": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "FormidableLabs/victory-native-xl": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "GoogleChrome/web-vitals": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "GoogleContainerTools/skaffold": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "JamieMason/syncpack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "JustFly1984/react-google-maps-api": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Kludex/starlette": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Kozea/tinycss2": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "MasterKale/SimpleWebAuthn": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Microsoft/tslib": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Microsoft/vsce": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "NVIDIA/TensorRT-LLM": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "PyMySQL/PyMySQL": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "PyTables/PyTables": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Pylons/waitress": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "QwikDev/qwik": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "RIOT-OS/RIOT": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "RT-Thread/rt-thread": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "RetireJS/retire.js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "SFML/SFML": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "SeldonIO/seldon-core": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Semantic-Org/Semantic-UI": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Shopify/flash-list": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Shopify/shopify-app-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Shopify/toxiproxy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Skyvern-AI/skyvern": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "SonarSource/sonarqube": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "SortableJS/Sortable": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "StarRocks/starrocks": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "TanStack/form": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "TanStack/table": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Textualize/rich": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Textualize/textual": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Turfjs/turf": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "TypeStrong/ts-loader": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "TypeStrong/ts-node": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "TypeStrong/typedoc": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Unleash/Unleash": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "Unleash/unleash-node-sdk": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ValentinH/react-easy-crop": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "adbar/trafilatura": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "adobe/react-spectrum": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "agronholm/typeguard": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "airbnb/visx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "animir/node-rate-limiter-flexible": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "antfu-collective/vite-node": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "apache/storm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "appandflow/react-native-safe-area-context": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "astral-sh/ty": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "atlassian/react-beautiful-dnd": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "bgrins/TinyColor": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "browserbase/stagehand": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "bvaughn/react-virtualized": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "bvaughn/react-window": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "bytecodealliance/wasmtime": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "callstack/react-native-paper": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "chalk/strip-ansi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "chalk/supports-color": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "chalk/wrap-ansi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "codesandbox/sandpack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "commercialhaskell/stack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "containers/skopeo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "conventional-changelog/standard-version": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "dateutil/dateutil": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "dchest/tweetnacl-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "diegomura/react-pdf": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "dominikh/go-tools": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "eclipse-theia/theia": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "eemeli/yaml": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "egoist/tsup": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "eternnoir/pyTelegramBotAPI": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ewels/rich-click": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "expressjs/serve-static": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "facebook/pyrefly": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "facebook/rocksdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "facelessuser/soupsieve": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "facelessuser/wcmatch": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "fermyon/spin": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "final-form/react-final-form": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "formatjs/formatjs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "fsspec/s3fs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "getgauge/taiko": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "getsentry/sentry-javascript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "gnunn1/tilix": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "go-task/task": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "gorakhargosh/watchdog": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "grafana/tempo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "gruntwork-io/terragrunt": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "huggingface/sentence-transformers": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "huggingface/text-generation-inference": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "hukkin/tomli": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "hukkin/tomli-w": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "hynek/structlog": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "i18next/react-i18next": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ianstormtaylor/superstruct": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ifduyue/python-xxhash": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "intlify/vue-i18n": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ipython/traitlets": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "isaacs/sax-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "itinance/react-native-fs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jackyzha0/quartz": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jacomyal/sigma": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jd/tenacity": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jeanlescure/short-unique-id": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jeffbski/wait-on": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jmcnamara/XlsxWriter": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "joblib/threadpoolctl": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "jquense/yup": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "k2-fsa/sherpa-onnx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "kitao/pyxel": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "kmike/text-unidecode": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "konvajs/react-konva": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "kozakdenys/qr-code-styling": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "kuelumbus/rdkit-pypi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "kulshekhar/ts-jest": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ladjs/superagent": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ladjs/supertest": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "lincolnloop/python-qrcode": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ljharb/qs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "lukeautry/tsoa": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mafintosh/why-is-node-running": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "martinblech/xmltodict": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "microsoft/terminal": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "microsoft/vcpkg": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "milvus-io/milvus-sdk-node": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mitya57/secretstorage": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mixmark-io/turndown": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mongodb/mongo-python-driver": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mountain-loop/yaak": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mrabarnett/mrab-regex": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "mrousavy/react-native-mmkv": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "nfriedly/set-cookie-parser": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "nhairs/python-json-logger": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "nodejs/undici": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "npm/node-semver": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "npm/node-which": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "npm/validate-npm-package-name": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "npm/write-file-atomic": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "oblador/react-native-keychain": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "open-circle/valibot": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "openzipkin/zipkin": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "openziti/zrok": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pallets/werkzeug": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "piskvorky/smart_open": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pkrumins/node-tree-kill": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/drei": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/react-postprocessing": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/react-spring": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/react-three-fiber": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/three-stdlib": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pmndrs/valtio": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "privatenumber/tsx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "projectdiscovery/subfinder": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "psf/requests": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "py-pdf/pypdf": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pyca/pynacl": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pyca/pyopenssl": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pydata/xarray": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pymssql/pymssql": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pymupdf/pymupdf": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pypa/pyproject-hooks": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pypa/setuptools": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pypa/setuptools-scm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pyparsing/pyparsing": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pypdfium2-team/pypdfium2": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pyproj4/pyproj": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytest-dev/pytest-asyncio": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytest-dev/pytest-cov": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytest-dev/pytest-mock": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytest-dev/pytest-timeout": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytest-dev/pytest-xdist": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "python-hyper/uritemplate": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "python-hyper/wsproto": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "python-openxml/python-docx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "python-telegram-bot/python-telegram-bot": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "python-websockets/websockets": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pythonarcade/arcade": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytoolz/toolz": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "pytorch/audio": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "quartz-scheduler/quartz": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "questdb/questdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "quilljs/quill": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "qunitjs/qunit": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "racket/racket": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ractivejs/ractive": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "radareorg/radare2": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rainbow-me/rainbowkit": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ranaroussi/yfinance": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rancher-sandbox/rancher-desktop": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rapidfuzz/RapidFuzz": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rasterio/rasterio": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ravendb/ravendb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "razorpay/razorpay-node": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-bootstrap/react-bootstrap": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-dropzone/react-dropzone": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-hook-form/react-hook-form": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-native-async-storage/async-storage": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-native-community/cli": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-native-device-info/react-native-device-info": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-native-netinfo/react-native-netinfo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "react-native-webview/react-native-webview": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "reactchartjs/react-chartjs-2": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "realm/realm-core": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "recharts/recharts": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "redis/RedisInsight": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "redpanda-data/redpanda": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "reduxjs/react-redux": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "reduxjs/redux-thunk": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "redwoodjs/redwood": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "regebro/tzlocal": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rehypejs/rehype-raw": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rehypejs/rehype-sanitize": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "release-it/release-it": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "remarkjs/remark": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "remarkjs/remark-gfm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "renpy/renpy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "requarks/wiki": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "requests/requests-oauthlib": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "requests/toolbelt": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rescript-lang/rescript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "resend/react-email": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "restify/node-restify": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rethinkdb/rethinkdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "revel/revel": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "riot/riot": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "risingwavelabs/risingwave": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "robotframework/robotframework": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rolldown/rolldown": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rollup/plugins": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rosskhanas/react-qr-code": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rq/rq": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rr-debugger/rr": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rspec/rspec-core": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "rt2zz/redux-persist": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rubocop/rubocop": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rubygems/rubygems": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rushter/selectolax": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "rust-lang/rust": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "salesforce/tough-cookie": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "salvo-rs/salvo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "samuelcolvin/watchfiles": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sanic-org/sanic": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sanity-io/client": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scalar/scalar": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scanny/python-pptx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "schemathesis/schemathesis": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scottie1984/swagger-ui-express": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scrapy/scrapy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scrapy/w3lib": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "scverse/scanpy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "semantic-release/semantic-release": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sequelize/cli": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "serde-rs/serde": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "serialport/node-serialport": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "serverless/serverless": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "shapely/shapely": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "shikijs/shiki": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "showdownjs/showdown": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sidekiq/sidekiq": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "siderolabs/talos": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "siglens/siglens": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "simov/slugify": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/read-pkg": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/run-applescript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/string-width": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/stringify-object": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/terminal-link": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/type-fest": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sindresorhus/yoctocolors": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sinonjs/fake-timers": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sinonjs/sinon": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "skeletonlabs/skeleton": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "slimphp/Slim": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "smol-rs/smol": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "snowflakedb/drivers": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "socketio/socket": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "sockjs/sockjs-client": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "software-mansion/react-native-gesture-handler": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "software-mansion/react-native-reanimated": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "software-mansion/react-native-screens": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "software-mansion/react-native-svg": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "soketi/soketi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "solana-foundation/solana-web3": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "solidjs/solid-start": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "spack/spack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "speakeasyjs/speakeasy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sphinx-doc/sphinx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sponsors/gaborbernat": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "spring-projects/spring-ai": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sqlectron/sqlectron-gui": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sqlfluff/sqlfluff": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sst/sst": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "standard/standard": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "starship/starship": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "statelyai/xstate": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "statsig-io/js-client-monorepo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stenciljs/core": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "storybookjs/storybook": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "strace/strace": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "strands-agents/sdk-python": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stripe/react-stripe-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stripe/stripe-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "strongswan/strongswan": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stryker-mutator/stryker-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stub42/pytz": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "styled-components/styled-components": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stylelint/stylelint": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "stylelint/stylelint-config-standard": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "supertokens/supertokens-core": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "surrealdb/surrealdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "swagger-api/swagger-ui": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "swoole/swoole-src": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sxyazi/yazi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sybrenstuvel/python-rsa": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "sympy/sympy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "sysid/sse-starlette": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tamagui/tamagui": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tapjs/node-tap": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tedder/requests-aws4auth": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tediousjs/tedious": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tektoncd/pipeline": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "temporalio/sdk-typescript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "temporalio/temporal": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tensorflow/tfjs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tensorflow/tfx": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "termcolor/termcolor": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "terminusdb/terminusdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testcontainers/testcontainers-node": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/angular-testing-library": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/dom-testing-library": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/jest-dom": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/react-testing-library": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/svelte-testing-library": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/user-event": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "testing-library/vue-testing-library": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "textlint/textlint": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "theskumar/python-dotenv": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "timescale/timescaledb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tinyhttp/tinyhttp": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tinymce/tinymce-react": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tmbo/questionary": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tobymao/sqlglot": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "togethercomputer/together-py": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tornadoweb/tornado": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tortoise/tortoise-orm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tox-dev/tox": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tqdm/tqdm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "traceroot-ai/traceroot": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "transloadit/uppy": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "triggerdotdev/trigger": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "trinodb/trino": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "triton-inference-server/server": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tsedio/tsed": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tus/tus-js-client": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "tweenjs/tween": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "twisted/twisted": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "typedb/typedb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "typegoose/typegoose": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "typeorm/typeorm": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "typescript-eslint/typescript-eslint": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "typesense/typesense": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ueberdosis/tiptap": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "uikit/uikit": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ulid/javascript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ultrafunkamsterdam/undetected-chromedriver": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "ultrajson/ultrajson": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "un33k/python-slugify": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "unifiedjs/unified": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "unjs/unbuild": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "unjs/unenv": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "unjs/unplugin": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "upstash/redis-js": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "uptrace/uptrace": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "urllib3/urllib3": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "urql-graphql/urql": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vaadin/web-components": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "validatorjs/validator": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "vdaas/vald": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vega/vega": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vega/vega-embed": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vega/vega-lite": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vercel/analytics": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vercel/speed-insights": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vercel/swr": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vespa-engine/vespa": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "visjs/vis-network": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vite-pwa/vite-plugin-pwa": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "vuejs/vuex": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wasi-master/rich-rst": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wasmerio/wasmer": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "web-infra-dev/rspack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "web2py/web2py": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webdriverio/webdriverio": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack-contrib/style-loader": {
+    "archived": true,
+    "archived_at": null,
+    "verdict": "archived"
+  },
+  "webpack/minimizer-webpack-plugin": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/sass-loader": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/schema-utils": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/tapable": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/watchpack": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/webpack-cli": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "webpack/webpack-dev-server": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "websocket-client/websocket-client": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wevm/viem": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wevm/wagmi": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "whylabs/whylogs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "winstonjs/winston": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wiremock/wiremock": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wojtekmaj/react-pdf": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "woocommerce/woocommerce": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "wxWidgets/wxWidgets": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "xenova/transformers": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "xinferenceio/xinference": {
+    "archived": null,
+    "archived_at": null,
+    "verdict": "gone"
+  },
+  "xtdb/xtdb": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "xyflow/xyflow": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yahoo/serialize-javascript": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yaml/pyyaml": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yargs/yargs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yeoman/yo": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yjs/yjs": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "yugabyte/yugabyte-db": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "zarr-developers/zarr-python": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "zephyrproject-rtos/zephyr": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "zeromq/pyzmq": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "zitadel/zitadel": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  },
+  "zoontek/react-native-permissions": {
+    "archived": false,
+    "archived_at": null,
+    "verdict": "active"
+  }
+}

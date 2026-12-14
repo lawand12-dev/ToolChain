@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.4.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.4.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-08-04"}, {major: "1", status: "unknown", released_at: "2016-06-23"}, {major: "2", status: "unknown", released_at: "2017-12-21"}, {major: "3", status: "unknown", released_at: "2018-08-09"}, {major: "4", status: "unknown", released_at: "2019-01-23"}, {major: "5", status: "unknown", released_at: "2020-04-09"}, {major: "6", status: "current", released_at: "2021-01-13"}]}
+versions: {"scheme":"semver","latest_stable":"6.4.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-04"},{"major":"1","status":"eol","released_at":"2016-06-23"},{"major":"2","status":"eol","released_at":"2017-12-21"},{"major":"3","status":"eol","released_at":"2018-08-09"},{"major":"4","status":"eol","released_at":"2019-01-23"},{"major":"5","status":"unknown","released_at":"2020-04-09"},{"major":"6","status":"current","released_at":"2021-01-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Spectacular Test Runner for JavaScript."
@@ -178,6 +178,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/karma-runner/karma). README for karma-runner/karma describes “Spectacular Test Runner for JavaScript.” (heading: Karma); install tokens seen: npm.'
     source_url: https://github.com/karma-runner/karma
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-018
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/karma). npm time: major 0 last published 2016-03-08; major 2 first published 2017-12-21; zero publishes since || npm time: major 1 last published…'
+    source_url: https://registry.npmjs.org/karma
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

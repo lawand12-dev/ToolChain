@@ -49,14 +49,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-12-04"
+      status: eol
+      released_at: '2020-12-04'
     - major: '1'
       status: unknown
-      released_at: "2022-03-31"
+      released_at: '2022-03-31'
     - major: '2'
       status: current
-      released_at: "2023-08-15"
+      released_at: '2023-08-15'
 fit:
   use_when:
     - {"statement": "You need cost-effective AutoML/hyperparameter search with a time budget over sklearn/XGBoost/LightGBM-style models.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -325,6 +325,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flaml/json). pypi releases: major 0 last published 2022-03-03; major 2 first published 2023-06-09; zero publishes since'
+    source_url: https://pypi.org/pypi/flaml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported estimators, tasks, and optional extras vary by release; pin flaml with backend libraries and confirm the estimator zoo for your task."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Leaflet is BSD-2-Clause (GitHub org repositories show BSD-2-Clause); map tiles come from providers such as OpenStreetMap or commercial vendors."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "1.9.4", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-02-26"}, {major: "1", status: "current", released_at: "2016-09-27"}, {major: "2", status: "unknown", released_at: "2025-05-18"}]}
+versions: {"scheme":"semver","latest_stable":"1.9.4","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-02-26"},{"major":"1","status":"current","released_at":"2016-09-27"},{"major":"2","status":"unknown","released_at":"2025-05-18"}]}
 fit:
   use_when:
     - {statement: "Browser maps needing pan/zoom, markers, popups, and GeoJSON/vector layers with a small, framework-free API.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/leaflet). npm time: major 0 last published 2015-10-26; major 2 first published 2025-05-18; zero publishes since'
+    source_url: https://registry.npmjs.org/leaflet
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Tile-provider terms and pricing (for example hosted basemaps) are provider-specific and were not pinned in this revision."
   - "Leaflet 2.x packaging/module changes were not pinned; this revision describes the Leaflet 1.x line."

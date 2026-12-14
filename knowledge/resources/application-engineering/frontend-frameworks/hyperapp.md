@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-01-05"
+      status: eol
+      released_at: '2017-01-05'
     - major: '1'
       status: unknown
-      released_at: "2017-12-28"
+      released_at: '2017-12-28'
     - major: '2'
       status: current
-      released_at: "2019-07-26"
+      released_at: '2019-07-26'
 fit:
   use_when:
     - {statement: "You want a tiny frontend framework built around one immutable state value, actions, effects, and subscriptions.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/hyperapp). npm time: major 0 last published 2017-12-28; major 2 first published 2019-02-15; zero publishes since'
+    source_url: https://registry.npmjs.org/hyperapp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official HyperApp releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

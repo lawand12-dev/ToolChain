@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.14 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.14", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-09-12"}, {major: "2", status: "unknown", released_at: "2019-11-20"}, {major: "3", status: "current", released_at: "2023-07-08"}]}
+versions: {"scheme":"semver","latest_stable":"3.1.14","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-09-12"},{"major":"2","status":"unknown","released_at":"2019-11-20"},{"major":"3","status":"current","released_at":"2023-07-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Monitor file changes and automatically restart Node applications during development."
@@ -108,6 +108,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/remy/nodemon). README for remy/nodemon describes “Monitor file changes and automatically restart Node applications during development.” (heading: nodemon); install…'
     source_url: https://github.com/remy/nodemon
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/nodemon). npm time: major 1 last published 2019-10-15; major 3 first published 2023-07-08; zero publishes since'
+    source_url: https://registry.npmjs.org/nodemon
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.4.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-11-11"}, {major: "1", status: "unknown", released_at: "2014-11-16"}, {major: "2", status: "unknown", released_at: "2015-09-25"}, {major: "3", status: "unknown", released_at: "2019-08-18"}, {major: "4", status: "current", released_at: "2025-04-17"}]}
+versions: {"scheme":"semver","latest_stable":"4.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-11-11"},{"major":"1","status":"eol","released_at":"2014-11-16"},{"major":"2","status":"eol","released_at":"2015-09-25"},{"major":"3","status":"unknown","released_at":"2019-08-18"},{"major":"4","status":"current","released_at":"2025-04-17"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Object serialization/deserialization library converting complex data types to and from primitive types."
@@ -57,6 +57,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/marshmallow/json). pypi releases: major 0 last published 2014-06-22; major 3 first published 2017-02-26; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/marshmallow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

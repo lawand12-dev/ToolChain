@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.0.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-08-01"}, {major: "1", status: "unknown", released_at: "2014-08-17"}, {major: "2", status: "unknown", released_at: "2017-08-23"}, {major: "3", status: "unknown", released_at: "2019-01-14"}, {major: "4", status: "unknown", released_at: "2019-11-12"}, {major: "5", status: "unknown", released_at: "2019-11-12"}, {major: "6", status: "unknown", released_at: "2019-11-20"}, {major: "7", status: "unknown", released_at: "2024-06-20"}, {major: "8", status: "unknown", released_at: "2024-09-01"}, {major: "9", status: "current", released_at: "2026-10-22"}]}
+versions: {"scheme":"semver","latest_stable":"9.0.1","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2012-08-01"},{"major":"1","status":"unknown","released_at":"2014-08-17"},{"major":"2","status":"eol","released_at":"2017-08-23"},{"major":"3","status":"unknown","released_at":"2019-01-14"},{"major":"4","status":"eol","released_at":"2019-11-12"},{"major":"5","status":"eol","released_at":"2019-11-12"},{"major":"6","status":"unknown","released_at":"2019-11-20"},{"major":"7","status":"unknown","released_at":"2024-06-20"},{"major":"8","status":"unknown","released_at":"2024-09-01"},{"major":"9","status":"current","released_at":"2026-10-22"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Express style path to RegExp utility."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/path-to-regexp). npm time: major 2 last published 2018-08-26; major 4 first published 2019-11-12; zero publishes since || npm time: major 4 last…'
+    source_url: https://registry.npmjs.org/path-to-regexp
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

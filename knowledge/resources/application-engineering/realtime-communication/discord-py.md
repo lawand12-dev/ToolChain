@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.7.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-08-23"}, {major: "1", status: "unknown", released_at: "2019-04-08"}, {major: "2", status: "current", released_at: "2022-08-18"}]}
+versions: {"scheme":"semver","latest_stable":"2.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-23"},{"major":"1","status":"eol","released_at":"2019-04-08"},{"major":"2","status":"current","released_at":"2022-08-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A Python wrapper for the Discord API."
@@ -169,6 +169,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/discord.py/json). pypi releases: major 0 last published 2017-10-01; major 1 first published 2019-04-08; zero publishes since || pypi releases: major 1…'
+    source_url: https://pypi.org/pypi/discord.py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

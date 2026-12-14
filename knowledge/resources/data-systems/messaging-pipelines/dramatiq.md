@@ -44,14 +44,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-06-02"
+      status: eol
+      released_at: '2017-06-02'
     - major: '1'
       status: unknown
-      released_at: "2018-03-31"
+      released_at: '2018-03-31'
     - major: '2'
       status: current
-      released_at: "2025-11-18"
+      released_at: '2025-11-18'
 fit:
   use_when:
     - {statement: "Python applications needing lightweight distributed tasks with actors, middleware, retries, and RabbitMQ or Redis brokers.", evidence_ids: ["ev-002"]}
@@ -113,6 +113,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dramatiq/json). pypi releases: major 0 last published 2018-03-17; major 2 first published 2025-11-18; zero publishes since'
+    source_url: https://pypi.org/pypi/dramatiq/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Dramatiq broker and middleware compatibility matrices were not verified in this record."

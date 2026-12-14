@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 13.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.1.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2015-03-22"}, {major: "3", status: "unknown", released_at: "2017-03-08"}, {major: "4", status: "unknown", released_at: "2017-03-20"}, {major: "5", status: "unknown", released_at: "2019-04-29"}, {major: "6", status: "unknown", released_at: "2020-04-24"}, {major: "7", status: "unknown", released_at: "2020-08-25"}, {major: "8", status: "unknown", released_at: "2021-02-01"}, {major: "9", status: "unknown", released_at: "2021-05-13"}, {major: "10", status: "unknown", released_at: "2021-06-17"}, {major: "11", status: "unknown", released_at: "2022-05-17"}, {major: "12", status: "unknown", released_at: "2024-01-15"}, {major: "13", status: "current", released_at: "2026-05-20"}]}
+versions: {"scheme":"semver","latest_stable":"13.1.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2015-03-22"},{"major":"3","status":"eol","released_at":"2017-03-08"},{"major":"4","status":"eol","released_at":"2017-03-20"},{"major":"5","status":"eol","released_at":"2019-04-29"},{"major":"6","status":"eol","released_at":"2020-04-24"},{"major":"7","status":"eol","released_at":"2020-08-25"},{"major":"8","status":"eol","released_at":"2021-02-01"},{"major":"9","status":"eol","released_at":"2021-05-13"},{"major":"10","status":"eol","released_at":"2021-06-17"},{"major":"11","status":"unknown","released_at":"2022-05-17"},{"major":"12","status":"unknown","released_at":"2024-01-15"},{"major":"13","status":"current","released_at":"2026-05-20"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Less loader for webpack. Compiles Less to CSS."
@@ -88,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/less-loader). README for webpack/less-loader describes “A Less loader for webpack. Compiles Less to CSS.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/less-loader
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/less-loader). npm time: major 2 last published 2016-03-25; major 5 first published 2019-04-29; zero publishes since || npm time: major 3 last pub…'
+    source_url: https://registry.npmjs.org/less-loader
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

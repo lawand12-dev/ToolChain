@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.17.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-05-04"}, {major: "1", status: "unknown", released_at: "2022-12-20"}, {major: "2", status: "current", released_at: "2024-07-30"}]}
+versions: {"scheme":"semver","latest_stable":"2.17.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-05-04"},{"major":"1","status":"unknown","released_at":"2022-12-20"},{"major":"2","status":"current","released_at":"2024-07-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Protocol Buffers code generator for ECMAScript."
@@ -67,6 +67,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es). npm registry @bufbuild/protoc-gen-es@2.17.0 (main/types/exports inspected) plus README for bufbuild/protobuf-es describing “P…'
     source_url: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es). npm time: major 0 last published 2022-12-14; major 2 first published 2024-04-22; zero publishes since'
+    source_url: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

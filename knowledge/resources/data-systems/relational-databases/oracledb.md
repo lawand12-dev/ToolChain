@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.2.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2022-05-25"}, {major: "2", status: "unknown", released_at: "2023-12-19"}, {major: "3", status: "unknown", released_at: "2025-03-03"}, {major: "4", status: "unknown", released_at: "2026-05-04"}, {major: "26", status: "current", released_at: "2026-09-10"}]}
+versions: {"scheme":"semver","latest_stable":"26.2.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2022-05-25"},{"major":"2","status":"unknown","released_at":"2023-12-19"},{"major":"3","status":"unknown","released_at":"2025-03-03"},{"major":"4","status":"unknown","released_at":"2026-05-04"},{"major":"26","status":"current","released_at":"2026-09-10"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python interface to Oracle Database."
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/oracledb/json). pypi releases: major 1 last published 2023-10-10; major 3 first published 2025-03-03; zero publishes since'
+    source_url: https://pypi.org/pypi/oracledb/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.4.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-03-31"}, {major: "1", status: "unknown", released_at: "2018-03-31"}, {major: "2", status: "unknown", released_at: "2018-11-02"}, {major: "3", status: "current", released_at: "2023-04-11"}]}
+versions: {"scheme":"semver","latest_stable":"3.4.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-31"},{"major":"1","status":"eol","released_at":"2018-03-31"},{"major":"2","status":"eol","released_at":"2018-11-02"},{"major":"3","status":"current","released_at":"2023-04-11"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Elegant Console Wrapper."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/consola). npm time: major 0 last published 2018-03-31; major 3 first published 2023-03-28; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/consola
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

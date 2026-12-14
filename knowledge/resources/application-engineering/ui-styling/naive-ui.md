@@ -37,11 +37,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-02-25"
+      status: eol
+      released_at: '2020-02-25'
     - major: '2'
       status: current
-      released_at: "2021-06-04"
+      released_at: '2021-06-04'
 fit:
   use_when:
     - {statement: "You are building a Vue 3 admin or web app and want a broad TypeScript component set with theme overrides.", evidence_ids: ["ev-002"]}
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/naive-ui). npm time: major 0 last published 2020-02-25; major 2 first published 2021-06-04; zero publishes since'
+    source_url: https://registry.npmjs.org/naive-ui
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable naive-ui version was not verified in this revision; check official Naive UI releases."
   - "Exact SSR version caveats per Nuxt release were not pinned in this revision; check current Naive UI SSR guidance."

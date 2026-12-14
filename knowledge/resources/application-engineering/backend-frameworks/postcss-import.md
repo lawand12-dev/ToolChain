@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 17.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "17.0.1", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2015-01-26"}, {major: "6", status: "unknown", released_at: "2015-06-17"}, {major: "7", status: "unknown", released_at: "2015-08-25"}, {major: "8", status: "unknown", released_at: "2016-01-27"}, {major: "9", status: "unknown", released_at: "2016-12-03"}, {major: "10", status: "unknown", released_at: "2017-05-12"}, {major: "11", status: "unknown", released_at: "2017-09-16"}, {major: "12", status: "unknown", released_at: "2018-08-04"}, {major: "13", status: "unknown", released_at: "2020-10-20"}, {major: "14", status: "current", released_at: "2020-12-14"}]}
+versions: {"scheme":"semver","latest_stable":"17.0.1","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2015-01-26"},{"major":"6","status":"eol","released_at":"2015-06-17"},{"major":"7","status":"eol","released_at":"2015-08-25"},{"major":"8","status":"eol","released_at":"2016-01-27"},{"major":"9","status":"eol","released_at":"2016-12-03"},{"major":"10","status":"eol","released_at":"2017-05-12"},{"major":"11","status":"eol","released_at":"2017-09-16"},{"major":"12","status":"eol","released_at":"2018-08-04"},{"major":"13","status":"eol","released_at":"2020-10-20"},{"major":"14","status":"current","released_at":"2020-12-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: PostCSS plugin to import CSS files."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/postcss/postcss-import). npm registry postcss-import@17.0.1 (main/types/exports inspected) plus README for postcss/postcss-import describing “PostCSS plugin to imp…'
     source_url: https://github.com/postcss/postcss-import
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/postcss-import). npm time: major 5 last published 2015-04-19; major 9 first published 2016-12-03; zero publishes since || npm time: major 6 last…'
+    source_url: https://registry.npmjs.org/postcss-import
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

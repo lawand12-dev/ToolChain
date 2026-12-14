@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 13.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "13.0.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2010-07-31"}, {major: "2", status: "unknown", released_at: "2013-03-15"}, {major: "3", status: "unknown", released_at: "2015-10-01"}, {major: "4", status: "unknown", released_at: "2017-01-02"}, {major: "5", status: "unknown", released_at: "2018-01-01"}, {major: "6", status: "unknown", released_at: "2019-04-02"}, {major: "7", status: "unknown", released_at: "2020-01-02"}, {major: "8", status: "unknown", released_at: "2020-10-14"}, {major: "9", status: "unknown", released_at: "2022-01-02"}, {major: "10", status: "unknown", released_at: "2023-07-01"}, {major: "11", status: "unknown", released_at: "2024-10-15"}, {major: "12", status: "unknown", released_at: "2025-10-15"}, {major: "13", status: "current", released_at: "2026-10-16"}]}
+versions: {"scheme":"semver","latest_stable":"13.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2010-07-31"},{"major":"2","status":"eol","released_at":"2013-03-15"},{"major":"3","status":"eol","released_at":"2015-10-01"},{"major":"4","status":"eol","released_at":"2017-01-02"},{"major":"5","status":"eol","released_at":"2018-01-01"},{"major":"6","status":"eol","released_at":"2019-04-02"},{"major":"7","status":"eol","released_at":"2020-01-02"},{"major":"8","status":"eol","released_at":"2020-10-14"},{"major":"9","status":"eol","released_at":"2022-01-02"},{"major":"10","status":"unknown","released_at":"2023-07-01"},{"major":"11","status":"unknown","released_at":"2024-10-15"},{"major":"12","status":"unknown","released_at":"2025-10-15"},{"major":"13","status":"current","released_at":"2026-10-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python Imaging Library fork for opening, manipulating and saving many image formats."
@@ -165,6 +165,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pillow/json). pypi releases: major 1 last published 2013-02-02; major 3 first published 2015-10-01; zero publishes since || pypi releases: major 2 las…'
+    source_url: https://pypi.org/pypi/pillow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

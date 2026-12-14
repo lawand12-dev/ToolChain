@@ -26,7 +26,7 @@ platforms: ["browser", "cross-platform"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Canvas-based charts; official docs state MIT licence and first-class TypeScript typings with framework wrappers."}
 verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.6.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2015-01-07"}, {major: "2", status: "unknown", released_at: "2016-04-09"}, {major: "3", status: "unknown", released_at: "2021-04-02"}, {major: "4", status: "current", released_at: "2022-11-14"}]}
+versions: {"scheme":"semver","latest_stable":"4.6.3","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-01-07"},{"major":"2","status":"eol","released_at":"2016-04-09"},{"major":"3","status":"unknown","released_at":"2021-04-02"},{"major":"4","status":"current","released_at":"2022-11-14"}]}
 fit:
   use_when:
     - {statement: "Admin/dashboards needing standard bar/line/pie/doughnut/radar charts with a small, well-known API.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/chart.js). npm time: major 1 last published 2016-04-05; major 3 first published 2020-03-12; zero publishes since || npm time: major 2 last publis…'
+    source_url: https://registry.npmjs.org/chart.js
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check chartjs/Chart.js releases."
   - "V4 plugin ecosystem maturity for niche chart types was not pinned in this revision."

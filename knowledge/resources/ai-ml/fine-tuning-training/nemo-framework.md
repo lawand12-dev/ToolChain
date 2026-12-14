@@ -49,17 +49,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-09-19"
+      status: eol
+      released_at: '2019-09-19'
     - major: '1'
       status: unknown
-      released_at: "2021-06-03"
+      released_at: '2021-06-03'
     - major: '2'
       status: unknown
-      released_at: "2024-11-14"
+      released_at: '2024-11-14'
     - major: '3'
       status: current
-      released_at: "2026-08-07"
+      released_at: '2026-08-07'
 fit:
   use_when:
     - {"statement": "You are training or fine-tuning large LLMs/multimodal models on multi-GPU NVIDIA clusters at scale.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -338,6 +338,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/nemo_toolkit/json). pypi releases: major 0 last published 2020-07-10; major 2 first published 2024-06-06; zero publishes since'
+    source_url: https://pypi.org/pypi/nemo_toolkit/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Collection APIs (LLM, ASR, vision) and container pins move across releases; pin nemo_toolkit with its NVIDIA container version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

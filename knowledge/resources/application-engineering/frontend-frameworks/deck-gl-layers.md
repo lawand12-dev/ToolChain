@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.4.2", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2018-06-01"}, {major: "6", status: "unknown", released_at: "2018-07-18"}, {major: "7", status: "unknown", released_at: "2019-04-19"}, {major: "8", status: "unknown", released_at: "2019-12-22"}, {major: "9", status: "current", released_at: "2024-03-21"}]}
+versions: {"scheme":"semver","latest_stable":"9.4.2","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2018-06-01"},{"major":"6","status":"eol","released_at":"2018-07-18"},{"major":"7","status":"eol","released_at":"2019-04-19"},{"major":"8","status":"unknown","released_at":"2019-12-22"},{"major":"9","status":"current","released_at":"2024-03-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Deck.gl layers for geospatial and data visualization rendering."
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40deck.gl%2Flayers). npm time: major 5 last published 2018-11-02; major 8 first published 2019-12-10; zero publishes since || npm time: major 6…'
+    source_url: https://registry.npmjs.org/%40deck.gl%2Flayers
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

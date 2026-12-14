@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.10.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.10.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2026-09-04"}, {major: "2", status: "unknown", released_at: "2026-09-04"}, {major: "3", status: "current", released_at: "2026-09-04"}]}
+versions: {"scheme":"semver","latest_stable":"3.10.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2026-09-04"},{"major":"2","status":"unknown","released_at":"2026-09-04"},{"major":"3","status":"current","released_at":"2026-09-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Straightforward project scaffolding."
@@ -58,6 +58,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Rich-Harris/degit). README for Rich-Harris/degit describes “Straightforward project scaffolding.” (heading: degit — straightforward project scaffolding); install t…'
     source_url: https://github.com/Rich-Harris/degit
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/degit). npm time: major 1 last published 2017-08-06; major 3 first published 2026-05-21; zero publishes since'
+    source_url: https://registry.npmjs.org/degit
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

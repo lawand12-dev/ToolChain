@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-02-20"
+      status: eol
+      released_at: '2017-02-20'
     - major: '1'
-      status: unknown
-      released_at: "2017-04-21"
+      status: eol
+      released_at: '2017-04-21'
     - major: '2'
       status: unknown
-      released_at: "2017-11-06"
+      released_at: '2017-11-06'
     - major: '3'
       status: current
-      released_at: "2019-05-06"
+      released_at: '2019-05-06'
 fit:
   use_when:
     - {statement: "You build custom WebRTC multi-party apps on Node.js and want low-level SFU control over RTP parameters.", evidence_ids: ["ev-002"]}
@@ -105,6 +105,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mediasoup). npm time: major 0 last published 2017-04-05; major 3 first published 2019-05-06; zero publishes since || npm time: major 1 last publi…'
+    source_url: https://registry.npmjs.org/mediasoup
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official mediasoup releases."
   - "Client-side protoo/device library versions per deployment were not pinned in this revision."

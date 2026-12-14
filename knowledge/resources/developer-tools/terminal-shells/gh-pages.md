@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.3.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-05-09"}, {major: "2", status: "unknown", released_at: "2018-09-16"}, {major: "3", status: "unknown", released_at: "2020-05-29"}, {major: "4", status: "unknown", released_at: "2022-05-10"}, {major: "5", status: "unknown", released_at: "2023-01-20"}, {major: "6", status: "current", released_at: "2023-08-11"}]}
+versions: {"scheme":"semver","latest_stable":"6.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-05-09"},{"major":"2","status":"eol","released_at":"2018-09-16"},{"major":"3","status":"eol","released_at":"2020-05-29"},{"major":"4","status":"eol","released_at":"2022-05-10"},{"major":"5","status":"unknown","released_at":"2023-01-20"},{"major":"6","status":"current","released_at":"2023-08-11"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Publish to a gh-pages branch on GitHub (or any other branch on any other remote)."
@@ -88,6 +88,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/tschaub/gh-pages). README for tschaub/gh-pages describes “Publish to a gh-pages branch on GitHub (or any other branch on any other remote).” (heading: gh-pages); i…'
     source_url: https://github.com/tschaub/gh-pages
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/gh-pages). npm time: major 1 last published 2018-06-01; major 3 first published 2020-05-29; zero publishes since || npm time: major 2 last publis…'
+    source_url: https://registry.npmjs.org/gh-pages
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

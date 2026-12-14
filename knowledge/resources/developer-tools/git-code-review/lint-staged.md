@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 17.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "17.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-05-02"}, {major: "1", status: "unknown", released_at: "2016-06-07"}, {major: "2", status: "unknown", released_at: "2016-07-08"}, {major: "3", status: "unknown", released_at: "2016-09-08"}, {major: "4", status: "unknown", released_at: "2017-06-18"}, {major: "5", status: "unknown", released_at: "2017-11-11"}, {major: "6", status: "unknown", released_at: "2017-12-01"}, {major: "7", status: "unknown", released_at: "2018-02-21"}, {major: "8", status: "unknown", released_at: "2018-10-29"}, {major: "9", status: "unknown", released_at: "2019-07-01"}, {major: "10", status: "unknown", released_at: "2020-01-19"}, {major: "11", status: "unknown", released_at: "2021-05-07"}, {major: "12", status: "unknown", released_at: "2021-11-13"}, {major: "13", status: "unknown", released_at: "2022-06-01"}, {major: "14", status: "unknown", released_at: "2023-08-13"}, {major: "15", status: "unknown", released_at: "2023-10-14"}, {major: "16", status: "unknown", released_at: "2025-05-10"}, {major: "17", status: "current", released_at: "2026-05-06"}]}
+versions: {"scheme":"semver","latest_stable":"17.7.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-05-02"},{"major":"1","status":"eol","released_at":"2016-06-07"},{"major":"2","status":"eol","released_at":"2016-07-08"},{"major":"3","status":"eol","released_at":"2016-09-08"},{"major":"4","status":"eol","released_at":"2017-06-18"},{"major":"5","status":"eol","released_at":"2017-11-11"},{"major":"6","status":"eol","released_at":"2017-12-01"},{"major":"7","status":"eol","released_at":"2018-02-21"},{"major":"8","status":"eol","released_at":"2018-10-29"},{"major":"9","status":"eol","released_at":"2019-07-01"},{"major":"10","status":"eol","released_at":"2020-01-19"},{"major":"11","status":"eol","released_at":"2021-05-07"},{"major":"12","status":"eol","released_at":"2021-11-13"},{"major":"13","status":"eol","released_at":"2022-06-01"},{"major":"14","status":"eol","released_at":"2023-08-13"},{"major":"15","status":"unknown","released_at":"2023-10-14"},{"major":"16","status":"unknown","released_at":"2025-05-10"},{"major":"17","status":"current","released_at":"2026-05-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Run linters against staged git files before committing, improving feedback speed."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/lint-staged/lint-staged). README for lint-staged/lint-staged describes “Run linters against staged git files before committing, improving feedback speed.” (heading…'
     source_url: https://github.com/lint-staged/lint-staged
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/lint-staged). npm time: major 0 last published 2016-05-02; major 5 first published 2017-11-11; zero publishes since || npm time: major 1 last pub…'
+    source_url: https://registry.npmjs.org/lint-staged
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

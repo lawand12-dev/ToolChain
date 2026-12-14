@@ -44,23 +44,23 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2010-07-22"
+      status: eol
+      released_at: '2010-07-22'
     - major: '1'
-      status: unknown
-      released_at: "2011-01-27"
+      status: eol
+      released_at: '2011-01-27'
     - major: '2'
-      status: unknown
-      released_at: "2012-01-15"
+      status: eol
+      released_at: '2012-01-15'
     - major: '3'
-      status: unknown
-      released_at: "2013-10-14"
+      status: eol
+      released_at: '2013-10-14'
     - major: '4'
       status: unknown
-      released_at: "2016-10-28"
+      released_at: '2016-10-28'
     - major: '5'
       status: current
-      released_at: "2020-08-05"
+      released_at: '2020-08-05'
 fit:
   use_when:
     - {statement: "Python messaging code needing one API across RabbitMQ, Redis, and cloud queue transports without broker lock-in.", evidence_ids: ["ev-002"]}
@@ -201,6 +201,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/kombu/json). pypi releases: major 0 last published 2010-11-30; major 2 first published 2012-01-15; zero publishes since || pypi releases: major 1 last…'
+    source_url: https://pypi.org/pypi/kombu/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Kombu transport feature parity across brokers was not verified in this record."

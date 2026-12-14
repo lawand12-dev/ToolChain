@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2019-08-03"}, {major: "2", status: "unknown", released_at: "2019-11-10"}, {major: "3", status: "current", released_at: "2024-11-30"}]}
+versions: {"scheme":"semver","latest_stable":"3.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-08-03"},{"major":"2","status":"unknown","released_at":"2019-11-10"},{"major":"3","status":"current","released_at":"2024-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A cross platform helper library for ModernGL making window creation and resource loading simple."
@@ -205,6 +205,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/moderngl-window/json). pypi releases: major 1 last published 2019-10-18; major 3 first published 2024-11-30; zero publishes since'
+    source_url: https://pypi.org/pypi/moderngl-window/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

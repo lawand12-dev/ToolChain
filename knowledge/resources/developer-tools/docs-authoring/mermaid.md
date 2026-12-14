@@ -43,32 +43,32 @@ versions:
   latest_stable: "12.4.1"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2014-12-02"
+      status: eol
+      released_at: '2014-12-02'
     - major: '6'
-      status: unknown
-      released_at: "2016-05-29"
+      status: eol
+      released_at: '2016-05-29'
     - major: '7'
-      status: unknown
-      released_at: "2017-01-29"
+      status: eol
+      released_at: '2017-01-29'
     - major: '8'
-      status: unknown
-      released_at: "2018-12-18"
+      status: eol
+      released_at: '2018-12-18'
     - major: '9'
-      status: unknown
-      released_at: "2022-04-07"
+      status: eol
+      released_at: '2022-04-07'
     - major: '10'
       status: unknown
-      released_at: "2023-02-21"
+      released_at: '2023-02-21'
     - major: '11'
       status: unknown
-      released_at: "2024-08-23"
+      released_at: '2024-08-23'
     - major: '12'
       status: current
-      released_at: "2026-09-10"
+      released_at: '2026-09-10'
     - major: '13'
       status: unknown
-      released_at: "2026-11-04"
+      released_at: '2026-11-04'
 fit:
   use_when:
     - {statement: "You document architecture, sequences, or state machines as version-controlled text inside Markdown instead of binary images.", evidence_ids: ["ev-002"]}
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mermaid). npm time: major 0 last published 2016-01-27; major 7 first published 2017-01-29; zero publishes since || npm time: major 6 last publish…'
+    source_url: https://registry.npmjs.org/mermaid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

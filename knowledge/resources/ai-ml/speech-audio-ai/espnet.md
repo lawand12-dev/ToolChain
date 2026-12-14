@@ -49,62 +49,62 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-05-02"
+      status: eol
+      released_at: '2020-05-02'
     - major: '202204'
-      status: unknown
-      released_at: "2022-04-12"
+      status: eol
+      released_at: '2022-04-12'
     - major: '202205'
-      status: unknown
-      released_at: "2022-05-28"
+      status: eol
+      released_at: '2022-05-28'
     - major: '202207'
-      status: unknown
-      released_at: "2022-08-02"
+      status: eol
+      released_at: '2022-08-02'
     - major: '202209'
-      status: unknown
-      released_at: "2022-10-04"
+      status: eol
+      released_at: '2022-10-04'
     - major: '202211'
-      status: unknown
-      released_at: "2022-12-11"
+      status: eol
+      released_at: '2022-12-11'
     - major: '202301'
-      status: unknown
-      released_at: "2023-02-01"
+      status: eol
+      released_at: '2023-02-01'
     - major: '202304'
-      status: unknown
-      released_at: "2023-05-01"
+      status: eol
+      released_at: '2023-05-01'
     - major: '202308'
-      status: unknown
-      released_at: "2023-08-03"
+      status: eol
+      released_at: '2023-08-03'
     - major: '202310'
-      status: unknown
-      released_at: "2023-10-25"
+      status: eol
+      released_at: '2023-10-25'
     - major: '202402'
       status: unknown
-      released_at: "2024-02-06"
+      released_at: '2024-02-06'
     - major: '202412'
       status: unknown
-      released_at: "2024-12-04"
+      released_at: '2024-12-04'
     - major: '202506'
       status: unknown
-      released_at: "2025-08-11"
+      released_at: '2025-08-11'
     - major: '202509'
       status: unknown
-      released_at: "2025-09-13"
+      released_at: '2025-09-13'
     - major: '202511'
       status: unknown
-      released_at: "2025-11-17"
+      released_at: '2025-11-17'
     - major: '202609'
       status: unknown
-      released_at: "2026-09-02"
+      released_at: '2026-09-02'
     - major: '202610'
       status: unknown
-      released_at: "2026-09-19"
+      released_at: '2026-09-19'
     - major: '202611'
       status: unknown
-      released_at: "2026-10-23"
+      released_at: '2026-10-23'
     - major: '202612'
       status: unknown
-      released_at: "2026-11-29"
+      released_at: '2026-11-29'
 fit:
   use_when:
     - {"statement": "You need a full speech toolkit: train ASR/TTS/translation models, not just run a checkpoint.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -388,6 +388,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-030
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/espnet/json). pypi releases: major 0 last published 2022-02-08; major 202304 first published 2023-05-01; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/espnet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Recipe, pretrained-model, and streaming-serving coverage varies by task/language; pin espnet with the exact recipe."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

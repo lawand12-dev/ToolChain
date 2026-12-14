@@ -43,20 +43,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-08-08"
+      status: eol
+      released_at: '2015-08-08'
     - major: '1'
-      status: unknown
-      released_at: "2018-02-14"
+      status: eol
+      released_at: '2018-02-14'
     - major: '2'
-      status: unknown
-      released_at: "2019-11-30"
+      status: eol
+      released_at: '2019-11-30'
     - major: '3'
       status: unknown
-      released_at: "2021-11-09"
+      released_at: '2021-11-09'
     - major: '4'
       status: current
-      released_at: "2026-10-16"
+      released_at: '2026-10-16'
 fit:
   use_when:
     - {statement: "A Node.js app already uses Knex and wants model classes with relations on top of it.", evidence_ids: ["ev-002"]}
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/objection). npm time: major 0 last published 2017-12-24; major 2 first published 2019-08-21; zero publishes since || npm time: major 1 last publi…'
+    source_url: https://registry.npmjs.org/objection
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Knex and Objection.js version pairing was not verified in this record."

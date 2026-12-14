@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.8.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.8.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2012-10-21"}, {major: "2", status: "unknown", released_at: "2015-10-23"}, {major: "3", status: "current", released_at: "2020-06-02"}]}
+versions: {"scheme":"semver","latest_stable":"3.8.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2012-10-21"},{"major":"2","status":"unknown","released_at":"2015-10-23"},{"major":"3","status":"current","released_at":"2020-06-02"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Workflow mgmgt + task scheduling + dependency resolution."
@@ -112,6 +112,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/spotify/luigi). README for spotify/luigi describes “Workflow mgmgt + task scheduling + dependency resolution.”; model/capabilities taken from README feature descri…'
     source_url: https://github.com/spotify/luigi
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/luigi/json). pypi releases: major 1 last published 2015-06-26; major 3 first published 2019-12-30; zero publishes since'
+    source_url: https://pypi.org/pypi/luigi/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

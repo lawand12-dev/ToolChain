@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.4 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.4", lts: null, tracked_majors: [{major: "14", status: "unknown", released_at: "2014-09-05"}, {major: "15", status: "unknown", released_at: "2015-01-03"}, {major: "16", status: "unknown", released_at: "2016-01-19"}, {major: "17", status: "unknown", released_at: "2018-02-28"}, {major: "18", status: "unknown", released_at: "2018-09-26"}, {major: "19", status: "unknown", released_at: "2019-01-20"}, {major: "20", status: "unknown", released_at: "2020-01-06"}, {major: "21", status: "unknown", released_at: "2021-07-03"}, {major: "22", status: "unknown", released_at: "2022-12-07"}, {major: "23", status: "unknown", released_at: "2023-01-08"}, {major: "24", status: "unknown", released_at: "2024-03-10"}, {major: "25", status: "unknown", released_at: "2025-04-19"}, {major: "26", status: "current", released_at: "2026-01-21"}]}
+versions: {"scheme":"semver","latest_stable":"26.4","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2014-09-05"},{"major":"15","status":"eol","released_at":"2015-01-03"},{"major":"16","status":"eol","released_at":"2016-01-19"},{"major":"17","status":"eol","released_at":"2018-02-28"},{"major":"18","status":"eol","released_at":"2018-09-26"},{"major":"19","status":"eol","released_at":"2019-01-20"},{"major":"20","status":"eol","released_at":"2020-01-06"},{"major":"21","status":"eol","released_at":"2021-07-03"},{"major":"22","status":"eol","released_at":"2022-12-07"},{"major":"23","status":"eol","released_at":"2023-01-08"},{"major":"24","status":"unknown","released_at":"2024-03-10"},{"major":"25","status":"unknown","released_at":"2025-04-19"},{"major":"26","status":"current","released_at":"2026-01-21"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Core utilities for PyPA projects: versions, requirements, specifiers and markers."
@@ -57,6 +57,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/packaging/json). pypi releases: major 14 last published 2014-12-18; major 16 first published 2016-01-19; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/packaging/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

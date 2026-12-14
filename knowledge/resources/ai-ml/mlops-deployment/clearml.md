@@ -49,14 +49,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2020-12-22"
+      status: eol
+      released_at: '2020-12-22'
     - major: '1'
       status: unknown
-      released_at: "2021-05-03"
+      released_at: '2021-05-03'
     - major: '2'
       status: current
-      released_at: "2025-05-22"
+      released_at: '2025-05-22'
 fit:
   use_when:
     - {"statement": "You want experiment tracking plus remote-training queues/agents in one self-hostable platform.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -245,6 +245,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/clearml/json). pypi releases: major 0 last published 2021-04-11; major 2 first published 2025-04-20; zero publishes since'
+    source_url: https://pypi.org/pypi/clearml/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Hosted tiers, agent topologies, and storage backends change over time; verify server/hardware requirements at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

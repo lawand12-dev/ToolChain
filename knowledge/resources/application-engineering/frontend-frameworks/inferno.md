@@ -37,38 +37,38 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-07-20"
+      status: eol
+      released_at: '2015-07-20'
     - major: '1'
-      status: unknown
-      released_at: "2016-12-30"
+      status: eol
+      released_at: '2016-12-30'
     - major: '2'
-      status: unknown
-      released_at: "2017-04-10"
+      status: eol
+      released_at: '2017-04-10'
     - major: '3'
-      status: unknown
-      released_at: "2017-04-10"
+      status: eol
+      released_at: '2017-04-10'
     - major: '4'
-      status: unknown
-      released_at: "2018-02-11"
+      status: eol
+      released_at: '2018-02-11'
     - major: '5'
       status: unknown
-      released_at: "2018-03-17"
+      released_at: '2018-03-17'
     - major: '6'
-      status: unknown
-      released_at: "2018-10-13"
+      status: eol
+      released_at: '2018-10-13'
     - major: '7'
-      status: unknown
-      released_at: "2018-11-29"
+      status: eol
+      released_at: '2018-11-29'
     - major: '8'
-      status: unknown
-      released_at: "2022-06-17"
+      status: eol
+      released_at: '2022-06-17'
     - major: '9'
       status: unknown
-      released_at: "2025-01-24"
+      released_at: '2025-01-24'
     - major: '10'
       status: current
-      released_at: "2026-10-04"
+      released_at: '2026-10-04'
 fit:
   use_when:
     - {statement: "You want React-style components and JSX in a browser UI where rendering speed and payload size matter more than React ecosystem breadth.", evidence_ids: ["ev-002"]}
@@ -96,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/inferno). npm time: major 0 last published 2016-09-08; major 5 first published 2018-03-14; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/inferno
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Inferno releases."
   - "Long-term maintainer capacity and release cadence were not pinned in this revision."

@@ -49,14 +49,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-08-29"
+      status: eol
+      released_at: '2019-08-29'
     - major: '1'
       status: unknown
-      released_at: "2026-05-23"
+      released_at: '2026-05-23'
     - major: '2'
       status: current
-      released_at: "2026-09-08"
+      released_at: '2026-09-08'
 fit:
   use_when:
     - {"statement": "You need face detection, alignment, and recognition embeddings in Python for research or prototyping.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -245,6 +245,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/insightface/json). pypi releases: major 0 last published 2023-04-02; major 1 first published 2026-05-23; zero publishes since'
+    source_url: https://pypi.org/pypi/insightface/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Per-model-pack terms (buffalo_l, antelope_v2) differ and change; read each MODEL.LICENSE/checkpoint card before any commercial deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

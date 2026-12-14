@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-11-22"
+      status: eol
+      released_at: '2015-11-22'
     - major: '1'
-      status: unknown
-      released_at: "2017-07-24"
+      status: eol
+      released_at: '2017-07-24'
     - major: '2'
-      status: unknown
-      released_at: "2018-12-26"
+      status: eol
+      released_at: '2018-12-26'
     - major: '3'
       status: unknown
-      released_at: "2020-09-30"
+      released_at: '2020-09-30'
     - major: '4'
       status: current
-      released_at: "2026-05-21"
+      released_at: '2026-05-21'
 fit:
   use_when:
     - statement: "Teams wanting one Scenario/Page Object style across swappable browser drivers (Playwright vs WebDriver)."
@@ -324,6 +324,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/codeceptjs). npm time: major 0 last published 2017-05-17; major 2 first published 2018-12-26; zero publishes since || npm time: major 1 last publ…'
+    source_url: https://registry.npmjs.org/codeceptjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable CodeceptJS version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Helper/driver compatibility (Playwright/WebDriverIO versions) changes per release; verify the pinned combination."

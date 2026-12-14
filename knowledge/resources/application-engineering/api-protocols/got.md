@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 16.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "16.3.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-03-27"}, {major: "1", status: "unknown", released_at: "2014-08-05"}, {major: "2", status: "unknown", released_at: "2014-11-23"}, {major: "3", status: "unknown", released_at: "2015-05-06"}, {major: "4", status: "unknown", released_at: "2015-07-25"}, {major: "5", status: "unknown", released_at: "2015-10-18"}, {major: "6", status: "unknown", released_at: "2016-01-07"}, {major: "7", status: "unknown", released_at: "2017-05-29"}, {major: "8", status: "unknown", released_at: "2017-11-16"}, {major: "9", status: "unknown", released_at: "2018-08-04"}, {major: "10", status: "unknown", released_at: "2019-12-01"}, {major: "11", status: "unknown", released_at: "2020-04-20"}, {major: "12", status: "unknown", released_at: "2021-12-10"}, {major: "13", status: "unknown", released_at: "2023-05-27"}, {major: "14", status: "unknown", released_at: "2023-11-29"}, {major: "15", status: "unknown", released_at: "2026-04-01"}, {major: "16", status: "current", released_at: "2026-08-30"}]}
+versions: {"scheme":"semver","latest_stable":"16.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-03-27"},{"major":"1","status":"eol","released_at":"2014-08-05"},{"major":"2","status":"eol","released_at":"2014-11-23"},{"major":"3","status":"eol","released_at":"2015-05-06"},{"major":"4","status":"eol","released_at":"2015-07-25"},{"major":"5","status":"eol","released_at":"2015-10-18"},{"major":"6","status":"eol","released_at":"2016-01-07"},{"major":"7","status":"eol","released_at":"2017-05-29"},{"major":"8","status":"eol","released_at":"2017-11-16"},{"major":"9","status":"eol","released_at":"2018-08-04"},{"major":"10","status":"eol","released_at":"2019-12-01"},{"major":"11","status":"eol","released_at":"2020-04-20"},{"major":"12","status":"eol","released_at":"2021-12-10"},{"major":"13","status":"eol","released_at":"2023-05-27"},{"major":"14","status":"unknown","released_at":"2023-11-29"},{"major":"15","status":"unknown","released_at":"2026-04-01"},{"major":"16","status":"current","released_at":"2026-08-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Human-friendly and powerful HTTP request library for Node.js."
@@ -50,6 +50,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/got). npm time: major 0 last published 2014-05-10; major 4 first published 2015-07-25; zero publishes since || npm time: major 1 last published 2…'
+    source_url: https://registry.npmjs.org/got
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

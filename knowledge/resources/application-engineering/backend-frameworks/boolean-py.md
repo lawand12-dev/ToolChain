@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-04-06"}, {major: "2", status: "unknown", released_at: "2016-05-11"}, {major: "3", status: "unknown", released_at: "2016-12-19"}, {major: "4", status: "unknown", released_at: "2022-05-05"}, {major: "5", status: "current", released_at: "2025-04-03"}]}
+versions: {"scheme":"semver","latest_stable":"5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-04-06"},{"major":"2","status":"eol","released_at":"2016-05-11"},{"major":"3","status":"eol","released_at":"2016-12-19"},{"major":"4","status":"eol","released_at":"2022-05-05"},{"major":"5","status":"current","released_at":"2025-04-03"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Define boolean algebras, create and parse boolean expressions and create custom boolean DSL."
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/boolean-py/json). pypi releases: major 1 last published 2016-04-06; major 4 first published 2022-05-05; zero publishes since || pypi releases: major 2…'
+    source_url: https://pypi.org/pypi/boolean-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

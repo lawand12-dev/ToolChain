@@ -37,17 +37,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2022-07-21"
+      status: eol
+      released_at: '2022-07-21'
     - major: '1'
       status: unknown
-      released_at: "2023-05-15"
+      released_at: '2023-05-15'
     - major: '2'
       status: current
-      released_at: "2023-10-02"
+      released_at: '2023-10-02'
     - major: '3'
       status: unknown
-      released_at: "2024-05-21"
+      released_at: '2024-05-21'
 fit:
   use_when:
     - {statement: "You need fast, fine-grained observable client state in TypeScript or React without re-rendering whole component trees.", evidence_ids: ["ev-002"]}
@@ -77,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40legendapp%2Fstate). npm time: major 0 last published 2023-02-09; major 3 first published 2024-05-21; zero publishes since'
+    source_url: https://registry.npmjs.org/%40legendapp%2Fstate
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable @legendapp/state patch version was not verified in this revision; check official Legend-State releases."
   - "Exact v3 migration specifics and per-framework integration versions were not pinned in this revision."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.3.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-03-25"}, {major: "1", status: "unknown", released_at: "2021-05-02"}, {major: "2", status: "unknown", released_at: "2021-12-03"}, {major: "3", status: "unknown", released_at: "2023-06-03"}, {major: "4", status: "current", released_at: "2025-08-11"}]}
+versions: {"scheme":"semver","latest_stable":"4.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-03-25"},{"major":"1","status":"eol","released_at":"2021-05-02"},{"major":"2","status":"eol","released_at":"2021-12-03"},{"major":"3","status":"eol","released_at":"2023-06-03"},{"major":"4","status":"current","released_at":"2025-08-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python port of markdown-it."
@@ -175,6 +175,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/markdown-it-py/json). pypi releases: major 0 last published 2021-02-06; major 3 first published 2023-06-03; zero publishes since || pypi releases: maj…'
+    source_url: https://pypi.org/pypi/markdown-it-py/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

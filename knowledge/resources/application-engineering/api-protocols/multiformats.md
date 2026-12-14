@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.8 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "14.0.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-05-08"}, {major: "1", status: "unknown", released_at: "2020-06-11"}, {major: "2", status: "unknown", released_at: "2020-07-17"}, {major: "3", status: "unknown", released_at: "2020-08-18"}, {major: "4", status: "unknown", released_at: "2020-09-25"}, {major: "5", status: "unknown", released_at: "2021-03-31"}, {major: "6", status: "unknown", released_at: "2021-03-31"}, {major: "7", status: "unknown", released_at: "2021-04-26"}, {major: "8", status: "unknown", released_at: "2021-05-06"}, {major: "9", status: "unknown", released_at: "2021-05-26"}, {major: "10", status: "unknown", released_at: "2022-10-12"}, {major: "11", status: "unknown", released_at: "2023-01-02"}, {major: "12", status: "unknown", released_at: "2023-06-14"}, {major: "13", status: "unknown", released_at: "2023-12-20"}, {major: "14", status: "current", released_at: "2026-05-07"}]}
+versions: {"scheme":"semver","latest_stable":"14.0.8","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-05-08"},{"major":"1","status":"eol","released_at":"2020-06-11"},{"major":"2","status":"eol","released_at":"2020-07-17"},{"major":"3","status":"eol","released_at":"2020-08-18"},{"major":"4","status":"eol","released_at":"2020-09-25"},{"major":"5","status":"eol","released_at":"2021-03-31"},{"major":"6","status":"eol","released_at":"2021-03-31"},{"major":"7","status":"eol","released_at":"2021-04-26"},{"major":"8","status":"eol","released_at":"2021-05-06"},{"major":"9","status":"eol","released_at":"2021-05-26"},{"major":"10","status":"eol","released_at":"2022-10-12"},{"major":"11","status":"eol","released_at":"2023-01-02"},{"major":"12","status":"eol","released_at":"2023-06-14"},{"major":"13","status":"unknown","released_at":"2023-12-20"},{"major":"14","status":"current","released_at":"2026-05-07"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Multiformats specification implementations for hashes and encodings."
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/multiformats). npm time: major 0 last published 2020-06-10; major 10 first published 2022-09-07; zero publishes since || npm time: major 1 last p…'
+    source_url: https://registry.npmjs.org/multiformats
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

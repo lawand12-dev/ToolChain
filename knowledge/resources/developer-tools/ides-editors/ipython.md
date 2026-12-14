@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 9.19.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.19.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2007-01-05"}, {major: "1", status: "unknown", released_at: "2013-08-09"}, {major: "2", status: "unknown", released_at: "2014-04-02"}, {major: "3", status: "unknown", released_at: "2015-02-27"}, {major: "4", status: "unknown", released_at: "2015-08-12"}, {major: "5", status: "unknown", released_at: "2016-07-08"}, {major: "6", status: "unknown", released_at: "2017-04-19"}, {major: "7", status: "unknown", released_at: "2018-09-27"}, {major: "8", status: "unknown", released_at: "2022-01-12"}, {major: "9", status: "current", released_at: "2025-02-28"}]}
+versions: {"scheme":"semver","latest_stable":"9.19.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2007-01-05"},{"major":"1","status":"eol","released_at":"2013-08-09"},{"major":"2","status":"eol","released_at":"2014-04-02"},{"major":"3","status":"eol","released_at":"2015-02-27"},{"major":"4","status":"eol","released_at":"2015-08-12"},{"major":"5","status":"eol","released_at":"2016-07-08"},{"major":"6","status":"eol","released_at":"2017-04-19"},{"major":"7","status":"eol","released_at":"2018-09-27"},{"major":"8","status":"unknown","released_at":"2022-01-12"},{"major":"9","status":"current","released_at":"2025-02-28"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: IPython: Productive Interactive Computing."
@@ -228,6 +228,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/ipython/ipython). README for ipython/ipython describes “IPython: Productive Interactive Computing.”; install tokens seen: pip.'
     source_url: https://github.com/ipython/ipython
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-023
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/ipython/json). pypi releases: major 0 last published 2013-04-05; major 3 first published 2015-02-27; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/ipython/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

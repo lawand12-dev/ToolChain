@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.0.10 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.0.10", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-07-05"}, {major: "1", status: "unknown", released_at: "2015-03-14"}, {major: "2", status: "unknown", released_at: "2016-01-21"}, {major: "3", status: "unknown", released_at: "2017-01-07"}, {major: "4", status: "unknown", released_at: "2017-01-07"}, {major: "5", status: "unknown", released_at: "2018-01-29"}, {major: "6", status: "unknown", released_at: "2018-06-02"}, {major: "7", status: "unknown", released_at: "2019-03-13"}, {major: "8", status: "unknown", released_at: "2019-05-02"}, {major: "9", status: "unknown", released_at: "2021-05-05"}, {major: "10", status: "unknown", released_at: "2021-05-21"}, {major: "11", status: "unknown", released_at: "2022-01-11"}, {major: "12", status: "unknown", released_at: "2022-01-14"}, {major: "13", status: "unknown", released_at: "2022-01-16"}, {major: "14", status: "unknown", released_at: "2022-01-17"}, {major: "15", status: "unknown", released_at: "2022-01-31"}, {major: "16", status: "unknown", released_at: "2022-02-02"}, {major: "17", status: "unknown", released_at: "2025-06-27"}, {major: "18", status: "current", released_at: "2026-09-17"}]}
+versions: {"scheme":"semver","latest_stable":"18.0.10","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-07-05"},{"major":"1","status":"eol","released_at":"2015-03-14"},{"major":"2","status":"eol","released_at":"2016-01-21"},{"major":"3","status":"eol","released_at":"2017-01-07"},{"major":"4","status":"eol","released_at":"2017-01-07"},{"major":"5","status":"eol","released_at":"2018-01-29"},{"major":"6","status":"eol","released_at":"2018-06-02"},{"major":"7","status":"eol","released_at":"2019-03-13"},{"major":"8","status":"eol","released_at":"2019-05-02"},{"major":"9","status":"eol","released_at":"2021-05-05"},{"major":"10","status":"eol","released_at":"2021-05-21"},{"major":"11","status":"eol","released_at":"2022-01-11"},{"major":"12","status":"eol","released_at":"2022-01-14"},{"major":"13","status":"eol","released_at":"2022-01-16"},{"major":"14","status":"eol","released_at":"2022-01-17"},{"major":"15","status":"eol","released_at":"2022-01-31"},{"major":"16","status":"unknown","released_at":"2022-02-02"},{"major":"17","status":"unknown","released_at":"2025-06-27"},{"major":"18","status":"current","released_at":"2026-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Load environment variables from .env files into process.env for application configuration."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/dotenv). npm time: major 0 last published 2015-01-28; major 3 first published 2017-01-07; zero publishes since || npm time: major 1 last publishe…'
+    source_url: https://registry.npmjs.org/dotenv
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

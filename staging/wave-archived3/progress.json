@@ -1,0 +1,13 @@
+{
+  "population": 186,
+  "processed": 186,
+  "drafted": 1,
+  "residual": 185,
+  "gets_this_run": 182,
+  "prior_gets": 270,
+  "total_gets": 452,
+  "cache_size": 431,
+  "rate_limited": false,
+  "stop_reason": "population exhausted",
+  "next_unprocessed": null
+}

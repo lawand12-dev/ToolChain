@@ -37,59 +37,59 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-03-24"
+      status: eol
+      released_at: '2015-03-24'
     - major: '2'
-      status: unknown
-      released_at: "2005-12-15"
+      status: eol
+      released_at: '2005-12-15'
     - major: '3'
-      status: unknown
-      released_at: "2013-03-18"
+      status: eol
+      released_at: '2013-03-18'
     - major: '4'
-      status: unknown
-      released_at: "2015-12-20"
+      status: eol
+      released_at: '2015-12-20'
     - major: '5'
-      status: unknown
-      released_at: "2016-02-04"
+      status: eol
+      released_at: '2016-02-04'
     - major: '6'
-      status: unknown
-      released_at: "2016-06-06"
+      status: eol
+      released_at: '2016-06-06'
     - major: '7'
-      status: unknown
-      released_at: "2016-07-24"
+      status: eol
+      released_at: '2016-07-24'
     - major: '8'
-      status: unknown
-      released_at: "2016-09-02"
+      status: eol
+      released_at: '2016-09-02'
     - major: '9'
-      status: unknown
-      released_at: "2017-01-19"
+      status: eol
+      released_at: '2017-01-19'
     - major: '10'
-      status: unknown
-      released_at: "2017-01-20"
+      status: eol
+      released_at: '2017-01-20'
     - major: '11'
       status: unknown
-      released_at: "2017-07-08"
+      released_at: '2017-07-08'
     - major: '12'
       status: unknown
-      released_at: "2017-11-18"
+      released_at: '2017-11-18'
     - major: '13'
       status: unknown
-      released_at: "2017-12-05"
+      released_at: '2017-12-05'
     - major: '14'
       status: unknown
-      released_at: "2018-02-04"
+      released_at: '2018-02-04'
     - major: '15'
       status: unknown
-      released_at: "2018-05-11"
+      released_at: '2018-05-11'
     - major: '16'
       status: unknown
-      released_at: "2018-06-16"
+      released_at: '2018-06-16'
     - major: '17'
       status: unknown
-      released_at: "2018-07-13"
+      released_at: '2018-07-13'
     - major: '18'
       status: current
-      released_at: "2018-09-01"
+      released_at: '2018-09-01'
 fit:
   use_when:
     - {statement: "You expose Python objects as web endpoints and want CherryPy's object dispatch and built-in server model.", evidence_ids: ["ev-002"]}
@@ -208,6 +208,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cherrypy/json). pypi releases: major 0 last published 2015-03-24; major 6 first published 2016-06-06; zero publishes since || pypi releases: major 2 l…'
+    source_url: https://pypi.org/pypi/cherrypy/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official CherryPy releases."
   - "Current release cadence was not pinned in this revision."

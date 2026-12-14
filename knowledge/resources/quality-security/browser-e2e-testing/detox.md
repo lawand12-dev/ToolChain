@@ -47,71 +47,71 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2015-03-05"
+      status: eol
+      released_at: '2015-03-05'
     - major: '2'
-      status: unknown
-      released_at: "2016-06-19"
+      status: eol
+      released_at: '2016-06-19'
     - major: '3'
-      status: unknown
-      released_at: "2016-10-06"
+      status: eol
+      released_at: '2016-10-06'
     - major: '4'
-      status: unknown
-      released_at: "2016-11-30"
+      status: eol
+      released_at: '2016-11-30'
     - major: '5'
-      status: unknown
-      released_at: "2017-03-16"
+      status: eol
+      released_at: '2017-03-16'
     - major: '6'
-      status: unknown
-      released_at: "2017-11-27"
+      status: eol
+      released_at: '2017-11-27'
     - major: '7'
-      status: unknown
-      released_at: "2018-01-26"
+      status: eol
+      released_at: '2018-01-26'
     - major: '8'
-      status: unknown
-      released_at: "2018-06-27"
+      status: eol
+      released_at: '2018-06-27'
     - major: '9'
-      status: unknown
-      released_at: "2018-08-31"
+      status: eol
+      released_at: '2018-08-31'
     - major: '10'
-      status: unknown
-      released_at: "2019-01-14"
+      status: eol
+      released_at: '2019-01-14'
     - major: '11'
-      status: unknown
-      released_at: "2019-03-13"
+      status: eol
+      released_at: '2019-03-13'
     - major: '12'
-      status: unknown
-      released_at: "2019-03-26"
+      status: eol
+      released_at: '2019-03-26'
     - major: '13'
-      status: unknown
-      released_at: "2019-06-26"
+      status: eol
+      released_at: '2019-06-26'
     - major: '14'
-      status: unknown
-      released_at: "2019-08-05"
+      status: eol
+      released_at: '2019-08-05'
     - major: '15'
-      status: unknown
-      released_at: "2020-01-04"
+      status: eol
+      released_at: '2020-01-04'
     - major: '16'
-      status: unknown
-      released_at: "2020-03-12"
+      status: eol
+      released_at: '2020-03-12'
     - major: '17'
-      status: unknown
-      released_at: "2020-06-25"
+      status: eol
+      released_at: '2020-06-25'
     - major: '18'
-      status: unknown
-      released_at: "2020-12-29"
+      status: eol
+      released_at: '2020-12-29'
     - major: '19'
       status: unknown
-      released_at: "2021-11-04"
+      released_at: '2021-11-04'
     - major: '20'
       status: current
-      released_at: "2022-11-10"
+      released_at: '2022-11-10'
     - major: '21'
       status: unknown
-      released_at: "2022-08-09"
+      released_at: '2022-08-09'
     - major: '22'
       status: unknown
-      released_at: "2023-05-11"
+      released_at: '2023-05-11'
 fit:
   use_when:
     - statement: "A React Native app needs reliable end-to-end tests against a real built app in iOS Simulator or Android Emulator."
@@ -291,6 +291,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-018
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/detox). npm time: major 1 last published 2015-03-11; major 2 first published 2016-06-19; zero publishes since || npm time: major 2 last published…'
+    source_url: https://registry.npmjs.org/detox
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Detox version was not pinned in this entry; check GitHub releases before pinning."
   - "React Native, Xcode, and Android SDK versions constrain which Detox releases you can run; verify per project."

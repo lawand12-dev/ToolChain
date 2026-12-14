@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.27.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.27.2", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2017-07-01"}, {major: "4", status: "unknown", released_at: "2018-06-28"}, {major: "5", status: "current", released_at: "2020-09-17"}]}
+versions: {"scheme":"semver","latest_stable":"5.27.2","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2017-07-01"},{"major":"4","status":"unknown","released_at":"2018-06-28"},{"major":"5","status":"current","released_at":"2020-09-17"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Offers a async require.resolve function."
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/enhanced-resolve). README for webpack/enhanced-resolve describes “Offers a async require.resolve function.” (heading: enhanced-resolve); install tokens see…'
     source_url: https://github.com/webpack/enhanced-resolve
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/enhanced-resolve). npm time: major 3 last published 2017-07-24; major 5 first published 2019-07-04; zero publishes since'
+    source_url: https://registry.npmjs.org/enhanced-resolve
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

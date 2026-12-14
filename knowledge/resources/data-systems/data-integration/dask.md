@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2026.11.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-01-29"}, {major: "1", status: "unknown", released_at: "2018-11-28"}, {major: "2", status: "unknown", released_at: "2019-06-25"}, {major: "2020", status: "unknown", released_at: "2020-12-11"}, {major: "2021", status: "unknown", released_at: "2021-01-15"}, {major: "2022", status: "unknown", released_at: "2022-01-14"}, {major: "2023", status: "unknown", released_at: "2023-01-13"}, {major: "2024", status: "unknown", released_at: "2024-01-12"}, {major: "2025", status: "unknown", released_at: "2025-01-17"}, {major: "2026", status: "current", released_at: "2026-01-16"}]}
+versions: {"scheme":"semver","latest_stable":"2026.11.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-29"},{"major":"1","status":"eol","released_at":"2018-11-28"},{"major":"2","status":"eol","released_at":"2019-06-25"},{"major":"2020","status":"eol","released_at":"2020-12-11"},{"major":"2021","status":"eol","released_at":"2021-01-15"},{"major":"2022","status":"eol","released_at":"2022-01-14"},{"major":"2023","status":"unknown","released_at":"2023-01-13"},{"major":"2024","status":"unknown","released_at":"2024-01-12"},{"major":"2025","status":"unknown","released_at":"2025-01-17"},{"major":"2026","status":"current","released_at":"2026-01-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Parallel PyData with Task Scheduling."
@@ -225,6 +225,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-023
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dask/json). pypi releases: major 0 last published 2018-11-15; major 2020 first published 2020-12-11; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/dask/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

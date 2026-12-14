@@ -37,44 +37,44 @@ versions:
   lts: null
   tracked_majors:
     - major: '5'
-      status: unknown
-      released_at: "2017-12-08"
+      status: eol
+      released_at: '2017-12-08'
     - major: '6'
-      status: unknown
-      released_at: "2018-08-19"
+      status: eol
+      released_at: '2018-08-19'
     - major: '7'
-      status: unknown
-      released_at: "2018-10-09"
+      status: eol
+      released_at: '2018-10-09'
     - major: '8'
-      status: unknown
-      released_at: "2019-02-23"
+      status: eol
+      released_at: '2019-02-23'
     - major: '9'
-      status: unknown
-      released_at: "2019-07-16"
+      status: eol
+      released_at: '2019-07-16'
     - major: '10'
-      status: unknown
-      released_at: "2022-07-28"
+      status: eol
+      released_at: '2022-07-28'
     - major: '11'
-      status: unknown
-      released_at: "2023-03-02"
+      status: eol
+      released_at: '2023-03-02'
     - major: '12'
       status: unknown
-      released_at: "2023-07-10"
+      released_at: '2023-07-10'
     - major: '13'
       status: unknown
-      released_at: "2024-06-17"
+      released_at: '2024-06-17'
     - major: '14'
       status: unknown
-      released_at: "2025-02-17"
+      released_at: '2025-02-17'
     - major: '15'
       status: unknown
-      released_at: "2025-03-24"
+      released_at: '2025-03-24'
     - major: '16'
       status: unknown
-      released_at: "2025-10-07"
+      released_at: '2025-10-07'
     - major: '17'
       status: current
-      released_at: "2026-06-25"
+      released_at: '2026-06-25'
 fit:
   use_when:
     - {statement: "Your microservices must prove consumer expectations still hold before providers deploy breaking changes.", evidence_ids: ["ev-002"]}
@@ -182,6 +182,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40pact-foundation%2Fpact). npm time: major 5 last published 2018-05-10; major 9 first published 2019-07-16; zero publishes since || npm time: ma…'
+    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pact JS releases."
   - "Language-specific Pact implementations carry separate licences and release lines not pinned here."

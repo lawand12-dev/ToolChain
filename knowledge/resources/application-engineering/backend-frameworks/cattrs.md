@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "26.2.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-12-11"}, {major: "1", status: "unknown", released_at: "2020-01-03"}, {major: "22", status: "unknown", released_at: "2022-04-03"}, {major: "23", status: "unknown", released_at: "2023-05-30"}, {major: "24", status: "unknown", released_at: "2024-08-28"}, {major: "25", status: "unknown", released_at: "2025-05-31"}, {major: "26", status: "current", released_at: "2026-02-18"}]}
+versions: {"scheme":"semver","latest_stable":"26.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-11"},{"major":"1","status":"eol","released_at":"2020-01-03"},{"major":"22","status":"eol","released_at":"2022-04-03"},{"major":"23","status":"eol","released_at":"2023-05-30"},{"major":"24","status":"unknown","released_at":"2024-08-28"},{"major":"25","status":"unknown","released_at":"2025-05-31"},{"major":"26","status":"current","released_at":"2026-02-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Composable complex class support for attrs and dataclasses."
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cattrs/json). pypi releases: major 0 last published 2020-04-20; major 22 first published 2022-04-03; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/cattrs/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

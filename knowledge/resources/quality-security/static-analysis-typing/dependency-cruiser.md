@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 18.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "18.9.1", lts: null, tracked_majors: [{major: "4", status: "unknown", released_at: "2019-02-28"}, {major: "5", status: "unknown", released_at: "2019-07-21"}, {major: "6", status: "unknown", released_at: "2019-12-10"}, {major: "7", status: "unknown", released_at: "2020-01-28"}, {major: "8", status: "unknown", released_at: "2020-03-01"}, {major: "9", status: "unknown", released_at: "2020-04-26"}, {major: "10", status: "unknown", released_at: "2021-05-09"}, {major: "11", status: "unknown", released_at: "2021-11-28"}, {major: "12", status: "unknown", released_at: "2022-11-17"}, {major: "13", status: "unknown", released_at: "2023-05-14"}, {major: "14", status: "unknown", released_at: "2023-09-23"}, {major: "15", status: "unknown", released_at: "2023-10-22"}, {major: "16", status: "unknown", released_at: "2023-12-28"}, {major: "17", status: "unknown", released_at: "2025-07-27"}, {major: "18", status: "current", released_at: "2026-06-25"}]}
+versions: {"scheme":"semver","latest_stable":"18.9.1","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2019-02-28"},{"major":"5","status":"eol","released_at":"2019-07-21"},{"major":"6","status":"eol","released_at":"2019-12-10"},{"major":"7","status":"eol","released_at":"2020-01-28"},{"major":"8","status":"eol","released_at":"2020-03-01"},{"major":"9","status":"eol","released_at":"2020-04-26"},{"major":"10","status":"eol","released_at":"2021-05-09"},{"major":"11","status":"eol","released_at":"2021-11-28"},{"major":"12","status":"eol","released_at":"2022-11-17"},{"major":"13","status":"eol","released_at":"2023-05-14"},{"major":"14","status":"eol","released_at":"2023-09-23"},{"major":"15","status":"eol","released_at":"2023-10-22"},{"major":"16","status":"unknown","released_at":"2023-12-28"},{"major":"17","status":"unknown","released_at":"2025-07-27"},{"major":"18","status":"current","released_at":"2026-06-25"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD."
@@ -148,6 +148,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sverweij/dependency-cruiser). README for sverweij/dependency-cruiser describes “Validate and visualize dependencies. With your rules. JavaScript, TypeScript, Coffe…'
     source_url: https://github.com/sverweij/dependency-cruiser
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-015
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/dependency-cruiser). npm time: major 4 last published 2019-07-21; major 10 first published 2021-05-09; zero publishes since || npm time: major 5…'
+    source_url: https://registry.npmjs.org/dependency-cruiser
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

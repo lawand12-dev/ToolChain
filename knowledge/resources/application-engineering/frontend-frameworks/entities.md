@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "9.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2012-01-14"}, {major: "1", status: "unknown", released_at: "2014-03-17"}, {major: "2", status: "unknown", released_at: "2019-07-17"}, {major: "3", status: "unknown", released_at: "2021-08-07"}, {major: "4", status: "unknown", released_at: "2022-04-01"}, {major: "5", status: "unknown", released_at: "2024-06-26"}, {major: "6", status: "unknown", released_at: "2024-12-22"}, {major: "7", status: "unknown", released_at: "2025-09-06"}, {major: "8", status: "unknown", released_at: "2026-03-17"}, {major: "9", status: "current", released_at: "2026-10-29"}]}
+versions: {"scheme":"semver","latest_stable":"9.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-14"},{"major":"1","status":"eol","released_at":"2014-03-17"},{"major":"2","status":"eol","released_at":"2019-07-17"},{"major":"3","status":"eol","released_at":"2021-08-07"},{"major":"4","status":"eol","released_at":"2022-04-01"},{"major":"5","status":"unknown","released_at":"2024-06-26"},{"major":"6","status":"unknown","released_at":"2024-12-22"},{"major":"7","status":"unknown","released_at":"2025-09-06"},{"major":"8","status":"unknown","released_at":"2026-03-17"},{"major":"9","status":"current","released_at":"2026-10-29"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Encode & decode XML and HTML entities with ease & speed."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/entities). npm time: major 0 last published 2014-02-16; major 2 first published 2019-07-17; zero publishes since || npm time: major 1 last publis…'
+    source_url: https://registry.npmjs.org/entities
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

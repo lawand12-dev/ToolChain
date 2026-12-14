@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.27.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.27.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-04-28"}, {major: "1", status: "unknown", released_at: "2023-02-09"}, {major: "2", status: "unknown", released_at: "2023-06-06"}, {major: "3", status: "unknown", released_at: "2023-10-04"}, {major: "4", status: "current", released_at: "2026-03-16"}]}
+versions: {"scheme":"semver","latest_stable":"4.27.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-04-28"},{"major":"1","status":"eol","released_at":"2023-02-09"},{"major":"2","status":"unknown","released_at":"2023-06-06"},{"major":"3","status":"unknown","released_at":"2023-10-04"},{"major":"4","status":"current","released_at":"2026-03-16"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Official SDK for Inngest.com. Inngest is the reliability layer for modern applications. Inngest combines durable execution, events, and queues into a zero-infra platform with built-in observability."
@@ -119,6 +119,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/inngest). npm time: major 0 last published 2023-04-24; major 4 first published 2026-01-16; zero publishes since || npm time: major 1 last publish…'
+    source_url: https://registry.npmjs.org/inngest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

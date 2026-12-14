@@ -1,0 +1,742 @@
+[
+  {
+    "record_id": "tech:tap",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tapable",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:taskfile",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tedious",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tekton",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tempo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:temporal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:temporalio-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:temporalio-worker",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tenacity",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tensorflow-tfjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tensorrt-llm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:termcolor",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:terminal-link",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:terminusdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:terragrunt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:terser-webpack-plugin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testcafe",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testcontainers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testcontainers-postgresql",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-angular",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-dom",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-jest-dom",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-svelte",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-user-event",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:testing-library-vue",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:text-unidecode",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:textlint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:textual",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tfx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:theia",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:threadpoolctl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:three-stdlib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tilix",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:timescaledb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tinycolor2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tinycss2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tinyhttp-app",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tinymce-tinymce-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tiptap",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:together",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tomli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tomli-w",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:toolz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:torchaudio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tornado",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tortoise-orm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tough-cookie",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tox",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:toxiproxy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tqdm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:traceroot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:trafilatura",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:traitlets",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tree-kill",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:trigger-dev-sdk",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:trino",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:triton",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ts-jest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ts-loader",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ts-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tsed",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tslib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tsoa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tsup",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tsx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:turf-turf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:turndown",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tus-js-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tweenjs-tween-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:tweetnacl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:twisted",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ty",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:type-fest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typedb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typedoc",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typegoose-typegoose",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typeguard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typeorm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typescript-eslint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typescript-eslint-eslint-plugin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typescript-eslint-parser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:typesense",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tzlocal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:uikit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ujson",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ulid",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unbuild",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:undetected-chromedriver",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:undici",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unenv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unified",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unleash",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unleash-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:unplugin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:uppy-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:upstash-redis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:uptrace",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:uritemplate",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:urllib3",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:urql",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vaadin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vald",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:valibot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:validate-npm-package-name",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:validator",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:valtio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vcpkg",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vega",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vega-embed",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vega-lite",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vercel-analytics",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vercel-speed-insights",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vespa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:victory",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:viem",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:vis-network",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:visx-responsive",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:visx-scale",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:visx-shape",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vite-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vite-plugin-pwa",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vscode-vsce",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:vuex",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:w3lib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wafw00f",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wagmi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wagmi-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:waitress",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wasmer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:watchdog",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:watchfiles",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:watchpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:web2py",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:webdriverio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:webpack-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:webpack-dev-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:websocket-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:websockets",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:werkzeug",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:which",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:why-is-node-running",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:whylogs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wikijs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:windows-terminal",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:winston",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wiremock",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:woocommerce",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wsproto",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:wxwidgets",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xarray",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xenova-transformers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xinference",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:xlsxwriter",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xmltodict",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xstate",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xtdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xxhash",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:xyflow-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yaak",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yaml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yargs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yazi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yfinance",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yoctocolors",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yugabytedb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:yup",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zarr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zephyr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zilliz-milvus2-sdk-node",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zipkin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zitadel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:zrok",
+    "reason": "repo active"
+  }
+]

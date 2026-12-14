@@ -1,0 +1,1006 @@
+[
+  {
+    "record_id": "tech:pymongo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pymssql",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pymupdf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pymysql",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pynacl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyopenssl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyparsing",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pypdf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pypdfium2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyproj",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyproject-hooks",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyrefly",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytelegrambotapi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytest-asyncio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytest-cov",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytest-mock",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytest-timeout",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytest-xdist",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-arcade",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-dateutil",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-docx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-dotenv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-json-logger",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-pptx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-slugify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:python-telegram-bot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pytz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyxel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyyaml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:pyzmq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:qr-code-styling",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:qrcode",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:qs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:quartz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:quartz-scheduler",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:questdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:questionary",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:quill",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:qunit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:qwik",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:racket",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ractive",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:radare2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rainbow-me-rainbowkit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rancher-desktop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rapidfuzz",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rasterio",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rate-limiter-flexible",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:ravendb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:razorpay",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rdkit",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-aria",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-bootstrap",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-chartjs-2",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-data-grid",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-dropzone",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-easy-crop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-email-components",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-final-form",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-google-maps-api",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-hook-form",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-i18next",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-intl",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-konva",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-appsflyer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-async-storage-async-storage",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-community-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-community-netinfo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-device-info",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-fs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-gesture-handler",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-keychain",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-mmkv",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-paper",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-permissions",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-reanimated",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-safe-area-context",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-screens",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-svg",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-native-webview",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-pdf",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-pdf-renderer",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-qr-code",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-redux",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-spring-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-spring-web",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-three-drei",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-three-fiber",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-three-postprocessing",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-virtualized",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:react-window",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:read-pkg",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:realm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:recharts",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:redis-insight",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:redux-thunk",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:regex",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rehype-sanitize",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:release-it",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:remark-gfm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:renpy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:requests",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:requests-aws4auth",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:requests-oauthlib",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:requests-toolbelt",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rescript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:restify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rethinkdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:retirejs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:revel",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rich",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rich-click",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rich-rst",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:riot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:risingwave",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:robotframework",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rolldown",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rollup-pluginutils",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rspack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rt-thread",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rubocop",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rubygems",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:rust",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:s3fs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:safe-stable-stringify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:salvo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sandpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sanic",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sax",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:scalar-api-reference",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:scanpy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:schema-utils",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:schemathesis",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:scrapy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:secretstorage",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:seldon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:selectolax",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:semantic-ui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:semver",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sentence-transformers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sentry-browser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sentry-nextjs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sentry-react",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sequelize-cli",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:serde",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:serve-static",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:serverless-framework",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:set-cookie-parser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:setuptools-scm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sfml",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:shapely",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sherpa-onnx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:shiki",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:shopify-flash-list",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:shopify-shopify-api",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:short-unique-id",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:showdown",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sidekiq",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sigma",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:simplewebauthn-browser",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:simplewebauthn-server",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sinon",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sinonjs-fake-timers",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:skaffold",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:skeleton",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:skopeo",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:skyvern",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:slim",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:slugify",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:smart-open",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:smol",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:snowflake-connector-python",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:socket-io-client",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:sockjs-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:soketi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:solana-web3-js",
+    "reason": "repo gone"
+  },
+  {
+    "record_id": "tech:solidstart",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sonarqube",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sortablejs",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:soupsieve",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:spack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:speakeasy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sphinx",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:spin",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:spring-ai",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sqlectron",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sqlfluff",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sqlglot",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sse-starlette",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sst",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stagehand",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:standard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:standard-version",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:starlette",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:starrocks",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:starship",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:staticcheck",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:statsig-js-client",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stencil",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:storm",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:storybook",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:strace",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:strands-agents",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:string-width",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stringify-object",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:strip-ansi",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stripe-react-stripe-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stripe-stripe-js",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:strongswan",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:structlog",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stryker-mutator-core",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:styled-components",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stylelint",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:stylelint-config-standard",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:subfinder",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:superagent",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:superstruct",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:supertest",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:supertokens",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:supports-color",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:surrealdb",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:swagger",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:swagger-ui-express",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:swoole",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:swr",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:sympy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:syncpack",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tables",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:taiko",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:taipy",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:talos",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tamagui",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tanstack-form",
+    "reason": "repo active"
+  },
+  {
+    "record_id": "tech:tanstack-table",
+    "reason": "repo active"
+  }
+]

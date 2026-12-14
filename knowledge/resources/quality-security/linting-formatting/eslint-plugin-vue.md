@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "10.13.0", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2017-06-18"}, {major: "4", status: "unknown", released_at: "2018-01-06"}, {major: "5", status: "unknown", released_at: "2019-02-14"}, {major: "6", status: "unknown", released_at: "2019-11-07"}, {major: "7", status: "unknown", released_at: "2020-09-30"}, {major: "8", status: "unknown", released_at: "2021-10-29"}, {major: "9", status: "unknown", released_at: "2022-05-18"}, {major: "10", status: "current", released_at: "2025-03-05"}]}
+versions: {"scheme":"semver","latest_stable":"10.13.0","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2017-06-18"},{"major":"4","status":"eol","released_at":"2018-01-06"},{"major":"5","status":"eol","released_at":"2019-02-14"},{"major":"6","status":"eol","released_at":"2019-11-07"},{"major":"7","status":"eol","released_at":"2020-09-30"},{"major":"8","status":"eol","released_at":"2021-10-29"},{"major":"9","status":"unknown","released_at":"2022-05-18"},{"major":"10","status":"current","released_at":"2025-03-05"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Official ESLint plugin for Vue.js."
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vuejs/eslint-plugin-vue). README for vuejs/eslint-plugin-vue describes “Official ESLint plugin for Vue.js.” (heading: eslint-plugin-vue); install tokens seen: npm.'
     source_url: https://github.com/vuejs/eslint-plugin-vue
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-vue). npm time: major 3 last published 2017-11-16; major 6 first published 2019-11-06; zero publishes since || npm time: major 4 la…'
+    source_url: https://registry.npmjs.org/eslint-plugin-vue
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

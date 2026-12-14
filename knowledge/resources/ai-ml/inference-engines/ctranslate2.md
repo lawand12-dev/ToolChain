@@ -49,17 +49,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2021-04-29"
+      status: eol
+      released_at: '2021-04-29'
     - major: '2'
-      status: unknown
-      released_at: "2022-05-09"
+      status: eol
+      released_at: '2022-05-09'
     - major: '3'
       status: unknown
-      released_at: "2022-11-07"
+      released_at: '2022-11-07'
     - major: '4'
       status: current
-      released_at: "2024-02-15"
+      released_at: '2024-02-15'
 fit:
   use_when:
     - {"statement": "You need fast CPU/GPU inference for a converted Transformer model, e.g. translation or Whisper variants.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/ctranslate2/json). pypi releases: major 1 last published 2021-04-29; major 2 first published 2022-05-09; zero publishes since || pypi releases: major…'
+    source_url: https://pypi.org/pypi/ctranslate2/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported architectures, quantizations, and device backends vary by release; pin ctranslate2 with converted model and device build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.9.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "4.9.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2013-07-22"}, {major: "2", status: "unknown", released_at: "2014-11-09"}, {major: "4", status: "current", released_at: "2020-12-18"}]}
+versions: {"scheme":"semver","latest_stable":"4.9.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-07-22"},{"major":"2","status":"eol","released_at":"2014-11-09"},{"major":"4","status":"current","released_at":"2020-12-18"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Leaner CSS (less package)."
@@ -80,6 +80,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/less). npm time: major 1 last published 2014-09-03; major 3 first published 2016-07-13; zero publishes since || npm time: major 2 last published…'
+    source_url: https://registry.npmjs.org/less
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

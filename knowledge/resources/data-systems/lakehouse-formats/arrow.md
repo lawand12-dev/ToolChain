@@ -45,86 +45,86 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2017-03-16"
+      status: eol
+      released_at: '2017-03-16'
     - major: '1'
-      status: unknown
-      released_at: "2020-07-24"
+      status: eol
+      released_at: '2020-07-24'
     - major: '2'
-      status: unknown
-      released_at: "2020-10-19"
+      status: eol
+      released_at: '2020-10-19'
     - major: '3'
-      status: unknown
-      released_at: "2021-01-26"
+      status: eol
+      released_at: '2021-01-26'
     - major: '4'
-      status: unknown
-      released_at: "2021-04-26"
+      status: eol
+      released_at: '2021-04-26'
     - major: '5'
-      status: unknown
-      released_at: "2021-07-28"
+      status: eol
+      released_at: '2021-07-28'
     - major: '6'
-      status: unknown
-      released_at: "2021-10-26"
+      status: eol
+      released_at: '2021-10-26'
     - major: '7'
-      status: unknown
-      released_at: "2022-02-03"
+      status: eol
+      released_at: '2022-02-03'
     - major: '8'
-      status: unknown
-      released_at: "2022-05-06"
+      status: eol
+      released_at: '2022-05-06'
     - major: '9'
-      status: unknown
-      released_at: "2022-08-03"
+      status: eol
+      released_at: '2022-08-03'
     - major: '10'
-      status: unknown
-      released_at: "2022-10-27"
+      status: eol
+      released_at: '2022-10-27'
     - major: '11'
-      status: unknown
-      released_at: "2023-01-27"
+      status: eol
+      released_at: '2023-01-27'
     - major: '12'
-      status: unknown
-      released_at: "2023-05-02"
+      status: eol
+      released_at: '2023-05-02'
     - major: '13'
-      status: unknown
-      released_at: "2023-08-23"
+      status: eol
+      released_at: '2023-08-23'
     - major: '14'
       status: unknown
-      released_at: "2023-11-01"
+      released_at: '2023-11-01'
     - major: '15'
       status: unknown
-      released_at: "2024-01-21"
+      released_at: '2024-01-21'
     - major: '16'
       status: unknown
-      released_at: "2024-04-20"
+      released_at: '2024-04-20'
     - major: '17'
       status: unknown
-      released_at: "2024-07-16"
+      released_at: '2024-07-16'
     - major: '18'
       status: unknown
-      released_at: "2024-10-28"
+      released_at: '2024-10-28'
     - major: '19'
       status: unknown
-      released_at: "2025-01-16"
+      released_at: '2025-01-16'
     - major: '20'
       status: unknown
-      released_at: "2025-04-27"
+      released_at: '2025-04-27'
     - major: '21'
       status: unknown
-      released_at: "2025-07-18"
+      released_at: '2025-07-18'
     - major: '22'
       status: unknown
-      released_at: "2025-10-24"
+      released_at: '2025-10-24'
     - major: '23'
       status: unknown
-      released_at: "2026-01-18"
+      released_at: '2026-01-18'
     - major: '24'
       status: unknown
-      released_at: "2026-04-21"
+      released_at: '2026-04-21'
     - major: '25'
       status: unknown
-      released_at: "2026-07-10"
+      released_at: '2026-07-10'
     - major: '26'
       status: current
-      released_at: "2026-10-09"
+      released_at: '2026-10-09'
 fit:
   use_when:
     - {statement: "Systems must exchange columnar analytical batches between languages without serializing rows through JSON or row objects.", evidence_ids: ["ev-002"]}
@@ -154,6 +154,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyarrow/json). pypi releases: major 0 last published 2020-05-18; major 5 first published 2021-07-28; zero publishes since || pypi releases: major 1 la…'
+    source_url: https://pypi.org/pypi/pyarrow/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Feature parity across Arrow language implementations was not verified in this record."

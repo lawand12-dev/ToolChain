@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 8.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "8.5.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-04-28"}, {major: "1", status: "unknown", released_at: "2014-05-21"}, {major: "2", status: "unknown", released_at: "2014-06-06"}, {major: "3", status: "unknown", released_at: "2014-08-12"}, {major: "4", status: "unknown", released_at: "2015-03-31"}, {major: "5", status: "unknown", released_at: "2015-08-16"}, {major: "6", status: "unknown", released_at: "2015-11-24"}, {major: "7", status: "unknown", released_at: "2018-09-25"}, {major: "8", status: "current", released_at: "2021-05-11"}]}
+versions: {"scheme":"semver","latest_stable":"8.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-04-28"},{"major":"1","status":"eol","released_at":"2014-05-21"},{"major":"2","status":"eol","released_at":"2014-06-06"},{"major":"3","status":"eol","released_at":"2014-08-12"},{"major":"4","status":"eol","released_at":"2015-03-31"},{"major":"5","status":"eol","released_at":"2015-08-16"},{"major":"6","status":"eol","released_at":"2015-11-24"},{"major":"7","status":"unknown","released_at":"2018-09-25"},{"major":"8","status":"current","released_at":"2021-05-11"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Composable command-line interface toolkit for building Python CLIs with minimal boilerplate."
@@ -57,6 +57,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/click/json). pypi releases: major 0 last published 2014-05-11; major 5 first published 2015-08-16; zero publishes since || pypi releases: major 1 last…'
+    source_url: https://pypi.org/pypi/click/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

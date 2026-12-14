@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-12-14",
+  "population_records": 1336,
+  "population_unknown_released_entries": 6316,
+  "processed_records": 846,
+  "drafted_records": 424,
+  "drafted_entries": 1974,
+  "residual_records": 422,
+  "residual_by_reason": {
+    "fetch-failed": 3,
+    "no-registry-identity": 246,
+    "rule-not-met": 173
+  },
+  "fetches_used": 600,
+  "fetches_cap": 600,
+  "next_ur_index": 846,
+  "next_unprocessed_record_id": "tech:powershell",
+  "stop_reason": "cap-reached"
+}

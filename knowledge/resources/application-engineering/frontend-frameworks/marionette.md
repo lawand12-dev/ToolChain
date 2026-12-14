@@ -38,16 +38,16 @@ versions:
   tracked_majors:
     - major: '1'
       status: unknown
-      released_at: "2013-03-24"
+      released_at: '2013-03-24'
     - major: '2'
-      status: unknown
-      released_at: "2014-06-18"
+      status: eol
+      released_at: '2014-06-18'
     - major: '3'
       status: unknown
-      released_at: "2016-08-23"
+      released_at: '2016-08-23'
     - major: '4'
       status: current
-      released_at: "2018-08-06"
+      released_at: '2018-08-06'
 fit:
   use_when:
     - {statement: "You maintain a Backbone single-page application and want explicit Regions, LayoutViews, and application lifecycle management.", evidence_ids: ["ev-002"]}
@@ -76,6 +76,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/backbone.marionette). npm time: major 2 last published 2016-05-31; major 4 first published 2018-06-08; zero publishes since'
+    source_url: https://registry.npmjs.org/backbone.marionette
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the installed backbone.marionette package and official releases."
   - "Current upstream release cadence for backbone.marionette was not pinned in this revision."

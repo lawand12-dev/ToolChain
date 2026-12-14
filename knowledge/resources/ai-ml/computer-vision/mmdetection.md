@@ -49,14 +49,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-11-08"
+      status: eol
+      released_at: '2019-11-08'
     - major: '2'
       status: unknown
-      released_at: "2020-08-29"
+      released_at: '2020-08-29'
     - major: '3'
       status: current
-      released_at: "2023-04-06"
+      released_at: '2023-04-06'
 fit:
   use_when:
     - {"statement": "You need a modular detection toolbox with many algorithms/configs (MMDet 3.x) for research or custom detectors.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -235,6 +235,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-020
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mmdet/json). pypi releases: major 0 last published 2019-11-12; major 3 first published 2022-09-01; zero publishes since'
+    source_url: https://pypi.org/pypi/mmdet/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The mmdet/mmcv/torch compatibility triangle is strict; pin all three (plus CUDA) from one tested combination per release."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

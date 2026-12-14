@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.1.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-06-15"}, {major: "1", status: "unknown", released_at: "2017-06-17"}, {major: "2", status: "unknown", released_at: "2018-04-28"}, {major: "3", status: "current", released_at: "2019-11-30"}]}
+versions: {"scheme":"semver","latest_stable":"3.1.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-15"},{"major":"1","status":"eol","released_at":"2017-06-17"},{"major":"2","status":"eol","released_at":"2018-04-28"},{"major":"3","status":"current","released_at":"2019-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Fast deep equal (fast-deep-equal package)."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/fast-deep-equal). npm time: major 0 last published 2017-06-16; major 3 first published 2019-07-07; zero publishes since || npm time: major 1 last…'
+    source_url: https://registry.npmjs.org/fast-deep-equal
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

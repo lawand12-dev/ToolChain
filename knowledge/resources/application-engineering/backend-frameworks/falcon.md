@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-01-22"
+      status: eol
+      released_at: '2013-01-22'
     - major: '1'
-      status: unknown
-      released_at: "2016-05-11"
+      status: eol
+      released_at: '2016-05-11'
     - major: '2'
-      status: unknown
-      released_at: "2019-04-26"
+      status: eol
+      released_at: '2019-04-26'
     - major: '3'
       status: unknown
-      released_at: "2021-04-05"
+      released_at: '2021-04-05'
     - major: '4'
       status: current
-      released_at: "2024-10-18"
+      released_at: '2024-10-18'
 fit:
   use_when:
     - {statement: "Building Python HTTP APIs on WSGI or ASGI that need fast routing, request/response handling, and middleware with minimal opinions.", evidence_ids: ["ev-002"]}
@@ -90,6 +90,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/falcon/json). pypi releases: major 0 last published 2015-05-19; major 2 first published 2019-03-02; zero publishes since || pypi releases: major 1 las…'
+    source_url: https://pypi.org/pypi/falcon/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Falcon releases."
   - "Falcon 4.x ASGI and testing migration specifics were not pinned here."

@@ -37,92 +37,92 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-07-16"
+      status: eol
+      released_at: '2013-07-16'
     - major: '1'
-      status: unknown
-      released_at: "2018-09-09"
+      status: eol
+      released_at: '2018-09-09'
     - major: '2'
-      status: unknown
-      released_at: "2018-09-11"
+      status: eol
+      released_at: '2018-09-11'
     - major: '3'
-      status: unknown
-      released_at: "2018-10-10"
+      status: eol
+      released_at: '2018-10-10'
     - major: '4'
-      status: unknown
-      released_at: "2018-10-23"
+      status: eol
+      released_at: '2018-10-23'
     - major: '5'
-      status: unknown
-      released_at: "2018-11-13"
+      status: eol
+      released_at: '2018-11-13'
     - major: '6'
-      status: unknown
-      released_at: "2018-12-03"
+      status: eol
+      released_at: '2018-12-03'
     - major: '7'
-      status: unknown
-      released_at: "2018-12-10"
+      status: eol
+      released_at: '2018-12-10'
     - major: '8'
-      status: unknown
-      released_at: "2018-12-25"
+      status: eol
+      released_at: '2018-12-25'
     - major: '9'
-      status: unknown
-      released_at: "2018-12-28"
+      status: eol
+      released_at: '2018-12-28'
     - major: '10'
-      status: unknown
-      released_at: "2019-01-04"
+      status: eol
+      released_at: '2019-01-04'
     - major: '11'
-      status: unknown
-      released_at: "2019-01-12"
+      status: eol
+      released_at: '2019-01-12'
     - major: '12'
-      status: unknown
-      released_at: "2019-01-15"
+      status: eol
+      released_at: '2019-01-15'
     - major: '13'
-      status: unknown
-      released_at: "2019-01-21"
+      status: eol
+      released_at: '2019-01-21'
     - major: '14'
-      status: unknown
-      released_at: "2019-01-27"
+      status: eol
+      released_at: '2019-01-27'
     - major: '15'
-      status: unknown
-      released_at: "2019-01-28"
+      status: eol
+      released_at: '2019-01-28'
     - major: '16'
-      status: unknown
-      released_at: "2019-02-15"
+      status: eol
+      released_at: '2019-02-15'
     - major: '17'
-      status: unknown
-      released_at: "2019-03-06"
+      status: eol
+      released_at: '2019-03-06'
     - major: '18'
-      status: unknown
-      released_at: "2019-06-04"
+      status: eol
+      released_at: '2019-06-04'
     - major: '19'
-      status: unknown
-      released_at: "2019-07-03"
+      status: eol
+      released_at: '2019-07-03'
     - major: '20'
-      status: unknown
-      released_at: "2019-10-10"
+      status: eol
+      released_at: '2019-10-10'
     - major: '21'
-      status: unknown
-      released_at: "2019-12-18"
+      status: eol
+      released_at: '2019-12-18'
     - major: '22'
       status: unknown
-      released_at: "2020-01-31"
+      released_at: '2020-01-31'
     - major: '23'
       status: unknown
-      released_at: "2020-03-01"
+      released_at: '2020-03-01'
     - major: '24'
       status: unknown
-      released_at: "2020-06-08"
+      released_at: '2020-06-08'
     - major: '25'
       status: unknown
-      released_at: "2020-08-06"
+      released_at: '2020-08-06'
     - major: '26'
       status: unknown
-      released_at: "2020-10-25"
+      released_at: '2020-10-25'
     - major: '27'
       status: unknown
-      released_at: "2021-01-23"
+      released_at: '2021-01-23'
     - major: '28'
       status: current
-      released_at: "2021-06-24"
+      released_at: '2021-06-24'
 fit:
   use_when:
     - {statement: "You model complex TypeScript application state centrally with derived values, actions, and effects.", evidence_ids: ["ev-002"]}
@@ -161,6 +161,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/overmind). npm time: major 0 last published 2013-08-08; major 1 first published 2018-07-17; zero publishes since || npm time: major 1 last publis…'
+    source_url: https://registry.npmjs.org/overmind
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable overmind version was not pinned in this revision; check official Overmind releases."
   - "Exact framework binding package versions were not pinned; check the binding you install."

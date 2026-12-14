@@ -47,62 +47,62 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2017-07-10"
+      status: eol
+      released_at: '2017-07-10'
     - major: '4'
-      status: unknown
-      released_at: "2017-10-04"
+      status: eol
+      released_at: '2017-10-04'
     - major: '5'
-      status: unknown
-      released_at: "2017-11-18"
+      status: eol
+      released_at: '2017-11-18'
     - major: '6'
-      status: unknown
-      released_at: "2018-01-09"
+      status: eol
+      released_at: '2018-01-09'
     - major: '7'
-      status: unknown
-      released_at: "2018-06-02"
+      status: eol
+      released_at: '2018-06-02'
     - major: '8'
-      status: unknown
-      released_at: "2019-05-24"
+      status: eol
+      released_at: '2019-05-24'
     - major: '9'
-      status: unknown
-      released_at: "2020-05-21"
+      status: eol
+      released_at: '2020-05-21'
     - major: '10'
-      status: unknown
-      released_at: "2020-08-16"
+      status: eol
+      released_at: '2020-08-16'
     - major: '11'
-      status: unknown
-      released_at: "2020-09-05"
+      status: eol
+      released_at: '2020-09-05'
     - major: '12'
-      status: unknown
-      released_at: "2021-01-18"
+      status: eol
+      released_at: '2021-01-18'
     - major: '13'
-      status: unknown
-      released_at: "2021-05-24"
+      status: eol
+      released_at: '2021-05-24'
     - major: '14'
-      status: unknown
-      released_at: "2021-10-26"
+      status: eol
+      released_at: '2021-10-26'
     - major: '15'
-      status: unknown
-      released_at: "2021-11-17"
+      status: eol
+      released_at: '2021-11-17'
     - major: '16'
-      status: unknown
-      released_at: "2021-12-26"
+      status: eol
+      released_at: '2021-12-26'
     - major: '17'
-      status: unknown
-      released_at: "2022-05-16"
+      status: eol
+      released_at: '2022-05-16'
     - major: '18'
       status: unknown
-      released_at: "2023-10-20"
+      released_at: '2023-10-20'
     - major: '19'
       status: unknown
-      released_at: "2024-02-27"
+      released_at: '2024-02-27'
     - major: '20'
       status: unknown
-      released_at: "2025-09-25"
+      released_at: '2025-09-25'
     - major: '21'
       status: current
-      released_at: "2026-05-08"
+      released_at: '2026-05-08'
 fit:
   use_when:
     - statement: "A Git repo wants commit-msg hooks and CI checks enforcing Conventional Commits type/scope/subject rules."
@@ -169,6 +169,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40commitlint%2Fcli). npm time: major 3 last published 2017-09-05; major 8 first published 2019-05-24; zero publishes since || npm time: major 4…'
+    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable commitlint version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hook runners (husky, lefthook, simple-git-hooks) are separate tools; verify the pinned integration per repo."

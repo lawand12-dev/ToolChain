@@ -49,14 +49,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-11-22"
+      status: eol
+      released_at: '2018-11-22'
     - major: '1'
       status: unknown
-      released_at: "2021-04-18"
+      released_at: '2021-04-18'
     - major: '2'
       status: current
-      released_at: "2022-04-20"
+      released_at: '2022-04-20'
 fit:
   use_when:
     - {"statement": "You suspect label errors/outliers in training data and want confident-learning diagnostics.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-012
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cleanlab/json). pypi releases: major 0 last published 2020-02-17; major 1 first published 2021-04-18; zero publishes since'
+    source_url: https://pypi.org/pypi/cleanlab/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

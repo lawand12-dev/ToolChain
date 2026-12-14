@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.3.2", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2011-06-07"}, {major: "3", status: "unknown", released_at: "2021-02-23"}, {major: "4", status: "unknown", released_at: "2023-05-22"}, {major: "5", status: "current", released_at: "2024-09-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.3.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2011-06-07"},{"major":"3","status":"eol","released_at":"2021-02-23"},{"major":"4","status":"unknown","released_at":"2023-05-22"},{"major":"5","status":"current","released_at":"2024-09-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python extension for MurmurHash (MurmurHash3), a set of fast and robust hash functions."
@@ -125,6 +125,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mmh3/json). pypi releases: major 2 last published 2017-10-31; major 3 first published 2021-02-23; zero publishes since || pypi releases: major 3 last…'
+    source_url: https://pypi.org/pypi/mmh3/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 15.39.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "15.39.0", lts: null, tracked_majors: [{major: "9", status: "unknown", released_at: "2021-08-25"}, {major: "10", status: "unknown", released_at: "2021-12-16"}, {major: "11", status: "unknown", released_at: "2022-05-18"}, {major: "12", status: "unknown", released_at: "2023-05-09"}, {major: "13", status: "unknown", released_at: "2023-12-06"}, {major: "14", status: "unknown", released_at: "2025-03-27"}, {major: "15", status: "current", released_at: "2025-12-10"}]}
+versions: {"scheme":"semver","latest_stable":"15.39.0","lts":null,"tracked_majors":[{"major":"9","status":"eol","released_at":"2021-08-25"},{"major":"10","status":"eol","released_at":"2021-12-16"},{"major":"11","status":"eol","released_at":"2022-05-18"},{"major":"12","status":"eol","released_at":"2023-05-09"},{"major":"13","status":"unknown","released_at":"2023-12-06"},{"major":"14","status":"unknown","released_at":"2025-03-27"},{"major":"15","status":"current","released_at":"2025-12-10"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Command-Line Interface for Firebase."
@@ -258,6 +258,12 @@ evidence:
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/firebase/firebase-tools). README for firebase/firebase-tools describes “Command-Line Interface for Firebase.” (heading: Firebase CLI and MCP Server [![Actions Stat…'
     source_url: https://github.com/firebase/firebase-tools
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-026
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/firebase-tools). npm time: major 9 last published 2021-12-16; major 12 first published 2023-05-09; zero publishes since || npm time: major 10 las…'
+    source_url: https://registry.npmjs.org/firebase-tools
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

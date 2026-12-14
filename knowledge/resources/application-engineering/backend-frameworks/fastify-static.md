@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "11.0.0", lts: null, tracked_majors: [{major: "5", status: "unknown", released_at: "2022-04-27"}, {major: "6", status: "unknown", released_at: "2022-05-06"}, {major: "7", status: "unknown", released_at: "2024-02-01"}, {major: "8", status: "unknown", released_at: "2024-09-03"}, {major: "9", status: "unknown", released_at: "2025-12-25"}, {major: "10", status: "unknown", released_at: "2026-07-11"}, {major: "11", status: "current", released_at: "2026-11-26"}]}
+versions: {"scheme":"semver","latest_stable":"11.0.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2022-04-27"},{"major":"6","status":"eol","released_at":"2022-05-06"},{"major":"7","status":"unknown","released_at":"2024-02-01"},{"major":"8","status":"unknown","released_at":"2024-09-03"},{"major":"9","status":"unknown","released_at":"2025-12-25"},{"major":"10","status":"unknown","released_at":"2026-07-11"},{"major":"11","status":"current","released_at":"2026-11-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Plugin for serving static files as fast as possible."
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40fastify%2Fstatic). npm time: major 5 last published 2022-05-04; major 7 first published 2024-02-01; zero publishes since || npm time: major 6…'
+    source_url: https://registry.npmjs.org/%40fastify%2Fstatic
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

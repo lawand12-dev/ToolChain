@@ -50,17 +50,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-10-11"
+      status: eol
+      released_at: '2015-10-11'
     - major: '1'
-      status: unknown
-      released_at: "2016-04-11"
+      status: eol
+      released_at: '2016-04-11'
     - major: '2'
       status: unknown
-      released_at: "2017-03-14"
+      released_at: '2017-03-14'
     - major: '3'
       status: current
-      released_at: "2023-11-28"
+      released_at: '2023-11-28'
 fit:
   use_when:
     - {"statement": "You want a high-level, beginner-friendly neural-network API with a choice of backend (TensorFlow/JAX/PyTorch).", "evidence_ids": ["ev-001", "ev-002"]}
@@ -129,6 +129,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/keras/json). pypi releases: major 0 last published 2017-07-07; major 3 first published 2023-11-28; zero publishes since || pypi releases: major 1 last…'
+    source_url: https://pypi.org/pypi/keras/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Backend/version compatibility matrices change per Keras release; pin keras with your chosen backend together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."
