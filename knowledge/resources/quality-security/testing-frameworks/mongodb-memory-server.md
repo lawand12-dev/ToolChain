@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 12.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"12.0.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2019-09-11"},{"major":"6","status":"eol","released_at":"2019-10-22"},{"major":"7","status":"eol","released_at":"2021-07-01"},{"major":"8","status":"unknown","released_at":"2021-11-01"},{"major":"9","status":"unknown","released_at":"2023-10-06"},{"major":"10","status":"unknown","released_at":"2024-07-18"},{"major":"11","status":"current","released_at":"2025-12-15"},{"major":"12","status":"unknown","released_at":"2026-12-08"}]}
+versions: {"scheme":"semver","latest_stable":"12.0.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2019-09-11"},{"major":"6","status":"eol","released_at":"2019-10-22"},{"major":"7","status":"eol","released_at":"2021-07-01"},{"major":"8","status":"unknown","released_at":"2021-11-01"},{"major":"9","status":"unknown","released_at":"2023-10-06"},{"major":"10","status":"unknown","released_at":"2024-07-18"},{"major":"11","status":"current","released_at":"2025-12-15"},{"major":"12","status":"current","released_at":"2026-12-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: MongoDB Server for testing (auto-download latest version). The server will allow you to connect your favourite ODM or client library to the MongoDB Server and run parallel integration tests isolated from each other."
@@ -72,6 +72,12 @@ evidence:
     observed_at: '2026-12-14'
   - id: ev-007
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mongodb-memory-server). npm time: major 5 last published 2019-10-22; major 8 first published 2021-09-23; zero publishes since || npm time: major…'
+    source_url: https://registry.npmjs.org/mongodb-memory-server
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mongodb-memory-server). npm dist-tags.latest=12.0.0; major 12 is max tracked major'
     source_url: https://registry.npmjs.org/mongodb-memory-server
     source_tier: tier2_registry_advisory
     version_scope: null

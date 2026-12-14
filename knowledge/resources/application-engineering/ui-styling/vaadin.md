@@ -48,10 +48,10 @@ versions:
   tracked_majors:
     - major: '24'
       status: current
-      released_at: "2024-06-11"
+      released_at: '2024-06-11'
     - major: '25'
-      status: unknown
-      released_at: "2025-12-16"
+      status: current
+      released_at: '2025-12-16'
 fit:
   use_when:
     - {statement: "Building enterprise Java business applications with Vaadin Flow server-side views and typed server-to-component binding.", evidence_ids: ["ev-002"]}
@@ -88,6 +88,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40vaadin%2Freact-components). npm dist-tags.latest=25.4.0; major 25 is max tracked major'
+    source_url: https://registry.npmjs.org/%40vaadin%2Freact-components
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vaadin releases."
   - "Per-component licence boundaries between core and commercial Vaadin components were not verified in this revision."

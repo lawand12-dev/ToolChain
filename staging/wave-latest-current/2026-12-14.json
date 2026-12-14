@@ -1,0 +1,114 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:mongodb-memory-server",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/mongodb-memory-server",
+      "evidence_note": "npm dist-tags.latest=12.0.0; major 12 is max tracked major",
+      "after_tracked_majors": [
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-09-11"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-10-22"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2021-07-01"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2021-11-01"
+        },
+        {
+          "major": "9",
+          "status": "unknown",
+          "released_at": "2023-10-06"
+        },
+        {
+          "major": "10",
+          "status": "unknown",
+          "released_at": "2024-07-18"
+        },
+        {
+          "major": "11",
+          "status": "current",
+          "released_at": "2025-12-15"
+        },
+        {
+          "major": "12",
+          "status": "current",
+          "released_at": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:pulumi-gcp",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/%40pulumi%2Fgcp",
+      "evidence_note": "npm dist-tags.latest=10.6.0; major 10 is max tracked major",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2020-11-05"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2021-04-19"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2021-11-16"
+        },
+        {
+          "major": "7",
+          "status": "unknown",
+          "released_at": "2023-11-09"
+        },
+        {
+          "major": "8",
+          "status": "unknown",
+          "released_at": "2024-09-13"
+        },
+        {
+          "major": "9",
+          "status": "current",
+          "released_at": "2025-09-18"
+        },
+        {
+          "major": "10",
+          "status": "current",
+          "released_at": "2026-10-05"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:vaadin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://registry.npmjs.org/%40vaadin%2Freact-components",
+      "evidence_note": "npm dist-tags.latest=25.4.0; major 25 is max tracked major",
+      "after_tracked_majors": [
+        {
+          "major": "24",
+          "status": "current",
+          "released_at": "2024-06-11"
+        },
+        {
+          "major": "25",
+          "status": "current",
+          "released_at": "2025-12-16"
+        }
+      ]
+    }
+  ]
+}

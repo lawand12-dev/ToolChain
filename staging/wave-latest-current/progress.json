@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-14",
+  "population_records": 54,
+  "population_definition": "records whose max tracked major status is unknown",
+  "cohort_records": 1233,
+  "cohort_definition": "records with at least one tracked_major status unknown, catalog order",
+  "processed_records": 1233,
+  "drafted_records": 3,
+  "residual_records": 1230,
+  "residual_by_reason": {
+    "already-statused": 1179,
+    "identity-missing": 16,
+    "latest-major-mismatch": 26,
+    "latest-prerelease": 5,
+    "latest-unparseable": 4
+  },
+  "fetches_used": 38,
+  "fetches_cap": 400,
+  "next_cohort_index": 1233,
+  "next_ur_index": 1233,
+  "next_unprocessed_record_id": null,
+  "stop_reason": "population-exhausted"
+}
