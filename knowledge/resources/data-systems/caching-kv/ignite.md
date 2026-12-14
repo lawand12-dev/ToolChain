@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 3.1.0
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Ignite GitHub repository publishes Ignite under the Apache License 2.0.", source_url: "https://github.com/apache/ignite", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ignite documentation describes caches, SQL tables, persistence, transactions, and cluster deployment.", source_url: "https://ignite.apache.org/docs/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ignite: versions.latest_stable (source: https://ignite.apache.org/download.cgi).'
+    source_url: https://ignite.apache.org/download.cgi
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Ignite 2.x versus 3.x deployment and API differences should be confirmed against the pinned release."

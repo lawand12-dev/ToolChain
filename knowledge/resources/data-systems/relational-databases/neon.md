@@ -49,7 +49,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: semver
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://neon.com/docs/changelog/2026-12-11). Neon changelog dated ''Dec 11, 2026'' with feature entries (Functions templates, Tables editor, post-quantum TLS…'
+    source_url: https://neon.com/docs/changelog/2026-12-11
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hosted pricing tiers, limits, and self-hosting support for the full platform were not verified in this record."

@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 6.0.0
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "HaxeFlixel is distributed under the MIT License in the HaxeFlixel/flixel repository on GitHub.", source_url: "https://github.com/HaxeFlixel/flixel/blob/dev/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official HaxeFlixel repository describes a free, cross-platform 2D game engine powered by Haxe and OpenFL with getting-started documentation.", source_url: "https://github.com/HaxeFlixel/flixel", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:haxeflixel: versions.latest_stable (source: https://github.com/HaxeFlixel/flixel/blob/dev/CHANGELOG.md).'
+    source_url: https://github.com/HaxeFlixel/flixel/blob/dev/CHANGELOG.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official HaxeFlixel releases."
   - "Current supported Haxe and OpenFL version ranges were not pinned in this revision."

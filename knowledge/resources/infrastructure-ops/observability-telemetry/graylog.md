@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 7.2.3
   lts: null
   tracked_majors: []
 fit:
@@ -93,6 +93,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:graylog: license.spdx (source: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:graylog: versions.latest_stable (source: https://patchletter.com/en/software/graylog).'
+    source_url: https://patchletter.com/en/software/graylog
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

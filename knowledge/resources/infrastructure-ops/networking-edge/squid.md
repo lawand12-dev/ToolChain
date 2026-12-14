@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '7.8'
   lts: null
   tracked_majors: []
 fit:
@@ -96,6 +96,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:squid: versions.latest_stable (source: https://github.com/squid-cache/squid).'
+    source_url: https://github.com/squid-cache/squid
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact SPDX license expression and latest Squid release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

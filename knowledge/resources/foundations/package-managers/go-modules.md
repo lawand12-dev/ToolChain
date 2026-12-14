@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Go Modules have been the default Go dependency mode since Go 1.16."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "semver", latest_stable: "1.27.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You build Go applications and need reproducible module dependencies declared in go.mod and go.sum."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The golang/go repository LICENSE states the Go source distribution, including module support, is under the BSD 3-Clause license.", "source_url": "https://github.com/golang/go/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Go module reference documentation describes go.mod files and module version resolution for Go builds.", "source_url": "https://go.dev/ref/mod", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:go-modules: versions.latest_stable (source: https://go.dev/doc/devel/release).'
+    source_url: https://go.dev/doc/devel/release
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact Go toolchain version your project builds with was not recorded; check go.dev for your release."
   - "Which external Go module dependencies your project requires was not recorded."

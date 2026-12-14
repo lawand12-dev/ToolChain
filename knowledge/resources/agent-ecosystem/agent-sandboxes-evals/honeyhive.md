@@ -47,7 +47,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: semver
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -98,6 +98,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://agenticindex.io/change-log/honeyhive). HoneyHive platform changelog entries are dated features (''Each entry is dated, sourced from the vendor''s own…'
+  source_url: https://agenticindex.io/change-log/honeyhive
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted pricing, trace and dataset retention periods, and any self-hosting terms were not pinned here.

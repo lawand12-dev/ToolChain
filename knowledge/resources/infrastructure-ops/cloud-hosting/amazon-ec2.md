@@ -32,7 +32,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "rolling"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-release-notes.rss). EC2 release notes are dated feature entries only, e.g. ''EC2 Instance Con…'
+    source_url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-release-notes.rss
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); instance generations and AMIs change without a service version."
   - "Exact per-instance hourly prices by type, Region and billing option were not pinned; confirm them on the live pricing page."

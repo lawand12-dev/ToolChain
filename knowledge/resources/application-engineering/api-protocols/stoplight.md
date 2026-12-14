@@ -47,7 +47,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.stoplight.io/docs/whats-new/august-2025). Stoplight publishes monthly deployment notes (''August 2025 Deployments'', ''May 2025 Deployments'', ''No…'
+    source_url: https://docs.stoplight.io/docs/whats-new/august-2025
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact plan tiers, prices, and feature limits were not verified in this revision; check official Stoplight pricing."
   - "Data residency, retention, and compliance certifications were not verified in this revision."

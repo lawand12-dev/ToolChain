@@ -32,7 +32,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 2.5.0
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kotlin and its multiplatform tooling are distributed under the Apache License 2.0 in the JetBrains/kotlin repository.", source_url: "https://github.com/JetBrains/kotlin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kotlin Multiplatform documentation describes sharing Kotlin code across Android, iOS, desktop, and web targets while using platform-specific APIs and UIs.", source_url: "https://kotlinlang.org/docs/multiplatform/get-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:kotlin-multiplatform: versions.latest_stable (source: https://kotlinlang.org/docs/releases.html).'
+    source_url: https://kotlinlang.org/docs/releases.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact current Kotlin plugin version for new projects was not pinned in this revision; check Kotlin Multiplatform release notes."
   - "Stability status of individual non-Android and non-iOS targets was not pinned per target in this revision."

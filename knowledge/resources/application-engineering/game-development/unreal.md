@@ -32,7 +32,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '5.7'
   lts: null
   tracked_majors: []
 fit:
@@ -59,6 +59,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:unreal: license.spdx (source: https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf).'
     source_url: https://cdn2.unrealengine.com/unreal-engine-end-user-license-agreement-17-1-8a6db2bd5d2e.pdf
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:unreal: versions.latest_stable (source: https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available).'
+    source_url: https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

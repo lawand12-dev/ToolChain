@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 3.12.5
   lts: null
   tracked_majors: []
 fit:
@@ -65,6 +65,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "ArangoDB GitHub repository publishes the community edition source under the Apache License 2.0.", source_url: "https://github.com/arangodb/arangodb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ArangoDB documentation describes multi-model collections, AQL queries, and graph traversals.", source_url: "https://www.arangodb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:arangodb: versions.latest_stable (source: https://arango.ai/downloads/).'
+    source_url: https://arango.ai/downloads/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ArangoDB enterprise and managed-service pricing were not verified in this record."

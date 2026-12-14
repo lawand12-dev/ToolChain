@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 9.1.0
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:varnish: versions.latest_stable (source: https://varnish-cache.org/releases/).'
+    source_url: https://varnish-cache.org/releases/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable Varnish release and Enterprise/open-source feature split are not pinned here; check varnishcache/varnish releases and official docs before upgrading."
 spec:

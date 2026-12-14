@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.100.0
   lts: null
   tracked_majors: []
 fit:
@@ -83,6 +83,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:clippy: versions.latest_stable (source: https://releasealert.dev/github/rust-lang/rust-clippy).'
+    source_url: https://releasealert.dev/github/rust-lang/rust-clippy
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Clippy ruleset was not pinned in this entry; it tracks your rustup toolchain version."
   - "Rules promoted between warn/deny across releases can break `-D warnings` builds after toolchain upgrades."

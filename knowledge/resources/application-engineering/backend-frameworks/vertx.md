@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 5.2.4
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The eclipse-vertx/vert.x LICENSE.md states the program is made available under the Eclipse Public License 2.0 or the Apache Software License 2.0.", source_url: "https://github.com/eclipse-vertx/vert.x/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vert.x site and docs present Vert.x as a toolkit for reactive applications on the JVM, covering HTTP servers/clients and verticles.", source_url: "https://vertx.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:vertx: versions.latest_stable (source: https://vertx.io/blog/category/releases/).'
+    source_url: https://vertx.io/blog/category/releases/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Vert.x version was not verified in this revision; check the official Vert.x downloads and releases."
   - "Exact JDK version floor for the adopted Vert.x line was not pinned in this revision."

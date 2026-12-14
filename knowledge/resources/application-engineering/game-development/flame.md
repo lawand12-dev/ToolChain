@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.38.2
   lts: null
   tracked_majors:
     - major: '0'
@@ -70,6 +70,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:flame: versions.latest_stable (source: https://pub.dev/packages/flame).'
+    source_url: https://pub.dev/packages/flame
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Flame releases."
   - "Compatibility pinning between Flame majors and Flutter versions was not verified in this revision."

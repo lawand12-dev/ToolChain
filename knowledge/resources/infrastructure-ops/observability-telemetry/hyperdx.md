@@ -53,7 +53,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 2.45.0
   lts: null
   tracked_majors: []
 fit:
@@ -113,6 +113,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hyperdx: versions.latest_stable (source: https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md).'
+    source_url: https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact HyperDX Cloud plan prices and the final HyperDX-to-ClickStack product boundary are not pinned in this partially verified entry."
   - "Latest stable HyperDX release number is not pinned here; check hyperdxio/hyperdx releases before pinning."

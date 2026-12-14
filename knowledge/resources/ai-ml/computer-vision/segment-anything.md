@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '2.1'
   lts: null
   tracked_majors: []
 fit:
@@ -68,6 +68,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/segment-anything repository is Apache-2.0 licensed and presents SAM for promptable segmentation.", "source_url": "https://github.com/facebookresearch/segment-anything", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Segment Anything project page presents the SAM model and SA-1B dataset for image segmentation.", "source_url": "https://segment-anything.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:segment-anything: versions.latest_stable (source: https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md).'
+    source_url: https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Checkpoint variants (vit_b/l/h) and download URLs are hosted outside PyPI; pin the exact checkpoint file and hash."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

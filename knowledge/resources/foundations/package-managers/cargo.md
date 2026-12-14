@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Ships with rustup; manages crates.io dependencies and Cargo.lock lockfiles."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "1.100.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build Rust applications or libraries and need dependency resolution, workspace builds, tests, and publishing via crates.io."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "opens
 evidence:
   - {"id": "ev-001", "claim": "Cargo is dual-licensed under MIT OR Apache-2.0; see rust-lang/cargo LICENSE-MIT and LICENSE-APACHE files.", "source_url": "https://github.com/rust-lang/cargo/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Cargo book describes Cargo as Rust's build system and package manager for dependencies, workspaces, and publishing.", "source_url": "https://doc.rust-lang.org/cargo/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:cargo: versions.latest_stable (source: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/).'
+    source_url: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Cargo versions track the rustc release train (1.x) rather than an independent scheme; no separate latest_stable is recorded."
 spec:

@@ -31,7 +31,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -61,6 +61,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://bird.com/en-de/resources/updates). Bird platform changelog entries dated/feature only: ''SIP trunks receive the dialed number in To — Dec 8, 2026 ·…'
+    source_url: https://bird.com/en-de/resources/updates
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact Bird channel pricing and allowances were not pinned in this revision."
   - "Exact current API endpoints under the Bird brand were not pinned here."

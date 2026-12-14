@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: '17.20'
   lts: null
   tracked_majors: []
 fit:
@@ -67,6 +67,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:teradata: license.spdx (source: https://www.teradata.com/pricing).'
     source_url: https://www.teradata.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:teradata: versions.latest_stable (source: https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New).'
+    source_url: https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

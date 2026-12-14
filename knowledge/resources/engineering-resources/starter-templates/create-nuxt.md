@@ -37,7 +37,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 3.25.1
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:create-nuxt: license.spdx (source: https://nuxt.com/).'
     source_url: https://nuxt.com/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:create-nuxt: versions.latest_stable (source: https://www.npmjs.com/package/create-nuxt).'
+    source_url: https://www.npmjs.com/package/create-nuxt
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

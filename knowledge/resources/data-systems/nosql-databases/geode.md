@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 2.0.4
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Geode GitHub repository publishes Geode under the Apache License 2.0.", source_url: https://github.com/apache/geode, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache Geode documentation covers regions, locators, WAN replication, OQL queries, and security.", source_url: https://geode.apache.org/docs/guide/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:geode: versions.latest_stable (source: https://release-catalog.apache.org/geode/index.html).'
+    source_url: https://release-catalog.apache.org/geode/index.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Geode release support windows and commercial support terms were not verified in this record."

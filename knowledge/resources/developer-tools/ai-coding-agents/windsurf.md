@@ -68,7 +68,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: rolling
-  latest_stable: null
+  latest_stable: 3.12.17
   lts: null
   tracked_majors: []
 fit:

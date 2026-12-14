@@ -30,7 +30,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 2.8.10
   lts: null
   tracked_majors: []
 fit:
@@ -59,6 +59,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:steadybit: license.spdx (source: https://www.steadybit.com/pricing).'
     source_url: https://www.steadybit.com/pricing
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:steadybit: versions.latest_stable (source: https://changelog.steadybit.com/).'
+    source_url: https://changelog.steadybit.com/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

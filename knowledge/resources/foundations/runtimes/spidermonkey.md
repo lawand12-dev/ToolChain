@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: Developed inside mozilla-central; shipped as the Firefox JavaScript engine.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: rolling, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: rolling, latest_stable: "161.0", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You embed a mature JavaScript/WebAssembly engine in Firefox-derived or native hosts via the SpiderMonkey API.
@@ -43,6 +43,12 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'SpiderMonkey sources in mozilla-central are distributed under the Mozilla Public License 2.0, as published by Mozilla.', source_url: 'https://www.mozilla.org/en-US/MPL/2.0/', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'SpiderMonkey''s site describes it as Mozilla''s JavaScript engine, powering Firefox and embeddable in other products.', source_url: 'https://spidermonkey.dev/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:spidermonkey: versions.latest_stable (source: https://www.firefox.com/en-US/firefox/161.0/releasenotes/).'
+    source_url: https://www.firefox.com/en-US/firefox/161.0/releasenotes/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - SpiderMonkey releases track Firefox trains inside mozilla-central; no standalone latest_stable is recorded.
 spec:

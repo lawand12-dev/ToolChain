@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.0.0
   tracked_majors: []
 fit:
   use_when:
@@ -61,6 +61,12 @@ evidence:
   - {id: "ev-002", claim: "The official Terminal-Bench README documents installation, running agents against tasks, and contributing new tasks.", source_url: "https://github.com/laude-institute/terminal-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"GitHub latest release confirms laude-institute/terminal-bench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/laude-institute/terminal-bench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/laude-institute/terminal-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:terminal-bench: versions.latest_stable (source: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest).'
+    source_url: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number and CLI command surface were not pinned for this record on 2026-12-11; confirm against the repository README before scripting."
   - "Licence expression was not verified for this record; confirm in the repository LICENSE before redistributing tasks or results."

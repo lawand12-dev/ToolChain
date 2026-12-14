@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.17.2
   lts: null
   tracked_majors: []
 fit:
@@ -88,6 +88,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:editorconfig: versions.latest_stable (source: https://spec.editorconfig.org/).'
+    source_url: https://spec.editorconfig.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Licences of individual EditorConfig core libraries/plugins vary and were not pinned here; check the implementation you ship."
   - "Property support varies by editor/plugin; verify each property in each editor your team uses."

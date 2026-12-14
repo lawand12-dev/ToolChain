@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "GNAT (GCC, AdaCore) is the reference open implementation; Alire manages crates."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "2023", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You build safety-critical avionics, rail, defence, or embedded code where contracts, strong typing, and tasking prevent classes of defects."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The GNU GNAT page describes GNAT as a free Ada compiler integrated into GCC, which is distributed under GPLv3 licensing.", "source_url": "https://www.gnu.org/software/gnat/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ISO catalogue entry for ISO/IEC 8652:2023 specifies the form and meaning of Ada programs to promote portability across systems.", "source_url": "https://www.iso.org/standard/83621.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:ada: versions.latest_stable (source: https://webstore.iec.ch/en/publication/85296).'
+    source_url: https://webstore.iec.ch/en/publication/85296
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable GNAT minor release was not recorded; check docs.adacore.com before pinning a compiler version."
 spec:

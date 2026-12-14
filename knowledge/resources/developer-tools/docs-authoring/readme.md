@@ -47,7 +47,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   tracked_majors: []
 fit:
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.readme.com/main/changelog). ReadMe platform changelog lists feature entries only (''Git Sync'', ''Long AI Agent chats... now compact automaticall…'
+    source_url: https://docs.readme.com/main/changelog
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here."

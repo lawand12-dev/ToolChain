@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "doit continues to release maintenance versions for Python task automation."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "0.37.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You automate build steps and workflows in Python, preferring task functions in a dodo file over shell Makefiles."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The pydoit/doit repository LICENSE states doit is distributed under the MIT license.", "source_url": "https://github.com/pydoit/doit", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "doit documents itself as a task automation tool using Python to define tasks, dependencies, and actions for build workflows.", "source_url": "https://pydoit.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:doit: versions.latest_stable (source: https://pydoit.org/changes.html).'
+    source_url: https://pydoit.org/changes.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable doit release was not recorded; check pydoit.org before pinning."
   - "Which Python versions your project's dodo files target was not recorded."

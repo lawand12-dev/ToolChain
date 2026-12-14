@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "LuaJIT 2.1 is maintained and widely deployed, but upstream development pace is slow."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "semver", "latest_stable": "2.1.ROLLING", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You embed Lua scripting in a C application and need much faster execution than the reference Lua interpreter."
@@ -45,6 +45,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The LuaJIT/LuaJIT repository LICENSE states LuaJIT is distributed under the MIT license.", "source_url": "https://github.com/LuaJIT/LuaJIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LuaJIT documentation describes LuaJIT as a just-in-time compiler for Lua combining a high-speed interpreter with a JIT compiler and FFI.", "source_url": "https://luajit.org/luajit.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:luajit: versions.latest_stable (source: https://releasealert.dev/github/LuaJIT/LuaJIT).'
+    source_url: https://releasealert.dev/github/LuaJIT/LuaJIT
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable LuaJIT 2.1 minor was not recorded; check luajit.org before pinning."
   - "Which Lua 5.3/5.4 features your scripts need beyond LuaJIT's 5.1-compatible core was not recorded."

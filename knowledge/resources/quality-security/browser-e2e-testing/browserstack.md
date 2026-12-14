@@ -29,7 +29,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -61,6 +61,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.browserstack.com/release-notes/en). Release notes are dated feature entries: ''December 02, 2026'', ''BrowserStack Accessibility Toolkit now avail…'
+    source_url: https://www.browserstack.com/release-notes/en
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current pricing, parallel-session limits, and free-trial terms were not pinned here; confirm with BrowserStack."
   - "Supported browser/device versions and Playwright support vary by product and plan; verify for your plan before rollout."

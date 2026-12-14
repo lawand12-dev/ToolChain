@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Canonical source is GNU Savannah; repository omitted to avoid presenting mirrors as canonical."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": null, "lts": null, "tracked_majors": []}
+versions: {"scheme": "major_minor", "latest_stable": "1.5.0", "lts": null, "tracked_majors": []}
 fit:
   use_when:
     - statement: "You need reproducible, rollable-back environments or a declarative OS (Guix System) defined in Scheme code."
@@ -44,6 +44,12 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "GNU Guix source files declare GPLv3-or-later licensing for the Guix system and its package definitions.", "source_url": "https://git.savannah.gnu.org/cgit/guix.git/tree/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official GNU Guix manual describes Guix as a transactional, declarative package manager/system built on Guile Scheme.", "source_url": "https://guix.gnu.org/manual/en/html_node/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:guix: versions.latest_stable (source: https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/).'
+    source_url: https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable Guix minor was not recorded; check guix.gnu.org/manual release news before pinning channels."
 spec:

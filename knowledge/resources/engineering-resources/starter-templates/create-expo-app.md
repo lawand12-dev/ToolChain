@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.0.0
   tracked_majors: []
 fit:
   use_when:
@@ -66,6 +66,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to resource:create-expo-app: versions.latest_stable (source: https://www.npmjs.com/package/create-expo-app).'
+    source_url: https://www.npmjs.com/package/create-expo-app
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable release number and default template set were not pinned for this record on 2026-12-11; confirm the Expo SDK version your scaffold targets."
 spec:

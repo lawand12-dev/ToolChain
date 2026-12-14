@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.100.0
   lts: null
   tracked_majors: []
 fit:
@@ -89,6 +89,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:cargo-test: versions.latest_stable (source: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/).'
+    source_url: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Rust/Cargo version was not pinned in this entry; check rustup release channels before pinning."
   - "Nextest and other external runners evolve separately from cargo test and were not evaluated here."

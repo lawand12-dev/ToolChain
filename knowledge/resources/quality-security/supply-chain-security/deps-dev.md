@@ -29,7 +29,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -61,6 +61,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://deps.dev/). Google-operated live service; GitHub repo has no releases (''There aren’t any releases here'') and homepage announces features without a…'
+    source_url: https://deps.dev/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact API authentication, rate limits, and terms for the pinned API version were not pinned here; check deps.dev API docs."
   - "Index freshness by ecosystem/version varies; verify a package/version is indexed before relying on absence of advisories."

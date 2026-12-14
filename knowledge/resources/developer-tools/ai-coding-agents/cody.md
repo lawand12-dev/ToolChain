@@ -58,7 +58,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: rolling
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -121,6 +121,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: rolling
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.gradually.ai/changelogs/sourcegraph-cody/). Cody changelog tracked by date: ''Neueste Version: 2026-12-07'', entries dated e.g. ''26. Oktober 2026…'
+  source_url: https://www.gradually.ai/changelogs/sourcegraph-cody/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Any current free/consumer Cody tier was not listed on fetched pricing/docs pages (docs state Enterprise support); historical Cody free plans are not recorded here.
 - Per-user Cody pricing inside Enterprise contracts was not pinned; only the $16K minimum annual contract starting point is recorded, with monthly price left null.

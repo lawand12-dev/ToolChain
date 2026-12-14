@@ -37,7 +37,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 9.4.1
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to resource:create-vite: license.spdx (source: https://vite.dev/).'
     source_url: https://vite.dev/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to resource:create-vite: versions.latest_stable (source: https://www.npmjs.com/package/create-vite?activeTab=versions).'
+    source_url: https://www.npmjs.com/package/create-vite?activeTab=versions
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

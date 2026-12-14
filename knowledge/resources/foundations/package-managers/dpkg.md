@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "dpkg is the low-level .deb backend beneath apt: it installs packages, runs maintainer scripts, and maintains /var/lib/dpkg/status, but does not resolve network repositories itself."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: "major_minor", latest_stable: "1.23.12", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: "You work on Debian-derived systems and need to inspect, install, or remove .deb packages directly, or understand what apt drives underneath."
@@ -44,6 +44,12 @@ security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard
 evidence:
   - {id: "ev-001", claim: "The dpkg-team/dpkg sources on Salsa carry the GNU General Public License version 2 or later in their COPYING file.", source_url: "https://salsa.debian.org/dpkg-team/dpkg/-/blob/main/COPYING", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The dpkg manual page documents dpkg as the Debian package manager backend for installing, removing, and querying .deb packages.", source_url: "https://manpages.debian.org/stable/dpkg/dpkg.8.en.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:dpkg: versions.latest_stable (source: https://tracker.debian.org/pkg/dpkg/news/).'
+    source_url: https://tracker.debian.org/pkg/dpkg/news/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "The exact latest stable dpkg minor was not recorded; check salsa.debian.org/dpkg-team/dpkg before scripting its output."
 spec:

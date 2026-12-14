@@ -42,7 +42,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "rolling"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://developers.cloudflare.com/pages/platform/changelog/). Pages changelog entries are dated features only: ''2025-04-18'', ''2024-10-24 Updating Bun versi…'
+    source_url: https://developers.cloudflare.com/pages/platform/changelog/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release is not pinned for this rolling hosted service (null); build images and limits change without a version number."
   - "Exact free-tier limits and paid-plan pricing were not pinned in this revision; confirm on the live pricing page before budgeting."

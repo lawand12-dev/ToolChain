@@ -45,7 +45,7 @@ verification:
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 3.6.1
   lts: null
   tracked_majors: []
 fit:
@@ -155,6 +155,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to mcp:docs7: versions.latest_stable (source: https://newreleases.io/project/github/arabold/docs-mcp-server/release/v3.6.1).'
+    source_url: https://newreleases.io/project/github/arabold/docs-mcp-server/release/v3.6.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Availability/pricing: docs7.dev is waitlist/coming-soon (API key by email); no public pricing tiers were pinned."
   - "Packaging split: unscoped npm docs7 returned 404 and @upstash/docs7 is a docs-site CLI (dev/login/deploy, latest 0.1.15, MIT), so whether/how it exposes the MCP server was not verified."

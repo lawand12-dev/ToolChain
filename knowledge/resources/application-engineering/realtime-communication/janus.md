@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.3.3
   lts: null
   tracked_majors: []
 fit:
@@ -62,6 +62,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: relationship works_with tech:webrtc for tech:janus: Janus docs title/intro: "Janus - General purpose WebRTC server"; "implementing the means to set up a WebRTC media communication with a browser". (source:…'
     source_url: https://janus.conf.meetecho.com/docs/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:janus: versions.latest_stable (source: https://janus.conf.meetecho.com/docs/CHANGELOG.html).'
+    source_url: https://janus.conf.meetecho.com/docs/CHANGELOG.html
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

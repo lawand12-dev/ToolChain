@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 3.3.4.0
   lts: null
   tracked_majors: []
 fit:
@@ -98,6 +98,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:wave: license.spdx (source: https://wave.webaim.org/terms).'
     source_url: https://wave.webaim.org/terms
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:wave: versions.latest_stable (source: https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh).'
+    source_url: https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

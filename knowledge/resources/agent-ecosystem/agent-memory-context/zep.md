@@ -50,7 +50,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: semver
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -115,6 +115,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://help.getzep.com/changelog/2026/7/25). Zep platform changelog dated ''July 25, 2026'' feature/fix entries (''Filtered graph search returns more complet…'
+  source_url: https://help.getzep.com/changelog/2026/7/25
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Hosted pricing, data retention, and any self-hosting terms were not pinned here.

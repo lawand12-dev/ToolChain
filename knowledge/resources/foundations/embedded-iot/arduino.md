@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: Skills/Hobbyist-to-prototyping ecosystem; IDE 2.x plus arduino-cli for CI.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "2.3.6", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You prototype with microcontroller boards, teach embedded basics, or ship simple sensor/actuator sketches fast.
@@ -47,6 +47,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:arduino: license.spdx (source: https://www.arduino.cc/en/software/).'
     source_url: https://www.arduino.cc/en/software/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:arduino: versions.latest_stable (source: https://github.com/arduino/arduino-ide/releases).'
+    source_url: https://github.com/arduino/arduino-ide/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

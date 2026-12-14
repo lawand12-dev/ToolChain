@@ -41,7 +41,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.7.3
   tracked_majors: []
 fit:
   use_when:
@@ -66,6 +66,12 @@ evidence:
   - id: ev-004
     claim: 'Staging draft evidence: registry draft applied to tech:ltrace: license.spdx (source: https://raw.githubusercontent.com/ice799/ltrace/master/README).'
     source_url: https://raw.githubusercontent.com/ice799/ltrace/master/README
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:ltrace: versions.latest_stable (source: https://www.ltrace.org/).'
+    source_url: https://www.ltrace.org/
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

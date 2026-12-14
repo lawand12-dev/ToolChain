@@ -31,7 +31,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -62,6 +62,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://signalwire.com/docs/platform/changelog). Platform changelog entries are feature/fix items (''Fixed: Send As setting on a SIP endpoint wasn''t saved i…'
+    source_url: https://signalwire.com/docs/platform/changelog
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact SignalWire pricing per product was not pinned in this revision."
   - "Exact API authentication scopes per SignalWire product were not pinned here."

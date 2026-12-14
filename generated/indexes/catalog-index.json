@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:56:30.000Z",
+  "generated_at": "2026-12-14T14:01:24.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -286,7 +286,7 @@
         "typescript"
       ],
       "summary": "Upstash MCP server giving coding agents current, version-specific library documentation and code examples in context.",
-      "latest_stable": null,
+      "latest_stable": "3.6.1",
       "license_spdx": "MIT",
       "software_status": "experimental",
       "verification_status": "partially_verified",
@@ -1730,7 +1730,7 @@
         "cross-platform"
       ],
       "summary": "Official Astro scaffolding command run as npm create astro to generate a new Astro project from a starter template with docs and integrations.",
-      "latest_stable": null,
+      "latest_stable": "5.0.6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -1752,7 +1752,7 @@
         "cli-first"
       ],
       "summary": "Official Expo CLI command that scaffolds new Expo React Native applications from maintained templates for iOS, Android, and web.",
-      "latest_stable": null,
+      "latest_stable": "4.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -1797,7 +1797,7 @@
         "cross-platform"
       ],
       "summary": "Official Nuxt scaffolding command run as npm create nuxt to generate a new Nuxt application project with a chosen template setup.",
-      "latest_stable": null,
+      "latest_stable": "3.25.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -1933,7 +1933,7 @@
         "frontend"
       ],
       "summary": "Official Vite scaffolding CLI run as npm create vite to generate a new Vite project from a starter template such as vanilla, Vue, or React.",
-      "latest_stable": null,
+      "latest_stable": "9.4.1",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -3391,7 +3391,7 @@
         "python"
       ],
       "summary": "Benchmark evaluating AI agents on realistic terminal tasks — from shell scripting and debugging to builds — inside isolated Docker environments.",
-      "latest_stable": null,
+      "latest_stable": "4.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -4394,7 +4394,7 @@
         "compiler"
       ],
       "summary": "ISO-standardized statically-typed language with contracts and tasking for safety-critical, embedded, and avionics systems built with GNAT.",
-      "latest_stable": null,
+      "latest_stable": "2023",
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -6322,7 +6322,7 @@
         "terminal"
       ],
       "summary": "Debian package manager resolving .deb dependencies and securely installing, upgrading, and removing system packages.",
-      "latest_stable": null,
+      "latest_stable": "3.2",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -6365,7 +6365,7 @@
         "self-hosted"
       ],
       "summary": "Multi-model database combining documents, key-value, and graph storage with the AQL query language in a single engine.",
-      "latest_stable": null,
+      "latest_stable": "3.12.5",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",
@@ -6471,7 +6471,7 @@
         "editor"
       ],
       "summary": "Beginner-friendly microcontroller platform pairing simplified boards, cores, and libraries with the Arduino IDE and arduino-cli.",
-      "latest_stable": null,
+      "latest_stable": "2.3.6",
       "license_spdx": "GPL-3.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -10886,7 +10886,7 @@
         "systems-programming"
       ],
       "summary": "Rust build system and package manager resolving crates.io dependencies, compiling workspaces, and producing reproducible Cargo.lock builds.",
-      "latest_stable": null,
+      "latest_stable": "1.100.0",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -10931,7 +10931,7 @@
         "memory-safe"
       ],
       "summary": "Cargo's built-in test runner that compiles unit/integration tests and doc tests, runs them in parallel by default, and reports failures with backtraces.",
-      "latest_stable": null,
+      "latest_stable": "1.100.0",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -12390,7 +12390,7 @@
         "memory-safe"
       ],
       "summary": "Rust's official linter (Clippy) that catches idiomatic mistakes, perf issues, and style problems beyond rustc warnings, with machine-applicable fix suggestions.",
-      "latest_stable": null,
+      "latest_stable": "1.100.0",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -15775,7 +15775,7 @@
         "lsp"
       ],
       "summary": "JetBrains database IDE with smart SQL editing, schema-aware completion, data editors, and version-control integration for relational and NoSQL databases.",
-      "latest_stable": null,
+      "latest_stable": "2026.3",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -15997,7 +15997,7 @@
         "cross-platform"
       ],
       "summary": "Cross-platform database client from DbVis for browsing schemas, editing data, writing SQL, and modelling databases across relational engines.",
-      "latest_stable": null,
+      "latest_stable": "26.3.1",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -17710,7 +17710,7 @@
         "open-source"
       ],
       "summary": "Python task automation tool defining build and workflow tasks in Python files with dependency tracking and shell execution.",
-      "latest_stable": null,
+      "latest_stable": "0.37.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -17731,7 +17731,7 @@
         "extensible"
       ],
       "summary": "Legacy JavaScript toolkit and widget library providing AMD modules, Dijit widgets, Ajax utilities, and cross-browser DOM, event, and data tooling.",
-      "latest_stable": null,
+      "latest_stable": "1.17.3",
       "license_spdx": "BSD-3-Clause",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -17772,7 +17772,7 @@
         "gpl"
       ],
       "summary": "Self-hosted PHP wiki storing pages as plain-text files without a database, using namespaces, access control lists, and a plugin ecosystem.",
-      "latest_stable": null,
+      "latest_stable": "2026-07-14",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "verified",
@@ -17945,7 +17945,7 @@
         "gpl"
       ],
       "summary": "Debian package manager low-level backend installing, configuring, and removing .deb packages and tracking package state on Debian-derived systems.",
-      "latest_stable": null,
+      "latest_stable": "1.23.12",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -18641,7 +18641,7 @@
         "cross-platform"
       ],
       "summary": "EditorConfig is an open file format (.editorconfig) that IDE/editor plugins read to apply consistent charset, line endings, indentation, and trailing-whitespace settings across editors.",
-      "latest_stable": null,
+      "latest_stable": "0.17.2",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -19760,7 +19760,7 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 end-to-end speech processing toolkit for ASR, TTS, translation, and related speech tasks in PyTorch.",
-      "latest_stable": null,
+      "latest_stable": "202611",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21397,7 +21397,7 @@
         "frontend"
       ],
       "summary": "Flutter-based 2D game engine written in Dart providing a game loop, components, sprites, effects, and input for mobile, desktop, and web.",
-      "latest_stable": null,
+      "latest_stable": "1.38.2",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21965,7 +21965,7 @@
         "security"
       ],
       "summary": "Lifecycle management system for physical and virtual servers providing bare-metal and cloud provisioning, configuration management, reporting, RBAC, REST API, and Hammer CLI.",
-      "latest_stable": null,
+      "latest_stable": "5.0",
       "license_spdx": "GPL-3.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -22409,7 +22409,7 @@
         "security"
       ],
       "summary": "FusionAuth is a customer-identity platform for OAuth/OIDC login, MFA, webhooks, and user management offered as FusionAuth Cloud or self-hosted deployments.",
-      "latest_stable": null,
+      "latest_stable": "1.69.4",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -22768,7 +22768,7 @@
         "cross-platform"
       ],
       "summary": "General-purpose GNOME text editor with syntax highlighting and a plugin system for notes, configuration files, and lightweight code editing on Unix-like systems.",
-      "latest_stable": null,
+      "latest_stable": "50",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -22858,7 +22858,7 @@
         "java"
       ],
       "summary": "Apache distributed in-memory key-value database providing replicated regions, WAN replication, and low-latency data access across a cluster.",
-      "latest_stable": null,
+      "latest_stable": "2.0.4",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -23743,7 +23743,7 @@
         "cross-platform"
       ],
       "summary": "Dependency management system built into Go recording module requirements in go.mod files and resolving versions reproducibly for builds.",
-      "latest_stable": null,
+      "latest_stable": "1.27.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -24590,7 +24590,7 @@
         "api-first"
       ],
       "summary": "Self-hosted log-management platform capturing, parsing, indexing (OpenSearch), searching, and alerting on machine logs through a web UI, with content packs, pipelines, and enterprise extensions.",
-      "latest_stable": null,
+      "latest_stable": "7.2.3",
       "license_spdx": "SSPL-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25102,7 +25102,7 @@
         "extensible"
       ],
       "summary": "Declarative transactional package manager and distro building software from source with Guile Scheme, reproducible profiles, and rollbacks.",
-      "latest_stable": null,
+      "latest_stable": "1.5.0",
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25591,7 +25591,7 @@
         "mobile"
       ],
       "summary": "Free cross-platform 2D game engine powered by Haxe and OpenFL, providing sprites, tilemaps, physics helpers, audio, and particle effects.",
-      "latest_stable": null,
+      "latest_stable": "6.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -25655,7 +25655,7 @@
         "java"
       ],
       "summary": "Apache distributed wide-column database built on HDFS providing strong consistency per row and linear scaling for sparse big-data tables.",
-      "latest_stable": null,
+      "latest_stable": "2.6.7",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -27148,7 +27148,7 @@
         "analytics"
       ],
       "summary": "Open-core observability platform built on ClickHouse for searching logs, traces, and metrics with session replay and alerting, self-hostable or via HyperDX Cloud.",
-      "latest_stable": null,
+      "latest_stable": "2.45.0",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -27399,7 +27399,7 @@
         "self-hosted"
       ],
       "summary": "Distributed in-memory database and cache combining key-value access, SQL tables, transactions, and compute colocation across a cluster.",
-      "latest_stable": null,
+      "latest_stable": "3.1.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28299,7 +28299,7 @@
         "api-first"
       ],
       "summary": "Open-source general-purpose WebRTC server and gateway with pluggable session plugins for audio and video rooms, streaming, SIP, and data channels.",
-      "latest_stable": null,
+      "latest_stable": "1.3.3",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28383,7 +28383,7 @@
         "gpl"
       ],
       "summary": "Java desktop UI framework (OpenJFX) providing a retained-mode scene graph, controls, CSS styling, and FXML for cross-platform desktop applications.",
-      "latest_stable": null,
+      "latest_stable": "25.0.5.1",
       "license_spdx": "GPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -30331,7 +30331,7 @@
         "frontend"
       ],
       "summary": "Kotlin Multiplatform shares business logic in Kotlin across Android, iOS, desktop, and web targets while keeping native UI and platform APIs per target.",
-      "latest_stable": null,
+      "latest_stable": "2.5.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -32631,7 +32631,7 @@
         "terminal"
       ],
       "summary": "Command-line tracer for dynamically linked library calls on Linux that logs printf, malloc, and other PLT calls to diagnose linkage and library behaviour.",
-      "latest_stable": null,
+      "latest_stable": "0.7.3",
       "license_spdx": "GPL-2.0-or-later",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -32672,7 +32672,7 @@
         "cross-platform"
       ],
       "summary": "Just-in-time compiler for Lua combining a fast interpreter with trace-based JIT compilation and an FFI for high-performance embedded scripting.",
-      "latest_stable": null,
+      "latest_stable": "2.1.ROLLING",
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
@@ -37877,7 +37877,7 @@
         "cross-platform"
       ],
       "summary": "Package manager for .NET restoring NuGet packages declared in project files, managing dependencies, and caching packages in a global packages folder.",
-      "latest_stable": null,
+      "latest_stable": "7.6",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -39251,7 +39251,7 @@
         "distributed-systems"
       ],
       "summary": "Open-source relational database derived from PostgreSQL offering SQL compatibility, ACID transactions, and enterprise workload features.",
-      "latest_stable": null,
+      "latest_stable": "7.0.0",
       "license_spdx": "MulanPSL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -41572,7 +41572,7 @@
         "cli-first"
       ],
       "summary": "Linux kernel performance-analysis toolset measuring CPU, cache, and kernel events with sampling, counting, tracing, and flame-graph capable profiles.",
-      "latest_stable": null,
+      "latest_stable": "7.3.8",
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "verified",
@@ -41929,7 +41929,7 @@
         "open-source"
       ],
       "summary": "Lightweight .NET desktop framework that hosts a web UI in the native OS WebView, so C# apps can reuse HTML, CSS, and JavaScript front ends on Windows, macOS, and Linux.",
-      "latest_stable": null,
+      "latest_stable": "4.0.16",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -43765,7 +43765,7 @@
         "java"
       ],
       "summary": "Creative-coding environment and Java-based language with an IDE for sketches involving graphics, animation, interaction, and data visualization in art and education.",
-      "latest_stable": null,
+      "latest_stable": "4.5.8",
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -48870,7 +48870,7 @@
         "desktop"
       ],
       "summary": "Commercial game development tool and runtime for creating 2D role-playing games with a visual editor, event scripting, and exported playable builds.",
-      "latest_stable": null,
+      "latest_stable": "1.9.1",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -50189,7 +50189,7 @@
         "gpl"
       ],
       "summary": "GNU terminal multiplexer that detaches and reattaches persistent shell sessions on a server, predecessor and alternative to tmux for long-running remote work.",
-      "latest_stable": null,
+      "latest_stable": "5.0.3",
       "license_spdx": "GPL-3.0-or-later",
       "software_status": "active",
       "verification_status": "verified",
@@ -50343,7 +50343,7 @@
         "gpu-inference"
       ],
       "summary": "Apache-2.0 Meta research library for promptable image segmentation: point/box prompt SAM models that return masks for arbitrary objects.",
-      "latest_stable": null,
+      "latest_stable": "2.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -52871,7 +52871,7 @@
         "performance"
       ],
       "summary": "Mozilla's JavaScript and WebAssembly engine embedding in Firefox and other hosts through the SpiderMonkey API.",
-      "latest_stable": null,
+      "latest_stable": "161.0",
       "license_spdx": "MPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53371,7 +53371,7 @@
         "gpl"
       ],
       "summary": "Full-featured forward (and reverse) caching proxy handling HTTP/HTTPS filtering, access control, caching, and logging for client networks, with ACLs, authentication, and upstream/parent hierarchies.",
-      "latest_stable": null,
+      "latest_stable": "7.8",
       "license_spdx": "GPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -53837,7 +53837,7 @@
         "ci-cd"
       ],
       "summary": "Steadybit is a chaos-engineering platform with a SaaS control plane and agents that run guarded failure experiments, verify hypotheses, and report resilience results.",
-      "latest_stable": null,
+      "latest_stable": "2.8.10",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -56083,7 +56083,7 @@
         "managed-saas"
       ],
       "summary": "Teradata enterprise analytical database providing massively parallel SQL, columnar storage, and ACID transactions for warehouse workloads.",
-      "latest_stable": null,
+      "latest_stable": "17.20",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -57695,7 +57695,7 @@
         "free-tier"
       ],
       "summary": "ByteDance's AI IDE with agent-assisted coding, autocomplete, and cloud tasks (TraeWork), offered freemium as desktop apps plus a web entry point.",
-      "latest_stable": null,
+      "latest_stable": "3.4.21",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -59185,7 +59185,7 @@
         "mobile"
       ],
       "summary": "Proprietary high-fidelity 3D game engine with a visual editor, Blueprint visual scripting, and a C++ gameplay framework for PC, console, mobile, and VR.",
-      "latest_stable": null,
+      "latest_stable": "5.7",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -59808,7 +59808,7 @@
         "self-hosted"
       ],
       "summary": "High-performance HTTP reverse-proxy cache accelerating web backends with VCL-defined routing, caching, and edge logic, VMOD extensions, and hit-ratio/memory tuning in front of origin servers.",
-      "latest_stable": null,
+      "latest_stable": "9.1.0",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -60146,7 +60146,7 @@
         "runtime"
       ],
       "summary": "Reactive JVM toolkit and HTTP server framework providing event-loop based networking, HTTP clients/servers, and clustered event-bus messaging.",
-      "latest_stable": null,
+      "latest_stable": "5.2.4",
       "license_spdx": "Apache-2.0 OR EPL-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -61329,7 +61329,7 @@
         "managed-saas"
       ],
       "summary": "WAVE (WebAIM) is a web accessibility evaluation tool offered as an online service and browser extensions that visualises WCAG errors, alerts, and structural cues on live pages.",
-      "latest_stable": null,
+      "latest_stable": "3.3.4.0",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -61948,7 +61948,7 @@
         "systems-programming"
       ],
       "summary": "Microsoft debugger for Windows kernel and user-mode debugging, crash dump analysis, and trace sessions, analysing failures from live targets and dumps.",
-      "latest_stable": null,
+      "latest_stable": "1.2612.1001",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -61989,7 +61989,7 @@
         "free-tier"
       ],
       "summary": "Cognition's AI IDE originally Windsurf, now rebranded Devin Desktop: a VS Code-compatible desktop editor with local/cloud agent sessions and an agent command center.",
-      "latest_stable": null,
+      "latest_stable": "3.12.17",
       "license_spdx": "Proprietary",
       "software_status": "active",
       "verification_status": "partially_verified",

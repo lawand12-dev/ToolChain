@@ -32,7 +32,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "rolling"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -63,6 +63,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26). What''s New dated ''Posted on: Nov 20, 2026''; ''AWS will automatically apply updates…'
+    source_url: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); runtimes are pinned per function instead."
   - "Exact per-request and per-GB-second prices by Region and architecture were not pinned; confirm them on the live pricing page."

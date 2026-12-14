@@ -51,7 +51,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: semver
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -103,6 +103,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://developer.atlassian.com/cloud/rovo-mcp/changelog/). Changelog headings are dates/features only: ''9 December 2026'', ''2 November 2026 > Announcement…'
+  source_url: https://developer.atlassian.com/cloud/rovo-mcp/changelog/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - The GitHub repository is Apache-2.0, but the hosted remote service itself is governed by Atlassian Cloud terms; exact service pricing was not pinned here.
 - Exact latest v2 tool inventory changes over time; re-check the official docs when clients cache tool lists.

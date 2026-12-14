@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '50'
   tracked_majors: []
 fit:
   use_when:
@@ -59,6 +59,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gedit site describes gedit as a general-purpose, multi-platform text editor released under free/libre open-source licences, originally part of GNOME.", source_url: "https://gedit-text-editor.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official GNOME GitLab repository hosts gedit source, with syntax highlighting, plugin support, and editing for notes, configuration files, and software development.", source_url: "https://gitlab.gnome.org/World/gedit/gedit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:gedit: versions.latest_stable (source: https://www.phoronix.com/news/Gedit-50-Released).'
+    source_url: https://www.phoronix.com/news/Gedit-50-Released
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "gedit is no longer the GNOME default editor since GNOME 42; confirm your distribution still ships and maintains it before standardising on it."

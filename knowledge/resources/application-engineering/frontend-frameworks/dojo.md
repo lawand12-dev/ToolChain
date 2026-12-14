@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.17.3
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dojo Toolkit is distributed under a BSD license in the dojo/dojo repository on GitHub.", source_url: "https://github.com/dojo/dojo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Dojo Toolkit documentation covers asynchronous module loading, Dijit widgets, dojo.store, and cross-browser utilities.", source_url: "https://dojotoolkit.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:dojo: versions.latest_stable (source: https://download.dojotoolkit.org/).'
+    source_url: https://download.dojotoolkit.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable 1.x patch version was not verified in this revision; check official Dojo releases."
   - "Which Dojo 2-era packages supersede classic Toolkit modules was not pinned in this revision."

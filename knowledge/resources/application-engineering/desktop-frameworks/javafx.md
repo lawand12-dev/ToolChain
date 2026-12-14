@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 25.0.5.1
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:javafx: versions.latest_stable (source: https://gluonhq.com/products/javafx/openjfx-25-release-notes/).'
+    source_url: https://gluonhq.com/products/javafx/openjfx-25-release-notes/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable JavaFX/OpenJFX version was not verified in this revision; check the official OpenJFX releases."
   - "SPDX is intentionally null: GPL-2.0-only with the Classpath exception was not encoded as an spdx string in this revision; confirm exception terms in the OpenJFX licence files."

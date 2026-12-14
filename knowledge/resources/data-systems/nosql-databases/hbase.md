@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 2.6.7
   lts: null
   tracked_majors: []
 fit:
@@ -66,6 +66,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache HBase GitHub repository publishes HBase under the Apache License 2.0.", source_url: https://github.com/apache/hbase, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Apache HBase documentation covers architecture, schema design, shell commands, and administration.", source_url: https://hbase.apache.org/book.html, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:hbase: versions.latest_stable (source: https://github.com/apache/hbase/releases?after=rel%2F1.2.2).'
+    source_url: https://github.com/apache/hbase/releases?after=rel%2F1.2.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact HBase release support windows and Hadoop distribution compatibility were not verified in this record."

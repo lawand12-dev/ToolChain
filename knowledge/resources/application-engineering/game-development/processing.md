@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 4.5.8
   lts: null
   tracked_majors: []
 fit:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Processing core is distributed under the GNU General Public License v2.0 only in the processing/processing repository on GitHub.", source_url: "https://github.com/processing/processing/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Processing reference documents the language, graphics, interaction, data, and sketch lifecycle used in the IDE.", source_url: "https://processing.org/reference/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:processing: versions.latest_stable (source: https://github.com/processing/processing4/releases).'
+    source_url: https://github.com/processing/processing4/releases
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Processing releases."
   - "Processing library ecosystem maintenance per library was not pinned here."

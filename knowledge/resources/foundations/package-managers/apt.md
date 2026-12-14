@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: Core of Debian/Ubuntu system provisioning; front-ends like `apt` wrap apt-get/dpkg.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: null, lts: null, tracked_majors: []}
+versions: {scheme: major_minor, latest_stable: "3.2", lts: null, tracked_majors: []}
 fit:
   use_when:
     - statement: You provision Debian/Ubuntu hosts and containers, installing system .deb packages from signed repositories.
@@ -44,6 +44,12 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: The apt-team/apt sources on Salsa are distributed under the GNU General Public License version 2 or later (COPYING)., source_url: 'https://salsa.debian.org/apt-team/apt/-/blob/main/COPYING', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Debian manpages document apt-get as the APT tool front-end for installing and upgrading packages from Debian repositories., source_url: 'https://manpages.debian.org/stable/apt/apt-get.8.en.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:apt: versions.latest_stable (source: https://9to5linux.com/debians-apt-3-2-released-with-history-undo-redo-and-rollback-support).'
+    source_url: https://9to5linux.com/debians-apt-3-2-released-with-history-undo-redo-and-rollback-support
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - The exact latest stable APT 2.x minor was not recorded; check salsa.debian.org/apt-team/apt releases before pinning.
 spec:

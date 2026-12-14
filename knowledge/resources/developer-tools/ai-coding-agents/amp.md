@@ -66,7 +66,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: rolling
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -128,6 +128,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: rolling
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.gradually.ai/en/changelogs/ampcode/). Amp changelog tracks 179 dated/feature releases (''Latest Version: 2026-12-03'', entries like ''Use Your Cla…'
+  source_url: https://www.gradually.ai/en/changelogs/ampcode/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Gigawatt tier monthly price was not stated in fetched pricing text (FAQ states Gigawatt includes $200/month credits); no Gigawatt price is recorded here.
 - Historical Sourcegraph ownership/rebrand details were not confirmed on fetched official pages; About presents Amp as an independent lab, recorded here without a Sourcegraph-ownership claim.

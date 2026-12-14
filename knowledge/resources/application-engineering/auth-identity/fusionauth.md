@@ -44,7 +44,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.69.4
   lts: null
   tracked_majors: []
 fit:
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:fusionauth: versions.latest_stable (source: https://fusionauth.io/docs/release-notes).'
+    source_url: https://fusionauth.io/docs/release-notes
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact/latest version and edition feature matrix were not pinned in this revision; check official FusionAuth releases/docs."
   - "FusionAuth pricing, user limits, and community-versus-paid edition boundaries were not verified in this revision."

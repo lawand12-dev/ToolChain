@@ -39,7 +39,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: "2026-07-14"
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dokuwiki/dokuwiki repository publishes DokuWiki as GPL-licenced PHP wiki software storing pages as plain-text files.", source_url: "https://github.com/dokuwiki/dokuwiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official DokuWiki site documents a self-hosted wiki with namespaces, access control, and no database requirement.", source_url: "https://www.dokuwiki.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:dokuwiki: versions.latest_stable (source: https://update.dokuwiki.org/check/).'
+    source_url: https://update.dokuwiki.org/check/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dokuwiki.org before citing one."

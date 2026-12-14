@@ -50,7 +50,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   tracked_majors: []
 fit:
@@ -84,6 +84,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://gitbook.com/docs/changelog). GitBook product changelog entries are dated features: ''September 2, 2026 — New! Full site support with Git Sync'', impr…'
+    source_url: https://gitbook.com/docs/changelog
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary SaaS platform; no public repository is linked here for the current hosted product."

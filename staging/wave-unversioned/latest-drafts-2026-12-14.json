@@ -1,0 +1,690 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-unversioned proposals",
+  "drafts": [
+    {
+      "record_id": "mcp:docs7",
+      "observed_at": "2026-12-14",
+      "source_url": "https://newreleases.io/project/github/arabold/docs-mcp-server/release/v3.6.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.6.1",
+          "evidence_note": "'arabold/docs-mcp-server v3.6.1 > 3.6.1 (2026-12-09)'; also 'Latest version: v3.6.1, last published: December 9, 2026'."
+        }
+      }
+    },
+    {
+      "record_id": "resource:create-astro",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/create-astro",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.0.6",
+          "evidence_note": "npm: 'Latest version: 5.0.6, last published: 13 days ago.'"
+        }
+      }
+    },
+    {
+      "record_id": "resource:create-expo-app",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/create-expo-app",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.0.0",
+          "evidence_note": "npm: 'Latest version: 4.0.0, last published: a month ago.'"
+        }
+      }
+    },
+    {
+      "record_id": "resource:create-nuxt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/create-nuxt",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.25.1",
+          "evidence_note": "npm: 'Latest version: 3.25.1, last published: 2 months ago.'"
+        }
+      }
+    },
+    {
+      "record_id": "resource:create-vite",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/create-vite?activeTab=versions",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "9.4.1",
+          "evidence_note": "npm Versions tab: '9.4.1 • Public • Published 4 hours ago'; Current Tags table '| 9.4.1 | 0 | latest |'."
+        }
+      }
+    },
+    {
+      "record_id": "resource:terminal-bench",
+      "observed_at": "2026-12-14",
+      "source_url": "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.0.0",
+          "evidence_note": "Harbor dataset page: 'Tasks: 66 · Version: 4.0.0 · Terminal-Bench is a benchmark...'; official news: 'Terminal-Bench 4.0 ... We've pushed a version update to the Terminal-Bench dataset and leaderboard.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ada",
+      "observed_at": "2026-12-14",
+      "source_url": "https://webstore.iec.ch/en/publication/85296",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2023",
+          "evidence_note": "IEC store: 'ISO/IEC 8652:2023' 'Edition 4.0'; 'The latest edition is ISO/IEC 8652:2023, published May 2023.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:apt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://9to5linux.com/debians-apt-3-2-released-with-history-undo-redo-and-rollback-support",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.2",
+          "evidence_note": "'Debian’s APT 3.2 Released with History, Undo, Redo, and Rollback Support'; 'The biggest new feature in the APT 3.2 release...'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:arduino",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/arduino/arduino-ide/releases",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.3.6",
+          "evidence_note": "GitHub releases list top entry '2.3.6 > Important notice regarding automatic update' followed by '2.3.5' and '2.3.3'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:cargo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.100.0",
+          "evidence_note": "Rust blog 'Announcing Rust 1.100.0' includes Cargo in this stable release: 'What's in 1.100.0 stable > Reporting unused dependencies in Cargo'. Cargo ships/versioned with rustc toolchain."
+        }
+      }
+    },
+    {
+      "record_id": "tech:cargo-test",
+      "observed_at": "2026-12-14",
+      "source_url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.100.0",
+          "evidence_note": "cargo test ships with Cargo/rustc; stable toolchain announced as 'Announcing Rust 1.100.0' (2026-11-12), 'released version 1.100.0... now available in stable Rust'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:clippy",
+      "observed_at": "2026-12-14",
+      "source_url": "https://releasealert.dev/github/rust-lang/rust-clippy",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.100.0",
+          "evidence_note": "Release list top entry: 'rust-1.100.0 Stable | Sep 17, 2026 | Stable', followed by rust-1.99.0, rust-1.98.0."
+        }
+      }
+    },
+    {
+      "record_id": "tech:datagrip",
+      "observed_at": "2026-12-14",
+      "source_url": "https://blog.jetbrains.com/datagrip/2026/11/05/datagrip-2026-3-agentic-development-with-jetbrains-air-cross-database-queries-duckdb-support-and-major-ux-improvements/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2026.3",
+          "evidence_note": "JetBrains blog: 'DataGrip 2026.3, the third major update of the year, is here!'; dated 2026/11/05, following 2026.2 (2026-07-16)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dbvisualizer",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.dbvis.com/download/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "26.3.1",
+          "evidence_note": "Official download page: 'Latest version 26.3.1' and version list top '26.3.1 - 2026-12-01' followed by 26.2.5."
+        }
+      }
+    },
+    {
+      "record_id": "tech:doit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pydoit.org/changes.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.37.0",
+          "evidence_note": "Changes page top entry: '0.37.0 (2026-02-09)'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dojo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://download.dojotoolkit.org/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.17.3",
+          "evidence_note": "Official downloads: 'Download latest stable release: 1.17.3'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dokuwiki",
+      "observed_at": "2026-12-14",
+      "source_url": "https://update.dokuwiki.org/check/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2026-07-14",
+          "evidence_note": "Official update check: 'New release available: 2026-07-14 \"Mort\"' (following hotfix 2025-05-14b), so 2026-07-14 is newest DokuWiki release."
+        }
+      }
+    },
+    {
+      "record_id": "tech:dpkg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://tracker.debian.org/pkg/dpkg/news/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.23.12",
+          "evidence_note": "Debian tracker top entries: '[2026-11-27] dpkg 1.23.12 MIGRATED to testing', '[2026-11-13] Accepted dpkg 1.23.12 into unstable', after 1.23.11."
+        }
+      }
+    },
+    {
+      "record_id": "tech:editorconfig",
+      "observed_at": "2026-12-14",
+      "source_url": "https://spec.editorconfig.org/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.17.2",
+          "evidence_note": "Specification page: 'This is version 0.17.2 of this specification.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:espnet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://releasealert.dev/github/espnet/espnet",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "202611",
+          "evidence_note": "'Latest version: v.202611, last published: October 23, 2026' (ESPnet uses YYYYMM date versions; prior GitHub release 'ESPnet 2026/04 - Patch 1')."
+        }
+      }
+    },
+    {
+      "record_id": "tech:flame",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pub.dev/packages/flame",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.38.2",
+          "evidence_note": "pub.dev: 'flame 1.38.2 ... Latest: 1.38.2 / Prerelease: 2.0.0-dev.1'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:foreman",
+      "observed_at": "2026-12-14",
+      "source_url": "https://theforeman.org/manuals/3.3/index.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.0",
+          "evidence_note": "Official manual banner: 'This manual is for Foreman 3.3, but the latest version is 5.0.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:fusionauth",
+      "observed_at": "2026-12-14",
+      "source_url": "https://fusionauth.io/docs/release-notes",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.69.4",
+          "evidence_note": "Release notes top entry: 'Version 1.69.4 — FusionAuth 1.69.4 fixes security issues', followed by 1.67.1/1.67.0."
+        }
+      }
+    },
+    {
+      "record_id": "tech:gedit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.phoronix.com/news/Gedit-50-Released",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "50",
+          "evidence_note": "'Following the release of GNOME 50, Gedit 50 was released on Friday as the newest version of this graphical text editor' (after official gedit 49.0, 2026-01-16)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:geode",
+      "observed_at": "2026-12-14",
+      "source_url": "https://release-catalog.apache.org/geode/index.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.0.4",
+          "evidence_note": "Apache Release Catalog active releases: 'Version 2 Active — 2.0.4 Released 10 Nov 2026' and 'Version 1 Active — 1.15.6 Released 13 Nov 2026'; 2.0.4 is the highest active line."
+        }
+      }
+    },
+    {
+      "record_id": "tech:graylog",
+      "observed_at": "2026-12-14",
+      "source_url": "https://patchletter.com/en/software/graylog",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.2.3",
+          "evidence_note": "'The latest version of Graylog is 7.2.3 (as of 03/12/2026)'; history table '7.2.3 STABLE 03/12/2026' then 7.2.2, 7.2.1."
+        }
+      }
+    },
+    {
+      "record_id": "tech:guix",
+      "observed_at": "2026-12-14",
+      "source_url": "https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.5.0",
+          "evidence_note": "Official blog: 'GNU Guix 1.5.0 released' (2026), 'latest major release ... three years since the GNU Guix 1.4 release'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:haxeflixel",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/HaxeFlixel/flixel/blob/dev/CHANGELOG.md",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "6.0.0",
+          "evidence_note": "Changelog top entry: '6.0.0 (January 31, 2025)' followed by '5.6.0 (February 2, 2024)'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:hbase",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apache/hbase/releases?after=rel%2F1.2.2",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.6.7",
+          "evidence_note": "GitHub releases top: 'Apache HBase 2.6.7 is now available for download' — 'HBase 2.6.7 is the latest patch release in the HBase 2.6.x line'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:hyperdx",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.45.0",
+          "evidence_note": "Changelog top entries: 'v2.45.0 — 2026-11-13' followed by 'v2.44.0 — 2026-11-11'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ignite",
+      "observed_at": "2026-12-14",
+      "source_url": "https://ignite.apache.org/download.cgi",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.1.0",
+          "evidence_note": "Download table: '3.1.0 (latest) | guide javadoc | release notes | 2025-10-29' above 3.0.0."
+        }
+      }
+    },
+    {
+      "record_id": "tech:janus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://janus.conf.meetecho.com/docs/CHANGELOG.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.3.3",
+          "evidence_note": "Changelog top: '[v1.3.3] - 2025-10-21' for multistream master (legacy line 0.15.3 tagged separately)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:javafx",
+      "observed_at": "2026-12-14",
+      "source_url": "https://gluonhq.com/products/javafx/openjfx-25-release-notes/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "25.0.5.1",
+          "evidence_note": "Released versions table top: '25.0.5.1 | November 16, 2026', then 25.0.5 (Oct 20, 2026); 25.0.6 is planned Jan 2027."
+        }
+      }
+    },
+    {
+      "record_id": "tech:ltrace",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.ltrace.org/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.7.3",
+          "evidence_note": "Upstream site: 'Latest stable version is 0.7.3.' (Debian 0.7.91~git20230705 is a distro git snapshot, not an upstream stable release.)"
+        }
+      }
+    },
+    {
+      "record_id": "tech:luajit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://releasealert.dev/github/LuaJIT/LuaJIT",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.1.ROLLING",
+          "evidence_note": "'Latest version: v2.1.ROLLING, last published: August 21, 2023'; 'LuaJIT uses rolling releases... recommends using the tip of the v2.1 branch' — v2.1.ROLLING is the stable release identifier."
+        }
+      }
+    },
+    {
+      "record_id": "tech:nuget",
+      "observed_at": "2026-12-14",
+      "source_url": "https://learn.microsoft.com/en-us/nuget/release-notes/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.6",
+          "evidence_note": "Release-notes index lists in order 'NuGet 7.6', 'NuGet 7.3', 'NuGet 7.0', 'NuGet 6.14' — 7.6 is newest."
+        }
+      }
+    },
+    {
+      "record_id": "tech:opengauss",
+      "observed_at": "2026-12-14",
+      "source_url": "https://opengauss.org/en/download/?version=all",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.0.0",
+          "evidence_note": "Download page current package listing: 'openGauss 7.0.0 (LTS)' with JDBC_7.0.0 etc."
+        }
+      }
+    },
+    {
+      "record_id": "tech:perf",
+      "observed_at": "2026-12-14",
+      "source_url": "https://archlinux.org/packages/extra/x86_64/perf/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.3.8",
+          "evidence_note": "Arch Linux package page: 'perf 7.3.8-1', Build Date 2026-12-06 (perf versions track kernel releases; 7.3.8 is current package upstream version)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:photino",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/tryphotino/photino.NET/releases",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.0.16",
+          "evidence_note": "GitHub releases top: 'v4.0.16 — v4.0.16 Latest', followed by v3.1.18."
+        }
+      }
+    },
+    {
+      "record_id": "tech:processing",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/processing/processing4/releases",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "4.5.8",
+          "evidence_note": "GitHub releases top: 'Processing 4.5.8 — Processing 4.5.8 Latest'; download page: 'Download Processing 4.5.8 for Linux'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:rpgmaker",
+      "observed_at": "2026-12-14",
+      "source_url": "https://store.steampowered.com/news/app/1096900/view/512956388211687435",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.9.1",
+          "evidence_note": "Steam news: 'RPG Maker MZ has been updated to version 1.9.1' (newer than v1.9.0 update)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:screen",
+      "observed_at": "2026-12-14",
+      "source_url": "https://fossies.org/linux/screen/ChangeLog",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.0.3",
+          "evidence_note": "ChangeLog top: 'Version 5.0.3 (25/11/26)' followed by 'Version 5.0.2 (12/07/26)'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:segment-anything",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.1",
+          "evidence_note": "Release notes latest suite: '09/30/2024 -- SAM 2.1 Developer Suite (new checkpoints, training code, web demo) is released' — 'improved model checkpoints (denoted as SAM 2.1) are released'; later update 12/11/2024 is code-only compilation."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spidermonkey",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.firefox.com/en-US/firefox/161.0/releasenotes/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "161.0",
+          "evidence_note": "SpiderMonkey ships as Firefox's engine: '161.0 Firefox Release — November 24, 2026 — Version 161.0, first offered to Release channel users on November 24, 2026'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:teradata",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/Teradata-VantageTM-Analytics-Database-Release-Summary-17.20-What-s-New",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "17.20",
+          "evidence_note": "Release Summary titled 'Teradata Vantage Analytics Database 17.20 — Learn about the exciting new features introduced in the latest releases of Teradata Vantage.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trae",
+      "observed_at": "2026-12-14",
+      "source_url": "https://docs.trae.cn/ide/changelog",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.4.21",
+          "evidence_note": "Changelog top dated entry: '2026年11月17日（功能发布）TRAE v3.4.21 版本正式发布' followed by v3.4.19–3.4.20 (Nov 12) and earlier 3.4.x entries."
+        }
+      }
+    },
+    {
+      "record_id": "tech:unreal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.unrealengine.com/news/unreal-engine-5-7-is-now-available",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.7",
+          "evidence_note": "Epic news: 'Unreal Engine 5.7 is now available'; forums 'Unreal Engine 5.7 Released' following 5.6 improvements."
+        }
+      }
+    },
+    {
+      "record_id": "tech:wave",
+      "observed_at": "2026-12-14",
+      "source_url": "https://chromewebstore.google.com/detail/wave-evaluation-tool/jbbplnpkjmmeebjpijfedlgcdilocofh",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.3.4.0",
+          "evidence_note": "Chrome Web Store changelog top: 'Version 3.3.4.0 (November 2026) - Bug fixes and performance enhancements', then 3.3.1.0 (May 2026)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:windbg",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/winproxr/WinDbg/releases",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.2612.1001",
+          "evidence_note": "'WinDbg Preview 1.2612.1001 Latest' — '1.2612.1001 is the December 2026 build; the version number follows the monthly engine builds.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:windsurf",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.gradually.ai/en/changelogs/windsurf/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.12.17",
+          "evidence_note": "Windsurf (now Devin Desktop) changelog top release: 'Devin Desktop 3.12.17' with feature entries, above v3.11.238 and 3.8.20 (August 21, 2026)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:squid",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/squid-cache/squid",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.8",
+          "evidence_note": "GitHub repo releases sidebar: 'v7.8 Latest — Oct 30, 2026'; aggregator: 'latest releases: SQUID_7_8, SQUID_7_7, SQUID_7_6...'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:steadybit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://changelog.steadybit.com/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.8.10",
+          "evidence_note": "Steadybit Changelog top entry: 'Platform 2.8.10 > New — List and remove users through the API', followed by Platform 2.8.2."
+        }
+      }
+    },
+    {
+      "record_id": "tech:arangodb",
+      "observed_at": "2026-12-14",
+      "source_url": "https://arango.ai/downloads/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "3.12.5",
+          "evidence_note": "Official download page: 'Starting with version 3.12.5, the Community Edition includes all Enterprise features...' and 'ArangoDB version 3.11 and 3.10 are End of Life as of May 30, 2025' — 3.12.5 is the current 3.12 patch (after 3.12.4 release notice)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:go-modules",
+      "observed_at": "2026-12-14",
+      "source_url": "https://go.dev/doc/devel/release",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.27.0",
+          "evidence_note": "Go Release History newest major heading: 'go1.27.0 (released 2026-08-19) — Go 1.27.0 is a major release of Go', above go1.26.0 (2026-02-10)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:varnish",
+      "observed_at": "2026-12-14",
+      "source_url": "https://varnish-cache.org/releases/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "9.1.0",
+          "evidence_note": "Supported releases table top row: '9.1.0 (LTS) | 2026-09-23 | 2028-04-30', then 9.0.4 (2026-09-16)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:vertx",
+      "observed_at": "2026-12-14",
+      "source_url": "https://vertx.io/blog/category/releases/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "5.2.4",
+          "evidence_note": "Docs version list headed by current '5.2.4' (then 5.1.10, 5.0.12, 4.5.37); latest blog release post 'Eclipse Vert.x 5.2.3 released! ... 3 November 2026' precedes it."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kotlin-multiplatform",
+      "observed_at": "2026-12-14",
+      "source_url": "https://kotlinlang.org/docs/releases.html",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2.5.0",
+          "evidence_note": "Kotlin release process page: 'Latest Kotlin version: 2.5.0'."
+        }
+      }
+    }
+  ]
+}

@@ -29,7 +29,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -62,6 +62,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.prismacloud.io/release-notes). Prisma Cloud release information is organized by feature/year (''Features Introduced in 2026'', ''Limited GA Featu…'
+    source_url: https://docs.prismacloud.io/release-notes
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current pricing, included account/workload counts, and plan-gated features were not pinned here; confirm with Palo Alto Networks."
   - "Supported cloud/Kubernetes scope, connector permissions, and API/auth details per plan were not pinned here; verify before rollout."

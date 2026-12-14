@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '5.0'
   lts: null
   tracked_majors: []
 fit:
@@ -109,6 +109,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:foreman: versions.latest_stable (source: https://theforeman.org/manuals/3.3/index.html).'
+    source_url: https://theforeman.org/manuals/3.3/index.html
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest stable Foreman release stream is not pinned here; check official Foreman releases/manuals and pin server, Smart Proxy, and plugin versions together."
   - "Exact licence terms are not pinned in this record; verify the licence in the theforeman/foreman repository before redistribution or compliance sign-off."

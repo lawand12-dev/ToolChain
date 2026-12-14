@@ -36,7 +36,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 5.0.3
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "GNU publishes Screen as GNU software under GPLv3-or-later terms on the project page at gnu.org/software/screen.", source_url: "https://www.gnu.org/software/screen/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU Screen manual documents detach/reattach, windows, copy mode, and the ~/.screenrc configuration file.", source_url: "https://www.gnu.org/software/screen/manual/screen.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:screen: versions.latest_stable (source: https://fossies.org/linux/screen/ChangeLog).'
+    source_url: https://fossies.org/linux/screen/ChangeLog
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check gnu.org/software/screen before citing one."
   - "Detached-session persistence is per-host: sessions do not migrate between machines, unlike SSH-plus-multiplexer workflows planned per host."

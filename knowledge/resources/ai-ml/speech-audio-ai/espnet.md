@@ -45,7 +45,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: '202611'
   lts: null
   tracked_majors:
     - major: '0'
@@ -382,6 +382,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-029
+    claim: 'Staging draft evidence: registry draft applied to tech:espnet: versions.latest_stable (source: https://releasealert.dev/github/espnet/espnet).'
+    source_url: https://releasealert.dev/github/espnet/espnet
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Recipe, pretrained-model, and streaming-serving coverage varies by task/language; pin espnet with the exact recipe."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

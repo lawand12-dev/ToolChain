@@ -36,7 +36,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: 7.3.8
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official perf wiki describes perf as the Linux kernel performance tool; perf ships in the GPL-2.0-only kernel tools tree.", source_url: "https://perf.wiki.kernel.org/index.php/Main_Page", source_tier: "tier1_official_primary", version_scope: "kernel tools", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Linux kernel documentation describes perf record/report/annotate workflows and event selection.", source_url: "https://www.kernel.org/doc/html/latest/admin-guide/perf/index.html", source_tier: "tier1_official_primary", version_scope: "current kernel docs", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:perf: versions.latest_stable (source: https://archlinux.org/packages/extra/x86_64/perf/).'
+    source_url: https://archlinux.org/packages/extra/x86_64/perf/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact perf version numbers track kernel releases and distro linux-tools packages; no single latest_stable was pinned on 2026-12-11."
   - "Container and cloud environments often restrict perf_event_paranoid, changing which events are collectable."

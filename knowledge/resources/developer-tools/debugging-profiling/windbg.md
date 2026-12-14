@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.2612.1001
   tracked_majors: []
 fit:
   use_when:
@@ -62,6 +62,12 @@ evidence:
   - id: ev-003
     claim: 'Staging draft evidence: registry draft applied to tech:windbg: license.spdx (source: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/).'
     source_url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:windbg: versions.latest_stable (source: https://github.com/winproxr/WinDbg/releases).'
+    source_url: https://github.com/winproxr/WinDbg/releases
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
