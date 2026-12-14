@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-05-06"},{"major":"2","status":"eol","released_at":"2017-01-09"},{"major":"3","status":"eol","released_at":"2021-04-21"},{"major":"4","status":"eol","released_at":"2021-11-22"},{"major":"5","status":"unknown","released_at":"2022-11-17"},{"major":"6","status":"current","released_at":"2026-11-30"}]}
+versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-05-06"},{"major":"2","status":"eol","released_at":"2017-01-09","snapshot_path":"knowledge/versions/tech-react-chartjs-2/2.md","migration_url":"https://registry.npmjs.org/react-chartjs-2"},{"major":"3","status":"eol","released_at":"2021-04-21","snapshot_path":"knowledge/versions/tech-react-chartjs-2/3.md","migration_url":"https://registry.npmjs.org/react-chartjs-2"},{"major":"4","status":"eol","released_at":"2021-11-22","snapshot_path":"knowledge/versions/tech-react-chartjs-2/4.md","migration_url":"https://registry.npmjs.org/react-chartjs-2"},{"major":"5","status":"unknown","released_at":"2022-11-17"},{"major":"6","status":"current","released_at":"2026-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: ReactChartjs2 wrapper components for Chart.js in React."

@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-03-31'
+      snapshot_path: "knowledge/versions/tech-schemathesis/1.md"
+      migration_url: "https://pypi.org/pypi/schemathesis/json"
     - major: '2'
       status: eol
       released_at: '2020-07-01'
+      snapshot_path: "knowledge/versions/tech-schemathesis/2.md"
+      migration_url: "https://pypi.org/pypi/schemathesis/json"
     - major: '3'
       status: unknown
       released_at: '2021-01-14'

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"1","status":"eol","released_at":"2008-08-06"},{"major":"2","status":"unknown","released_at":"2012-03-28"},{"major":"3","status":"unknown","released_at":"2026-10-21"},{"major":"4","status":"current","released_at":"2026-11-01"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"1","status":"eol","released_at":"2008-08-06","snapshot_path":"knowledge/versions/tech-python-dateutil/1.md","migration_url":"https://pypi.org/pypi/python-dateutil/json"},{"major":"2","status":"unknown","released_at":"2012-03-28"},{"major":"3","status":"unknown","released_at":"2026-10-21"},{"major":"4","status":"current","released_at":"2026-11-01"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Extensions to the standard datetime module including parsing and relativedelta."

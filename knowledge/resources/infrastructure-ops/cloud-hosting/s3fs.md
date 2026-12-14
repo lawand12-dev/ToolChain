@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2026.9.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-22"},{"major":"2021","status":"eol","released_at":"2021-04-20"},{"major":"2022","status":"eol","released_at":"2022-01-11"},{"major":"2023","status":"eol","released_at":"2023-01-20"},{"major":"2024","status":"unknown","released_at":"2024-02-05"},{"major":"2025","status":"unknown","released_at":"2025-02-01"},{"major":"2026","status":"current","released_at":"2026-01-09"}]}
+versions: {"scheme":"semver","latest_stable":"2026.9.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-22"},{"major":"2021","status":"eol","released_at":"2021-04-20","snapshot_path":"knowledge/versions/tech-s3fs/2021.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2022","status":"eol","released_at":"2022-01-11","snapshot_path":"knowledge/versions/tech-s3fs/2022.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2023","status":"eol","released_at":"2023-01-20","snapshot_path":"knowledge/versions/tech-s3fs/2023.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2024","status":"unknown","released_at":"2024-02-05"},{"major":"2025","status":"unknown","released_at":"2025-02-01"},{"major":"2026","status":"current","released_at":"2026-01-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Convenient Filesystem interface over S3."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 19.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"19.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-04-22"},{"major":"1","status":"eol","released_at":"2016-06-02"},{"major":"16","status":"eol","released_at":"2018-10-11"},{"major":"18","status":"unknown","released_at":"2022-05-05"},{"major":"19","status":"current","released_at":"2024-12-06"}]}
+versions: {"scheme":"semver","latest_stable":"19.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-04-22"},{"major":"1","status":"eol","released_at":"2016-06-02","snapshot_path":"knowledge/versions/tech-react-konva/1.md","migration_url":"https://registry.npmjs.org/react-konva"},{"major":"16","status":"eol","released_at":"2018-10-11","snapshot_path":"knowledge/versions/tech-react-konva/16.md","migration_url":"https://registry.npmjs.org/react-konva"},{"major":"18","status":"unknown","released_at":"2022-05-05"},{"major":"19","status":"current","released_at":"2024-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React bindings for Konva canvas library."

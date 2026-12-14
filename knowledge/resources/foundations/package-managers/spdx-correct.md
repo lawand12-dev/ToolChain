@@ -9,11 +9,11 @@ summary: spdx-correct corrects invalid SPDX license expressions, turning 'mit' i
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
-external_ids: {npm_package: "spdx-correct", github_repo: "jslicense/spdx-correct"}
+external_ids: {"npm_package":"spdx-correct","github_repo":"jslicense/spdx-correct.js"}
 links:
   official_site: null
   documentation: null
-  repository: "https://github.com/jslicense/spdx-correct"
+  repository: "https://github.com/jslicense/spdx-correct.js"
   changelog: null
   pricing: null
   security_advisories: null
@@ -78,6 +78,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/spdx-correct). Registry channel=registry (npm package page for spdx-correct; spec.package_name matches): usage examples "correct(''mit''), ''MIT''", "correct(''Apa…'
     source_url: https://www.npmjs.com/package/spdx-correct
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://registry.npmjs.org/spdx-correct). (c) npm registry GET https://registry.npmjs.org/spdx-correct: dist-tags.latest=''4.0.0'' versions[''4.0.0''].repository.ur…'
+    source_url: https://registry.npmjs.org/spdx-correct
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -52,18 +52,28 @@ versions:
     - major: '2'
       status: eol
       released_at: '2014-08-18'
+      snapshot_path: "knowledge/versions/tech-questdb/2.md"
+      migration_url: "https://api.github.com/repos/questdb/questdb/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2018-10-07'
+      snapshot_path: "knowledge/versions/tech-questdb/3.md"
+      migration_url: "https://api.github.com/repos/questdb/questdb/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2019-11-19'
+      snapshot_path: "knowledge/versions/tech-questdb/4.md"
+      migration_url: "https://api.github.com/repos/questdb/questdb/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2020-06-17'
+      snapshot_path: "knowledge/versions/tech-questdb/5.md"
+      migration_url: "https://api.github.com/repos/questdb/questdb/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2021-05-10'
+      snapshot_path: "knowledge/versions/tech-questdb/6.md"
+      migration_url: "https://api.github.com/repos/questdb/questdb/releases?per_page=100&page=1"
     - major: '7'
       status: unknown
       released_at: '2023-02-03'

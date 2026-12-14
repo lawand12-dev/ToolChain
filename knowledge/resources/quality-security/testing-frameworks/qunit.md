@@ -52,6 +52,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-03-10'
+      snapshot_path: "knowledge/versions/tech-qunit/1.md"
+      migration_url: "https://registry.npmjs.org/qunit"
     - major: '2'
       status: unknown
       released_at: '2017-11-06'

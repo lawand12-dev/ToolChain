@@ -9,11 +9,11 @@ summary: virtualenv is a tool to create isolated Python environments; since Pyth
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
-external_ids: {pypi_package: "virtualenv", github_repo: "sponsors/gaborbernat"}
+external_ids: {"pypi_package":"virtualenv","github_repo":"pypa/virtualenv"}
 links:
   official_site: "https://virtualenv.pypa.io"
   documentation: null
-  repository: "https://github.com/sponsors/gaborbernat"
+  repository: "https://github.com/pypa/virtualenv"
   changelog: null
   pricing: null
   security_advisories: null
@@ -110,6 +110,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://virtualenv.pypa.io/en/latest/). Official site: ''`virtualenv` is a tool to create isolated Python environments. Since Python 3.3, a subset of it has been integrated into the standar…'
     source_url: https://virtualenv.pypa.io/en/latest/
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-012
+    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://pypi.org/pypi/virtualenv/json). (c) PyPI GET https://pypi.org/pypi/virtualenv/json: info.project_urls[''Homepage'']=''https://github.com/pypa/virtualenv'' i…'
+    source_url: https://pypi.org/pypi/virtualenv/json
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

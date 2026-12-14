@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-06-05'
+      snapshot_path: "knowledge/versions/tech-purecss/1.md"
+      migration_url: "https://registry.npmjs.org/purecss"
     - major: '2'
       status: unknown
       released_at: '2020-05-05'

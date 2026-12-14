@@ -49,15 +49,23 @@ versions:
     - major: '4'
       status: eol
       released_at: '2015-10-21'
+      snapshot_path: "knowledge/versions/tech-rocksdb/4.md"
+      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2017-01-06'
+      snapshot_path: "knowledge/versions/tech-rocksdb/5.md"
+      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
     - major: '6'
       status: eol
       released_at: '2019-04-16'
+      snapshot_path: "knowledge/versions/tech-rocksdb/6.md"
+      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2022-03-12'
+      snapshot_path: "knowledge/versions/tech-rocksdb/7.md"
+      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
     - major: '8'
       status: unknown
       released_at: '2023-03-18'

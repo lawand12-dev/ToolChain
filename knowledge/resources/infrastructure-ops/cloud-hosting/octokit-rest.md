@@ -9,11 +9,11 @@ summary: '@octokit/rest is a GitHub REST API client for JavaScript, used in Node
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
-external_ids: {npm_package: "@octokit/rest", github_repo: "octokit/rest"}
+external_ids: {"npm_package":"@octokit/rest","github_repo":"octokit/rest.js"}
 links:
   official_site: null
   documentation: https://github.com/octokit/rest.js#readme
-  repository: "https://github.com/octokit/rest"
+  repository: "https://github.com/octokit/rest.js"
   changelog: null
   pricing: null
   security_advisories: null
@@ -62,6 +62,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@octokit/rest). Registry channel=registry (npm package page for @octokit/rest; spec.package_name matches): ''> GitHub REST API client for JavaScript''; usage ta…'
     source_url: https://www.npmjs.com/package/@octokit/rest
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://registry.npmjs.org/%40octokit%2Frest). (c) npm registry GET https://registry.npmjs.org/%40octokit%2Frest: dist-tags.latest=''22.0.1'' versions[''22.0.1''].r…'
+    source_url: https://registry.npmjs.org/%40octokit%2Frest
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-02-23"},{"major":"3","status":"eol","released_at":"2019-07-01"},{"major":"4","status":"eol","released_at":"2020-08-22"},{"major":"5","status":"eol","released_at":"2021-08-01"},{"major":"6","status":"current","released_at":"2023-08-26"}]}
+versions: {"scheme":"semver","latest_stable":"6.0.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-02-23"},{"major":"3","status":"eol","released_at":"2019-07-01","snapshot_path":"knowledge/versions/tech-rehype-sanitize/3.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"4","status":"eol","released_at":"2020-08-22","snapshot_path":"knowledge/versions/tech-rehype-sanitize/4.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"5","status":"eol","released_at":"2021-08-01","snapshot_path":"knowledge/versions/tech-rehype-sanitize/5.md","migration_url":"https://registry.npmjs.org/rehype-sanitize"},{"major":"6","status":"current","released_at":"2023-08-26"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Rehype plugin sanitizing HTML in processed markdown."

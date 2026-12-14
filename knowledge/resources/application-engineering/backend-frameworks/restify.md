@@ -42,18 +42,28 @@ versions:
     - major: '4'
       status: eol
       released_at: '2015-08-18'
+      snapshot_path: "knowledge/versions/tech-restify/4.md"
+      migration_url: "https://registry.npmjs.org/restify"
     - major: '8'
       status: eol
       released_at: '2020-07-10'
+      snapshot_path: "knowledge/versions/tech-restify/8.md"
+      migration_url: "https://registry.npmjs.org/restify"
     - major: '9'
       status: eol
       released_at: '2022-11-15'
+      snapshot_path: "knowledge/versions/tech-restify/9.md"
+      migration_url: "https://registry.npmjs.org/restify"
     - major: '10'
       status: eol
       released_at: '2022-11-29'
+      snapshot_path: "knowledge/versions/tech-restify/10.md"
+      migration_url: "https://registry.npmjs.org/restify"
     - major: '11'
       status: eol
       released_at: '2023-01-17'
+      snapshot_path: "knowledge/versions/tech-restify/11.md"
+      migration_url: "https://registry.npmjs.org/restify"
     - major: '12'
       status: current
       released_at: '2026-08-25'

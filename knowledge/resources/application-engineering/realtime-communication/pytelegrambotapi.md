@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.38.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.38.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-26"},{"major":"1","status":"eol","released_at":"2015-10-26"},{"major":"2","status":"eol","released_at":"2016-04-18"},{"major":"3","status":"unknown","released_at":"2017-05-25"},{"major":"4","status":"current","released_at":"2021-08-30"}]}
+versions: {"scheme":"semver","latest_stable":"4.38.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-26"},{"major":"1","status":"eol","released_at":"2015-10-26","snapshot_path":"knowledge/versions/tech-pytelegrambotapi/1.md","migration_url":"https://pypi.org/pypi/pyTelegramBotAPI/json"},{"major":"2","status":"eol","released_at":"2016-04-18","snapshot_path":"knowledge/versions/tech-pytelegrambotapi/2.md","migration_url":"https://pypi.org/pypi/pyTelegramBotAPI/json"},{"major":"3","status":"unknown","released_at":"2017-05-25"},{"major":"4","status":"current","released_at":"2021-08-30"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python Telegram bot API."

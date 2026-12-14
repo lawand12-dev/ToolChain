@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0-beta.64 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.0.0-beta.64","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-12"},{"major":"1","status":"eol","released_at":"2016-06-26"},{"major":"2","status":"eol","released_at":"2017-01-23"},{"major":"3","status":"unknown","released_at":"2018-01-10"},{"major":"4","status":"unknown","released_at":"2018-04-20"},{"major":"5","status":"unknown","released_at":"2018-10-22"},{"major":"6","status":"unknown","released_at":"2018-11-30"}]}
+versions: {"scheme":"semver","latest_stable":"7.0.0-beta.64","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-12"},{"major":"1","status":"eol","released_at":"2016-06-26","snapshot_path":"knowledge/versions/tech-react-data-grid/1.md","migration_url":"https://registry.npmjs.org/react-data-grid"},{"major":"2","status":"eol","released_at":"2017-01-23","snapshot_path":"knowledge/versions/tech-react-data-grid/2.md","migration_url":"https://registry.npmjs.org/react-data-grid"},{"major":"3","status":"unknown","released_at":"2018-01-10"},{"major":"4","status":"unknown","released_at":"2018-04-20"},{"major":"5","status":"unknown","released_at":"2018-10-22"},{"major":"6","status":"unknown","released_at":"2018-11-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Excel-like grid component for React applications."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.1.3","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2009-02-04"},{"major":"3","status":"eol","released_at":"2014-02-14"},{"major":"4","status":"unknown","released_at":"2023-05-04"},{"major":"5","status":"current","released_at":"2026-06-18"}]}
+versions: {"scheme":"semver","latest_stable":"5.1.3","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2009-02-04"},{"major":"3","status":"eol","released_at":"2014-02-14","snapshot_path":"knowledge/versions/tech-reportlab/3.md","migration_url":"https://pypi.org/pypi/reportlab/json"},{"major":"4","status":"unknown","released_at":"2023-05-04"},{"major":"5","status":"current","released_at":"2026-06-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: The Reportlab Toolkit."

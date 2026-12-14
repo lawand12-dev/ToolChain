@@ -14,13 +14,13 @@ maintainer:
   type: "community"
   url: "https://github.com/xinferenceio"
 external_ids:
-  github_repo: "xinferenceio/xinference"
+  github_repo: "xorbitsai/inference"
   pypi_package: "xinference"
   purl: "pkg:pypi/xinference"
 links:
   official_site: null
   documentation: null
-  repository: "https://github.com/xinferenceio/xinference"
+  repository: "https://github.com/xorbitsai/inference"
   changelog: "https://github.com/xinferenceio/xinference/releases"
   pricing: null
   security_advisories: null
@@ -344,6 +344,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-030
+    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://pypi.org/pypi/xinference/json). (c) PyPI GET https://pypi.org/pypi/xinference/json: info.project_urls[''Homepage'']=''https://github.com/xorbitsai/inferenc…'
+    source_url: https://pypi.org/pypi/xinference/json
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Supported models/engines and engine pairings vary by release; pin xinference with each engine build and model revision."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

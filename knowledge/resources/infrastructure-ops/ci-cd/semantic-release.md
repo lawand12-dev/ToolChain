@@ -52,24 +52,38 @@ versions:
     - major: '16'
       status: eol
       released_at: '2020-01-09'
+      snapshot_path: "knowledge/versions/tech-semantic-release/16.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '17'
       status: eol
       released_at: '2020-01-27'
+      snapshot_path: "knowledge/versions/tech-semantic-release/17.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '18'
       status: eol
       released_at: '2021-09-17'
+      snapshot_path: "knowledge/versions/tech-semantic-release/18.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '19'
       status: eol
       released_at: '2022-01-18'
+      snapshot_path: "knowledge/versions/tech-semantic-release/19.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2023-01-06'
+      snapshot_path: "knowledge/versions/tech-semantic-release/20.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2023-03-24'
+      snapshot_path: "knowledge/versions/tech-semantic-release/21.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '22'
       status: eol
       released_at: '2023-09-16'
+      snapshot_path: "knowledge/versions/tech-semantic-release/22.md"
+      migration_url: "https://api.github.com/repos/semantic-release/semantic-release/releases?per_page=100&page=1"
     - major: '23'
       status: unknown
       released_at: '2024-01-12'

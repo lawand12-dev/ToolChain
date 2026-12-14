@@ -52,12 +52,18 @@ versions:
     - major: '3'
       status: eol
       released_at: '2015-12-31'
+      snapshot_path: "knowledge/versions/tech-robotframework/3.md"
+      migration_url: "https://pypi.org/pypi/robotframework/json"
     - major: '4'
       status: eol
       released_at: '2021-03-11'
+      snapshot_path: "knowledge/versions/tech-robotframework/4.md"
+      migration_url: "https://pypi.org/pypi/robotframework/json"
     - major: '5'
       status: eol
       released_at: '2022-03-23'
+      snapshot_path: "knowledge/versions/tech-robotframework/5.md"
+      migration_url: "https://pypi.org/pypi/robotframework/json"
     - major: '6'
       status: unknown
       released_at: '2022-10-19'

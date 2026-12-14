@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "RT-Thread continues releases with broad MCU and SoC board support."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-11-03"},{"major":"2","status":"eol","released_at":"2015-02-02"},{"major":"3","status":"eol","released_at":"2017-11-06"},{"major":"4","status":"unknown","released_at":"2019-01-27"},{"major":"5","status":"current","released_at":"2023-03-31"}]}
+versions: {"scheme":"semver","latest_stable":"5.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-11-03"},{"major":"2","status":"eol","released_at":"2015-02-02","snapshot_path":"knowledge/versions/tech-rt-thread/2.md","migration_url":"https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2017-11-06","snapshot_path":"knowledge/versions/tech-rt-thread/3.md","migration_url":"https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1"},{"major":"4","status":"unknown","released_at":"2019-01-27"},{"major":"5","status":"current","released_at":"2023-03-31"}]}
 fit:
   use_when:
     - statement: "You build MCU firmware in C and want a full-featured open RTOS with drivers, packages, and a component framework."

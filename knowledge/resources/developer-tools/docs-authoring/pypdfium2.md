@@ -32,7 +32,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.15.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.15.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-12-03"},{"major":"1","status":"eol","released_at":"2022-03-14"},{"major":"2","status":"eol","released_at":"2022-06-09"},{"major":"3","status":"eol","released_at":"2022-09-24"},{"major":"4","status":"unknown","released_at":"2023-02-28"},{"major":"5","status":"current","released_at":"2025-10-26"}]}
+versions: {"scheme":"semver","latest_stable":"5.15.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-12-03"},{"major":"1","status":"eol","released_at":"2022-03-14","snapshot_path":"knowledge/versions/tech-pypdfium2/1.md","migration_url":"https://pypi.org/pypi/pypdfium2/json"},{"major":"2","status":"eol","released_at":"2022-06-09","snapshot_path":"knowledge/versions/tech-pypdfium2/2.md","migration_url":"https://pypi.org/pypi/pypdfium2/json"},{"major":"3","status":"eol","released_at":"2022-09-24","snapshot_path":"knowledge/versions/tech-pypdfium2/3.md","migration_url":"https://pypi.org/pypi/pypdfium2/json"},{"major":"4","status":"unknown","released_at":"2023-02-28"},{"major":"5","status":"current","released_at":"2025-10-26"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python bindings to PDFium."

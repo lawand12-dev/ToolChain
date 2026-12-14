@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.6.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.6.5","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2016-01-14"},{"major":"3","status":"eol","released_at":"2017-09-23"},{"major":"4","status":"eol","released_at":"2018-02-15"},{"major":"6","status":"current","released_at":"2020-06-24"}]}
+versions: {"scheme":"semver","latest_stable":"6.6.5","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2016-01-14"},{"major":"3","status":"eol","released_at":"2017-09-23","snapshot_path":"knowledge/versions/tech-sequelize-cli/3.md","migration_url":"https://registry.npmjs.org/sequelize-cli"},{"major":"4","status":"eol","released_at":"2018-02-15","snapshot_path":"knowledge/versions/tech-sequelize-cli/4.md","migration_url":"https://registry.npmjs.org/sequelize-cli"},{"major":"6","status":"current","released_at":"2020-06-24"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The Sequelize CLI (Sequelize CLI package)."

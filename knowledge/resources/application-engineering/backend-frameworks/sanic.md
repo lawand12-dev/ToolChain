@@ -42,18 +42,28 @@ versions:
     - major: '18'
       status: eol
       released_at: '2018-12-27'
+      snapshot_path: "knowledge/versions/tech-sanic/18.md"
+      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
     - major: '19'
       status: eol
       released_at: '2019-03-17'
+      snapshot_path: "knowledge/versions/tech-sanic/19.md"
+      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2020-05-14'
+      snapshot_path: "knowledge/versions/tech-sanic/20.md"
+      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2021-03-21'
+      snapshot_path: "knowledge/versions/tech-sanic/21.md"
+      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
     - major: '22'
       status: eol
       released_at: '2022-03-31'
+      snapshot_path: "knowledge/versions/tech-sanic/22.md"
+      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
     - major: '23'
       status: unknown
       released_at: '2023-03-26'

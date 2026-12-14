@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.17.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.17.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-04"},{"major":"1","status":"eol","released_at":"2014-08-04"},{"major":"2","status":"unknown","released_at":"2014-08-25"},{"major":"3","status":"unknown","released_at":"2015-05-22"},{"major":"4","status":"unknown","released_at":"2015-07-02"},{"major":"5","status":"unknown","released_at":"2015-08-27"},{"major":"6","status":"current","released_at":"2015-11-03"}]}
+versions: {"scheme":"semver","latest_stable":"6.17.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-02-04"},{"major":"1","status":"eol","released_at":"2014-08-04","snapshot_path":"knowledge/versions/tech-qs/1.md","migration_url":"https://registry.npmjs.org/qs"},{"major":"2","status":"unknown","released_at":"2014-08-25"},{"major":"3","status":"unknown","released_at":"2015-05-22"},{"major":"4","status":"unknown","released_at":"2015-07-02"},{"major":"5","status":"unknown","released_at":"2015-08-27"},{"major":"6","status":"current","released_at":"2015-11-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Query string parser and stringifier supporting nested objects beyond the Node standard library."

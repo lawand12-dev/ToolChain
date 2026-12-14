@@ -46,14 +46,20 @@ versions:
     - major: '5'
       status: eol
       released_at: '2018-12-04'
+      snapshot_path: "knowledge/versions/tech-ruby-on-rails/5.md"
+      migration_url: "https://endoflife.date/api/v1/products/rails/releases/4.2"
       eol_at: '2022-06-01'
     - major: '6'
       status: eol
       released_at: '2019-11-05'
+      snapshot_path: "knowledge/versions/tech-ruby-on-rails/6.md"
+      migration_url: "https://endoflife.date/api/v1/products/rails/releases/4.2"
       eol_at: '2024-10-01'
     - major: '7'
       status: eol
       released_at: '2021-12-16'
+      snapshot_path: "knowledge/versions/tech-ruby-on-rails/7.md"
+      migration_url: "https://endoflife.date/api/v1/products/rails/releases/4.2"
       eol_at: '2026-08-09'
     - major: '8'
       status: current

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.9.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.9.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-12-06"},{"major":"2","status":"eol","released_at":"2021-04-06"},{"major":"3","status":"unknown","released_at":"2022-08-30"},{"major":"4","status":"current","released_at":"2024-09-23"}]}
+versions: {"scheme":"semver","latest_stable":"4.9.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-12-06"},{"major":"2","status":"eol","released_at":"2021-04-06","snapshot_path":"knowledge/versions/tech-react-pdf-renderer/2.md","migration_url":"https://registry.npmjs.org/%40react-pdf%2Frenderer"},{"major":"3","status":"unknown","released_at":"2022-08-30"},{"major":"4","status":"current","released_at":"2024-09-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React renderer for generating PDF documents declaratively."

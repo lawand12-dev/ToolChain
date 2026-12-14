@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 7.8.6 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.8.6","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-02-12"},{"major":"2","status":"eol","released_at":"2013-06-20"},{"major":"3","status":"eol","released_at":"2014-07-23"},{"major":"4","status":"eol","released_at":"2014-09-11"},{"major":"5","status":"unknown","released_at":"2015-07-11"},{"major":"6","status":"unknown","released_at":"2019-03-26"},{"major":"7","status":"current","released_at":"2019-12-14"}]}
+versions: {"scheme":"semver","latest_stable":"7.8.6","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-02-12"},{"major":"2","status":"eol","released_at":"2013-06-20","snapshot_path":"knowledge/versions/tech-semver/2.md","migration_url":"https://registry.npmjs.org/semver"},{"major":"3","status":"eol","released_at":"2014-07-23","snapshot_path":"knowledge/versions/tech-semver/3.md","migration_url":"https://registry.npmjs.org/semver"},{"major":"4","status":"eol","released_at":"2014-09-11","snapshot_path":"knowledge/versions/tech-semver/4.md","migration_url":"https://registry.npmjs.org/semver"},{"major":"5","status":"unknown","released_at":"2015-07-11"},{"major":"6","status":"unknown","released_at":"2019-03-26"},{"major":"7","status":"current","released_at":"2019-12-14"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Semantic Versioning parser and comparator for package versions and ranges."

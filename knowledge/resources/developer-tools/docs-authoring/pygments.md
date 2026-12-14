@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.21.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.21.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-10-30"},{"major":"1","status":"eol","released_at":"2008-11-23"},{"major":"2","status":"current","released_at":"2014-11-09"}]}
+versions: {"scheme":"semver","latest_stable":"2.21.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2006-10-30"},{"major":"1","status":"eol","released_at":"2008-11-23","snapshot_path":"knowledge/versions/tech-pygments/1.md","migration_url":"https://pypi.org/pypi/pygments/json"},{"major":"2","status":"current","released_at":"2014-11-09"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Syntax highlighting package used by documentation generators, terminals and web highlighting."

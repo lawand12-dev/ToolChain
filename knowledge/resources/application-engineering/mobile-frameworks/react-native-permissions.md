@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-24"},{"major":"1","status":"eol","released_at":"2017-07-03"},{"major":"2","status":"eol","released_at":"2019-09-28"},{"major":"3","status":"unknown","released_at":"2020-11-28"},{"major":"4","status":"unknown","released_at":"2023-12-05"},{"major":"5","status":"current","released_at":"2024-10-12"}]}
+versions: {"scheme":"semver","latest_stable":"5.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-24"},{"major":"1","status":"eol","released_at":"2017-07-03","snapshot_path":"knowledge/versions/tech-react-native-permissions/1.md","migration_url":"https://registry.npmjs.org/react-native-permissions"},{"major":"2","status":"eol","released_at":"2019-09-28","snapshot_path":"knowledge/versions/tech-react-native-permissions/2.md","migration_url":"https://registry.npmjs.org/react-native-permissions"},{"major":"3","status":"unknown","released_at":"2020-11-28"},{"major":"4","status":"unknown","released_at":"2023-12-05"},{"major":"5","status":"current","released_at":"2024-10-12"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Permission checking and requesting for React Native platform APIs."

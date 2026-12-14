@@ -1,0 +1,1252 @@
+[
+  {
+    "record_id": "tech:read-pkg",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-read-pkg/6.md"
+  },
+  {
+    "record_id": "tech:read-pkg",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-read-pkg/7.md"
+  },
+  {
+    "record_id": "tech:read-pkg",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-read-pkg/8.md"
+  },
+  {
+    "record_id": "tech:read-pkg",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-read-pkg/9.md"
+  },
+  {
+    "record_id": "tech:recharts",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-recharts/1.md"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-redux-persist/1.md"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-redux-persist/2.md"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-redux-persist/3.md"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-redux-persist/4.md"
+  },
+  {
+    "record_id": "tech:redux-persist",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-redux-persist/5.md"
+  },
+  {
+    "record_id": "tech:redux-thunk",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-redux-thunk/1.md"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-redwoodjs/1.md"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-redwoodjs/2.md"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-redwoodjs/3.md"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-redwoodjs/4.md"
+  },
+  {
+    "record_id": "tech:redwoodjs",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-redwoodjs/5.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2014",
+    "snapshot_path": "knowledge/versions/tech-regex/2014.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2015",
+    "snapshot_path": "knowledge/versions/tech-regex/2015.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2016",
+    "snapshot_path": "knowledge/versions/tech-regex/2016.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2017",
+    "snapshot_path": "knowledge/versions/tech-regex/2017.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2018",
+    "snapshot_path": "knowledge/versions/tech-regex/2018.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2019",
+    "snapshot_path": "knowledge/versions/tech-regex/2019.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2020",
+    "snapshot_path": "knowledge/versions/tech-regex/2020.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2021",
+    "snapshot_path": "knowledge/versions/tech-regex/2021.md"
+  },
+  {
+    "record_id": "tech:regex",
+    "major": "2022",
+    "snapshot_path": "knowledge/versions/tech-regex/2022.md"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-rehype-raw/2.md"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-rehype-raw/3.md"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-rehype-raw/4.md"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-rehype-raw/5.md"
+  },
+  {
+    "record_id": "tech:rehype-raw",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-rehype-raw/6.md"
+  },
+  {
+    "record_id": "tech:rehype-sanitize",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-rehype-sanitize/3.md"
+  },
+  {
+    "record_id": "tech:rehype-sanitize",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-rehype-sanitize/4.md"
+  },
+  {
+    "record_id": "tech:rehype-sanitize",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-rehype-sanitize/5.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-release-it/10.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-release-it/11.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-release-it/12.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-release-it/13.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-release-it/14.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-release-it/15.md"
+  },
+  {
+    "record_id": "tech:release-it",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-release-it/16.md"
+  },
+  {
+    "record_id": "tech:remark-gfm",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-remark-gfm/2.md"
+  },
+  {
+    "record_id": "tech:remark-gfm",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-remark-gfm/3.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/1.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/2.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/3.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/4.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/5.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/6.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/7.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/8.md"
+  },
+  {
+    "record_id": "tech:remark-parse",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-remark-parse/9.md"
+  },
+  {
+    "record_id": "tech:reportlab",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-reportlab/3.md"
+  },
+  {
+    "record_id": "tech:requests-file",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-requests-file/1.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-rescript/2.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-rescript/3.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-rescript/5.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-rescript/6.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-rescript/7.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-rescript/8.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-rescript/9.md"
+  },
+  {
+    "record_id": "tech:rescript",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-rescript/10.md"
+  },
+  {
+    "record_id": "tech:restify",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-restify/4.md"
+  },
+  {
+    "record_id": "tech:restify",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-restify/8.md"
+  },
+  {
+    "record_id": "tech:restify",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-restify/9.md"
+  },
+  {
+    "record_id": "tech:restify",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-restify/10.md"
+  },
+  {
+    "record_id": "tech:restify",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-restify/11.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-rich/1.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-rich/2.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-rich/3.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-rich/4.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-rich/5.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-rich/6.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-rich/7.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-rich/8.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-rich/9.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-rich/10.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-rich/11.md"
+  },
+  {
+    "record_id": "tech:rich",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-rich/12.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-riot/2.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-riot/3.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-riot/4.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-riot/5.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-riot/6.md"
+  },
+  {
+    "record_id": "tech:riot",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-riot/7.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2014",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2014.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2015",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2015.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2016",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2016.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2017",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2017.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2018",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2018.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2019",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2019.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2020",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2020.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2021",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2021.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2022",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2022.md"
+  },
+  {
+    "record_id": "tech:riot-os",
+    "major": "2023",
+    "snapshot_path": "knowledge/versions/tech-riot-os/2023.md"
+  },
+  {
+    "record_id": "tech:robotframework",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-robotframework/3.md"
+  },
+  {
+    "record_id": "tech:robotframework",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-robotframework/4.md"
+  },
+  {
+    "record_id": "tech:robotframework",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-robotframework/5.md"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-rocksdb/4.md"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-rocksdb/5.md"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-rocksdb/6.md"
+  },
+  {
+    "record_id": "tech:rocksdb",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-rocksdb/7.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/12.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/13.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/14.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/15.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/16.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/17.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/18.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "19",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/19.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "20",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/20.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "21",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/21.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "22",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/22.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "23",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/23.md"
+  },
+  {
+    "record_id": "tech:rollup-plugin-commonjs",
+    "major": "24",
+    "snapshot_path": "knowledge/versions/tech-rollup-plugin-commonjs/24.md"
+  },
+  {
+    "record_id": "tech:rt-thread",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-rt-thread/2.md"
+  },
+  {
+    "record_id": "tech:rt-thread",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-rt-thread/3.md"
+  },
+  {
+    "record_id": "tech:ruby-on-rails",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-ruby-on-rails/5.md"
+  },
+  {
+    "record_id": "tech:ruby-on-rails",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-ruby-on-rails/6.md"
+  },
+  {
+    "record_id": "tech:ruby-on-rails",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-ruby-on-rails/7.md"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-run-applescript/2.md"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-run-applescript/3.md"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-run-applescript/4.md"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-run-applescript/5.md"
+  },
+  {
+    "record_id": "tech:run-applescript",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-run-applescript/6.md"
+  },
+  {
+    "record_id": "tech:s3fs",
+    "major": "2021",
+    "snapshot_path": "knowledge/versions/tech-s3fs/2021.md"
+  },
+  {
+    "record_id": "tech:s3fs",
+    "major": "2022",
+    "snapshot_path": "knowledge/versions/tech-s3fs/2022.md"
+  },
+  {
+    "record_id": "tech:s3fs",
+    "major": "2023",
+    "snapshot_path": "knowledge/versions/tech-s3fs/2023.md"
+  },
+  {
+    "record_id": "tech:sanic",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-sanic/18.md"
+  },
+  {
+    "record_id": "tech:sanic",
+    "major": "19",
+    "snapshot_path": "knowledge/versions/tech-sanic/19.md"
+  },
+  {
+    "record_id": "tech:sanic",
+    "major": "20",
+    "snapshot_path": "knowledge/versions/tech-sanic/20.md"
+  },
+  {
+    "record_id": "tech:sanic",
+    "major": "21",
+    "snapshot_path": "knowledge/versions/tech-sanic/21.md"
+  },
+  {
+    "record_id": "tech:sanic",
+    "major": "22",
+    "snapshot_path": "knowledge/versions/tech-sanic/22.md"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-sanity-client/1.md"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-sanity-client/2.md"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-sanity-client/3.md"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-sanity-client/4.md"
+  },
+  {
+    "record_id": "tech:sanity-client",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-sanity-client/5.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/1.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/2.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/3.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/4.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/5.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/6.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/7.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/8.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/9.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/11.md"
+  },
+  {
+    "record_id": "tech:sass-loader",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-sass-loader/12.md"
+  },
+  {
+    "record_id": "tech:schema-utils",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-schema-utils/1.md"
+  },
+  {
+    "record_id": "tech:schema-utils",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-schema-utils/2.md"
+  },
+  {
+    "record_id": "tech:schemathesis",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-schemathesis/1.md"
+  },
+  {
+    "record_id": "tech:schemathesis",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-schemathesis/2.md"
+  },
+  {
+    "record_id": "tech:secretstorage",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-secretstorage/2.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/16.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/17.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/18.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "19",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/19.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "20",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/20.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "21",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/21.md"
+  },
+  {
+    "record_id": "tech:semantic-release",
+    "major": "22",
+    "snapshot_path": "knowledge/versions/tech-semantic-release/22.md"
+  },
+  {
+    "record_id": "tech:semver",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-semver/2.md"
+  },
+  {
+    "record_id": "tech:semver",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-semver/3.md"
+  },
+  {
+    "record_id": "tech:semver",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-semver/4.md"
+  },
+  {
+    "record_id": "tech:sentence-transformers",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-sentence-transformers/1.md"
+  },
+  {
+    "record_id": "tech:sentry-browser",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-sentry-browser/4.md"
+  },
+  {
+    "record_id": "tech:sentry-browser",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-sentry-browser/5.md"
+  },
+  {
+    "record_id": "tech:sentry-browser",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-sentry-browser/6.md"
+  },
+  {
+    "record_id": "tech:sentry-react",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-sentry-react/6.md"
+  },
+  {
+    "record_id": "tech:sequelize-cli",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-sequelize-cli/3.md"
+  },
+  {
+    "record_id": "tech:sequelize-cli",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-sequelize-cli/4.md"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-serialize-javascript/2.md"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-serialize-javascript/3.md"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-serialize-javascript/4.md"
+  },
+  {
+    "record_id": "tech:serialize-javascript",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-serialize-javascript/5.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/2.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/3.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/8.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/9.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/10.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/11.md"
+  },
+  {
+    "record_id": "tech:serialport-parser-readline",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-serialport-parser-readline/12.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-setuptools/1.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-setuptools/2.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-setuptools/3.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-setuptools/4.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-setuptools/5.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-setuptools/6.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-setuptools/7.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-setuptools/8.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-setuptools/9.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-setuptools/10.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-setuptools/11.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-setuptools/12.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-setuptools/13.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-setuptools/14.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-setuptools/15.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-setuptools/16.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-setuptools/17.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-setuptools/18.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "19",
+    "snapshot_path": "knowledge/versions/tech-setuptools/19.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "20",
+    "snapshot_path": "knowledge/versions/tech-setuptools/20.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "21",
+    "snapshot_path": "knowledge/versions/tech-setuptools/21.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "22",
+    "snapshot_path": "knowledge/versions/tech-setuptools/22.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "23",
+    "snapshot_path": "knowledge/versions/tech-setuptools/23.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "24",
+    "snapshot_path": "knowledge/versions/tech-setuptools/24.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "25",
+    "snapshot_path": "knowledge/versions/tech-setuptools/25.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "26",
+    "snapshot_path": "knowledge/versions/tech-setuptools/26.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "27",
+    "snapshot_path": "knowledge/versions/tech-setuptools/27.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "28",
+    "snapshot_path": "knowledge/versions/tech-setuptools/28.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "29",
+    "snapshot_path": "knowledge/versions/tech-setuptools/29.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "30",
+    "snapshot_path": "knowledge/versions/tech-setuptools/30.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "31",
+    "snapshot_path": "knowledge/versions/tech-setuptools/31.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "32",
+    "snapshot_path": "knowledge/versions/tech-setuptools/32.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "33",
+    "snapshot_path": "knowledge/versions/tech-setuptools/33.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "34",
+    "snapshot_path": "knowledge/versions/tech-setuptools/34.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "35",
+    "snapshot_path": "knowledge/versions/tech-setuptools/35.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "36",
+    "snapshot_path": "knowledge/versions/tech-setuptools/36.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "37",
+    "snapshot_path": "knowledge/versions/tech-setuptools/37.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "38",
+    "snapshot_path": "knowledge/versions/tech-setuptools/38.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "39",
+    "snapshot_path": "knowledge/versions/tech-setuptools/39.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "40",
+    "snapshot_path": "knowledge/versions/tech-setuptools/40.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "41",
+    "snapshot_path": "knowledge/versions/tech-setuptools/41.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "42",
+    "snapshot_path": "knowledge/versions/tech-setuptools/42.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "43",
+    "snapshot_path": "knowledge/versions/tech-setuptools/43.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "44",
+    "snapshot_path": "knowledge/versions/tech-setuptools/44.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "45",
+    "snapshot_path": "knowledge/versions/tech-setuptools/45.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "46",
+    "snapshot_path": "knowledge/versions/tech-setuptools/46.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "47",
+    "snapshot_path": "knowledge/versions/tech-setuptools/47.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "48",
+    "snapshot_path": "knowledge/versions/tech-setuptools/48.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "49",
+    "snapshot_path": "knowledge/versions/tech-setuptools/49.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "50",
+    "snapshot_path": "knowledge/versions/tech-setuptools/50.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "51",
+    "snapshot_path": "knowledge/versions/tech-setuptools/51.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "52",
+    "snapshot_path": "knowledge/versions/tech-setuptools/52.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "53",
+    "snapshot_path": "knowledge/versions/tech-setuptools/53.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "54",
+    "snapshot_path": "knowledge/versions/tech-setuptools/54.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "56",
+    "snapshot_path": "knowledge/versions/tech-setuptools/56.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "57",
+    "snapshot_path": "knowledge/versions/tech-setuptools/57.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "58",
+    "snapshot_path": "knowledge/versions/tech-setuptools/58.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "59",
+    "snapshot_path": "knowledge/versions/tech-setuptools/59.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "60",
+    "snapshot_path": "knowledge/versions/tech-setuptools/60.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "61",
+    "snapshot_path": "knowledge/versions/tech-setuptools/61.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "62",
+    "snapshot_path": "knowledge/versions/tech-setuptools/62.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "63",
+    "snapshot_path": "knowledge/versions/tech-setuptools/63.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "64",
+    "snapshot_path": "knowledge/versions/tech-setuptools/64.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "65",
+    "snapshot_path": "knowledge/versions/tech-setuptools/65.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "66",
+    "snapshot_path": "knowledge/versions/tech-setuptools/66.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "67",
+    "snapshot_path": "knowledge/versions/tech-setuptools/67.md"
+  },
+  {
+    "record_id": "tech:setuptools",
+    "major": "68",
+    "snapshot_path": "knowledge/versions/tech-setuptools/68.md"
+  },
+  {
+    "record_id": "tech:setuptools-scm",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-setuptools-scm/2.md"
+  },
+  {
+    "record_id": "tech:setuptools-scm",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-setuptools-scm/3.md"
+  }
+]

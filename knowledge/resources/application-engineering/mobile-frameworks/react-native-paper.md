@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.15.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.15.5","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2018-09-06"},{"major":"3","status":"eol","released_at":"2019-10-22"},{"major":"4","status":"unknown","released_at":"2020-07-16"},{"major":"5","status":"current","released_at":"2022-12-06"}]}
+versions: {"scheme":"semver","latest_stable":"5.15.5","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2018-09-06"},{"major":"3","status":"eol","released_at":"2019-10-22","snapshot_path":"knowledge/versions/tech-react-native-paper/3.md","migration_url":"https://registry.npmjs.org/react-native-paper"},{"major":"4","status":"unknown","released_at":"2020-07-16"},{"major":"5","status":"current","released_at":"2022-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Material Design component library for React Native."

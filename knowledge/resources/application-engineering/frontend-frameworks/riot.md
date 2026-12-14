@@ -42,21 +42,33 @@ versions:
     - major: '2'
       status: eol
       released_at: '2015-01-22'
+      snapshot_path: "knowledge/versions/tech-riot/2.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '3'
       status: eol
       released_at: '2016-11-22'
+      snapshot_path: "knowledge/versions/tech-riot/3.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '4'
       status: eol
       released_at: '2019-05-30'
+      snapshot_path: "knowledge/versions/tech-riot/4.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '5'
       status: eol
       released_at: '2020-10-18'
+      snapshot_path: "knowledge/versions/tech-riot/5.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '6'
       status: eol
       released_at: '2021-07-11'
+      snapshot_path: "knowledge/versions/tech-riot/6.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '7'
       status: eol
       released_at: '2022-08-02'
+      snapshot_path: "knowledge/versions/tech-riot/7.md"
+      migration_url: "https://registry.npmjs.org/riot"
     - major: '9'
       status: unknown
       released_at: '2023-07-30'

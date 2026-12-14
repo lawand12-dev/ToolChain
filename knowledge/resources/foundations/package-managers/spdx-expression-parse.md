@@ -9,11 +9,11 @@ summary: spdx-expression-parse parses SPDX license expression strings describing
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
-external_ids: {npm_package: "spdx-expression-parse", github_repo: "jslicense/spdx-expression-parse"}
+external_ids: {"npm_package":"spdx-expression-parse","github_repo":"jslicense/spdx-expression-parse.js"}
 links:
   official_site: null
   documentation: null
-  repository: "https://github.com/jslicense/spdx-expression-parse"
+  repository: "https://github.com/jslicense/spdx-expression-parse.js"
   changelog: null
   pricing: null
   security_advisories: null
@@ -68,6 +68,12 @@ evidence:
     claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/spdx-expression-parse). Registry channel=registry (npm package page for spdx-expression-parse; spec.package_name matches): ''This package parses SPDX license e…'
     source_url: https://www.npmjs.com/package/spdx-expression-parse
     source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://registry.npmjs.org/spdx-expression-parse). (c) npm registry GET https://registry.npmjs.org/spdx-expression-parse: dist-tags.latest=''5.0.0'' versions[''5.0…'
+    source_url: https://registry.npmjs.org/spdx-expression-parse
+    source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

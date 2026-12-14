@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-05-08"},{"major":"2","status":"eol","released_at":"2014-01-27"},{"major":"3","status":"current","released_at":"2018-04-24"}]}
+versions: {"scheme":"semver","latest_stable":"3.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-05-08"},{"major":"2","status":"eol","released_at":"2014-01-27","snapshot_path":"knowledge/versions/tech-secretstorage/2.md","migration_url":"https://pypi.org/pypi/secretstorage/json"},{"major":"3","status":"current","released_at":"2018-04-24"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python bindings to FreeDesktop.org Secret Service API."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-07-13"},{"major":"1","status":"eol","released_at":"2015-09-17"},{"major":"2","status":"unknown","released_at":"2016-03-06"},{"major":"3","status":"current","released_at":"2023-12-04"}]}
+versions: {"scheme":"semver","latest_stable":"3.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-07-13"},{"major":"1","status":"eol","released_at":"2015-09-17","snapshot_path":"knowledge/versions/tech-redux-thunk/1.md","migration_url":"https://registry.npmjs.org/redux-thunk"},{"major":"2","status":"unknown","released_at":"2016-03-06"},{"major":"3","status":"current","released_at":"2023-12-04"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Thunk middleware for Redux."

@@ -47,15 +47,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-11-09'
+      snapshot_path: "knowledge/versions/tech-radare2/1.md"
+      migration_url: "https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2017-10-10'
+      snapshot_path: "knowledge/versions/tech-radare2/2.md"
+      migration_url: "https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2018-10-15'
+      snapshot_path: "knowledge/versions/tech-radare2/3.md"
+      migration_url: "https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2019-10-28'
+      snapshot_path: "knowledge/versions/tech-radare2/4.md"
+      migration_url: "https://api.github.com/repos/radareorg/radare2/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2020-12-21'

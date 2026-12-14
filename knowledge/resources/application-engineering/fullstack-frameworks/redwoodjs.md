@@ -42,18 +42,28 @@ versions:
     - major: '1'
       status: eol
       released_at: '2022-04-04'
+      snapshot_path: "knowledge/versions/tech-redwoodjs/1.md"
+      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
     - major: '2'
       status: eol
       released_at: '2022-06-17'
+      snapshot_path: "knowledge/versions/tech-redwoodjs/2.md"
+      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2022-09-14'
+      snapshot_path: "knowledge/versions/tech-redwoodjs/3.md"
+      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2023-01-30'
+      snapshot_path: "knowledge/versions/tech-redwoodjs/4.md"
+      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2023-04-27'
+      snapshot_path: "knowledge/versions/tech-redwoodjs/5.md"
+      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
     - major: '6'
       status: unknown
       released_at: '2023-07-28'

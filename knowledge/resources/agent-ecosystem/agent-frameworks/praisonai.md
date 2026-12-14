@@ -20,12 +20,12 @@ maintainer:
   type: company
   url: https://praison.ai
 external_ids:
-  github_repo: PraisonAI/PraisonAI
+  github_repo: "MervinPraison/PraisonAI"
   pypi_package: praisonai
 links:
   official_site: https://praison.ai
   documentation: https://docs.praison.ai
-  repository: https://github.com/PraisonAI/PraisonAI
+  repository: "https://github.com/MervinPraison/PraisonAI"
   changelog: https://github.com/PraisonAI/PraisonAI/releases
   pricing: null
   security_advisories: null
@@ -134,6 +134,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: "4.9.0"
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://pypi.org/pypi/praisonai/json). (c) PyPI GET https://pypi.org/pypi/praisonai/json: info.project_urls[''Repository'']=''https://github.com/mervinpraison/Prai…'
+  source_url: https://pypi.org/pypi/praisonai/json
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Hosted/enterprise PraisonAI pricing was not pinned here.
 spec:

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 9.8.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"9.8.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2019-04-02"},{"major":"4","status":"eol","released_at":"2020-04-21"},{"major":"5","status":"eol","released_at":"2020-09-24"},{"major":"6","status":"eol","released_at":"2021-03-29"},{"major":"8","status":"unknown","released_at":"2022-03-30"},{"major":"9","status":"current","released_at":"2025-02-19"}]}
+versions: {"scheme":"semver","latest_stable":"9.8.2","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2019-04-02"},{"major":"4","status":"eol","released_at":"2020-04-21","snapshot_path":"knowledge/versions/tech-react-three-fiber/4.md","migration_url":"https://api.github.com/repos/pmndrs/react-three-fiber/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2020-09-24","snapshot_path":"knowledge/versions/tech-react-three-fiber/5.md","migration_url":"https://registry.npmjs.org/%40react-three%2Ffiber"},{"major":"6","status":"eol","released_at":"2021-03-29","snapshot_path":"knowledge/versions/tech-react-three-fiber/6.md","migration_url":"https://registry.npmjs.org/%40react-three%2Ffiber"},{"major":"8","status":"unknown","released_at":"2022-03-30"},{"major":"9","status":"current","released_at":"2025-02-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: React renderer for Three.js enabling declarative 3D scenes in React."

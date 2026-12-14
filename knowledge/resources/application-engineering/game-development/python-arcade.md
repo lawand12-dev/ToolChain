@@ -42,6 +42,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2019-03-10'
+      snapshot_path: "knowledge/versions/tech-python-arcade/2.md"
+      migration_url: "https://pypi.org/pypi/arcade/json"
     - major: '3'
       status: current
       released_at: '2025-01-25'

@@ -46,6 +46,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2023-08-21'
+      snapshot_path: "knowledge/versions/tech-quartz/4.md"
+      migration_url: "https://api.github.com/repos/jackyzha0/quartz/releases?per_page=100&page=1"
     - major: '5'
       status: current
       released_at: '2026-11-09'
