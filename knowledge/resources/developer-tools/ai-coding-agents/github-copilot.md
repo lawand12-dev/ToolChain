@@ -68,7 +68,7 @@ verification:
   last_verified_at: '2026-12-11'
   review_interval_days: 90
 versions:
-  scheme: rolling
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -153,6 +153,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-005
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://github.blog/changelog/label/copilot/). GitHub Copilot changelog entries are dated features only: ''December 2026'', ''DEC.12 Release — Decision models…'
+  source_url: https://github.blog/changelog/label/copilot/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - 'Rolling hosted service: IDE extension and CLI builds version separately and are not recorded as one product version here.'
 - Plan prices and credit allowances change; verify current terms in GitHub Docs before budgeting.

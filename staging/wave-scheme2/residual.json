@@ -1,0 +1,47 @@
+[
+  {
+    "record_id": "tech:cursor",
+    "reason": "Record changelog (cursor.com/changelog) is date-only ('Dec 7, 2026 · Multiplayer Agents Everywhere you Work'), but the record's product is the downloadable desktop editor and cursor.com/download publishes versioned desktop artifacts: '3.34 Latest' followed by '3.33', '3.32', download URLs 'cursor/3.34'. Downloadable software with versioned artifacts — do not propose unversioned.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:notion",
+    "reason": "Own releases page (notion.com/releases) publishes product version numbers: 'October 13, 2026 3.8 — Notion 3.8: Context for your agents', 'September 15, 2026 3.7 — Notion 3.7: Agent skills for your whole team', alongside date-only feature entries ('December 1, 2026 — Introducing: Notion Notetaker'). Product is versioned (3.8/3.7), so same-test unversioned proposal fails.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:wiz",
+    "reason": "No accessible own changelog/release page fetched this session to show date-only entries: docs.wiz.io release-notes fetch failed verbatim 'StatusCode: non 2xx status code (429 GET https://docs.wiz.io/wiz-docs/docs/release-notes)' and Context search returned title 'Sign in - docs.wiz.io' for that URL; wiz.io homepage fetched is a marketing page with no changelog or version heading. Insufficient evidence — do not propose.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:aqua-security",
+    "reason": "Own SaaS release page (docs.aquasec.com/saas/release-information/saas-update-releases/) fetched verbatim as only 'Sign In to Aqua Security'; aquasec.com news page fetched is dated press releases, not a product changelog. No fetched own changelog showing date-only/no-version release entries — insufficient evidence, do not propose.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:ngrok",
+    "reason": "Platform changelog (ngrok.com/changelog) entries are dated features ('2026-12-10; Gateway', '2026-12-08; AI Gateway'), but the record covers the downloadable ngrok agent ('Agent and edge-ingress platform') and ngrok's own site versions it: blog heading 'Agent versions 3.1 and older are no longer supported', 'agents are not upgraded to at least version 3.2', 'ngrok agent v2 to v3 upgrade guide'. Downloadable software with versioned artifacts — do not propose.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:confluence",
+    "reason": "Record covers Confluence Cloud and Data Center; official Data Center release notes are versioned: 'Release notes are maintained in the Confluence 11.1 (Latest) space', 'Confluence 11.1.0 release notes', 'Confluence 10.2.23 release notes', 'Confluence 10.2.14 release notes'. Mixed Cloud/Data Center record with versioned DC lines — do not propose.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:polardb",
+    "reason": "PolarDB release-notes page (alibabacloud.com/help/en/polardb/polardb-for-mysql/release-notes) is dated feature entries, but the multi-engine record's own page carries per-component/engine version tracks: 'PolarSearch now offers versions 1.x and 3.x', 'database proxy version is 2.9.12 or later', 'PolarDB for MySQL 8.0 (version 8.0.1.1.15 and later)', 'Major version upgrade'. No single PolarDB product version and not clean date-only — stays residual.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:gaussdb",
+    "reason": "Own kernel release history is versioned: 'V2.0-8.x Versions', 'This section describes the V2.0-8.x kernel version updates of GaussDB', 'What's new in version V2.0-8.218.0', 'What's new in version V2.0-8.210.0'. Concurrent version lines (V2.0-8.x etc.) — do not propose.",
+    "pkgs": []
+  },
+  {
+    "record_id": "tech:datomic",
+    "reason": "Own releases page separates editions/tracks: 'full history of change logs for Datomic Pro, Datomic Cloud, and Datomic Local'; Datomic Pro releases table is versioned downloadable software: '2026/10/16 | 1.0.7745 | Download (datomic-pro-1.0.7745.zip)' with separate Client API '1.0.91'. Multi-edition versioned downloadable product — do not propose.",
+    "pkgs": []
+  }
+]

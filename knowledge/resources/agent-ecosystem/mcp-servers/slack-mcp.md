@@ -60,7 +60,7 @@ verification:
   last_verified_at: '2026-12-12'
   review_interval_days: 180
 versions:
-  scheme: semver
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -111,6 +111,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.slack.dev/changelog/2026/02/17/slack-mcp/). Slack MCP changelog announcement carries date only, no version number: ''Announcing the Slack MCP s…'
+  source_url: https://docs.slack.dev/changelog/2026/02/17/slack-mcp/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - No official open-source Slack MCP server repository was confirmed (slackapi/mcp-server-slack does not resolve); this record describes Slack's hosted official endpoint only.
 - Exact Slack MCP pricing/rate-limit tiers and per-tool scopes were not pinned here; check current Slack docs before rollout.

@@ -35,7 +35,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://developers.sinch.com/docs/conversation/release-notes). Sinch hosted API release notes are headed by date only, e.g. Conversation API ''2026-12-09 —…'
+    source_url: https://developers.sinch.com/docs/conversation/release-notes
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact Sinch channel pricing and free allowances were not pinned in this revision."
   - "Exact API authentication scopes per Sinch product were not pinned here."

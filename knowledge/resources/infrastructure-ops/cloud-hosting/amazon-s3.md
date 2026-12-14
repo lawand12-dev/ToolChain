@@ -36,7 +36,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "rolling"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -67,6 +67,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/). AWS What''s New S3 entry is a dated featu…'
+    source_url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); SDK and API versions are pinned in client code instead."
   - "Exact storage, request and egress prices by class and region were not pinned; confirm them on the live pricing page before budgeting."

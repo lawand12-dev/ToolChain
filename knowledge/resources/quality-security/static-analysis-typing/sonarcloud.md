@@ -29,7 +29,7 @@ verification:
   last_verified_at: "2026-12-11"
   review_interval_days: 180
 versions:
-  scheme: "semver"
+  scheme: "unversioned"
   latest_stable: null
   lts: null
   tracked_majors: []
@@ -61,6 +61,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.sonarsource.com/products/sonarqube/cloud/whats-new/). SonarQube Cloud What''s New page: ''Discover the latest features released in SonarQube Clou…'
+    source_url: https://www.sonarsource.com/products/sonarqube/cloud/whats-new/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current pricing, free-plan limits, and lined-code allowances were not pinned here; confirm with SonarSource."
   - "Supported languages, rules, and branch/plan features vary by plan; verify before relying on gate coverage."

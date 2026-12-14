@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-14",
+  "proposals": [
+    {
+      "record_id": "tech:github-copilot",
+      "kind": "unversioned",
+      "draft_after": "unversioned",
+      "source_url": "https://github.blog/changelog/label/copilot/",
+      "evidence_note": "GitHub Copilot changelog entries are dated features only: 'December 2026', 'DEC.12 Release — Decision models in GitHub Copilot', 'DEC.10 Release — Image generation in GitHub Copilot is generally available'. No Copilot product version numbering (VS Code v1.145–v1.148, GitHub Desktop 4.0, and model names in entries are other products). Hosted Copilot service across IDEs/GitHub.com."
+    },
+    {
+      "record_id": "tech:sonarcloud",
+      "kind": "unversioned",
+      "draft_after": "unversioned",
+      "source_url": "https://www.sonarsource.com/products/sonarqube/cloud/whats-new/",
+      "evidence_note": "SonarQube Cloud What's New page: 'Discover the latest features released in SonarQube Cloud', entries headed only by date e.g. 'December 10, 2026 — New support for GitLab Managed Server', 'December 07, 2026 — Architecture assertions, in open beta', 'November 20, 2026 — Architecture decisions now under version control'. No SonarQube Cloud product version numbering; hosted SaaS (separate from downloadable SonarQube Server)."
+    },
+    {
+      "record_id": "tech:amazon-s3",
+      "kind": "unversioned",
+      "draft_after": "unversioned",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/",
+      "evidence_note": "AWS What's New S3 entry is a dated feature announcement only: 'Amazon S3 Metadata removes the monthly fee for live inventory tables', 'Posted on: Nov 29, 2026', 'The new pricing takes effect on December 1, 2026, in all AWS Regions'. No Amazon S3 product version numbering; rolling hosted cloud service."
+    },
+    {
+      "record_id": "mcp:slack-mcp",
+      "kind": "unversioned",
+      "draft_after": "unversioned",
+      "source_url": "https://docs.slack.dev/changelog/2026/02/17/slack-mcp/",
+      "evidence_note": "Slack MCP changelog announcement carries date only, no version number: 'Announcing the Slack MCP server and Real-time Search API', 'February 17, 2026', 'We're excited to announce the release of not one, but two, major components'. Hosted remote MCP server: docs state 'All requests should be sent to: https://mcp.slack.com/mcp'."
+    },
+    {
+      "record_id": "tech:sinch",
+      "kind": "unversioned",
+      "draft_after": "unversioned",
+      "source_url": "https://developers.sinch.com/docs/conversation/release-notes",
+      "evidence_note": "Sinch hosted API release notes are headed by date only, e.g. Conversation API '2026-12-09 — Improvements to observability and maintainability were made to the Smart conversations functionality', '2026-12-02'; SMS release notes state 'Dates are in YYYY-MM-DD format' with headings '2026-04-15', '2025-02-13'. No Sinch platform product version numbering (v1/v2 endpoint paths are per-API versions, not platform releases)."
+    }
+  ]
+}
