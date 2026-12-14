@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: registry draft applied to tech:protobuf: maintainer.name, maintainer.type, maintainer.url (source: https://developers.google.com/protocol-buffers/).'
+    source_url: https://developers.google.com/protocol-buffers/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -56,6 +62,10 @@ spec:
   package_name: "protobuf"
   install_command: "pip install protobuf"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Google
+  type: company
+  url: https://github.com/protocolbuffers
 ---
 
 # protobuf

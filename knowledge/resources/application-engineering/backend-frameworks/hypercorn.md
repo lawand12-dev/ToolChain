@@ -109,6 +109,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: registry draft applied to tech:hypercorn: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pgjones/hypercorn).'
+    source_url: https://github.com/pgjones/hypercorn
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -116,6 +122,10 @@ spec:
   package_name: "Hypercorn"
   install_command: "pip install Hypercorn"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pgjones
+  type: individual
+  url: https://github.com/pgjones
 ---
 
 # Hypercorn

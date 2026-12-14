@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: registry draft applied to tech:beautifulsoup4: maintainer.name, maintainer.type, maintainer.url (source: https://www.crummy.com/software/BeautifulSoup/bs4/).'
+    source_url: https://www.crummy.com/software/BeautifulSoup/bs4/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -89,6 +95,10 @@ spec:
   package_name: "beautifulsoup4"
   install_command: "pip install beautifulsoup4"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Leonard Richardson
+  type: individual
+  url: https://www.crummy.com/self/
 ---
 
 # Beautiful Soup

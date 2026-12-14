@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: registry draft applied to tech:python-socketio: maintainer.name, maintainer.type, maintainer.url (source: https://python-socketio.readthedocs.io/en/stable/).'
+    source_url: https://python-socketio.readthedocs.io/en/stable/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -86,6 +92,10 @@ spec:
   package_name: "python-socketio"
   install_command: "pip install python-socketio"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Miguel Grinberg
+  type: individual
+  url: https://github.com/miguelgrinberg
 ---
 
 # python-socketio

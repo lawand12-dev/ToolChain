@@ -77,6 +77,10 @@ spec:
   ci_integration: true
   offline_capable: true
   lsp_or_ide_support: true
+maintainer:
+  name: prettier
+  type: community
+  url: https://github.com/prettier
 ---
 
 # eslint-config-prettier

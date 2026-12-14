@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:requests-file: maintainer.name, maintainer.type, maintainer.url (source: https://codeberg.org/dashea/requests-file).'
+    source_url: https://codeberg.org/dashea/requests-file
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -66,6 +72,10 @@ spec:
   package_name: "requests-file"
   install_command: "pip install requests-file"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: David Shea
+  type: individual
+  url: https://codeberg.org/dashea
 ---
 
 # requests-file

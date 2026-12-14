@@ -62,6 +62,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: registry draft applied to tech:pyglet: maintainer.name, maintainer.type, maintainer.url (source: https://pyglet.org/).'
+    source_url: https://pyglet.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -70,6 +76,10 @@ spec:
   package_name: "pyglet"
   install_command: "pip install pyglet"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: pyglet
+  type: community
+  url: https://github.com/pyglet
 ---
 
 # pyglet

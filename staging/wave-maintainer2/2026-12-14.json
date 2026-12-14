@@ -1,0 +1,197 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "Context.dev web-scrape/web-search (official sites/footers) and GitHub MCP search_repositories/get_file_contents (fetched 2026-12-14)",
+  "generated_by": "wave-maintainer2 subagent (manual research)",
+  "summary": {
+    "observed_at": "2026-12-14",
+    "selected": 11,
+    "drafted": {
+      "maintainer": 11
+    },
+    "by_type": {
+      "company": 2,
+      "foundation": 0,
+      "individual": 5,
+      "project": 4
+    },
+    "residual": 0
+  },
+  "drafts": [
+    {
+      "record_id": "tech:beautifulsoup4",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Leonard Richardson",
+            "type": "individual",
+            "url": "https://www.crummy.com/self/"
+          },
+          "evidence_note": "Official Beautiful Soup page fetched via Context scrape: footer 'Crummy is © 1996-2026 Leonard Richardson' and 'webspace of Leonard Richardson' (linked to https://www.crummy.com/self/) — individual steward."
+        }
+      }
+    },
+    {
+      "record_id": "tech:databricks-sdk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://databricks-sdk-py.readthedocs.io/en/latest/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Databricks",
+            "type": "company",
+            "url": "https://github.com/databricks"
+          },
+          "evidence_note": "Official Databricks SDK docs fetched via Context scrape: footer '©2023, Databricks'; GitHub repo databricks/databricks-sdk-py owner databricks (Organization) fetched via GitHub MCP."
+        }
+      }
+    },
+    {
+      "record_id": "tech:docutils",
+      "observed_at": "2026-12-14",
+      "source_url": "https://sourceforge.net/projects/docutils/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Docutils",
+            "type": "community",
+            "url": "https://docutils.sourceforge.io/"
+          },
+          "evidence_note": "SourceForge project page fetched via Context scrape: 'Docutils: Documentation Utilities', 'Brought to you by: goodger, grubert, milde, tibs, wiemann' (collective project, no single steward); official docs at docutils.sourceforge.io headed 'Docutils Project Documentation Overview'. GitHub mirror owner docutils (Organization) also fetched via GitHub MCP."
+        }
+      }
+    },
+    {
+      "record_id": "tech:eslint-config-prettier",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/prettier/eslint-config-prettier",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "prettier",
+            "type": "community",
+            "url": "https://github.com/prettier"
+          },
+          "evidence_note": "GitHub repository owner for prettier/eslint-config-prettier: prettier (Organization) fetched via GitHub MCP. Prettier is an open-source project org, not a company, hence project."
+        }
+      }
+    },
+    {
+      "record_id": "tech:hypercorn",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pgjones/hypercorn",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pgjones",
+            "type": "individual",
+            "url": "https://github.com/pgjones"
+          },
+          "evidence_note": "GitHub repository owner for pgjones/hypercorn: pgjones (User) fetched via GitHub MCP; Context web-search shows PyPI author pgjones and GitHub profile 'pgjones (Phil Jones)'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:numba",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/numba/numba",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "numba",
+            "type": "community",
+            "url": "https://github.com/numba"
+          },
+          "evidence_note": "GitHub repository owner for numba/numba: numba (Organization) fetched via GitHub MCP. Official numba.pydata.org homepage fetched via Context scrape: Acknowledgements lists multiple supporting organizations (Anaconda, DARPA, Moore Foundation, Intel, NVIDIA, AMD) — project collective, not a single-company org."
+        }
+      }
+    },
+    {
+      "record_id": "tech:protobuf",
+      "observed_at": "2026-12-14",
+      "source_url": "https://developers.google.com/protocol-buffers/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Google",
+            "type": "company",
+            "url": "https://github.com/protocolbuffers"
+          },
+          "evidence_note": "Official Protocol Buffers page fetched via Context scrape: 'Protocol Buffers is Google's language-neutral...' and footer '© 2026 Google LLC'; GitHub repo protocolbuffers/protobuf (Organization) description 'Protocol Buffers - Google's data interchange format' fetched via GitHub MCP."
+        }
+      }
+    },
+    {
+      "record_id": "tech:py-key-value-aio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/strawgate/py-key-value",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "strawgate",
+            "type": "individual",
+            "url": "https://github.com/strawgate"
+          },
+          "evidence_note": "PyPI project page fetched via Context scrape lists '1 maintainer strawgate'; GitHub repo strawgate/py-key-value owner strawgate (User) fetched via GitHub MCP and contains src/key_value/aio (fetched via get_file_contents)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:pyglet",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pyglet.org/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "pyglet",
+            "type": "community",
+            "url": "https://github.com/pyglet"
+          },
+          "evidence_note": "Official pyglet.org fetched via Context scrape: 'Welcome to the website of the pyglet project!' and links GitHub repo pyglet/pyglet; GitHub owner pyglet (Organization) fetched via GitHub MCP."
+        }
+      }
+    },
+    {
+      "record_id": "tech:python-socketio",
+      "observed_at": "2026-12-14",
+      "source_url": "https://python-socketio.readthedocs.io/en/stable/",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "Miguel Grinberg",
+            "type": "individual",
+            "url": "https://github.com/miguelgrinberg"
+          },
+          "evidence_note": "Official python-socketio docs fetched via Context scrape: footer 'Copyright © 2018, Miguel Grinberg'; GitHub repo miguelgrinberg/python-socketio description 'Mirror of https://code.miguelgrinberg.com/miguelgrinberg/python-socketio' fetched via GitHub MCP."
+        }
+      }
+    },
+    {
+      "record_id": "tech:requests-file",
+      "observed_at": "2026-12-14",
+      "source_url": "https://codeberg.org/dashea/requests-file",
+      "fields": {
+        "maintainer": {
+          "before": null,
+          "draft_after": {
+            "name": "David Shea",
+            "type": "individual",
+            "url": "https://codeberg.org/dashea"
+          },
+          "evidence_note": "Codeberg repo fetched via Context scrape (record official_site): owner dashea/requests-file; latest commit author shown as David Shea (https://codeberg.org/dashea), 'Bump to version 3.0.1'."
+        }
+      }
+    }
+  ]
+}

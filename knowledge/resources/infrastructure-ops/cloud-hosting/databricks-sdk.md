@@ -189,6 +189,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-019
+    claim: 'Staging draft evidence: registry draft applied to tech:databricks-sdk: maintainer.name, maintainer.type, maintainer.url (source: https://databricks-sdk-py.readthedocs.io/en/latest/).'
+    source_url: https://databricks-sdk-py.readthedocs.io/en/latest/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -196,6 +202,10 @@ spec:
   package_name: "databricks-sdk"
   install_command: "pip install databricks-sdk"
   module_formats: ["wheel", "sdist"]
+maintainer:
+  name: Databricks
+  type: company
+  url: https://github.com/databricks
 ---
 
 # databricks-sdk
