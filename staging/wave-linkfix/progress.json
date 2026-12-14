@@ -1,0 +1,573 @@
+{
+ "candidate_slugs": [
+  "upstash/docs7",
+  "clickhouse/clickbench",
+  "commit0/commit0",
+  "dotnet-architecture/eshoponweb",
+  "spring-projects/spring-petclinic",
+  "swe-smith/swe-smith",
+  "artichoke/artichoke",
+  "yoheikikuta/babyagi",
+  "balena-os/balenaos",
+  "trentm/node-bunyan",
+  "electrode-io/electrode",
+  "dvyukov/go-fuzz",
+  "laminas/laminas",
+  "legendapp/legend-state",
+  "rapid7/metasploit-framework",
+  "octokit/rest",
+  "openai/swarm",
+  "polardb/polardb-postgresql",
+  "praisonai/praisonai",
+  "ractivejs/ractive",
+  "sap-architecture/sap-hana",
+  "jslicense/spdx-correct",
+  "jslicense/spdx-expression-parse",
+  "substack/text-table",
+  "sponsors/gaborbernat",
+  "xinferenceio/xinference"
+ ],
+ "fetch_count": 63,
+ "checks": {
+  "upstash/docs7": {
+   "slug": "upstash/docs7",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/upstash/docs7",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4999",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "clickhouse/clickbench": {
+   "slug": "clickhouse/clickbench",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/clickhouse/clickbench",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":512901698,\"node_id\":\"R_kgDOHpJCQg\",\"name\":\"ClickBench\",\"full_name\":\"ClickHouse/ClickBench\",\"private\":false,\"owner\":{\"login\":\"ClickHouse\",\"id\":54801242,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjU0ODAxMjQy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/54801242?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ClickHouse\",\"html_url\":\"https://github.com/ClickHouse\",\"followers_url\":\"https://api.github.com/users/ClickHouse/followers\",\"following_url\":\"https://api.github.com/users/ClickHouse/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ClickHouse/gists{/gist_id}\",\"st",
+   "location_verbatim": "",
+   "rate_remaining": "4998",
+   "verdict": "alive",
+   "full_name": "ClickHouse/ClickBench",
+   "html_url": "https://github.com/ClickHouse/ClickBench"
+  },
+  "commit0/commit0": {
+   "slug": "commit0/commit0",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/commit0/commit0",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4997",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "dotnet-architecture/eshoponweb": {
+   "slug": "dotnet-architecture/eshoponweb",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/dotnet-architecture/eshoponweb",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":83380995,\"node_id\":\"MDEwOlJlcG9zaXRvcnk4MzM4MDk5NQ==\",\"name\":\"eShopOnWeb\",\"full_name\":\"dotnet-architecture/eShopOnWeb\",\"private\":false,\"owner\":{\"login\":\"dotnet-architecture\",\"id\":27453006,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjI3NDUzMDA2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/27453006?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/dotnet-architecture\",\"html_url\":\"https://github.com/dotnet-architecture\",\"followers_url\":\"https://api.github.com/users/dotnet-architecture/followers\",\"following_url\":\"https://api.github.com/users/dotnet-architecture/following{/other_user}\",",
+   "location_verbatim": "",
+   "rate_remaining": "4996",
+   "verdict": "alive",
+   "full_name": "dotnet-architecture/eShopOnWeb",
+   "html_url": "https://github.com/dotnet-architecture/eShopOnWeb"
+  },
+  "spring-projects/spring-petclinic": {
+   "slug": "spring-projects/spring-petclinic",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/spring-projects/spring-petclinic",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":7517918,\"node_id\":\"MDEwOlJlcG9zaXRvcnk3NTE3OTE4\",\"name\":\"spring-petclinic\",\"full_name\":\"spring-projects/spring-petclinic\",\"private\":false,\"owner\":{\"login\":\"spring-projects\",\"id\":317776,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjMxNzc3Ng==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/317776?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/spring-projects\",\"html_url\":\"https://github.com/spring-projects\",\"followers_url\":\"https://api.github.com/users/spring-projects/followers\",\"following_url\":\"https://api.github.com/users/spring-projects/following{/other_user}\",\"gists_url\":\"https://",
+   "location_verbatim": "",
+   "rate_remaining": "4995",
+   "verdict": "alive",
+   "full_name": "spring-projects/spring-petclinic",
+   "html_url": "https://github.com/spring-projects/spring-petclinic"
+  },
+  "swe-smith/swe-smith": {
+   "slug": "swe-smith/swe-smith",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/swe-smith/swe-smith",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4994",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "artichoke/artichoke": {
+   "slug": "artichoke/artichoke",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/artichoke/artichoke",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":199196552,\"node_id\":\"MDEwOlJlcG9zaXRvcnkxOTkxOTY1NTI=\",\"name\":\"artichoke\",\"full_name\":\"artichoke/artichoke\",\"private\":false,\"owner\":{\"login\":\"artichoke\",\"id\":52906958,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjUyOTA2OTU4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/52906958?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/artichoke\",\"html_url\":\"https://github.com/artichoke\",\"followers_url\":\"https://api.github.com/users/artichoke/followers\",\"following_url\":\"https://api.github.com/users/artichoke/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/artichoke/gists{/gi",
+   "location_verbatim": "",
+   "rate_remaining": "4993",
+   "verdict": "alive",
+   "full_name": "artichoke/artichoke",
+   "html_url": "https://github.com/artichoke/artichoke"
+  },
+  "yoheikikuta/babyagi": {
+   "slug": "yoheikikuta/babyagi",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/yoheikikuta/babyagi",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4992",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "balena-os/balenaos": {
+   "slug": "balena-os/balenaos",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/balena-os/balenaos",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4991",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "trentm/node-bunyan": {
+   "slug": "trentm/node-bunyan",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/trentm/node-bunyan",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":3302795,\"node_id\":\"MDEwOlJlcG9zaXRvcnkzMzAyNzk1\",\"name\":\"node-bunyan\",\"full_name\":\"trentm/node-bunyan\",\"private\":false,\"owner\":{\"login\":\"trentm\",\"id\":46866,\"node_id\":\"MDQ6VXNlcjQ2ODY2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/46866?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/trentm\",\"html_url\":\"https://github.com/trentm\",\"followers_url\":\"https://api.github.com/users/trentm/followers\",\"following_url\":\"https://api.github.com/users/trentm/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/trentm/gists{/gist_id}\",\"starred_url\":\"https://api.github.com",
+   "location_verbatim": "",
+   "rate_remaining": "4990",
+   "verdict": "alive",
+   "full_name": "trentm/node-bunyan",
+   "html_url": "https://github.com/trentm/node-bunyan"
+  },
+  "electrode-io/electrode": {
+   "slug": "electrode-io/electrode",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/electrode-io/electrode",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":67538104,\"node_id\":\"MDEwOlJlcG9zaXRvcnk2NzUzODEwNA==\",\"name\":\"electrode\",\"full_name\":\"electrode-io/electrode\",\"private\":false,\"owner\":{\"login\":\"electrode-io\",\"id\":20847973,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjIwODQ3OTcz\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/20847973?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/electrode-io\",\"html_url\":\"https://github.com/electrode-io\",\"followers_url\":\"https://api.github.com/users/electrode-io/followers\",\"following_url\":\"https://api.github.com/users/electrode-io/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/el",
+   "location_verbatim": "",
+   "rate_remaining": "4989",
+   "verdict": "alive",
+   "full_name": "electrode-io/electrode",
+   "html_url": "https://github.com/electrode-io/electrode"
+  },
+  "dvyukov/go-fuzz": {
+   "slug": "dvyukov/go-fuzz",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/dvyukov/go-fuzz",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":33994380,\"node_id\":\"MDEwOlJlcG9zaXRvcnkzMzk5NDM4MA==\",\"name\":\"go-fuzz\",\"full_name\":\"dvyukov/go-fuzz\",\"private\":false,\"owner\":{\"login\":\"dvyukov\",\"id\":1095328,\"node_id\":\"MDQ6VXNlcjEwOTUzMjg=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1095328?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/dvyukov\",\"html_url\":\"https://github.com/dvyukov\",\"followers_url\":\"https://api.github.com/users/dvyukov/followers\",\"following_url\":\"https://api.github.com/users/dvyukov/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/dvyukov/gists{/gist_id}\",\"starred_url\":\"https://ap",
+   "location_verbatim": "",
+   "rate_remaining": "4988",
+   "verdict": "alive",
+   "full_name": "dvyukov/go-fuzz",
+   "html_url": "https://github.com/dvyukov/go-fuzz"
+  },
+  "laminas/laminas": {
+   "slug": "laminas/laminas",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/laminas/laminas",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4987",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "legendapp/legend-state": {
+   "slug": "legendapp/legend-state",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/legendapp/legend-state",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":516262843,\"node_id\":\"R_kgDOHsWLuw\",\"name\":\"legend-state\",\"full_name\":\"LegendApp/legend-state\",\"private\":false,\"owner\":{\"login\":\"LegendApp\",\"id\":60373862,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjYwMzczODYy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/60373862?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/LegendApp\",\"html_url\":\"https://github.com/LegendApp\",\"followers_url\":\"https://api.github.com/users/LegendApp/followers\",\"following_url\":\"https://api.github.com/users/LegendApp/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/LegendApp/gists{/gist_id}\",\"starr",
+   "location_verbatim": "",
+   "rate_remaining": "4986",
+   "verdict": "alive",
+   "full_name": "LegendApp/legend-state",
+   "html_url": "https://github.com/LegendApp/legend-state"
+  },
+  "rapid7/metasploit-framework": {
+   "slug": "rapid7/metasploit-framework",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/rapid7/metasploit-framework",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":2293158,\"node_id\":\"MDEwOlJlcG9zaXRvcnkyMjkzMTU4\",\"name\":\"metasploit-framework\",\"full_name\":\"rapid7/metasploit-framework\",\"private\":false,\"owner\":{\"login\":\"rapid7\",\"id\":1013671,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjEwMTM2NzE=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1013671?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/rapid7\",\"html_url\":\"https://github.com/rapid7\",\"followers_url\":\"https://api.github.com/users/rapid7/followers\",\"following_url\":\"https://api.github.com/users/rapid7/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/rapid7/gists{/gist_id}\"",
+   "location_verbatim": "",
+   "rate_remaining": "4985",
+   "verdict": "alive",
+   "full_name": "rapid7/metasploit-framework",
+   "html_url": "https://github.com/rapid7/metasploit-framework"
+  },
+  "octokit/rest": {
+   "slug": "octokit/rest",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/octokit/rest",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4984",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "openai/swarm": {
+   "slug": "openai/swarm",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/openai/swarm",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":761974775,\"node_id\":\"R_kgDOLWrP9w\",\"name\":\"swarm\",\"full_name\":\"openai/swarm\",\"private\":false,\"owner\":{\"login\":\"openai\",\"id\":14957082,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/14957082?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/openai\",\"html_url\":\"https://github.com/openai\",\"followers_url\":\"https://api.github.com/users/openai/followers\",\"following_url\":\"https://api.github.com/users/openai/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/openai/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/use",
+   "location_verbatim": "",
+   "rate_remaining": "4983",
+   "verdict": "alive",
+   "full_name": "openai/swarm",
+   "html_url": "https://github.com/openai/swarm"
+  },
+  "polardb/polardb-postgresql": {
+   "slug": "polardb/polardb-postgresql",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/polardb/polardb-postgresql",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4982",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "praisonai/praisonai": {
+   "slug": "praisonai/praisonai",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/praisonai/praisonai",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4981",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "ractivejs/ractive": {
+   "slug": "ractivejs/ractive",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/ractivejs/ractive",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":5245894,\"node_id\":\"MDEwOlJlcG9zaXRvcnk1MjQ1ODk0\",\"name\":\"ractive\",\"full_name\":\"ractivejs/ractive\",\"private\":false,\"owner\":{\"login\":\"ractivejs\",\"id\":4751469,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjQ3NTE0Njk=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/4751469?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/ractivejs\",\"html_url\":\"https://github.com/ractivejs\",\"followers_url\":\"https://api.github.com/users/ractivejs/followers\",\"following_url\":\"https://api.github.com/users/ractivejs/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/ractivejs/gists{/gist_id}\",\"sta",
+   "location_verbatim": "",
+   "rate_remaining": "4980",
+   "verdict": "alive",
+   "full_name": "ractivejs/ractive",
+   "html_url": "https://github.com/ractivejs/ractive"
+  },
+  "sap-architecture/sap-hana": {
+   "slug": "sap-architecture/sap-hana",
+   "http_status": 200,
+   "api_url": "https://api.github.com/repos/sap-architecture/sap-hana",
+   "error_verbatim": "",
+   "body_verbatim": "{\"id\":200651728,\"node_id\":\"MDEwOlJlcG9zaXRvcnkyMDA2NTE3Mjg=\",\"name\":\"sap-hana\",\"full_name\":\"sap-architecture/sap-hana\",\"private\":false,\"owner\":{\"login\":\"sap-architecture\",\"id\":53771485,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjUzNzcxNDg1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/53771485?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/sap-architecture\",\"html_url\":\"https://github.com/sap-architecture\",\"followers_url\":\"https://api.github.com/users/sap-architecture/followers\",\"following_url\":\"https://api.github.com/users/sap-architecture/following{/other_user}\",\"gists_url\":\"https://",
+   "location_verbatim": "",
+   "rate_remaining": "4979",
+   "verdict": "alive",
+   "full_name": "sap-architecture/sap-hana",
+   "html_url": "https://github.com/sap-architecture/sap-hana"
+  },
+  "jslicense/spdx-correct": {
+   "slug": "jslicense/spdx-correct",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/jslicense/spdx-correct",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4978",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "jslicense/spdx-expression-parse": {
+   "slug": "jslicense/spdx-expression-parse",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/jslicense/spdx-expression-parse",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4977",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "substack/text-table": {
+   "slug": "substack/text-table",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/substack/text-table",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4976",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "sponsors/gaborbernat": {
+   "slug": "sponsors/gaborbernat",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/sponsors/gaborbernat",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4975",
+   "verdict": "dead",
+   "message": "Not Found"
+  },
+  "xinferenceio/xinference": {
+   "slug": "xinferenceio/xinference",
+   "http_status": 404,
+   "api_url": "https://api.github.com/repos/xinferenceio/xinference",
+   "error_verbatim": "HTTPError 404 Not Found",
+   "body_verbatim": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+   "location_verbatim": "",
+   "rate_remaining": "4974",
+   "verdict": "dead",
+   "message": "Not Found"
+  }
+ },
+ "successors": {
+  "upstash/docs7": {
+   "channels_tried": [
+    "c-npm",
+    "b-official_site"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(c) npm registry GET https://registry.npmjs.org/%40upstash%2Fdocs7: dist-tags.latest='0.1.15' versions['0.1.15'].repository.url='git+https://github.com/upstash/docs7.git'",
+    "(c) registry points back at dead slug 'upstash/docs7' - no successor",
+    "(b) official_site GET https://docs7.dev: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs [] (need exactly one repo-root evidenced successor)"
+   ]
+  },
+  "clickhouse/clickbench": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "commit0/commit0": {
+   "channels_tried": [
+    "b-official_site(none)"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) record resource:commit0 has no links.official_site in catalog"
+   ]
+  },
+  "dotnet-architecture/eshoponweb": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "spring-projects/spring-petclinic": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "swe-smith/swe-smith": {
+   "channels_tried": [
+    "b-official_site(none)"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) record resource:swe-smith has no links.official_site in catalog"
+   ]
+  },
+  "artichoke/artichoke": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "yoheikikuta/babyagi": {
+   "channels_tried": [
+    "b-official_site(none)"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) record tech:babyagi has no links.official_site in catalog"
+   ]
+  },
+  "balena-os/balenaos": {
+   "channels_tried": [
+    "b-official_site"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) official_site GET https://www.balena.io/: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs ['https://github.com/balena-io'] (need exactly one repo-root evidenced successor)"
+   ]
+  },
+  "trentm/node-bunyan": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "electrode-io/electrode": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "dvyukov/go-fuzz": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "laminas/laminas": {
+   "channels_tried": [
+    "b-official_site"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) official_site GET https://getlaminas.org: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs ['https://github.com/laminas', 'https://github.com/laminas/technical-steering-committee/blob/main/LICENSE.md'] (need exactly one repo-root evidenced successor)"
+   ]
+  },
+  "legendapp/legend-state": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "rapid7/metasploit-framework": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "octokit/rest": {
+   "channels_tried": [
+    "c-npm"
+   ],
+   "draft_slug": "octokit/rest.js",
+   "source_url": "https://registry.npmjs.org/%40octokit%2Frest",
+   "evidence_notes": [
+    "(c) npm registry GET https://registry.npmjs.org/%40octokit%2Frest: dist-tags.latest='22.0.1' versions['22.0.1'].repository.url='git+https://github.com/octokit/rest.js.git'",
+    "GET https://api.github.com/repos/octokit/rest.js: 200 full_name='octokit/rest.js' html_url='https://github.com/octokit/rest.js'"
+   ]
+  },
+  "openai/swarm": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "polardb/polardb-postgresql": {
+   "channels_tried": [
+    "b-official_site"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(b) official_site GET https://www.alibabacloud.com/en/product/polardb?_p_lc=1: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs [] (need exactly one repo-root evidenced successor)"
+   ]
+  },
+  "praisonai/praisonai": {
+   "channels_tried": [
+    "c-pypi"
+   ],
+   "draft_slug": "MervinPraison/PraisonAI",
+   "source_url": "https://pypi.org/pypi/praisonai/json",
+   "evidence_notes": [
+    "(c) PyPI GET https://pypi.org/pypi/praisonai/json: info.project_urls['Repository']='https://github.com/mervinpraison/PraisonAI' info.version='4.9.1'",
+    "GET https://api.github.com/repos/mervinpraison/praisonai: 200 full_name='MervinPraison/PraisonAI' html_url='https://github.com/MervinPraison/PraisonAI'"
+   ]
+  },
+  "ractivejs/ractive": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "sap-architecture/sap-hana": {
+   "channels_tried": [],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": []
+  },
+  "jslicense/spdx-correct": {
+   "channels_tried": [
+    "c-npm"
+   ],
+   "draft_slug": "jslicense/spdx-correct.js",
+   "source_url": "https://registry.npmjs.org/spdx-correct",
+   "evidence_notes": [
+    "(c) npm registry GET https://registry.npmjs.org/spdx-correct: dist-tags.latest='4.0.0' versions['4.0.0'].repository.url='git+https://github.com/jslicense/spdx-correct.js.git'",
+    "GET https://api.github.com/repos/jslicense/spdx-correct.js: 200 full_name='jslicense/spdx-correct.js' html_url='https://github.com/jslicense/spdx-correct.js'"
+   ]
+  },
+  "jslicense/spdx-expression-parse": {
+   "channels_tried": [
+    "c-npm"
+   ],
+   "draft_slug": "jslicense/spdx-expression-parse.js",
+   "source_url": "https://registry.npmjs.org/spdx-expression-parse",
+   "evidence_notes": [
+    "(c) npm registry GET https://registry.npmjs.org/spdx-expression-parse: dist-tags.latest='5.0.0' versions['5.0.0'].repository.url='git+https://github.com/jslicense/spdx-expression-parse.js.git'",
+    "GET https://api.github.com/repos/jslicense/spdx-expression-parse.js: 200 full_name='jslicense/spdx-expression-parse.js' html_url='https://github.com/jslicense/spdx-expression-parse.js'"
+   ]
+  },
+  "substack/text-table": {
+   "channels_tried": [
+    "c-npm",
+    "b-official_site(none)"
+   ],
+   "draft_slug": null,
+   "source_url": null,
+   "evidence_notes": [
+    "(c) npm registry GET https://registry.npmjs.org/text-table: dist-tags.latest='0.2.0' versions['0.2.0'].repository.url='git://github.com/substack/text-table.git'",
+    "(c) registry points back at dead slug 'substack/text-table' - no successor",
+    "(b) record tech:text-table has no links.official_site in catalog"
+   ]
+  },
+  "sponsors/gaborbernat": {
+   "channels_tried": [
+    "c-pypi"
+   ],
+   "draft_slug": "pypa/virtualenv",
+   "source_url": "https://pypi.org/pypi/virtualenv/json",
+   "evidence_notes": [
+    "(c) PyPI GET https://pypi.org/pypi/virtualenv/json: info.project_urls['Homepage']='https://github.com/pypa/virtualenv' info.version='21.18.0'",
+    "GET https://api.github.com/repos/pypa/virtualenv: 200 full_name='pypa/virtualenv' html_url='https://github.com/pypa/virtualenv'"
+   ]
+  },
+  "xinferenceio/xinference": {
+   "channels_tried": [
+    "c-pypi"
+   ],
+   "draft_slug": "xorbitsai/inference",
+   "source_url": "https://pypi.org/pypi/xinference/json",
+   "evidence_notes": [
+    "(c) PyPI GET https://pypi.org/pypi/xinference/json: info.project_urls['Homepage']='https://github.com/xorbitsai/inference' info.version='5.0.0'",
+    "GET https://api.github.com/repos/xorbitsai/inference: 200 full_name='xorbitsai/inference' html_url='https://github.com/xorbitsai/inference'"
+   ]
+  }
+ },
+ "stats": {
+  "catalog_records": 3226,
+  "catalog_links_repository_unique_slugs": 2592,
+  "catalog_external_ids_unique_slugs": 2578,
+  "catalog_union_unique_slugs": 2594,
+  "residual_404near_distinct_slugs": 30,
+  "residual_slugs_not_in_catalog_repository": [
+   "balena-io/resin-site",
+   "egoist/hack",
+   "openbmc/openembedded-core",
+   "vhgcuong/exercism"
+  ],
+  "prompt_named_added": [],
+  "candidate_slugs": 26,
+  "candidate_records": 26
+ }
+}

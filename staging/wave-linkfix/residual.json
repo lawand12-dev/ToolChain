@@ -1,0 +1,354 @@
+[
+ {
+  "record_id": "mcp:docs7",
+  "status": "dead-no-successor",
+  "github_slug": "upstash/docs7",
+  "links_repository_before": "https://github.com/upstash/docs7",
+  "source_url": "https://api.github.com/repos/upstash/docs7",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/upstash/docs7: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [c-npm; b-official_site]: (c) npm registry GET https://registry.npmjs.org/%40upstash%2Fdocs7: dist-tags.latest='0.1.15' versions['0.1.15'].repository.url='git+https://github.com/upstash/docs7.git' | (c) registry points back at dead slug 'upstash/docs7' - no successor | (b) official_site GET https://docs7.dev: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs [] (need exactly one repo-root evidenced successor)",
+  "residual_sources": [
+   {
+    "file": "staging/wave-pricing-final2/residual.json",
+    "record_id": "mcp:docs7"
+   }
+  ]
+ },
+ {
+  "record_id": "resource:clickbench",
+  "status": "alive",
+  "github_slug": "clickhouse/clickbench",
+  "links_repository_before": "https://github.com/ClickHouse/ClickBench",
+  "source_url": "https://api.github.com/repos/clickhouse/clickbench",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":512901698,\"node_id\":\"R_kgDOHpJCQg\",\"name\":\"ClickBench\",\"full_name\":\"ClickHouse/ClickBench\",\"private\":false,\"owner\":{\"login\":\"ClickHouse\",\"id\":54801242,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjU0ODAxMjQy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/54801242?v=4\",\"gravatar_id\":\"\",\"url\":\"https:",
+  "reason": "GET https://api.github.com/repos/clickhouse/clickbench returned HTTP 200 this session (full_name='ClickHouse/ClickBench' html_url='https://github.com/ClickHouse/ClickBench'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'resource:clickbench'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "resource:clickbench"
+   }
+  ]
+ },
+ {
+  "record_id": "resource:commit0",
+  "status": "dead-no-successor",
+  "github_slug": "commit0/commit0",
+  "links_repository_before": "https://github.com/commit0/commit0",
+  "source_url": "https://api.github.com/repos/commit0/commit0",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/commit0/commit0: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site(none)]: (b) record resource:commit0 has no links.official_site in catalog",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "resource:commit0"
+   }
+  ]
+ },
+ {
+  "record_id": "resource:eshoponweb",
+  "status": "alive",
+  "github_slug": "dotnet-architecture/eshoponweb",
+  "links_repository_before": "https://github.com/dotnet-architecture/eShopOnWeb",
+  "source_url": "https://api.github.com/repos/dotnet-architecture/eshoponweb",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":83380995,\"node_id\":\"MDEwOlJlcG9zaXRvcnk4MzM4MDk5NQ==\",\"name\":\"eShopOnWeb\",\"full_name\":\"dotnet-architecture/eShopOnWeb\",\"private\":false,\"owner\":{\"login\":\"dotnet-architecture\",\"id\":27453006,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjI3NDUzMDA2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/2745300",
+  "reason": "GET https://api.github.com/repos/dotnet-architecture/eshoponweb returned HTTP 200 this session (full_name='dotnet-architecture/eShopOnWeb' html_url='https://github.com/dotnet-architecture/eShopOnWeb'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'resource:eshoponweb'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "resource:eshoponweb"
+   }
+  ]
+ },
+ {
+  "record_id": "resource:spring-petclinic",
+  "status": "alive",
+  "github_slug": "spring-projects/spring-petclinic",
+  "links_repository_before": "https://github.com/spring-projects/spring-petclinic",
+  "source_url": "https://api.github.com/repos/spring-projects/spring-petclinic",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":7517918,\"node_id\":\"MDEwOlJlcG9zaXRvcnk3NTE3OTE4\",\"name\":\"spring-petclinic\",\"full_name\":\"spring-projects/spring-petclinic\",\"private\":false,\"owner\":{\"login\":\"spring-projects\",\"id\":317776,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjMxNzc3Ng==\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/317776?v=4",
+  "reason": "GET https://api.github.com/repos/spring-projects/spring-petclinic returned HTTP 200 this session (full_name='spring-projects/spring-petclinic' html_url='https://github.com/spring-projects/spring-petclinic'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'resource:spring-petclinic'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "resource:spring-petclinic"
+   }
+  ]
+ },
+ {
+  "record_id": "resource:swe-smith",
+  "status": "dead-no-successor",
+  "github_slug": "swe-smith/swe-smith",
+  "links_repository_before": "https://github.com/SWE-smith/SWE-smith",
+  "source_url": "https://api.github.com/repos/swe-smith/swe-smith",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/swe-smith/swe-smith: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site(none)]: (b) record resource:swe-smith has no links.official_site in catalog",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "resource:swe-smith"
+   },
+   {
+    "file": "staging/wave-unversioned8/residual.json",
+    "record_id": "resource:swe-smith"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:artichoke",
+  "status": "alive",
+  "github_slug": "artichoke/artichoke",
+  "links_repository_before": "https://github.com/artichoke/artichoke",
+  "source_url": "https://api.github.com/repos/artichoke/artichoke",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":199196552,\"node_id\":\"MDEwOlJlcG9zaXRvcnkxOTkxOTY1NTI=\",\"name\":\"artichoke\",\"full_name\":\"artichoke/artichoke\",\"private\":false,\"owner\":{\"login\":\"artichoke\",\"id\":52906958,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjUyOTA2OTU4\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/52906958?v=4\",\"gravatar_id\":",
+  "reason": "GET https://api.github.com/repos/artichoke/artichoke returned HTTP 200 this session (full_name='artichoke/artichoke' html_url='https://github.com/artichoke/artichoke'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'tech:artichoke'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:artichoke"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:babyagi",
+  "status": "dead-no-successor",
+  "github_slug": "yoheikikuta/babyagi",
+  "links_repository_before": "https://github.com/yoheikikuta/babyagi",
+  "source_url": "https://api.github.com/repos/yoheikikuta/babyagi",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/yoheikikuta/babyagi: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site(none)]: (b) record tech:babyagi has no links.official_site in catalog",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:babyagi"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:balena",
+  "status": "dead-no-successor",
+  "github_slug": "balena-os/balenaos",
+  "links_repository_before": "https://github.com/balena-os/balenaos",
+  "source_url": "https://api.github.com/repos/balena-os/balenaos",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/balena-os/balenaos: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site]: (b) official_site GET https://www.balena.io/: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs ['https://github.com/balena-io'] (need exactly one repo-root evidenced successor)",
+  "residual_sources": [
+   {
+    "file": "staging/wave-license3/residual.json",
+    "record_id": "tech:balena"
+   },
+   {
+    "file": "staging/wave-license5/residual.json",
+    "record_id": "tech:balena"
+   },
+   {
+    "file": "staging/wave-license6/residual.json",
+    "record_id": "tech:balena"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:bunyan",
+  "status": "alive",
+  "github_slug": "trentm/node-bunyan",
+  "links_repository_before": "https://github.com/trentm/node-bunyan",
+  "source_url": "https://api.github.com/repos/trentm/node-bunyan",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":3302795,\"node_id\":\"MDEwOlJlcG9zaXRvcnkzMzAyNzk1\",\"name\":\"node-bunyan\",\"full_name\":\"trentm/node-bunyan\",\"private\":false,\"owner\":{\"login\":\"trentm\",\"id\":46866,\"node_id\":\"MDQ6VXNlcjQ2ODY2\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/46866?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.c",
+  "reason": "GET https://api.github.com/repos/trentm/node-bunyan returned HTTP 200 this session (full_name='trentm/node-bunyan' html_url='https://github.com/trentm/node-bunyan'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-latest-github/residual.json', 'record_id': 'tech:bunyan'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-latest-github/residual.json",
+    "record_id": "tech:bunyan"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:electrode",
+  "status": "alive",
+  "github_slug": "electrode-io/electrode",
+  "links_repository_before": "https://github.com/electrode-io/electrode",
+  "source_url": "https://api.github.com/repos/electrode-io/electrode",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":67538104,\"node_id\":\"MDEwOlJlcG9zaXRvcnk2NzUzODEwNA==\",\"name\":\"electrode\",\"full_name\":\"electrode-io/electrode\",\"private\":false,\"owner\":{\"login\":\"electrode-io\",\"id\":20847973,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjIwODQ3OTcz\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/20847973?v=4\",\"gravatar",
+  "reason": "GET https://api.github.com/repos/electrode-io/electrode returned HTTP 200 this session (full_name='electrode-io/electrode' html_url='https://github.com/electrode-io/electrode'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'tech:electrode'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:electrode"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:go-fuzz",
+  "status": "alive",
+  "github_slug": "dvyukov/go-fuzz",
+  "links_repository_before": "https://github.com/dvyukov/go-fuzz",
+  "source_url": "https://api.github.com/repos/dvyukov/go-fuzz",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":33994380,\"node_id\":\"MDEwOlJlcG9zaXRvcnkzMzk5NDM4MA==\",\"name\":\"go-fuzz\",\"full_name\":\"dvyukov/go-fuzz\",\"private\":false,\"owner\":{\"login\":\"dvyukov\",\"id\":1095328,\"node_id\":\"MDQ6VXNlcjEwOTUzMjg=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1095328?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.g",
+  "reason": "GET https://api.github.com/repos/dvyukov/go-fuzz returned HTTP 200 this session (full_name='dvyukov/go-fuzz' html_url='https://github.com/dvyukov/go-fuzz'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'tech:go-fuzz'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:go-fuzz"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:laminas",
+  "status": "dead-no-successor",
+  "github_slug": "laminas/laminas",
+  "links_repository_before": "https://github.com/laminas/laminas",
+  "source_url": "https://api.github.com/repos/laminas/laminas",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/laminas/laminas: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site]: (b) official_site GET https://getlaminas.org: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs ['https://github.com/laminas', 'https://github.com/laminas/technical-steering-committee/blob/main/LICENSE.md'] (need exactly one repo-root evidenced successor)",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:laminas"
+   },
+   {
+    "file": "staging/wave-unversioned8/residual.json",
+    "record_id": "tech:laminas"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:legend-state",
+  "status": "alive",
+  "github_slug": "legendapp/legend-state",
+  "links_repository_before": "https://github.com/LegendApp/legend-state",
+  "source_url": "https://api.github.com/repos/legendapp/legend-state",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":516262843,\"node_id\":\"R_kgDOHsWLuw\",\"name\":\"legend-state\",\"full_name\":\"LegendApp/legend-state\",\"private\":false,\"owner\":{\"login\":\"LegendApp\",\"id\":60373862,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjYwMzczODYy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/60373862?v=4\",\"gravatar_id\":\"\",\"url\":\"http",
+  "reason": "GET https://api.github.com/repos/legendapp/legend-state returned HTTP 200 this session (full_name='LegendApp/legend-state' html_url='https://github.com/LegendApp/legend-state'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-latest-github/residual.json', 'record_id': 'tech:legend-state'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-latest-github/residual.json",
+    "record_id": "tech:legend-state"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:metasploit",
+  "status": "alive",
+  "github_slug": "rapid7/metasploit-framework",
+  "links_repository_before": "https://github.com/rapid7/metasploit-framework",
+  "source_url": "https://api.github.com/repos/rapid7/metasploit-framework",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":2293158,\"node_id\":\"MDEwOlJlcG9zaXRvcnkyMjkzMTU4\",\"name\":\"metasploit-framework\",\"full_name\":\"rapid7/metasploit-framework\",\"private\":false,\"owner\":{\"login\":\"rapid7\",\"id\":1013671,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjEwMTM2NzE=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/1013671?v=4\",\"grava",
+  "reason": "GET https://api.github.com/repos/rapid7/metasploit-framework returned HTTP 200 this session (full_name='rapid7/metasploit-framework' html_url='https://github.com/rapid7/metasploit-framework'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'tech:metasploit'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:metasploit"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:openai-swarm",
+  "status": "alive",
+  "github_slug": "openai/swarm",
+  "links_repository_before": "https://github.com/openai/swarm",
+  "source_url": "https://api.github.com/repos/openai/swarm",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":761974775,\"node_id\":\"R_kgDOLWrP9w\",\"name\":\"swarm\",\"full_name\":\"openai/swarm\",\"private\":false,\"owner\":{\"login\":\"openai\",\"id\":14957082,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/14957082?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/u",
+  "reason": "GET https://api.github.com/repos/openai/swarm returned HTTP 200 this session (full_name='openai/swarm' html_url='https://github.com/openai/swarm'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-unversioned2/residual.json', 'record_id': 'tech:openai-swarm'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:openai-swarm"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:polardb",
+  "status": "dead-no-successor",
+  "github_slug": "polardb/polardb-postgresql",
+  "links_repository_before": "https://github.com/polardb/polardb-postgresql",
+  "source_url": "https://api.github.com/repos/polardb/polardb-postgresql",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/polardb/polardb-postgresql: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [b-official_site]: (b) official_site GET https://www.alibabacloud.com/en/product/polardb?_p_lc=1: HTTP 200 with 0 distinct other repo-root github slug(s) []; excluded deep/non-root hrefs [] (need exactly one repo-root evidenced successor)",
+  "residual_sources": [
+   {
+    "file": "staging/wave-registry2/residual.json",
+    "record_id": "tech:polardb"
+   },
+   {
+    "file": "staging/wave-unversioned2/residual.json",
+    "record_id": "tech:polardb"
+   },
+   {
+    "file": "staging/wave-unversioned8/residual.json",
+    "record_id": "tech:polardb"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:ractive",
+  "status": "alive",
+  "github_slug": "ractivejs/ractive",
+  "links_repository_before": "https://github.com/ractivejs/ractive",
+  "source_url": "https://api.github.com/repos/ractivejs/ractive",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":5245894,\"node_id\":\"MDEwOlJlcG9zaXRvcnk1MjQ1ODk0\",\"name\":\"ractive\",\"full_name\":\"ractivejs/ractive\",\"private\":false,\"owner\":{\"login\":\"ractivejs\",\"id\":4751469,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjQ3NTE0Njk=\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/4751469?v=4\",\"gravatar_id\":\"\",\"url\":\"ht",
+  "reason": "GET https://api.github.com/repos/ractivejs/ractive returned HTTP 200 this session (full_name='ractivejs/ractive' html_url='https://github.com/ractivejs/ractive'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-latest-github/residual.json', 'record_id': 'tech:ractive'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-latest-github/residual.json",
+    "record_id": "tech:ractive"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:sap-hana",
+  "status": "alive",
+  "github_slug": "sap-architecture/sap-hana",
+  "links_repository_before": "https://github.com/sap-architecture/sap-hana",
+  "source_url": "https://api.github.com/repos/sap-architecture/sap-hana",
+  "http_status": 200,
+  "error_verbatim": "{\"id\":200651728,\"node_id\":\"MDEwOlJlcG9zaXRvcnkyMDA2NTE3Mjg=\",\"name\":\"sap-hana\",\"full_name\":\"sap-architecture/sap-hana\",\"private\":false,\"owner\":{\"login\":\"sap-architecture\",\"id\":53771485,\"node_id\":\"MDEyOk9yZ2FuaXphdGlvbjUzNzcxNDg1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/53771485?v=4\",\"g",
+  "reason": "GET https://api.github.com/repos/sap-architecture/sap-hana returned HTTP 200 this session (full_name='sap-architecture/sap-hana' html_url='https://github.com/sap-architecture/sap-hana'); residual 404 was for a sub-endpoint (e.g. releases/latest), not the repository. sources=[{'file': 'staging/wave-registry2/residual.json', 'record_id': 'tech:sap-hana'}]",
+  "residual_sources": [
+   {
+    "file": "staging/wave-registry2/residual.json",
+    "record_id": "tech:sap-hana"
+   }
+  ]
+ },
+ {
+  "record_id": "tech:text-table",
+  "status": "dead-no-successor",
+  "github_slug": "substack/text-table",
+  "links_repository_before": "https://github.com/substack/text-table",
+  "source_url": "https://api.github.com/repos/substack/text-table",
+  "http_status": 404,
+  "error_verbatim": "HTTPError 404 Not Found",
+  "reason": "GET https://api.github.com/repos/substack/text-table: 404 verbatim body='{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}' error='HTTPError 404 Not Found'; successor channels tried [c-npm; b-official_site(none)]: (c) npm registry GET https://registry.npmjs.org/text-table: dist-tags.latest='0.2.0' versions['0.2.0'].repository.url='git://github.com/substack/text-table.git' | (c) registry points back at dead slug 'substack/text-table' - no successor | (b) record tech:text-table has no links.official_site in catalog",
+  "residual_sources": [
+   {
+    "file": "staging/wave-relationships6/residual.json",
+    "record_id": "tech:text-table"
+   },
+   {
+    "file": "staging/wave-relationships7/residual.json",
+    "record_id": "tech:text-table"
+   },
+   {
+    "file": "staging/wave-relationships8/residual.json",
+    "record_id": "tech:text-table"
+   }
+  ]
+ }
+]

@@ -1,0 +1,77 @@
+{
+ "observed_at": "2026-12-14",
+ "drafts": [
+  {
+   "record_id": "tech:octokit-rest",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40octokit%2Frest",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/octokit/rest",
+     "draft_after": "https://github.com/octokit/rest.js",
+     "evidence_note": "(c) npm registry GET https://registry.npmjs.org/%40octokit%2Frest: dist-tags.latest='22.0.1' versions['22.0.1'].repository.url='git+https://github.com/octokit/rest.js.git'; GET https://api.github.com/repos/octokit/rest.js: 200 full_name='octokit/rest.js' html_url='https://github.com/octokit/rest.js'"
+    }
+   }
+  },
+  {
+   "record_id": "tech:praisonai",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pypi.org/pypi/praisonai/json",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/PraisonAI/PraisonAI",
+     "draft_after": "https://github.com/MervinPraison/PraisonAI",
+     "evidence_note": "(c) PyPI GET https://pypi.org/pypi/praisonai/json: info.project_urls['Repository']='https://github.com/mervinpraison/PraisonAI' info.version='4.9.1'; GET https://api.github.com/repos/mervinpraison/praisonai: 200 full_name='MervinPraison/PraisonAI' html_url='https://github.com/MervinPraison/PraisonAI'"
+    }
+   }
+  },
+  {
+   "record_id": "tech:spdx-correct",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/spdx-correct",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/jslicense/spdx-correct",
+     "draft_after": "https://github.com/jslicense/spdx-correct.js",
+     "evidence_note": "(c) npm registry GET https://registry.npmjs.org/spdx-correct: dist-tags.latest='4.0.0' versions['4.0.0'].repository.url='git+https://github.com/jslicense/spdx-correct.js.git'; GET https://api.github.com/repos/jslicense/spdx-correct.js: 200 full_name='jslicense/spdx-correct.js' html_url='https://github.com/jslicense/spdx-correct.js'"
+    }
+   }
+  },
+  {
+   "record_id": "tech:spdx-expression-parse",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/spdx-expression-parse",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/jslicense/spdx-expression-parse",
+     "draft_after": "https://github.com/jslicense/spdx-expression-parse.js",
+     "evidence_note": "(c) npm registry GET https://registry.npmjs.org/spdx-expression-parse: dist-tags.latest='5.0.0' versions['5.0.0'].repository.url='git+https://github.com/jslicense/spdx-expression-parse.js.git'; GET https://api.github.com/repos/jslicense/spdx-expression-parse.js: 200 full_name='jslicense/spdx-expression-parse.js' html_url='https://github.com/jslicense/spdx-expression-parse.js'"
+    }
+   }
+  },
+  {
+   "record_id": "tech:virtualenv",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pypi.org/pypi/virtualenv/json",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/sponsors/gaborbernat",
+     "draft_after": "https://github.com/pypa/virtualenv",
+     "evidence_note": "(c) PyPI GET https://pypi.org/pypi/virtualenv/json: info.project_urls['Homepage']='https://github.com/pypa/virtualenv' info.version='21.18.0'; GET https://api.github.com/repos/pypa/virtualenv: 200 full_name='pypa/virtualenv' html_url='https://github.com/pypa/virtualenv'"
+    }
+   }
+  },
+  {
+   "record_id": "tech:xinference",
+   "observed_at": "2026-12-14",
+   "source_url": "https://pypi.org/pypi/xinference/json",
+   "fields": {
+    "links.repository": {
+     "before": "https://github.com/xinferenceio/xinference",
+     "draft_after": "https://github.com/xorbitsai/inference",
+     "evidence_note": "(c) PyPI GET https://pypi.org/pypi/xinference/json: info.project_urls['Homepage']='https://github.com/xorbitsai/inference' info.version='5.0.0'; GET https://api.github.com/repos/xorbitsai/inference: 200 full_name='xorbitsai/inference' html_url='https://github.com/xorbitsai/inference'"
+    }
+   }
+  }
+ ]
+}
