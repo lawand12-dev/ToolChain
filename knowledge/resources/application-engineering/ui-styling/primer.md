@@ -42,30 +42,48 @@ versions:
     - major: '12'
       status: eol
       released_at: '2019-02-19'
+      snapshot_path: "knowledge/versions/tech-primer/12.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '13'
       status: eol
       released_at: '2019-09-13'
+      snapshot_path: "knowledge/versions/tech-primer/13.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '14'
       status: eol
       released_at: '2019-12-04'
+      snapshot_path: "knowledge/versions/tech-primer/14.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '15'
       status: eol
       released_at: '2020-07-03'
+      snapshot_path: "knowledge/versions/tech-primer/15.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '16'
       status: eol
       released_at: '2021-03-25'
+      snapshot_path: "knowledge/versions/tech-primer/16.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '17'
       status: eol
       released_at: '2021-05-12'
+      snapshot_path: "knowledge/versions/tech-primer/17.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '18'
       status: eol
       released_at: '2021-10-08'
+      snapshot_path: "knowledge/versions/tech-primer/18.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '19'
       status: eol
       released_at: '2021-11-19'
+      snapshot_path: "knowledge/versions/tech-primer/19.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '20'
       status: eol
       released_at: '2022-04-29'
+      snapshot_path: "knowledge/versions/tech-primer/20.md"
+      migration_url: "https://registry.npmjs.org/%40primer%2Fcss"
     - major: '21'
       status: unknown
       released_at: '2023-03-31'

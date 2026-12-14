@@ -42,6 +42,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2020-10-20'
+      snapshot_path: "knowledge/versions/tech-psalm/4.md"
+      migration_url: "https://api.github.com/repos/vimeo/psalm/releases?per_page=100&page=1"
     - major: '5'
       status: unknown
       released_at: '2022-11-30'

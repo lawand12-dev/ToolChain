@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2020-03-16"},{"major":"2","status":"eol","released_at":"2020-06-17"},{"major":"3","status":"eol","released_at":"2021-04-19"},{"major":"4","status":"unknown","released_at":"2023-03-08"},{"major":"5","status":"current","released_at":"2026-04-21"}]}
+versions: {"scheme":"semver","latest_stable":"5.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2020-03-16"},{"major":"2","status":"eol","released_at":"2020-06-17","snapshot_path":"knowledge/versions/tech-pulumi-docker/2.md","migration_url":"https://registry.npmjs.org/%40pulumi%2Fdocker"},{"major":"3","status":"eol","released_at":"2021-04-19","snapshot_path":"knowledge/versions/tech-pulumi-docker/3.md","migration_url":"https://registry.npmjs.org/%40pulumi%2Fdocker"},{"major":"4","status":"unknown","released_at":"2023-03-08"},{"major":"5","status":"current","released_at":"2026-04-21"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Pulumi package for interacting with Docker in Pulumi programs."

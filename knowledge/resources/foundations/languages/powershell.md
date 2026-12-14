@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: PowerShell 7+ is cross-platform on .NET; Windows PowerShell 5.1 is the legacy in-box edition.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-02-24"},{"major":"6","status":"eol","released_at":"2018-01-20","eol_at":"2020-09-04"},{"major":"7","status":"current","released_at":"2020-03-04"}]}
+versions: {"scheme":"semver","latest_stable":"7.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-02-24"},{"major":"6","status":"eol","released_at":"2018-01-20","eol_at":"2020-09-04","snapshot_path":"knowledge/versions/tech-powershell/6.md","migration_url":"https://endoflife.date/api/v1/products/powershell/releases/6.2"},{"major":"7","status":"current","released_at":"2020-03-04"}]}
 fit:
   use_when:
     - statement: You administer Windows, Azure, or Microsoft 365 estates, or automate object pipelines across operating systems.

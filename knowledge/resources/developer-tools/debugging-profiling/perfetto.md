@@ -46,69 +46,113 @@ versions:
     - major: '19'
       status: eol
       released_at: '2021-09-23'
+      snapshot_path: "knowledge/versions/tech-perfetto/19.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '20'
       status: eol
       released_at: '2021-10-05'
+      snapshot_path: "knowledge/versions/tech-perfetto/20.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '21'
       status: eol
       released_at: '2021-11-02'
+      snapshot_path: "knowledge/versions/tech-perfetto/21.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '22'
       status: eol
       released_at: '2021-12-07'
+      snapshot_path: "knowledge/versions/tech-perfetto/22.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '23'
       status: eol
       released_at: '2022-01-12'
+      snapshot_path: "knowledge/versions/tech-perfetto/23.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '24'
       status: eol
       released_at: '2022-02-09'
+      snapshot_path: "knowledge/versions/tech-perfetto/24.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '25'
       status: eol
       released_at: '2022-04-04'
+      snapshot_path: "knowledge/versions/tech-perfetto/25.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '26'
       status: eol
       released_at: '2022-06-13'
+      snapshot_path: "knowledge/versions/tech-perfetto/26.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '27'
       status: eol
       released_at: '2022-07-04'
+      snapshot_path: "knowledge/versions/tech-perfetto/27.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '28'
       status: eol
       released_at: '2022-08-02'
+      snapshot_path: "knowledge/versions/tech-perfetto/28.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '29'
       status: eol
       released_at: '2022-09-07'
+      snapshot_path: "knowledge/versions/tech-perfetto/29.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '30'
       status: eol
       released_at: '2022-10-06'
+      snapshot_path: "knowledge/versions/tech-perfetto/30.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '31'
       status: eol
       released_at: '2022-11-09'
+      snapshot_path: "knowledge/versions/tech-perfetto/31.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '32'
       status: eol
       released_at: '2023-02-01'
+      snapshot_path: "knowledge/versions/tech-perfetto/32.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '33'
       status: eol
       released_at: '2023-03-03'
+      snapshot_path: "knowledge/versions/tech-perfetto/33.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '34'
       status: eol
       released_at: '2023-05-02'
+      snapshot_path: "knowledge/versions/tech-perfetto/34.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '35'
       status: eol
       released_at: '2023-06-08'
+      snapshot_path: "knowledge/versions/tech-perfetto/35.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '36'
       status: eol
       released_at: '2023-07-06'
+      snapshot_path: "knowledge/versions/tech-perfetto/36.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '37'
       status: eol
       released_at: '2023-08-10'
+      snapshot_path: "knowledge/versions/tech-perfetto/37.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '38'
       status: eol
       released_at: '2023-10-09'
+      snapshot_path: "knowledge/versions/tech-perfetto/38.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '39'
       status: eol
       released_at: '2023-11-15'
+      snapshot_path: "knowledge/versions/tech-perfetto/39.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '40'
       status: eol
       released_at: '2023-12-05'
+      snapshot_path: "knowledge/versions/tech-perfetto/40.md"
+      migration_url: "https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1"
     - major: '41'
       status: unknown
       released_at: '2024-01-11'

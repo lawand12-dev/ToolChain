@@ -47,9 +47,13 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-03-22'
+      snapshot_path: "knowledge/versions/tech-prism/2.md"
+      migration_url: "https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2019-07-16'
+      snapshot_path: "knowledge/versions/tech-prism/3.md"
+      migration_url: "https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2020-08-25'

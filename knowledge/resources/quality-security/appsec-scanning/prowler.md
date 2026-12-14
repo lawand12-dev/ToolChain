@@ -52,6 +52,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-11-27'
+      snapshot_path: "knowledge/versions/tech-prowler/2.md"
+      migration_url: "https://api.github.com/repos/prowler-cloud/prowler/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2022-12-21'

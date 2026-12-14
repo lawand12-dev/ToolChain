@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-02-19"},{"major":"1","status":"eol","released_at":"2015-12-01"},{"major":"2","status":"eol","released_at":"2018-03-05"},{"major":"3","status":"current","released_at":"2021-11-27"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-02-19"},{"major":"1","status":"eol","released_at":"2015-12-01","snapshot_path":"knowledge/versions/tech-plop/1.md","migration_url":"https://registry.npmjs.org/plop"},{"major":"2","status":"eol","released_at":"2018-03-05","snapshot_path":"knowledge/versions/tech-plop/2.md","migration_url":"https://registry.npmjs.org/plop"},{"major":"3","status":"current","released_at":"2021-11-27"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Micro-generator framework that makes it easy for an entire team to create files with a level of uniformity."

@@ -49,9 +49,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2012-08-26'
+      snapshot_path: "knowledge/versions/tech-peewee/1.md"
+      migration_url: "https://pypi.org/pypi/peewee/json"
     - major: '2'
       status: eol
       released_at: '2012-10-08'
+      snapshot_path: "knowledge/versions/tech-peewee/2.md"
+      migration_url: "https://pypi.org/pypi/peewee/json"
     - major: '3'
       status: unknown
       released_at: '2018-01-29'

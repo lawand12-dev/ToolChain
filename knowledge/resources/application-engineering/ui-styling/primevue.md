@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2020-01-13'
+      snapshot_path: "knowledge/versions/tech-primevue/1.md"
+      migration_url: "https://registry.npmjs.org/primevue"
     - major: '2'
       status: eol
       released_at: '2020-07-06'
+      snapshot_path: "knowledge/versions/tech-primevue/2.md"
+      migration_url: "https://registry.npmjs.org/primevue"
     - major: '3'
       status: unknown
       released_at: '2020-10-11'

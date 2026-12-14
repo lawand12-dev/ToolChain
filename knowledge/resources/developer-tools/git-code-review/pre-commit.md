@@ -46,6 +46,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2020-01-29'
+      snapshot_path: "knowledge/versions/tech-pre-commit/2.md"
+      migration_url: "https://api.github.com/repos/pre-commit/pre-commit/releases?per_page=100&page=1"
     - major: '3'
       status: unknown
       released_at: '2023-01-24'

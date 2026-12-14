@@ -62,9 +62,13 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-04-11'
+      snapshot_path: "knowledge/versions/tech-passbolt/2.md"
+      migration_url: "https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1"
     - major: '3'
       status: eol
       released_at: '2021-02-24'
+      snapshot_path: "knowledge/versions/tech-passbolt/3.md"
+      migration_url: "https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1"
     - major: '4'
       status: unknown
       released_at: '2023-05-23'

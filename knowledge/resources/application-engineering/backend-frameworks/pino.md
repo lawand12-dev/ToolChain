@@ -42,24 +42,38 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-03-17'
+      snapshot_path: "knowledge/versions/tech-pino/1.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '2'
       status: eol
       released_at: '2016-04-01'
+      snapshot_path: "knowledge/versions/tech-pino/2.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '3'
       status: eol
       released_at: '2016-11-15'
+      snapshot_path: "knowledge/versions/tech-pino/3.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '4'
       status: eol
       released_at: '2017-02-15'
+      snapshot_path: "knowledge/versions/tech-pino/4.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '5'
       status: eol
       released_at: '2018-08-07'
+      snapshot_path: "knowledge/versions/tech-pino/5.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '6'
       status: eol
       released_at: '2020-03-27'
+      snapshot_path: "knowledge/versions/tech-pino/6.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '7'
       status: eol
       released_at: '2021-10-14'
+      snapshot_path: "knowledge/versions/tech-pino/7.md"
+      migration_url: "https://registry.npmjs.org/pino"
     - major: '8'
       status: unknown
       released_at: '2022-06-01'

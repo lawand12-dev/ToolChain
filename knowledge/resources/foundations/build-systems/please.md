@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Please is developed by Thought Machine and open-source users for large monorepo builds."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"17.37.0","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2019-09-19"},{"major":"15","status":"eol","released_at":"2020-07-28"},{"major":"16","status":"unknown","released_at":"2021-04-21"},{"major":"17","status":"current","released_at":"2023-05-25"}]}
+versions: {"scheme":"semver","latest_stable":"17.37.0","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2019-09-19"},{"major":"15","status":"eol","released_at":"2020-07-28","snapshot_path":"knowledge/versions/tech-please/15.md","migration_url":"https://api.github.com/repos/thought-machine/please/releases?per_page=100&page=1"},{"major":"16","status":"unknown","released_at":"2021-04-21"},{"major":"17","status":"current","released_at":"2023-05-25"}]}
 fit:
   use_when:
     - statement: "You build a large monorepo and want readable build files, fast incremental builds, and cross-language rules without Bazel complexity."

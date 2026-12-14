@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.5.438 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.5.438","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-09-22"},{"major":"2","status":"eol","released_at":"2017-10-31"},{"major":"3","status":"eol","released_at":"2022-10-29"},{"major":"4","status":"unknown","released_at":"2023-11-05"},{"major":"5","status":"unknown","released_at":"2025-03-15"},{"major":"6","status":"current","released_at":"2026-05-30"}]}
+versions: {"scheme":"semver","latest_stable":"6.5.438","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-09-22"},{"major":"2","status":"eol","released_at":"2017-10-31","snapshot_path":"knowledge/versions/tech-pdfjs-dist/2.md","migration_url":"https://registry.npmjs.org/pdfjs-dist"},{"major":"3","status":"eol","released_at":"2022-10-29","snapshot_path":"knowledge/versions/tech-pdfjs-dist/3.md","migration_url":"https://registry.npmjs.org/pdfjs-dist"},{"major":"4","status":"unknown","released_at":"2023-11-05"},{"major":"5","status":"unknown","released_at":"2025-03-15"},{"major":"6","status":"current","released_at":"2026-05-30"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Generic build of Mozilla's PDF.js library."

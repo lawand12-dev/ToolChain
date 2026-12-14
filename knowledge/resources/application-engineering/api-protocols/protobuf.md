@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.37.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.37.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2008-12-05"},{"major":"3","status":"eol","released_at":"2016-07-29"},{"major":"4","status":"unknown","released_at":"2022-05-26"},{"major":"5","status":"unknown","released_at":"2024-03-13"},{"major":"6","status":"unknown","released_at":"2025-03-05"},{"major":"7","status":"current","released_at":"2026-02-27"}]}
+versions: {"scheme":"semver","latest_stable":"7.37.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2008-12-05"},{"major":"3","status":"eol","released_at":"2016-07-29","snapshot_path":"knowledge/versions/tech-protobuf/3.md","migration_url":"https://pypi.org/pypi/protobuf/json"},{"major":"4","status":"unknown","released_at":"2022-05-26"},{"major":"5","status":"unknown","released_at":"2024-03-13"},{"major":"6","status":"unknown","released_at":"2025-03-05"},{"major":"7","status":"current","released_at":"2026-02-27"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Protocol Buffers Python runtime for serializing structured data."

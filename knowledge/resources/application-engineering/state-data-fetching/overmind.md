@@ -47,63 +47,103 @@ versions:
     - major: '2'
       status: eol
       released_at: '2018-09-11'
+      snapshot_path: "knowledge/versions/tech-overmind/2.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '3'
       status: eol
       released_at: '2018-10-10'
+      snapshot_path: "knowledge/versions/tech-overmind/3.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '4'
       status: eol
       released_at: '2018-10-23'
+      snapshot_path: "knowledge/versions/tech-overmind/4.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '5'
       status: eol
       released_at: '2018-11-13'
+      snapshot_path: "knowledge/versions/tech-overmind/5.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '6'
       status: eol
       released_at: '2018-12-03'
+      snapshot_path: "knowledge/versions/tech-overmind/6.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '7'
       status: eol
       released_at: '2018-12-10'
+      snapshot_path: "knowledge/versions/tech-overmind/7.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '8'
       status: eol
       released_at: '2018-12-25'
+      snapshot_path: "knowledge/versions/tech-overmind/8.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '9'
       status: eol
       released_at: '2018-12-28'
+      snapshot_path: "knowledge/versions/tech-overmind/9.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '10'
       status: eol
       released_at: '2019-01-04'
+      snapshot_path: "knowledge/versions/tech-overmind/10.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '11'
       status: eol
       released_at: '2019-01-12'
+      snapshot_path: "knowledge/versions/tech-overmind/11.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '12'
       status: eol
       released_at: '2019-01-15'
+      snapshot_path: "knowledge/versions/tech-overmind/12.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '13'
       status: eol
       released_at: '2019-01-21'
+      snapshot_path: "knowledge/versions/tech-overmind/13.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '14'
       status: eol
       released_at: '2019-01-27'
+      snapshot_path: "knowledge/versions/tech-overmind/14.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '15'
       status: eol
       released_at: '2019-01-28'
+      snapshot_path: "knowledge/versions/tech-overmind/15.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '16'
       status: eol
       released_at: '2019-02-15'
+      snapshot_path: "knowledge/versions/tech-overmind/16.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '17'
       status: eol
       released_at: '2019-03-06'
+      snapshot_path: "knowledge/versions/tech-overmind/17.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '18'
       status: eol
       released_at: '2019-06-04'
+      snapshot_path: "knowledge/versions/tech-overmind/18.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '19'
       status: eol
       released_at: '2019-07-03'
+      snapshot_path: "knowledge/versions/tech-overmind/19.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '20'
       status: eol
       released_at: '2019-10-10'
+      snapshot_path: "knowledge/versions/tech-overmind/20.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '21'
       status: eol
       released_at: '2019-12-18'
+      snapshot_path: "knowledge/versions/tech-overmind/21.md"
+      migration_url: "https://registry.npmjs.org/overmind"
     - major: '22'
       status: unknown
       released_at: '2020-01-31'

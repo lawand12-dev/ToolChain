@@ -42,21 +42,33 @@ versions:
     - major: '6'
       status: eol
       released_at: '2018-08-19'
+      snapshot_path: "knowledge/versions/tech-pact/6.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '7'
       status: eol
       released_at: '2018-10-09'
+      snapshot_path: "knowledge/versions/tech-pact/7.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '8'
       status: eol
       released_at: '2019-02-23'
+      snapshot_path: "knowledge/versions/tech-pact/8.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '9'
       status: eol
       released_at: '2019-07-16'
+      snapshot_path: "knowledge/versions/tech-pact/9.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '10'
       status: eol
       released_at: '2022-07-28'
+      snapshot_path: "knowledge/versions/tech-pact/10.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '11'
       status: eol
       released_at: '2023-03-02'
+      snapshot_path: "knowledge/versions/tech-pact/11.md"
+      migration_url: "https://registry.npmjs.org/%40pact-foundation%2Fpact"
     - major: '12'
       status: unknown
       released_at: '2023-07-10'

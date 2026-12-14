@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"3.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-04"},{"major":"1","status":"eol","released_at":"2017-01-17"},{"major":"2","status":"eol","released_at":"2018-05-08"},{"major":"3","status":"current","released_at":"2023-12-16"}]}
+versions: {"scheme":"semver","latest_stable":"3.3.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-07-04"},{"major":"1","status":"eol","released_at":"2017-01-17","snapshot_path":"knowledge/versions/tech-pendulum/1.md","migration_url":"https://pypi.org/pypi/pendulum/json"},{"major":"2","status":"eol","released_at":"2018-05-08","snapshot_path":"knowledge/versions/tech-pendulum/2.md","migration_url":"https://pypi.org/pypi/pendulum/json"},{"major":"3","status":"current","released_at":"2023-12-16"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pythonic datetime library replacing pytz with simpler timezone handling and parsing."

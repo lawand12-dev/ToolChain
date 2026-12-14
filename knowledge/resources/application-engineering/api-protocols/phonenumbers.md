@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 9.0.45 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"9.0.45","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2013-12-16"},{"major":"6","status":"eol","released_at":"2014-02-28"},{"major":"7","status":"eol","released_at":"2014-11-02"},{"major":"8","status":"unknown","released_at":"2016-12-14"},{"major":"9","status":"current","released_at":"2025-03-04"}]}
+versions: {"scheme":"semver","latest_stable":"9.0.45","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2013-12-16"},{"major":"6","status":"eol","released_at":"2014-02-28","snapshot_path":"knowledge/versions/tech-phonenumbers/6.md","migration_url":"https://pypi.org/pypi/phonenumbers/json"},{"major":"7","status":"eol","released_at":"2014-11-02","snapshot_path":"knowledge/versions/tech-phonenumbers/7.md","migration_url":"https://pypi.org/pypi/phonenumbers/json"},{"major":"8","status":"unknown","released_at":"2016-12-14"},{"major":"9","status":"current","released_at":"2025-03-04"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Python version of Google's common library for parsing, formatting, storing and validating international phone numbers."

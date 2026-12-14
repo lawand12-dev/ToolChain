@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.9.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"2","status":"eol","released_at":"2008-08-18"},{"major":"3","status":"eol","released_at":"2013-11-11"},{"major":"4","status":"current","released_at":"2015-10-05"}]}
+versions: {"scheme":"semver","latest_stable":"4.9.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"2","status":"eol","released_at":"2008-08-18","snapshot_path":"knowledge/versions/tech-pexpect/2.md","migration_url":"https://pypi.org/pypi/pexpect/json"},{"major":"3","status":"eol","released_at":"2013-11-11","snapshot_path":"knowledge/versions/tech-pexpect/3.md","migration_url":"https://pypi.org/pypi/pexpect/json"},{"major":"4","status":"current","released_at":"2015-10-05"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Pexpect allows easy control of interactive console applications."
