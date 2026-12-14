@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model":"open_source_free","summary":"C++ working drafts, papers and mailings are posted publicly by WG21; the adopted ISO standard is sold by ISO separately.","status":"unknown","evidence_ids":["ev-002","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Working drafts and WG papers publicly available from the official WG21 page."}]}
 platforms: ["linux", "macos", "windows", "wasm", "cross-platform"]
 languages: ["C++"]
 software_status:
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The C++ standard (ISO/IEC 14882) is maintained by ISO/IEC JTC 1/SC 22 Working Group 21; C++ is defined by a published standard rather than one vendor implementation.", "source_url": "https://www.open-std.org/jtc1/sc22/wg21/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "isocpp.org, used by the C++ community around the standards committee, tracks the current C++ standard and compiler/linker support status.", "source_url": "https://isocpp.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.open-std.org/jtc1/sc22/wg21/). The WG21 official page lists the working draft of the next C++ standard plus downloadable WG papers and mailings.","source_url":"https://www.open-std.org/jtc1/sc22/wg21/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "Compiler conformance to the newest standard edition varies by toolchain; no single latest_stable version is recorded for a standardized language."
 spec:

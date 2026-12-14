@@ -98,12 +98,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Bottom tab navigator for React Navigation.”; model/capabilities taken f…'
+    source_url: https://github.com/react-navigation/react-navigation
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: react-navigation
   type: company
   url: https://github.com/react-navigation
+spec:
+  domain: mobile_navigation
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Bottom tab navigator component for React Navigation in React Native apps
+  install_command: npm install @react-navigation/bottom-tabs
+  routing_model: bottom_tab_navigation
+  deployment_targets:
+    - ios
+    - android
+  built_in_capabilities:
+    - tab_navigation
+    - react_navigation
+  starter_cli: null
 ---
 
 # React Navigation Bottom Tabs

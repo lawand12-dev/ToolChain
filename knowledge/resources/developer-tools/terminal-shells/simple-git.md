@@ -64,12 +64,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/steveukx/git-js). README for steveukx/git-js describes “Simple GIT interface for node.js.” (heading: Simple Git); install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/steveukx/git-js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: steveukx
   type: unknown
   url: https://github.com/steveukx
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - yarn
+    - pnpm
+  primary_workflows:
+    - programmatic_git_operations
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # simple-git

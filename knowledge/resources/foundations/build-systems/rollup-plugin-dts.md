@@ -58,12 +58,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Swatinem/rollup-plugin-dts). README for Swatinem/rollup-plugin-dts describes “A rollup plugin that will bundle up your .d.ts definition files.”; install tokens see…'
+    source_url: https://github.com/Swatinem/rollup-plugin-dts
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Swatinem
   type: unknown
   url: https://github.com/Swatinem
+spec:
+  role: bundler
+  target_languages:
+    - TypeScript
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - Rollup plugin API
+    - TypeScript declaration bundling
+  native_targets:
+    - node
 ---
 
 # rollup-plugin-dts

@@ -56,12 +56,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/PyCQA/pycodestyle). README for PyCQA/pycodestyle describes “Python style guide checker.”; install tokens seen: pip.'
+    source_url: https://github.com/PyCQA/pycodestyle
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
 maintainer:
   name: Ian Lee
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - pep8_style_checking
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # pycodestyle

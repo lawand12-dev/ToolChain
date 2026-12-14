@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model":"paid","summary":"IEEE Std 1364 Verilog standard is sold by IEEE SA via purchase/subscription access; the fetched official page shows no USD amount, so the tier price is null rather than invented.","status":"unknown","evidence_ids":["ev-002","ev-003"],"tiers":[{"name":"IEEE Std 1364-2005","price_usd_month":null,"summary":"Purchase Access via Subscription per IEEE SA page; amount genuinely not listed in fetched content, so null."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Verilog", "SystemVerilog"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Verilog is an IEEE standard (IEEE 1364, extended by SystemVerilog IEEE 1800); the standard text is not SPDX-licensed open source.", "source_url": "https://standards.ieee.org/standard/1364-2005.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "IEEE catalogue entry for 1364-2005 defines the Verilog hardware description language for digital-systems modelling and simulation.", "source_url": "https://standards.ieee.org/standard/1364-2005.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to paid from official pricing page (source: https://standards.ieee.org/ieee/1364/3641/). IEEE SA's official page for IEEE Std 1364-2005 (Verilog) offers Purchase Access via Subscription with no amount shown in the f…","source_url":"https://standards.ieee.org/ieee/1364/3641/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "Verilog has no single SPDX license because it is an IEEE standard; exact edition/scope (1364 vs SystemVerilog 1800) must be pinned per project."
   - "Simulator and synthesis subset support varies by tool (Icarus, Verilator, Vivado, Quartus); verify constructs against your target tool."

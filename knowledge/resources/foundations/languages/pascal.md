@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies: Free Pascal mixes GPL compiler terms with library licences, and historic Pascal compilers were commercial.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Pascal via Free Pascal Compiler: GPLv2 compiler with modified-LGPL runtime per the official freepascal.org GitLab repository.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"GPLv2-licensed compiler sources in the official FPC repository."}]}
 platforms: [linux, macos, windows, cross-platform]
 languages: ["Pascal", "Object Pascal"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Free Pascal licensing documentation describes differing terms for the compiler and its runtime libraries, while historic Pascal compilers were commercial, so no single SPDX covers Pascal.", "source_url": "https://www.freepascal.org/license.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Free Pascal site presents Free Pascal as a Pascal compiler system producing fast native executables for many platforms.", "source_url": "https://www.freepascal.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://gitlab.com/freepascal.org/fpc/source). The official FPC GitLab repository License section states the compiler is licensed under GPL v2 and run-time fil…","source_url":"https://gitlab.com/freepascal.org/fpc/source","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: Free Pascal mixes GPL and library licences; historic compilers differ."
   - "The exact latest stable Free Pascal release was not recorded; check freepascal.org before pinning."

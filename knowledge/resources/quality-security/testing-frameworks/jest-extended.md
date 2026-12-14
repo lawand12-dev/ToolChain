@@ -74,12 +74,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jest-community/jest-extended). README for jest-community/jest-extended describes “Additional Jest matchers.” (heading: Problem); install tokens seen: npm.'
+    source_url: https://github.com/jest-community/jest-extended
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jest-community
   type: company
   url: https://github.com/jest-community
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - extended_jest_matchers
+    - assertion_helpers
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # jest-extended

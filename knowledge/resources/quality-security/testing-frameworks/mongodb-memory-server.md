@@ -64,12 +64,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/typegoose/mongodb-memory-server). README for typegoose/mongodb-memory-server describes “MongoDB Server for testing (auto-download latest version). The server will…'
+    source_url: https://github.com/typegoose/mongodb-memory-server
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: typegoose
   type: company
   url: https://github.com/typegoose
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - ephemeral_mongodb_for_tests
+    - in_memory_database_testing
+  config_files: []
+  ci_integration: true
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # mongodb-memory-server

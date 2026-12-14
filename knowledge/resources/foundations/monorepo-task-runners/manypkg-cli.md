@@ -88,12 +88,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Thinkmill/manypkg). README for Thinkmill/manypkg describes “Manypkg is a linter for package.json files in Yarn, npm, Lerna, pnpm, Bun or Rush monorepos.” (heading:…'
+    source_url: https://github.com/Thinkmill/manypkg
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Thinkmill
   type: company
   url: https://github.com/Thinkmill
+spec:
+  interface: cli
+  install_methods:
+    - yarn
+  primary_workflows:
+    - monorepo_package_json_linting
+    - workspace_consistency_checks
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # @manypkg/cli

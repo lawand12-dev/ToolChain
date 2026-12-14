@@ -32,9 +32,14 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "CLAUDE.md convention is documented in Anthropic's public Claude Code docs at no charge for the convention itself; Claude Code subscriptions/API usage are priced separately."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Convention documented publicly in Claude Code docs; the Claude Code product is priced separately.
 platforms:
 - cross-platform
 languages:
@@ -115,6 +120,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://code.claude.com/docs/en/memory). Anthropic''s public Claude Code memory docs describe CLAUDE.md files as instructions users write to give Claude persist…'
+  source_url: https://code.claude.com/docs/en/memory
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact precedence among enterprise/user/project/nested CLAUDE.md and AGENTS.md varies by Claude Code version/client; not pinned here.
 - Exact latest Claude Code memory behavior was not pinned here.

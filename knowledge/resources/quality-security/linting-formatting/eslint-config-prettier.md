@@ -52,8 +52,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/prettier/eslint-config-prettier). README for prettier/eslint-config-prettier describes “Turns off all rules that are unnecessary or might conflict with Prettier.”…'
+    source_url: https://github.com/prettier/eslint-config-prettier
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+    - yarn
+    - pnpm
+    - bun
+  primary_workflows:
+    - prettier_conflict_rule_disabling
+    - eslint_prettier_coexistence
+  config_files:
+    - eslint.config.js
+    - .eslintrc
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # eslint-config-prettier

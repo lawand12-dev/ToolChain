@@ -148,11 +148,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-014
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/modelcontextprotocol/python-sdk). README for modelcontextprotocol/python-sdk describes “Model Context Protocol SDK.”; model/capabilities taken from README feature…'
+    source_url: https://github.com/modelcontextprotocol/python-sdk
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Model Context Protocol a Series of LF Projects, LLC.
   type: unknown
+spec:
+  domain: mcp_sdk
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Official Python SDK for Model Context Protocol servers and clients
+  install_command: pip install mcp
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - mcp_servers
+    - mcp_clients
+    - transports
+  starter_cli: null
 ---
 
 # mcp

@@ -64,12 +64,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/isaacs/rimraf). README for isaacs/rimraf describes “Cross-platform rm -rf replacement for recursively deleting files and directories.” (heading: Major Changes); in…'
+    source_url: https://github.com/isaacs/rimraf
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: isaacs
   type: unknown
   url: https://github.com/isaacs
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - cross_platform_recursive_deletion
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # rimraf

@@ -134,12 +134,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/unbuild). README for unjs/unbuild describes “A unified JavaScript build system.”; install tokens seen: npm, npx, pnpm.'
+    source_url: https://github.com/unjs/unbuild
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: unjs
   type: company
   url: https://github.com/unjs
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+  install_methods:
+    - npm
+    - npx
+    - pnpm
+  lockfile_formats: []
+  supported_specs:
+    - unified JavaScript build system
+    - Rollup-based library builds
+  native_targets:
+    - node
 ---
 
 # unbuild

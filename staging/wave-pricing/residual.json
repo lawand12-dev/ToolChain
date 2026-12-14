@@ -1,0 +1,30 @@
+[
+  {
+    "record_id": "mcp:docs7",
+    "reason": "Official docs7.dev homepage (fetched this session) offers only Get early access with no prices or plans; https://docs7.dev/pricing returns HTTP 404 and the record-listed GitHub repo upstash/docs7 returns 404, so no pricing model can be pinned from public official pages."
+  },
+  {
+    "record_id": "resource:wikitext",
+    "reason": "Record's official page blog.einstein.ai returns WEBSITE_NOT_FOUND ('The URL's hostname does not exist') via Context scrape, salesforce/wikitext returns GitHub 404, and GitHub search found no official WikiText repository, leaving no official download/license page to price from."
+  },
+  {
+    "record_id": "tech:assembly",
+    "reason": "Record lists no official site or repository (generic multi-ISA language), so no single official product, license or pricing page can be pinned; pricing one assembler (e.g. GNU AS) would misrepresent the language record."
+  },
+  {
+    "record_id": "tech:atlaskit",
+    "reason": "Official atlaskit.atlassian.com homepage (fetched this session) lists packages/docs with no unified license or price, the record-listed atlassian/atlaskit GitHub repo returns 404, and the record itself states licensing is mixed across packages, so no single model can be evidenced."
+  },
+  {
+    "record_id": "tech:hue",
+    "reason": "https://hue.run/pricing returns HTTP 404, and hue.run homepage plus docs.hue.run scrapes show product/get-started content but no plans, prices or sales-contact terms, leaving insufficient public pricing evidence."
+  },
+  {
+    "record_id": "tech:sql",
+    "reason": "ISO/IEC 9075 SQL standards are sold through standards stores (Context search surfaced CSA/ANSI/IEC purchase pages with documents sold as PDF), but no iso.org product page with a price was retrieved this session, and SQL is implemented by many engines, so no single priced official page can be pinned to this language record."
+  },
+  {
+    "record_id": "tech:tolmo",
+    "reason": "https://tolmo.com/pricing returns HTTP 404 and the tolmo.com homepage (fetched) shows self-serve Get started plus Book demo CTAs with no public plans or prices on official pages checked, so neither a priced self-serve model nor a contact-only enterprise model can be evidenced."
+  }
+]

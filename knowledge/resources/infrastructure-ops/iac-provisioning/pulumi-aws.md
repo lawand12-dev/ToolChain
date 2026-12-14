@@ -57,12 +57,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40pulumi%2Faws). npm registry @pulumi/aws@7.56.0 (main/types/exports inspected) plus README for pulumi/pulumi-aws describing “A Pulumi package for creatin…'
+    source_url: https://registry.npmjs.org/%40pulumi%2Faws
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: pulumi
   type: company
   url: https://github.com/pulumi
+spec:
+  package_ecosystem: npm
+  package_name: '@pulumi/aws'
+  install_command: npm install @pulumi/aws
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with @pulumi/pulumi
+  tree_shakeable: null
+  typescript_types: bundled
+  zero_dependencies: false
 ---
 
 # @pulumi/aws

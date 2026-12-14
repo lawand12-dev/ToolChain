@@ -74,12 +74,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/schema-utils). README for webpack/schema-utils describes “webpack Validation Utils.” (heading: schema-utils); install tokens seen: npm, npx.'
+    source_url: https://github.com/webpack/schema-utils
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: webpack
   type: company
   url: https://github.com/webpack
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - webpack_option_validation
+    - json_schema_validation_utilities
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # schema-utils

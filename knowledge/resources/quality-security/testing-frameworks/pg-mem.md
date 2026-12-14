@@ -74,12 +74,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/oguimbal/pg-mem). README for oguimbal/pg-mem describes “A memory version of postgres.” (heading: 📐 Usage); install tokens seen: npm.'
+    source_url: https://github.com/oguimbal/pg-mem
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: oguimbal
   type: unknown
   url: https://github.com/oguimbal
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - in_memory_postgres_testing
+    - sql_mock_database
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # pg-mem

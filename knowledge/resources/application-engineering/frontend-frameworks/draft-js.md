@@ -64,12 +64,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/facebook/draft-js). README for facebook/draft-js describes “Rich text editor framework for React from Meta.”; model/capabilities taken from README feature descript…'
+    source_url: https://github.com/facebook/draft-js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: facebookarchive
   type: company
   url: https://github.com/facebookarchive
+spec:
+  domain: rich_text_editor_framework
+  primary_languages:
+    - JavaScript
+  rendering_or_execution_model: React rich-text editor framework with immutable block/inline content model
+  install_command: npm install draft-js
+  routing_model: null
+  deployment_targets:
+    - web
+  built_in_capabilities:
+    - rich_text_editing
+    - immutable_model
+    - react_components
+  starter_cli: null
 ---
 
 # Draft.js

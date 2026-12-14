@@ -32,9 +32,14 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "The muse-instructions.md convention is documented in GitHub's public Copilot docs at no charge for the convention itself; Copilot plans are priced separately."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Convention documented publicly in GitHub docs; Muse product plans priced separately.
 platforms:
 - cross-platform
 languages:
@@ -99,6 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions). GitHub''s public Copilot do…'
+  source_url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact precedence between repository, path-specific, and personal instruction files varies by Copilot surface and was not pinned here.
 - Which Copilot surfaces honour the file in each plan was not pinned here.

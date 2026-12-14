@@ -64,12 +64,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/postcss/postcss-import). npm registry postcss-import@17.0.1 (main/types/exports inspected) plus README for postcss/postcss-import describing “PostCSS plugin to imp…'
+    source_url: https://github.com/postcss/postcss-import
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: postcss
   type: company
   url: https://github.com/postcss
+spec:
+  package_ecosystem: npm
+  package_name: postcss-import
+  install_command: npm install postcss-import
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with PostCSS
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: false
 ---
 
 # postcss-import

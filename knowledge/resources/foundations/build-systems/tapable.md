@@ -54,12 +54,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/tapable). README for webpack/tapable describes “Just a little module for plugins.” (heading: Tapable); install tokens seen: npm.'
+    source_url: https://github.com/webpack/tapable
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: webpack
   type: company
   url: https://github.com/webpack
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - plugin_hook_system
+    - webpack_style_hooks
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # tapable

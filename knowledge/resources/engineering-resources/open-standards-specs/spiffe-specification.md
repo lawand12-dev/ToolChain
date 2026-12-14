@@ -25,9 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Open specification published in a public repository; exact licence expression was not pinned for this record."
+  model: "open_source_free"
+  summary: "Apache-2.0 licensed open specification from the SPIFFE project; no purchase required to read or implement it."
   status: "unknown"
+  evidence_ids: ["ev-005"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Apache-2.0 licensed specification repository.
 platforms: ["cross-platform"]
 software_status:
   state: "active"
@@ -64,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/spiffe/spiffe). spiffe/spiffe LICENSE fetched via GitHub MCP is the Apache License, Version 2.0.'
+    source_url: https://github.com/spiffe/spiffe
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence expression of the specification repository was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification version was not pinned for this record; declare the SPIFFE/SVID versions your issuers and verifiers implement."

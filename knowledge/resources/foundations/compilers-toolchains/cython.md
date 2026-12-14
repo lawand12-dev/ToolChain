@@ -82,12 +82,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/cython/cython). README for cython/cython describes “The Cython compiler for writing C extensions in the Python language.”; install tokens seen: pip.'
+    source_url: https://github.com/cython/cython
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
 maintainer:
   name: Robert Bradshaw, Stefan Behnel, David Woods, Greg Ewing, et al.
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - python_to_c_compilation
+    - c_extension_building
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # Cython

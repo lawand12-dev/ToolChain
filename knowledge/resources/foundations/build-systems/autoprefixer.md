@@ -59,12 +59,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/postcss/autoprefixer). README for postcss/autoprefixer describes “Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website.” (heading…'
+    source_url: https://github.com/postcss/autoprefixer
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: postcss
   type: company
   url: https://github.com/postcss
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - css_vendor_prefixing
+    - postcss_plugin_processing
+  config_files:
+    - webpack.config.js
+    - postcss.config.js
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # autoprefixer

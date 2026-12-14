@@ -23,9 +23,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Open-source module collection on GitHub/Terraform Registry; exact licence expressions vary per module and were not pinned for this record."
+  model: "open_source_free"
+  summary: "Community Terraform AWS modules are Apache-2.0 licensed; AWS infrastructure costs are separate and billed by AWS."
   status: "unknown"
+  evidence_ids: ["ev-004"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Apache-2.0 licensed modules; no charge for the modules themselves.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["HCL"]
 software_status:
@@ -64,6 +69,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/terraform-aws-modules). The official terraform-aws-modules GitHub org page shows Apache-2.0 on its pinned repositories, and terraform-aws-mo…'
+    source_url: https://github.com/terraform-aws-modules
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence expression varies by module repository and was not pinned for this record on 2026-12-11; confirm per module before redistribution."
   - "Latest stable version differs per module and was not pinned for this record; pin a module version constraint in every root module."

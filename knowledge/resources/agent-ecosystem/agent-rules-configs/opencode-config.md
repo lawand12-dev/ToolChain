@@ -26,9 +26,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "OpenCode is MIT-licensed open-source; the opencode.json(c) configuration convention and its JSON schema are published in the official docs."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: MIT-licensed OpenCode configuration convention with public JSON schema.
 platforms: [cross-platform]
 languages: ["JSON"]
 software_status:
@@ -92,6 +97,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://opencode.ai/docs/config/). OpenCode''s official config docs describe creating opencode.jsonc with the published schema at opencode.ai/config.json, and a…'
+  source_url: https://opencode.ai/docs/config/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact latest stable version was not pinned during this verification; check the official package or repository releases.
 - Additional plan, pricing, and limit details were not pinned here.

@@ -20,7 +20,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model":"open_source_free","summary":"Ruby is free software under the ruby/ruby COPYING terms (2-clause BSDL or GPL options named in that file).","status":"unknown","evidence_ids":["ev-002","ev-005"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Copyrighted free software per COPYING in the official ruby/ruby repository."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Ruby"]
 software_status:
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ruby/ruby). ruby/ruby COPYING states Ruby is copyrighted free software redistributable under the 2-clause BSDL or the GPL terms named there.'
+    source_url: https://github.com/ruby/ruby
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Ruby is distributed under the Ruby License with a GPL option rather than a single SPDX identifier, so license.spdx is left null."
   - "The exact latest stable Ruby minor release was not recorded; check ruby-lang.org downloads before pinning."

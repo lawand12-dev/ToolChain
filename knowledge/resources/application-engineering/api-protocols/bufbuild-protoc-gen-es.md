@@ -63,12 +63,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es). npm registry @bufbuild/protoc-gen-es@2.17.0 (main/types/exports inspected) plus README for bufbuild/protobuf-es describing “P…'
+    source_url: https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: bufbuild
   type: company
   url: https://github.com/bufbuild
+spec:
+  package_ecosystem: npm
+  package_name: '@bufbuild/protoc-gen-es'
+  install_command: npm install @bufbuild/protoc-gen-es
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js (protoc plugin executable)
+  tree_shakeable: null
+  typescript_types: none
+  zero_dependencies: false
 ---
 
 # @bufbuild/protoc-gen-es

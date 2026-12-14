@@ -25,9 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Open specification published in a public repository; exact licence expression was not verified for this record."
+  model: "open_source_free"
+  summary: "MIT-licensed open standard specification in the official package-url/purl-spec repository."
   status: "unknown"
+  evidence_ids: ["ev-006"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: MIT-licensed specification text per the repository LICENSE.
 platforms: ["cross-platform"]
 languages: ["Markdown"]
 software_status:
@@ -69,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/package-url/purl-spec). package-url/purl-spec LICENSE begins with SPDX-License-Identifier: MIT and grants permission free of charge.'
+    source_url: https://github.com/package-url/purl-spec
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version number was not pinned for this record; cite the repository commit or release you implemented against."

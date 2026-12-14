@@ -34,9 +34,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "OpenCode core is MIT-licensed; plugins are local/npm packages and no separate OpenCode plugin fee is shown on the official pages checked."
   status: unknown
+  evidence_ids: ["ev-004"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: MIT-licensed OpenCode core; plugins installed locally or via npm carry their own package terms.
 platforms:
 - linux
 - macos
@@ -97,6 +102,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/anomalyco/opencode). anomalyco/opencode LICENSE fetched via GitHub MCP is the MIT License, and plugins load as local or npm packages with no…'
+  source_url: https://github.com/anomalyco/opencode
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Individual plugin packages/licenses vary; this record covers the OpenCode plugin format/host integration, not any single plugin.
 - Exact latest stable OpenCode plugin API version was not pinned here; check anomalyco/opencode releases/docs at install time.

@@ -338,11 +338,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-033
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/SQLMesh/sqlmesh). README for SQLMesh/sqlmesh describes “Next-generation data transformation framework.” (heading: Core Features); install tokens seen: pip; config…'
+    source_url: https://github.com/SQLMesh/sqlmesh
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: SQLMesh Contributors
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - sql_and_python_transformation_development
+    - model_plan_and_apply_to_warehouse
+  config_files:
+    - config.yaml
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # sqlmesh

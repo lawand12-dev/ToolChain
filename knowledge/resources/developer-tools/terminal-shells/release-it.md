@@ -94,12 +94,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/release-it/release-it). README for release-it/release-it describes “Generic CLI tool to automate versioning and package publishing-related tasks.” (heading: Releas…'
+    source_url: https://github.com/release-it/release-it
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: release-it
   type: company
   url: https://github.com/release-it
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+    - homebrew
+  primary_workflows:
+    - versioning_and_release_automation
+    - changelog_and_publishing
+  config_files:
+    - release-it.json
+    - .release-it.json
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # release-it

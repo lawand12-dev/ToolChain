@@ -22,9 +22,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Open-source software; exact licence terms were not pinned as one SPDX record here."
+  model: "open_source_free"
+  summary: "ltrace is GPL-2.0 free software per the COPYING file in the ice799/ltrace maintainer mirror."
   status: "unknown"
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: GPLv2 licensed tracer for library calls on Linux.
 platforms: ["linux"]
 languages: ["C"]
 software_status:
@@ -57,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ltrace project page presents ltrace as a library-call tracer for dynamically linked programs on Linux, complementing syscall tracers like strace.", source_url: "https://sourceforge.net/projects/ltrace/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The ltrace project page documents downloads and the tool's library-call tracing purpose for Linux programs.", source_url: "https://sourceforge.net/projects/ltrace/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ice799/ltrace). ice799/ltrace COPYING fetched via GitHub MCP is the GNU General Public License Version 2 text (maintainer mirror found by Gi…","source_url":"https://github.com/ice799/ltrace","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the project page before citing one."
   - "No single SPDX identifier is recorded here; check the ltrace licence file before redistributing."

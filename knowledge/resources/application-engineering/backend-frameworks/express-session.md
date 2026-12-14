@@ -74,12 +74,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/session). npm registry express-session@1.19.0 (main/types/exports inspected) plus README for expressjs/session describing “Simple session middleware for…'
+    source_url: https://github.com/expressjs/session
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: expressjs
   type: company
   url: https://github.com/expressjs
+spec:
+  package_ecosystem: npm
+  package_name: express-session
+  install_command: npm install express-session
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with Connect/Express middleware
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: false
 ---
 
 # express-session

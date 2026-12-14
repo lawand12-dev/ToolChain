@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": null, "status": "unknown", "evidence_ids": ["ev-002"]}
+pricing: {"model":"open_source_free","summary":"C23 working draft is posted publicly by WG14 on open-std.org; the adopted ISO/IEC 9899 standard is sold by ISO separately.","status":"unknown","evidence_ids":["ev-002","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"WG14 working-draft PDF publicly posted on open-std.org; ISO edition sold separately."}]}
 platforms: ["linux", "macos", "windows", "wasm", "cross-platform"]
 languages: ["C"]
 software_status:
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The C standard (ISO/IEC 9899) is maintained by ISO/IEC JTC 1/SC 22 Working Group 14; C is defined by a published standard rather than one vendor implementation.", "source_url": "https://www.open-std.org/jtc1/sc22/wg14/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GCC provides a widely used free implementation of the C compiler and related toolchain components for many platforms.", "source_url": "https://gcc.gnu.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf). WG14 posts the C23 working draft N3220 PDF publicly on open-std.org (fetched this session), while…","source_url":"https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "Which ISO/IEC 9899 edition a given compiler implements varies; the exact current edition weight was not recorded here."
 spec:

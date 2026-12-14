@@ -26,9 +26,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "Roo Code is Apache-2.0 open-source; its .roo/rules convention is documented in the official in-repo docs."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Apache-2.0 licensed Roo Code with publicly documented rules convention.
 platforms: [cross-platform]
 languages: ["Markdown"]
 software_status:
@@ -92,6 +97,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/RooCodeInc/Roo-Code). RooCodeInc/Roo-Code LICENSE is Apache-2.0 and its in-repo custom-instructions docs list global ~/.roo/rules/ and works…'
+  source_url: https://github.com/RooCodeInc/Roo-Code
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact precedence among .roo/rules, legacy .roorules, global rules, and AGENTS.md varies by Roo Code version/client; not pinned here.
 - Exact latest Roo Code version behavior for rules was not pinned here.

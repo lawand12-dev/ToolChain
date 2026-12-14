@@ -84,12 +84,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jshint/jshint). README for jshint/jshint describes “Static analysis tool for JavaScript.” (heading: JSHint, A Static Code Analysis Tool for JavaScript); install to…'
+    source_url: https://github.com/jshint/jshint
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jshint
   type: company
   url: https://github.com/jshint
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - javascript_static_analysis
+    - linting
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # jshint

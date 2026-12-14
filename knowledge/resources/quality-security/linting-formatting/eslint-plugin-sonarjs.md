@@ -84,12 +84,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/SonarSource/SonarJS). README for SonarSource/SonarJS describes “SonarJS rules for ESLint.” (heading: SonarJS); install tokens seen: npm.'
+    source_url: https://github.com/SonarSource/SonarJS
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: SonarSource
   type: company
   url: https://github.com/SonarSource
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - sonarjs_eslint_rules
+    - code_quality_linting
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # eslint-plugin-sonarjs

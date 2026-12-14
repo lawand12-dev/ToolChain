@@ -78,12 +78,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/btd/rollup-plugin-visualizer). README for btd/rollup-plugin-visualizer describes “Visualize and analyze bundle sizes and module dependencies in Rollup, Rolldown, a…'
+    source_url: https://github.com/btd/rollup-plugin-visualizer
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: btd
   type: unknown
   url: https://github.com/btd
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+  install_methods:
+    - npm
+    - npx
+    - yarn
+  lockfile_formats: []
+  supported_specs:
+    - Rollup/Rolldown/Vite bundle analysis visualization
+  native_targets:
+    - node
+    - web
 ---
 
 # rollup-plugin-visualizer

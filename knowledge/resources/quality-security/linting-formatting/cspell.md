@@ -100,12 +100,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/streetsidesoftware/cspell). README for streetsidesoftware/cspell describes “A Spelling Checker for Code!.” (heading: CSpell); install tokens seen: npm.'
+    source_url: https://github.com/streetsidesoftware/cspell
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: streetsidesoftware
   type: company
   url: https://github.com/streetsidesoftware
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - code_spell_checking
+    - dictionary_based_linting
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # cspell

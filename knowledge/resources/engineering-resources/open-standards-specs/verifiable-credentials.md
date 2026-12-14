@@ -25,9 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Public W3C Recommendation; no single SPDX licence expression was verified for this specification for this record."
+  model: "open_source_free"
+  summary: "W3C Recommendation published under the W3C Software and Document License; no purchase required to read or implement it."
   status: "unknown"
+  evidence_ids: ["ev-006"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Specification text published openly under the W3C Software and Document License.
 platforms: ["cross-platform"]
 software_status:
   state: "active"
@@ -79,6 +84,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/w3c/vc-data-model). w3c/vc-data-model LICENSE.md states all documents are licensed under the W3C Software and Document License.'
+    source_url: https://github.com/w3c/vc-data-model
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Securing mechanisms (for example Data Integrity proofs and JOSE/COSE enveloping proofs) are separate specifications; record which profiles and versions your implementation targets, including v1.1 interop needs."

@@ -104,12 +104,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/mysticatea/npm-run-all). README for mysticatea/npm-run-all describes “A CLI tool to run multiple npm-scripts in parallel or sequential.” (heading: npm-run-all); in…'
+    source_url: https://github.com/mysticatea/npm-run-all
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: mysticatea
   type: unknown
   url: https://github.com/mysticatea
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - yarn
+  primary_workflows:
+    - parallel_npm_script_running
+    - sequential_script_orchestration
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # npm-run-all

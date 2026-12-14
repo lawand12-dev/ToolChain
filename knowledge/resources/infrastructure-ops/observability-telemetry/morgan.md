@@ -74,12 +74,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/morgan). npm registry morgan@1.12.1 (main/types/exports inspected) plus README for expressjs/morgan describing “HTTP request logger middleware for node.j…'
+    source_url: https://github.com/expressjs/morgan
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: expressjs
   type: company
   url: https://github.com/expressjs
+spec:
+  package_ecosystem: npm
+  package_name: morgan
+  install_command: npm install morgan
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with Connect/Express middleware
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: false
 ---
 
 # morgan

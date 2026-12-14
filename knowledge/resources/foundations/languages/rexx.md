@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by REXX implementation such as ooRexx and Regina; no single pricing model covers the language.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Open Object Rexx is distributed under the Common Public License 1.0 in the official ooRexx/oorexx repository.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"CPL-1.0 licensed implementation; official site links downloads for current releases."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["REXX"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The ooRexx project site presents Open Object Rexx as a home for ooRexx products and projects, showing REXX is served by named implementations rather than one product.", "source_url": "https://www.oorexx.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "RexxLA describes ooRexx as a free Object REXX implementation providing a powerful full-featured language with human-oriented syntax.", "source_url": "https://rexxla.org/products.srsp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ooRexx/oorexx). ooRexx/oorexx CPLv1.0.txt states the accompanying program is provided under the Common Public License Version 1.0.","source_url":"https://github.com/ooRexx/oorexx","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: licensing varies between REXX implementations such as ooRexx and Regina."
   - "Which REXX implementation and dialect features your target host provides was not recorded."

@@ -64,12 +64,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/chromaui/chromatic-cli). README for chromaui/chromatic-cli describes “Automate visual testing across browsers. Gather UI feedback. Versioned documentation.” (headi…'
+    source_url: https://github.com/chromaui/chromatic-cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: chromaui
   type: company
   url: https://github.com/chromaui
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - visual_regression_testing
+    - storybook_publishing_and_review
+  config_files: []
+  ci_integration: null
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # chromatic

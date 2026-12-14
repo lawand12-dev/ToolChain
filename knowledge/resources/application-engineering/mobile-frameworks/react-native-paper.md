@@ -84,12 +84,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/callstack/react-native-paper). README for callstack/react-native-paper describes “Material Design component library for React Native.”; model/capabilities taken fr…'
+    source_url: https://github.com/callstack/react-native-paper
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: callstack
   type: company
   url: https://github.com/callstack
+spec:
+  domain: mobile_material_ui_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Material Design component library for React Native apps on Android and iOS
+  install_command: npm install react-native-paper
+  routing_model: null
+  deployment_targets:
+    - ios
+    - android
+  built_in_capabilities:
+    - material_design
+    - ui_components
+    - theming
+  starter_cli: null
 ---
 
 # React Native Paper

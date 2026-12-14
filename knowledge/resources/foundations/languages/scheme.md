@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by implementation; no single pricing model covers Scheme.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Scheme standards (RnRS reports) are published openly and flagship implementations listed by schemers.org include GNU Guile and MIT/GNU Scheme.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Published Scheme reports plus free-software implementations listed on schemers.org."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Scheme"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Use of Scheme across many independent implementations at schemers.org shows Scheme is a family of implementations with differing licences, not one product.", "source_url": "https://schemers.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The R7RS site presents the Revised7 Report on Scheme as the current small-language definition of Scheme.", "source_url": "https://r7rs.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://schemers.org/). Schemers.org links the Revised Report standards and lists implementations including GNU Guile (main Scheme implementation of the GNU pr…","source_url":"https://schemers.org/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: licensing varies between Scheme implementations such as Guile, Chicken, and Chez Scheme."
   - "Which Scheme report (R5RS, R6RS, or R7RS) your chosen implementation conforms to was not recorded."

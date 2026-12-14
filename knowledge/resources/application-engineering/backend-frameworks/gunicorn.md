@@ -161,12 +161,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-016
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/benoitc/gunicorn). README for benoitc/gunicorn describes “Python WSGI HTTP server for Unix supporting pre-fork workers and production deployments.”; install tokens…'
+    source_url: https://github.com/benoitc/gunicorn
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: benoitc
   type: unknown
   url: https://github.com/benoitc
+spec:
+  role: runtime
+  target_languages:
+    - Python
+  install_methods:
+    - pip
+  lockfile_formats: []
+  supported_specs:
+    - WSGI HTTP server
+    - pre-fork worker model
+  native_targets:
+    - unix
 ---
 
 # Gunicorn

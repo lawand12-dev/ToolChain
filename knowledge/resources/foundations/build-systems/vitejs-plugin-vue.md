@@ -68,12 +68,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vitejs/vite-plugin-vue). README for vitejs/vite-plugin-vue describes “The official plugin for Vue SFC support in Vite.”; install tokens seen: npm.'
+    source_url: https://github.com/vitejs/vite-plugin-vue
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: vitejs
   type: company
   url: https://github.com/vitejs
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+    - Vue SFC
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - Vite plugin API
+    - Vue single-file component compilation
+  native_targets:
+    - node
+    - web
 ---
 
 # Vite Vue Plugin

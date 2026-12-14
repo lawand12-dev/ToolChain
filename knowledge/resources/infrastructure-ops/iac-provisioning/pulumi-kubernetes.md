@@ -67,12 +67,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40pulumi%2Fkubernetes). npm registry @pulumi/kubernetes@4.35.2 (main/types/exports inspected) plus README for pulumi/pulumi-kubernetes describing “Pulumi…'
+    source_url: https://registry.npmjs.org/%40pulumi%2Fkubernetes
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: pulumi
   type: company
   url: https://github.com/pulumi
+spec:
+  package_ecosystem: npm
+  package_name: '@pulumi/kubernetes'
+  install_command: npm install @pulumi/kubernetes
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with @pulumi/pulumi
+  tree_shakeable: null
+  typescript_types: bundled
+  zero_dependencies: false
 ---
 
 # @pulumi/kubernetes

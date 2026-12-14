@@ -64,12 +64,34 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vite-pwa/vite-plugin-pwa). README for vite-pwa/vite-plugin-pwa describes “Zero-config PWA for Vite.”; install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/vite-pwa/vite-plugin-pwa
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: vite-pwa
   type: company
   url: https://github.com/vite-pwa
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+  install_methods:
+    - npm
+    - yarn
+    - pnpm
+  lockfile_formats: []
+  supported_specs:
+    - Vite plugin API
+    - PWA manifest and service worker generation
+  native_targets:
+    - node
+    - web
 ---
 
 # vite-plugin-pwa

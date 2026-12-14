@@ -84,12 +84,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-xdist). README for pytest-dev/pytest-xdist describes “pytest xdist plugin for distributed testing, most importantly across multiple CPUs.”; insta…'
+    source_url: https://github.com/pytest-dev/pytest-xdist
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: pytest-dev
   type: company
   url: https://github.com/pytest-dev
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - distributed_parallel_testing
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # pytest-xdist

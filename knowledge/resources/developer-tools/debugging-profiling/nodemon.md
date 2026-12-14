@@ -104,12 +104,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/remy/nodemon). README for remy/nodemon describes “Monitor file changes and automatically restart Node applications during development.” (heading: nodemon); install…'
+    source_url: https://github.com/remy/nodemon
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: remy
   type: unknown
   url: https://github.com/remy
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+    - yarn
+  primary_workflows:
+    - file_watch_auto_restart
+    - development_reload
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # nodemon

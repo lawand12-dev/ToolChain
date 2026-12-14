@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: "MIT", status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Licence terms were not recorded for this record; check the project repository before use.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"V language and compiler are MIT-licensed open-source software in vlang/v.","status":"unknown","evidence_ids":["ev-001","ev-006"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"MIT-licensed language implementation."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["V", "C"]
 software_status:
@@ -53,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/vlang/v). vlang/v LICENSE fetched via GitHub MCP is the MIT License.'
+    source_url: https://github.com/vlang/v
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No SPDX identifier was recorded: the exact licence terms for V were not verified for this record."
   - "The exact latest stable V release was not recorded; check vlang.io before pinning a toolchain."

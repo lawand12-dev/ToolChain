@@ -254,12 +254,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/firebase/firebase-tools). README for firebase/firebase-tools describes “Command-Line Interface for Firebase.” (heading: Firebase CLI and MCP Server [![Actions Stat…'
+    source_url: https://github.com/firebase/firebase-tools
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: firebase
   type: company
   url: https://github.com/firebase
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+    - curl_installer
+  primary_workflows:
+    - firebase_project_management
+    - hosting_and_functions_deployment
+    - local_emulation
+  config_files: []
+  ci_integration: true
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # Firebase Tools

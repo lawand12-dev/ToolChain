@@ -25,10 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "No public pricing was found on the checked site/docs; deployments are sold after a discovery call. Check expanse.sh/contact for terms."
+  model: "enterprise"
+  summary: "On-prem HPC/AI scheduling platform sold via discovery call; no public plan prices are listed on the official site checked 2026-12-14."
   status: "unknown"
-  evidence_ids: ["ev-001", "ev-002"]
+  evidence_ids: ["ev-001","ev-002","ev-009"]
+  tiers:
+    - name: Enterprise
+      price_usd_month: null
+      summary: Contact sales via discovery call; price genuinely not listed on official pages checked, so null.
 platforms: ["linux", "cloud"]
 languages: ["Python"]
 software_status:
@@ -130,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: pricing model set to enterprise from official pricing page (source: https://expanse.sh/). Expanse homepage offers on-prem deployment on your own SLURM/Kubernetes clusters with a Book a discovery call call-to-action, and https://expan…'
+    source_url: https://expanse.sh/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Public pricing, exact auth methods, and supported scheduler versions beyond SLURM/Kubernetes/custom were not pinned here."
 spec:

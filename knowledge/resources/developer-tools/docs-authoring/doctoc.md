@@ -74,12 +74,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/thlorenz/doctoc). README for thlorenz/doctoc describes “Generates TOC for markdown files of local git repo.” (heading: DocToc [![Node.js CI](https://github.com/thl…'
+    source_url: https://github.com/thlorenz/doctoc
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: thlorenz
   type: unknown
   url: https://github.com/thlorenz
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - markdown_table_of_contents_generation
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # doctoc

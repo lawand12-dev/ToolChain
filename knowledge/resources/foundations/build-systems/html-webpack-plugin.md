@@ -74,12 +74,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jantimon/html-webpack-plugin). README for jantimon/html-webpack-plugin describes “Simplifies creation of HTML files to serve your webpack bundles.”; install tokens…'
+    source_url: https://github.com/jantimon/html-webpack-plugin
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jantimon
   type: unknown
   url: https://github.com/jantimon
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - HTML
+  install_methods:
+    - npm
+    - yarn
+  lockfile_formats: []
+  supported_specs:
+    - webpack HTML generation
+    - template handling
+  native_targets:
+    - node
 ---
 
 # html-webpack-plugin

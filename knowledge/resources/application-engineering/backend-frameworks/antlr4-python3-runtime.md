@@ -22,9 +22,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "BSD-licensed ANTLR 4 runtime; the Python3 runtime ships under the same BSD terms as the antlr/antlr4 project."
   status: unknown
+  evidence_ids: ["ev-006"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: BSD license terms in antlr/antlr4 LICENSE.txt cover redistribution and use free of charge.
 platforms: []
 languages: []
 software_status:
@@ -56,6 +61,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/antlr/antlr4). The antlr/antlr4 README carries a BSD license badge linking LICENSE.txt, whose text permits redistribution and use in source…'
+    source_url: https://github.com/antlr/antlr4
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

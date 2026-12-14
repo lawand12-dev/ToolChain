@@ -63,12 +63,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/privatenumber/tsx). README for privatenumber/tsx describes “Node.js TypeScript execution with native ESM and CJS support for running TS files directly.”; install t…'
+    source_url: https://github.com/privatenumber/tsx
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: privatenumber
   type: unknown
   url: https://github.com/privatenumber
+spec:
+  role: runtime
+  target_languages:
+    - TypeScript
+    - JavaScript
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - Node.js TypeScript execution with native ESM and CJS support
+  native_targets:
+    - node
 ---
 
 # tsx

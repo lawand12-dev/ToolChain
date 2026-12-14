@@ -94,12 +94,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testing-library/react-testing-library). README for testing-library/react-testing-library describes “Simple and complete React DOM testing utilities that encourage…'
+    source_url: https://github.com/testing-library/react-testing-library
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: testing-library
   type: company
   url: https://github.com/testing-library
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - yarn
+  primary_workflows:
+    - react_dom_component_testing
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # Testing Library React

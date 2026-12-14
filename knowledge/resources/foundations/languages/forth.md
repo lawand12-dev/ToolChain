@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by implementation (Gforth is free software; other Forth systems are commercial or independent); no single SPDX covers Forth.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Gforth, the GNU Project Forth implementation, is GPLv3 free software distributed from GNU mirrors.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"GPLv3 licensed implementation with source distributions on GNU mirrors."}]}
 platforms: [linux, macos, windows, cross-platform]
 languages: ["Forth"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The GNU Project presents Gforth as a free implementation of Forth, while other Forth implementations are independent or commercial, so licensing varies by implementation.", "source_url": "https://www.gnu.org/software/gforth/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gforth manual describes Forth as a stack-based language compiled interactively, with ANS Forth compliance in Gforth.", "source_url": "https://www.gnu.org/software/gforth/manual/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.gnu.org/software/gforth/). The Gforth page describes Gforth as the GNU Project Forth implementation, lists Free among its design goals, and records…","source_url":"https://www.gnu.org/software/gforth/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: Gforth is free software while other Forth implementations differ."
   - "The exact latest stable Gforth minor was not recorded; check gnu.org/software/gforth before pinning."

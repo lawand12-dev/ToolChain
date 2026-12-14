@@ -27,10 +27,17 @@ license:
   status: "verified"
   evidence_ids: ["ev-004"]
 pricing:
-  model: "unknown"
-  summary: "Open-source CLI is free to start and the hosted workspace is free to start; a paid desktop upgrade exists but no prices were published on the pages fetched."
+  model: "freemium"
+  summary: "Free start via open-source CLI and hosted free-to-start sign-up per official pages; paid desktop app exists for shared sessions, but its price is not listed on the pages checked."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-010"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Open-source CLI free to start; hosted sign-up described as free to start on agentrelay.com.
+    - name: Paid desktop app
+      price_usd_month: null
+      summary: Paid upgrade for shared sessions per getting-started docs; price genuinely not listed on the official pages checked, so null.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: []
 software_status:
@@ -134,6 +141,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: pricing model set to freemium from official pricing page (source: https://agentrelay.com/docs/getting-started). Agent Relay getting-started docs say start free with the open-source CLI and invite upgrading to the paid Agent Relay des…'
+    source_url: https://agentrelay.com/docs/getting-started
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Hosted service license terms beyond the open-source core were not pinned here."
   - "Paid desktop upgrade prices were not published on fetched pages."

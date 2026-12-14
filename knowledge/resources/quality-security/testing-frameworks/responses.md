@@ -86,12 +86,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/getsentry/responses). README for getsentry/responses describes “A utility library for mocking out the requests Python library.”; install tokens seen: pip; config f…'
+    source_url: https://github.com/getsentry/responses
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
 maintainer:
   name: David Cramer
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - requests_http_mocking
+    - outgoing_http_interception
+  config_files:
+    - mypy.ini
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # responses

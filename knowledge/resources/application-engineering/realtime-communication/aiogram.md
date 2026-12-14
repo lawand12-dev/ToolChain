@@ -149,12 +149,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/aiogram/aiogram). README for aiogram/aiogram describes “Modern and fully asynchronous framework for Telegram Bot API.”; model/capabilities taken from README featur…'
+    source_url: https://github.com/aiogram/aiogram
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: aiogram
   type: company
   url: https://github.com/aiogram
+spec:
+  domain: telegram_bot_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Fully asynchronous Telegram Bot API framework using asyncio with dispatcher/router and middleware
+  install_command: pip install aiogram
+  routing_model: dispatcher_and_router_filters
+  deployment_targets: []
+  built_in_capabilities:
+    - telegram_bot_api
+    - async_support
+    - middleware
+    - routing
+  starter_cli: null
 ---
 
 # aiogram

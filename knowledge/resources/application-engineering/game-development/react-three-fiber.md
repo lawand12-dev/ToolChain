@@ -64,12 +64,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pmndrs/react-three-fiber). README for pmndrs/react-three-fiber describes “React renderer for Three.js enabling declarative 3D scenes in React.”; model/capabilities…'
+    source_url: https://github.com/pmndrs/react-three-fiber
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: pmndrs
   type: company
   url: https://github.com/pmndrs
+spec:
+  domain: threejs_react_renderer
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: React renderer for Three.js enabling declarative 3D scenes in React
+  install_command: npm install @react-three/fiber
+  routing_model: null
+  deployment_targets:
+    - web
+  built_in_capabilities:
+    - threejs_scenes
+    - react_reconciler
+    - declarative_3d
+  starter_cli: null
 ---
 
 # React Three Fiber

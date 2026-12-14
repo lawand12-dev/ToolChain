@@ -33,9 +33,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "Cursor Rules convention (.cursor/rules .mdc files) is documented in Cursor's public docs at no charge for the convention itself; the Cursor editor is priced separately."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Convention documented publicly; Cursor editor subscription priced separately.
 platforms:
 - cross-platform
 languages:
@@ -87,6 +92,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://docs.grok.com/build/agents-window/rules). cursor.com/docs/rules now redirects to Cursor''s rules docs stating project rules live in .cursor/rules as .md…'
+  source_url: https://docs.grok.com/build/agents-window/rules
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Cursor Rules are a Cursor-specific convention, not an open standard; exact precedence among .cursor/rules, legacy .cursorrules, and AGENTS.md varies by Cursor version/client.
 - Exact latest Cursor version behavior for rules was not pinned here.

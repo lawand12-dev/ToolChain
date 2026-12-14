@@ -134,12 +134,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/egoist/tsup). README for egoist/tsup describes “Bundle your TypeScript library with no config, powered by esbuild.”; install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/egoist/tsup
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: egoist
   type: unknown
   url: https://github.com/egoist
+spec:
+  role: bundler
+  target_languages:
+    - TypeScript
+    - JavaScript
+  install_methods:
+    - npm
+    - yarn
+    - pnpm
+  lockfile_formats: []
+  supported_specs:
+    - esbuild-powered bundling
+    - zero-config library builds
+  native_targets:
+    - node
 ---
 
 # tsup

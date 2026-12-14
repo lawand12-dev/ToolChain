@@ -114,12 +114,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-011
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/privatenumber/pkgroll). README for privatenumber/pkgroll describes “Zero-config rollup bundler.”; install tokens seen: npm, npx.'
+    source_url: https://github.com/privatenumber/pkgroll
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: privatenumber
   type: unknown
   url: https://github.com/privatenumber
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+  install_methods:
+    - npm
+    - npx
+  lockfile_formats: []
+  supported_specs:
+    - Rollup bundling
+    - zero-config package builds
+  native_targets:
+    - node
 ---
 
 # pkgroll

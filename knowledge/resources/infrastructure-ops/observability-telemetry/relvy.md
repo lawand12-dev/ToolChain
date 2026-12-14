@@ -25,10 +25,17 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Pricing unverified: the official pricing page resolved to a JS app shell with no extractable tier prices in fetched HTML/text, so no prices or tiers are pinned here."
+  model: "paid"
+  summary: "Relvy Cloud is $100/seat/month including 360 pooled credits ($1 per 3 extra credits) after a 30-day free trial; self-hosted is talk-to-us with no listed price."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-006"]
+  tiers:
+    - name: Relvy Cloud
+      price_usd_month: 100
+      summary: $100/seat/month with 360 included credits per seat; extra credits $1 per 3.
+    - name: Self-hosted
+      price_usd_month: null
+      summary: Talk to us per pricing page; price genuinely not listed there, so null. Docker Compose trial repo linked from the same page.
 platforms: ["browser", "cloud"]
 software_status:
   state: "active"
@@ -98,6 +105,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to paid from official pricing page (source: https://www.relvy.ai/pricing). Relvy''s official pricing page lists Relvy Cloud at $100/seat/month with 360 included credits per seat, $1 per 3 additional credits, a 30-day…'
+    source_url: https://www.relvy.ai/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Pricing could not be verified from the JS-rendered pricing page on 2026-12-12; no tiers are pinned here."
   - "Exact integrations, authentication methods and docs URL were not pinned here; the YC launch text describes connecting to existing observability tools and Slack/on-call channels."

@@ -25,10 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "No dollar pricing was published on fetched pages; access is via API key from the console, and custom optimized/dedicated deployments are quoted via 'Talk to us'."
+  model: "usage_based"
+  summary: "Inference billed per million tokens at model rates listed on isoquant.ai/companies; no fixed monthly subscription price is published there."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-009"]
+  tiers:
+    - name: Usage-based tokens
+      price_usd_month: null
+      summary: USD per 1M tokens by model on the official companies page; monthly total depends on usage, so price_usd_month is null.
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -126,6 +130,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: pricing model set to usage_based from official pricing page (source: https://isoquant.ai/companies). Isoquant''s official companies page lists USD-per-1M-token prices for served models such as DeepSeek V4.1 Flash 1017 Fast and GLM-5.3…'
+    source_url: https://isoquant.ai/companies
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Per-token or dedicated-endpoint dollar prices were not published on fetched pages."
   - "Proprietary service license terms were not pinned here."

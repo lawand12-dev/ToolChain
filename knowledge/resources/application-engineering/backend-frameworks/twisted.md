@@ -124,12 +124,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/twisted/twisted). README for twisted/twisted describes “An asynchronous networking framework written in Python.”; model/capabilities taken from README feature desc…'
+    source_url: https://github.com/twisted/twisted
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: twisted
   type: company
   url: https://github.com/twisted
+spec:
+  domain: async_networking_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Event-driven networking engine written in Python with reactor-based asynchronous protocols
+  install_command: pip install Twisted
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - async_networking
+    - reactor
+    - protocols
+    - ssl
+  starter_cli: null
 ---
 
 # Twisted

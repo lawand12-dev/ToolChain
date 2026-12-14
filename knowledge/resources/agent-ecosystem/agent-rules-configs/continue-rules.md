@@ -26,9 +26,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "Continue is Apache-2.0 open-source; its .continue/rules convention is documented in the official Continue docs."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Apache-2.0 licensed Continue with publicly documented project-rules convention.
 platforms: [cross-platform]
 languages: ["Markdown"]
 software_status:
@@ -99,6 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://docs.continue.dev/customize/deep-dives/rules). Continue docs instruct creating a .continue/rules folder at workspace top level and adding Markdown rule…'
+  source_url: https://docs.continue.dev/customize/deep-dives/rules
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact precedence among .continue/rules, hub/team rules blocks, and AGENTS.md varies by Continue version/client; not pinned here.
 - Exact latest Continue version behavior for rules was not pinned here.

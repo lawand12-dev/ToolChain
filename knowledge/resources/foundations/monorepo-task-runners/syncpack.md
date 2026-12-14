@@ -54,12 +54,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/JamieMason/syncpack). README for JamieMason/syncpack describes “Consistent dependency versions in large JavaScript Monorepos.” (heading: syncpack); install tokens…'
+    source_url: https://github.com/JamieMason/syncpack
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: JamieMason
   type: unknown
   url: https://github.com/JamieMason
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - monorepo_dependency_version_consistency
+    - version_fixing
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # syncpack

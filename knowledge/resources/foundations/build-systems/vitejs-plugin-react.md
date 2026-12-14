@@ -58,12 +58,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vitejs/vite-plugin-react). README for vitejs/vite-plugin-react describes “The default Vite plugin for React projects.”; install tokens seen: npm.'
+    source_url: https://github.com/vitejs/vite-plugin-react
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: vitejs
   type: company
   url: https://github.com/vitejs
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+    - JSX
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - Vite plugin API
+    - React Fast Refresh integration
+  native_targets:
+    - node
+    - web
 ---
 
 # Vite React Plugin

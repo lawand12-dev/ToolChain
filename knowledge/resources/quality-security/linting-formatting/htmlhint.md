@@ -84,12 +84,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/htmlhint/HTMLHint). README for htmlhint/HTMLHint describes “The Static Code Analysis Tool for your HTML.” (heading: Table of Contents); install tokens seen: npm; c…'
+    source_url: https://github.com/htmlhint/HTMLHint
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: htmlhint
   type: company
   url: https://github.com/htmlhint
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - html_static_analysis
+    - markup_linting
+  config_files:
+    - .htmlhintrc
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # htmlhint

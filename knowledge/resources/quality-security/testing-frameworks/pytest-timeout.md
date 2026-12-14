@@ -58,11 +58,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-timeout). README for pytest-dev/pytest-timeout describes “pytest plugin to abort hanging tests.”; install tokens seen: pip; config files named in…'
+    source_url: https://github.com/pytest-dev/pytest-timeout
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Floris Bruynooghe
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - hanging_test_timeouts
+  config_files:
+    - tox.ini
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # pytest-timeout

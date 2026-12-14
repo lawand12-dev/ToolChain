@@ -54,12 +54,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/lukeed/polka). README for lukeed/polka describes “A micro web server so fast, it''ll make you dance! :dancers:.”; model/capabilities taken from README feature descr…'
+    source_url: https://github.com/lukeed/polka
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: lukeed
   type: unknown
   url: https://github.com/lukeed
+spec:
+  domain: micro_http_server
+  primary_languages:
+    - JavaScript
+  rendering_or_execution_model: Micro Node.js HTTP web server framework with middleware-style routing
+  install_command: npm install polka
+  routing_model: middleware_routing
+  deployment_targets: []
+  built_in_capabilities:
+    - http_server
+    - middleware
+    - routing
+  starter_cli: null
 ---
 
 # Polka

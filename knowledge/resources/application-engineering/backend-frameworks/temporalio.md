@@ -94,12 +94,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/temporalio/sdk-python). README for temporalio/sdk-python describes “Temporal.io Python SDK.”; model/capabilities taken from README feature descriptions and install…'
+    source_url: https://github.com/temporalio/sdk-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: temporalio
   type: company
   url: https://github.com/temporalio
+spec:
+  domain: durable_workflow_sdk
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Temporal Python SDK for durable workflows executed deterministically through workers and task queues
+  install_command: pip install temporalio
+  routing_model: task_queue_dispatch
+  deployment_targets: []
+  built_in_capabilities:
+    - durable_workflows
+    - activities
+    - retries
+    - task_queues
+  starter_cli: null
 ---
 
 # temporalio

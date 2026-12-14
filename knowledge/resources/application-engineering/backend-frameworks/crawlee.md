@@ -264,11 +264,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-026
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/apify/crawlee-python). README for apify/crawlee-python describes “Crawlee for Python package.”; model/capabilities taken from README feature descriptions and insta…'
+    source_url: https://github.com/apify/crawlee-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Apify Technologies s.r.o.
   type: unknown
+spec:
+  domain: web_scraping_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Python crawling framework using BeautifulSoup/Playwright crawlers with queues, storage and proxy rotation
+  install_command: pip install crawlee
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - web_crawling
+    - browser_automation
+    - queues
+    - proxy_rotation
+  starter_cli: crawlee create my-crawler
 ---
 
 # crawlee

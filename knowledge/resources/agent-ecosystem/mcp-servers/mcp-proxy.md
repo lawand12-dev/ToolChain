@@ -74,12 +74,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/punkpeye/mcp-proxy). README for punkpeye/mcp-proxy describes “A TypeScript SSE proxy for MCP servers that use stdio transport.” (heading: MCP Proxy); install token…'
+    source_url: https://github.com/punkpeye/mcp-proxy
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: punkpeye
   type: unknown
   url: https://github.com/punkpeye
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - stdio_to_sse_mcp_proxying
+  config_files: []
+  ci_integration: null
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # mcp-proxy

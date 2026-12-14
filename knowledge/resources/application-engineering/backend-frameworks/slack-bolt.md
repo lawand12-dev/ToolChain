@@ -58,11 +58,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/slackapi/bolt-python). README for slackapi/bolt-python describes “The Bolt Framework for Python.”; model/capabilities taken from README feature descriptions and in…'
+    source_url: https://github.com/slackapi/bolt-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Slack Technologies, LLC
   type: unknown
+spec:
+  domain: slack_bot_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Bolt framework for building Slack apps with listeners for events, commands, shortcuts and actions in Python
+  install_command: pip install slack-bolt
+  routing_model: event_listener_routing
+  deployment_targets: []
+  built_in_capabilities:
+    - slack_events
+    - commands
+    - interactive_components
+  starter_cli: null
 ---
 
 # slack-bolt

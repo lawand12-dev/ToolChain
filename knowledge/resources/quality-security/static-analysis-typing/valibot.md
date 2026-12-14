@@ -64,12 +64,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/open-circle/valibot). README for open-circle/valibot describes “The modular and type safe schema library for validating structural data.” (heading: Valibot); insta…'
+    source_url: https://github.com/open-circle/valibot
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: open-circle
   type: company
   url: https://github.com/open-circle
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - structural_schema_validation
+    - type_safe_parsing
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # valibot

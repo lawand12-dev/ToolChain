@@ -84,12 +84,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/less-loader). README for webpack/less-loader describes “A Less loader for webpack. Compiles Less to CSS.”; install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/webpack/less-loader
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: webpack
   type: company
   url: https://github.com/webpack
+spec:
+  role: compiler
+  target_languages:
+    - Less
+    - CSS
+  install_methods:
+    - npm
+    - yarn
+    - pnpm
+  lockfile_formats: []
+  supported_specs:
+    - webpack loader API
+    - Less compilation to CSS
+  native_targets:
+    - node
 ---
 
 # less-loader

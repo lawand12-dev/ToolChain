@@ -134,12 +134,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-013
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-native-community/cli). README for react-native-community/cli describes “React Native CLI (@react-native-community/cli package).” (heading: React Native Commu…'
+    source_url: https://github.com/react-native-community/cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: react-native-community
   type: company
   url: https://github.com/react-native-community
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - react_native_project_commands
+    - native_build_and_run_automation
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # @react-native-community/cli

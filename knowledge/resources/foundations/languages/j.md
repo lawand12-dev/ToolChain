@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Jsoftware offers J under both commercial and GPL 3 licences; the applicable terms were not pinned in this record.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"J source is dual-licensed with a GPLv3 option in jsoftware/jsource; a commercial Jsoftware license is the paid alternative.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"GPLv3 option in the official jsource license.txt; commercial license priced separately by Jsoftware, price not listed there."}]}
 platforms: ["linux", "macos", "windows", "ios", "android", "cross-platform"]
 languages: ["J"]
 software_status:
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Jsoftware states J is written in portable C, available across platforms, installed and distributed for free, with source under both commercial and GPL 3 licences.", "source_url": "https://www.jsoftware.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Jsoftware documentation on its wiki and website describes J application development with built-in primitives applying directly to J nouns and arrays.", "source_url": "https://code.jsoftware.com/wiki/Main_Page", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/jsoftware/jsource). jsoftware/jsource license.txt states J Source can be used under GNU General Public License version 3 or under a separate…","source_url":"https://github.com/jsoftware/jsource","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: Jsoftware offers source under both commercial and GPL 3 licence terms; confirm which applies to your use."
   - "The exact latest stable J release line for your platform was not recorded; check jsoftware.com before pinning."

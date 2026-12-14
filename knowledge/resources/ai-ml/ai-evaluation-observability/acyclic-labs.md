@@ -27,10 +27,14 @@ license:
   status: "verified"
   evidence_ids: ["ev-004"]
 pricing:
-  model: "unknown"
-  summary: "No public pricing was found on fetched pages; products are offered to labs/partners via contact. The public SDK repository LICENSE is Apache 2.0."
+  model: "usage_based"
+  summary: "Hosted swarms billed by token usage at provider list rates with no markup, plus sandbox time against Acyclic credit; no fixed monthly subscription price is published."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-010"]
+  tiers:
+    - name: Usage-based tokens
+      price_usd_month: null
+      summary: Per-1M-token rates vary by model (no fixed monthly price published); GPT-6.1 Sol listed at $2/$0.10/$10 per 1M input/cached/output tokens.
 platforms: ["cloud", "linux", "macos"]
 languages: []
 software_status:
@@ -138,6 +142,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: pricing model set to usage_based from official pricing page (source: https://acyclic.dev/guides/models). Acyclic''s official Models guide states prices are per million input/cached/output tokens billed at the provider rate with no mar…'
+    source_url: https://acyclic.dev/guides/models
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact SwarmBench repository/license for benchmark code was not pinned here; Apache 2.0 is verified for the linked SDK repo."
   - "Partner/product pricing was not published on fetched pages."

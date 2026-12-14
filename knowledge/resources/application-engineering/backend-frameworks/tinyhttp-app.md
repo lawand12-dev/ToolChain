@@ -64,12 +64,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/tinyhttp/tinyhttp). README for tinyhttp/tinyhttp describes “0-legacy, tiny & fast web framework as a replacement of Express.”; model/capabilities taken from README…'
+    source_url: https://github.com/tinyhttp/tinyhttp
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: tinyhttp
   type: company
   url: https://github.com/tinyhttp
+spec:
+  domain: http_api_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Modern Express-like TypeScript web framework compiled to native ESM with middleware routing
+  install_command: npm install @tinyhttp/app
+  routing_model: middleware_routing
+  deployment_targets: []
+  built_in_capabilities:
+    - http_server
+    - middleware
+    - routing
+    - esm
+  starter_cli: null
 ---
 
 # Tinyhttp

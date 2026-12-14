@@ -74,12 +74,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-native-maps/react-native-maps). README for react-native-maps/react-native-maps describes “Map component for React Native using Google Maps or Apple Maps.”; m…'
+    source_url: https://github.com/react-native-maps/react-native-maps
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: react-native-maps
   type: company
   url: https://github.com/react-native-maps
+spec:
+  domain: mobile_maps_component
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: React Native map component using Google Maps on Android and Apple Maps/Google Maps on iOS
+  install_command: npm install react-native-maps
+  routing_model: null
+  deployment_targets:
+    - ios
+    - android
+  built_in_capabilities:
+    - maps
+    - ios_android
+    - markers
+  starter_cli: null
 ---
 
 # React Native Maps

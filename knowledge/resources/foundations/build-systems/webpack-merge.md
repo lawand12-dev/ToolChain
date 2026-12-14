@@ -58,12 +58,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/survivejs/webpack-merge). README for survivejs/webpack-merge describes “Variant of merge that''s useful for webpack configuration.”; install tokens seen: npm.'
+    source_url: https://github.com/survivejs/webpack-merge
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: survivejs
   type: company
   url: https://github.com/survivejs
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+    - TypeScript
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - webpack configuration merging utilities
+  native_targets:
+    - node
 ---
 
 # webpack-merge

@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by implementation (SBCL is public-domain based; other implementations are commercial); no single SPDX covers Common Lisp.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Common Lisp via SBCL, the canonical free implementation: SBCL is free software under public-domain/BSD-style terms per its COPYING file.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"SBCL COPYING describes free software with no warranty under BSD-style conditions."}]}
 platforms: [linux, macos, windows, cross-platform]
 languages: ["Common Lisp"]
 software_status:
@@ -45,6 +45,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "SBCL presents itself as an ANSI Common Lisp implementation distributed largely in the public domain, while other Common Lisp implementations are commercial, so licensing varies.", "source_url": "https://www.sbcl.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Common-Lisp.net describes Common Lisp as a standardised, multi-paradigm Lisp for symbolic and general-purpose programming, and SBCL as a high-performance compiler.", "source_url": "https://common-lisp.net/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/sbcl/sbcl). sbcl/sbcl COPYING states Steel Bank Common Lisp is free software derived from public-domain CMUCL under BSD-style conditions.","source_url":"https://github.com/sbcl/sbcl","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: SBCL is public-domain based while other implementations are commercial."
   - "The exact latest stable SBCL release was not recorded; check sbcl.org before pinning."

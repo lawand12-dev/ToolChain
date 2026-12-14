@@ -84,12 +84,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/electron-userland/electron-builder). README for electron-userland/electron-builder describes “A complete solution to package and build a ready for distribution Ele…'
+    source_url: https://github.com/electron-userland/electron-builder
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: electron-userland
   type: company
   url: https://github.com/electron-userland
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - yarn
+  primary_workflows:
+    - electron_app_packaging
+    - cross_platform_distribution_builds
+  config_files:
+    - package.json
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # electron-builder

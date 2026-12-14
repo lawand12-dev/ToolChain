@@ -64,12 +64,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/openai/openai-agents-js). README for openai/openai-agents-js describes “The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent work…'
+    source_url: https://github.com/openai/openai-agents-js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: openai
   type: company
   url: https://github.com/openai
+spec:
+  domain: multi_agent_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Lightweight framework for multi-agent workflows and voice agents with handoffs and guardrails
+  install_command: npm install @openai/agents
+  routing_model: agent_handoffs
+  deployment_targets: []
+  built_in_capabilities:
+    - multi_agent_handoffs
+    - guardrails
+    - tracing
+    - tool_use
+  starter_cli: null
 ---
 
 # OpenAI Agents SDK (TS)

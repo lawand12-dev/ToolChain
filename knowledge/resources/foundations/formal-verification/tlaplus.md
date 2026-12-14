@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "MIT", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licence terms for the pinned TLA+ tools release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"TLA+ toolchain is MIT-licensed open-source software in the official tlaplus/tlaplus repository.","status":"unknown","evidence_ids":["ev-001","ev-006"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"MIT-licensed TLA+ tools and specifications."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["TLA+"]
 software_status:
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/tlaplus/tlaplus). tlaplus/tlaplus LICENSE fetched via GitHub MCP is the MIT License.'
+    source_url: https://github.com/tlaplus/tlaplus
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No single SPDX identifier was recorded in this record; confirm the licence terms of your pinned TLA+ tools release."
   - "The state-space size your design specification needs TLC to explore was not recorded; large models may not finish checking."

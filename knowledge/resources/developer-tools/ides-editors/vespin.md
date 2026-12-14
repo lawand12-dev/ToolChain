@@ -25,10 +25,14 @@ license:
   status: "verified"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "No Vespin plan pricing was found on the checked site/docs; agents run on your own Claude/Codex/Google plan or API keys and Vespin does not bill model usage."
+  model: "open_source_free"
+  summary: "Vespin app is Apache-2.0 open-source in ReviewStage/vespin and downloadable for Mac from vespin.dev; hosted-cloud pricing is not listed on the official pages checked."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-010"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Apache-2.0 licensed app with Mac download; no hosted price published on pages checked.
 platforms: ["macos", "browser", "linux"]
 languages: ["TypeScript"]
 software_status:
@@ -140,6 +144,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ReviewStage/vespin). ReviewStage/vespin LICENSE fetched via GitHub MCP is Apache-2.0 (repo found by GitHub search as the inbox-for-coding-ag…'
+    source_url: https://github.com/ReviewStage/vespin
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Hosted/workspace plan pricing beyond bring-your-own model plans was not pinned here."
 spec:

@@ -74,12 +74,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/TypeStrong/ts-loader). README for TypeStrong/ts-loader describes “TypeScript loader for webpack.”; install tokens seen: npm, yarn.'
+    source_url: https://github.com/TypeStrong/ts-loader
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: TypeStrong
   type: company
   url: https://github.com/TypeStrong
+spec:
+  role: compiler
+  target_languages:
+    - TypeScript
+    - JavaScript
+  install_methods:
+    - npm
+    - yarn
+  lockfile_formats: []
+  supported_specs:
+    - webpack loader API
+    - TypeScript compilation via tsconfig.json
+  native_targets:
+    - node
 ---
 
 # ts-loader

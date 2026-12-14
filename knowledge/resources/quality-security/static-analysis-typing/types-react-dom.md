@@ -57,12 +57,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Freact-dom). npm registry @types/react-dom@19.3.0 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “Type…'
+    source_url: https://registry.npmjs.org/%40types%2Freact-dom
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: DefinitelyTyped
   type: company
   url: https://github.com/DefinitelyTyped
+spec:
+  package_ecosystem: npm
+  package_name: '@types/react-dom'
+  install_command: npm install @types/react-dom
+  module_formats:
+    - d.ts
+  runtime_requirements: null
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: true
 ---
 
 # @types/react-dom

@@ -54,12 +54,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/nock/nock). README for nock/nock describes “HTTP server mocking and expectations library for Node.js.” (heading: Nock); install tokens seen: pnpm.'
+    source_url: https://github.com/nock/nock
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: nock
   type: company
   url: https://github.com/nock
+spec:
+  interface: cli
+  install_methods:
+    - pnpm
+  primary_workflows:
+    - http_interception_mocking
+    - api_mock_expectations
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # nock

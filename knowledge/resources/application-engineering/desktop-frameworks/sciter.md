@@ -17,10 +17,20 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Commercial SDK terms apply per the Sciter EULA; confirm current Sciter pricing before budgeting."
+  model: "freemium"
+  summary: "Free binary-form tier plus paid lifetime Indie ($310, Windows) and Indie+ ($620, all platforms) licenses; Business/OEM terms also on the page with prices not captured in fetched highlights."
   status: "unknown"
-  evidence_ids: ["ev-001"]
+  evidence_ids: ["ev-001","ev-004"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Use Sciter in binary form as published on the site, no warranties.
+    - name: Indie
+      price_usd_month: null
+      summary: $310 one-time lifetime license (not monthly) with sources access for 1 year, Windows only.
+    - name: Indie+
+      price_usd_month: null
+      summary: $620 one-time lifetime license (not monthly) with sources and email support for 1 year, all platforms.
 platforms: ["linux", "macos", "windows"]
 languages: ["C++", "HTML", "CSS", "JavaScript"]
 software_status:
@@ -63,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: pricing model set to freemium from official pricing page (source: https://sciter.com/prices/). Sciter''s official Licensing & Prices page lists a Free tier (binary form as published), Indie at $310 lifetime, and Indie+ at $620 lifetime.'
+    source_url: https://sciter.com/prices/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Sciter downloads."
   - "Current commercial pricing and redistribution terms were not verified in this revision."

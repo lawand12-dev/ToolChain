@@ -174,11 +174,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/bloomberg/memray). README for bloomberg/memray describes “A memory profiler for Python applications.” (heading: Help us improve Memray!); install tokens seen: pip,…'
+    source_url: https://github.com/bloomberg/memray
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Pablo Galindo Salgado, Matt Wozniski
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+    - homebrew
+    - apt
+  primary_workflows:
+    - python_memory_profiling
+    - leak_detection
+  config_files:
+    - pytest.ini
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # memray

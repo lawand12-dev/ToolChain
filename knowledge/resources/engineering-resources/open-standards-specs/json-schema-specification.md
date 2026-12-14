@@ -25,9 +25,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Open specification published in a public repository; exact licence expression was not verified for this record."
+  model: "open_source_free"
+  summary: "Open specification under a BSD-style redistribution license in the official json-schema-org/json-schema-spec repository."
   status: "unknown"
+  evidence_ids: ["ev-006"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: BSD-style licensed specification text; reading and implementing JSON Schema is free.
 platforms: ["cross-platform"]
 languages: ["JSON"]
 software_status:
@@ -70,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/json-schema-org/json-schema-spec). json-schema-org/json-schema-spec LICENSE permits redistribution and use in source and binary forms under…'
+    source_url: https://github.com/json-schema-org/json-schema-spec
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact licence expression of the specification repository was not verified for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable spec version/draft number was not pinned for this record; declare the $schema draft your validators implement."

@@ -21,9 +21,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Public IETF RFC text; no single SPDX licence expression applies to the RFC series document for this record."
+  model: "open_source_free"
+  summary: "IETF RFC published openly under the IETF Trust Legal Provisions; no purchase required to read or implement OAuth 2.0."
   status: "unknown"
+  evidence_ids: ["ev-004"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: RFC text freely published by the IETF; extracted code components under Simplified BSD terms.
 platforms: ["cross-platform"]
 software_status:
   state: "active"
@@ -63,6 +68,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-004
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://datatracker.ietf.org/doc/html/rfc6749). RFC 6749 as published by the IETF datatracker states its copyright notice under the IETF Trust Legal Provisions…'
+    source_url: https://datatracker.ietf.org/doc/html/rfc6749
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No single SPDX licence expression was verified for this RFC document for this record on 2026-12-11; follow IETF document rights terms for reproduction."
   - "Errata and successor profiles (for example PKCE and security best practices) modify deployments; cite the profile RFCs you implement alongside RFC 6749."

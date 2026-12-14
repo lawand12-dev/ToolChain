@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: unknown, evidence_ids: [ev-001]}
-pricing: {model: unknown, summary: Licensing varies by implementation and runtime; no single SPDX identifier covers the language., status: unknown, evidence_ids: [ev-001]}
+pricing: {"model":"open_source_free","summary":"Objective-C via Clang/LLVM (Apache-2.0) with Apple's language guide freely published in the Apple Developer archive; Apple toolchains themselves are separate.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Apache-2.0 LLVM/Clang implementation and free Apple archive documentation."}]}
 platforms: [macos, ios]
 languages: [Objective-C, C]
 software_status:
@@ -45,6 +45,7 @@ security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: 
 evidence:
   - {id: ev-001, claim: 'GCC documentation describes Objective-C support and the GNU Objective-C runtime, whose licensing differs from Apple''s proprietary runtime components.', source_url: 'https://gcc.gnu.org/onlinedocs/gcc/Objective-C.html', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Apple''s Objective-C documentation describes classes, protocols, categories, and messaging as the foundation of Cocoa frameworks.', source_url: 'https://developer.apple.com/documentation/objective-c', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Introduction/introObjectiveC.html). Apple's archived Objective-C guide is…","source_url":"https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Introduction/introObjectiveC.html","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - 'No single SPDX identifier was recorded: licensing varies between the GNU runtime (GPL with runtime exception), Clang/LLVM, and Apple''s proprietary Objective-C runtime.'
   - The exact current state of Apple's Objective-C language specification was not recorded.

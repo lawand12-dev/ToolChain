@@ -26,9 +26,14 @@ license:
   status: unknown
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "Trae rules convention (.trae/rules Markdown files) is documented in Trae's public docs at no charge for the convention itself; the Trae IDE is priced separately."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Convention documented publicly in Trae docs; Trae IDE plans priced separately.
 platforms: [cross-platform]
 languages: ["Markdown"]
 software_status:
@@ -92,6 +97,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://docs.trae.ai/ide/rules). Trae''s official rules docs state project rules live in the .trae/rules/ directory under the project path and are written in Ma…'
+  source_url: https://docs.trae.ai/ide/rules
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact precedence among .trae/rules, user-level rules, and AGENTS.md varies by Trae version/client; not pinned here.
 - Exact latest Trae version behavior for rules was not pinned here.

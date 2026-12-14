@@ -174,12 +174,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-017
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/karma-runner/karma). README for karma-runner/karma describes “Spectacular Test Runner for JavaScript.” (heading: Karma); install tokens seen: npm.'
+    source_url: https://github.com/karma-runner/karma
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: karma-runner
   type: company
   url: https://github.com/karma-runner
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - browser_test_running
+    - ci_test_execution
+  config_files: []
+  ci_integration: true
+  offline_capable: null
+  lsp_or_ide_support: false
 ---
 
 # karma

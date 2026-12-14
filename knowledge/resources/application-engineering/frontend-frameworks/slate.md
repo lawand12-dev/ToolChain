@@ -48,12 +48,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/ianstormtaylor/slate). README for ianstormtaylor/slate describes “Slate rich text editor framework for React.”; model/capabilities taken from README feature descri…'
+    source_url: https://github.com/ianstormtaylor/slate
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: ianstormtaylor
   type: unknown
   url: https://github.com/ianstormtaylor
+spec:
+  domain: rich_text_editor_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Completely customizable framework for building rich text editors as a React pluginable core model
+  install_command: npm install slate
+  routing_model: null
+  deployment_targets:
+    - web
+  built_in_capabilities:
+    - rich_text_editing
+    - customizable_model
+    - react_components
+  starter_cli: null
 ---
 
 # Slate Editor

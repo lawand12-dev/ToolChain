@@ -21,9 +21,14 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Public OpenID Foundation specification; no single SPDX licence expression was verified for this record."
+  model: "open_source_free"
+  summary: "Specification licensed royalty-free by the OpenID Foundation for implementation with attribution; reading it requires no purchase."
   status: "unknown"
+  evidence_ids: ["ev-004"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Royalty-free copyright license for developing and implementing specifications based on this document.
 platforms: ["cross-platform"]
 software_status:
   state: "active"
@@ -63,6 +68,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://openid.net/specs/openid-connect-core-1_0.html). OpenID Connect Core 1.0 Appendix C grants a non-exclusive, royalty-free, worldwide copyright license to…'
+    source_url: https://openid.net/specs/openid-connect-core-1_0.html
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow OpenID Foundation terms for reproduction."
   - "Discovery and registration companion specs evolve separately from Core; record the exact document set your implementation targets."

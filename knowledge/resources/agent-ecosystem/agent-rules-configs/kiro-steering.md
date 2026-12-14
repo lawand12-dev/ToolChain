@@ -32,9 +32,14 @@ license:
   evidence_ids:
   - ev-001
 pricing:
-  model: unknown
-  summary: null
+  model: "open_source_free"
+  summary: "Kiro steering convention (.kiro/steering Markdown files) is documented in Kiro's public docs at no charge for the convention itself; Kiro product pricing is separate."
   status: unknown
+  evidence_ids: ["ev-003"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: Convention documented publicly in Kiro docs; Kiro product priced separately.
 platforms:
 - cross-platform
 languages:
@@ -99,6 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://kiro.dev/docs/steering/). Kiro''s official steering docs state workspace steering files reside under .kiro/steering/ and are loaded automatically in cha…'
+  source_url: https://kiro.dev/docs/steering/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact inclusion behaviour differences across Kiro surfaces and CLI generations were not pinned beyond the docs table.
 - Which Kiro plans include steering sync to cloud sessions was not pinned here.

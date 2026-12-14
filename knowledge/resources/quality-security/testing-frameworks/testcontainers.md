@@ -94,12 +94,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testcontainers/testcontainers-node). README for testcontainers/testcontainers-node describes “Testcontainers is a NodeJS library that supports tests, providing lig…'
+    source_url: https://github.com/testcontainers/testcontainers-node
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: testcontainers
   type: company
   url: https://github.com/testcontainers
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - ephemeral_container_testing
+    - throwaway_service_instances
+  config_files: []
+  ci_integration: null
+  offline_capable: null
+  lsp_or_ide_support: false
 ---
 
 # Testcontainers (Node)

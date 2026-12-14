@@ -64,11 +64,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/PrefectHQ/fastmcp). README for PrefectHQ/fastmcp describes “The fast, Pythonic way to build MCP servers and clients.”; model/capabilities taken from README feature…'
+    source_url: https://github.com/PrefectHQ/fastmcp
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Jeremiah Lowin, Nate Nowack
   type: unknown
+spec:
+  domain: mcp_server_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Fast Pythonic framework for building MCP servers and clients with decorator-style registration
+  install_command: pip install fastmcp
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - mcp_servers
+    - mcp_clients
+    - tools
+    - resources
+    - prompts
+  starter_cli: null
 ---
 
 # fastmcp

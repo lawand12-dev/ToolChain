@@ -54,12 +54,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/typicode/husky). README for typicode/husky describes “Git hooks made easy: run scripts on git events such as pre-commit and commit-msg.” (heading: husky); install…'
+    source_url: https://github.com/typicode/husky
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: typicode
   type: unknown
   url: https://github.com/typicode
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - git_hook_installation
+    - pre_commit_automation
+  config_files:
+    - .husky
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # Husky

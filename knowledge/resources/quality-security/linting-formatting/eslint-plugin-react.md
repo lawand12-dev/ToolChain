@@ -74,12 +74,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jsx-eslint/eslint-plugin-react). README for jsx-eslint/eslint-plugin-react describes “React specific linting rules for ESLint.” (heading: eslint-plugin-react [![Ve…'
+    source_url: https://github.com/jsx-eslint/eslint-plugin-react
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jsx-eslint
   type: company
   url: https://github.com/jsx-eslint
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - react_specific_lint_rules
+  config_files:
+    - eslint.config.js
+    - .eslintrc
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # eslint-plugin-react

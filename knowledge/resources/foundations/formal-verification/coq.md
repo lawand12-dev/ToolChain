@@ -19,7 +19,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": "LGPL-2.1", "status": "verified", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licence terms for the pinned Rocq release were not recorded in this record; check the repository licence files.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Coq (now Rocq) is LGPL-2.1 licensed open-source software per the official coq/coq repository LICENSE.","status":"unknown","evidence_ids":["ev-001","ev-006"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"LGPL-2.1 licensed proof assistant and compiler."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Coq", "Gallina"]
 software_status:
@@ -53,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/coq/coq). coq/coq LICENSE fetched via GitHub MCP is the GNU Lesser General Public License Version 2.1.'
+    source_url: https://github.com/coq/coq
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Rocq release in the repository."
   - "The exact latest stable Rocq release and library versions to pin (for example Mathematical Components) were not recorded."

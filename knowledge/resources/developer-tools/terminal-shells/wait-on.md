@@ -94,12 +94,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jeffbski/wait-on). README for jeffbski/wait-on describes “wait-on is a cross platform command line utility and Node.js API which will wait for files, ports, socket…'
+    source_url: https://github.com/jeffbski/wait-on
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jeffbski
   type: unknown
   url: https://github.com/jeffbski
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - resource_readiness_waiting
+    - ci_startup_gates
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # wait-on

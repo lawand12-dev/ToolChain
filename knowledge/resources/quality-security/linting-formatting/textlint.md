@@ -94,12 +94,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/textlint/textlint). README for textlint/textlint describes “The pluggable linting tool for natural language.” (heading: textlint); install tokens seen: npm, npx; c…'
+    source_url: https://github.com/textlint/textlint
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: textlint
   type: company
   url: https://github.com/textlint
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - natural_language_linting
+    - text_rule_checks
+  config_files:
+    - .textlintrc
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # textlint

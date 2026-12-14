@@ -27,10 +27,14 @@ license:
   status: "verified"
   evidence_ids: ["ev-004"]
 pricing:
-  model: "unknown"
-  summary: "No product tier pricing was found on the fetched research/pricing-capability page (it analyzes third-party data-transaction prices); hosted model access terms are not pinned here."
+  model: "open_source_free"
+  summary: "Tracer releases open code (MIT-licensed adrida/tracer) and open-weight models per tracerml.ai; no hosted pricing page exists (tracerml.ai/pricing returns 404)."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-012"]
+  tiers:
+    - name: Free
+      price_usd_month: 0
+      summary: MIT-licensed repository and open-weight model releases; hosted service pricing not published on pages checked.
 platforms: ["cloud"]
 languages: []
 software_status:
@@ -154,6 +158,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-012
+    claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/adrida/tracer). adrida/tracer LICENSE fetched via GitHub MCP is the MIT License, the repo README presents TRACER as an open PyPI package, an…'
+    source_url: https://github.com/adrida/tracer
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Hosted pricing/access terms for app.tracerml.ai models were not pinned here; the fetched pricing-capability page is a research paper, not a price list, so no tiers are recorded."
   - "License terms for individual open-weight model artifacts (e.g. PIIX-560m on Hugging Face) were not pinned here; the MIT finding covers the adrida/tracer repository."

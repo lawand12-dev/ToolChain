@@ -94,12 +94,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/nestjs/nest-cli). README for nestjs/nest-cli describes “The Nest CLI: create NestJS applications, generate modules, controllers and CRUD resources, and build, run…'
+    source_url: https://github.com/nestjs/nest-cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: nestjs
   type: company
   url: https://github.com/nestjs
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - nest_project_scaffolding
+    - resource_code_generation
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # NestJS CLI

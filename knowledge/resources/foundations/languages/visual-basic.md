@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies: classic Visual Basic was proprietary, while VB.NET compiles via the open-source Roslyn platform.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Visual Basic via the MIT-licensed .NET/Roslyn compiler with Microsoft's VB documentation and language specification published free online.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"MIT-licensed Roslyn compiler in the .NET SDK; VB docs and specification published by Microsoft."}]}
 platforms: [windows, linux, macos, cross-platform]
 languages: ["Visual Basic", "VB.NET"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Microsoft documentation presents Visual Basic as a programming language in the .NET family, while classic Visual Basic 6 was a proprietary product, so licensing varies by generation.", "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft Visual Basic documentation provides the language reference and getting-started material for building VB.NET applications with the .NET SDK.", "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://learn.microsoft.com/en-us/dotnet/visual-basic/). Microsoft's Visual Basic docs offer the .NET SDK download and language specification, and dotnet/rosly…","source_url":"https://learn.microsoft.com/en-us/dotnet/visual-basic/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: classic VB was proprietary; VB.NET rides the open-source .NET platform."
   - "The exact latest VB compiler version bundled with each .NET SDK was not recorded."

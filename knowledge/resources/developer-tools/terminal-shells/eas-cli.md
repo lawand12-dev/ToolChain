@@ -254,12 +254,31 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-025
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expo/eas-cli). README for expo/eas-cli describes “EAS command line tool.” (heading: Quick start); install tokens seen: npm, npx.'
+    source_url: https://github.com/expo/eas-cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: expo
   type: company
   url: https://github.com/expo
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - expo_app_builds
+    - over_the_air_updates
+    - app_store_submission
+  config_files: []
+  ci_integration: true
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # EAS CLI

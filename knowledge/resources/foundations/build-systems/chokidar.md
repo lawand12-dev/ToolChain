@@ -55,12 +55,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/paulmillr/chokidar). README for paulmillr/chokidar describes “Minimal and efficient cross-platform file watching library.” (heading: Chokidar ![Weekly downloads](h…'
+    source_url: https://github.com/paulmillr/chokidar
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: paulmillr
   type: unknown
   url: https://github.com/paulmillr
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - cross_platform_file_watching
+    - change_event_emission
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # chokidar

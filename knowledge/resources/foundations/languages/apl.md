@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by implementation (GNU APL is free software; Dyalog APL is commercial); no single SPDX covers APL.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"GNU APL, the GNU Project implementation, is distributed as a free download from GNU mirrors; commercial APL products are separate records.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Release tarballs downloadable from GNU mirrors per the official GNU APL page."}]}
 platforms: [linux, macos, windows, cross-platform]
 languages: ["APL"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The GNU Project presents GNU APL as a free implementation of APL, while other APL implementations such as Dyalog are commercial, so licensing varies by implementation.", "source_url": "https://www.gnu.org/software/apl/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GNU APL documentation describes an interpreter implementing APL array operations for numeric and general programming.", "source_url": "https://www.gnu.org/software/apl/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.gnu.org/software/apl/). The GNU APL page instructs downloading the apl-2.0.tar.gz release tarball from GNU mirrors or the GNU Savannah repository.","source_url":"https://www.gnu.org/software/apl/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: GNU APL is free software while Dyalog APL is commercial."
   - "The exact latest stable GNU APL minor was not recorded; check gnu.org/software/apl before pinning."

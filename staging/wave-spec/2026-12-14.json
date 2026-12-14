@@ -1,0 +1,4398 @@
+{
+ "observed_at": "2026-12-14",
+ "drafts": [
+  {
+   "record_id": "tech:11ty-eleventy",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/11ty/buildawesome",
+   "evidence_note": "README for 11ty/buildawesome describes “A simpler static site generator.” (heading: Build Awesome (Eleventy) 🕚⚡️🎈🐀); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "static_site_generation",
+     "template_processing",
+     "markdown_content_builds"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:aiogram",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/aiogram/aiogram",
+   "evidence_note": "README for aiogram/aiogram describes “Modern and fully asynchronous framework for Telegram Bot API.”; model/capabilities taken from README feature descriptions and install shown as pip install aiogram.",
+   "spec": {
+    "domain": "telegram_bot_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Fully asynchronous Telegram Bot API framework using asyncio with dispatcher/router and middleware",
+    "install_command": "pip install aiogram",
+    "routing_model": "dispatcher_and_router_filters",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "telegram_bot_api",
+     "async_support",
+     "middleware",
+     "routing"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:ajv-formats",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/ajv-validator/ajv-formats",
+   "evidence_note": "README for ajv-validator/ajv-formats describes “Format validation for Ajv v7+.” (heading: ajv-formats); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "json_schema_format_validation",
+     "ajv_format_keywords"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:alembic",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sqlalchemy/alembic",
+   "evidence_note": "README for sqlalchemy/alembic describes “Lightweight database migration tool for SQLAlchemy applications.”; install tokens seen: pip; config files named in README: alembic.ini.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "database_migrations",
+     "migration_revision_generation",
+     "schema_change_rollout"
+    ],
+    "config_files": [
+     "alembic.ini"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:angular-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/angular/angular-cli",
+   "evidence_note": "README for angular/angular-cli describes “CLI tool for Angular.” (heading: Documentation); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "angular_project_scaffolding",
+     "code_generation",
+     "build_and_development_server"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:artillery",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/artilleryio/artillery",
+   "evidence_note": "README for artilleryio/artillery describes “Cloud-scale load testing.” (heading: Features); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "load_testing",
+     "api_performance_testing",
+     "playwright_load_testing"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:autoprefixer",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/postcss/autoprefixer",
+   "evidence_note": "README for postcss/autoprefixer describes “Parse CSS and add vendor prefixes to CSS rules using values from the Can I Use website.” (heading: Autoprefixer); install tokens seen: npm, npx; config files named in README: webpack.config.js, postcss.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "css_vendor_prefixing",
+     "postcss_plugin_processing"
+    ],
+    "config_files": [
+     "webpack.config.js",
+     "postcss.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:babel-loader",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/babel/babel-loader",
+   "evidence_note": "README for babel/babel-loader describes “babel module loader for webpack.” (heading: Options); install tokens seen: npm; config files named in README: .babelrc, babel.config.js, webpack.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "webpack_javascript_transpiling",
+     "babel_transform_via_webpack"
+    ],
+    "config_files": [
+     ".babelrc",
+     "babel.config.js",
+     "webpack.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:botbuilder-core",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Microsoft/botbuilder-python",
+   "evidence_note": "README for Microsoft/botbuilder-python describes “Microsoft Bot Framework Bot Builder.”; model/capabilities taken from README feature descriptions and install shown as pip install botbuilder-core.",
+   "spec": {
+    "domain": "conversational_bot_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Microsoft Bot Framework BotBuilder SDK for building channel-connected conversational bots in Python",
+    "install_command": "pip install botbuilder-core",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "bot_framework",
+     "channel_messaging",
+     "dialogs"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:bufbuild-protoc-gen-es",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40bufbuild%2Fprotoc-gen-es",
+   "evidence_note": "npm registry @bufbuild/protoc-gen-es@2.17.0 (main/types/exports inspected) plus README for bufbuild/protobuf-es describing “Protocol Buffers code generator for ECMAScript.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@bufbuild/protoc-gen-es",
+    "install_command": "npm install @bufbuild/protoc-gen-es",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js (protoc plugin executable)",
+    "tree_shakeable": null,
+    "typescript_types": "none",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:build",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pypa/build",
+   "evidence_note": "README for pypa/build describes “A simple, correct Python build frontend.” (heading: build); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "python_package_building",
+     "pep517_build_frontend"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:cassandra-driver",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/apache/cassandra-nodejs-driver",
+   "evidence_note": "npm registry cassandra-driver@4.10.0 (main/types/exports inspected) plus README for apache/cassandra-nodejs-driver describing “Apache Cassandra Node.js Driver.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "cassandra-driver",
+    "install_command": "npm install cassandra-driver",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with an Apache Cassandra cluster",
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:chokidar",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/paulmillr/chokidar",
+   "evidence_note": "README for paulmillr/chokidar describes “Minimal and efficient cross-platform file watching library.” (heading: Chokidar ![Weekly downloads](https); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "cross_platform_file_watching",
+     "change_event_emission"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:chromatic",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/chromaui/chromatic-cli",
+   "evidence_note": "README for chromaui/chromatic-cli describes “Automate visual testing across browsers. Gather UI feedback. Versioned documentation.” (heading: Chromatic CLI); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "visual_regression_testing",
+     "storybook_publishing_and_review"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:cloudflare-workers-types",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40cloudflare%2Fworkers-types",
+   "evidence_note": "npm registry @cloudflare/workers-types@5.20261211.1 (main/types/exports inspected) plus README for cloudflare/workerd describing “TypeScript typings for Cloudflare Workers.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@cloudflare/workers-types",
+    "install_command": "npm install @cloudflare/workers-types",
+    "module_formats": [
+     "d.ts"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:commitizen",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/commitizen/cz-cli",
+   "evidence_note": "README for commitizen/cz-cli describes “Git commit, but play nice with conventions.” (heading: Commitizen for contributors); install tokens seen: npm, npx; config files named in README: .husky.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "conventional_commit_prompting",
+     "commit_hook_checks"
+    ],
+    "config_files": [
+     ".husky"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:commitlint-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/conventional-changelog/commitlint",
+   "evidence_note": "README for conventional-changelog/commitlint describes “Lint your commit messages.” (heading: Get Started | [Website](http); install tokens seen: npm, pnpm; config files named in README: commitlint.config.js, commitlint.config.ts, .commitlintrc, .commitlintrc.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "commit_message_linting",
+     "ci_commit_message_gates"
+    ],
+    "config_files": [
+     "commitlint.config.js",
+     "commitlint.config.ts",
+     ".commitlintrc",
+     ".commitlintrc.js"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:compression",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/compression",
+   "evidence_note": "npm registry compression@1.8.2 (main/types/exports inspected) plus README for expressjs/compression describing “Node.js compression middleware.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "compression",
+    "install_command": "npm install compression",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:concurrently",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/open-cli-tools/concurrently",
+   "evidence_note": "README for open-cli-tools/concurrently describes “Run commands concurrently.” (heading: concurrently); install tokens seen: npm, yarn, pnpm, bun.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm",
+     "bun"
+    ],
+    "primary_workflows": [
+     "parallel_command_running",
+     "development_process_orchestration"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:cookie-parser",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/cookie-parser",
+   "evidence_note": "npm registry cookie-parser@1.4.7 (main/types/exports inspected) plus README for expressjs/cookie-parser describing “Parse HTTP request cookies.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "cookie-parser",
+    "install_command": "npm install cookie-parser",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:copy-webpack-plugin",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/copy-webpack-plugin",
+   "evidence_note": "README for webpack/copy-webpack-plugin describes “Copy files && directories with webpack.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack 5 copy patterns API"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:coverage",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/coveragepy/coveragepy",
+   "evidence_note": "README for coveragepy/coveragepy describes “Code coverage measurement for Python showing lines executed and missed by tests.”; install tokens seen: pip; config files named in README: .coveragerc, pyproject.toml [tool.coverage].",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "code_coverage_measurement",
+     "coverage_reporting"
+    ],
+    "config_files": [
+     ".coveragerc",
+     "pyproject.toml [tool.coverage]"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:crawlee",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/apify/crawlee-python",
+   "evidence_note": "README for apify/crawlee-python describes “Crawlee for Python package.”; model/capabilities taken from README feature descriptions and install shown as pip install crawlee.",
+   "spec": {
+    "domain": "web_scraping_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Python crawling framework using BeautifulSoup/Playwright crawlers with queues, storage and proxy rotation",
+    "install_command": "pip install crawlee",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "web_crawling",
+     "browser_automation",
+     "queues",
+     "proxy_rotation"
+    ],
+    "starter_cli": "crawlee create my-crawler"
+   }
+  },
+  {
+   "record_id": "tech:cross-env",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/kentcdodds/cross-env",
+   "evidence_note": "README for kentcdodds/cross-env describes “Run scripts that set and use environment variables across platforms.” (heading: The problem); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "cross_platform_environment_script_running"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:cspell",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/streetsidesoftware/cspell",
+   "evidence_note": "README for streetsidesoftware/cspell describes “A Spelling Checker for Code!.” (heading: CSpell); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "code_spell_checking",
+     "dictionary_based_linting"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:css-loader",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/css-loader",
+   "evidence_note": "README for webpack/css-loader describes “css loader module for webpack.” (heading: css-loader); install tokens seen: npm, yarn, pnpm; config files named in README: webpack.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "webpack_css_loading",
+     "css_modules_processing"
+    ],
+    "config_files": [
+     "webpack.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:cssnano",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/cssnano/cssnano",
+   "evidence_note": "README for cssnano/cssnano describes “A modular CSS minifier, built on top of the PostCSS ecosystem.”; install tokens seen: npm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "CSS"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "PostCSS plugin ecosystem",
+     "CSS minification and optimization"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:cython",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/cython/cython",
+   "evidence_note": "README for cython/cython describes “The Cython compiler for writing C extensions in the Python language.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "python_to_c_compilation",
+     "c_extension_building"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:debugpy",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/microsoft/debugpy",
+   "evidence_note": "README for microsoft/debugpy describes “An implementation of the Debug Adapter Protocol for Python.” (heading: debugpy - a debugger for Python); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "python_debugging",
+     "debug_adapter_protocol_sessions"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:degit",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Rich-Harris/degit",
+   "evidence_note": "README for Rich-Harris/degit describes “Straightforward project scaffolding.” (heading: degit — straightforward project scaffolding); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "git_repository_template_scaffolding",
+     "tarball_project_download"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:depcheck",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/depcheck/depcheck",
+   "evidence_note": "README for depcheck/depcheck describes “Check dependencies in your node module.” (heading: depcheck); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "unused_dependency_detection",
+     "dependency_audit"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:dependency-cruiser",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sverweij/dependency-cruiser",
+   "evidence_note": "README for sverweij/dependency-cruiser describes “Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD.” (heading: Dependency cruiser ![Dependency cruiser](https://raw.githubusercontent.com/sverw); install tokens seen: npm, npx, yarn, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "dependency_rule_validation",
+     "dependency_graph_visualization"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:devtools-protocol",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/ChromeDevTools/devtools-protocol",
+   "evidence_note": "npm registry devtools-protocol@0.0.1770789 (main/types/exports inspected) plus README for ChromeDevTools/devtools-protocol describing “The Chrome DevTools Protocol JSON.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "devtools-protocol",
+    "install_command": "npm install devtools-protocol",
+    "module_formats": [
+     "d.ts",
+     "json"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:djangorestframework",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/encode/django-rest-framework",
+   "evidence_note": "README for encode/django-rest-framework describes “Powerful, flexible toolkit for building Web APIs on Django with serializers, views and auth.”; model/capabilities taken from README feature descriptions and install shown as pip install djangorestframework.",
+   "spec": {
+    "domain": "rest_api_toolkit",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Flexible toolkit for building Web APIs on Django with serializers, views/viewsets and routers",
+    "install_command": "pip install djangorestframework",
+    "routing_model": "viewset_routers",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "serializers",
+     "authentication",
+     "pagination",
+     "browsable_api",
+     "viewsets"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:doctoc",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/thlorenz/doctoc",
+   "evidence_note": "README for thlorenz/doctoc describes “Generates TOC for markdown files of local git repo.” (heading: DocToc [![Node.js CI](https://github.com/thlorenz/doctoc/actions/workflows/node.); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "markdown_table_of_contents_generation"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:dprint",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/dprint/dprint",
+   "evidence_note": "README for dprint/dprint describes “Pluggable and configurable code formatting platform written in Rust.” (heading: dprint); install tokens seen: npm, homebrew; config files named in README: dprint.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "homebrew"
+    ],
+    "primary_workflows": [
+     "pluggable_code_formatting"
+    ],
+    "config_files": [
+     "dprint.json"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:draft-js",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/facebook/draft-js",
+   "evidence_note": "README for facebook/draft-js describes “Rich text editor framework for React from Meta.”; model/capabilities taken from README feature descriptions and install shown as npm install draft-js.",
+   "spec": {
+    "domain": "rich_text_editor_framework",
+    "primary_languages": [
+     "JavaScript"
+    ],
+    "rendering_or_execution_model": "React rich-text editor framework with immutable block/inline content model",
+    "install_command": "npm install draft-js",
+    "routing_model": null,
+    "deployment_targets": [
+     "web"
+    ],
+    "built_in_capabilities": [
+     "rich_text_editing",
+     "immutable_model",
+     "react_components"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:eas-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expo/eas-cli",
+   "evidence_note": "README for expo/eas-cli describes “EAS command line tool.” (heading: Quick start); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "expo_app_builds",
+     "over_the_air_updates",
+     "app_store_submission"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:electron-builder",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/electron-userland/electron-builder",
+   "evidence_note": "README for electron-userland/electron-builder describes “A complete solution to package and build a ready for distribution Electron app for MacOS, Windows and Linux with “auto update” su…” (heading: electron-builder [![npm version](https://img.shields.io/npm/v/electron-builder.s); install tokens seen: npm, yarn; config files named in README: package.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "primary_workflows": [
+     "electron_app_packaging",
+     "cross_platform_distribution_builds"
+    ],
+    "config_files": [
+     "package.json"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:enhanced-resolve",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/enhanced-resolve",
+   "evidence_note": "README for webpack/enhanced-resolve describes “Offers a async require.resolve function.” (heading: enhanced-resolve); install tokens seen: npm, yarn, pnpm; config files named in README: tsconfig.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "webpack_module_resolution",
+     "async_require_resolve"
+    ],
+    "config_files": [
+     "tsconfig.json"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:escape-html",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/component/escape-html",
+   "evidence_note": "npm registry escape-html@1.0.3 (main/types/exports inspected) plus README for component/escape-html describing “Escape string for use in HTML.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "escape-html",
+    "install_command": "npm install escape-html",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-config-airbnb",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/airbnb/javascript",
+   "evidence_note": "README for airbnb/javascript describes “Airbnb's ESLint config, following our styleguide.” (heading: Airbnb JavaScript Style Guide() {); install tokens seen: npm; config files named in README: webpack.config.js, .eslintrc, .eslintrc.js, .eslintrc.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "shareable_eslint_config",
+     "styleguide_rule_enforcement"
+    ],
+    "config_files": [
+     "webpack.config.js",
+     ".eslintrc",
+     ".eslintrc.js",
+     ".eslintrc.json"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-config-prettier",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/prettier/eslint-config-prettier",
+   "evidence_note": "README for prettier/eslint-config-prettier describes “Turns off all rules that are unnecessary or might conflict with Prettier.” (heading: eslint-config-prettier); install tokens seen: npm, npx, yarn, pnpm, bun; config files named in README: eslint.config.js, .eslintrc.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm",
+     "bun"
+    ],
+    "primary_workflows": [
+     "prettier_conflict_rule_disabling",
+     "eslint_prettier_coexistence"
+    ],
+    "config_files": [
+     "eslint.config.js",
+     ".eslintrc"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-import",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/import-js/eslint-plugin-import",
+   "evidence_note": "README for import-js/eslint-plugin-import describes “Import with sanity (eslint-plugin-import package).” (heading: eslint-plugin-import); install tokens seen: npm; config files named in README: eslint.config.js, .eslintrc, .eslintrc.js, .eslintrc.yml.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "import_lint_rules",
+     "module_resolution_checks"
+    ],
+    "config_files": [
+     "eslint.config.js",
+     ".eslintrc",
+     ".eslintrc.js",
+     ".eslintrc.yml"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-n",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/eslint-community/eslint-plugin-n",
+   "evidence_note": "README for eslint-community/eslint-plugin-n describes “Additional ESLint's rules for Node.js.” (heading: eslint-plugin-n); install tokens seen: npm; config files named in README: eslint.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "nodejs_eslint_rules"
+    ],
+    "config_files": [
+     "eslint.config.js"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-promise",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/eslint-community/eslint-plugin-promise",
+   "evidence_note": "README for eslint-community/eslint-plugin-promise describes “Enforce best practices for JavaScript promises.” (heading: eslint-plugin-promise); install tokens seen: npm; config files named in README: eslint.config.js, .eslintrc, .eslintrc.js, .eslintrc.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "promise_best_practice_rules"
+    ],
+    "config_files": [
+     "eslint.config.js",
+     ".eslintrc",
+     ".eslintrc.js",
+     ".eslintrc.json"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-react",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jsx-eslint/eslint-plugin-react",
+   "evidence_note": "README for jsx-eslint/eslint-plugin-react describes “React specific linting rules for ESLint.” (heading: eslint-plugin-react [![Version Badge][npm-version-svg]][package-url]</sup); install tokens seen: npm; config files named in README: eslint.config.js, .eslintrc.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "react_specific_lint_rules"
+    ],
+    "config_files": [
+     "eslint.config.js",
+     ".eslintrc"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-security",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/eslint-community/eslint-plugin-security",
+   "evidence_note": "README for eslint-community/eslint-plugin-security describes “Security rules for eslint.” (heading: eslint-plugin-security); install tokens seen: npm, yarn; config files named in README: eslint.config.js, .eslintrc.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "primary_workflows": [
+     "security_eslint_rules"
+    ],
+    "config_files": [
+     "eslint.config.js",
+     ".eslintrc"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-sonarjs",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/SonarSource/SonarJS",
+   "evidence_note": "README for SonarSource/SonarJS describes “SonarJS rules for ESLint.” (heading: SonarJS); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "sonarjs_eslint_rules",
+     "code_quality_linting"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-svelte",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sveltejs/eslint-plugin-svelte",
+   "evidence_note": "README for sveltejs/eslint-plugin-svelte describes “ESLint plugin for Svelte using AST.” (heading: eslint-plugin-svelte); install tokens seen: npm, npx; config files named in README: vite.config.js, eslint.config.js, postcss.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "svelte_eslint_rules",
+     "svelte_ast_linting"
+    ],
+    "config_files": [
+     "vite.config.js",
+     "eslint.config.js",
+     "postcss.config.js"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-tailwindcss",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/francoismassart/eslint-plugin-tailwindcss",
+   "evidence_note": "README for francoismassart/eslint-plugin-tailwindcss describes “Rules enforcing best practices while using Tailwind CSS.” (heading: eslint-plugin-tailwindcss); install tokens seen: npm; config files named in README: eslint.config.mjs.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "tailwindcss_best_practice_rules"
+    ],
+    "config_files": [
+     "eslint.config.mjs"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-unicorn",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sindresorhus/eslint-plugin-unicorn",
+   "evidence_note": "README for sindresorhus/eslint-plugin-unicorn describes “More than 300 powerful ESLint rules.” (heading: eslint-plugin-unicorn [![npm version](https://img.shields.io/npm/v/eslint-plugin); install tokens seen: npm; config files named in README: eslint.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "unicorn_eslint_rules",
+     "modern_javascript_linting"
+    ],
+    "config_files": [
+     "eslint.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:eslint-plugin-vue",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/vuejs/eslint-plugin-vue",
+   "evidence_note": "README for vuejs/eslint-plugin-vue describes “Official ESLint plugin for Vue.js.” (heading: eslint-plugin-vue); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "vue_specific_lint_rules"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:express-session",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/session",
+   "evidence_note": "npm registry express-session@1.19.0 (main/types/exports inspected) plus README for expressjs/session describing “Simple session middleware for Express.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "express-session",
+    "install_command": "npm install express-session",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:faker",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/joke2k/faker",
+   "evidence_note": "README for joke2k/faker describes “Faker is a Python package that generates fake data for you.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "fake_data_generation",
+     "test_data_fixtures"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:fastmcp",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/PrefectHQ/fastmcp",
+   "evidence_note": "README for PrefectHQ/fastmcp describes “The fast, Pythonic way to build MCP servers and clients.”; model/capabilities taken from README feature descriptions and install shown as pip install fastmcp.",
+   "spec": {
+    "domain": "mcp_server_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Fast Pythonic framework for building MCP servers and clients with decorator-style registration",
+    "install_command": "pip install fastmcp",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "mcp_servers",
+     "mcp_clients",
+     "tools",
+     "resources",
+     "prompts"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:firebase-tools",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/firebase/firebase-tools",
+   "evidence_note": "README for firebase/firebase-tools describes “Command-Line Interface for Firebase.” (heading: Firebase CLI and MCP Server [![Actions Status][gh-actions-badge]][gh-actions] [!); install tokens seen: npm, npx, curl_installer.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "curl_installer"
+    ],
+    "primary_workflows": [
+     "firebase_project_management",
+     "hosting_and_functions_deployment",
+     "local_emulation"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:gh-pages",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/tschaub/gh-pages",
+   "evidence_note": "README for tschaub/gh-pages describes “Publish to a gh-pages branch on GitHub (or any other branch on any other remote).” (heading: gh-pages); install tokens seen: npm, npx; config files named in README: vite.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "github_pages_publishing"
+    ],
+    "config_files": [
+     "vite.config.js"
+    ],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:giget",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/unjs/giget",
+   "evidence_note": "README for unjs/giget describes “Download templates and git repositories with pleasure!” (heading: giget); install tokens seen: npm, npx, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "template_and_repository_downloading",
+     "project_scaffolding"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:gunicorn",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/benoitc/gunicorn",
+   "evidence_note": "README for benoitc/gunicorn describes “Python WSGI HTTP server for Unix supporting pre-fork workers and production deployments.”; install tokens seen: pip.",
+   "spec": {
+    "role": "runtime",
+    "target_languages": [
+     "Python"
+    ],
+    "install_methods": [
+     "pip"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "WSGI HTTP server",
+     "pre-fork worker model"
+    ],
+    "native_targets": [
+     "unix"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:hatchling",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pypa/hatch",
+   "evidence_note": "README for pypa/hatch describes “Modern, extensible Python build backend.” (heading: Hatch); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "python_build_backend",
+     "pep517_package_building"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:html-webpack-plugin",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jantimon/html-webpack-plugin",
+   "evidence_note": "README for jantimon/html-webpack-plugin describes “Simplifies creation of HTML files to serve your webpack bundles.”; install tokens seen: npm, yarn.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "HTML"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack HTML generation",
+     "template handling"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:htmlhint",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/htmlhint/HTMLHint",
+   "evidence_note": "README for htmlhint/HTMLHint describes “The Static Code Analysis Tool for your HTML.” (heading: Table of Contents); install tokens seen: npm; config files named in README: .htmlhintrc.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "html_static_analysis",
+     "markup_linting"
+    ],
+    "config_files": [
+     ".htmlhintrc"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:husky",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/typicode/husky",
+   "evidence_note": "README for typicode/husky describes “Git hooks made easy: run scripts on git events such as pre-commit and commit-msg.” (heading: husky); install tokens seen: npm; config files named in README: .husky.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "git_hook_installation",
+     "pre_commit_automation"
+    ],
+    "config_files": [
+     ".husky"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:hydra-core",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/hydra-ecosystem/hydra",
+   "evidence_note": "README for hydra-ecosystem/hydra describes “A framework for elegantly configuring complex applications.”; model/capabilities taken from README feature descriptions and install shown as pip install hydra-core.",
+   "spec": {
+    "domain": "application_configuration_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Framework for elegantly configuring complex applications via hierarchical config composition and CLI overrides",
+    "install_command": "pip install hydra-core",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "hierarchical_config",
+     "cli_overrides",
+     "multirun"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:hygen",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jondot/hygen",
+   "evidence_note": "README for jondot/hygen describes “The scalable code generator that saves you time.” (heading: Features); install tokens seen: npm, npx, homebrew.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "homebrew"
+    ],
+    "primary_workflows": [
+     "code_generation",
+     "template_based_scaffolding"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:ignore",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/kaelzhang/node-ignore",
+   "evidence_note": "npm registry ignore@7.0.17 (main/types/exports inspected) plus README for kaelzhang/node-ignore describing “Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "ignore",
+    "install_command": "npm install ignore",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:ipython",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/ipython/ipython",
+   "evidence_note": "README for ipython/ipython describes “IPython: Productive Interactive Computing.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "interactive_python_repl",
+     "notebook_kernel"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:isomorphic-git",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/isomorphic-git/isomorphic-git",
+   "evidence_note": "README for isomorphic-git/isomorphic-git describes “A pure JavaScript reimplementation of git for node and browsers.” (heading: isomorphic-git); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "node_and_browser_git_operations",
+     "clone_and_status_automation"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:jest-extended",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jest-community/jest-extended",
+   "evidence_note": "README for jest-community/jest-extended describes “Additional Jest matchers.” (heading: Problem); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "extended_jest_matchers",
+     "assertion_helpers"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:jshint",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jshint/jshint",
+   "evidence_note": "README for jshint/jshint describes “Static analysis tool for JavaScript.” (heading: JSHint, A Static Code Analysis Tool for JavaScript); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "javascript_static_analysis",
+     "linting"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:karma",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/karma-runner/karma",
+   "evidence_note": "README for karma-runner/karma describes “Spectacular Test Runner for JavaScript.” (heading: Karma); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "browser_test_running",
+     "ci_test_execution"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": null,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:kill-port",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/tiaanduplessis/kill-port",
+   "evidence_note": "README for tiaanduplessis/kill-port describes “Kill process running on given port.” (heading: Table of Contents); install tokens seen: npm, npx, yarn, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "port_process_termination"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:knip",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpro-nl/knip",
+   "evidence_note": "README for webpro-nl/knip describes “Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects.” (heading: Getting started); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "unused_code_detection",
+     "unused_dependency_reporting"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:langchain-langgraph",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/langchain-ai/langgraphjs",
+   "evidence_note": "README for langchain-ai/langgraphjs describes “Low-level orchestration framework from LangChain for long-running, stateful agents.”; model/capabilities taken from README feature descriptions and install shown as npm install @langchain/langgraph.",
+   "spec": {
+    "domain": "agent_orchestration_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Low-level graph framework for long-running stateful agents with nodes, edges, checkpointing and human-in-the-loop",
+    "install_command": "npm install @langchain/langgraph",
+    "routing_model": "graph_nodes_and_edges",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "stateful_graphs",
+     "checkpointing",
+     "persistence",
+     "human_in_the_loop"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:less",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/less/less",
+   "evidence_note": "README for less/less describes “Leaner CSS (less package).”; install tokens seen: npm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "Less",
+     "CSS"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Less stylesheet language",
+     "CSS compilation output"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:less-loader",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/less-loader",
+   "evidence_note": "README for webpack/less-loader describes “A Less loader for webpack. Compiles Less to CSS.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "Less",
+     "CSS"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack loader API",
+     "Less compilation to CSS"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:lint-staged",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/lint-staged/lint-staged",
+   "evidence_note": "README for lint-staged/lint-staged describes “Run linters against staged git files before committing, improving feedback speed.” (heading: 🚫💩 lint-staged); install tokens seen: npm, npx; config files named in README: tsconfig.json, lint-staged.config.js, .lintstagedrc, .husky.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "staged_file_linting",
+     "pre_commit_checks"
+    ],
+    "config_files": [
+     "tsconfig.json",
+     "lint-staged.config.js",
+     ".lintstagedrc",
+     ".husky"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:luigi",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/spotify/luigi",
+   "evidence_note": "README for spotify/luigi describes “Workflow mgmgt + task scheduling + dependency resolution.”; model/capabilities taken from README feature descriptions and install shown as pip install luigi.",
+   "spec": {
+    "domain": "workflow_scheduling_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Python workflow management with task scheduling, dependency resolution and visualization for batch pipelines",
+    "install_command": "pip install luigi",
+    "routing_model": "task_dependency_dag",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "task_scheduling",
+     "dependency_resolution",
+     "pipeline_visualization"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:madge",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pahen/madge",
+   "evidence_note": "README for pahen/madge describes “Create graphs from module dependencies.” (heading: Examples); install tokens seen: npm, homebrew, apt.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "homebrew",
+     "apt"
+    ],
+    "primary_workflows": [
+     "module_dependency_graphs",
+     "circular_dependency_detection"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:manypkg-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Thinkmill/manypkg",
+   "evidence_note": "README for Thinkmill/manypkg describes “Manypkg is a linter for package.json files in Yarn, npm, Lerna, pnpm, Bun or Rush monorepos.” (heading: Manypkg); install tokens seen: yarn.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "yarn"
+    ],
+    "primary_workflows": [
+     "monorepo_package_json_linting",
+     "workspace_consistency_checks"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:mccabe",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pycqa/mccabe",
+   "evidence_note": "README for pycqa/mccabe describes “McCabe checker, plugin for flake8.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "mccabe_complexity_checking",
+     "flake8_plugin_rules"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:mcp",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/modelcontextprotocol/python-sdk",
+   "evidence_note": "README for modelcontextprotocol/python-sdk describes “Model Context Protocol SDK.”; model/capabilities taken from README feature descriptions and install shown as pip install mcp.",
+   "spec": {
+    "domain": "mcp_sdk",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Official Python SDK for Model Context Protocol servers and clients",
+    "install_command": "pip install mcp",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "mcp_servers",
+     "mcp_clients",
+     "transports"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:mcp-proxy",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/punkpeye/mcp-proxy",
+   "evidence_note": "README for punkpeye/mcp-proxy describes “A TypeScript SSE proxy for MCP servers that use stdio transport.” (heading: MCP Proxy); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "stdio_to_sse_mcp_proxying"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:mcp-remote",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/punkpeye/mcp-remote",
+   "evidence_note": "README for punkpeye/mcp-remote describes “Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth.” (heading: mcp-remote); install tokens seen: npx, docker.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npx",
+     "docker"
+    ],
+    "primary_workflows": [
+     "remote_mcp_server_proxying_for_local_clients"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:memray",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/bloomberg/memray",
+   "evidence_note": "README for bloomberg/memray describes “A memory profiler for Python applications.” (heading: Help us improve Memray!); install tokens seen: pip, homebrew, apt; config files named in README: pytest.ini.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip",
+     "homebrew",
+     "apt"
+    ],
+    "primary_workflows": [
+     "python_memory_profiling",
+     "leak_detection"
+    ],
+    "config_files": [
+     "pytest.ini"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:mini-css-extract-plugin",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/mini-css-extract-plugin",
+   "evidence_note": "README for webpack/mini-css-extract-plugin describes “extracts CSS into separate files.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "CSS",
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack CSS extraction into separate files"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:mongodb-memory-server",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/typegoose/mongodb-memory-server",
+   "evidence_note": "README for typegoose/mongodb-memory-server describes “MongoDB Server for testing (auto-download latest version). The server will allow you to connect your favourite ODM or client libr…” (heading: MongoDB In-Memory Server); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "ephemeral_mongodb_for_tests",
+     "in_memory_database_testing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": false,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:morgan",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/morgan",
+   "evidence_note": "npm registry morgan@1.12.1 (main/types/exports inspected) plus README for expressjs/morgan describing “HTTP request logger middleware for node.js.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "morgan",
+    "install_command": "npm install morgan",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:multer",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/multer",
+   "evidence_note": "npm registry multer@2.5.0 (main/types/exports inspected) plus README for expressjs/multer describing “Middleware for handling multipart/form-data file uploads in Express applications.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "multer",
+    "install_command": "npm install multer",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:nestjs-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/nestjs/nest-cli",
+   "evidence_note": "README for nestjs/nest-cli describes “The Nest CLI: create NestJS applications, generate modules, controllers and CRUD resources, and build, run and watch projects and…” (heading: Description); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "nest_project_scaffolding",
+     "resource_code_generation"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:nextra",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/shuding/nextra",
+   "evidence_note": "README for shuding/nextra describes “Next.js and MDX based site generator.” (heading: Nextra); install tokens seen: npm, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "nextjs_mdx_site_generation",
+     "documentation_site_builds"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:nitropack",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/nitrojs/nitro-v2",
+   "evidence_note": "README for nitrojs/nitro-v2 describes “Build and Deploy Universal JavaScript Servers.”; model/capabilities taken from README feature descriptions and install shown as npm install nitropack.",
+   "spec": {
+    "domain": "universal_server_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Build and deploy universal JavaScript server apps and APIs with file-based routing, storage and caching",
+    "install_command": "npm install nitropack",
+    "routing_model": "file_system_routing",
+    "deployment_targets": [
+     "node",
+     "serverless",
+     "edge"
+    ],
+    "built_in_capabilities": [
+     "file_based_routing",
+     "storage",
+     "caching",
+     "serverless_and_edge_deployment"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:nock",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/nock/nock",
+   "evidence_note": "README for nock/nock describes “HTTP server mocking and expectations library for Node.js.” (heading: Nock); install tokens seen: pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "http_interception_mocking",
+     "api_mock_expectations"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:nodemon",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/remy/nodemon",
+   "evidence_note": "README for remy/nodemon describes “Monitor file changes and automatically restart Node applications during development.” (heading: nodemon); install tokens seen: npm, npx, yarn.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn"
+    ],
+    "primary_workflows": [
+     "file_watch_auto_restart",
+     "development_reload"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:npm-run-all",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/mysticatea/npm-run-all",
+   "evidence_note": "README for mysticatea/npm-run-all describes “A CLI tool to run multiple npm-scripts in parallel or sequential.” (heading: npm-run-all); install tokens seen: npm, yarn.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "primary_workflows": [
+     "parallel_npm_script_running",
+     "sequential_script_orchestration"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:openai-agents",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/openai/openai-agents-js",
+   "evidence_note": "README for openai/openai-agents-js describes “The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows.”; model/capabilities taken from README feature descriptions and install shown as npm install @openai/agents.",
+   "spec": {
+    "domain": "multi_agent_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Lightweight framework for multi-agent workflows and voice agents with handoffs and guardrails",
+    "install_command": "npm install @openai/agents",
+    "routing_model": "agent_handoffs",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "multi_agent_handoffs",
+     "guardrails",
+     "tracing",
+     "tool_use"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:pg-mem",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/oguimbal/pg-mem",
+   "evidence_note": "README for oguimbal/pg-mem describes “A memory version of postgres.” (heading: 📐 Usage); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "in_memory_postgres_testing",
+     "sql_mock_database"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pkgroll",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/privatenumber/pkgroll",
+   "evidence_note": "README for privatenumber/pkgroll describes “Zero-config rollup bundler.”; install tokens seen: npm, npx.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Rollup bundling",
+     "zero-config package builds"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:plop",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/plopjs/plop",
+   "evidence_note": "README for plopjs/plop describes “Micro-generator framework that makes it easy for an entire team to create files with a level of uniformity.” (heading: Plop); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "micro_code_generation",
+     "team_file_scaffolding"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:polka",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/lukeed/polka",
+   "evidence_note": "README for lukeed/polka describes “A micro web server so fast, it'll make you dance! :dancers:.”; model/capabilities taken from README feature descriptions and install shown as npm install polka.",
+   "spec": {
+    "domain": "micro_http_server",
+    "primary_languages": [
+     "JavaScript"
+    ],
+    "rendering_or_execution_model": "Micro Node.js HTTP web server framework with middleware-style routing",
+    "install_command": "npm install polka",
+    "routing_model": "middleware_routing",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "http_server",
+     "middleware",
+     "routing"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:postcss",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/postcss/postcss",
+   "evidence_note": "README for postcss/postcss describes “CSS transformation tool and parser used by Autoprefixer and many CSS build pipelines.” (heading: PostCSS); install tokens seen: npm; config files named in README: webpack.config.js, postcss.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "css_parsing_and_transformation",
+     "postcss_plugin_pipeline"
+    ],
+    "config_files": [
+     "webpack.config.js",
+     "postcss.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:postcss-import",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/postcss/postcss-import",
+   "evidence_note": "npm registry postcss-import@17.0.1 (main/types/exports inspected) plus README for postcss/postcss-import describing “PostCSS plugin to import CSS files.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "postcss-import",
+    "install_command": "npm install postcss-import",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with PostCSS",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:postcss-loader",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/postcss-loader",
+   "evidence_note": "README for webpack/postcss-loader describes “PostCSS loader for webpack.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "CSS"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack loader API",
+     "PostCSS processing pipeline"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:pulumi-aws",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40pulumi%2Faws",
+   "evidence_note": "npm registry @pulumi/aws@7.56.0 (main/types/exports inspected) plus README for pulumi/pulumi-aws describing “A Pulumi package for creating and managing Amazon Web Services (AWS) cloud resources.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@pulumi/aws",
+    "install_command": "npm install @pulumi/aws",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with @pulumi/pulumi",
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:pulumi-docker",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40pulumi%2Fdocker",
+   "evidence_note": "npm registry @pulumi/docker@5.3.0 (main/types/exports inspected) plus README for pulumi/pulumi-docker describing “A Pulumi package for interacting with Docker in Pulumi programs.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@pulumi/docker",
+    "install_command": "npm install @pulumi/docker",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with @pulumi/pulumi",
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:pulumi-gcp",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40pulumi%2Fgcp",
+   "evidence_note": "npm registry @pulumi/gcp@10.6.0 (main/types/exports inspected) plus README for pulumi/pulumi-gcp describing “A Pulumi package for creating and managing Google Cloud Platform resources.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@pulumi/gcp",
+    "install_command": "npm install @pulumi/gcp",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with @pulumi/pulumi",
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:pulumi-kubernetes",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40pulumi%2Fkubernetes",
+   "evidence_note": "npm registry @pulumi/kubernetes@4.35.2 (main/types/exports inspected) plus README for pulumi/pulumi-kubernetes describing “Pulumi provider for deploying Kubernetes resources.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@pulumi/kubernetes",
+    "install_command": "npm install @pulumi/kubernetes",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with @pulumi/pulumi",
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:pycodestyle",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/PyCQA/pycodestyle",
+   "evidence_note": "README for PyCQA/pycodestyle describes “Python style guide checker.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "pep8_style_checking"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pyinstrument",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/joerick/pyinstrument",
+   "evidence_note": "README for joerick/pyinstrument describes “Call stack profiler for Python.” (heading: v5.1.4); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "call_stack_profiling"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-asyncio",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pytest-dev/pytest-asyncio",
+   "evidence_note": "README for pytest-dev/pytest-asyncio describes “Pytest support for asyncio.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "async_test_support_for_pytest"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-cov",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pytest-dev/pytest-cov",
+   "evidence_note": "README for pytest-dev/pytest-cov describes “Pytest plugin for measuring coverage.”; install tokens seen: pip; config files named in README: pyproject.toml [tool.coverage].",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "pytest_coverage_reporting"
+    ],
+    "config_files": [
+     "pyproject.toml [tool.coverage]"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-json-ctrf",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/infopulse/pytest-common-test-report-json",
+   "evidence_note": "README for infopulse/pytest-common-test-report-json describes “Pytest plugin to generate json report in CTRF (Common Test Report Format).” (heading: CTRF for pytest); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "ctrf_json_test_reporting"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-mock",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pytest-dev/pytest-mock",
+   "evidence_note": "README for pytest-dev/pytest-mock describes “Thin-wrapper around the mock package for easier use with pytest.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "pytest_mock_fixtures"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-timeout",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pytest-dev/pytest-timeout",
+   "evidence_note": "README for pytest-dev/pytest-timeout describes “pytest plugin to abort hanging tests.”; install tokens seen: pip; config files named in README: tox.ini.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "hanging_test_timeouts"
+    ],
+    "config_files": [
+     "tox.ini"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:pytest-xdist",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pytest-dev/pytest-xdist",
+   "evidence_note": "README for pytest-dev/pytest-xdist describes “pytest xdist plugin for distributed testing, most importantly across multiple CPUs.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "distributed_parallel_testing"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:react-native-community-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-native-community/cli",
+   "evidence_note": "README for react-native-community/cli describes “React Native CLI (@react-native-community/cli package).” (heading: React Native Community CLI); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "react_native_project_commands",
+     "native_build_and_run_automation"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:react-native-maps",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-native-maps/react-native-maps",
+   "evidence_note": "README for react-native-maps/react-native-maps describes “Map component for React Native using Google Maps or Apple Maps.”; model/capabilities taken from README feature descriptions and install shown as npm install react-native-maps.",
+   "spec": {
+    "domain": "mobile_maps_component",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "React Native map component using Google Maps on Android and Apple Maps/Google Maps on iOS",
+    "install_command": "npm install react-native-maps",
+    "routing_model": null,
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "maps",
+     "ios_android",
+     "markers"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-native-paper",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/callstack/react-native-paper",
+   "evidence_note": "README for callstack/react-native-paper describes “Material Design component library for React Native.”; model/capabilities taken from README feature descriptions and install shown as npm install react-native-paper.",
+   "spec": {
+    "domain": "mobile_material_ui_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Material Design component library for React Native apps on Android and iOS",
+    "install_command": "npm install react-native-paper",
+    "routing_model": null,
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "material_design",
+     "ui_components",
+     "theming"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-navigation-bottom-tabs",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-navigation/react-navigation",
+   "evidence_note": "README for react-navigation/react-navigation describes “Bottom tab navigator for React Navigation.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-navigation/bottom-tabs.",
+   "spec": {
+    "domain": "mobile_navigation",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Bottom tab navigator component for React Navigation in React Native apps",
+    "install_command": "npm install @react-navigation/bottom-tabs",
+    "routing_model": "bottom_tab_navigation",
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "tab_navigation",
+     "react_navigation"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-navigation-drawer",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-navigation/react-navigation",
+   "evidence_note": "README for react-navigation/react-navigation describes “Drawer navigator for React Navigation.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-navigation/drawer.",
+   "spec": {
+    "domain": "mobile_navigation",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Drawer navigator component for React Navigation in React Native apps",
+    "install_command": "npm install @react-navigation/drawer",
+    "routing_model": "drawer_navigation",
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "drawer_navigation",
+     "react_navigation"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-navigation-native",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-navigation/react-navigation",
+   "evidence_note": "README for react-navigation/react-navigation describes “Navigation core for React Navigation in React Native apps.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-navigation/native.",
+   "spec": {
+    "domain": "mobile_navigation",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Navigation core and state management primitives for React Navigation in React Native and web apps",
+    "install_command": "npm install @react-navigation/native",
+    "routing_model": "navigation_core_state",
+    "deployment_targets": [
+     "ios",
+     "android",
+     "web"
+    ],
+    "built_in_capabilities": [
+     "react_navigation",
+     "navigation_state"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-navigation-native-stack",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-navigation/react-navigation",
+   "evidence_note": "README for react-navigation/react-navigation describes “Native stack navigator for React Navigation using platform primitives.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-navigation/native-stack.",
+   "spec": {
+    "domain": "mobile_navigation",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Native stack navigator using platform stack primitives for React Navigation",
+    "install_command": "npm install @react-navigation/native-stack",
+    "routing_model": "native_stack_navigation",
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "stack_navigation",
+     "native_performance",
+     "react_navigation"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-navigation-stack",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/react-navigation/react-navigation",
+   "evidence_note": "README for react-navigation/react-navigation describes “Stack navigator for React Navigation.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-navigation/stack.",
+   "spec": {
+    "domain": "mobile_navigation",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "JavaScript stack navigator for React Navigation",
+    "install_command": "npm install @react-navigation/stack",
+    "routing_model": "stack_navigation",
+    "deployment_targets": [
+     "ios",
+     "android"
+    ],
+    "built_in_capabilities": [
+     "stack_navigation",
+     "react_navigation"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:react-three-fiber",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pmndrs/react-three-fiber",
+   "evidence_note": "README for pmndrs/react-three-fiber describes “React renderer for Three.js enabling declarative 3D scenes in React.”; model/capabilities taken from README feature descriptions and install shown as npm install @react-three/fiber.",
+   "spec": {
+    "domain": "threejs_react_renderer",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "React renderer for Three.js enabling declarative 3D scenes in React",
+    "install_command": "npm install @react-three/fiber",
+    "routing_model": null,
+    "deployment_targets": [
+     "web"
+    ],
+    "built_in_capabilities": [
+     "threejs_scenes",
+     "react_reconciler",
+     "declarative_3d"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:release-it",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/release-it/release-it",
+   "evidence_note": "README for release-it/release-it describes “Generic CLI tool to automate versioning and package publishing-related tasks.” (heading: Release It! 🚀); install tokens seen: npm, npx, homebrew; config files named in README: release-it.json, .release-it.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "homebrew"
+    ],
+    "primary_workflows": [
+     "versioning_and_release_automation",
+     "changelog_and_publishing"
+    ],
+    "config_files": [
+     "release-it.json",
+     ".release-it.json"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:responses",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/getsentry/responses",
+   "evidence_note": "README for getsentry/responses describes “A utility library for mocking out the requests Python library.”; install tokens seen: pip; config files named in README: mypy.ini.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "requests_http_mocking",
+     "outgoing_http_interception"
+    ],
+    "config_files": [
+     "mypy.ini"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:rimraf",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/isaacs/rimraf",
+   "evidence_note": "README for isaacs/rimraf describes “Cross-platform rm -rf replacement for recursively deleting files and directories.” (heading: Major Changes); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "cross_platform_recursive_deletion"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:rollup-plugin-dts",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Swatinem/rollup-plugin-dts",
+   "evidence_note": "README for Swatinem/rollup-plugin-dts describes “A rollup plugin that will bundle up your .d.ts definition files.”; install tokens seen: npm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Rollup plugin API",
+     "TypeScript declaration bundling"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:rollup-plugin-visualizer",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/btd/rollup-plugin-visualizer",
+   "evidence_note": "README for btd/rollup-plugin-visualizer describes “Visualize and analyze bundle sizes and module dependencies in Rollup, Rolldown, and Vite.”; install tokens seen: npm, npx, yarn.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Rollup/Rolldown/Vite bundle analysis visualization"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:sass-loader",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/sass-loader",
+   "evidence_note": "README for webpack/sass-loader describes “Sass loader for webpack.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "Sass",
+     "SCSS",
+     "CSS"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack loader API",
+     "Sass compilation to CSS"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:schema-utils",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/schema-utils",
+   "evidence_note": "README for webpack/schema-utils describes “webpack Validation Utils.” (heading: schema-utils); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "webpack_option_validation",
+     "json_schema_validation_utilities"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:sequelize-cli",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sequelize/cli",
+   "evidence_note": "README for sequelize/cli describes “The Sequelize CLI (Sequelize CLI package).” (heading: sequelize/cli ![npm version](https); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "sequelize_migration_management",
+     "model_and_migration_scaffolding"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:serve-static",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/expressjs/serve-static",
+   "evidence_note": "npm registry serve-static@2.2.1 (main/types/exports inspected) plus README for expressjs/serve-static describing “Serve static files (serve-static package).”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "serve-static",
+    "install_command": "npm install serve-static",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": "Node.js with Connect/Express middleware",
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:setuptools-scm",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pypa/setuptools-scm",
+   "evidence_note": "README for pypa/setuptools-scm describes “the blessed package to manage your versions by scm tags.” (heading: setuptools-scm Monorepo); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "scm_tag_version_derivation",
+     "package_version_management"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:simple-git",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/steveukx/git-js",
+   "evidence_note": "README for steveukx/git-js describes “Simple GIT interface for node.js.” (heading: Simple Git); install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "programmatic_git_operations"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:slack-bolt",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/slackapi/bolt-python",
+   "evidence_note": "README for slackapi/bolt-python describes “The Bolt Framework for Python.”; model/capabilities taken from README feature descriptions and install shown as pip install slack-bolt.",
+   "spec": {
+    "domain": "slack_bot_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Bolt framework for building Slack apps with listeners for events, commands, shortcuts and actions in Python",
+    "install_command": "pip install slack-bolt",
+    "routing_model": "event_listener_routing",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "slack_events",
+     "commands",
+     "interactive_components"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:slate",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/ianstormtaylor/slate",
+   "evidence_note": "README for ianstormtaylor/slate describes “Slate rich text editor framework for React.”; model/capabilities taken from README feature descriptions and install shown as npm install slate.",
+   "spec": {
+    "domain": "rich_text_editor_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Completely customizable framework for building rich text editors as a React pluginable core model",
+    "install_command": "npm install slate",
+    "routing_model": null,
+    "deployment_targets": [
+     "web"
+    ],
+    "built_in_capabilities": [
+     "rich_text_editing",
+     "customizable_model",
+     "react_components"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:spdx-correct",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jslicense/spdx-correct.js",
+   "evidence_note": "npm registry spdx-correct@4.0.0 (main/types/exports inspected) plus README for jslicense/spdx-correct.js describing “correct invalid SPDX expressions.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "spdx-correct",
+    "install_command": "npm install spdx-correct",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:spdx-expression-parse",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jslicense/spdx-expression-parse.js",
+   "evidence_note": "npm registry spdx-expression-parse@5.0.0 (main/types/exports inspected) plus README for jslicense/spdx-expression-parse.js describing “parse SPDX license expressions.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "spdx-expression-parse",
+    "install_command": "npm install spdx-expression-parse",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:spdx-license-ids",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jslicense/spdx-license-ids",
+   "evidence_note": "npm registry spdx-license-ids@3.0.24 (main/types/exports inspected) plus README for jslicense/spdx-license-ids describing “A list of SPDX license identifiers.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "spdx-license-ids",
+    "install_command": "npm install spdx-license-ids",
+    "module_formats": [
+     "cjs"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:sqlmesh",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/SQLMesh/sqlmesh",
+   "evidence_note": "README for SQLMesh/sqlmesh describes “Next-generation data transformation framework.” (heading: Core Features); install tokens seen: pip; config files named in README: config.yaml.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "sql_and_python_transformation_development",
+     "model_plan_and_apply_to_warehouse"
+    ],
+    "config_files": [
+     "config.yaml"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:standard-version",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/conventional-changelog/standard-version",
+   "evidence_note": "README for conventional-changelog/standard-version describes “replacement for npm version with automatic CHANGELOG generation.” (heading: Standard Version); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "automated_version_bump",
+     "changelog_generation"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:stryker-mutator-core",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/stryker-mutator/stryker-js",
+   "evidence_note": "README for stryker-mutator/stryker-js describes “The extendable JavaScript mutation testing framework.” (heading: StrykerJS); install tokens seen: npx, pnpm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npx",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "mutation_testing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:style-loader",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack-contrib/style-loader",
+   "evidence_note": "README for webpack-contrib/style-loader describes “style loader module for webpack.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "CSS",
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack loader API",
+     "runtime style injection into DOM"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:stylelint-config-standard",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/stylelint/stylelint-config-standard",
+   "evidence_note": "README for stylelint/stylelint-config-standard describes “Standard shareable config for Stylelint.” (heading: stylelint-config-standard); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "shareable_stylelint_config",
+     "standard_css_rules"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:stylus",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/stylus/stylus",
+   "evidence_note": "README for stylus/stylus describes “Robust, expressive, and feature-rich CSS superset.”; install tokens seen: npm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "Stylus",
+     "CSS"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Stylus stylesheet language",
+     "CSS compilation output"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:swc-cli",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/swc-project/pkgs",
+   "evidence_note": "README for swc-project/pkgs describes “CLI for the swc project.”; install tokens seen: npm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript",
+     "JSX",
+     "TSX"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "SWC transpilation and compilation CLI"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:swc-jest",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/swc-project/pkgs",
+   "evidence_note": "README for swc-project/pkgs describes “swc integration for jest.” (heading: @swc/pkgs); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "jest_transformation_with_swc"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:syncpack",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/JamieMason/syncpack",
+   "evidence_note": "README for JamieMason/syncpack describes “Consistent dependency versions in large JavaScript Monorepos.” (heading: syncpack); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "monorepo_dependency_version_consistency",
+     "version_fixing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:tapable",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/tapable",
+   "evidence_note": "README for webpack/tapable describes “Just a little module for plugins.” (heading: Tapable); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "plugin_hook_system",
+     "webpack_style_hooks"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:temporalio",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/temporalio/sdk-python",
+   "evidence_note": "README for temporalio/sdk-python describes “Temporal.io Python SDK.”; model/capabilities taken from README feature descriptions and install shown as pip install temporalio.",
+   "spec": {
+    "domain": "durable_workflow_sdk",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Temporal Python SDK for durable workflows executed deterministically through workers and task queues",
+    "install_command": "pip install temporalio",
+    "routing_model": "task_queue_dispatch",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "durable_workflows",
+     "activities",
+     "retries",
+     "task_queues"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:terser",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/terser/terser",
+   "evidence_note": "README for terser/terser describes “JavaScript parser, mangler/compressor and beautifier toolkit for ES6+.” (heading: Command line usage); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "javascript_minification_and_mangling"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:terser-webpack-plugin",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/minimizer-webpack-plugin",
+   "evidence_note": "README for webpack/minimizer-webpack-plugin describes “Minimizer plugin for webpack.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack minimizer API",
+     "Terser JavaScript minification"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:testcontainers",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testcontainers/testcontainers-node",
+   "evidence_note": "README for testcontainers/testcontainers-node describes “Testcontainers is a NodeJS library that supports tests, providing lightweight, throwaway instances of common databases, Selenium…” (heading: Testcontainers); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "ephemeral_container_testing",
+     "throwaway_service_instances"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": null,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:testcontainers-postgresql",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testcontainers/testcontainers-node",
+   "evidence_note": "README for testcontainers/testcontainers-node describes “PostgreSQL module for Testcontainers.” (heading: Testcontainers); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "postgresql_container_testing",
+     "database_integration_tests"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": null,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:testing-library-angular",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testing-library/angular-testing-library",
+   "evidence_note": "README for testing-library/angular-testing-library describes “Test your Angular components with the dom-testing-library.” (heading: Table of Contents); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "angular_component_testing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:testing-library-react",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testing-library/react-testing-library",
+   "evidence_note": "README for testing-library/react-testing-library describes “Simple and complete React DOM testing utilities that encourage good testing practices.” (heading: Table of Contents); install tokens seen: npm, yarn.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "primary_workflows": [
+     "react_dom_component_testing"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:testing-library-svelte",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testing-library/svelte-testing-library",
+   "evidence_note": "README for testing-library/svelte-testing-library describes “Simple and complete Svelte testing utilities that encourage good testing practices.” (heading: Table of Contents); install tokens seen: npm; config files named in README: vite.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "svelte_component_testing"
+    ],
+    "config_files": [
+     "vite.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:testing-library-vue",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/testing-library/vue-testing-library",
+   "evidence_note": "README for testing-library/vue-testing-library describes “Simple and complete Vue DOM testing utilities that encourage good testing practices.” (heading: Installation); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "vue_component_testing"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:textlint",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/textlint/textlint",
+   "evidence_note": "README for textlint/textlint describes “The pluggable linting tool for natural language.” (heading: textlint); install tokens seen: npm, npx; config files named in README: .textlintrc.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "natural_language_linting",
+     "text_rule_checks"
+    ],
+    "config_files": [
+     ".textlintrc"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:textual",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Textualize/textual",
+   "evidence_note": "README for Textualize/textual describes “TUI framework for building rich terminal user interfaces in Python.”; model/capabilities taken from README feature descriptions and install shown as pip install textual.",
+   "spec": {
+    "domain": "tui_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Python framework for building rich terminal user interfaces with widgets, runnable in terminal and web",
+    "install_command": "pip install textual",
+    "routing_model": null,
+    "deployment_targets": [
+     "terminal",
+     "web"
+    ],
+    "built_in_capabilities": [
+     "terminal_ui",
+     "widgets",
+     "web_ui"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:tinyhttp-app",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/tinyhttp/tinyhttp",
+   "evidence_note": "README for tinyhttp/tinyhttp describes “0-legacy, tiny & fast web framework as a replacement of Express.”; model/capabilities taken from README feature descriptions and install shown as npm install @tinyhttp/app.",
+   "spec": {
+    "domain": "http_api_framework",
+    "primary_languages": [
+     "TypeScript"
+    ],
+    "rendering_or_execution_model": "Modern Express-like TypeScript web framework compiled to native ESM with middleware routing",
+    "install_command": "npm install @tinyhttp/app",
+    "routing_model": "middleware_routing",
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "http_server",
+     "middleware",
+     "routing",
+     "esm"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:ts-loader",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/TypeStrong/ts-loader",
+   "evidence_note": "README for TypeStrong/ts-loader describes “TypeScript loader for webpack.”; install tokens seen: npm, yarn.",
+   "spec": {
+    "role": "compiler",
+    "target_languages": [
+     "TypeScript",
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack loader API",
+     "TypeScript compilation via tsconfig.json"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:ts-node",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/TypeStrong/ts-node",
+   "evidence_note": "README for TypeStrong/ts-node describes “TypeScript execution environment and REPL for node.js, with source map support.” (heading: ![TypeScript Node](https://typestrong.org/ts-node)); install tokens seen: npm, npx; config files named in README: webpack.config.ts, tsconfig.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "typescript_execution",
+     "typescript_repl"
+    ],
+    "config_files": [
+     "webpack.config.ts",
+     "tsconfig.json"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:ts-prune",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/nadeesha/ts-prune",
+   "evidence_note": "README for nadeesha/ts-prune describes “Find and remove unused exports in TypeScript projects.” (heading: ts-prune); install tokens seen: npm, npx, yarn, pnpm; config files named in README: tsconfig.json.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm"
+    ],
+    "primary_workflows": [
+     "unused_export_detection"
+    ],
+    "config_files": [
+     "tsconfig.json"
+    ],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:tsup",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/egoist/tsup",
+   "evidence_note": "README for egoist/tsup describes “Bundle your TypeScript library with no config, powered by esbuild.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "TypeScript",
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "esbuild-powered bundling",
+     "zero-config library builds"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:tsx",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/privatenumber/tsx",
+   "evidence_note": "README for privatenumber/tsx describes “Node.js TypeScript execution with native ESM and CJS support for running TS files directly.”; install tokens seen: npm.",
+   "spec": {
+    "role": "runtime",
+    "target_languages": [
+     "TypeScript",
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Node.js TypeScript execution with native ESM and CJS support"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:twisted",
+   "kind": "framework",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/twisted/twisted",
+   "evidence_note": "README for twisted/twisted describes “An asynchronous networking framework written in Python.”; model/capabilities taken from README feature descriptions and install shown as pip install Twisted.",
+   "spec": {
+    "domain": "async_networking_framework",
+    "primary_languages": [
+     "Python"
+    ],
+    "rendering_or_execution_model": "Event-driven networking engine written in Python with reactor-based asynchronous protocols",
+    "install_command": "pip install Twisted",
+    "routing_model": null,
+    "deployment_targets": [],
+    "built_in_capabilities": [
+     "async_networking",
+     "reactor",
+     "protocols",
+     "ssl"
+    ],
+    "starter_cli": null
+   }
+  },
+  {
+   "record_id": "tech:type-fest",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/sindresorhus/type-fest",
+   "evidence_note": "npm registry type-fest@6.0.3 (main/types/exports inspected) plus README for sindresorhus/type-fest describing “A collection of essential TypeScript types.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "type-fest",
+    "install_command": "npm install type-fest",
+    "module_formats": [
+     "esm"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "bundled",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:types-express",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40types%2Fexpress",
+   "evidence_note": "npm registry @types/express@5.0.6 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript definitions for express.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@types/express",
+    "install_command": "npm install @types/express",
+    "module_formats": [
+     "d.ts"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:types-node",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40types%2Fnode",
+   "evidence_note": "npm registry @types/node@26.6.12 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript definitions for node.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@types/node",
+    "install_command": "npm install @types/node",
+    "module_formats": [
+     "d.ts"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:types-react",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40types%2Freact",
+   "evidence_note": "npm registry @types/react@19.3.3 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript definitions for react.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@types/react",
+    "install_command": "npm install @types/react",
+    "module_formats": [
+     "d.ts"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": false
+   }
+  },
+  {
+   "record_id": "tech:types-react-dom",
+   "kind": "library",
+   "observed_at": "2026-12-14",
+   "source_url": "https://registry.npmjs.org/%40types%2Freact-dom",
+   "evidence_note": "npm registry @types/react-dom@19.3.0 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript definitions for react-dom.”.",
+   "spec": {
+    "package_ecosystem": "npm",
+    "package_name": "@types/react-dom",
+    "install_command": "npm install @types/react-dom",
+    "module_formats": [
+     "d.ts"
+    ],
+    "runtime_requirements": null,
+    "tree_shakeable": null,
+    "typescript_types": "definitely_typed",
+    "zero_dependencies": true
+   }
+  },
+  {
+   "record_id": "tech:typescript-eslint",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+   "evidence_note": "README for typescript-eslint/typescript-eslint describes “Tooling which enables you to use TypeScript with ESLint.” (heading: Code Contributors); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "typescript_eslint_tooling",
+     "typed_lint_rules"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:typescript-eslint-eslint-plugin",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+   "evidence_note": "README for typescript-eslint/typescript-eslint describes “TypeScript plugin for ESLint.” (heading: Code Contributors); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "typescript_eslint_rules"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:typescript-eslint-parser",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/typescript-eslint/typescript-eslint",
+   "evidence_note": "README for typescript-eslint/typescript-eslint describes “An ESLint custom parser which leverages TypeScript ESTree.” (heading: Code Contributors); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "typescript_ast_parsing_for_eslint"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:unbuild",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/unjs/unbuild",
+   "evidence_note": "README for unjs/unbuild describes “A unified JavaScript build system.”; install tokens seen: npm, npx, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm",
+     "npx",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "unified JavaScript build system",
+     "Rollup-based library builds"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:unplugin",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/unjs/unplugin",
+   "evidence_note": "README for unjs/unplugin describes “Unified plugin system for build tools.”; install tokens seen: npm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "unified plugin system for Vite, Rollup, webpack and esbuild"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:valibot",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/open-circle/valibot",
+   "evidence_note": "README for open-circle/valibot describes “The modular and type safe schema library for validating structural data.” (heading: Valibot); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "structural_schema_validation",
+     "type_safe_parsing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:virtualenv",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pypa/virtualenv",
+   "evidence_note": "README for pypa/virtualenv describes “Virtual Python Environment builder.” (heading: virtualenv); install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "isolated_python_environment_creation"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:vite-node",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/antfu-collective/vite-node",
+   "evidence_note": "README for antfu-collective/vite-node describes “Vite as Node.js runtime.” (heading: Features); install tokens seen: npm; config files named in README: vite.config.ts.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "vite_based_node_execution",
+     "server_side_module_running"
+    ],
+    "config_files": [
+     "vite.config.ts"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:vite-plugin-pwa",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/vite-pwa/vite-plugin-pwa",
+   "evidence_note": "README for vite-pwa/vite-plugin-pwa describes “Zero-config PWA for Vite.”; install tokens seen: npm, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Vite plugin API",
+     "PWA manifest and service worker generation"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:vitejs-plugin-react",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/vitejs/vite-plugin-react",
+   "evidence_note": "README for vitejs/vite-plugin-react describes “The default Vite plugin for React projects.”; install tokens seen: npm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript",
+     "JSX"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Vite plugin API",
+     "React Fast Refresh integration"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:vitejs-plugin-vue",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/vitejs/vite-plugin-vue",
+   "evidence_note": "README for vitejs/vite-plugin-vue describes “The official plugin for Vue SFC support in Vite.”; install tokens seen: npm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript",
+     "Vue SFC"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "Vite plugin API",
+     "Vue single-file component compilation"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:vscode-vsce",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/Microsoft/vsce",
+   "evidence_note": "README for Microsoft/vsce describes “VS Code Extensions Manager.” (heading: @vscode/vsce); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "vscode_extension_packaging",
+     "extension_publishing"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": true
+   }
+  },
+  {
+   "record_id": "tech:wait-on",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/jeffbski/wait-on",
+   "evidence_note": "README for jeffbski/wait-on describes “wait-on is a cross platform command line utility and Node.js API which will wait for files, ports, sockets, and http(s) resources…” (heading: wait-on - wait for files, ports, sockets, http(s) resources); install tokens seen: npm.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm"
+    ],
+    "primary_workflows": [
+     "resource_readiness_waiting",
+     "ci_startup_gates"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:watchpack",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/watchpack",
+   "evidence_note": "README for webpack/watchpack describes “Wrapper library for directory and file watching.” (heading: watchpack); install tokens seen: npm, npx; config files named in README: webpack.config.js.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "directory_watching_for_build_tools"
+    ],
+    "config_files": [
+     "webpack.config.js"
+    ],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:webpack-cli",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/webpack-cli",
+   "evidence_note": "README for webpack/webpack-cli describes “CLI for webpack & friends.”; install tokens seen: npm, npx, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack CLI commands",
+     "webpack configuration loading"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:webpack-dev-server",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/webpack/webpack-dev-server",
+   "evidence_note": "README for webpack/webpack-dev-server describes “Serves a webpack app. Updates the browser on changes.”; install tokens seen: npm, npx, yarn, pnpm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript"
+    ],
+    "install_methods": [
+     "npm",
+     "npx",
+     "yarn",
+     "pnpm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack serving and hot module replacement"
+    ],
+    "native_targets": [
+     "node",
+     "web"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:webpack-merge",
+   "kind": "runtime_toolchain",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/survivejs/webpack-merge",
+   "evidence_note": "README for survivejs/webpack-merge describes “Variant of merge that's useful for webpack configuration.”; install tokens seen: npm.",
+   "spec": {
+    "role": "bundler",
+    "target_languages": [
+     "JavaScript",
+     "TypeScript"
+    ],
+    "install_methods": [
+     "npm"
+    ],
+    "lockfile_formats": [],
+    "supported_specs": [
+     "webpack configuration merging utilities"
+    ],
+    "native_targets": [
+     "node"
+    ]
+   }
+  },
+  {
+   "record_id": "tech:wheel",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/pypa/wheel",
+   "evidence_note": "README for pypa/wheel describes “Command line tool for manipulating wheel files.”; install tokens seen: pip.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "pip"
+    ],
+    "primary_workflows": [
+     "wheel_file_manipulation",
+     "binary_package_building"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:why-is-node-running",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/mafintosh/why-is-node-running",
+   "evidence_note": "README for mafintosh/why-is-node-running describes “Node is running but you don't know why? why-is-node-running is here to help you.” (heading: why-is-node-running); install tokens seen: npm, npx.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "npx"
+    ],
+    "primary_workflows": [
+     "node_event_loop_diagnostics"
+    ],
+    "config_files": [],
+    "ci_integration": null,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  },
+  {
+   "record_id": "tech:yo",
+   "kind": "developer_tool",
+   "observed_at": "2026-12-14",
+   "source_url": "https://github.com/yeoman/yo",
+   "evidence_note": "README for yeoman/yo describes “CLI tool for running Yeoman generators.” (heading: yo ![npm](http://badge.fury.io/js/yo) [![Buil); install tokens seen: npm, homebrew.",
+   "spec": {
+    "interface": "cli",
+    "install_methods": [
+     "npm",
+     "homebrew"
+    ],
+    "primary_workflows": [
+     "yeoman_generator_running",
+     "project_scaffolding"
+    ],
+    "config_files": [],
+    "ci_integration": true,
+    "offline_capable": true,
+    "lsp_or_ide_support": false
+   }
+  }
+ ]
+}

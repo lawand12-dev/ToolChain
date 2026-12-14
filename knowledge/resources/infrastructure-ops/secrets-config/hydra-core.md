@@ -88,11 +88,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/hydra-ecosystem/hydra). README for hydra-ecosystem/hydra describes “A framework for elegantly configuring complex applications.”; model/capabilities taken from REA…'
+    source_url: https://github.com/hydra-ecosystem/hydra
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Omry Yadan
   type: unknown
+spec:
+  domain: application_configuration_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Framework for elegantly configuring complex applications via hierarchical config composition and CLI overrides
+  install_command: pip install hydra-core
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - hierarchical_config
+    - cli_overrides
+    - multirun
+  starter_cli: null
 ---
 
 # hydra-core

@@ -98,12 +98,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/react-navigation/react-navigation). README for react-navigation/react-navigation describes “Native stack navigator for React Navigation using platform primitives.”…'
+    source_url: https://github.com/react-navigation/react-navigation
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: react-navigation
   type: company
   url: https://github.com/react-navigation
+spec:
+  domain: mobile_navigation
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Native stack navigator using platform stack primitives for React Navigation
+  install_command: npm install @react-navigation/native-stack
+  routing_model: native_stack_navigation
+  deployment_targets:
+    - ios
+    - android
+  built_in_capabilities:
+    - stack_navigation
+    - native_performance
+    - react_navigation
+  starter_cli: null
 ---
 
 # React Navigation Native Stack

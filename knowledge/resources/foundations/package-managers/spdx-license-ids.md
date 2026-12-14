@@ -48,12 +48,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jslicense/spdx-license-ids). npm registry spdx-license-ids@3.0.24 (main/types/exports inspected) plus README for jslicense/spdx-license-ids describing “A list of S…'
+    source_url: https://github.com/jslicense/spdx-license-ids
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: jslicense
   type: company
   url: https://github.com/jslicense
+spec:
+  package_ecosystem: npm
+  package_name: spdx-license-ids
+  install_command: npm install spdx-license-ids
+  module_formats:
+    - cjs
+  runtime_requirements: null
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: true
 ---
 
 # spdx-license-ids

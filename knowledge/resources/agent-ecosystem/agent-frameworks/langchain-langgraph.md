@@ -51,12 +51,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/langchain-ai/langgraphjs). README for langchain-ai/langgraphjs describes “Low-level orchestration framework from LangChain for long-running, stateful agents.”; mod…'
+    source_url: https://github.com/langchain-ai/langgraphjs
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: langchain-ai
   type: company
   url: https://github.com/langchain-ai
+spec:
+  domain: agent_orchestration_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Low-level graph framework for long-running stateful agents with nodes, edges, checkpointing and human-in-the-loop
+  install_command: npm install @langchain/langgraph
+  routing_model: graph_nodes_and_edges
+  deployment_targets: []
+  built_in_capabilities:
+    - stateful_graphs
+    - checkpointing
+    - persistence
+    - human_in_the_loop
+  starter_cli: null
 ---
 
 # @langchain/langgraph

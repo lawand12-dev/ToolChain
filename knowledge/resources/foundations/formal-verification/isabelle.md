@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing terms vary across Isabelle components and libraries; no terms were pinned in this record.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Isabelle/HOL is distributed for free under BSD-style open-source licenses per the official site.","status":"unknown","evidence_ids":["ev-001","ev-004"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Free distribution under a conglomerate of open-source licenses, mainly BSD-style."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["Isabelle/HOL"]
 software_status:
@@ -45,6 +45,7 @@ evidence:
   - {"id": "ev-001", "claim": "The Isabelle project site presents weekly development and yearly Isabelle releases distributed for Linux, Windows, and macOS.", "source_url": "https://isabelle.in.tum.de/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Isabelle site describes Isabelle as a generic proof assistant expressing mathematical formulas in a formal language for proving in a logical calculus.", "source_url": "https://isabelle.in.tum.de/documentation.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2026 confirmed via Official Isabelle download page: current distribution is Isabelle2026 (Isabelle2026_linux.tar.gz, Isabelle2026.exe, docker makarius/isabelle:Isabelle2026). (accessed 2026-12-12).", "source_url": "https://isabelle.in.tum.de/download.html", "source_tier": "tier1_official_primary", "version_scope": "2026", "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://isabelle.in.tum.de/). The official Isabelle distribution page states Isabelle is distributed for free under open-source licenses, mainly BSD-style regu…","source_url":"https://isabelle.in.tum.de/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: Isabelle licensing is a mixture varying by component and library."
   - "The exact Isabelle release to pin for a project and the library theories it needs were not recorded."

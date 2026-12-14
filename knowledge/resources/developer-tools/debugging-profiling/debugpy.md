@@ -64,11 +64,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/microsoft/debugpy). README for microsoft/debugpy describes “An implementation of the Debug Adapter Protocol for Python.” (heading: debugpy - a debugger for Python)…'
+    source_url: https://github.com/microsoft/debugpy
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Microsoft Corporation
   type: unknown
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - python_debugging
+    - debug_adapter_protocol_sessions
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # debugpy

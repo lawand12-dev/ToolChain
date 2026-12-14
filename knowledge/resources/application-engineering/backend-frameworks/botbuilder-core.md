@@ -48,11 +48,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Microsoft/botbuilder-python). README for Microsoft/botbuilder-python describes “Microsoft Bot Framework Bot Builder.”; model/capabilities taken from README feature…'
+    source_url: https://github.com/Microsoft/botbuilder-python
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Microsoft
   type: unknown
+spec:
+  domain: conversational_bot_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Microsoft Bot Framework BotBuilder SDK for building channel-connected conversational bots in Python
+  install_command: pip install botbuilder-core
+  routing_model: null
+  deployment_targets: []
+  built_in_capabilities:
+    - bot_framework
+    - channel_messaging
+    - dialogs
+  starter_cli: null
 ---
 
 # botbuilder-core

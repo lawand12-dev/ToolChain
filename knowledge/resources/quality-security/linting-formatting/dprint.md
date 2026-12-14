@@ -54,12 +54,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/dprint/dprint). README for dprint/dprint describes “Pluggable and configurable code formatting platform written in Rust.” (heading: dprint); install tokens seen: n…'
+    source_url: https://github.com/dprint/dprint
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: dprint
   type: company
   url: https://github.com/dprint
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - homebrew
+  primary_workflows:
+    - pluggable_code_formatting
+  config_files:
+    - dprint.json
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # dprint

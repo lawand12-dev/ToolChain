@@ -27,10 +27,14 @@ license:
   status: verified
   evidence_ids: ["ev-001"]
 pricing:
-  model: unknown
-  summary: "Managed Honcho pricing not pinned here: the official pricing page returned no readable prices during verification; the AGPL-3.0 server can be self-hosted."
+  model: "usage_based"
+  summary: "Hosted memory API billed per query ($0.001-$0.50 USD range shown) with $5 starting credits; self-hosting the AGPL-3.0 repo is the free alternative."
   status: unknown
-  evidence_ids: ["ev-002", "ev-003"]
+  evidence_ids: ["ev-002","ev-003","ev-004"]
+  tiers:
+    - name: Usage-based
+      price_usd_month: null
+      summary: No fixed monthly price; per-query reasoning charges shown at $0.001, $0.05, $0.10 and $0.50 USD tiers on honcho.dev.
 platforms: [cloud, linux, macos, windows]
 languages: [Python, TypeScript]
 software_status:
@@ -100,6 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: pricing model set to usage_based from official pricing page (source: https://honcho.dev/). Honcho homepage pricing section lists per-query reasoning prices from $0.001 to $0.50 USD and states every new account starts with $5 in free…'
+  source_url: https://honcho.dev/
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Managed Honcho pricing, free-tier limits, and retention terms were not pinned; the pricing page is script-rendered and returned no readable prices.
 - Hosted service versioning and SLAs were not pinned; the open-source server releases separately from the managed service.

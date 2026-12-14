@@ -88,12 +88,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/airbnb/javascript). README for airbnb/javascript describes “Airbnb''s ESLint config, following our styleguide.” (heading: Airbnb JavaScript Style Guide() {); instal…'
+    source_url: https://github.com/airbnb/javascript
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: airbnb
   type: company
   url: https://github.com/airbnb
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - shareable_eslint_config
+    - styleguide_rule_enforcement
+  config_files:
+    - webpack.config.js
+    - .eslintrc
+    - .eslintrc.js
+    - .eslintrc.json
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # eslint-config-airbnb

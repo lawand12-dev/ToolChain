@@ -54,12 +54,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Rich-Harris/degit). README for Rich-Harris/degit describes “Straightforward project scaffolding.” (heading: degit — straightforward project scaffolding); install t…'
+    source_url: https://github.com/Rich-Harris/degit
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Rich-Harris
   type: unknown
   url: https://github.com/Rich-Harris
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - git_repository_template_scaffolding
+    - tarball_project_download
+  config_files: []
+  ci_integration: true
+  offline_capable: false
+  lsp_or_ide_support: false
 ---
 
 # degit

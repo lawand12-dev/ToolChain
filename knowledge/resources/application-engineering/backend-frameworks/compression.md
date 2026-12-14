@@ -64,12 +64,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/compression). npm registry compression@1.8.2 (main/types/exports inspected) plus README for expressjs/compression describing “Node.js compression middlew…'
+    source_url: https://github.com/expressjs/compression
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: expressjs
   type: company
   url: https://github.com/expressjs
+spec:
+  package_ecosystem: npm
+  package_name: compression
+  install_command: npm install compression
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with Connect/Express middleware
+  tree_shakeable: null
+  typescript_types: definitely_typed
+  zero_dependencies: false
 ---
 
 # compression

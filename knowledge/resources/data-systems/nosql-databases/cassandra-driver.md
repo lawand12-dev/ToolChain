@@ -58,12 +58,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-005
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/apache/cassandra-nodejs-driver). npm registry cassandra-driver@4.10.0 (main/types/exports inspected) plus README for apache/cassandra-nodejs-driver describing “Apa…'
+    source_url: https://github.com/apache/cassandra-nodejs-driver
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: apache
   type: company
   url: https://github.com/apache
+spec:
+  package_ecosystem: npm
+  package_name: cassandra-driver
+  install_command: npm install cassandra-driver
+  module_formats:
+    - cjs
+  runtime_requirements: Node.js with an Apache Cassandra cluster
+  tree_shakeable: null
+  typescript_types: bundled
+  zero_dependencies: false
 ---
 
 # Cassandra Driver (Node)

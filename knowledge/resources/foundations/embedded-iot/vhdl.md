@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {"spdx": null, "status": "unknown", "evidence_ids": ["ev-001"]}
-pricing: {"model": "unknown", "summary": "Licensing varies by simulator and synthesis tool; the IEEE standard itself is not free software.", "status": "unknown", "evidence_ids": ["ev-001"]}
+pricing: {"model":"paid","summary":"IEEE Std 1076 VHDL standard is sold by IEEE SA via purchase/subscription access; the fetched official page shows no USD amount, so the tier price is null rather than invented.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"IEEE Std 1076-2019","price_usd_month":null,"summary":"Purchase Access via Subscription per IEEE SA page; amount genuinely not listed in fetched content, so null."}]}
 platforms: ["linux", "macos", "windows", "cross-platform"]
 languages: ["VHDL"]
 software_status:
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "Accellera hosts the VHDL standards activity, showing VHDL is an IEEE standard family rather than a single vendor product with one licence.", "source_url": "https://www.accellera.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Accellera and IEEE present VHDL (IEEE 1076) as the standard hardware description language for modelling and synthesising digital systems.", "source_url": "https://www.accellera.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to paid from official pricing page (source: https://standards.ieee.org/ieee/1076/5179/). IEEE SA's official page for IEEE Std 1076-2019 (VHDL) offers Purchase Access via Subscription with no amount shown in the fetc…","source_url":"https://standards.ieee.org/ieee/1076/5179/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No single SPDX identifier was recorded: VHDL tools and IP cores carry vendor-specific licences."
   - "Which standard revision (VHDL-93, 2002, or 2008) your synthesis tool fully supports was not recorded."

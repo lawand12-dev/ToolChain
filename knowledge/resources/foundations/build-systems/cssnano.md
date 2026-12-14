@@ -64,12 +64,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/cssnano/cssnano). README for cssnano/cssnano describes “A modular CSS minifier, built on top of the PostCSS ecosystem.”; install tokens seen: npm.'
+    source_url: https://github.com/cssnano/cssnano
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: cssnano
   type: company
   url: https://github.com/cssnano
+spec:
+  role: compiler
+  target_languages:
+    - CSS
+  install_methods:
+    - npm
+  lockfile_formats: []
+  supported_specs:
+    - PostCSS plugin ecosystem
+    - CSS minification and optimization
+  native_targets:
+    - node
 ---
 
 # cssnano

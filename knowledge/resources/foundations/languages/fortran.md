@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: unknown, evidence_ids: [ev-001]}
-pricing: {model: unknown, summary: Compiler licensing varies (gfortran is GPLv3+ with a runtime exception; other compilers are commercial)., status: unknown, evidence_ids: [ev-001]}
+pricing: {"model":"open_source_free","summary":"Fortran via its open-source compiler/tooling ecosystem per fortran-lang.org; proprietary compilers and the ISO standard are separate.","status":"unknown","evidence_ids":["ev-001","ev-004"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Open-source compilers and projects (gfortran ecosystem, stdlib, fpm) described on the official language site."}]}
 platforms: [linux, macos, windows, cross-platform]
 languages: [Fortran]
 software_status:
@@ -45,6 +45,7 @@ evidence:
   - {id: ev-001, claim: 'The gfortran manual describes GNU Fortran as a compiler implementing standard Fortran, distributed under GCC licence terms including the runtime library exception.', source_url: 'https://gcc.gnu.org/onlinedocs/gfortran/', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Fortran-lang documentation describes Fortran as a compiled, array-oriented language standardised by ISO for scientific and numerical computing.', source_url: 'https://fortran-lang.org/documentation/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id": "ev-003", "claim": "Latest stable version 2023 confirmed via Official fortran-lang.org homepage: 'The latest revision of the language is Fortran 2023' (confirmed via Context scrape highlights). (accessed 2026-12-12).", "source_url": "https://fortran-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "2023", "observed_at": "2026-12-12"}
+  - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://fortran-lang.org). fortran-lang.org states there are over a dozen open source and proprietary Fortran compilers and links the Fortran 2023 Interpretati…","source_url":"https://fortran-lang.org","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - 'No single SPDX identifier was recorded: gfortran is GPLv3-or-later with the GCC Runtime Library Exception, while other Fortran compilers are commercial.'
   - Adoption of the newest Fortran standard revision across vendor compilers was not recorded.

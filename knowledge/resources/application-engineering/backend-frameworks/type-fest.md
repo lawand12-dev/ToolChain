@@ -56,12 +56,28 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sindresorhus/type-fest). npm registry type-fest@6.0.3 (main/types/exports inspected) plus README for sindresorhus/type-fest describing “A collection of essential T…'
+    source_url: https://github.com/sindresorhus/type-fest
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: sindresorhus
   type: unknown
   url: https://github.com/sindresorhus
+spec:
+  package_ecosystem: npm
+  package_name: type-fest
+  install_command: npm install type-fest
+  module_formats:
+    - esm
+  runtime_requirements: null
+  tree_shakeable: null
+  typescript_types: bundled
+  zero_dependencies: false
 ---
 
 # type-fest

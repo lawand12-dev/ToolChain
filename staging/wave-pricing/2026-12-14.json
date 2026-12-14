@@ -1,0 +1,907 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "plugin:opencode-plugins",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/anomalyco/opencode",
+      "evidence_note": "anomalyco/opencode LICENSE fetched via GitHub MCP is the MIT License, and plugins load as local or npm packages with no separate OpenCode plugin price shown.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "OpenCode core is MIT-licensed; plugins are local/npm packages and no separate OpenCode plugin fee is shown on the official pages checked.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed OpenCode core; plugins installed locally or via npm carry their own package terms." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:commit0",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/commit-0/commit0",
+      "evidence_note": "Official Commit0 repository (commit-0/commit0, found by GitHub search; record lists commit0/commit0 which 404s) LICENSE grants permission free of charge to use, copy, modify and distribute.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "MIT-style permission license in the official commit-0/commit0 repository LICENSE grants use and distribution free of charge.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Repository licensed for free use, copying, modification and distribution per its LICENSE." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:did-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/w3c/did-core",
+      "evidence_note": "w3c/did-core LICENSE.md states all documents are licensed under the W3C Software and Document License, and the W3C Recommendation page is published openly with royalty-free implementation commitments.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "W3C Recommendation published under the W3C Software and Document License; no purchase is required to read or implement the specification.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Specification text published openly under the W3C Software and Document License." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:json-schema-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/json-schema-org/json-schema-spec",
+      "evidence_note": "json-schema-org/json-schema-spec LICENSE permits redistribution and use in source and binary forms under BSD-style conditions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Open specification under a BSD-style redistribution license in the official json-schema-org/json-schema-spec repository.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "BSD-style licensed specification text; reading and implementing JSON Schema is free." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:oauth-2-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://datatracker.ietf.org/doc/html/rfc6749",
+      "evidence_note": "RFC 6749 as published by the IETF datatracker states its copyright notice under the IETF Trust Legal Provisions and Simplified BSD terms for extracted code components.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "IETF RFC published openly under the IETF Trust Legal Provisions; no purchase required to read or implement OAuth 2.0.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "RFC text freely published by the IETF; extracted code components under Simplified BSD terms." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:openid-connect-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "evidence_note": "OpenID Connect Core 1.0 Appendix C grants a non-exclusive, royalty-free, worldwide copyright license to reproduce and implement the specification with attribution.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Specification licensed royalty-free by the OpenID Foundation for implementation with attribution; reading it requires no purchase.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Royalty-free copyright license for developing and implementing specifications based on this document." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:purl-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/package-url/purl-spec",
+      "evidence_note": "package-url/purl-spec LICENSE begins with SPDX-License-Identifier: MIT and grants permission free of charge.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "MIT-licensed open standard specification in the official package-url/purl-spec repository.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed specification text per the repository LICENSE." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:spiffe-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/spiffe/spiffe",
+      "evidence_note": "spiffe/spiffe LICENSE fetched via GitHub MCP is the Apache License, Version 2.0.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Apache-2.0 licensed open specification from the SPIFFE project; no purchase required to read or implement it.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 licensed specification repository." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:terraform-aws-modules",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/terraform-aws-modules",
+      "evidence_note": "The official terraform-aws-modules GitHub org page shows Apache-2.0 on its pinned repositories, and terraform-aws-modules/terraform-aws-vpc LICENSE fetched via GitHub MCP is Apache-2.0.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Community Terraform AWS modules are Apache-2.0 licensed; AWS infrastructure costs are separate and billed by AWS.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 licensed modules; no charge for the modules themselves." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:verifiable-credentials",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/w3c/vc-data-model",
+      "evidence_note": "w3c/vc-data-model LICENSE.md states all documents are licensed under the W3C Software and Document License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "W3C Recommendation published under the W3C Software and Document License; no purchase required to read or implement it.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Specification text published openly under the W3C Software and Document License." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:webassembly-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/WebAssembly/spec",
+      "evidence_note": "WebAssembly/spec LICENSE fetched via GitHub MCP is the Apache License, and the official spec site offers browser and PDF versions of the specification.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Apache-2.0 licensed specification; official site publishes browser and PDF versions of the WebAssembly specification free to read.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 specification source with free browser and PDF editions." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:webauthn-specification",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/w3c/webauthn",
+      "evidence_note": "w3c/webauthn LICENSE.md states all documents in the repository are licensed under the W3C Document License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "W3C standard published under the W3C Document License; no purchase required to read or implement WebAuthn.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Specification documents licensed under the W3C Document License." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:antlr4-python3-runtime",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/antlr/antlr4",
+      "evidence_note": "The antlr/antlr4 README carries a BSD license badge linking LICENSE.txt, whose text permits redistribution and use in source and binary forms under BSD conditions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "BSD-licensed ANTLR 4 runtime; the Python3 runtime ships under the same BSD terms as the antlr/antlr4 project.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "BSD license terms in antlr/antlr4 LICENSE.txt cover redistribution and use free of charge." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:apl",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.gnu.org/software/apl/",
+      "evidence_note": "The GNU APL page instructs downloading the apl-2.0.tar.gz release tarball from GNU mirrors or the GNU Savannah repository.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "GNU APL, the GNU Project implementation, is distributed as a free download from GNU mirrors; commercial APL products are separate records.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Release tarballs downloadable from GNU mirrors per the official GNU APL page." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:awk",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/onetrueawk/awk",
+      "evidence_note": "onetrueawk/awk LICENSE grants permission to use, copy, modify and distribute the software for any purpose and without fee.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "The One True Awk implementation is licensed by Lucent for use and distribution without fee, with copyright notice retained.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Lucent license permits use for any purpose and without fee." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:c3",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/c3lang/c3c",
+      "evidence_note": "The official C3 compiler repository c3lang/c3c (the record-listed c3lang/c3 returns 404) LICENSE grants permission free of charge to deal in the software without restriction.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "C3 language compiler is MIT-style permission licensed in c3lang/c3c; the record-listed c3lang/c3 repo returns 404 on GitHub.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Compiler repository LICENSE grants free use, copying and modification." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:coq",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/coq/coq",
+      "evidence_note": "coq/coq LICENSE fetched via GitHub MCP is the GNU Lesser General Public License Version 2.1.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Coq (now Rocq) is LGPL-2.1 licensed open-source software per the official coq/coq repository LICENSE.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "LGPL-2.1 licensed proof assistant and compiler." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:forth",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://www.gnu.org/software/gforth/",
+      "evidence_note": "The Gforth page describes Gforth as the GNU Project Forth implementation, lists Free among its design goals, and records its license change to GPLv3.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Gforth, the GNU Project Forth implementation, is GPLv3 free software distributed from GNU mirrors.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GPLv3 licensed implementation with source distributions on GNU mirrors." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:hack",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://hacklang.org/",
+      "evidence_note": "The official Hack site states Hack was open-sourced in March 2014 and is developed in the open with HHVM.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Hack language was open-sourced by Meta in 2014 per the official Hack site; HHVM runtime terms are separate.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Language open-sourced per hacklang.org; no purchase shown for the language itself." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:isabelle",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://isabelle.in.tum.de/",
+      "evidence_note": "The official Isabelle distribution page states Isabelle is distributed for free under open-source licenses, mainly BSD-style regulations.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Isabelle/HOL is distributed for free under BSD-style open-source licenses per the official site.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Free distribution under a conglomerate of open-source licenses, mainly BSD-style." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:j",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/jsoftware/jsource",
+      "evidence_note": "jsoftware/jsource license.txt states J Source can be used under GNU General Public License version 3 or under a separate commercial license from Jsoftware.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "J source is dual-licensed with a GPLv3 option in jsoftware/jsource; a commercial Jsoftware license is the paid alternative.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GPLv3 option in the official jsource license.txt; commercial license priced separately by Jsoftware, price not listed there." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:lisp",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/sbcl/sbcl",
+      "evidence_note": "sbcl/sbcl COPYING states Steel Bank Common Lisp is free software derived from public-domain CMUCL under BSD-style conditions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Common Lisp via SBCL, the canonical free implementation: SBCL is free software under public-domain/BSD-style terms per its COPYING file.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "SBCL COPYING describes free software with no warranty under BSD-style conditions." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:prolog",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.swi-prolog.org",
+      "evidence_note": "The SWI-Prolog homepage describes SWI-Prolog as robust, mature and free, and offers a comprehensive free Prolog environment for download.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Prolog via SWI-Prolog, described on its official site as a comprehensive free Prolog environment available for download.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "SWI-Prolog offers free downloads from its official site." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:raku",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://raku.org/",
+      "evidence_note": "The official Raku homepage headline describes Raku as an expressive, multi-paradigm, Open Source language with installs for Linux, macOS, Windows and Docker.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Raku describes itself as an open source language on its official homepage, with free installs for major platforms.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Open source language with free platform installs per raku.org." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:ruby",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/ruby/ruby",
+      "evidence_note": "ruby/ruby COPYING states Ruby is copyrighted free software redistributable under the 2-clause BSDL or the GPL terms named there.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Ruby is free software under the ruby/ruby COPYING terms (2-clause BSDL or GPL options named in that file).",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Copyrighted free software per COPYING in the official ruby/ruby repository." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:smalltalk",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/pharo-project/pharo",
+      "evidence_note": "pharo-project/pharo LICENSE fetched via GitHub MCP is the MIT License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Smalltalk via Pharo, the MIT-licensed open-source Smalltalk environment in pharo-project/pharo.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed Pharo platform." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:tlaplus",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/tlaplus/tlaplus",
+      "evidence_note": "tlaplus/tlaplus LICENSE fetched via GitHub MCP is the MIT License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "TLA+ toolchain is MIT-licensed open-source software in the official tlaplus/tlaplus repository.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed TLA+ tools and specifications." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:v",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/vlang/v",
+      "evidence_note": "vlang/v LICENSE fetched via GitHub MCP is the MIT License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "V language and compiler are MIT-licensed open-source software in vlang/v.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed language implementation." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:acyclic-labs",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://acyclic.dev/guides/models",
+      "evidence_note": "Acyclic's official Models guide states prices are per million input/cached/output tokens billed at the provider rate with no markup, with Ultrafast at six times the standard rate.",
+      "pricing": {
+        "model": "usage_based",
+        "summary": "Hosted swarms billed by token usage at provider list rates with no markup, plus sandbox time against Acyclic credit; no fixed monthly subscription price is published.",
+        "tiers": [
+          { "name": "Usage-based tokens", "price_usd_month": null, "summary": "Per-1M-token rates vary by model (no fixed monthly price published); GPT-6.1 Sol listed at $2/$0.10/$10 per 1M input/cached/output tokens." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:agent-relay",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://agentrelay.com/docs/getting-started",
+      "evidence_note": "Agent Relay getting-started docs say start free with the open-source CLI and invite upgrading to the paid Agent Relay desktop app; /pricing returns 404.",
+      "pricing": {
+        "model": "freemium",
+        "summary": "Free start via open-source CLI and hosted free-to-start sign-up per official pages; paid desktop app exists for shared sessions, but its price is not listed on the pages checked.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Open-source CLI free to start; hosted sign-up described as free to start on agentrelay.com." },
+          { "name": "Paid desktop app", "price_usd_month": null, "summary": "Paid upgrade for shared sessions per getting-started docs; price genuinely not listed on the official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:expanse",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://expanse.sh/",
+      "evidence_note": "Expanse homepage offers on-prem deployment on your own SLURM/Kubernetes clusters with a Book a discovery call call-to-action, and https://expanse.sh/pricing redirects to the homepage with no prices shown.",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "On-prem HPC/AI scheduling platform sold via discovery call; no public plan prices are listed on the official site checked 2026-12-14.",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Contact sales via discovery call; price genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:honcho",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://honcho.dev/",
+      "evidence_note": "Honcho homepage pricing section lists per-query reasoning prices from $0.001 to $0.50 USD and states every new account starts with $5 in free credits plus $5 monthly with a card on file.",
+      "pricing": {
+        "model": "usage_based",
+        "summary": "Hosted memory API billed per query ($0.001-$0.50 USD range shown) with $5 starting credits; self-hosting the AGPL-3.0 repo is the free alternative.",
+        "tiers": [
+          { "name": "Usage-based", "price_usd_month": null, "summary": "No fixed monthly price; per-query reasoning charges shown at $0.001, $0.05, $0.10 and $0.50 USD tiers on honcho.dev." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:isoquant",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://isoquant.ai/companies",
+      "evidence_note": "Isoquant's official companies page lists USD-per-1M-token prices for served models such as DeepSeek V4.1 Flash 1017 Fast and GLM-5.3-Flash.",
+      "pricing": {
+        "model": "usage_based",
+        "summary": "Inference billed per million tokens at model rates listed on isoquant.ai/companies; no fixed monthly subscription price is published there.",
+        "tiers": [
+          { "name": "Usage-based tokens", "price_usd_month": null, "summary": "USD per 1M tokens by model on the official companies page; monthly total depends on usage, so price_usd_month is null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:relvy",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://www.relvy.ai/pricing",
+      "evidence_note": "Relvy's official pricing page lists Relvy Cloud at $100/seat/month with 360 included credits per seat, $1 per 3 additional credits, a 30-day free trial, and self-hosted via talk to us.",
+      "pricing": {
+        "model": "paid",
+        "summary": "Relvy Cloud is $100/seat/month including 360 pooled credits ($1 per 3 extra credits) after a 30-day free trial; self-hosted is talk-to-us with no listed price.",
+        "tiers": [
+          { "name": "Relvy Cloud", "price_usd_month": 100, "summary": "$100/seat/month with 360 included credits per seat; extra credits $1 per 3." },
+          { "name": "Self-hosted", "price_usd_month": null, "summary": "Talk to us per pricing page; price genuinely not listed there, so null. Docker Compose trial repo linked from the same page." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:simulithic",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.simulithic.com/pricing",
+      "evidence_note": "Simulithic's official pricing page lists Starter, Team and Enterprise plans sized by monitored journeys and states prices are quoted on a 20-minute call.",
+      "pricing": {
+        "model": "paid",
+        "summary": "Named Starter/Team/Enterprise plans by monitored journeys and PR checks; the pricing page states prices are quoted on a call, so no USD amounts are listed there.",
+        "tiers": [
+          { "name": "Starter", "price_usd_month": null, "summary": "Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null." },
+          { "name": "Team", "price_usd_month": null, "summary": "Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null." },
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:rexx",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/ooRexx/oorexx",
+      "evidence_note": "ooRexx/oorexx CPLv1.0.txt states the accompanying program is provided under the Common Public License Version 1.0.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Open Object Rexx is distributed under the Common Public License 1.0 in the official ooRexx/oorexx repository.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "CPL-1.0 licensed implementation; official site links downloads for current releases." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:ltrace",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/ice799/ltrace",
+      "evidence_note": "ice799/ltrace COPYING fetched via GitHub MCP is the GNU General Public License Version 2 text (maintainer mirror found by GitHub search; the record lists no repo or site).",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "ltrace is GPL-2.0 free software per the COPYING file in the ice799/ltrace maintainer mirror.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GPLv2 licensed tracer for library calls on Linux." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:spur",
+      "observed_at": "2026-12-14",
+      "confidence": "low-incomplete",
+      "source_url": "https://www.spurtest.com/book-a-demo",
+      "evidence_note": "Spur's official site offers a book-a-demo page and https://www.spurtest.com/pricing returns HTTP 404, with no public plan prices found on the official pages checked.",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "Agentic QA platform sold via demo with no public pricing page found (official /pricing returns 404); confirm current Spur pricing before budgeting.",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Book-a-demo sales flow; price genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:silmaril",
+      "observed_at": "2026-12-14",
+      "confidence": "low-incomplete",
+      "source_url": "https://silmaril.security/",
+      "evidence_note": "Silmaril homepage offers a free three-week proof of concept and book-a-call evaluation, and https://silmaril.security/pricing returns HTTP 404 with no public prices shown.",
+      "pricing": {
+        "model": "enterprise",
+        "summary": "AI security platform evaluated via free three-week proof of concept and sales call; no public plan prices are listed on the official site checked.",
+        "tiers": [
+          { "name": "Enterprise", "price_usd_month": null, "summary": "Free proof of concept then sales call; price genuinely not listed on official pages checked, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:tracer",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/adrida/tracer",
+      "evidence_note": "adrida/tracer LICENSE fetched via GitHub MCP is the MIT License, the repo README presents TRACER as an open PyPI package, and tracerml.ai highlights open-weights releases such as the 560M-parameter PIIX-560m.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Tracer releases open code (MIT-licensed adrida/tracer) and open-weight models per tracerml.ai; no hosted pricing page exists (tracerml.ai/pricing returns 404).",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed repository and open-weight model releases; hosted service pricing not published on pages checked." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:vespin",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/ReviewStage/vespin",
+      "evidence_note": "ReviewStage/vespin LICENSE fetched via GitHub MCP is Apache-2.0 (repo found by GitHub search as the inbox-for-coding-agents project vespin.dev links to), and vespin.dev offers a Mac download with no pricing page (vespin.dev/pricing returns 404).",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Vespin app is Apache-2.0 open-source in ReviewStage/vespin and downloadable for Mac from vespin.dev; hosted-cloud pricing is not listed on the official pages checked.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 licensed app with Mac download; no hosted price published on pages checked." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:claude-md",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://code.claude.com/docs/en/memory",
+      "evidence_note": "Anthropic's public Claude Code memory docs describe CLAUDE.md files as instructions users write to give Claude persistent context.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "CLAUDE.md convention is documented in Anthropic's public Claude Code docs at no charge for the convention itself; Claude Code subscriptions/API usage are priced separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly in Claude Code docs; the Claude Code product is priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:continue-rules",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://docs.continue.dev/customize/deep-dives/rules",
+      "evidence_note": "Continue docs instruct creating a .continue/rules folder at workspace top level and adding Markdown rule files, and continuedev/continue LICENSE fetched via GitHub MCP is Apache-2.0.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Continue is Apache-2.0 open-source; its .continue/rules convention is documented in the official Continue docs.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 licensed Continue with publicly documented project-rules convention." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:copilot-instructions",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions",
+      "evidence_note": "GitHub's public Copilot docs describe repository-wide custom instructions via a muse-instructions.md file plus path-specific NAME.instructions.md files under .github/instructions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "The muse-instructions.md convention is documented in GitHub's public Copilot docs at no charge for the convention itself; Copilot plans are priced separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly in GitHub docs; Muse product plans priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:cursor-rules",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://docs.grok.com/build/agents-window/rules",
+      "evidence_note": "cursor.com/docs/rules now redirects to Cursor's rules docs stating project rules live in .cursor/rules as .mdc files, version-controlled and scoped to the codebase.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Cursor Rules convention (.cursor/rules .mdc files) is documented in Cursor's public docs at no charge for the convention itself; the Cursor editor is priced separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly; Cursor editor subscription priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:kiro-steering",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://kiro.dev/docs/steering/",
+      "evidence_note": "Kiro's official steering docs state workspace steering files reside under .kiro/steering/ and are loaded automatically in chat sessions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Kiro steering convention (.kiro/steering Markdown files) is documented in Kiro's public docs at no charge for the convention itself; Kiro product pricing is separate.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly in Kiro docs; Kiro product priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:opencode-config",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://opencode.ai/docs/config/",
+      "evidence_note": "OpenCode's official config docs describe creating opencode.jsonc with the published schema at opencode.ai/config.json, and anomalyco/opencode LICENSE fetched via GitHub MCP is MIT.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "OpenCode is MIT-licensed open-source; the opencode.json(c) configuration convention and its JSON schema are published in the official docs.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed OpenCode configuration convention with public JSON schema." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:roo-rules",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://github.com/RooCodeInc/Roo-Code",
+      "evidence_note": "RooCodeInc/Roo-Code LICENSE is Apache-2.0 and its in-repo custom-instructions docs list global ~/.roo/rules/ and workspace rules directories.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Roo Code is Apache-2.0 open-source; its .roo/rules convention is documented in the official in-repo docs.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 licensed Roo Code with publicly documented rules convention." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:trae-rules",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://docs.trae.ai/ide/rules",
+      "evidence_note": "Trae's official rules docs state project rules live in the .trae/rules/ directory under the project path and are written in Markdown syntax.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Trae rules convention (.trae/rules Markdown files) is documented in Trae's public docs at no charge for the convention itself; the Trae IDE is priced separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly in Trae docs; Trae IDE plans priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:windsurf-rules",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://docs.devin.ai/desktop/devin-local/customizations",
+      "evidence_note": "docs.windsurf.com now redirects to Devin Desktop customizations docs stating legacy .windsurf/rules/*.md, .windsurf/global_rules.md and .windsurfrules files are imported by default.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Windsurf rules convention (.windsurf/rules Markdown files) is documented in the successor Devin Desktop docs, which import legacy .windsurf/rules files by default; the editor is priced separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Convention documented publicly and legacy .windsurf/rules imported by default; editor priced separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:coco",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://cocodataset.org/#termsofuse",
+      "evidence_note": "COCO Terms of Use state annotations and the website are licensed under Creative Commons Attribution 4.0, images remain under Flickr Terms of Use, and software is BSD-style redistribution licensed.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "COCO annotations are CC BY 4.0 and downloadable from cocodataset.org; underlying Flickr images remain subject to Flickr terms.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "CC BY 4.0 annotations downloadable free; images governed by Flickr Terms of Use." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:open-images",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://storage.googleapis.com/openimages/web/download_v7.html",
+      "evidence_note": "Open Images V7 download page invites downloading training/test/validation images packaged in compressed files from CVDF's site with documented annotation formats.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Open Images V7 images and annotations are downloadable free from the official Google-hosted download page; image reuse follows source-image terms.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Packaged image/annotation downloads offered from the official Open Images V7 page." }
+        ]
+      }
+    },
+    {
+      "record_id": "resource:wmt",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www2.statmt.org/wmt23/mtdata/",
+      "evidence_note": "Official WMT23 MTData recipes page provides instructions for downloading WMT23 General MT task datasets via mtdata get-recipe commands (two listed datasets require login).",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "WMT shared-task datasets are released for download via official mtdata recipes on statmt.org; two listed datasets (CsEng2.0, CCMT) require login.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Datasets downloadable via official WMT23 mtdata recipes; login-required exceptions noted on that page." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:sciter",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://sciter.com/prices/",
+      "evidence_note": "Sciter's official Licensing & Prices page lists a Free tier (binary form as published), Indie at $310 lifetime, and Indie+ at $620 lifetime.",
+      "pricing": {
+        "model": "freemium",
+        "summary": "Free binary-form tier plus paid lifetime Indie ($310, Windows) and Indie+ ($620, all platforms) licenses; Business/OEM terms also on the page with prices not captured in fetched highlights.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Use Sciter in binary form as published on the site, no warranties." },
+          { "name": "Indie", "price_usd_month": null, "summary": "$310 one-time lifetime license (not monthly) with sources access for 1 year, Windows only." },
+          { "name": "Indie+", "price_usd_month": null, "summary": "$620 one-time lifetime license (not monthly) with sources and email support for 1 year, all platforms." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:pascal",
+      "observed_at": "2026-12-14",
+      "confidence": "high",
+      "source_url": "https://gitlab.com/freepascal.org/fpc/source",
+      "evidence_note": "The official FPC GitLab repository License section states the compiler is licensed under GPL v2 and run-time files under modified LGPL.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Pascal via Free Pascal Compiler: GPLv2 compiler with modified-LGPL runtime per the official freepascal.org GitLab repository.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GPLv2-licensed compiler sources in the official FPC repository." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:cobol",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://github.com/OCamlPro/gnucobol",
+      "evidence_note": "OCamlPro/gnucobol (described in GitHub search as a clone of the SourceForge GnuCOBOL compiler) COPYING fetched via GitHub MCP is the GNU General Public License Version 3 text; the record's cobol.org site was unreachable in fetches.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "COBOL via GnuCOBOL, the GPLv3 free-software compiler; commercial COBOL compilers are separate products.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "GPLv3 COPYING in the GnuCOBOL mirror repository." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:c",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf",
+      "evidence_note": "WG14 posts the C23 working draft N3220 PDF publicly on open-std.org (fetched this session), while the WG14 page notes C23 was adopted as ISO/IEC 9899 in 2024.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "C23 working draft is posted publicly by WG14 on open-std.org; the adopted ISO/IEC 9899 standard is sold by ISO separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "WG14 working-draft PDF publicly posted on open-std.org; ISO edition sold separately." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:cpp",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://www.open-std.org/jtc1/sc22/wg21/",
+      "evidence_note": "The WG21 official page lists the working draft of the next C++ standard plus downloadable WG papers and mailings.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "C++ working drafts, papers and mailings are posted publicly by WG21; the adopted ISO standard is sold by ISO separately.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Working drafts and WG papers publicly available from the official WG21 page." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:fortran",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://fortran-lang.org",
+      "evidence_note": "fortran-lang.org states there are over a dozen open source and proprietary Fortran compilers and links the Fortran 2023 Interpretation Document.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Fortran via its open-source compiler/tooling ecosystem per fortran-lang.org; proprietary compilers and the ISO standard are separate.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Open-source compilers and projects (gfortran ecosystem, stdlib, fpm) described on the official language site." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:objective-c",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Introduction/introObjectiveC.html",
+      "evidence_note": "Apple's archived Objective-C guide is published in the free Apple Developer archive (record's /documentation/objective-c URL returns 404), and llvm/llvm-project LICENSE.TXT fetched via GitHub MCP is Apache-2.0 with LLVM Exceptions.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Objective-C via Clang/LLVM (Apache-2.0) with Apple's language guide freely published in the Apple Developer archive; Apple toolchains themselves are separate.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Apache-2.0 LLVM/Clang implementation and free Apple archive documentation." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:scheme",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://schemers.org/",
+      "evidence_note": "Schemers.org links the Revised Report standards and lists implementations including GNU Guile (main Scheme implementation of the GNU project) and MIT/GNU Scheme.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Scheme standards (RnRS reports) are published openly and flagship implementations listed by schemers.org include GNU Guile and MIT/GNU Scheme.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "Published Scheme reports plus free-software implementations listed on schemers.org." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:visual-basic",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/",
+      "evidence_note": "Microsoft's Visual Basic docs offer the .NET SDK download and language specification, and dotnet/roslyn License.txt fetched via GitHub MCP is the MIT License.",
+      "pricing": {
+        "model": "open_source_free",
+        "summary": "Visual Basic via the MIT-licensed .NET/Roslyn compiler with Microsoft's VB documentation and language specification published free online.",
+        "tiers": [
+          { "name": "Free", "price_usd_month": 0, "summary": "MIT-licensed Roslyn compiler in the .NET SDK; VB docs and specification published by Microsoft." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:verilog",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://standards.ieee.org/ieee/1364/3641/",
+      "evidence_note": "IEEE SA's official page for IEEE Std 1364-2005 (Verilog) offers Purchase Access via Subscription with no amount shown in the fetched page content.",
+      "pricing": {
+        "model": "paid",
+        "summary": "IEEE Std 1364 Verilog standard is sold by IEEE SA via purchase/subscription access; the fetched official page shows no USD amount, so the tier price is null rather than invented.",
+        "tiers": [
+          { "name": "IEEE Std 1364-2005", "price_usd_month": null, "summary": "Purchase Access via Subscription per IEEE SA page; amount genuinely not listed in fetched content, so null." }
+        ]
+      }
+    },
+    {
+      "record_id": "tech:vhdl",
+      "observed_at": "2026-12-14",
+      "confidence": "medium",
+      "source_url": "https://standards.ieee.org/ieee/1076/5179/",
+      "evidence_note": "IEEE SA's official page for IEEE Std 1076-2019 (VHDL) offers Purchase Access via Subscription with no amount shown in the fetched page content.",
+      "pricing": {
+        "model": "paid",
+        "summary": "IEEE Std 1076 VHDL standard is sold by IEEE SA via purchase/subscription access; the fetched official page shows no USD amount, so the tier price is null rather than invented.",
+        "tiers": [
+          { "name": "IEEE Std 1076-2019", "price_usd_month": null, "summary": "Purchase Access via Subscription per IEEE SA page; amount genuinely not listed in fetched content, so null." }
+        ]
+      }
+    }
+  ]
+}

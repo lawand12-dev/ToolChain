@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "COBOL compilers are supplied under varied commercial and open-source terms; no single pricing model was recorded.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"COBOL via GnuCOBOL, the GPLv3 free-software compiler; commercial COBOL compilers are separate products.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"GPLv3 COPYING in the GnuCOBOL mirror repository."}]}
 platforms: ["linux", "windows", "cross-platform"]
 languages: ["COBOL"]
 software_status:
@@ -44,6 +44,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The COBOL community site at cobol.org presents COBOL as a standardised business programming language.", "source_url": "https://www.cobol.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GnuCOBOL presents a free COBOL compiler implementing the ISO COBOL standard for open platforms.", "source_url": "https://gnucobol.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/OCamlPro/gnucobol). OCamlPro/gnucobol (described in GitHub search as a clone of the SourceForge GnuCOBOL compiler) COPYING fetched via GitHu…","source_url":"https://github.com/OCamlPro/gnucobol","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No SPDX identifier was recorded: licensing varies between COBOL compilers such as GnuCOBOL and commercial mainframe compilers."
   - "The exact ISO COBOL edition your compiler implements was not recorded; check your compiler documentation."

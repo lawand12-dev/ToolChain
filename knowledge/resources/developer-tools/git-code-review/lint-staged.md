@@ -64,12 +64,34 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/lint-staged/lint-staged). README for lint-staged/lint-staged describes “Run linters against staged git files before committing, improving feedback speed.” (heading…'
+    source_url: https://github.com/lint-staged/lint-staged
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: lint-staged
   type: company
   url: https://github.com/lint-staged
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - staged_file_linting
+    - pre_commit_checks
+  config_files:
+    - tsconfig.json
+    - lint-staged.config.js
+    - .lintstagedrc
+    - .husky
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # lint-staged

@@ -74,12 +74,29 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/francoismassart/eslint-plugin-tailwindcss). README for francoismassart/eslint-plugin-tailwindcss describes “Rules enforcing best practices while using Tailwind CSS…'
+    source_url: https://github.com/francoismassart/eslint-plugin-tailwindcss
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: francoismassart
   type: unknown
   url: https://github.com/francoismassart
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - tailwindcss_best_practice_rules
+  config_files:
+    - eslint.config.mjs
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: true
 ---
 
 # eslint-plugin-tailwindcss

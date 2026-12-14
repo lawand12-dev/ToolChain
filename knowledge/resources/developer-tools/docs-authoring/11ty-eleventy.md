@@ -149,12 +149,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-015
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/11ty/buildawesome). README for 11ty/buildawesome describes “A simpler static site generator.” (heading: Build Awesome (Eleventy) 🕚⚡️🎈🐀); install tokens seen: npm.'
+    source_url: https://github.com/11ty/buildawesome
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: 11ty
   type: company
   url: https://github.com/11ty
+spec:
+  interface: cli
+  install_methods:
+    - npm
+  primary_workflows:
+    - static_site_generation
+    - template_processing
+    - markdown_content_builds
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # Eleventy

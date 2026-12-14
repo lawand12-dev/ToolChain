@@ -98,11 +98,32 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Textualize/textual). README for Textualize/textual describes “TUI framework for building rich terminal user interfaces in Python.”; model/capabilities taken from R…'
+    source_url: https://github.com/Textualize/textual
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: Will McGugan
   type: unknown
+spec:
+  domain: tui_framework
+  primary_languages:
+    - Python
+  rendering_or_execution_model: Python framework for building rich terminal user interfaces with widgets, runnable in terminal and web
+  install_command: pip install textual
+  routing_model: null
+  deployment_targets:
+    - terminal
+    - web
+  built_in_capabilities:
+    - terminal_ui
+    - widgets
+    - web_ui
+  starter_cli: null
 ---
 
 # Textual

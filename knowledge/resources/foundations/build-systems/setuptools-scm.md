@@ -102,6 +102,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-011
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pypa/setuptools-scm). README for pypa/setuptools-scm describes “the blessed package to manage your versions by scm tags.” (heading: setuptools-scm Monorepo); insta…'
+    source_url: https://github.com/pypa/setuptools-scm
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."
@@ -109,6 +115,17 @@ maintainer:
   name: pypa
   type: company
   url: https://github.com/pypa
+spec:
+  interface: cli
+  install_methods:
+    - pip
+  primary_workflows:
+    - scm_tag_version_derivation
+    - package_version_management
+  config_files: []
+  ci_integration: null
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # setuptools-scm

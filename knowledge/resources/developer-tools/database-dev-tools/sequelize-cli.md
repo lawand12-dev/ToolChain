@@ -94,12 +94,30 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-009
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sequelize/cli). README for sequelize/cli describes “The Sequelize CLI (Sequelize CLI package).” (heading: sequelize/cli ![npm version](https); install tokens seen:…'
+    source_url: https://github.com/sequelize/cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: sequelize
   type: company
   url: https://github.com/sequelize
+spec:
+  interface: cli
+  install_methods:
+    - npm
+    - npx
+  primary_workflows:
+    - sequelize_migration_management
+    - model_and_migration_scaffolding
+  config_files: []
+  ci_integration: true
+  offline_capable: true
+  lsp_or_ide_support: false
 ---
 
 # Sequelize CLI

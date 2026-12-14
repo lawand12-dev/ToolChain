@@ -214,12 +214,35 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-021
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/nitrojs/nitro-v2). README for nitrojs/nitro-v2 describes “Build and Deploy Universal JavaScript Servers.”; model/capabilities taken from README feature description…'
+    source_url: https://github.com/nitrojs/nitro-v2
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: nitrojs
   type: company
   url: https://github.com/nitrojs
+spec:
+  domain: universal_server_framework
+  primary_languages:
+    - TypeScript
+  rendering_or_execution_model: Build and deploy universal JavaScript server apps and APIs with file-based routing, storage and caching
+  install_command: npm install nitropack
+  routing_model: file_system_routing
+  deployment_targets:
+    - node
+    - serverless
+    - edge
+  built_in_capabilities:
+    - file_based_routing
+    - storage
+    - caching
+    - serverless_and_edge_deployment
+  starter_cli: null
 ---
 
 # nitro (nitropack)

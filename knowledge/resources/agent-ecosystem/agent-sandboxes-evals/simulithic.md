@@ -25,10 +25,20 @@ license:
   status: "unknown"
   evidence_ids: ["ev-001"]
 pricing:
-  model: "unknown"
-  summary: "Starter/Team/Enterprise plans are sold via 'Talk to us' with session/PR-check allowances (e.g. Team 8,000 sessions/month); no dollar prices were published on fetched pages."
+  model: "paid"
+  summary: "Named Starter/Team/Enterprise plans by monitored journeys and PR checks; the pricing page states prices are quoted on a call, so no USD amounts are listed there."
   status: "unknown"
-  evidence_ids: ["ev-002"]
+  evidence_ids: ["ev-002","ev-009"]
+  tiers:
+    - name: Starter
+      price_usd_month: null
+      summary: Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null.
+    - name: Team
+      price_usd_month: null
+      summary: Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null.
+    - name: Enterprise
+      price_usd_month: null
+      summary: Plan listed on simulithic.com/pricing; price quoted on a call and not listed on the page, so null.
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: []
 software_status:
@@ -126,6 +136,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: pricing model set to paid from official pricing page (source: https://www.simulithic.com/pricing). Simulithic''s official pricing page lists Starter, Team and Enterprise plans sized by monitored journeys and states prices are quoted o…'
+    source_url: https://www.simulithic.com/pricing
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Dollar prices for Starter/Team/Enterprise were not published on fetched pages."
   - "Proprietary service license terms were not pinned here."

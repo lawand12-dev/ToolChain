@@ -74,12 +74,33 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-007
+    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/webpack-cli). README for webpack/webpack-cli describes “CLI for webpack & friends.”; install tokens seen: npm, npx, yarn, pnpm.'
+    source_url: https://github.com/webpack/webpack-cli
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:
   name: webpack
   type: company
   url: https://github.com/webpack
+spec:
+  role: bundler
+  target_languages:
+    - JavaScript
+  install_methods:
+    - npm
+    - npx
+    - yarn
+    - pnpm
+  lockfile_formats: []
+  supported_specs:
+    - webpack CLI commands
+    - webpack configuration loading
+  native_targets:
+    - node
 ---
 
 # webpack-cli

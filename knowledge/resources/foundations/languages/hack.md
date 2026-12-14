@@ -18,7 +18,7 @@ links:
   pricing: null
   security_advisories: null
 license: {spdx: null, status: "unknown", evidence_ids: ["ev-001"]}
-pricing: {model: "unknown", summary: "Licence terms were not recorded for this record; check the Hack and HHVM projects before use.", status: "unknown", evidence_ids: ["ev-001"]}
+pricing: {"model":"open_source_free","summary":"Hack language was open-sourced by Meta in 2014 per the official Hack site; HHVM runtime terms are separate.","status":"unknown","evidence_ids":["ev-001","ev-003"],"tiers":[{"name":"Free","price_usd_month":0,"summary":"Language open-sourced per hacklang.org; no purchase shown for the language itself."}]}
 platforms: ["linux", "macos", "cross-platform"]
 languages: ["Hack", "PHP"]
 software_status:
@@ -43,6 +43,7 @@ security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scor
 evidence:
   - {"id": "ev-001", "claim": "The Hack website presents Hack as a programming language for HHVM with typing features beyond PHP.", "source_url": "https://hacklang.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "HHVM Hack documentation describes Hack modes, typing, and tooling for web applications.", "source_url": "https://docs.hhvm.com/hack/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://hacklang.org/). The official Hack site states Hack was open-sourced in March 2014 and is developed in the open with HHVM.","source_url":"https://hacklang.org/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
 unknowns:
   - "No SPDX identifier was recorded: the exact licence terms for Hack and HHVM were not verified for this record."
   - "The exact HHVM version paired with your Hack code was not recorded; check docs.hhvm.com for your release."
