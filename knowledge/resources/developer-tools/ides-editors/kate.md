@@ -38,7 +38,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: 26.12.0
   tracked_majors: []
 fit:
   use_when:
@@ -60,6 +60,12 @@ evidence:
   - {id: "ev-001", claim: "KDE publishes Kate on apps.kde.org as a fast multi-document, multi-view text editor for programmers with LSP features, under KDE component licences.", source_url: "https://apps.kde.org/kate/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Kate's official site describes highlighting, multiple cursors, an integrated terminal, and language-server support for programmers.", source_url: "https://kate-editor.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: KDE Kate contributions are licensed LGPLv2+ or MIT with SPDX identifiers LGPL-2.0-or-later or MIT per official repository licensing notes. (accessed 2026-12-12).", "source_url": "https://github.com/KDE/kate", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:kate: versions.latest_stable (source: https://apps.kde.org/kate/).'
+    source_url: https://apps.kde.org/kate/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable KDE release number was not pinned for this record on 2026-12-11; check apps.kde.org/kate before citing one."
   - "Licences span the GPL/LGPL family across KDE components; no single SPDX identifier is recorded here."

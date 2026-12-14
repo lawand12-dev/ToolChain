@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:03:11.000Z",
+  "generated_at": "2026-12-14T14:08:47.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -2486,7 +2486,7 @@
         "python"
       ],
       "summary": "Continuously updated code benchmark from recent contest problems (LeetCode, Codeforces, AtCoder) designed to resist contamination.",
-      "latest_stable": null,
+      "latest_stable": "release_v6",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -7541,7 +7541,7 @@
         "api-first"
       ],
       "summary": "Agent platform and open-source project for building/deploying AI experts and workflows, plus the classic autonomous AutoGPT agent.",
-      "latest_stable": null,
+      "latest_stable": "0.12.3",
       "license_spdx": "MIT AND PolyForm-Shield-1.0.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -21943,7 +21943,7 @@
         "performance"
       ],
       "summary": "Fast, lightweight Wayland-native terminal emulator written in C with server/client modes, SIXEL image support, and a simple INI configuration file.",
-      "latest_stable": null,
+      "latest_stable": "1.28.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
@@ -26797,7 +26797,7 @@
         "self-hosted"
       ],
       "summary": "Apache project and open table format bringing upserts, deletes, and incremental change capture to datasets on object storage.",
-      "latest_stable": null,
+      "latest_stable": "1.2.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -28404,7 +28404,7 @@
         "api-first"
       ],
       "summary": "Lightweight Java and Kotlin web framework providing a simple HTTP API with routing, handlers, and Jetty-based server runtime for small services.",
-      "latest_stable": null,
+      "latest_stable": "7.3.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -29644,7 +29644,7 @@
         "local-first"
       ],
       "summary": "KDE text editor for programmers with multi-document views, integrated terminal, highlighting, and LSP support on Linux and other KDE-supported platforms.",
-      "latest_stable": null,
+      "latest_stable": "26.12.0",
       "license_spdx": null,
       "software_status": "active",
       "verification_status": "partially_verified",
@@ -39604,7 +39604,7 @@
         "extensible"
       ],
       "summary": "Open-source IaaS cloud platform composing Nova compute, Neutron networking, Cinder storage, Keystone identity, and Horizon dashboard into self-operated private or public clouds.",
-      "latest_stable": null,
+      "latest_stable": "2026.2",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "verified",

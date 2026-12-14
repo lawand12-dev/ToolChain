@@ -1,0 +1,90 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-unversioned2 proposals",
+  "drafts": [
+    {
+      "record_id": "resource:livecodebench",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "release_v6",
+          "evidence_note": "Own documentation (README, 'Dataset Versions'): '`release_v6`: The updated release of the dataset with problems released between May 2023 and Apr 2025 containing 1055 problems.' — listed last/newest after release_v1..v5, and 'Release version defaults to `release_latest`'. Resolves prior blocker: v6 is now confirmed on the record's own README (prior pass had only v1..v5 + third-party v6 mention)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:autogpt",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Significant-Gravitas/AutoGPT/releases/latest",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "0.12.3",
+          "evidence_note": "Record's own repository GitHub API releases/latest: tag 'autogpt-platform-beta-v0.12.3', name 'AutoGPT Platform v0.12.3', prerelease=false, published 2026-12-09T16:08:13Z; releases list descends v0.12.3 > v0.12.2 > v0.12.1 > v0.12.0 (one prerelease 'preview-seed-fixture' excluded). Resolves prior conflict ('v0.10.0' list-top vs aggregator beta-v0.12.3): the latest endpoint confirms 0.12.3; 'beta' appears only in the tag prefix, the release is not marked prerelease."
+        }
+      }
+    },
+    {
+      "record_id": "tech:foot",
+      "observed_at": "2026-12-14",
+      "source_url": "https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=5",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.28.0",
+          "evidence_note": "Record's own Codeberg repository API releases list top entry: tag '1.28.0', name '1.28.0', draft=false, prerelease=false, published 2026-09-02T13:02:54+02:00; followed by 1.27.0 (2026-05-15) and 1.26.1 (2026-03-14). Prior blocker (Codeberg web fetch 503) superseded by API 200."
+        }
+      }
+    },
+    {
+      "record_id": "tech:hudi",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/apache/hudi/releases/tag/release-1.2.1",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "1.2.1",
+          "evidence_note": "Record's own repository GitHub API releases/latest: tag 'release-1.2.1', name '1.2.1 Release', prerelease=false, draft=false, published 2026-09-24T10:58:28Z. Later-dated branch patch 1.1.2 (2026-10-17) in the releases list is an older line; 1.2.1 is the newest major/minor line after 1.2.0 (2026-05-23) and supersedes prior '1.0.0 confirmed, 1.1 unconfirmed' blocker."
+        }
+      }
+    },
+    {
+      "record_id": "tech:javalin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "7.3.0",
+          "evidence_note": "Record's own repository GitHub API releases/latest: tag 'javalin-parent-7.3.0', name '7.3.0', prerelease=false, published 2026-11-23T23:24:44Z; releases list descends 7.3.0 > 7.2.4 (2026-10-25) > 7.2.3 > 7.2.2. Supersedes prior stale Maven Central 6.7.0 snippet."
+        }
+      }
+    },
+    {
+      "record_id": "tech:kate",
+      "observed_at": "2026-12-14",
+      "source_url": "https://apps.kde.org/kate/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "26.12.0",
+          "evidence_note": "Record's own documentation page (KDE Applications, apps.kde.org/kate) Releases RSS top entry: '26.12.0 2026-12-10' (newest entry; older entries 25.12.0 2025-12-11, 25.08.0 2025-08-14 follow in the fetched excerpt). Confirms KDE Gear 26.12 shipped 2026-12-10, resolving prior 'Gear 26.08 confirmed, 26.12 unconfirmed' blocker. Own GitHub mirror (KDE/kate) publishes no GitHub releases (releases/latest 404)."
+        }
+      }
+    },
+    {
+      "record_id": "tech:openstack",
+      "observed_at": "2026-12-14",
+      "source_url": "https://releases.openstack.org/",
+      "fields": {
+        "versions.latest_stable": {
+          "before": null,
+          "draft_after": "2026.2",
+          "evidence_note": "Record's own changelog page fetched (OpenStack Releases series table): '2026.2 Hibiscus | Maintained | Initial Release 2026-09-30'; next series '2027.1 Indri | Development | 2027-03-24 estimated'. 2026.2 is the newest shipped series, resolving prior '2026.2 (Oct 2026) status unconfirmed' blocker."
+        }
+      }
+    }
+  ]
+}

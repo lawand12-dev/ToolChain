@@ -43,7 +43,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "major_minor"
-  latest_stable: null
+  latest_stable: '2026.2'
   lts: null
   tracked_majors: []
 fit:
@@ -90,6 +90,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:openstack: versions.latest_stable (source: https://releases.openstack.org/).'
+    source_url: https://releases.openstack.org/
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Latest OpenStack codenamed release number is not pinned here; check releases.openstack.org and the release lifecycle before pinning."
 spec:

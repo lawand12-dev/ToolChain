@@ -50,7 +50,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 0.12.3
   lts: null
   tracked_majors:
     - major: '0'
@@ -112,6 +112,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: registry draft applied to tech:autogpt: license.spdx (source: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE).'
     source_url: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: versions.latest_stable (source: https://github.com/Significant-Gravitas/AutoGPT/releases/latest).'
+    source_url: https://github.com/Significant-Gravitas/AutoGPT/releases/latest
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"

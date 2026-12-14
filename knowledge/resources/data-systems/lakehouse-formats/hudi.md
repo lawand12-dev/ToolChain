@@ -40,7 +40,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: semver
-  latest_stable: null
+  latest_stable: 1.2.1
   lts: null
   tracked_majors:
     - major: '0'
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-004
+    claim: 'Staging draft evidence: registry draft applied to tech:hudi: versions.latest_stable (source: https://github.com/apache/hudi/releases/tag/release-1.2.1).'
+    source_url: https://github.com/apache/hudi/releases/tag/release-1.2.1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Hudi is an Apache project and table format, recorded here as an engineering_resource with subtype open_standard."

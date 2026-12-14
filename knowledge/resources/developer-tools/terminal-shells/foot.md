@@ -36,7 +36,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 1.28.0
   tracked_majors: []
 fit:
   use_when:
@@ -57,6 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dnkl/foot repository publishes Foot under the MIT licence as a fast Wayland terminal emulator.", source_url: "https://codeberg.org/dnkl/foot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The dnkl/foot repository documents Foot's Wayland terminal features, configuration, and server mode.", source_url: "https://codeberg.org/dnkl/foot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:foot: versions.latest_stable (source: https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=5).'
+    source_url: https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=5
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the foot repository releases before citing one."
   - "Wayland-only scope: verify your compositor session type before standardising on foot."

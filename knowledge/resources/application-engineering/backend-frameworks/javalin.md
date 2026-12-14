@@ -33,7 +33,7 @@ verification:
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: null
+  latest_stable: 7.3.0
   lts: null
   tracked_majors: []
 fit:
@@ -58,6 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Javalin is distributed under the Apache-2.0 License in the javalin/javalin repository on GitHub.", source_url: "https://github.com/javalin/javalin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Javalin documentation covers getting started, routing, handlers, context objects, configuration, and deployment.", source_url: "https://javalin.io/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - id: ev-003
+    claim: 'Staging draft evidence: registry draft applied to tech:javalin: versions.latest_stable (source: https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0).'
+    source_url: https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: "2026-12-14"
 unknowns:
   - "Exact latest stable Javalin version was not verified in this revision; check the official Javalin releases."
   - "Exact Jetty version bundled by the adopted Javalin release was not pinned in this revision."
