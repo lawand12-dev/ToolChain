@@ -53,15 +53,23 @@ versions:
     - major: '3'
       status: eol
       released_at: '2015-06-29'
+      snapshot_path: "knowledge/versions/tech-webdriverio/3.md"
+      migration_url: "https://registry.npmjs.org/webdriverio"
     - major: '4'
       status: eol
       released_at: '2016-02-03'
+      snapshot_path: "knowledge/versions/tech-webdriverio/4.md"
+      migration_url: "https://registry.npmjs.org/webdriverio"
     - major: '5'
       status: eol
       released_at: '2018-12-21'
+      snapshot_path: "knowledge/versions/tech-webdriverio/5.md"
+      migration_url: "https://registry.npmjs.org/webdriverio"
     - major: '6'
       status: eol
       released_at: '2020-03-26'
+      snapshot_path: "knowledge/versions/tech-webdriverio/6.md"
+      migration_url: "https://registry.npmjs.org/webdriverio"
     - major: '7'
       status: unknown
       released_at: '2021-02-09'

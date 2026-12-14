@@ -42,6 +42,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2015-04-07'
+      snapshot_path: "knowledge/versions/tech-winston/1.md"
+      migration_url: "https://registry.npmjs.org/winston"
     - major: '2'
       status: unknown
       released_at: '2015-10-30'

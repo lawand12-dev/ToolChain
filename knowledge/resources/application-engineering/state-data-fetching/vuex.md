@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-09-30'
+      snapshot_path: "knowledge/versions/tech-vuex/1.md"
+      migration_url: "https://registry.npmjs.org/vuex"
     - major: '2'
       status: eol
       released_at: '2016-09-30'
+      snapshot_path: "knowledge/versions/tech-vuex/2.md"
+      migration_url: "https://registry.npmjs.org/vuex"
     - major: '3'
       status: unknown
       released_at: '2017-10-11'

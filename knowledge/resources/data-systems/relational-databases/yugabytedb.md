@@ -58,6 +58,8 @@ versions:
     - major: '1'
       status: eol
       released_at: '2018-05-04'
+      snapshot_path: "knowledge/versions/tech-yugabytedb/1.md"
+      migration_url: "https://api.github.com/repos/yugabyte/yugabyte-db/releases?per_page=100&page=1"
     - major: '2'
       status: unknown
       released_at: '2019-09-17'

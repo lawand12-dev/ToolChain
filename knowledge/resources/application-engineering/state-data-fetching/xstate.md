@@ -55,15 +55,23 @@ versions:
     - major: '1'
       status: eol
       released_at: '2017-08-24'
+      snapshot_path: "knowledge/versions/tech-xstate/1.md"
+      migration_url: "https://registry.npmjs.org/xstate"
     - major: '2'
       status: eol
       released_at: '2017-11-22'
+      snapshot_path: "knowledge/versions/tech-xstate/2.md"
+      migration_url: "https://registry.npmjs.org/xstate"
     - major: '3'
       status: eol
       released_at: '2017-12-23'
+      snapshot_path: "knowledge/versions/tech-xstate/3.md"
+      migration_url: "https://registry.npmjs.org/xstate"
     - major: '4'
       status: eol
       released_at: '2018-10-29'
+      snapshot_path: "knowledge/versions/tech-xstate/4.md"
+      migration_url: "https://registry.npmjs.org/xstate"
     - major: '5'
       status: current
       released_at: '2023-12-01'

@@ -49,73 +49,113 @@ versions:
     - major: '3'
       status: eol
       released_at: '2018-12-10'
+      snapshot_path: "knowledge/versions/tech-vitess/3.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '4'
       status: eol
       released_at: '2019-11-05'
+      snapshot_path: "knowledge/versions/tech-vitess/4.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '5'
       status: eol
       released_at: '2020-01-13'
+      snapshot_path: "knowledge/versions/tech-vitess/5.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '7'
       status: eol
       released_at: '2020-07-28'
+      snapshot_path: "knowledge/versions/tech-vitess/7.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '8'
       status: eol
       released_at: '2020-10-27'
+      snapshot_path: "knowledge/versions/tech-vitess/8.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '9'
       status: eol
       released_at: '2021-01-26'
+      snapshot_path: "knowledge/versions/tech-vitess/9.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '10'
       status: eol
       released_at: '2021-04-27'
+      snapshot_path: "knowledge/versions/tech-vitess/10.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '11'
       status: eol
       released_at: '2021-07-27'
+      snapshot_path: "knowledge/versions/tech-vitess/11.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '12'
       status: eol
       released_at: '2021-10-26'
+      snapshot_path: "knowledge/versions/tech-vitess/12.md"
+      migration_url: "https://api.github.com/repos/vitessio/vitess/releases?per_page=100&page=1"
     - major: '13'
       status: eol
       released_at: '2022-02-22'
+      snapshot_path: "knowledge/versions/tech-vitess/13.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2023-02-22'
     - major: '14'
       status: eol
       released_at: '2022-06-28'
+      snapshot_path: "knowledge/versions/tech-vitess/14.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2023-06-28'
     - major: '15'
       status: eol
       released_at: '2022-10-25'
+      snapshot_path: "knowledge/versions/tech-vitess/15.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2023-10-25'
     - major: '16'
       status: eol
       released_at: '2023-02-28'
+      snapshot_path: "knowledge/versions/tech-vitess/16.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2024-02-28'
     - major: '17'
       status: eol
       released_at: '2023-06-27'
+      snapshot_path: "knowledge/versions/tech-vitess/17.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2024-06-27'
     - major: '18'
       status: eol
       released_at: '2023-11-06'
+      snapshot_path: "knowledge/versions/tech-vitess/18.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2024-11-07'
     - major: '19'
       status: eol
       released_at: '2024-03-06'
+      snapshot_path: "knowledge/versions/tech-vitess/19.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2025-03-06'
     - major: '20'
       status: eol
       released_at: '2024-06-27'
+      snapshot_path: "knowledge/versions/tech-vitess/20.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2025-06-27'
     - major: '21'
       status: eol
       released_at: '2024-10-29'
+      snapshot_path: "knowledge/versions/tech-vitess/21.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2025-10-29'
     - major: '22'
       status: eol
       released_at: '2025-04-29'
+      snapshot_path: "knowledge/versions/tech-vitess/22.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2026-04-29'
     - major: '23'
       status: eol
       released_at: '2025-11-04'
+      snapshot_path: "knowledge/versions/tech-vitess/23.md"
+      migration_url: "https://endoflife.date/api/v1/products/vitess/releases/13"
       eol_at: '2026-11-04'
     - major: '24'
       status: current

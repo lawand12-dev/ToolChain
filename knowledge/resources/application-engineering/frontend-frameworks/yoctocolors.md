@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-10-01"},{"major":"1","status":"eol","released_at":"2022-06-30"},{"major":"2","status":"current","released_at":"2024-03-01"}]}
+versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-10-01"},{"major":"1","status":"eol","released_at":"2022-06-30","snapshot_path":"knowledge/versions/tech-yoctocolors/1.md","migration_url":"https://registry.npmjs.org/yoctocolors"},{"major":"2","status":"current","released_at":"2024-03-01"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: The smallest and fastest command-line coloring package on the internet."

@@ -50,6 +50,8 @@ versions:
     - major: '1708'
       status: eol
       released_at: '2017-08-14'
+      snapshot_path: "knowledge/versions/tech-windows-terminal/1708.md"
+      migration_url: "https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1"
     - major: '1810'
       status: unknown
       released_at: '2018-10-02'

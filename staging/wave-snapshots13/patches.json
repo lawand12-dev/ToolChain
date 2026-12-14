@@ -1,0 +1,862 @@
+[
+  {
+    "record_id": "tech:vega-embed",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-vega-embed/2.md"
+  },
+  {
+    "record_id": "tech:vega-embed",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-vega-embed/3.md"
+  },
+  {
+    "record_id": "tech:vega-embed",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-vega-embed/4.md"
+  },
+  {
+    "record_id": "tech:vega-embed",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-vega-embed/5.md"
+  },
+  {
+    "record_id": "tech:vega-lite",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-vega-lite/1.md"
+  },
+  {
+    "record_id": "tech:vega-lite",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-vega-lite/2.md"
+  },
+  {
+    "record_id": "tech:vega-lite",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-vega-lite/3.md"
+  },
+  {
+    "record_id": "tech:vega-lite",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-vega-lite/4.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "30",
+    "snapshot_path": "knowledge/versions/tech-victory/30.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "31",
+    "snapshot_path": "knowledge/versions/tech-victory/31.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "32",
+    "snapshot_path": "knowledge/versions/tech-victory/32.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "33",
+    "snapshot_path": "knowledge/versions/tech-victory/33.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "34",
+    "snapshot_path": "knowledge/versions/tech-victory/34.md"
+  },
+  {
+    "record_id": "tech:victory",
+    "major": "35",
+    "snapshot_path": "knowledge/versions/tech-victory/35.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "30",
+    "snapshot_path": "knowledge/versions/tech-victory-native/30.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "31",
+    "snapshot_path": "knowledge/versions/tech-victory-native/31.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "32",
+    "snapshot_path": "knowledge/versions/tech-victory-native/32.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "33",
+    "snapshot_path": "knowledge/versions/tech-victory-native/33.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "34",
+    "snapshot_path": "knowledge/versions/tech-victory-native/34.md"
+  },
+  {
+    "record_id": "tech:victory-native",
+    "major": "35",
+    "snapshot_path": "knowledge/versions/tech-victory-native/35.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/1.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/12.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/13.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/14.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/15.md"
+  },
+  {
+    "record_id": "tech:virtualenv",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-virtualenv/16.md"
+  },
+  {
+    "record_id": "tech:vis-network",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-vis-network/6.md"
+  },
+  {
+    "record_id": "tech:vis-network",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-vis-network/7.md"
+  },
+  {
+    "record_id": "tech:vis-network",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-vis-network/8.md"
+  },
+  {
+    "record_id": "tech:visx-responsive",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-visx-responsive/1.md"
+  },
+  {
+    "record_id": "tech:visx-responsive",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-visx-responsive/2.md"
+  },
+  {
+    "record_id": "tech:visx-scale",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-visx-scale/1.md"
+  },
+  {
+    "record_id": "tech:visx-scale",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-visx-scale/2.md"
+  },
+  {
+    "record_id": "tech:visx-shape",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-visx-shape/1.md"
+  },
+  {
+    "record_id": "tech:visx-shape",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-visx-shape/2.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-vitess/3.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-vitess/4.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-vitess/5.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-vitess/7.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-vitess/8.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-vitess/9.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-vitess/10.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-vitess/11.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-vitess/12.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-vitess/13.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-vitess/14.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-vitess/15.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-vitess/16.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-vitess/17.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-vitess/18.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "19",
+    "snapshot_path": "knowledge/versions/tech-vitess/19.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "20",
+    "snapshot_path": "knowledge/versions/tech-vitess/20.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "21",
+    "snapshot_path": "knowledge/versions/tech-vitess/21.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "22",
+    "snapshot_path": "knowledge/versions/tech-vitess/22.md"
+  },
+  {
+    "record_id": "tech:vitess",
+    "major": "23",
+    "snapshot_path": "knowledge/versions/tech-vitess/23.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/1.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/2.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/3.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/4.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/5.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/6.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/7.md"
+  },
+  {
+    "record_id": "tech:vue-i18n",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-vue-i18n/8.md"
+  },
+  {
+    "record_id": "tech:vuex",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-vuex/1.md"
+  },
+  {
+    "record_id": "tech:vuex",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-vuex/2.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-wait-on/2.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-wait-on/3.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-wait-on/4.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-wait-on/5.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-wait-on/6.md"
+  },
+  {
+    "record_id": "tech:wait-on",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-wait-on/7.md"
+  },
+  {
+    "record_id": "tech:waitress",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-waitress/1.md"
+  },
+  {
+    "record_id": "tech:waitress",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-waitress/2.md"
+  },
+  {
+    "record_id": "tech:wasmer",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-wasmer/1.md"
+  },
+  {
+    "record_id": "tech:wasmer",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-wasmer/2.md"
+  },
+  {
+    "record_id": "tech:wasmer",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-wasmer/3.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/1.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/2.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/3.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/4.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/5.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/6.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/7.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/8.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/9.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/10.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/11.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/12.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/13.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/14.md"
+  },
+  {
+    "record_id": "tech:wasmtime",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-wasmtime/15.md"
+  },
+  {
+    "record_id": "tech:watchdog",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-watchdog/1.md"
+  },
+  {
+    "record_id": "tech:watchdog",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-watchdog/2.md"
+  },
+  {
+    "record_id": "tech:watchdog",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-watchdog/3.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/2.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/3.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/4.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/5.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/6.md"
+  },
+  {
+    "record_id": "tech:wcmatch",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-wcmatch/7.md"
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-web-vitals/1.md"
+  },
+  {
+    "record_id": "tech:web-vitals",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-web-vitals/2.md"
+  },
+  {
+    "record_id": "tech:webdriverio",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-webdriverio/3.md"
+  },
+  {
+    "record_id": "tech:webdriverio",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-webdriverio/4.md"
+  },
+  {
+    "record_id": "tech:webdriverio",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-webdriverio/5.md"
+  },
+  {
+    "record_id": "tech:webdriverio",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-webdriverio/6.md"
+  },
+  {
+    "record_id": "tech:webpack-dev-server",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-webpack-dev-server/2.md"
+  },
+  {
+    "record_id": "tech:webpack-dev-server",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-webpack-dev-server/3.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-websockets/1.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-websockets/2.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-websockets/3.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-websockets/4.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-websockets/5.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-websockets/6.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-websockets/7.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-websockets/8.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-websockets/9.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-websockets/10.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-websockets/11.md"
+  },
+  {
+    "record_id": "tech:websockets",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-websockets/12.md"
+  },
+  {
+    "record_id": "tech:werkzeug",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-werkzeug/1.md"
+  },
+  {
+    "record_id": "tech:which",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-which/2.md"
+  },
+  {
+    "record_id": "tech:which",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-which/3.md"
+  },
+  {
+    "record_id": "tech:which",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-which/4.md"
+  },
+  {
+    "record_id": "tech:windows-terminal",
+    "major": "1708",
+    "snapshot_path": "knowledge/versions/tech-windows-terminal/1708.md"
+  },
+  {
+    "record_id": "tech:winston",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-winston/1.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/1.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/2.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/3.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/4.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/5.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/6.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/7.md"
+  },
+  {
+    "record_id": "tech:wrap-ansi",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-wrap-ansi/8.md"
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-write-file-atomic/2.md"
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-write-file-atomic/3.md"
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-write-file-atomic/4.md"
+  },
+  {
+    "record_id": "tech:write-file-atomic",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-write-file-atomic/5.md"
+  },
+  {
+    "record_id": "tech:xarray",
+    "major": "2022",
+    "snapshot_path": "knowledge/versions/tech-xarray/2022.md"
+  },
+  {
+    "record_id": "tech:xarray",
+    "major": "2023",
+    "snapshot_path": "knowledge/versions/tech-xarray/2023.md"
+  },
+  {
+    "record_id": "tech:xlrd",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-xlrd/1.md"
+  },
+  {
+    "record_id": "tech:xstate",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-xstate/1.md"
+  },
+  {
+    "record_id": "tech:xstate",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-xstate/2.md"
+  },
+  {
+    "record_id": "tech:xstate",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-xstate/3.md"
+  },
+  {
+    "record_id": "tech:xstate",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-xstate/4.md"
+  },
+  {
+    "record_id": "tech:xxhash",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-xxhash/1.md"
+  },
+  {
+    "record_id": "tech:xxhash",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-xxhash/2.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-yargs/2.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-yargs/3.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-yargs/4.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-yargs/5.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-yargs/6.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-yargs/7.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-yargs/8.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-yargs/9.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-yargs/10.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-yargs/11.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-yargs/12.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-yargs/13.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-yargs/14.md"
+  },
+  {
+    "record_id": "tech:yargs",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-yargs/15.md"
+  },
+  {
+    "record_id": "tech:yjs",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-yjs/9.md"
+  },
+  {
+    "record_id": "tech:yjs",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-yjs/10.md"
+  },
+  {
+    "record_id": "tech:yjs",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-yjs/11.md"
+  },
+  {
+    "record_id": "tech:yjs",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-yjs/12.md"
+  },
+  {
+    "record_id": "tech:yo",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-yo/2.md"
+  },
+  {
+    "record_id": "tech:yo",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-yo/3.md"
+  },
+  {
+    "record_id": "tech:yo",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-yo/4.md"
+  },
+  {
+    "record_id": "tech:yoctocolors",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-yoctocolors/1.md"
+  },
+  {
+    "record_id": "tech:yugabytedb",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-yugabytedb/1.md"
+  },
+  {
+    "record_id": "tech:zarr",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-zarr/1.md"
+  },
+  {
+    "record_id": "tech:zilliz-milvus2-sdk-node",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-zilliz-milvus2-sdk-node/1.md"
+  }
+]
