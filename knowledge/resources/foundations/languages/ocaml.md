@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Native compiler plus bytecode interpreter; opam manages switches and packages.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "5.5.2", lts: null, tracked_majors: [{major: "4", status: "current", released_at: "2018-06-12"}, {major: "5", status: "unknown", released_at: "2022-12-16"}]}
+versions: {"scheme":"semver","latest_stable":"5.5.2","lts":null,"tracked_majors":[{"major":"4","status":"current","released_at":"2018-06-12"},{"major":"5","status":"current","released_at":"2022-12-16"}]}
 fit:
   use_when:
     - statement: You build parsers, compilers, static analysis, or type-heavy domain logic and want ML inference with native speed.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/ocaml/ocaml/releases/tag/5.5.2). GitHub GET /repos/ocaml/ocaml/releases/latest tag_name=5.5.2 prerelease=false; tag stripped of leading v = 5.5.2 (dotted…'
+    source_url: https://github.com/ocaml/ocaml/releases/tag/5.5.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact SPDX expression for OCaml's LGPL plus linking exception was not recorded; read the LICENSE exception text before redistribution.
   - The exact latest stable OCaml minor release was not recorded; check ocaml.org/releases before pinning.

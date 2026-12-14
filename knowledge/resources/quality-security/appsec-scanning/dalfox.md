@@ -43,7 +43,7 @@ versions:
       status: current
       released_at: '2020-08-09'
     - major: '3'
-      status: unknown
+      status: current
       released_at: '2026-05-25'
 fit:
   use_when:
@@ -77,6 +77,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1). github releases hahwul/dalfox: major 1 last tag v1.2.1 published 2020-08-02; major 3 first tag v3.…'
     source_url: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/hahwul/dalfox/releases/tag/v3.3.0). GitHub GET /repos/hahwul/dalfox/releases/latest tag_name=v3.3.0 prerelease=false; tag stripped of leading v = 3.3.0 (…'
+    source_url: https://github.com/hahwul/dalfox/releases/tag/v3.3.0
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

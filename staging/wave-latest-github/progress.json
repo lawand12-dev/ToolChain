@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-14",
+  "pool_records": 44,
+  "pool_definition": "max tracked major unknown, excluding wave-latest-current{,2} drafted ids, catalog order",
+  "processed_records": 44,
+  "drafted_records": 10,
+  "residual_records": 34,
+  "residual_by_reason": {
+    "identity-missing": 1,
+    "mismatch": 21,
+    "no-release": 3,
+    "tag-not-clean": 9
+  },
+  "fetches_used": 43,
+  "fetches_cap": 300,
+  "next_unprocessed_record_id": null,
+  "stop_reason": "population-exhausted"
+}

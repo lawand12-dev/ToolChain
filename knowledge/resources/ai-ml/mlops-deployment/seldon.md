@@ -48,13 +48,13 @@ versions:
   tracked_majors:
     - major: '0'
       status: unknown
-      released_at: "2018-01-03"
+      released_at: '2018-01-03'
     - major: '1'
       status: current
-      released_at: "2019-12-18"
+      released_at: '2019-12-18'
     - major: '2'
-      status: unknown
-      released_at: "2022-12-02"
+      status: current
+      released_at: '2022-12-02'
 fit:
   use_when:
     - {"statement": "You deploy models on Kubernetes and need declarative serving with scaling, canaries, and monitoring hooks.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2). GitHub GET /repos/SeldonIO/seldon-core/releases/latest tag_name=v2.10.2 prerelease=false; tag stripped of lea…'
+    source_url: https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Major-version APIs (v1 vs v2 custom resources) differ substantially; pin one major line and follow its upgrade path."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

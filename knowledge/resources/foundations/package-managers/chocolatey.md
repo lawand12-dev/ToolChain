@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Core CLI is open source Apache-2.0; licensed extensions add business features on top."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "2.8.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-01-19"}, {major: "1", status: "current", released_at: "2022-03-18"}, {major: "2", status: "unknown", released_at: "2023-05-30"}]}
+versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2022-01-19"},{"major":"1","status":"current","released_at":"2022-03-18"},{"major":"2","status":"current","released_at":"2023-05-30"}]}
 fit:
   use_when:
     - statement: "You provision Windows developer machines or servers installing software by script from the community repository."
@@ -58,6 +58,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/chocolatey/choco/releases/tag/2.8.0). GitHub GET /repos/chocolatey/choco/releases/latest tag_name=2.8.0 prerelease=false; tag stripped of leading v = 2.8…'
+    source_url: https://github.com/chocolatey/choco/releases/tag/2.8.0
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output."
   - "Which features require the licensed Chocolatey for Business tier was not recorded."

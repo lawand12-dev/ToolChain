@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Vendor SDK for ESP32/ESP32-S3/C3-class chips; built on FreeRTOS with CMake/Ninja.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-09-30"},{"major":"1","status":"eol","released_at":"2016-12-02","snapshot_path":"knowledge/versions/tech-esp-idf/1.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2017-04-06","snapshot_path":"knowledge/versions/tech-esp-idf/2.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2018-04-24","snapshot_path":"knowledge/versions/tech-esp-idf/3.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"4","status":"unknown","released_at":"2020-02-11"},{"major":"5","status":"current","released_at":"2022-12-02"},{"major":"6","status":"unknown","released_at":"2026-03-20"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-09-30"},{"major":"1","status":"eol","released_at":"2016-12-02","snapshot_path":"knowledge/versions/tech-esp-idf/1.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2017-04-06","snapshot_path":"knowledge/versions/tech-esp-idf/2.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2018-04-24","snapshot_path":"knowledge/versions/tech-esp-idf/3.md","migration_url":"https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"},{"major":"4","status":"unknown","released_at":"2020-02-11"},{"major":"5","status":"current","released_at":"2022-12-02"},{"major":"6","status":"current","released_at":"2026-03-20"}]}
 fit:
   use_when:
     - statement: You develop firmware for ESP32-family chips and want Espressif's drivers, Wi-Fi/BLE stacks, and idf.py workflow.
@@ -54,6 +54,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1). github releases espressif/esp-idf: major 0 last tag v0.9 published 2016-09-30; major 3 first t…'
     source_url: https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/espressif/esp-idf/releases/tag/v6.1.1). GitHub GET /repos/espressif/esp-idf/releases/latest tag_name=v6.1.1 prerelease=false; tag stripped of leading v =…'
+    source_url: https://github.com/espressif/esp-idf/releases/tag/v6.1.1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

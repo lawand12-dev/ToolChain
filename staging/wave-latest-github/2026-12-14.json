@@ -1,0 +1,378 @@
+{
+  "observed_at": "2026-12-14",
+  "drafts": [
+    {
+      "record_id": "tech:chocolatey",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/chocolatey/choco/releases/tag/2.8.0",
+      "evidence_note": "GitHub GET /repos/chocolatey/choco/releases/latest tag_name=2.8.0 prerelease=false; tag stripped of leading v = 2.8.0 (dotted-numeric clean); first component 2 equals max tracked major 2; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2022-01-19"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2022-03-18"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2023-05-30"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:citus",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/citusdata/citus/releases/tag/v14.4.1",
+      "evidence_note": "GitHub GET /repos/citusdata/citus/releases/latest tag_name=v14.4.1 prerelease=false; tag stripped of leading v = 14.4.1 (dotted-numeric clean); first component 14 equals max tracked major 14; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2016-03-24"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2016-11-10",
+          "snapshot_path": "knowledge/versions/tech-citus/6.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2017-08-28",
+          "snapshot_path": "knowledge/versions/tech-citus/7.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2018-10-31",
+          "snapshot_path": "knowledge/versions/tech-citus/8.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2019-10-10",
+          "snapshot_path": "knowledge/versions/tech-citus/9.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2021-02-16",
+          "snapshot_path": "knowledge/versions/tech-citus/10.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2022-06-16",
+          "snapshot_path": "knowledge/versions/tech-citus/11.md",
+          "migration_url": "https://api.github.com/repos/citusdata/citus/releases?per_page=100&page=1"
+        },
+        {
+          "major": "12",
+          "status": "unknown",
+          "released_at": "2023-07-18"
+        },
+        {
+          "major": "13",
+          "status": "current",
+          "released_at": "2025-02-06"
+        },
+        {
+          "major": "14",
+          "status": "current",
+          "released_at": "2026-02-17"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:dalfox",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hahwul/dalfox/releases/tag/v3.3.0",
+      "evidence_note": "GitHub GET /repos/hahwul/dalfox/releases/latest tag_name=v3.3.0 prerelease=false; tag stripped of leading v = 3.3.0 (dotted-numeric clean); first component 3 equals max tracked major 3; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2020-05-03"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2020-08-09"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2026-05-25"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:esp-idf",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/espressif/esp-idf/releases/tag/v6.1.1",
+      "evidence_note": "GitHub GET /repos/espressif/esp-idf/releases/latest tag_name=v6.1.1 prerelease=false; tag stripped of leading v = 6.1.1 (dotted-numeric clean); first component 6 equals max tracked major 6; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "eol",
+          "released_at": "2016-09-30"
+        },
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-12-02",
+          "snapshot_path": "knowledge/versions/tech-esp-idf/1.md",
+          "migration_url": "https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2017-04-06",
+          "snapshot_path": "knowledge/versions/tech-esp-idf/2.md",
+          "migration_url": "https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2018-04-24",
+          "snapshot_path": "knowledge/versions/tech-esp-idf/3.md",
+          "migration_url": "https://api.github.com/repos/espressif/esp-idf/releases?per_page=100&page=1"
+        },
+        {
+          "major": "4",
+          "status": "unknown",
+          "released_at": "2020-02-11"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2022-12-02"
+        },
+        {
+          "major": "6",
+          "status": "current",
+          "released_at": "2026-03-20"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:firebird",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4",
+      "evidence_note": "GitHub GET /repos/FirebirdSQL/firebird/releases/latest tag_name=v5.0.4 prerelease=false; tag stripped of leading v = 5.0.4 (dotted-numeric clean); first component 5 equals max tracked major 5; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "3",
+          "status": "unknown",
+          "released_at": "2021-11-17"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2021-06-01"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2024-01-11"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:helm",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/helm/helm/releases/tag/v4.3.3",
+      "evidence_note": "GitHub GET /repos/helm/helm/releases/latest tag_name=v4.3.3 prerelease=false; tag stripped of leading v = 4.3.3 (dotted-numeric clean); first component 4 equals max tracked major 4; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2016-03-11"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2016-11-17"
+        },
+        {
+          "major": "3",
+          "status": "current",
+          "released_at": "2019-11-13"
+        },
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2025-11-12"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:k6",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/grafana/k6/releases/tag/v2.4.0",
+      "evidence_note": "GitHub GET /repos/grafana/k6/releases/latest tag_name=v2.4.0 prerelease=false; tag stripped of leading v = 2.4.0 (dotted-numeric clean); first component 2 equals max tracked major 2; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2017-01-18"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2025-05-06"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2026-05-11"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:ocaml",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ocaml/ocaml/releases/tag/5.5.2",
+      "evidence_note": "GitHub GET /repos/ocaml/ocaml/releases/latest tag_name=5.5.2 prerelease=false; tag stripped of leading v = 5.5.2 (dotted-numeric clean); first component 5 equals max tracked major 5; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "4",
+          "status": "current",
+          "released_at": "2018-06-12"
+        },
+        {
+          "major": "5",
+          "status": "current",
+          "released_at": "2022-12-16"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:react-native-webview",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/react-native-webview/react-native-webview/releases/tag/v17.1.0",
+      "evidence_note": "GitHub GET /repos/react-native-webview/react-native-webview/releases/latest tag_name=v17.1.0 prerelease=false; tag stripped of leading v = 17.1.0 (dotted-numeric clean); first component 17 equals max tracked major 17; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "1",
+          "status": "eol",
+          "released_at": "2015-12-08"
+        },
+        {
+          "major": "2",
+          "status": "eol",
+          "released_at": "2018-10-12"
+        },
+        {
+          "major": "3",
+          "status": "eol",
+          "released_at": "2019-01-07"
+        },
+        {
+          "major": "4",
+          "status": "eol",
+          "released_at": "2019-01-30"
+        },
+        {
+          "major": "5",
+          "status": "eol",
+          "released_at": "2019-02-01"
+        },
+        {
+          "major": "6",
+          "status": "eol",
+          "released_at": "2019-05-16"
+        },
+        {
+          "major": "7",
+          "status": "eol",
+          "released_at": "2019-08-30"
+        },
+        {
+          "major": "8",
+          "status": "eol",
+          "released_at": "2019-12-16"
+        },
+        {
+          "major": "9",
+          "status": "eol",
+          "released_at": "2020-03-17"
+        },
+        {
+          "major": "10",
+          "status": "eol",
+          "released_at": "2020-05-26"
+        },
+        {
+          "major": "11",
+          "status": "eol",
+          "released_at": "2020-11-24"
+        },
+        {
+          "major": "12",
+          "status": "eol",
+          "released_at": "2023-04-01"
+        },
+        {
+          "major": "13",
+          "status": "unknown",
+          "released_at": "2023-06-10"
+        },
+        {
+          "major": "14",
+          "status": "current",
+          "released_at": "2026-06-20"
+        },
+        {
+          "major": "15",
+          "status": "unknown",
+          "released_at": "2026-07-05"
+        },
+        {
+          "major": "16",
+          "status": "unknown",
+          "released_at": "2026-07-11"
+        },
+        {
+          "major": "17",
+          "status": "current",
+          "released_at": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "record_id": "tech:seldon",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2",
+      "evidence_note": "GitHub GET /repos/SeldonIO/seldon-core/releases/latest tag_name=v2.10.2 prerelease=false; tag stripped of leading v = 2.10.2 (dotted-numeric clean); first component 2 equals max tracked major 2; RULE (wave-latest-github strict): non-prerelease latest with dotted-numeric clean tag whose first component equals max tracked major -> max unknown->current; .post/prerelease-suffixed tags excluded this pass",
+      "after_tracked_majors": [
+        {
+          "major": "0",
+          "status": "unknown",
+          "released_at": "2018-01-03"
+        },
+        {
+          "major": "1",
+          "status": "current",
+          "released_at": "2019-12-18"
+        },
+        {
+          "major": "2",
+          "status": "current",
+          "released_at": "2022-12-02"
+        }
+      ]
+    }
+  ]
+}

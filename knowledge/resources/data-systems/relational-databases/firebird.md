@@ -45,13 +45,13 @@ versions:
   tracked_majors:
     - major: '3'
       status: unknown
-      released_at: "2021-11-17"
+      released_at: '2021-11-17'
     - major: '4'
       status: current
-      released_at: "2021-06-01"
+      released_at: '2021-06-01'
     - major: '5'
-      status: unknown
-      released_at: "2024-01-11"
+      status: current
+      released_at: '2024-01-11'
 fit:
   use_when:
     - {statement: "Desktop, offline, and embedded applications needing a full relational database with stored procedures in a single deployable engine.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4). GitHub GET /repos/FirebirdSQL/firebird/releases/latest tag_name=v5.0.4 prerelease=false; tag stripped of leadi…'
+    source_url: https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Some Firebird modules are distributed under IPL-1.0 rather than IDPL-1.0; per-module terms were not verified in this record."

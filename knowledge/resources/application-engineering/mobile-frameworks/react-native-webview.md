@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"14.0.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-12-08"},{"major":"2","status":"eol","released_at":"2018-10-12"},{"major":"3","status":"eol","released_at":"2019-01-07"},{"major":"4","status":"eol","released_at":"2019-01-30"},{"major":"5","status":"eol","released_at":"2019-02-01"},{"major":"6","status":"eol","released_at":"2019-05-16"},{"major":"7","status":"eol","released_at":"2019-08-30"},{"major":"8","status":"eol","released_at":"2019-12-16"},{"major":"9","status":"eol","released_at":"2020-03-17"},{"major":"10","status":"eol","released_at":"2020-05-26"},{"major":"11","status":"eol","released_at":"2020-11-24"},{"major":"12","status":"eol","released_at":"2023-04-01"},{"major":"13","status":"unknown","released_at":"2023-06-10"},{"major":"14","status":"current","released_at":"2026-06-20"},{"major":"15","status":"unknown","released_at":"2026-07-05"},{"major":"16","status":"unknown","released_at":"2026-07-11"},{"major":"17","status":"unknown","released_at":"2026-11-03"}]}
+versions: {"scheme":"semver","latest_stable":"14.0.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-12-08"},{"major":"2","status":"eol","released_at":"2018-10-12"},{"major":"3","status":"eol","released_at":"2019-01-07"},{"major":"4","status":"eol","released_at":"2019-01-30"},{"major":"5","status":"eol","released_at":"2019-02-01"},{"major":"6","status":"eol","released_at":"2019-05-16"},{"major":"7","status":"eol","released_at":"2019-08-30"},{"major":"8","status":"eol","released_at":"2019-12-16"},{"major":"9","status":"eol","released_at":"2020-03-17"},{"major":"10","status":"eol","released_at":"2020-05-26"},{"major":"11","status":"eol","released_at":"2020-11-24"},{"major":"12","status":"eol","released_at":"2023-04-01"},{"major":"13","status":"unknown","released_at":"2023-06-10"},{"major":"14","status":"current","released_at":"2026-06-20"},{"major":"15","status":"unknown","released_at":"2026-07-05"},{"major":"16","status":"unknown","released_at":"2026-07-11"},{"major":"17","status":"current","released_at":"2026-11-03"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: WebView component for React Native embedding web content."
@@ -62,6 +62,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-native-webview). npm time: major 1 last published 2018-10-17; major 8 first published 2019-12-16; zero publishes since || npm time: major 2…'
     source_url: https://registry.npmjs.org/react-native-webview
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/react-native-webview/react-native-webview/releases/tag/v17.1.0). GitHub GET /repos/react-native-webview/react-native-webview/releases/latest tag_name=v17…'
+    source_url: https://github.com/react-native-webview/react-native-webview/releases/tag/v17.1.0
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

@@ -56,7 +56,7 @@ versions:
       status: current
       released_at: '2019-11-13'
     - major: '4'
-      status: unknown
+      status: current
       released_at: '2025-11-12'
 fit:
   use_when:
@@ -110,6 +110,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/helm/helm/releases?per_page=100&page=1). github releases helm/helm: major 1 last tag v1.2.1 published 2016-03-11; major 3 first tag v3.0.0 publ…'
     source_url: https://api.github.com/repos/helm/helm/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/helm/helm/releases/tag/v4.3.3). GitHub GET /repos/helm/helm/releases/latest tag_name=v4.3.3 prerelease=false; tag stripped of leading v = 4.3.3 (dotted-n…'
+    source_url: https://github.com/helm/helm/releases/tag/v4.3.3
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'
