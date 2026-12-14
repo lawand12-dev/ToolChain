@@ -50,12 +50,18 @@ versions:
     - major: '1'
       status: eol
       released_at: '2010-02-09'
+      snapshot_path: "knowledge/versions/tech-devise/1.md"
+      migration_url: "https://rubygems.org/api/v1/versions/devise.json"
     - major: '2'
       status: eol
       released_at: '2012-01-26'
+      snapshot_path: "knowledge/versions/tech-devise/2.md"
+      migration_url: "https://rubygems.org/api/v1/versions/devise.json"
     - major: '3'
       status: eol
       released_at: '2013-07-14'
+      snapshot_path: "knowledge/versions/tech-devise/3.md"
+      migration_url: "https://rubygems.org/api/v1/versions/devise.json"
     - major: '4'
       status: unknown
       released_at: '2016-04-18'

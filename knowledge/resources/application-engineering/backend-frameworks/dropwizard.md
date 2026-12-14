@@ -42,18 +42,26 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-07-27'
+      snapshot_path: "knowledge/versions/tech-dropwizard/1.md"
+      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
       eol_at: '2020-12-31'
     - major: '2'
       status: eol
       released_at: '2019-12-10'
+      snapshot_path: "knowledge/versions/tech-dropwizard/2.md"
+      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
       eol_at: '2024-01-31'
     - major: '3'
       status: eol
       released_at: '2023-03-30'
+      snapshot_path: "knowledge/versions/tech-dropwizard/3.md"
+      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
       eol_at: '2026-01-31'
     - major: '4'
       status: eol
       released_at: '2023-03-30'
+      snapshot_path: "knowledge/versions/tech-dropwizard/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/dropwizard/releases/1.3"
       eol_at: '2026-01-31'
     - major: '5'
       status: current

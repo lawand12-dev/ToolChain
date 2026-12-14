@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.28.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.28.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-02-28"},{"major":"1","status":"eol","released_at":"2021-07-13"},{"major":"2","status":"unknown","released_at":"2022-01-28"},{"major":"3","status":"unknown","released_at":"2022-08-15"},{"major":"4","status":"unknown","released_at":"2023-05-12"},{"major":"5","status":"unknown","released_at":"2024-01-11"},{"major":"6","status":"current","released_at":"2026-07-02"}]}
+versions: {"scheme":"semver","latest_stable":"6.28.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-02-28"},{"major":"1","status":"eol","released_at":"2021-07-13","snapshot_path":"knowledge/versions/tech-dd-trace/1.md","migration_url":"https://registry.npmjs.org/dd-trace"},{"major":"2","status":"unknown","released_at":"2022-01-28"},{"major":"3","status":"unknown","released_at":"2022-08-15"},{"major":"4","status":"unknown","released_at":"2023-05-12"},{"major":"5","status":"unknown","released_at":"2024-01-11"},{"major":"6","status":"current","released_at":"2026-07-02"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Datadog tracing client for Node.js distributed traces."

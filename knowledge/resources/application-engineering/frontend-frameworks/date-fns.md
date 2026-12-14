@@ -42,9 +42,13 @@ versions:
     - major: '1'
       status: eol
       released_at: '2016-05-18'
+      snapshot_path: "knowledge/versions/tech-date-fns/1.md"
+      migration_url: "https://registry.npmjs.org/date-fns"
     - major: '2'
       status: eol
       released_at: '2019-08-20'
+      snapshot_path: "knowledge/versions/tech-date-fns/2.md"
+      migration_url: "https://registry.npmjs.org/date-fns"
     - major: '3'
       status: unknown
       released_at: '2023-12-18'

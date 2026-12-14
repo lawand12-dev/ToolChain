@@ -53,9 +53,13 @@ versions:
     - major: '8'
       status: eol
       released_at: '2022-04-06'
+      snapshot_path: "knowledge/versions/tech-cucumber/8.md"
+      migration_url: "https://registry.npmjs.org/%40cucumber%2Fcucumber"
     - major: '9'
       status: eol
       released_at: '2023-02-27'
+      snapshot_path: "knowledge/versions/tech-cucumber/9.md"
+      migration_url: "https://registry.npmjs.org/%40cucumber%2Fcucumber"
     - major: '10'
       status: unknown
       released_at: '2023-10-09'

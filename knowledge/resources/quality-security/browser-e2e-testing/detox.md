@@ -52,54 +52,88 @@ versions:
     - major: '2'
       status: eol
       released_at: '2016-06-19'
+      snapshot_path: "knowledge/versions/tech-detox/2.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '3'
       status: eol
       released_at: '2016-10-06'
+      snapshot_path: "knowledge/versions/tech-detox/3.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '4'
       status: eol
       released_at: '2016-11-30'
+      snapshot_path: "knowledge/versions/tech-detox/4.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '5'
       status: eol
       released_at: '2017-03-16'
+      snapshot_path: "knowledge/versions/tech-detox/5.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '6'
       status: eol
       released_at: '2017-11-27'
+      snapshot_path: "knowledge/versions/tech-detox/6.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '7'
       status: eol
       released_at: '2018-01-26'
+      snapshot_path: "knowledge/versions/tech-detox/7.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '8'
       status: eol
       released_at: '2018-06-27'
+      snapshot_path: "knowledge/versions/tech-detox/8.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '9'
       status: eol
       released_at: '2018-08-31'
+      snapshot_path: "knowledge/versions/tech-detox/9.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '10'
       status: eol
       released_at: '2019-01-14'
+      snapshot_path: "knowledge/versions/tech-detox/10.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '11'
       status: eol
       released_at: '2019-03-13'
+      snapshot_path: "knowledge/versions/tech-detox/11.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '12'
       status: eol
       released_at: '2019-03-26'
+      snapshot_path: "knowledge/versions/tech-detox/12.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '13'
       status: eol
       released_at: '2019-06-26'
+      snapshot_path: "knowledge/versions/tech-detox/13.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '14'
       status: eol
       released_at: '2019-08-05'
+      snapshot_path: "knowledge/versions/tech-detox/14.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '15'
       status: eol
       released_at: '2020-01-04'
+      snapshot_path: "knowledge/versions/tech-detox/15.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '16'
       status: eol
       released_at: '2020-03-12'
+      snapshot_path: "knowledge/versions/tech-detox/16.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '17'
       status: eol
       released_at: '2020-06-25'
+      snapshot_path: "knowledge/versions/tech-detox/17.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '18'
       status: eol
       released_at: '2020-12-29'
+      snapshot_path: "knowledge/versions/tech-detox/18.md"
+      migration_url: "https://registry.npmjs.org/detox"
     - major: '19'
       status: unknown
       released_at: '2021-11-04'

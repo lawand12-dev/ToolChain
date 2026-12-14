@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.10.7 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.10.7","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-12-26"},{"major":"1","status":"eol","released_at":"2015-09-12"},{"major":"2","status":"eol","released_at":"2016-03-21"},{"major":"3","status":"eol","released_at":"2021-01-10"},{"major":"4","status":"eol","released_at":"2021-09-07"},{"major":"5","status":"current","released_at":"2025-02-13"}]}
+versions: {"scheme":"semver","latest_stable":"5.10.7","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-12-26"},{"major":"1","status":"eol","released_at":"2015-09-12","snapshot_path":"knowledge/versions/tech-cron-parser/1.md","migration_url":"https://registry.npmjs.org/cron-parser"},{"major":"2","status":"eol","released_at":"2016-03-21","snapshot_path":"knowledge/versions/tech-cron-parser/2.md","migration_url":"https://registry.npmjs.org/cron-parser"},{"major":"3","status":"eol","released_at":"2021-01-10","snapshot_path":"knowledge/versions/tech-cron-parser/3.md","migration_url":"https://registry.npmjs.org/cron-parser"},{"major":"4","status":"eol","released_at":"2021-09-07","snapshot_path":"knowledge/versions/tech-cron-parser/4.md","migration_url":"https://registry.npmjs.org/cron-parser"},{"major":"5","status":"current","released_at":"2025-02-13"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Cron expression parser yielding next occurrence dates."

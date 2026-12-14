@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-05-07"},{"major":"2","status":"eol","released_at":"2015-10-16"},{"major":"3","status":"eol","released_at":"2018-10-01"},{"major":"4","status":"unknown","released_at":"2019-07-18"},{"major":"5","status":"unknown","released_at":"2026-12-02"},{"major":"6","status":"current","released_at":"2026-12-06"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-05-07"},{"major":"2","status":"eol","released_at":"2015-10-16","snapshot_path":"knowledge/versions/tech-commitizen/2.md","migration_url":"https://registry.npmjs.org/commitizen"},{"major":"3","status":"eol","released_at":"2018-10-01","snapshot_path":"knowledge/versions/tech-commitizen/3.md","migration_url":"https://registry.npmjs.org/commitizen"},{"major":"4","status":"unknown","released_at":"2019-07-18"},{"major":"5","status":"unknown","released_at":"2026-12-02"},{"major":"6","status":"current","released_at":"2026-12-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Git commit, but play nice with conventions."

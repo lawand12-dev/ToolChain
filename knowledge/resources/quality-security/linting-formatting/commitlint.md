@@ -52,45 +52,73 @@ versions:
     - major: '4'
       status: eol
       released_at: '2017-10-04'
+      snapshot_path: "knowledge/versions/tech-commitlint/4.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '5'
       status: eol
       released_at: '2017-11-18'
+      snapshot_path: "knowledge/versions/tech-commitlint/5.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '6'
       status: eol
       released_at: '2018-01-09'
+      snapshot_path: "knowledge/versions/tech-commitlint/6.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '7'
       status: eol
       released_at: '2018-06-02'
+      snapshot_path: "knowledge/versions/tech-commitlint/7.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '8'
       status: eol
       released_at: '2019-05-24'
+      snapshot_path: "knowledge/versions/tech-commitlint/8.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '9'
       status: eol
       released_at: '2020-05-21'
+      snapshot_path: "knowledge/versions/tech-commitlint/9.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '10'
       status: eol
       released_at: '2020-08-16'
+      snapshot_path: "knowledge/versions/tech-commitlint/10.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '11'
       status: eol
       released_at: '2020-09-05'
+      snapshot_path: "knowledge/versions/tech-commitlint/11.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '12'
       status: eol
       released_at: '2021-01-18'
+      snapshot_path: "knowledge/versions/tech-commitlint/12.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '13'
       status: eol
       released_at: '2021-05-24'
+      snapshot_path: "knowledge/versions/tech-commitlint/13.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '14'
       status: eol
       released_at: '2021-10-26'
+      snapshot_path: "knowledge/versions/tech-commitlint/14.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '15'
       status: eol
       released_at: '2021-11-17'
+      snapshot_path: "knowledge/versions/tech-commitlint/15.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '16'
       status: eol
       released_at: '2021-12-26'
+      snapshot_path: "knowledge/versions/tech-commitlint/16.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '17'
       status: eol
       released_at: '2022-05-16'
+      snapshot_path: "knowledge/versions/tech-commitlint/17.md"
+      migration_url: "https://registry.npmjs.org/%40commitlint%2Fcli"
     - major: '18'
       status: unknown
       released_at: '2023-10-20'

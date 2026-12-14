@@ -54,6 +54,8 @@ versions:
     - major: '2'
       status: eol
       released_at: '2022-05-09'
+      snapshot_path: "knowledge/versions/tech-ctranslate2/2.md"
+      migration_url: "https://pypi.org/pypi/ctranslate2/json"
     - major: '3'
       status: unknown
       released_at: '2022-11-07'

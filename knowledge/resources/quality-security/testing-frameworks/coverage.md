@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.18.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"7.18.0","lts":null,"tracked_majors":[{"major":"2","status":"unknown","released_at":null},{"major":"3","status":"eol","released_at":"2009-06-14"},{"major":"4","status":"eol","released_at":"2015-09-20"},{"major":"5","status":"eol","released_at":"2019-12-14"},{"major":"6","status":"unknown","released_at":"2021-10-03"},{"major":"7","status":"current","released_at":"2022-12-18"}]}
+versions: {"scheme":"semver","latest_stable":"7.18.0","lts":null,"tracked_majors":[{"major":"2","status":"unknown","released_at":null},{"major":"3","status":"eol","released_at":"2009-06-14","snapshot_path":"knowledge/versions/tech-coverage/3.md","migration_url":"https://pypi.org/pypi/coverage/json"},{"major":"4","status":"eol","released_at":"2015-09-20","snapshot_path":"knowledge/versions/tech-coverage/4.md","migration_url":"https://pypi.org/pypi/coverage/json"},{"major":"5","status":"eol","released_at":"2019-12-14","snapshot_path":"knowledge/versions/tech-coverage/5.md","migration_url":"https://pypi.org/pypi/coverage/json"},{"major":"6","status":"unknown","released_at":"2021-10-03"},{"major":"7","status":"current","released_at":"2022-12-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Code coverage measurement for Python showing lines executed and missed by tests."

@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.4.3 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.4.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-11-29"},{"major":"1","status":"eol","released_at":"2014-06-05"},{"major":"2","status":"unknown","released_at":"2014-09-01"},{"major":"3","status":"unknown","released_at":"2017-08-08"},{"major":"4","status":"current","released_at":"2018-09-11"}]}
+versions: {"scheme":"semver","latest_stable":"4.4.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-11-29"},{"major":"1","status":"eol","released_at":"2014-06-05","snapshot_path":"knowledge/versions/tech-debug/1.md","migration_url":"https://registry.npmjs.org/debug"},{"major":"2","status":"unknown","released_at":"2014-09-01"},{"major":"3","status":"unknown","released_at":"2017-08-08"},{"major":"4","status":"current","released_at":"2018-09-11"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Tiny debugging utility with namespace-based, selectively enabled log output."

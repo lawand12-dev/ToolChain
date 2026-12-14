@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 10.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"10.7.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2021-09-01"},{"major":"6","status":"eol","released_at":"2022-05-21"},{"major":"7","status":"eol","released_at":"2023-08-10"},{"major":"8","status":"unknown","released_at":"2023-11-07"},{"major":"9","status":"unknown","released_at":"2025-05-05"},{"major":"10","status":"current","released_at":"2026-04-06"}]}
+versions: {"scheme":"semver","latest_stable":"10.7.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2021-09-01"},{"major":"6","status":"eol","released_at":"2022-05-21","snapshot_path":"knowledge/versions/tech-cspell/6.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"7","status":"eol","released_at":"2023-08-10","snapshot_path":"knowledge/versions/tech-cspell/7.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"8","status":"unknown","released_at":"2023-11-07"},{"major":"9","status":"unknown","released_at":"2025-05-05"},{"major":"10","status":"current","released_at":"2026-04-06"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A Spelling Checker for Code!."

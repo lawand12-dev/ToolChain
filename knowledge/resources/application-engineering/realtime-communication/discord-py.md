@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"2.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-23"},{"major":"1","status":"eol","released_at":"2019-04-08"},{"major":"2","status":"current","released_at":"2022-08-18"}]}
+versions: {"scheme":"semver","latest_stable":"2.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-23"},{"major":"1","status":"eol","released_at":"2019-04-08","snapshot_path":"knowledge/versions/tech-discord-py/1.md","migration_url":"https://pypi.org/pypi/discord.py/json"},{"major":"2","status":"current","released_at":"2022-08-18"}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: A Python wrapper for the Discord API."

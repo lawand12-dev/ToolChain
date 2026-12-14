@@ -56,6 +56,8 @@ versions:
     - major: '4'
       status: eol
       released_at: '2024-08-13'
+      snapshot_path: "knowledge/versions/tech-craft/4.md"
+      migration_url: "https://endoflife.date/api/v1/products/craft-cms/releases/3"
       eol_at: '2026-04-30'
     - major: '5'
       status: current

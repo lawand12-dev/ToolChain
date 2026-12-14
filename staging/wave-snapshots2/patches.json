@@ -1,0 +1,1252 @@
+[
+  {
+    "record_id": "tech:commander",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-commander/7.md"
+  },
+  {
+    "record_id": "tech:commander",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-commander/8.md"
+  },
+  {
+    "record_id": "tech:commander",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-commander/9.md"
+  },
+  {
+    "record_id": "tech:commander",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-commander/10.md"
+  },
+  {
+    "record_id": "tech:commander",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-commander/11.md"
+  },
+  {
+    "record_id": "tech:commitizen",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-commitizen/2.md"
+  },
+  {
+    "record_id": "tech:commitizen",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-commitizen/3.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-commitlint/4.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-commitlint/5.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-commitlint/6.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-commitlint/7.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-commitlint/8.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-commitlint/9.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-commitlint/10.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-commitlint/11.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-commitlint/12.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-commitlint/13.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-commitlint/14.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-commitlint/15.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-commitlint/16.md"
+  },
+  {
+    "record_id": "tech:commitlint",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-commitlint/17.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/3.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/4.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/5.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/6.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/7.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/8.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/11.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/12.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/13.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/14.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/15.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/16.md"
+  },
+  {
+    "record_id": "tech:commitlint-cli",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-commitlint-cli/17.md"
+  },
+  {
+    "record_id": "tech:compare-versions",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-compare-versions/2.md"
+  },
+  {
+    "record_id": "tech:compare-versions",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-compare-versions/3.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-concurrently/1.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-concurrently/2.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-concurrently/3.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-concurrently/4.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-concurrently/5.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-concurrently/6.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-concurrently/7.md"
+  },
+  {
+    "record_id": "tech:concurrently",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-concurrently/8.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-conf/1.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-conf/2.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-conf/3.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-conf/4.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-conf/5.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-conf/6.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-conf/7.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-conf/8.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-conf/9.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-conf/10.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-conf/11.md"
+  },
+  {
+    "record_id": "tech:conf",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-conf/12.md"
+  },
+  {
+    "record_id": "tech:confluent-kafka",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-confluent-kafka/1.md"
+  },
+  {
+    "record_id": "tech:consola",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-consola/1.md"
+  },
+  {
+    "record_id": "tech:consola",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-consola/2.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/1.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/2.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/3.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/4.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/5.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/6.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/7.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/8.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/9.md"
+  },
+  {
+    "record_id": "tech:contentful-management",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-contentful-management/10.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/1.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/2.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/3.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/4.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/5.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/6.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/7.md"
+  },
+  {
+    "record_id": "tech:cosmiconfig",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-cosmiconfig/8.md"
+  },
+  {
+    "record_id": "tech:coverage",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-coverage/3.md"
+  },
+  {
+    "record_id": "tech:coverage",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-coverage/4.md"
+  },
+  {
+    "record_id": "tech:coverage",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-coverage/5.md"
+  },
+  {
+    "record_id": "tech:craft",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-craft/4.md"
+  },
+  {
+    "record_id": "tech:cron",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-cron/1.md"
+  },
+  {
+    "record_id": "tech:cron",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cron/2.md"
+  },
+  {
+    "record_id": "tech:cron-parser",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-cron-parser/1.md"
+  },
+  {
+    "record_id": "tech:cron-parser",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cron-parser/2.md"
+  },
+  {
+    "record_id": "tech:cron-parser",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-cron-parser/3.md"
+  },
+  {
+    "record_id": "tech:cron-parser",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-cron-parser/4.md"
+  },
+  {
+    "record_id": "tech:croniter",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-croniter/1.md"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-cross-spawn/1.md"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cross-spawn/2.md"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-cross-spawn/3.md"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-cross-spawn/4.md"
+  },
+  {
+    "record_id": "tech:cross-spawn",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-cross-spawn/5.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-cryptography/1.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cryptography/2.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-cryptography/3.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "35",
+    "snapshot_path": "knowledge/versions/tech-cryptography/35.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "36",
+    "snapshot_path": "knowledge/versions/tech-cryptography/36.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "37",
+    "snapshot_path": "knowledge/versions/tech-cryptography/37.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "38",
+    "snapshot_path": "knowledge/versions/tech-cryptography/38.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "39",
+    "snapshot_path": "knowledge/versions/tech-cryptography/39.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "40",
+    "snapshot_path": "knowledge/versions/tech-cryptography/40.md"
+  },
+  {
+    "record_id": "tech:cryptography",
+    "major": "41",
+    "snapshot_path": "knowledge/versions/tech-cryptography/41.md"
+  },
+  {
+    "record_id": "tech:cspell",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-cspell/6.md"
+  },
+  {
+    "record_id": "tech:cspell",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-cspell/7.md"
+  },
+  {
+    "record_id": "tech:cssnano",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-cssnano/2.md"
+  },
+  {
+    "record_id": "tech:cssnano",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-cssnano/3.md"
+  },
+  {
+    "record_id": "tech:csv-parse",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-csv-parse/1.md"
+  },
+  {
+    "record_id": "tech:csv-parse",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-csv-parse/2.md"
+  },
+  {
+    "record_id": "tech:csv-parse",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-csv-parse/3.md"
+  },
+  {
+    "record_id": "tech:csv-parse",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-csv-parse/4.md"
+  },
+  {
+    "record_id": "tech:ctranslate2",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-ctranslate2/2.md"
+  },
+  {
+    "record_id": "tech:cucumber",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-cucumber/8.md"
+  },
+  {
+    "record_id": "tech:cucumber",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-cucumber/9.md"
+  },
+  {
+    "record_id": "tech:culori",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-culori/1.md"
+  },
+  {
+    "record_id": "tech:d3",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-d3/2.md"
+  },
+  {
+    "record_id": "tech:d3",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-d3/3.md"
+  },
+  {
+    "record_id": "tech:d3",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-d3/4.md"
+  },
+  {
+    "record_id": "tech:d3",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-d3/5.md"
+  },
+  {
+    "record_id": "tech:d3-dsv",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-d3-dsv/1.md"
+  },
+  {
+    "record_id": "tech:dask",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dask/1.md"
+  },
+  {
+    "record_id": "tech:dask",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dask/2.md"
+  },
+  {
+    "record_id": "tech:dask",
+    "major": "2020",
+    "snapshot_path": "knowledge/versions/tech-dask/2020.md"
+  },
+  {
+    "record_id": "tech:dask",
+    "major": "2021",
+    "snapshot_path": "knowledge/versions/tech-dask/2021.md"
+  },
+  {
+    "record_id": "tech:dask",
+    "major": "2022",
+    "snapshot_path": "knowledge/versions/tech-dask/2022.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-logs",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-logs/2.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-logs",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-logs/3.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-logs",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-logs/4.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-rum",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-rum/2.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-rum",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-rum/3.md"
+  },
+  {
+    "record_id": "tech:datadog-browser-rum",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-datadog-browser-rum/4.md"
+  },
+  {
+    "record_id": "tech:datasets",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-datasets/1.md"
+  },
+  {
+    "record_id": "tech:date-fns",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-date-fns/1.md"
+  },
+  {
+    "record_id": "tech:date-fns",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-date-fns/2.md"
+  },
+  {
+    "record_id": "tech:date-fns-tz",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-date-fns-tz/1.md"
+  },
+  {
+    "record_id": "tech:dd-trace",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dd-trace/1.md"
+  },
+  {
+    "record_id": "tech:debounce",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-debounce/1.md"
+  },
+  {
+    "record_id": "tech:debug",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-debug/1.md"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-decimal-js/2.md"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-decimal-js/3.md"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-decimal-js/4.md"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-decimal-js/5.md"
+  },
+  {
+    "record_id": "tech:decimal-js",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-decimal-js/6.md"
+  },
+  {
+    "record_id": "tech:deck-gl-core",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-deck-gl-core/6.md"
+  },
+  {
+    "record_id": "tech:deck-gl-core",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-deck-gl-core/7.md"
+  },
+  {
+    "record_id": "tech:deck-gl-layers",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-deck-gl-layers/6.md"
+  },
+  {
+    "record_id": "tech:deck-gl-layers",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-deck-gl-layers/7.md"
+  },
+  {
+    "record_id": "tech:decorator",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-decorator/4.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/1.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/2.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/3.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/4.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/5.md"
+  },
+  {
+    "record_id": "tech:deepdiff",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-deepdiff/6.md"
+  },
+  {
+    "record_id": "tech:deepgram-sdk",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-deepgram-sdk/1.md"
+  },
+  {
+    "record_id": "tech:deepgram-sdk",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-deepgram-sdk/2.md"
+  },
+  {
+    "record_id": "tech:deepmerge",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-deepmerge/1.md"
+  },
+  {
+    "record_id": "tech:default-browser",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-default-browser/1.md"
+  },
+  {
+    "record_id": "tech:default-browser",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-default-browser/2.md"
+  },
+  {
+    "record_id": "tech:default-browser",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-default-browser/3.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/5.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/6.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/7.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/8.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/9.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/10.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/11.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/12.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/13.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/14.md"
+  },
+  {
+    "record_id": "tech:dependency-cruiser",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-dependency-cruiser/15.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-detox/2.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-detox/3.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-detox/4.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-detox/5.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-detox/6.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-detox/7.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-detox/8.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-detox/9.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-detox/10.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-detox/11.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-detox/12.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-detox/13.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-detox/14.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-detox/15.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "16",
+    "snapshot_path": "knowledge/versions/tech-detox/16.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "17",
+    "snapshot_path": "knowledge/versions/tech-detox/17.md"
+  },
+  {
+    "record_id": "tech:detox",
+    "major": "18",
+    "snapshot_path": "knowledge/versions/tech-detox/18.md"
+  },
+  {
+    "record_id": "tech:devalue",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-devalue/2.md"
+  },
+  {
+    "record_id": "tech:devalue",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-devalue/3.md"
+  },
+  {
+    "record_id": "tech:devise",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-devise/1.md"
+  },
+  {
+    "record_id": "tech:devise",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-devise/2.md"
+  },
+  {
+    "record_id": "tech:devise",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-devise/3.md"
+  },
+  {
+    "record_id": "tech:dexie",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dexie/1.md"
+  },
+  {
+    "record_id": "tech:dexie",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dexie/2.md"
+  },
+  {
+    "record_id": "tech:discord-py",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-discord-py/1.md"
+  },
+  {
+    "record_id": "tech:dj-database-url",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dj-database-url/1.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-core",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-core/1.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-core",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-core/2.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/1.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/2.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/3.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/4.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/5.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/6.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/7.md"
+  },
+  {
+    "record_id": "tech:dnd-kit-sortable",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-dnd-kit-sortable/8.md"
+  },
+  {
+    "record_id": "tech:dockerode",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dockerode/1.md"
+  },
+  {
+    "record_id": "tech:dockerode",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dockerode/2.md"
+  },
+  {
+    "record_id": "tech:dockerode",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-dockerode/3.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-docx/1.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-docx/2.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-docx/3.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-docx/4.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-docx/5.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-docx/6.md"
+  },
+  {
+    "record_id": "tech:docx",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-docx/7.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/2.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/3.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/4.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/5.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/6.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/7.md"
+  },
+  {
+    "record_id": "tech:dot-prop",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-dot-prop/8.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dotenv/1.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dotenv/2.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-dotenv/3.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-dotenv/4.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-dotenv/5.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-dotenv/6.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-dotenv/7.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-dotenv/8.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-dotenv/9.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-dotenv/10.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "11",
+    "snapshot_path": "knowledge/versions/tech-dotenv/11.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "12",
+    "snapshot_path": "knowledge/versions/tech-dotenv/12.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "13",
+    "snapshot_path": "knowledge/versions/tech-dotenv/13.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "14",
+    "snapshot_path": "knowledge/versions/tech-dotenv/14.md"
+  },
+  {
+    "record_id": "tech:dotenv",
+    "major": "15",
+    "snapshot_path": "knowledge/versions/tech-dotenv/15.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/4.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "5",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/5.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "6",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/6.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "7",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/7.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "8",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/8.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "9",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/9.md"
+  },
+  {
+    "record_id": "tech:dotenv-expand",
+    "major": "10",
+    "snapshot_path": "knowledge/versions/tech-dotenv-expand/10.md"
+  },
+  {
+    "record_id": "tech:dropwizard",
+    "major": "1",
+    "snapshot_path": "knowledge/versions/tech-dropwizard/1.md"
+  },
+  {
+    "record_id": "tech:dropwizard",
+    "major": "2",
+    "snapshot_path": "knowledge/versions/tech-dropwizard/2.md"
+  },
+  {
+    "record_id": "tech:dropwizard",
+    "major": "3",
+    "snapshot_path": "knowledge/versions/tech-dropwizard/3.md"
+  },
+  {
+    "record_id": "tech:dropwizard",
+    "major": "4",
+    "snapshot_path": "knowledge/versions/tech-dropwizard/4.md"
+  }
+]

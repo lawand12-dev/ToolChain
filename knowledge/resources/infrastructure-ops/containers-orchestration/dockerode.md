@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-09-01"},{"major":"1","status":"eol","released_at":"2013-12-29"},{"major":"2","status":"eol","released_at":"2014-06-09"},{"major":"3","status":"eol","released_at":"2019-09-23"},{"major":"4","status":"unknown","released_at":"2023-10-11"},{"major":"5","status":"current","released_at":"2026-04-23"}]}
+versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-09-01"},{"major":"1","status":"eol","released_at":"2013-12-29","snapshot_path":"knowledge/versions/tech-dockerode/1.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"2","status":"eol","released_at":"2014-06-09","snapshot_path":"knowledge/versions/tech-dockerode/2.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"3","status":"eol","released_at":"2019-09-23","snapshot_path":"knowledge/versions/tech-dockerode/3.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"4","status":"unknown","released_at":"2023-10-11"},{"major":"5","status":"current","released_at":"2026-04-23"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Docker Remote API module."

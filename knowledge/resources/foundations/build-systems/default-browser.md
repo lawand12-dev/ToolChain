@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 5.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"5.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-01-27"},{"major":"1","status":"eol","released_at":"2014-08-14"},{"major":"2","status":"eol","released_at":"2016-04-22"},{"major":"3","status":"eol","released_at":"2021-03-07"},{"major":"4","status":"unknown","released_at":"2023-03-26"},{"major":"5","status":"current","released_at":"2023-08-31"}]}
+versions: {"scheme":"semver","latest_stable":"5.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-01-27"},{"major":"1","status":"eol","released_at":"2014-08-14","snapshot_path":"knowledge/versions/tech-default-browser/1.md","migration_url":"https://registry.npmjs.org/default-browser"},{"major":"2","status":"eol","released_at":"2016-04-22","snapshot_path":"knowledge/versions/tech-default-browser/2.md","migration_url":"https://registry.npmjs.org/default-browser"},{"major":"3","status":"eol","released_at":"2021-03-07","snapshot_path":"knowledge/versions/tech-default-browser/3.md","migration_url":"https://registry.npmjs.org/default-browser"},{"major":"4","status":"unknown","released_at":"2023-03-26"},{"major":"5","status":"current","released_at":"2023-08-31"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Get the default browser."

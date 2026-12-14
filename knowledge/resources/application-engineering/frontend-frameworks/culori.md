@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-27"},{"major":"1","status":"eol","released_at":"2021-10-01"},{"major":"2","status":"unknown","released_at":"2021-10-13"},{"major":"3","status":"unknown","released_at":"2023-02-23"},{"major":"4","status":"current","released_at":"2024-01-19"}]}
+versions: {"scheme":"semver","latest_stable":"4.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-27"},{"major":"1","status":"eol","released_at":"2021-10-01","snapshot_path":"knowledge/versions/tech-culori/1.md","migration_url":"https://registry.npmjs.org/culori"},{"major":"2","status":"unknown","released_at":"2021-10-13"},{"major":"3","status":"unknown","released_at":"2023-02-23"},{"major":"4","status":"current","released_at":"2024-01-19"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Culori color library handling many color spaces in TypeScript."

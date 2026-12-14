@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 6.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-03-18"},{"major":"2","status":"eol","released_at":"2015-09-07"},{"major":"3","status":"eol","released_at":"2016-08-08"},{"major":"4","status":"unknown","released_at":"2021-10-31"},{"major":"5","status":"unknown","released_at":"2022-08-26"},{"major":"6","status":"current","released_at":"2023-07-08"}]}
+versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-03-18"},{"major":"2","status":"eol","released_at":"2015-09-07","snapshot_path":"knowledge/versions/tech-compare-versions/2.md","migration_url":"https://registry.npmjs.org/compare-versions"},{"major":"3","status":"eol","released_at":"2016-08-08","snapshot_path":"knowledge/versions/tech-compare-versions/3.md","migration_url":"https://registry.npmjs.org/compare-versions"},{"major":"4","status":"unknown","released_at":"2021-10-31"},{"major":"5","status":"unknown","released_at":"2022-08-26"},{"major":"6","status":"current","released_at":"2023-07-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: Compare semver version strings to find greater, equal or lesser."

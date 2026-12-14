@@ -26,7 +26,7 @@ software_status:
   replaced_by: null
   note: "Listed on the npm registry at version 4.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
 verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-31"},{"major":"1","status":"eol","released_at":"2016-09-27"},{"major":"2","status":"unknown","released_at":"2017-10-09"},{"major":"3","status":"unknown","released_at":"2018-12-04"},{"major":"4","status":"current","released_at":"2019-07-08"}]}
+versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-31"},{"major":"1","status":"eol","released_at":"2016-09-27","snapshot_path":"knowledge/versions/tech-deepmerge/1.md","migration_url":"https://registry.npmjs.org/deepmerge"},{"major":"2","status":"unknown","released_at":"2017-10-09"},{"major":"3","status":"unknown","released_at":"2018-12-04"},{"major":"4","status":"current","released_at":"2019-07-08"}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A library for deep (recursive) merging of Javascript objects."
