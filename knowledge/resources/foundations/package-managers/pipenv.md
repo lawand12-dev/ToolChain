@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Creates venv per project, writes Pipfile + Pipfile.lock, and runs commands inside the environment."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2026.12.6", "lts": null, "tracked_majors": [{major: "2018", status: "unknown", released_at: "2018-06-25"}, {major: "2020", status: "unknown", released_at: "2020-05-28"}, {major: "2021", status: "unknown", released_at: "2021-05-29"}, {major: "2022", status: "unknown", released_at: "2022-01-08"}, {major: "2023", status: "unknown", released_at: "2023-02-04"}, {major: "2024", status: "unknown", released_at: "2024-06-07"}, {major: "2025", status: "unknown", released_at: "2025-04-24"}, {major: "2026", status: "current", released_at: "2025-12-10"}]}
+versions: {"scheme":"semver","latest_stable":"2026.12.6","lts":null,"tracked_majors":[{"major":"2018","status":"eol","released_at":"2018-06-25"},{"major":"2020","status":"eol","released_at":"2020-05-28"},{"major":"2021","status":"eol","released_at":"2021-05-29"},{"major":"2022","status":"eol","released_at":"2022-01-08"},{"major":"2023","status":"unknown","released_at":"2023-02-04"},{"major":"2024","status":"unknown","released_at":"2024-06-07"},{"major":"2025","status":"unknown","released_at":"2025-04-24"},{"major":"2026","status":"current","released_at":"2025-12-10"}]}
 fit:
   use_when:
     - statement: "You deploy a Python application and want Pipfile/Pipfile.lock reproducibility with per-project venvs without hand-managing virtualenv activation."
@@ -53,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1). github releases pypa/pipenv: major 2018 last tag v2018.11.26 published 2018-11-26; major 2020 first…'
+    source_url: https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Pipenv release minor was not recorded; check pypi.org/project/pipenv before pinning a version."
 spec:

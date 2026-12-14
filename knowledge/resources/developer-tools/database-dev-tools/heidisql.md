@@ -41,17 +41,17 @@ versions:
   latest_stable: "12.23"
   tracked_majors:
     - major: '9'
-      status: unknown
-      released_at: "2017-11-02"
+      status: eol
+      released_at: '2017-11-02'
     - major: '10'
-      status: unknown
-      released_at: "2019-01-23"
+      status: eol
+      released_at: '2019-01-23'
     - major: '11'
       status: unknown
-      released_at: "2020-03-17"
+      released_at: '2020-03-17'
     - major: '12'
       status: current
-      released_at: "2022-04-12"
+      released_at: '2022-04-12'
 fit:
   use_when:
     - {statement: "You administer MySQL/MariaDB day-to-day — users, tables, data import/export — and want a fast free GUI.", evidence_ids: ["ev-002"]}
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases?per_page=100&page=1). github releases HeidiSQL/HeidiSQL: major 9 last tag 9.5 published 2017-12-19; major 10 first t…'
+    source_url: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check heidisql.com before citing one."
   - "Native support is Windows-first; verify your Linux route (community build/Wine) before standardising on it."

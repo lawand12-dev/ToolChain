@@ -43,17 +43,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2022-05-30"
+      status: eol
+      released_at: '2022-05-30'
     - major: '2'
-      status: unknown
-      released_at: "2022-06-08"
+      status: eol
+      released_at: '2022-06-08'
     - major: '3'
       status: unknown
-      released_at: "2023-09-05"
+      released_at: '2023-09-05'
     - major: '4'
       status: current
-      released_at: "2025-10-23"
+      released_at: '2025-10-23'
 fit:
   use_when:
     - {statement: "Your team wants Singer ELT pipelines declared in version-controlled YAML and run from a CLI or CI job.", evidence_ids: ["ev-002"]}
@@ -85,6 +85,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/meltano/meltano/releases?per_page=100&page=1). github releases meltano/meltano: major 1 last tag v1.105.0 published 2022-05-30; major 3 first t…'
+    source_url: https://api.github.com/repos/meltano/meltano/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hosted Meltano offerings and pricing were not verified in this record."

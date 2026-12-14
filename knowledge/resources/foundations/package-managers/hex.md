@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "Installed as a Mix archive (`mix local.hex`); hex.pm is the public repository, with private mirrors supported."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.8.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2018-01-16"}, {major: "1", status: "unknown", released_at: "2021-12-13"}, {major: "2", status: "current", released_at: "2022-10-30"}]}
+versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-01-16"},{"major":"1","status":"unknown","released_at":"2021-12-13"},{"major":"2","status":"current","released_at":"2022-10-30"}]}
 fit:
   use_when:
     - statement: "You build Elixir/Erlang projects with Mix and need to fetch deps from hex.pm, publish packages, or run a private Hex repository."
@@ -56,6 +56,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hexpm/hex/releases?per_page=100&page=1). github releases hexpm/hex: major 0 last tag v0.21.3 published 2021-09-18; major 2 first tag v2.0.0 pub…'
+    source_url: https://api.github.com/repos/hexpm/hex/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Hex release minor was not recorded; check hexdocs.pm/hex changelog before pinning a Hex version."
 spec:

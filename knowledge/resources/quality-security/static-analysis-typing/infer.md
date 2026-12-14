@@ -47,11 +47,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-06-11"
+      status: eol
+      released_at: '2015-06-11'
     - major: '1'
       status: current
-      released_at: "2020-10-12"
+      released_at: '2020-10-12'
 fit:
   use_when:
     - statement: "A C++/Java/Kotlin codebase wants interprocedural bug-finding (null derefs, leaks, race-prone patterns) beyond compiler warnings."
@@ -108,6 +108,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/facebook/infer/releases?per_page=100&page=1). github releases facebook/infer: major 0 last tag v0.17.0 published 2019-08-06; major 1 first tag…'
+    source_url: https://api.github.com/repos/facebook/infer/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Infer version was not pinned in this entry; check GitHub releases before pinning."
   - "Checker/language coverage varies across Infer releases and platforms; verify supported languages for your pinned version."

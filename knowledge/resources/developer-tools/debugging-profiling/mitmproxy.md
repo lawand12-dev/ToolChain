@@ -42,44 +42,44 @@ versions:
   latest_stable: "12.3.1"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-08-24"
+      status: eol
+      released_at: '2013-08-24'
     - major: '1'
-      status: unknown
-      released_at: "2016-12-26"
+      status: eol
+      released_at: '2016-12-26'
     - major: '2'
-      status: unknown
-      released_at: "2017-02-21"
+      status: eol
+      released_at: '2017-02-21'
     - major: '3'
-      status: unknown
-      released_at: "2018-02-22"
+      status: eol
+      released_at: '2018-02-22'
     - major: '4'
-      status: unknown
-      released_at: "2018-05-17"
+      status: eol
+      released_at: '2018-05-17'
     - major: '5'
-      status: unknown
-      released_at: "2019-12-16"
+      status: eol
+      released_at: '2019-12-16'
     - major: '6'
-      status: unknown
-      released_at: "2020-12-13"
+      status: eol
+      released_at: '2020-12-13'
     - major: '7'
-      status: unknown
-      released_at: "2021-07-16"
+      status: eol
+      released_at: '2021-07-16'
     - major: '8'
-      status: unknown
-      released_at: "2022-03-19"
+      status: eol
+      released_at: '2022-03-19'
     - major: '9'
-      status: unknown
-      released_at: "2022-10-28"
+      status: eol
+      released_at: '2022-10-28'
     - major: '10'
       status: unknown
-      released_at: "2023-08-04"
+      released_at: '2023-08-04'
     - major: '11'
       status: unknown
-      released_at: "2024-10-02"
+      released_at: '2024-10-02'
     - major: '12'
       status: current
-      released_at: "2025-04-29"
+      released_at: '2025-04-29'
 fit:
   use_when:
     - {statement: "You debug mobile or third-party-app API calls by running them through an inspectable HTTPS proxy.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1). github releases mitmproxy/mitmproxy: major 0 last tag v0.18.2 published 2016-10-26; major 3…'
+    source_url: https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

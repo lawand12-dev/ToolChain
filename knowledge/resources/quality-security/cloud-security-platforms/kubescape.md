@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-08-12"
+      status: eol
+      released_at: '2021-08-12'
     - major: '1'
-      status: unknown
-      released_at: "2021-08-31"
+      status: eol
+      released_at: '2021-08-31'
     - major: '2'
-      status: unknown
-      released_at: "2022-01-19"
+      status: eol
+      released_at: '2022-01-19'
     - major: '3'
       status: unknown
-      released_at: "2023-10-22"
+      released_at: '2023-10-22'
     - major: '4'
       status: current
-      released_at: "2026-02-04"
+      released_at: '2026-02-04'
 fit:
   use_when:
   - statement: A platform team needs to scan Kubernetes clusters, YAML manifests, or Helm charts against frameworks such as NSA-CISA, MITRE ATT&CK, or CIS in CI.
@@ -114,6 +114,12 @@ evidence:
   source_tier: tier2_registry_advisory
   version_scope: "4.0.21"
   observed_at: '2026-12-12'
+- id: ev-005
+  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/kubescape/kubescape/releases?per_page=100&page=1). github releases kubescape/kubescape: major 0 last tag v0.0.38 published 2021-08-19; major 3…'
+  source_url: https://api.github.com/repos/kubescape/kubescape/releases?per_page=100&page=1
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Commercial ARMO platform features and pricing beyond the open-source CLI were not pinned here.
 - In-cluster operator and runtime-security component scope for a given deployment was not pinned here.

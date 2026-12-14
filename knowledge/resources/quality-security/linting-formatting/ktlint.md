@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-07-27"
+      status: eol
+      released_at: '2016-07-27'
     - major: '1'
       status: unknown
-      released_at: "2023-09-05"
+      released_at: '2023-09-05'
     - major: '2'
       status: current
-      released_at: "2026-12-07"
+      released_at: '2026-12-07'
 fit:
   use_when:
     - statement: "A Kotlin codebase wants one tool for linting and formatting enforced identically in editor, CLI, and CI."
@@ -104,6 +104,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pinterest/ktlint/releases?per_page=100&page=1). github releases pinterest/ktlint: major 0 last tag 0.50.0 published 2023-06-29; major 2 first t…'
+    source_url: https://api.github.com/repos/pinterest/ktlint/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable ktlint version was not pinned in this entry; check GitHub releases before pinning."
   - "Standard/experimental rule promotion between ktlint releases can break -D-style strict CI gates on upgrade."

@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-02-01"
+      status: eol
+      released_at: '2021-02-01'
     - major: '1'
       status: unknown
-      released_at: "2023-02-08"
+      released_at: '2023-02-08'
     - major: '2'
       status: current
-      released_at: "2024-09-12"
+      released_at: '2024-09-12'
 fit:
   use_when:
     - {statement: "You want a lightweight Swift HTTP server on SwiftNIO with routing and middleware and few dependencies.", evidence_ids: ["ev-002"]}
@@ -73,6 +73,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hummingbird-project/hummingbird/releases?per_page=100&page=1). github releases hummingbird-project/hummingbird: major 0 last tag 0.16.3 publish…'
+    source_url: https://api.github.com/repos/hummingbird-project/hummingbird/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Hummingbird releases."
   - "Supported Swift versions per Hummingbird release were not pinned in this revision."

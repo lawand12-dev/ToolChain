@@ -47,7 +47,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2019-06-03'
     - major: '1'
       status: eol
@@ -112,6 +112,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grafana-loki/releases/1.6). endoflife.date product ''grafana-loki'' (https://endoflife.date/api/v1/products/grafana-loki), latest cycle…'
     source_url: https://endoflife.date/api/v1/products/grafana-loki/releases/1.6
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/grafana/loki/releases?per_page=100&page=1). github releases grafana/loki: major 0 last tag v0.4.0 published 2019-10-24; major 2 first tag v2.0.…'
+    source_url: https://api.github.com/repos/grafana/loki/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

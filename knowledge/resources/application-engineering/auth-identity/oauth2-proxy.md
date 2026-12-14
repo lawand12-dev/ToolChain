@@ -37,20 +37,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2019-01-14"
+      status: eol
+      released_at: '2019-01-14'
     - major: '4'
-      status: unknown
-      released_at: "2019-08-16"
+      status: eol
+      released_at: '2019-08-16'
     - major: '5'
       status: unknown
-      released_at: "2020-01-29"
+      released_at: '2020-01-29'
     - major: '6'
       status: unknown
-      released_at: "2020-06-27"
+      released_at: '2020-06-27'
     - major: '7'
       status: current
-      released_at: "2021-02-01"
+      released_at: '2021-02-01'
 fit:
   use_when:
     - {statement: "Your app has no auth and needs OIDC login enforced by a fronting reverse proxy.", evidence_ids: ["ev-002"]}
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases?per_page=100&page=1). github releases oauth2-proxy/oauth2-proxy: major 3 last tag v3.2.0 published 2019-04-1…'
+    source_url: https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable OAuth2 Proxy version was not verified in this revision; check official OAuth2 Proxy releases."
   - "Exact latest stable oauth2-proxy version was not verified in this revision; check the GitHub releases."

@@ -37,32 +37,32 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-09-04"
+      status: eol
+      released_at: '2013-09-04'
     - major: '1'
-      status: unknown
-      released_at: "2013-09-05"
+      status: eol
+      released_at: '2013-09-05'
     - major: '3'
-      status: unknown
-      released_at: "2014-12-22"
+      status: eol
+      released_at: '2014-12-22'
     - major: '4'
-      status: unknown
-      released_at: "2015-09-21"
+      status: eol
+      released_at: '2015-09-21'
     - major: '5'
-      status: unknown
-      released_at: "2020-07-04"
+      status: eol
+      released_at: '2020-07-04'
     - major: '6'
       status: unknown
-      released_at: "2025-01-27"
+      released_at: '2025-01-27'
     - major: '7'
       status: unknown
-      released_at: "2025-10-11"
+      released_at: '2025-10-11'
     - major: '8'
       status: unknown
-      released_at: "2026-02-19"
+      released_at: '2026-02-19'
     - major: '9'
       status: current
-      released_at: "2026-08-26"
+      released_at: '2026-08-26'
 fit:
   use_when:
     - statement: "Python projects whose import order churns in review and who want deterministic sections enforced in CI."
@@ -92,6 +92,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1). github releases PyCQA/isort: major 0 last tag 0.0.9 published 2013-09-04; major 3 first tag 3.9.2 pu…'
+    source_url: https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable isort version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Profile and section behaviour changes between majors; verify the pinned profile against your formatter settings."

@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-07-10"
+      status: eol
+      released_at: '2021-07-10'
     - major: '1'
       status: unknown
-      released_at: "2021-11-01"
+      released_at: '2021-11-01'
     - major: '2'
       status: current
-      released_at: "2024-11-11"
+      released_at: '2024-11-11'
 fit:
   use_when:
     - statement: "PHP applications/libraries that want a strictness-ratcheting bug/type gate in CI, starting at a low level with a baseline and tightening over time."
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/phpstan/phpstan/releases?per_page=100&page=1). github releases phpstan/phpstan: major 0 last tag 0.12.100 published 2022-11-01; major 2 first t…'
+    source_url: https://api.github.com/repos/phpstan/phpstan/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable PHPStan version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Rule/level behaviour and extension APIs change between majors; verify config keys for the pinned version."

@@ -28,7 +28,7 @@ software_status:
   replaced_by: null
   note: "Manages pyproject.toml dependencies plus poetry.lock and per-project venvs."
 verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "2.5.3", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2018-03-01"}, {major: "1", status: "unknown", released_at: "2019-12-12"}, {major: "2", status: "current", released_at: "2025-01-05"}]}
+versions: {"scheme":"semver","latest_stable":"2.5.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-01"},{"major":"1","status":"unknown","released_at":"2019-12-12"},{"major":"2","status":"current","released_at":"2025-01-05"}]}
 fit:
   use_when:
     - statement: "You want one tool for Python dependency resolution with a committed lockfile, isolated venvs, and package publishing to PyPI."
@@ -53,6 +53,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/python-poetry/poetry/releases?per_page=100&page=1). github releases python-poetry/poetry: major 0 last tag 0.12.17 published 2019-07-03; major…'
+    source_url: https://api.github.com/repos/python-poetry/poetry/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable Poetry minor release was not recorded; check python-poetry.org changelog before pinning."
 spec:

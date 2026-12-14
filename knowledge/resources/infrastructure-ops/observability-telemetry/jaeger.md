@@ -47,7 +47,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2017-07-01'
     - major: '1'
       status: eol
@@ -108,6 +108,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/jaeger/releases/1). endoflife.date product ''jaeger'' (https://endoflife.date/api/v1/products/jaeger), latest cycle ''2'', observed 2026-…'
     source_url: https://endoflife.date/api/v1/products/jaeger/releases/1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/jaegertracing/jaeger/releases?per_page=100&page=1). github releases jaegertracing/jaeger: major 0 last tag v0.9.0 published 2017-10-26; major 2…'
+    source_url: https://api.github.com/repos/jaegertracing/jaeger/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

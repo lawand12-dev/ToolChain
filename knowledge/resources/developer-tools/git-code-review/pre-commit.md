@@ -41,17 +41,17 @@ versions:
   latest_stable: "4.7.0"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-09-07"
+      status: eol
+      released_at: '2017-09-07'
     - major: '2'
-      status: unknown
-      released_at: "2020-01-29"
+      status: eol
+      released_at: '2020-01-29'
     - major: '3'
       status: unknown
-      released_at: "2023-01-24"
+      released_at: '2023-01-24'
     - major: '4'
       status: current
-      released_at: "2024-10-05"
+      released_at: '2024-10-05'
 fit:
   use_when:
     - {statement: "You want the same lint/format/check suite to run locally on every commit and again in CI, declared in one YAML file.", evidence_ids: ["ev-002"]}
@@ -77,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pre-commit/pre-commit/releases?per_page=100&page=1). github releases pre-commit/pre-commit: major 1 last tag v1.21.0 published 2020-01-02; majo…'
+    source_url: https://api.github.com/repos/pre-commit/pre-commit/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check pre-commit.com or GitHub releases before citing one."
   - "First run downloads hook environments per repository revision; air-gapped setups need a prepared cache/mirror."

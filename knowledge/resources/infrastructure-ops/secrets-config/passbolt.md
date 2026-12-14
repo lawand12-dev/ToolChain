@@ -57,20 +57,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2016-07-01"
+      status: eol
+      released_at: '2016-07-01'
     - major: '2'
-      status: unknown
-      released_at: "2018-04-11"
+      status: eol
+      released_at: '2018-04-11'
     - major: '3'
-      status: unknown
-      released_at: "2021-02-24"
+      status: eol
+      released_at: '2021-02-24'
     - major: '4'
       status: unknown
-      released_at: "2023-05-23"
+      released_at: '2023-05-23'
     - major: '5'
       status: current
-      released_at: "2025-04-10"
+      released_at: '2025-04-10'
 fit:
   use_when:
     - statement: "A team needs shared passwords/secrets with per-user OpenPGP encryption, group-based sharing, and self-hosting or managed-cloud in a browser vault."
@@ -133,6 +133,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1). github releases passbolt/passbolt_api: major 1 last tag v1.6.10 published 2018-03-29; majo…'
+    source_url: https://api.github.com/repos/passbolt/passbolt_api/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current edition feature split, cloud pricing/regions, and per-edition license terms are not pinned here; check official Passbolt pricing/docs/licence before adopting beyond Community self-hosting."
 spec:

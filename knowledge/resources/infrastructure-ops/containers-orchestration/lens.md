@@ -65,17 +65,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2020-03-29"
+      status: eol
+      released_at: '2020-03-29'
     - major: '4'
-      status: unknown
-      released_at: "2020-12-07"
+      status: eol
+      released_at: '2020-12-07'
     - major: '5'
       status: unknown
-      released_at: "2021-06-29"
+      released_at: '2021-06-29'
     - major: '6'
       status: current
-      released_at: "2022-07-28"
+      released_at: '2022-07-28'
 fit:
   use_when:
     - statement: "You operate several Kubernetes clusters daily and want a graphical IDE to inspect/edit resources, view logs/metrics, and troubleshoot workloads faster than raw kubectl."
@@ -138,6 +138,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/lensapp/lens/releases?per_page=100&page=1). github releases lensapp/lens: major 3 last tag v3.6.10 published 2021-01-20; major 6 first tag v6.0…'
+    source_url: https://api.github.com/repos/lensapp/lens/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact current Lens pricing tiers, licence terms for commercial use, and extension/updates policy are not pinned here; check official Lens docs/pricing before standardising a team on it."
 spec:

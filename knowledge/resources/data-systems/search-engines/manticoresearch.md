@@ -44,35 +44,35 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2017-10-17"
+      status: eol
+      released_at: '2017-10-17'
     - major: '3'
-      status: unknown
-      released_at: "2019-05-09"
+      status: eol
+      released_at: '2019-05-09'
     - major: '4'
-      status: unknown
-      released_at: "2021-09-21"
+      status: eol
+      released_at: '2021-09-21'
     - major: '5'
-      status: unknown
-      released_at: "2022-05-18"
+      status: eol
+      released_at: '2022-05-18'
     - major: '6'
       status: unknown
-      released_at: "2023-02-08"
+      released_at: '2023-02-08'
     - major: '7'
       status: unknown
-      released_at: "2025-01-30"
+      released_at: '2025-01-30'
     - major: '9'
       status: unknown
-      released_at: "2025-03-28"
+      released_at: '2025-03-28'
     - major: '10'
       status: unknown
-      released_at: "2025-06-10"
+      released_at: '2025-06-10'
     - major: '13'
       status: unknown
-      released_at: "2025-07-08"
+      released_at: '2025-07-08'
     - major: '27'
       status: current
-      released_at: "2026-06-19"
+      released_at: '2026-06-19'
 fit:
   use_when:
     - {statement: "You need full-text search with a SQL interface and real-time indexing.", evidence_ids: ["ev-002"]}
@@ -103,6 +103,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1). github releases manticoresoftware/manticoresearch: major 2 last tag 2.8.2 publ…'
+    source_url: https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact GPL obligations for a specific distribution model were not verified in this record."

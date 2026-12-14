@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: Unified `platformio.ini` projects across ARM, ESP, AVR, and more, plus VS Code IDE.
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: semver, latest_stable: "6.2.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-06-15"}, {major: "1", status: "unknown", released_at: "2015-02-27"}, {major: "2", status: "unknown", released_at: "2015-05-22"}, {major: "3", status: "unknown", released_at: "2016-09-08"}, {major: "4", status: "unknown", released_at: "2019-07-10"}, {major: "5", status: "unknown", released_at: "2020-09-03"}, {major: "6", status: "current", released_at: "2022-05-16"}]}
+versions: {"scheme":"semver","latest_stable":"6.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-06-15"},{"major":"1","status":"eol","released_at":"2015-02-27"},{"major":"2","status":"eol","released_at":"2015-05-22"},{"major":"3","status":"eol","released_at":"2016-09-08"},{"major":"4","status":"eol","released_at":"2019-07-10"},{"major":"5","status":"unknown","released_at":"2020-09-03"},{"major":"6","status":"current","released_at":"2022-05-16"}]}
 fit:
   use_when:
     - statement: You juggle several microcontroller platforms/frameworks and want one ini-driven build, upload, and debug flow.
@@ -51,6 +51,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1). github releases platformio/platformio-core: major 0 last tag v0.10.2 published 2015-0…'
+    source_url: https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - The exact latest stable PlatformIO Core minor was not recorded; check PlatformIO releases before pinning.
 spec:

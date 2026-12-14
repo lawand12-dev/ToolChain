@@ -41,14 +41,14 @@ versions:
   latest_stable: "3.3.0"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2018-11-02"
+      status: eol
+      released_at: '2018-11-02'
     - major: '2'
       status: unknown
-      released_at: "2019-11-05"
+      released_at: '2019-11-05'
     - major: '3'
       status: current
-      released_at: "2026-10-06"
+      released_at: '2026-10-06'
 fit:
   use_when:
     - {statement: "You open a clone and want an instant at-a-glance summary: dominant language, contributors, licence, pending changes, size.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/o2sh/onefetch/releases?per_page=100&page=1). github releases o2sh/onefetch: major 1 last tag v1.7.0 published 2019-10-28; major 3 first tag 3.0…'
+    source_url: https://api.github.com/repos/o2sh/onefetch/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Language detection covers 100+ languages; confirm classification for unusual or generated-code-heavy trees."

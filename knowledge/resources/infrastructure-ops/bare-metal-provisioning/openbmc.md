@@ -45,14 +45,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-12-04"
+      status: eol
+      released_at: '2015-12-04'
     - major: '1'
-      status: unknown
-      released_at: "2016-06-20"
+      status: eol
+      released_at: '2016-06-20'
     - major: '2'
       status: current
-      released_at: "2021-02-19"
+      released_at: '2021-02-19'
 fit:
   use_when:
     - statement: "You need an open, vendor-neutral BMC firmware stack for remote power/boot/media control and hardware management across heterogeneous servers."
@@ -122,6 +122,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/openbmc/openbmc/releases?per_page=100&page=1). github releases openbmc/openbmc: major 0 last tag v0.8.1 published 2016-05-25; major 2 first tag…'
+    source_url: https://api.github.com/repos/openbmc/openbmc/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable OpenBMC release is not pinned here; check official OpenBMC release notes/wiki and pin the BMC image per platform/vendor build."
   - "Exact licence terms are not pinned in this record; verify licences in the openbmc/openbmc repository before redistribution or compliance sign-off."

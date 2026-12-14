@@ -44,14 +44,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2013-07-02"
+      status: eol
+      released_at: '2013-07-02'
     - major: '2'
       status: unknown
-      released_at: "2015-01-20"
+      released_at: '2015-01-20'
     - major: '3'
       status: current
-      released_at: "2018-04-13"
+      released_at: '2018-04-13'
 fit:
   use_when:
     - {statement: "One database must hold linked records as both documents and traversable graph edges.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/orientechnologies/orientdb/releases?per_page=100&page=1). github releases orientechnologies/orientdb: major 1 last tag 1.7.7 published 2014-07-…'
+    source_url: https://api.github.com/repos/orientechnologies/orientdb/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "OrientDB maintenance cadence, enterprise edition terms, and long-term roadmap were not verified in this record."

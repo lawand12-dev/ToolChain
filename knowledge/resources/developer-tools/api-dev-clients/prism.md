@@ -42,20 +42,20 @@ versions:
   latest_stable: "5.16.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-03-18"
+      status: eol
+      released_at: '2016-03-18'
     - major: '2'
-      status: unknown
-      released_at: "2018-03-22"
+      status: eol
+      released_at: '2018-03-22'
     - major: '3'
-      status: unknown
-      released_at: "2019-07-16"
+      status: eol
+      released_at: '2019-07-16'
     - major: '4'
       status: unknown
-      released_at: "2020-08-25"
+      released_at: '2020-08-25'
     - major: '5'
       status: current
-      released_at: "2023-05-17"
+      released_at: '2023-05-17'
 fit:
   use_when:
     - {statement: "You have an OpenAPI document and need a mock server that stays in sync with the contract automatically.", evidence_ids: ["ev-002"]}
@@ -83,6 +83,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1). github releases stoplightio/prism: major 0 last tag v0.6.21 published 2017-04-20; major 3 firs…'
+    source_url: https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

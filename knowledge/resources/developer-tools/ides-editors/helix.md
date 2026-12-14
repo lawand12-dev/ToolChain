@@ -42,20 +42,20 @@ versions:
   latest_stable: "25.07.1"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2021-05-12"
+      status: eol
+      released_at: '2021-05-12'
     - major: '22'
-      status: unknown
-      released_at: "2022-03-29"
+      status: eol
+      released_at: '2022-03-29'
     - major: '23'
-      status: unknown
-      released_at: "2023-03-31"
+      status: eol
+      released_at: '2023-03-31'
     - major: '24'
       status: unknown
-      released_at: "2024-03-30"
+      released_at: '2024-03-30'
     - major: '25'
       status: current
-      released_at: "2025-01-03"
+      released_at: '2025-01-03'
 fit:
   use_when:
     - {statement: "You edit code in a terminal over SSH and want built-in LSP, tree-sitter highlighting, and multi-selection editing without plugins.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1). github releases helix-editor/helix: major 0 last tag v0.6.0 published 2022-01-04; major 23 fi…'
+    source_url: https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

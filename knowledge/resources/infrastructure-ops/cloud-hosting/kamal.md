@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2023-02-11"
+      status: eol
+      released_at: '2023-02-11'
     - major: '1'
       status: unknown
-      released_at: "2023-09-19"
+      released_at: '2023-09-19'
     - major: '2'
       status: current
-      released_at: "2024-09-26"
+      released_at: '2024-09-26'
 fit:
   use_when:
     - statement: "You run containerised web apps on your own VMs and want zero-downtime, rolling deploys over SSH without Kubernetes or a PaaS bill."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/basecamp/kamal/releases?per_page=100&page=1). github releases basecamp/kamal: major 0 last tag v0.16.1 published 2023-08-24; major 2 first tag…'
+    source_url: https://api.github.com/repos/basecamp/kamal/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable Kamal release number is not pinned in this entry; check basecamp/kamal releases before pinning a version."
 spec:

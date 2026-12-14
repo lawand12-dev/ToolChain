@@ -41,14 +41,14 @@ versions:
   latest_stable: "3.7.24"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-05-24"
+      status: eol
+      released_at: '2020-05-24'
     - major: '2'
       status: unknown
-      released_at: "2021-05-15"
+      released_at: '2021-05-15'
     - major: '3'
       status: current
-      released_at: "2024-03-21"
+      released_at: '2024-03-21'
 fit:
   use_when:
     - {statement: "You want Markdown notes across desktop and phone with local storage and optional self-hosted or cloud sync.", evidence_ids: ["ev-002"]}
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/laurent22/joplin/releases?per_page=100&page=1). github releases laurent22/joplin: major 1 last tag v1.8.5 published 2021-05-10; major 3 first t…'
+    source_url: https://api.github.com/repos/laurent22/joplin/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check joplinapp.org before citing one."
   - "Some sub-directories carry their own licence files instead of the AGPL default; check component licences before redistributing builds."

@@ -49,32 +49,32 @@ versions:
   latest_stable: "9.11.0"
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2018-08-07"
+      status: eol
+      released_at: '2018-08-07'
     - major: '1'
-      status: unknown
-      released_at: "2018-08-24"
+      status: eol
+      released_at: '2018-08-24'
     - major: '3'
-      status: unknown
-      released_at: "2023-04-28"
+      status: eol
+      released_at: '2023-04-28'
     - major: '4'
-      status: unknown
-      released_at: "2023-07-24"
+      status: eol
+      released_at: '2023-07-24'
     - major: '5'
       status: unknown
-      released_at: "2023-10-02"
+      released_at: '2023-10-02'
     - major: '6'
       status: unknown
-      released_at: "2023-11-29"
+      released_at: '2023-11-29'
     - major: '7'
       status: unknown
-      released_at: "2024-03-04"
+      released_at: '2024-03-04'
     - major: '8'
       status: unknown
-      released_at: "2024-04-02"
+      released_at: '2024-04-02'
     - major: '9'
       status: current
-      released_at: "2024-10-25"
+      released_at: '2024-10-25'
 fit:
   use_when:
     - {statement: "You need a shareable mock API server for a frontend team before the backend exists, without writing handler code.", evidence_ids: ["ev-002"]}
@@ -107,6 +107,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1). github releases mockoon/mockoon: major 0 last tag v0.4.0 published 2018-08-07; major 3 first tag…'
+    source_url: https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features."

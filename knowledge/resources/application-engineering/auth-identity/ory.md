@@ -56,20 +56,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2016-08-09"
+      status: eol
+      released_at: '2016-08-09'
     - major: '1'
-      status: unknown
-      released_at: "2019-06-27"
+      status: eol
+      released_at: '2019-06-27'
     - major: '2'
       status: unknown
-      released_at: "2022-10-27"
+      released_at: '2022-10-27'
     - major: '25'
       status: unknown
-      released_at: "2025-11-07"
+      released_at: '2025-11-07'
     - major: '26'
       status: current
-      released_at: "2026-03-20"
+      released_at: '2026-03-20'
 fit:
   use_when:
     - {statement: "You build OAuth2/OIDC login and consent flows with Hydra, identity/user flows with Kratos, and permissions with Keto.", evidence_ids: ["ev-002"]}
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ory/hydra/releases?per_page=100&page=1). github releases ory/hydra: major 0 last tag v0.11.14 published 2018-07-09; major 2 first tag v2.0.1 pu…'
+    source_url: https://api.github.com/repos/ory/hydra/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

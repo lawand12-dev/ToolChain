@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2017-06-15"
+      status: eol
+      released_at: '2017-06-15'
     - major: '2'
-      status: unknown
-      released_at: "2018-11-27"
+      status: eol
+      released_at: '2018-11-27'
     - major: '3'
       status: unknown
-      released_at: "2022-12-21"
+      released_at: '2022-12-21'
     - major: '4'
       status: unknown
-      released_at: "2024-04-04"
+      released_at: '2024-04-04'
     - major: '5'
       status: current
-      released_at: "2024-12-03"
+      released_at: '2024-12-03'
 fit:
   use_when:
     - statement: "A cloud team needs repeatable CIS/compliance audits of AWS/Azure/GCP accounts with read-only credentials in CI or locally."
@@ -117,6 +117,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/prowler-cloud/prowler/releases?per_page=100&page=1). github releases prowler-cloud/prowler: major 1 last tag 1.6 published 2018-02-21; major 3…'
+    source_url: https://api.github.com/repos/prowler-cloud/prowler/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Prowler version was not pinned in this entry; check GitHub releases before pinning."
   - "Hosted Prowler app/Hub features are separate from the open-source CLI; verify boundaries for your pinned version."

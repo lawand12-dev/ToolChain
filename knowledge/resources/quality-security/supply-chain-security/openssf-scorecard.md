@@ -47,20 +47,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2020-12-08"
+      status: eol
+      released_at: '2020-12-08'
     - major: '2'
-      status: unknown
-      released_at: "2021-06-29"
+      status: eol
+      released_at: '2021-06-29'
     - major: '3'
-      status: unknown
-      released_at: "2021-10-08"
+      status: eol
+      released_at: '2021-10-08'
     - major: '4'
       status: unknown
-      released_at: "2022-01-13"
+      released_at: '2022-01-13'
     - major: '5'
       status: current
-      released_at: "2024-07-19"
+      released_at: '2024-07-19'
 fit:
   use_when:
     - statement: "A maintainer or consumer wants comparable best-practice scores for a public GitHub repository in CI or due-diligence reports."
@@ -153,6 +153,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-010
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1). github releases ossf/scorecard: major 1 last tag v1.2.0 published 2021-03-17; major 5 first tag v…'
+    source_url: https://api.github.com/repos/ossf/scorecard/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Scorecard version was not pinned in this entry; check GitHub releases before pinning."
   - "Check set and scoring weights evolve between releases; historical scores are not strictly comparable across versions."

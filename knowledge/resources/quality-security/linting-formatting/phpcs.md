@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2013-07-02"
+      status: eol
+      released_at: '2013-07-02'
     - major: '2'
       status: unknown
-      released_at: "2014-12-05"
+      released_at: '2014-12-05'
     - major: '3'
       status: current
-      released_at: "2017-05-04"
+      released_at: '2017-05-04'
 fit:
   use_when:
     - statement: "CI style gates for PHP where PSR-12 (or a documented project standard) must be enforced mechanically."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/squizlabs/PHP_CodeSniffer/releases?per_page=100&page=1). github releases squizlabs/PHP_CodeSniffer: major 1 last tag 1.5.6 published 2014-12-04…'
+    source_url: https://api.github.com/repos/squizlabs/PHP_CodeSniffer/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable PHP_CodeSniffer version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Community ruleset packages (e.g. WordPress/Laravel standards) version independently; pin the ruleset package too."

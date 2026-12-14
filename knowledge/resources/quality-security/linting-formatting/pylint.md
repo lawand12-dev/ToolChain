@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2021-04-26"
+      status: eol
+      released_at: '2021-04-26'
     - major: '3'
       status: unknown
-      released_at: "2023-10-02"
+      released_at: '2023-10-02'
     - major: '4'
       status: current
-      released_at: "2025-10-12"
+      released_at: '2025-10-12'
 fit:
   use_when:
     - statement: "A Python codebase wants deep static checks (undefined names, design smells, docstring conventions) enforced in CI."
@@ -111,6 +111,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pylint-dev/pylint/releases?per_page=100&page=1). github releases pylint-dev/pylint: major 2 last tag v2.17.7 published 2023-09-30; major 4 firs…'
+    source_url: https://api.github.com/repos/pylint-dev/pylint/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Pylint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "New or reclassified checks between releases can break --fail-under gates; pin versions and review new warnings on upgrade."

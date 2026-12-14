@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2015-08-14"
+      status: eol
+      released_at: '2015-08-14'
     - major: '1'
       status: unknown
-      released_at: "2017-05-23"
+      released_at: '2017-05-23'
     - major: '2'
       status: current
-      released_at: "2019-12-07"
+      released_at: '2019-12-07'
 fit:
   use_when:
   - statement: A security team needs feedback-driven fuzzing of existing binaries or APIs with software/hardware coverage and persistent mode.
@@ -109,6 +109,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: ev-004
+  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/google/honggfuzz/releases?per_page=100&page=1). github releases google/honggfuzz: major 0 last tag 0.9 published 2017-02-14; major 2 first tag…'
+  source_url: https://api.github.com/repos/google/honggfuzz/releases?per_page=100&page=1
+  source_tier: tier2_registry_advisory
+  version_scope: null
+  observed_at: '2026-12-14'
 unknowns:
 - Exact latest stable Honggfuzz version was not pinned; the latest GitHub release tag seen was oss-fuzz, not a version number, so latest_stable is null.
 - Windows support is via Cygwin per the README; native Windows build steps were not pinned here.

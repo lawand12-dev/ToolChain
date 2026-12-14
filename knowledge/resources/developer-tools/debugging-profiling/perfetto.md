@@ -41,131 +41,131 @@ versions:
   latest_stable: "59.1"
   tracked_majors:
     - major: '18'
-      status: unknown
-      released_at: "2021-08-03"
+      status: eol
+      released_at: '2021-08-03'
     - major: '19'
-      status: unknown
-      released_at: "2021-09-23"
+      status: eol
+      released_at: '2021-09-23'
     - major: '20'
-      status: unknown
-      released_at: "2021-10-05"
+      status: eol
+      released_at: '2021-10-05'
     - major: '21'
-      status: unknown
-      released_at: "2021-11-02"
+      status: eol
+      released_at: '2021-11-02'
     - major: '22'
-      status: unknown
-      released_at: "2021-12-07"
+      status: eol
+      released_at: '2021-12-07'
     - major: '23'
-      status: unknown
-      released_at: "2022-01-12"
+      status: eol
+      released_at: '2022-01-12'
     - major: '24'
-      status: unknown
-      released_at: "2022-02-09"
+      status: eol
+      released_at: '2022-02-09'
     - major: '25'
-      status: unknown
-      released_at: "2022-04-04"
+      status: eol
+      released_at: '2022-04-04'
     - major: '26'
-      status: unknown
-      released_at: "2022-06-13"
+      status: eol
+      released_at: '2022-06-13'
     - major: '27'
-      status: unknown
-      released_at: "2022-07-04"
+      status: eol
+      released_at: '2022-07-04'
     - major: '28'
-      status: unknown
-      released_at: "2022-08-02"
+      status: eol
+      released_at: '2022-08-02'
     - major: '29'
-      status: unknown
-      released_at: "2022-09-07"
+      status: eol
+      released_at: '2022-09-07'
     - major: '30'
-      status: unknown
-      released_at: "2022-10-06"
+      status: eol
+      released_at: '2022-10-06'
     - major: '31'
-      status: unknown
-      released_at: "2022-11-09"
+      status: eol
+      released_at: '2022-11-09'
     - major: '32'
-      status: unknown
-      released_at: "2023-02-01"
+      status: eol
+      released_at: '2023-02-01'
     - major: '33'
-      status: unknown
-      released_at: "2023-03-03"
+      status: eol
+      released_at: '2023-03-03'
     - major: '34'
-      status: unknown
-      released_at: "2023-05-02"
+      status: eol
+      released_at: '2023-05-02'
     - major: '35'
-      status: unknown
-      released_at: "2023-06-08"
+      status: eol
+      released_at: '2023-06-08'
     - major: '36'
-      status: unknown
-      released_at: "2023-07-06"
+      status: eol
+      released_at: '2023-07-06'
     - major: '37'
-      status: unknown
-      released_at: "2023-08-10"
+      status: eol
+      released_at: '2023-08-10'
     - major: '38'
-      status: unknown
-      released_at: "2023-10-09"
+      status: eol
+      released_at: '2023-10-09'
     - major: '39'
-      status: unknown
-      released_at: "2023-11-15"
+      status: eol
+      released_at: '2023-11-15'
     - major: '40'
-      status: unknown
-      released_at: "2023-12-05"
+      status: eol
+      released_at: '2023-12-05'
     - major: '41'
       status: unknown
-      released_at: "2024-01-11"
+      released_at: '2024-01-11'
     - major: '42'
       status: unknown
-      released_at: "2024-03-05"
+      released_at: '2024-03-05'
     - major: '43'
       status: unknown
-      released_at: "2024-03-05"
+      released_at: '2024-03-05'
     - major: '44'
       status: unknown
-      released_at: "2024-04-10"
+      released_at: '2024-04-10'
     - major: '45'
       status: unknown
-      released_at: "2024-05-09"
+      released_at: '2024-05-09'
     - major: '46'
       status: unknown
-      released_at: "2024-08-05"
+      released_at: '2024-08-05'
     - major: '47'
       status: unknown
-      released_at: "2024-08-07"
+      released_at: '2024-08-07'
     - major: '48'
       status: unknown
-      released_at: "2024-10-11"
+      released_at: '2024-10-11'
     - major: '49'
       status: unknown
-      released_at: "2025-01-07"
+      released_at: '2025-01-07'
     - major: '50'
       status: unknown
-      released_at: "2025-04-22"
+      released_at: '2025-04-22'
     - major: '51'
       status: unknown
-      released_at: "2025-06-30"
+      released_at: '2025-06-30'
     - major: '52'
       status: unknown
-      released_at: "2025-09-16"
+      released_at: '2025-09-16'
     - major: '53'
       status: unknown
-      released_at: "2025-11-13"
+      released_at: '2025-11-13'
     - major: '54'
       status: unknown
-      released_at: "2026-03-02"
+      released_at: '2026-03-02'
     - major: '55'
       status: unknown
-      released_at: "2026-05-13"
+      released_at: '2026-05-13'
     - major: '56'
       status: unknown
-      released_at: "2026-06-03"
+      released_at: '2026-06-03'
     - major: '57'
       status: unknown
-      released_at: "2026-07-02"
+      released_at: '2026-07-02'
     - major: '58'
       status: unknown
-      released_at: "2026-08-24"
+      released_at: '2026-08-24'
     - major: '59'
       status: current
-      released_at: "2026-10-27"
+      released_at: '2026-10-27'
 fit:
   use_when:
     - {statement: "You need a unified timeline of CPU, memory, scheduling, and app events for a system or Android performance investigation.", evidence_ids: ["ev-002"]}
@@ -191,6 +191,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1). github releases google/perfetto: major 18 last tag v18.0 published 2021-08-03; major 29 first ta…'
+    source_url: https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check perfetto.dev before citing one."
   - "Trace categories and SQL tables differ by platform and build; confirm available data sources for your target operating system."

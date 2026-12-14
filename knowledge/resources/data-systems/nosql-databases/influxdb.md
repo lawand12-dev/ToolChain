@@ -54,7 +54,7 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2014-01-31'
     - major: '1'
       status: supported
@@ -106,6 +106,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/influxdata/influxdb/releases?per_page=100&page=1). github releases influxdata/influxdb: major 0 last tag v0.4.1 published 2014-01-31; major 1 f…'
+    source_url: https://api.github.com/repos/influxdata/influxdb/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact licensing for the edition and version being deployed was not verified in this record."

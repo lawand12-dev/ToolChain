@@ -47,10 +47,10 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2015-06-05'
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2018-12-19'
     - major: '2'
       status: eol
@@ -118,6 +118,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/kong-gateway/releases/2.8). endoflife.date product ''kong-gateway'' (https://endoflife.date/api/v1/products/kong-gateway), latest cycle…'
     source_url: https://endoflife.date/api/v1/products/kong-gateway/releases/2.8
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/Kong/kong/releases?per_page=100&page=1). github releases Kong/kong: major 0 last tag 0.15.0 published 2018-12-19; major 2 first tag 2.0.2 publi…'
+    source_url: https://api.github.com/repos/Kong/kong/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

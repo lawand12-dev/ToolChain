@@ -46,20 +46,20 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2019-04-03"
+      status: eol
+      released_at: '2019-04-03'
     - major: '1'
-      status: unknown
-      released_at: "2019-04-27"
+      status: eol
+      released_at: '2019-04-27'
     - major: '3'
       status: unknown
-      released_at: "2020-07-17"
+      released_at: '2020-07-17'
     - major: '4'
       status: unknown
-      released_at: "2021-01-20"
+      released_at: '2021-01-20'
     - major: '5'
       status: current
-      released_at: "2021-10-05"
+      released_at: '2021-10-05'
 fit:
   use_when:
     - statement: "You want fast, disposable local/CI Kubernetes clusters with Docker-native registries, port mappings, and volume mounts for development and testing."
@@ -123,6 +123,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/k3d-io/k3d/releases?per_page=100&page=1). github releases k3d-io/k3d: major 0 last tag v0.3.0 published 2019-04-12; major 3 first tag v3.0.0 pu…'
+    source_url: https://api.github.com/repos/k3d-io/k3d/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Latest stable k3d release number is not pinned here; check k3d-io/k3d releases before pinning in dev/CI images."
 spec:

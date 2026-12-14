@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "opam continues to release versions anchoring the OCaml package ecosystem."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "2.6.1", "lts": null, "tracked_majors": [{major: "1", status: "unknown", released_at: "2013-07-03"}, {major: "2", status: "current", released_at: "2018-09-18"}]}
+versions: {"scheme":"semver","latest_stable":"2.6.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-07-03"},{"major":"2","status":"current","released_at":"2018-09-18"}]}
 fit:
   use_when:
     - statement: "You develop OCaml libraries or applications needing pinned compiler and library versions per project switch."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ocaml/opam/releases?per_page=100&page=1). github releases ocaml/opam: major 1 last tag 1.2.2 published 2015-04-27; major 2 first tag 2.0.0 publ…'
+    source_url: https://api.github.com/repos/ocaml/opam/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest stable opam release was not recorded; check opam.ocaml.org before pinning CI images."
   - "Which OCaml compiler version your project pins in its switch was not recorded."

@@ -27,7 +27,7 @@ software_status:
   replaced_by: null
   note: "The Pico SDK targets Raspberry Pi RP2040/RP2350 boards such as Pico and Pico 2."
 verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "2.3.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2021-02-01"}, {major: "2", status: "current", released_at: "2024-08-08"}]}
+versions: {"scheme":"semver","latest_stable":"2.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2021-02-01"},{"major":"2","status":"current","released_at":"2024-08-08"}]}
 fit:
   use_when:
     - statement: "You build C or C++ firmware for Raspberry Pi Pico-class RP2040/RP2350 boards with CMake."
@@ -52,6 +52,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/raspberrypi/pico-sdk/releases?per_page=100&page=1). github releases raspberrypi/pico-sdk: major 1 last tag 1.5.1 published 2023-06-14; major 2…'
+    source_url: https://api.github.com/repos/raspberrypi/pico-sdk/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "The exact latest Pico SDK release minor was not recorded; check the Raspberry Pi documentation before pinning."
   - "Whether your board is RP2040 or RP2350 based, and which SDK support level it needs, was not recorded."

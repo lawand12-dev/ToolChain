@@ -47,14 +47,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '2'
-      status: unknown
-      released_at: "2022-01-02"
+      status: eol
+      released_at: '2022-01-02'
     - major: '3'
       status: unknown
-      released_at: "2022-05-11"
+      released_at: '2022-05-11'
     - major: '4'
       status: current
-      released_at: "2025-09-21"
+      released_at: '2025-09-21'
 fit:
   use_when:
     - {statement: "You build PHP websites with an editorial backend panel, Twig themes, and plugins on a Laravel foundation.", evidence_ids: ["ev-002"]}
@@ -97,6 +97,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/octobercms/october/releases?per_page=100&page=1). github releases octobercms/october: major 2 last tag v2.2.0 published 2022-03-04; major 4 fir…'
+    source_url: https://api.github.com/repos/octobercms/october/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official October CMS releases."
   - "Current license-key pricing and plan boundaries were not verified in this revision."

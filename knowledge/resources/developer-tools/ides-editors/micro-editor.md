@@ -42,11 +42,11 @@ versions:
   latest_stable: "2.0.15"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2016-08-29"
+      status: eol
+      released_at: '2016-08-29'
     - major: '2'
       status: current
-      released_at: "2020-02-11"
+      released_at: '2020-02-11'
 fit:
   use_when:
     - {statement: "You need fast terminal edits over SSH with mouse support and sane defaults and no config file.", evidence_ids: ["ev-002"]}
@@ -72,6 +72,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/zyedidia/micro/releases?per_page=100&page=1). github releases zyedidia/micro: major 1 last tag v1.4.1 published 2018-08-10; major 2 first tag v…'
+    source_url: https://api.github.com/repos/zyedidia/micro/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

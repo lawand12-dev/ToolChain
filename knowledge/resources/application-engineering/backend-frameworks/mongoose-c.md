@@ -50,17 +50,17 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2015-11-29"
+      status: eol
+      released_at: '2015-11-29'
     - major: '5'
-      status: unknown
-      released_at: "2015-11-29"
+      status: eol
+      released_at: '2015-11-29'
     - major: '6'
       status: unknown
-      released_at: "2015-09-21"
+      released_at: '2015-09-21'
     - major: '7'
       status: current
-      released_at: "2020-12-12"
+      released_at: '2020-12-12'
 fit:
   use_when:
     - {statement: "A C/C++ device or embedded Linux application needs an in-process HTTP/WebSocket server and client without a separate daemon or external dependencies.", evidence_ids: ["ev-002"]}
@@ -97,6 +97,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cesanta/mongoose/releases?per_page=100&page=1). github releases cesanta/mongoose: major 3 last tag 3.7 published 2015-11-29; major 7 first tag…'
+    source_url: https://api.github.com/repos/cesanta/mongoose/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "SPDX is null: Mongoose is dual-licensed GPLv2/commercial per ev-001, so no single SPDX identifier is claimed; confirm the tier for your use."
   - "Name collision: this C library is not the JavaScript Mongoose MongoDB ODM, and no record for that ODM is linked here."

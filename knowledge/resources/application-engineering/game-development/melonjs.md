@@ -37,25 +37,25 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
+      status: eol
       released_at: '2014-05-29'
     - major: '1'
-      status: unknown
+      status: eol
       released_at: '2014-05-29'
     - major: '2'
-      status: unknown
+      status: eol
       released_at: '2014-11-18'
     - major: '3'
-      status: unknown
+      status: eol
       released_at: '2015-11-03'
     - major: '4'
       status: eol
       released_at: '2016-11-29'
     - major: '5'
-      status: unknown
+      status: eol
       released_at: '2017-12-01'
     - major: '6'
-      status: unknown
+      status: eol
       released_at: '2018-08-13'
     - major: '7'
       status: eol
@@ -130,6 +130,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/melonjs). npm time: major 4 last published 2017-06-15; major 7 first published 2019-03-26; zero publishes since || npm time: major 7 last publish…'
     source_url: https://registry.npmjs.org/melonjs
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1). github releases melonjs/melonJS: major 0 last tag 0.9.11 published 2014-05-29; major 3 first tag…'
+    source_url: https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: '2026-12-14'

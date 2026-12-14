@@ -47,44 +47,44 @@ versions:
   lts: null
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2016-08-06"
+      status: eol
+      released_at: '2016-08-06'
     - major: '2'
-      status: unknown
-      released_at: "2017-06-30"
+      status: eol
+      released_at: '2017-06-30'
     - major: '3'
-      status: unknown
-      released_at: "2018-07-11"
+      status: eol
+      released_at: '2018-07-11'
     - major: '4'
-      status: unknown
-      released_at: "2019-01-16"
+      status: eol
+      released_at: '2019-01-16'
     - major: '5'
-      status: unknown
-      released_at: "2019-05-08"
+      status: eol
+      released_at: '2019-05-08'
     - major: '6'
-      status: unknown
-      released_at: "2020-05-19"
+      status: eol
+      released_at: '2020-05-19'
     - major: '7'
-      status: unknown
-      released_at: "2020-12-18"
+      status: eol
+      released_at: '2020-12-18'
     - major: '8'
-      status: unknown
-      released_at: "2021-06-02"
+      status: eol
+      released_at: '2021-06-02'
     - major: '9'
-      status: unknown
-      released_at: "2021-11-16"
+      status: eol
+      released_at: '2021-11-16'
     - major: '10'
-      status: unknown
-      released_at: "2023-02-09"
+      status: eol
+      released_at: '2023-02-09'
     - major: '11'
       status: unknown
-      released_at: "2023-08-03"
+      released_at: '2023-08-03'
     - major: '12'
       status: unknown
-      released_at: "2024-04-22"
+      released_at: '2024-04-22'
     - major: '13'
       status: current
-      released_at: "2025-10-10"
+      released_at: '2025-10-10'
 fit:
   use_when:
     - statement: "A web team wants repeatable lab audits for performance budgets, accessibility checks, and SEO/best-practice regressions in CI."
@@ -134,6 +134,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1). github releases GoogleChrome/lighthouse: major 1 last tag v1.6.5 published 2017-04-22; m…'
+    source_url: https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Lighthouse version was not pinned in this entry; check GitHub releases before pinning."
   - "Scoring weights and audit thresholds change between Lighthouse majors and need re-baselining."

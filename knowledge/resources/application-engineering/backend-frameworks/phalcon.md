@@ -37,14 +37,14 @@ versions:
   lts: null
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2016-07-29"
+      status: eol
+      released_at: '2016-07-29'
     - major: '4'
       status: unknown
-      released_at: "2019-12-21"
+      released_at: '2019-12-21'
     - major: '5'
       status: current
-      released_at: "2022-09-22"
+      released_at: '2022-09-22'
 fit:
   use_when:
     - {statement: "You need a PHP MVC framework whose core runs as a compiled C extension for performance on suitable PHP hosts.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/phalcon/cphalcon/releases?per_page=100&page=1). github releases phalcon/cphalcon: major 3 last tag v3.4.5 published 2019-10-30; major 5 first t…'
+    source_url: https://api.github.com/repos/phalcon/cphalcon/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable Phalcon version and supported PHP versions were not verified in this revision; check the official Phalcon installation docs."
   - "Exact Phalcon 5 versus newer release-line adoption guidance was not pinned in this revision."

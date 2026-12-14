@@ -44,11 +44,11 @@ versions:
   lts: null
   tracked_majors:
     - major: '0'
-      status: unknown
-      released_at: "2013-07-02"
+      status: eol
+      released_at: '2013-07-02'
     - major: '1'
       status: current
-      released_at: "2018-08-19"
+      released_at: '2018-08-19'
 fit:
   use_when:
     - {statement: "Services need simple realtime fan-out where each consumer group gets its own channel queue.", evidence_ids: ["ev-002"]}
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/nsqio/nsq/releases?per_page=100&page=1). github releases nsqio/nsq: major 0 last tag v0.3.8 published 2016-05-26; major 1 first tag v1.1.0 publ…'
+    source_url: https://api.github.com/repos/nsqio/nsq/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "NSQ managed hosting offerings and current client library support were not verified in this record."

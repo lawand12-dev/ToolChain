@@ -41,17 +41,17 @@ versions:
   latest_stable: "4.7.2"
   tracked_majors:
     - major: '1'
-      status: unknown
-      released_at: "2013-08-25"
+      status: eol
+      released_at: '2013-08-25'
     - major: '2'
-      status: unknown
-      released_at: "2015-07-01"
+      status: eol
+      released_at: '2015-07-01'
     - major: '3'
-      status: unknown
-      released_at: "2021-05-25"
+      status: eol
+      released_at: '2021-05-25'
     - major: '4'
       status: current
-      released_at: "2024-08-09"
+      released_at: '2024-08-09'
 fit:
   use_when:
     - {statement: "You already live in Emacs and want Git operations as first-class buffers with transient menus and diffs.", evidence_ids: ["ev-002"]}
@@ -78,6 +78,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/magit/magit/releases?per_page=100&page=1). github releases magit/magit: major 1 last tag 1.4.2 published 2015-06-11; major 3 first tag v3.0.0 p…'
+    source_url: https://api.github.com/repos/magit/magit/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check magit.vc or GitHub releases before citing one."
   - "Magit depends on the user's Emacs version and package set (transient, dash, with-editor); pin the full package set for reproducible setups."

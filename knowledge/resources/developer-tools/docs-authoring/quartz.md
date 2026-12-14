@@ -41,14 +41,14 @@ versions:
   latest_stable: "5.5.0"
   tracked_majors:
     - major: '3'
-      status: unknown
-      released_at: "2022-01-03"
+      status: eol
+      released_at: '2022-01-03'
     - major: '4'
-      status: unknown
-      released_at: "2023-08-21"
+      status: eol
+      released_at: '2023-08-21'
     - major: '5'
       status: current
-      released_at: "2026-11-09"
+      released_at: '2026-11-09'
 fit:
   use_when:
     - {statement: "You keep notes in Markdown with wikilinks/backlinks and want to publish them as a fast, linked website.", evidence_ids: ["ev-002"]}
@@ -75,6 +75,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/jackyzha0/quartz/releases?per_page=100&page=1). github releases jackyzha0/quartz: major 3 last tag v3.3 published 2022-08-29; major 5 first tag…'
+    source_url: https://api.github.com/repos/jackyzha0/quartz/releases?per_page=100&page=1
+    source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check quartz.jzhao.xyz or GitHub releases before citing one."
   - "Plugin and transformer APIs evolve between majors; pin Quartz and plugins when publishing long-lived gardens."
