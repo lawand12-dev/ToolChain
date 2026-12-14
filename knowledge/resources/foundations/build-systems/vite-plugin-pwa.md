@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "vite-plugin-pwa"
 aliases: []
-summary: "Zero-config PWA for Vite."
+summary: vite-plugin-pwa is a zero-config, framework-agnostic PWA plugin for Vite, generating a service worker for offline support via Workbox and auto-injecting the Web App Manifest.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/vite-pwa/vite-plugin-pwa). README for vite-pwa/vite-plugin-pwa describes “Zero-config PWA for Vite.”; install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/vite-pwa/vite-plugin-pwa
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/vite-pwa/vite-plugin-pwa). README: ''Zero-config PWA Framework-agnostic Plugin for Vite''; ''Offline Support: generate service worker with offline support (via Workbox)''; ''…'
     source_url: https://github.com/vite-pwa/vite-plugin-pwa
     source_tier: tier1_official_primary
     version_scope: null

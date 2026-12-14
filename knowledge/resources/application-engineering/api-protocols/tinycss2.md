@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tinycss2"
 aliases: []
-summary: "A tiny CSS parser package."
+summary: 'tinycss2 is a low-level CSS parser and generator written in Python: it parses strings into token and block objects and generates CSS strings from them, based on CSS Syntax Level 3.'
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Kozea/tinycss2). README.rst: ''tinycss2 is a low-level CSS parser and generator written in Python: it can parse strings, return objects representing tokens and blocks, an…'
+    source_url: https://github.com/Kozea/tinycss2
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

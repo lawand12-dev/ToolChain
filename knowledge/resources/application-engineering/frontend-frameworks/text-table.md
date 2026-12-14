@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "text-table"
 aliases: []
-summary: "borderless text tables with alignment."
+summary: text-table generates borderless text table strings suitable for printing to stdout, formatting rows of printable values with per-column alignment options.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/text-table). Registry channel=registry (npm package page for text-table; spec.package_name matches): ''generate borderless text table strings suitable for prin…'
+    source_url: https://www.npmjs.com/package/text-table
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

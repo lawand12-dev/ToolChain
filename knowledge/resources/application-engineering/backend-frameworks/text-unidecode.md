@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "text-unidecode"
 aliases: []
-summary: "The most basic Text::Unidecode port."
+summary: text-unidecode is the most basic port of the Text::Unidecode Perl library to Python, transliterating text such as Cyrillic into Latin characters, e.g. 'kakoi-to tekst'.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/kmike/text-unidecode). README.rst: ''text-unidecode is the most basic port of the Text::Unidecode Perl library.''; usage example unidecode of Russian text returns ''kakoi-t…'
+    source_url: https://github.com/kmike/text-unidecode
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

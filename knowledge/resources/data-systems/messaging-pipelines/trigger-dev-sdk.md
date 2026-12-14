@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@trigger.dev/sdk"
 aliases: []
-summary: "trigger.dev Node.JS SDK."
+summary: '@trigger.dev/sdk is the official TypeScript SDK for Trigger.dev, a TypeScript/JavaScript library that allows you to define and trigger tasks in your projects.'
 primary_category: "data-systems"
 subcategory: "messaging-pipelines"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@trigger.dev/sdk). Registry channel=registry (npm package page for @trigger.dev/sdk; spec.package_name matches): ''# Official TypeScript SDK for Trigger.dev'';…'
+    source_url: https://www.npmjs.com/package/@trigger.dev/sdk
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

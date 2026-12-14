@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "watchdog"
 aliases: []
-summary: "Filesystem events monitoring."
+summary: 'watchdog provides a Python API and shell utilities to monitor file system events: schedule an event handler on paths with an Observer, recursively or as a context manager.'
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -71,6 +71,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/watchdog/json). pypi releases: major 0 last published 2021-07-05; major 3 first published 2023-03-20; zero publishes since || pypi releases: major 1 l…'
     source_url: https://pypi.org/pypi/watchdog/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/gorakhargosh/watchdog). README.rst: ''Python API and shell utilities to monitor file system events.''; example uses observer.schedule(event_handler, path, recursive=True)…'
+    source_url: https://github.com/gorakhargosh/watchdog
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

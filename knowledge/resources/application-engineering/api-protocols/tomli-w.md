@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tomli-w"
 aliases: []
-summary: "A lil' TOML writer package."
+summary: Tomli-W is a Python library for writing TOML and the write-only counterpart to the Tomli parser, fully compatible with TOML v1.0.0.
 primary_category: "application-engineering"
 subcategory: "api-protocols"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hukkin/tomli-w). README: ''> A lil'' TOML writer''; ''Tomli-W is a Python library for writing TOML. It is a write-only counterpart to Tomli, which is a read-only TOML parser.'''
+    source_url: https://github.com/hukkin/tomli-w
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "which"
 aliases: []
-summary: "Like which(1) unix command."
+summary: 'which is like the unix which utility: it finds the first instance of a specified executable in the PATH environment variable, without caching results when PATH changes.'
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -55,6 +55,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/which). npm time: major 1 last published 2018-05-25; major 2 first published 2019-10-03; zero publishes since || npm time: major 2 last published…'
     source_url: https://registry.npmjs.org/which
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/npm/node-which). README: ''Like the unix `which` utility.''; ''Finds the first instance of a specified executable in the PATH environment variable. Does not cache the resul…'
+    source_url: https://github.com/npm/node-which
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

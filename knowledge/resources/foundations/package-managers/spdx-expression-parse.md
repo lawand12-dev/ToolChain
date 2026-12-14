@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "spdx-expression-parse"
 aliases: []
-summary: "parse SPDX license expressions."
+summary: spdx-expression-parse parses SPDX license expression strings describing license terms into consistently structured ECMAScript objects, throwing on invalid expressions such as 'Apache 2'.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -61,6 +61,12 @@ evidence:
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jslicense/spdx-expression-parse.js). npm registry spdx-expression-parse@5.0.0 (main/types/exports inspected) plus README for jslicense/spdx-expression-parse.js des…'
     source_url: https://github.com/jslicense/spdx-expression-parse.js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/spdx-expression-parse). Registry channel=registry (npm package page for spdx-expression-parse; spec.package_name matches): ''This package parses SPDX license e…'
+    source_url: https://www.npmjs.com/package/spdx-expression-parse
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

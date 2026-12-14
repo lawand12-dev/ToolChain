@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "typeguard"
 aliases: []
-summary: "Run-time type checker for Python."
+summary: typeguard provides run-time type checking for Python functions defined with PEP 484 type annotations, usable with static type checkers as an additional layer of type safety.
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/agronholm/typeguard). README.rst: ''This library provides run-time type checking for functions defined with PEP 484 argument (and return) type annotations''; ''It can be us…'
+    source_url: https://github.com/agronholm/typeguard
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

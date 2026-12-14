@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "vite-node"
 aliases: []
-summary: "Vite as Node.js runtime."
+summary: vite-node executes JavaScript/TypeScript on Node.js using Vite's pipeline, plugins, resolve and aliasing — Vite as a Node runtime, respecting vite.config.ts with HMR and top-level await.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -94,6 +94,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vite-node). npm time: major 0 last published 2023-10-02; major 3 first published 2024-12-05; zero publishes since'
     source_url: https://registry.npmjs.org/vite-node
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/antfu-collective/vite-node). README: ''Vite as Node runtime.''; ''Run JS/TS file on Node.js using Vite''s resolvers and transformers.''; features include ''Vite''s pipeline, pl…'
+    source_url: https://github.com/antfu-collective/vite-node
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

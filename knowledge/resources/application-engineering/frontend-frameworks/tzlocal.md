@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tzlocal"
 aliases: []
-summary: "tzinfo object for the local timezone."
+summary: tzlocal is a Python module that returns the IANA time zone name for your local time zone, or a tzinfo object with local timezone information, on Unix and Windows.
 primary_category: "application-engineering"
 subcategory: "frontend-frameworks"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/regebro/tzlocal). README.rst: ''This Python module returns the IANA time zone name for your local time zone or a tzinfo object with the local timezone information, under…'
+    source_url: https://github.com/regebro/tzlocal
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

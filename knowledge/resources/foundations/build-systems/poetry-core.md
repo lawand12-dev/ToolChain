@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "poetry-core"
 aliases: []
-summary: "Poetry PEP 517 Build Backend."
+summary: poetry-core is a lightweight, fully compliant PEP 517 build backend for Poetry-managed projects, letting PEP 517 frontends such as pip build them without Poetry itself.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -65,6 +65,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pypi.org/project/poetry-core/). Registry channel=registry (PyPI package page for poetry-core; spec.package_name matches): ''A PEP 517 build backend implementation developed for Poet…'
+    source_url: https://pypi.org/project/poetry-core/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

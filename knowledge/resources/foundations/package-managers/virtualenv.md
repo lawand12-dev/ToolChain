@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "virtualenv"
 aliases: []
-summary: "Virtual Python Environment builder."
+summary: virtualenv is a tool to create isolated Python environments; since Python 3.3 a subset of it is integrated into the standard library under the venv module.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -104,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/virtualenv/json). pypi releases: major 0 last published 2007-11-10; major 12 first published 2014-12-22; zero publishes since || pypi releases: major…'
     source_url: https://pypi.org/pypi/virtualenv/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://virtualenv.pypa.io/en/latest/). Official site: ''`virtualenv` is a tool to create isolated Python environments. Since Python 3.3, a subset of it has been integrated into the standar…'
+    source_url: https://virtualenv.pypa.io/en/latest/
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

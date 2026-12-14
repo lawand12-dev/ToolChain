@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "terser-webpack-plugin"
 aliases: []
-summary: "Minimizer plugin for webpack."
+summary: The catalogued terser-webpack-plugin repository now hosts minimizer-webpack-plugin, a plugin that minifies assets in a webpack build and ships terser as its default JavaScript minimizer.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -76,6 +76,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/minimizer-webpack-plugin). README for webpack/minimizer-webpack-plugin describes “Minimizer plugin for webpack.”; install tokens seen: npm, yarn, pnpm.'
+    source_url: https://github.com/webpack/minimizer-webpack-plugin
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/webpack/minimizer-webpack-plugin). README: ''This plugin minifies your assets in a webpack build. It ships with several built-in minimizers covering JavaScript, JSON, HTM…'
     source_url: https://github.com/webpack/minimizer-webpack-plugin
     source_tier: tier1_official_primary
     version_scope: null

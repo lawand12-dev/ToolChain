@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "React types"
 aliases: []
-summary: "TypeScript definitions for react."
+summary: '@types/react contains type definitions for react (react.dev), with files exported from DefinitelyTyped''s types/react directory and a csstype dependency.'
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Freact). npm registry @types/react@19.3.3 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript d…'
     source_url: https://registry.npmjs.org/%40types%2Freact
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@types/react). Registry channel=registry (npm package page for @types/react; spec.package_name matches): ''This package contains type definitions for react (ht…'
+    source_url: https://www.npmjs.com/package/@types/react
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

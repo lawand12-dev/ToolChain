@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "traitlets"
 aliases: []
-summary: "Traitlets Python configuration system."
+summary: Traitlets is a pure Python library enabling strong typing for object attributes (traits), dynamically calculated defaults, automatic validation and change notifications.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -81,6 +81,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ipython/traitlets). README: ''Traitlets is a pure Python library enabling:'' followed by ''the enforcement of strong typing for attributes of Python objects (typed attribut…'
+    source_url: https://github.com/ipython/traitlets
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

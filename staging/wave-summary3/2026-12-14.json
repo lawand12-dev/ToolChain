@@ -1,0 +1,534 @@
+{
+  "observed_at": "2026-12-14",
+  "source": "wave-summary3 official_site (Context.dev web-scrape), GitHub README (MCP get_file_contents), and registry package pages (Context.dev web-scrape) evidence",
+  "drafts": [
+    {
+      "record_id": "tech:antlr4-python3-runtime",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/project/antlr4-python3-runtime/",
+      "fields": {
+        "summary": {
+          "before": "ANTLR 4.13.2 runtime for Python 3.",
+          "draft_after": "antlr4-python3-runtime is the ANTLR 4.13.2 runtime for Python 3, published on PyPI under the BSD license with antlr.org as its homepage.",
+          "evidence_note": "Registry channel=registry (PyPI package page for antlr4-python3-runtime; spec.package_name matches): 'ANTLR 4.13.2 runtime for Python 3'; page also lists 'Homepage http://www.antlr.org' and 'License BSD'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:octokit-rest",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@octokit/rest",
+      "fields": {
+        "summary": {
+          "before": "GitHub REST API client for Node.js.",
+          "draft_after": "@octokit/rest is a GitHub REST API client for JavaScript, used in Node via import { Octokit } from \"@octokit/rest\" and in browsers via esm.sh.",
+          "evidence_note": "Registry channel=registry (npm package page for @octokit/rest; spec.package_name matches): '> GitHub REST API client for JavaScript'; usage table lists 'Node | Install with npm install @octokit/rest' and 'Browsers | Load @octokit/rest directly from esm.sh'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:poetry-core",
+      "observed_at": "2026-12-14",
+      "source_url": "https://pypi.org/project/poetry-core/",
+      "fields": {
+        "summary": {
+          "before": "Poetry PEP 517 Build Backend.",
+          "draft_after": "poetry-core is a lightweight, fully compliant PEP 517 build backend for Poetry-managed projects, letting PEP 517 frontends such as pip build them without Poetry itself.",
+          "evidence_note": "Registry channel=registry (PyPI package page for poetry-core; spec.package_name matches): 'A PEP 517 build backend implementation developed for Poetry... intended to be a lightweight, fully compliant, self-contained package allowing PEP 517-compatible build frontends to build Poetry-managed projects.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-correct",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/spdx-correct",
+      "fields": {
+        "summary": {
+          "before": "correct invalid SPDX expressions.",
+          "draft_after": "spdx-correct corrects invalid SPDX license expressions, turning 'mit' into 'MIT' and 'Apache 2' into 'Apache-2.0', and returns null for licenses it does not recognize.",
+          "evidence_note": "Registry channel=registry (npm package page for spdx-correct; spec.package_name matches): usage examples \"correct('mit'), 'MIT'\", \"correct('Apache 2'), 'Apache-2.0'\", and \"correct('No idea what license') === null\"."
+        }
+      }
+    },
+    {
+      "record_id": "tech:spdx-expression-parse",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/spdx-expression-parse",
+      "fields": {
+        "summary": {
+          "before": "parse SPDX license expressions.",
+          "draft_after": "spdx-expression-parse parses SPDX license expression strings describing license terms into consistently structured ECMAScript objects, throwing on invalid expressions such as 'Apache 2'.",
+          "evidence_note": "Registry channel=registry (npm package page for spdx-expression-parse; spec.package_name matches): 'This package parses SPDX license expression strings describing license terms... into consistently structured ECMAScript objects.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:terminal-link",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/sindresorhus/terminal-link",
+      "fields": {
+        "summary": {
+          "before": "Create clickable links in the terminal.",
+          "draft_after": "terminal-link creates clickable links in the terminal for use in stdout and stderr, falling back to plain text with a space separator on unsupported terminals.",
+          "evidence_note": "README: '> Create clickable links in the terminal'; 'Create a link for use in stdout.'; 'For unsupported terminals, by default the link will be printed as plain text with a space separator'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:terser-webpack-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/minimizer-webpack-plugin",
+      "fields": {
+        "summary": {
+          "before": "Minimizer plugin for webpack.",
+          "draft_after": "The catalogued terser-webpack-plugin repository now hosts minimizer-webpack-plugin, a plugin that minifies assets in a webpack build and ships terser as its default JavaScript minimizer.",
+          "evidence_note": "README: 'This plugin minifies your assets in a webpack build. It ships with several built-in minimizers covering JavaScript, JSON, HTML, CSS, and images'; '`terser` — MinimizerPlugin.terserMinify (default)'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:testcontainers-postgresql",
+      "observed_at": "2026-12-14",
+      "source_url": "https://node.testcontainers.org/modules/postgresql/",
+      "fields": {
+        "summary": {
+          "before": "PostgreSQL module for Testcontainers.",
+          "draft_after": "@testcontainers/postgresql provides a PostgreSqlContainer for Node.js tests: start a PostgreSQL container image, connect via its connection URI, and optionally take snapshots.",
+          "evidence_note": "Official docs (documentation domain linked from catalog): 'await using container = await new PostgreSqlContainer(image).start();', 'connectionString: container.getConnectionUri()', 'await container.snapshot();'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:testing-library-user-event",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/testing-library/user-event",
+      "fields": {
+        "summary": {
+          "before": "Fire events the same way the user does.",
+          "draft_after": "@testing-library/user-event fires events the same way the user does, simulating the real browser events that happen as a user interacts with the page, beyond fireEvent.",
+          "evidence_note": "README: '<p>Fire events the same way the user does</p>'; '`user-event` tries to simulate the real events that would happen in the browser as the user interacts with it.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:text-table",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/text-table",
+      "fields": {
+        "summary": {
+          "before": "borderless text tables with alignment.",
+          "draft_after": "text-table generates borderless text table strings suitable for printing to stdout, formatting rows of printable values with per-column alignment options.",
+          "evidence_note": "Registry channel=registry (npm package page for text-table; spec.package_name matches): 'generate borderless text table strings suitable for printing to stdout'; 'Return a formatted table string s from an array of rows and some options'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:text-unidecode",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/kmike/text-unidecode",
+      "fields": {
+        "summary": {
+          "before": "The most basic Text::Unidecode port.",
+          "draft_after": "text-unidecode is the most basic port of the Text::Unidecode Perl library to Python, transliterating text such as Cyrillic into Latin characters, e.g. 'kakoi-to tekst'.",
+          "evidence_note": "README.rst: 'text-unidecode is the most basic port of the Text::Unidecode Perl library.'; usage example unidecode of Russian text returns 'kakoi-to tekst'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:tinycss2",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Kozea/tinycss2",
+      "fields": {
+        "summary": {
+          "before": "A tiny CSS parser package.",
+          "draft_after": "tinycss2 is a low-level CSS parser and generator written in Python: it parses strings into token and block objects and generates CSS strings from them, based on CSS Syntax Level 3.",
+          "evidence_note": "README.rst: 'tinycss2 is a low-level CSS parser and generator written in Python: it can parse strings, return objects representing tokens and blocks, and generate CSS strings'; 'Based on the CSS Syntax Level 3 specification'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:tomli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hukkin/tomli",
+      "fields": {
+        "summary": {
+          "before": "A lil' TOML parser package.",
+          "draft_after": "Tomli is a Python library for parsing TOML documents, providing a TOML v1.1.0-compatible backport of the standard library tomllib module for older Pythons.",
+          "evidence_note": "README: '> A lil' TOML parser'; 'Tomli is a Python library for parsing TOML.'; 'Tomli provides a TOML v1.1.0 compatible backport' of tomllib for older Pythons."
+        }
+      }
+    },
+    {
+      "record_id": "tech:tomli-w",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/hukkin/tomli-w",
+      "fields": {
+        "summary": {
+          "before": "A lil' TOML writer package.",
+          "draft_after": "Tomli-W is a Python library for writing TOML and the write-only counterpart to the Tomli parser, fully compatible with TOML v1.0.0.",
+          "evidence_note": "README: '> A lil' TOML writer'; 'Tomli-W is a Python library for writing TOML. It is a write-only counterpart to Tomli, which is a read-only TOML parser.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tomlkit",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-poetry/tomlkit",
+      "fields": {
+        "summary": {
+          "before": "Style preserving TOML library.",
+          "draft_after": "TOML Kit is a style-preserving TOML library for Python: its 1.1.0-compliant parser preserves comments, indentation, whitespace and element ordering, accessible via an intuitive API.",
+          "evidence_note": "README: '# TOML Kit - Style-preserving TOML library for Python'; 'It includes a parser that preserves all comments, indentations, whitespace and internal element ordering, and makes them accessible and editable via an intuitive API.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:traitlets",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ipython/traitlets",
+      "fields": {
+        "summary": {
+          "before": "Traitlets Python configuration system.",
+          "draft_after": "Traitlets is a pure Python library enabling strong typing for object attributes (traits), dynamically calculated defaults, automatic validation and change notifications.",
+          "evidence_note": "README: 'Traitlets is a pure Python library enabling:' followed by 'the enforcement of strong typing for attributes of Python objects (typed attributes are called traits)', 'dynamically calculated default values', and change notifications."
+        }
+      }
+    },
+    {
+      "record_id": "tech:tree-kill",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/pkrumins/node-tree-kill",
+      "fields": {
+        "summary": {
+          "before": "kill trees of processes.",
+          "draft_after": "tree-kill kills all processes in a process tree, including the root process, sending a signal (SIGTERM by default) to all descendant processes of a given pid.",
+          "evidence_note": "README: 'Kill all processes in the process tree, including the root process.'; 'Sends signal signal to all children processes of the process with pid pid, including pid. Signal defaults to SIGTERM.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:trigger-dev-sdk",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@trigger.dev/sdk",
+      "fields": {
+        "summary": {
+          "before": "trigger.dev Node.JS SDK.",
+          "draft_after": "@trigger.dev/sdk is the official TypeScript SDK for Trigger.dev, a TypeScript/JavaScript library that allows you to define and trigger tasks in your projects.",
+          "evidence_note": "Registry channel=registry (npm package page for @trigger.dev/sdk; spec.package_name matches): '# Official TypeScript SDK for Trigger.dev'; 'The Trigger.dev SDK is a TypeScript/JavaScript library that allows you to define and trigger tasks in your projects.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:ts-loader",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/TypeStrong/ts-loader",
+      "fields": {
+        "summary": {
+          "before": "TypeScript loader for webpack.",
+          "draft_after": "ts-loader is the TypeScript loader for webpack, handling TypeScript compilation in the webpack build, including declaration (.d.ts) files and build-failure reporting.",
+          "evidence_note": "README: 'This is the TypeScript loader for webpack.'; table of contents lists 'Declarations (.d.ts)' and 'Failing the build on TypeScript compilation error'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:typeguard",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/agronholm/typeguard",
+      "fields": {
+        "summary": {
+          "before": "Run-time type checker for Python.",
+          "draft_after": "typeguard provides run-time type checking for Python functions defined with PEP 484 type annotations, usable with static type checkers as an additional layer of type safety.",
+          "evidence_note": "README.rst: 'This library provides run-time type checking for functions defined with PEP 484 argument (and return) type annotations'; 'It can be used together with static type checkers as an additional layer of type safety'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-express",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@types/express",
+      "fields": {
+        "summary": {
+          "before": "TypeScript definitions for express.",
+          "draft_after": "@types/express contains type definitions for express (expressjs.com), with files exported from DefinitelyTyped's types/express directory for TypeScript projects using express.",
+          "evidence_note": "Registry channel=registry (npm package page for @types/express; spec.package_name matches): 'This package contains type definitions for express (http://expressjs.com).'; 'Files were exported from https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/express.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-node",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@types/node",
+      "fields": {
+        "summary": {
+          "before": "TypeScript definitions for node.",
+          "draft_after": "@types/node contains type definitions for node (nodejs.org), with files exported from DefinitelyTyped's types/node directory, including dependencies such as undici-types.",
+          "evidence_note": "Registry channel=registry (npm package page for @types/node; spec.package_name matches): 'This package contains type definitions for node (https://nodejs.org/).'; 'Files were exported from https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node.'; dependencies list undici-types."
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@types/react",
+      "fields": {
+        "summary": {
+          "before": "TypeScript definitions for react.",
+          "draft_after": "@types/react contains type definitions for react (react.dev), with files exported from DefinitelyTyped's types/react directory and a csstype dependency.",
+          "evidence_note": "Registry channel=registry (npm package page for @types/react; spec.package_name matches): 'This package contains type definitions for react (https://react.dev/).'; 'Files were exported from https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react.'; dependencies list csstype."
+        }
+      }
+    },
+    {
+      "record_id": "tech:types-react-dom",
+      "observed_at": "2026-12-14",
+      "source_url": "https://www.npmjs.com/package/@types/react-dom",
+      "fields": {
+        "summary": {
+          "before": "TypeScript definitions for react-dom.",
+          "draft_after": "@types/react-dom contains type definitions for react-dom (react.dev), exported from DefinitelyTyped's types/react-dom directory, with @types/react as a peer dependency.",
+          "evidence_note": "Registry channel=registry (npm package page for @types/react-dom; spec.package_name matches): 'This package contains type definitions for react-dom (https://react.dev/).'; 'Files were exported from https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom.'; peer dependencies list @types/react."
+        }
+      }
+    },
+    {
+      "record_id": "tech:typescript-eslint-eslint-plugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://typescript-eslint.io/packages/eslint-plugin/",
+      "fields": {
+        "summary": {
+          "before": "TypeScript plugin for ESLint.",
+          "draft_after": "@typescript-eslint/eslint-plugin is 'The TypeScript plugin for ESLint', presented as the eslint-plugin package in the typescript-eslint packages documentation.",
+          "evidence_note": "Official site: page heading '# @typescript-eslint/eslint-plugin' with blockquote '> The TypeScript plugin for ESLint.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:tzlocal",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/regebro/tzlocal",
+      "fields": {
+        "summary": {
+          "before": "tzinfo object for the local timezone.",
+          "draft_after": "tzlocal is a Python module that returns the IANA time zone name for your local time zone, or a tzinfo object with local timezone information, on Unix and Windows.",
+          "evidence_note": "README.rst: 'This Python module returns the IANA time zone name for your local time zone or a tzinfo object with the local timezone information, under Unix and Windows.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:unbuild",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/unjs/unbuild",
+      "fields": {
+        "summary": {
+          "before": "A unified JavaScript build system.",
+          "draft_after": "unbuild is a unified JavaScript build system: a Rollup-based bundler supporting TypeScript that generates CommonJS and module formats plus type declarations, inferring config from package.json.",
+          "evidence_note": "README: '> A unified JavaScript build system'; 'Robust rollup based bundler that supports TypeScript and generates CommonJS and module formats + type declarations.'; 'infer build config and entries from package.json'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:unplugin",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/unjs/unplugin",
+      "fields": {
+        "summary": {
+          "before": "Unified plugin system for build tools.",
+          "draft_after": "Unplugin is a unified plugin system for build tools, currently supporting Vite, Rollup, Webpack, esbuild, Rspack, Rsbuild, Rolldown, Farm and Bun, plus frameworks built on them.",
+          "evidence_note": "README: 'Unified plugin system for build tools.'; 'Currently supports:' followed by Vite, Rollup, Webpack, esbuild, Rspack, Rsbuild, Rolldown, Farm, Bun 'And every framework built on top of them.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:validator",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/validatorjs/validator.js",
+      "fields": {
+        "summary": {
+          "before": "String validation and sanitization.",
+          "draft_after": "validator.js is a library of string validators and sanitizers: it validates and sanitizes strings only, including checks such as isEmail, usable server-side and client-side.",
+          "evidence_note": "README: 'A library of string validators and sanitizers.'; 'This library validates and sanitizes strings only.'; server-side and client-side usage sections with validator.isEmail example."
+        }
+      }
+    },
+    {
+      "record_id": "tech:validators",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/python-validators/validators",
+      "fields": {
+        "summary": {
+          "before": "Python Data Validation for Humans™.",
+          "draft_after": "validators is a Python data validation library for humans: validating a simple value, such as an email address, requires no schema or form definition.",
+          "evidence_note": "README: '# validators - Python Data Validation for Humans™'; 'I wanted to create a simple validation library where validating a simple value does not require defining a form or a schema.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:virtualenv",
+      "observed_at": "2026-12-14",
+      "source_url": "https://virtualenv.pypa.io/en/latest/",
+      "fields": {
+        "summary": {
+          "before": "Virtual Python Environment builder.",
+          "draft_after": "virtualenv is a tool to create isolated Python environments; since Python 3.3 a subset of it is integrated into the standard library under the venv module.",
+          "evidence_note": "Official site: '`virtualenv` is a tool to create isolated Python environments. Since Python 3.3, a subset of it has been integrated into the standard library under the `venv` module.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:vite-node",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/antfu-collective/vite-node",
+      "fields": {
+        "summary": {
+          "before": "Vite as Node.js runtime.",
+          "draft_after": "vite-node executes JavaScript/TypeScript on Node.js using Vite's pipeline, plugins, resolve and aliasing — Vite as a Node runtime, respecting vite.config.ts with HMR and top-level await.",
+          "evidence_note": "README: 'Vite as Node runtime.'; 'Run JS/TS file on Node.js using Vite's resolvers and transformers.'; features include 'Vite's pipeline, plugins, resolve, aliasing', 'Hot module replacement (HMR)', 'Top-level await'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:vite-plugin-pwa",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "fields": {
+        "summary": {
+          "before": "Zero-config PWA for Vite.",
+          "draft_after": "vite-plugin-pwa is a zero-config, framework-agnostic PWA plugin for Vite, generating a service worker for offline support via Workbox and auto-injecting the Web App Manifest.",
+          "evidence_note": "README: 'Zero-config PWA Framework-agnostic Plugin for Vite'; 'Offline Support: generate service worker with offline support (via Workbox)'; 'auto inject Web App Manifest'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:vscode-vsce",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Microsoft/vsce",
+      "fields": {
+        "summary": {
+          "before": "VS Code Extensions Manager.",
+          "draft_after": "@vscode/vsce is the Visual Studio Code Extension Manager, a tool that assists in packaging and publishing Visual Studio Code extensions.",
+          "evidence_note": "README: '> _The Visual Studio Code Extension Manager_'; 'This tool assists in packaging and publishing Visual Studio Code extensions.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:w3lib",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/scrapy/w3lib",
+      "fields": {
+        "summary": {
+          "before": "Library of web-related functions.",
+          "draft_after": "w3lib is a Python library of web-related functions, such as removing comments or tags from HTML, extracting base URLs, translating entities, sanitizing URLs and converting pages to unicode.",
+          "evidence_note": "README.rst Overview: 'This is a Python library of web-related functions, such as:' followed by removing comments/tags from HTML, extracting base url, translating entities, converting HTML pages to unicode, and sanitizing urls."
+        }
+      }
+    },
+    {
+      "record_id": "tech:waitress",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/Pylons/waitress",
+      "fields": {
+        "summary": {
+          "before": "Waitress WSGI server.",
+          "draft_after": "Waitress is a production-quality pure-Python WSGI server with very acceptable performance, no non-stdlib dependencies, running on CPython and PyPy with HTTP/1.0 and HTTP/1.1 support.",
+          "evidence_note": "README.rst: 'Waitress is a production-quality pure-Python WSGI server with very acceptable performance. It has no dependencies except ones which live in the Python standard library.'; 'It supports HTTP/1.0 and HTTP/1.1.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:watchdog",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/gorakhargosh/watchdog",
+      "fields": {
+        "summary": {
+          "before": "Filesystem events monitoring.",
+          "draft_after": "watchdog provides a Python API and shell utilities to monitor file system events: schedule an event handler on paths with an Observer, recursively or as a context manager.",
+          "evidence_note": "README.rst: 'Python API and shell utilities to monitor file system events.'; example uses observer.schedule(event_handler, path, recursive=True) and a context-manager variant."
+        }
+      }
+    },
+    {
+      "record_id": "tech:wcmatch",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/facelessuser/wcmatch",
+      "fields": {
+        "summary": {
+          "before": "Wildcard/glob file name matcher.",
+          "draft_after": "Wildcard Match (wcmatch) translates glob patterns to regular expressions for iterating and matching file systems, providing enhanced fnmatch, glob and pathlib libraries following Bash features.",
+          "evidence_note": "README Overview: 'Wildcard Match translates the more simple, path-centric syntax of glob patterns to regular expression for the purpose of iterating and matching file systems.'; 'Wildcard Match provides an enhanced fnmatch, glob, and pathlib library... that more closely follows the features found in Bash.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:webpack-cli",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/webpack/webpack-cli",
+      "fields": {
+        "summary": {
+          "before": "CLI for webpack & friends.",
+          "draft_after": "webpack-cli is the official command line interface of webpack: it provides the interface of options from webpack's configuration file, with CLI options overriding config-file options.",
+          "evidence_note": "README: 'The official Command Line Interface of webpack'; 'Webpack CLI provides the interface of options webpack uses in its configuration file. The CLI options override options passed in the configuration file.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:which",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/npm/node-which",
+      "fields": {
+        "summary": {
+          "before": "Like which(1) unix command.",
+          "draft_after": "which is like the unix which utility: it finds the first instance of a specified executable in the PATH environment variable, without caching results when PATH changes.",
+          "evidence_note": "README: 'Like the unix `which` utility.'; 'Finds the first instance of a specified executable in the PATH environment variable. Does not cache the results, so `hash -r` is not needed when the PATH changes.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:xxhash",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ifduyue/python-xxhash",
+      "fields": {
+        "summary": {
+          "before": "Python binding for xxHash.",
+          "draft_after": "xxhash is a Python binding for the xxHash library by Yann Collet, installed with pip install xxhash or conda install -c conda-forge python-xxhash.",
+          "evidence_note": "README.rst: 'xxhash is a Python binding for the xxHash library by Yann Collet.'; installation shows 'pip install xxhash' and 'conda install -c conda-forge python-xxhash'."
+        }
+      }
+    },
+    {
+      "record_id": "tech:yfinance",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/ranaroussi/yfinance",
+      "fields": {
+        "summary": {
+          "before": "Download market data from Yahoo!",
+          "draft_after": "yfinance offers a Pythonic way to fetch financial and market data from Yahoo! Finance's API, downloading market data from Yahoo! Finance.",
+          "evidence_note": "README: '# Download market data from Yahoo! Finance's API'; '**yfinance** offers a Pythonic way to fetch financial & market data from Yahoo! finance.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:yo",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/yeoman/yo",
+      "fields": {
+        "summary": {
+          "before": "CLI tool for running Yeoman generators.",
+          "draft_after": "yo is the CLI for running Yeoman generators: Yeoman helps kickstart new projects by prescribing best practices, and a generator is a plugin run with yo to scaffold complete projects.",
+          "evidence_note": "README: 'Yeoman helps you to kickstart new projects, prescribing best practices and tools to help you stay productive.'; 'A generator is basically a plugin that can be run with the `yo` command to scaffold complete projects or useful parts.'"
+        }
+      }
+    },
+    {
+      "record_id": "tech:zstandard",
+      "observed_at": "2026-12-14",
+      "source_url": "https://github.com/indygreg/python-zstandard",
+      "fields": {
+        "summary": {
+          "before": "Zstandard bindings for Python.",
+          "draft_after": "python-zstandard provides Python bindings for the Zstandard compression library, with a C extension and CFFI interface exposing a rich, Pythonic interface to the underlying C API.",
+          "evidence_note": "README.rst: 'This project provides Python bindings for interfacing with the Zstandard compression library. A C extension and CFFI interface are provided.'; 'provide a rich interface to the underlying C API through a Pythonic interface'."
+        }
+      }
+    }
+  ]
+}

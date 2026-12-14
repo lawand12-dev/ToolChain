@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "@types/express"
 aliases: []
-summary: "TypeScript definitions for express."
+summary: '@types/express contains type definitions for express (expressjs.com), with files exported from DefinitelyTyped''s types/express directory for TypeScript projects using express.'
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -67,6 +67,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Fexpress). npm registry @types/express@5.0.6 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScrip…'
     source_url: https://registry.npmjs.org/%40types%2Fexpress
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@types/express). Registry channel=registry (npm package page for @types/express; spec.package_name matches): ''This package contains type definitions for expre…'
+    source_url: https://www.npmjs.com/package/@types/express
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

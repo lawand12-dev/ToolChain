@@ -5,7 +5,7 @@ record_revision: 3
 kind: "library"
 name: "waitress"
 aliases: []
-summary: "Waitress WSGI server."
+summary: Waitress is a production-quality pure-Python WSGI server with very acceptable performance, no non-stdlib dependencies, running on CPython and PyPy with HTTP/1.0 and HTTP/1.1 support.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -104,6 +104,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/waitress/json). pypi releases: major 0 last published 2016-04-15; major 2 first published 2020-11-27; zero publishes since || pypi releases: major 1 l…'
     source_url: https://pypi.org/pypi/waitress/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-011
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Pylons/waitress). README.rst: ''Waitress is a production-quality pure-Python WSGI server with very acceptable performance. It has no dependencies except ones which live i…'
+    source_url: https://github.com/Pylons/waitress
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "@testcontainers/postgresql"
 aliases: []
-summary: "PostgreSQL module for Testcontainers."
+summary: '@testcontainers/postgresql provides a PostgreSqlContainer for Node.js tests: start a PostgreSQL container image, connect via its connection URI, and optionally take snapshots.'
 primary_category: "quality-security"
 subcategory: "testing-frameworks"
 tags: ["open-source"]
@@ -67,6 +67,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testcontainers/testcontainers-node). README for testcontainers/testcontainers-node describes “PostgreSQL module for Testcontainers.” (heading: Testcontainers); ins…'
     source_url: https://github.com/testcontainers/testcontainers-node
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://node.testcontainers.org/modules/postgresql/). Official docs (documentation domain linked from catalog): ''await using container = await new PostgreSqlContainer(image).start();'', ''co…'
+    source_url: https://node.testcontainers.org/modules/postgresql/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

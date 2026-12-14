@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "yfinance"
 aliases: []
-summary: "Download market data from Yahoo!"
+summary: yfinance offers a Pythonic way to fetch financial and market data from Yahoo! Finance's API, downloading market data from Yahoo! Finance.
 primary_category: "data-systems"
 subcategory: "data-integration"
 tags: ["open-source"]
@@ -185,6 +185,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-019
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ranaroussi/yfinance). README: ''# Download market data from Yahoo! Finance''s API''; ''**yfinance** offers a Pythonic way to fetch financial & market data from Yahoo! finance.'''
+    source_url: https://github.com/ranaroussi/yfinance
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

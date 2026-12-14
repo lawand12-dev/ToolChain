@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "terminal-link"
 aliases: []
-summary: "Create clickable links in the terminal."
+summary: terminal-link creates clickable links in the terminal for use in stdout and stderr, falling back to plain text with a space separator on unsupported terminals.
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -53,6 +53,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/terminal-link). npm time: major 1 last published 2019-04-06; major 3 first published 2021-04-18; zero publishes since || npm time: major 2 last p…'
     source_url: https://registry.npmjs.org/terminal-link
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/terminal-link). README: ''> Create clickable links in the terminal''; ''Create a link for use in stdout.''; ''For unsupported terminals, by default the link will…'
+    source_url: https://github.com/sindresorhus/terminal-link
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

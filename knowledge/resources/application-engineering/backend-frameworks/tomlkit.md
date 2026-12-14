@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tomlkit"
 aliases: []
-summary: "Style preserving TOML library."
+summary: 'TOML Kit is a style-preserving TOML library for Python: its 1.1.0-compliant parser preserves comments, indentation, whitespace and element ordering, accessible via an intuitive API.'
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -59,6 +59,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-006
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/python-poetry/tomlkit). README: ''# TOML Kit - Style-preserving TOML library for Python''; ''It includes a parser that preserves all comments, indentations, whitespace and…'
+    source_url: https://github.com/python-poetry/tomlkit
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "unplugin"
 aliases: []
-summary: "Unified plugin system for build tools."
+summary: Unplugin is a unified plugin system for build tools, currently supporting Vite, Rollup, Webpack, esbuild, Rspack, Rsbuild, Rolldown, Farm and Bun, plus frameworks built on them.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -66,6 +66,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/unplugin). README for unjs/unplugin describes “Unified plugin system for build tools.”; install tokens seen: npm.'
+    source_url: https://github.com/unjs/unplugin
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/unjs/unplugin). README: ''Unified plugin system for build tools.''; ''Currently supports:'' followed by Vite, Rollup, Webpack, esbuild, Rspack, Rsbuild, Rolldown, Farm, Bun…'
     source_url: https://github.com/unjs/unplugin
     source_tier: tier1_official_primary
     version_scope: null

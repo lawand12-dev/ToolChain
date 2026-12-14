@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "antlr4-python3-runtime"
 aliases: []
-summary: "ANTLR 4.13.2 runtime for Python 3."
+summary: antlr4-python3-runtime is the ANTLR 4.13.2 runtime for Python 3, published on PyPI under the BSD license with antlr.org as its homepage.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -77,6 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://pypi.org/project/antlr4-python3-runtime/). Registry channel=registry (PyPI package page for antlr4-python3-runtime; spec.package_name matches): ''ANTLR 4.13.2 runtime for Python 3'';…'
+    source_url: https://pypi.org/project/antlr4-python3-runtime/
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

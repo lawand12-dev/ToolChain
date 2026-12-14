@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "ts-loader"
 aliases: []
-summary: "TypeScript loader for webpack."
+summary: ts-loader is the TypeScript loader for webpack, handling TypeScript compilation in the webpack build, including declaration (.d.ts) files and build-failure reporting.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -84,6 +84,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ts-loader). npm time: major 0 last published 2016-10-20; major 4 first published 2018-01-27; zero publishes since || npm time: major 1 last publi…'
     source_url: https://registry.npmjs.org/ts-loader
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-009
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/TypeStrong/ts-loader). README: ''This is the TypeScript loader for webpack.''; table of contents lists ''Declarations (.d.ts)'' and ''Failing the build on TypeScript compilat…'
+    source_url: https://github.com/TypeStrong/ts-loader
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

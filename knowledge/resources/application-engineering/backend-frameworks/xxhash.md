@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "xxhash"
 aliases: []
-summary: "Python binding for xxHash."
+summary: xxhash is a Python binding for the xxHash library by Yann Collet, installed with pip install xxhash or conda install -c conda-forge python-xxhash.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["python"]
@@ -79,6 +79,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-010
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/ifduyue/python-xxhash). README.rst: ''xxhash is a Python binding for the xxHash library by Yann Collet.''; installation shows ''pip install xxhash'' and ''conda install -c co…'
+    source_url: https://github.com/ifduyue/python-xxhash
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

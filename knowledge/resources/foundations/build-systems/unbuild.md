@@ -5,7 +5,7 @@ record_revision: 1
 kind: "runtime_toolchain"
 name: "unbuild"
 aliases: []
-summary: "A unified JavaScript build system."
+summary: 'unbuild is a unified JavaScript build system: a Rollup-based bundler supporting TypeScript that generates CommonJS and module formats plus type declarations, inferring config from package.json.'
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -136,6 +136,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-013
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/unbuild). README for unjs/unbuild describes “A unified JavaScript build system.”; install tokens seen: npm, npx, pnpm.'
+    source_url: https://github.com/unjs/unbuild
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/unjs/unbuild). README: ''> A unified JavaScript build system''; ''Robust rollup based bundler that supports TypeScript and generates CommonJS and module formats + type decl…'
     source_url: https://github.com/unjs/unbuild
     source_tier: tier1_official_primary
     version_scope: null

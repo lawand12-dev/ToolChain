@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "vsce"
 aliases: []
-summary: "VS Code Extensions Manager."
+summary: '@vscode/vsce is the Visual Studio Code Extension Manager, a tool that assists in packaging and publishing Visual Studio Code extensions.'
 primary_category: "developer-tools"
 subcategory: "ides-editors"
 tags: ["open-source"]
@@ -136,6 +136,12 @@ evidence:
     observed_at: "2026-12-13"
   - id: ev-013
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Microsoft/vsce). README for Microsoft/vsce describes “VS Code Extensions Manager.” (heading: @vscode/vsce); install tokens seen: npm, npx.'
+    source_url: https://github.com/Microsoft/vsce
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-014
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Microsoft/vsce). README: ''> _The Visual Studio Code Extension Manager_''; ''This tool assists in packaging and publishing Visual Studio Code extensions.'''
     source_url: https://github.com/Microsoft/vsce
     source_tier: tier1_official_primary
     version_scope: null

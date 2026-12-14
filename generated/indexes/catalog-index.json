@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:44:22.000Z",
+  "generated_at": "2026-12-14T17:44:49.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -5885,7 +5885,7 @@
       "tags": [
         "python"
       ],
-      "summary": "ANTLR 4.13.2 runtime for Python 3.",
+      "summary": "antlr4-python3-runtime is the ANTLR 4.13.2 runtime for Python 3, published on PyPI under the BSD license with antlr.org as its homepage.",
       "latest_stable": "4.13.2",
       "license_spdx": "BSD",
       "software_status": "active",
@@ -38409,7 +38409,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "GitHub REST API client for Node.js.",
+      "summary": "@octokit/rest is a GitHub REST API client for JavaScript, used in Node via import { Octokit } from \"@octokit/rest\" and in browsers via esm.sh.",
       "latest_stable": "22.0.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -42834,7 +42834,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Poetry PEP 517 Build Backend.",
+      "summary": "poetry-core is a lightweight, fully compliant PEP 517 build backend for Poetry-managed projects, letting PEP 517 frontends such as pip build them without Poetry itself.",
       "latest_stable": "2.5.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -52676,7 +52676,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "correct invalid SPDX expressions.",
+      "summary": "spdx-correct corrects invalid SPDX license expressions, turning 'mit' into 'MIT' and 'Apache 2' into 'Apache-2.0', and returns null for licenses it does not recognize.",
       "latest_stable": "4.0.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -52693,7 +52693,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "parse SPDX license expressions.",
+      "summary": "spdx-expression-parse parses SPDX license expression strings describing license terms into consistently structured ECMAScript objects, throwing on invalid expressions such as 'Apache 2'.",
       "latest_stable": "5.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56116,7 +56116,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Create clickable links in the terminal.",
+      "summary": "terminal-link creates clickable links in the terminal for use in stdout and stderr, falling back to plain text with a space separator on unsupported terminals.",
       "latest_stable": "5.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56271,7 +56271,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Minimizer plugin for webpack.",
+      "summary": "The catalogued terser-webpack-plugin repository now hosts minimizer-webpack-plugin, a plugin that minifies assets in a webpack build and ships terser as its default JavaScript minimizer.",
       "latest_stable": "5.6.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56328,7 +56328,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "PostgreSQL module for Testcontainers.",
+      "summary": "@testcontainers/postgresql provides a PostgreSqlContainer for Node.js tests: start a PostgreSQL container image, connect via its connection URI, and optionally take snapshots.",
       "latest_stable": "12.2.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56451,7 +56451,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Fire events the same way the user does.",
+      "summary": "@testing-library/user-event fires events the same way the user does, simulating the real browser events that happen as a user interacts with the page, beyond fireEvent.",
       "latest_stable": "14.6.15",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56529,7 +56529,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "borderless text tables with alignment.",
+      "summary": "text-table generates borderless text table strings suitable for printing to stdout, formatting rows of printable values with per-column alignment options.",
       "latest_stable": "0.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -56546,7 +56546,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "The most basic Text::Unidecode port.",
+      "summary": "text-unidecode is the most basic port of the Text::Unidecode Perl library to Python, transliterating text such as Cyrillic into Latin characters, e.g. 'kakoi-to tekst'.",
       "latest_stable": "1.3",
       "license_spdx": "Artistic License",
       "software_status": "active",
@@ -57063,7 +57063,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A tiny CSS parser package.",
+      "summary": "tinycss2 is a low-level CSS parser and generator written in Python: it parses strings into token and block objects and generates CSS strings from them, based on CSS Syntax Level 3.",
       "latest_stable": "1.5.1",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -57334,7 +57334,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A lil' TOML parser package.",
+      "summary": "Tomli is a Python library for parsing TOML documents, providing a TOML v1.1.0-compatible backport of the standard library tomllib module for older Pythons.",
       "latest_stable": "2.5.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -57351,7 +57351,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A lil' TOML writer package.",
+      "summary": "Tomli-W is a Python library for writing TOML and the write-only counterpart to the Tomli parser, fully compatible with TOML v1.0.0.",
       "latest_stable": "1.2.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -57368,7 +57368,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Style preserving TOML library.",
+      "summary": "TOML Kit is a style-preserving TOML library for Python: its 1.1.0-compliant parser preserves comments, indentation, whitespace and element ordering, accessible via an intuitive API.",
       "latest_stable": "0.15.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -57750,7 +57750,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Traitlets Python configuration system.",
+      "summary": "Traitlets is a pure Python library enabling strong typing for object attributes (traits), dynamically calculated defaults, automatic validation and change notifications.",
       "latest_stable": "5.16.1",
       "license_spdx": "BSD License",
       "software_status": "active",
@@ -57808,7 +57808,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "kill trees of processes.",
+      "summary": "tree-kill kills all processes in a process tree, including the root process, sending a signal (SIGTERM by default) to all descendant processes of a given pid.",
       "latest_stable": "1.2.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -57825,7 +57825,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "trigger.dev Node.JS SDK.",
+      "summary": "@trigger.dev/sdk is the official TypeScript SDK for Trigger.dev, a TypeScript/JavaScript library that allows you to define and trigger tasks in your projects.",
       "latest_stable": "4.9.7",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58043,7 +58043,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript loader for webpack.",
+      "summary": "ts-loader is the TypeScript loader for webpack, handling TypeScript compilation in the webpack build, including declaration (.d.ts) files and build-failure reporting.",
       "latest_stable": "9.6.2",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58540,7 +58540,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Run-time type checker for Python.",
+      "summary": "typeguard provides run-time type checking for Python functions defined with PEP 484 type annotations, usable with static type checkers as an additional layer of type safety.",
       "latest_stable": "4.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58596,7 +58596,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript definitions for express.",
+      "summary": "@types/express contains type definitions for express (expressjs.com), with files exported from DefinitelyTyped's types/express directory for TypeScript projects using express.",
       "latest_stable": "5.0.6",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58613,7 +58613,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript definitions for node.",
+      "summary": "@types/node contains type definitions for node (nodejs.org), with files exported from DefinitelyTyped's types/node directory, including dependencies such as undici-types.",
       "latest_stable": "26.6.12",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58630,7 +58630,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript definitions for react.",
+      "summary": "@types/react contains type definitions for react (react.dev), with files exported from DefinitelyTyped's types/react directory and a csstype dependency.",
       "latest_stable": "19.3.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58647,7 +58647,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript definitions for react-dom.",
+      "summary": "@types/react-dom contains type definitions for react-dom (react.dev), exported from DefinitelyTyped's types/react-dom directory, with @types/react as a peer dependency.",
       "latest_stable": "19.3.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58725,7 +58725,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "TypeScript plugin for ESLint.",
+      "summary": "@typescript-eslint/eslint-plugin is 'The TypeScript plugin for ESLint', presented as the eslint-plugin package in the typescript-eslint packages documentation.",
       "latest_stable": "8.75.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58825,7 +58825,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "tzinfo object for the local timezone.",
+      "summary": "tzlocal is a Python module that returns the IANA time zone name for your local time zone, or a tzinfo object with local timezone information, on Unix and Windows.",
       "latest_stable": "5.4.5",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -58959,7 +58959,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "A unified JavaScript build system.",
+      "summary": "unbuild is a unified JavaScript build system: a Rollup-based bundler supporting TypeScript that generates CommonJS and module formats plus type declarations, inferring config from package.json.",
       "latest_stable": "3.6.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -59165,7 +59165,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Unified plugin system for build tools.",
+      "summary": "Unplugin is a unified plugin system for build tools, currently supporting Vite, Rollup, Webpack, esbuild, Rspack, Rsbuild, Rolldown, Farm and Bun, plus frameworks built on them.",
       "latest_stable": "3.7.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -59688,7 +59688,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "String validation and sanitization.",
+      "summary": "validator.js is a library of string validators and sanitizers: it validates and sanitizes strings only, including checks such as isEmail, usable server-side and client-side.",
       "latest_stable": "13.15.35",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -59705,7 +59705,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Python Data Validation for Humans™.",
+      "summary": "validators is a Python data validation library for humans: validating a simple value, such as an email address, requires no schema or form definition.",
       "latest_stable": "0.36.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -60356,7 +60356,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Virtual Python Environment builder.",
+      "summary": "virtualenv is a tool to create isolated Python environments; since Python 3.3 a subset of it is integrated into the standard library under the venv module.",
       "latest_stable": "21.17.4",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -60503,7 +60503,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Vite as Node.js runtime.",
+      "summary": "vite-node executes JavaScript/TypeScript on Node.js using Vite's pipeline, plugins, resolve and aliasing — Vite as a Node runtime, respecting vite.config.ts with HMR and top-level await.",
       "latest_stable": "6.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -60520,7 +60520,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Zero-config PWA for Vite.",
+      "summary": "vite-plugin-pwa is a zero-config, framework-agnostic PWA plugin for Vite, generating a service worker for offline support via Workbox and auto-injecting the Web App Manifest.",
       "latest_stable": "2.0.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -60743,7 +60743,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "VS Code Extensions Manager.",
+      "summary": "@vscode/vsce is the Visual Studio Code Extension Manager, a tool that assists in packaging and publishing Visual Studio Code extensions.",
       "latest_stable": "4.1.1",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -60884,7 +60884,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Library of web-related functions.",
+      "summary": "w3lib is a Python library of web-related functions, such as removing comments or tags from HTML, extracting base URLs, translating entities, sanitizing URLs and converting pages to unicode.",
       "latest_stable": "2.6.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",
@@ -60993,7 +60993,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Waitress WSGI server.",
+      "summary": "Waitress is a production-quality pure-Python WSGI server with very acceptable performance, no non-stdlib dependencies, running on CPython and PyPy with HTTP/1.0 and HTTP/1.1 support.",
       "latest_stable": "3.0.2",
       "license_spdx": "Zope Public License",
       "software_status": "active",
@@ -61230,7 +61230,7 @@
       "tags": [
         "python"
       ],
-      "summary": "Filesystem events monitoring.",
+      "summary": "watchdog provides a Python API and shell utilities to monitor file system events: schedule an event handler on paths with an Observer, recursively or as a context manager.",
       "latest_stable": "7.1.1",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -61366,7 +61366,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Wildcard/glob file name matcher.",
+      "summary": "Wildcard Match (wcmatch) translates glob patterns to regular expressions for iterating and matching file systems, providing enhanced fnmatch, glob and pathlib libraries following Bash features.",
       "latest_stable": "13.0",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -61545,7 +61545,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "CLI for webpack & friends.",
+      "summary": "webpack-cli is the official command line interface of webpack: it provides the interface of options from webpack's configuration file, with CLI options overriding config-file options.",
       "latest_stable": "7.3.3",
       "license_spdx": "MIT",
       "software_status": "active",
@@ -61786,7 +61786,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Like which(1) unix command.",
+      "summary": "which is like the unix which utility: it finds the first instance of a specified executable in the PATH environment variable, without caching results when PATH changes.",
       "latest_stable": "7.0.0",
       "license_spdx": "ISC",
       "software_status": "active",
@@ -62697,7 +62697,7 @@
       "tags": [
         "python"
       ],
-      "summary": "Python binding for xxHash.",
+      "summary": "xxhash is a Python binding for the xxHash library by Yann Collet, installed with pip install xxhash or conda install -c conda-forge python-xxhash.",
       "latest_stable": "4.1.0",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
@@ -62874,7 +62874,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Download market data from Yahoo!",
+      "summary": "yfinance offers a Pythonic way to fetch financial and market data from Yahoo! Finance's API, downloading market data from Yahoo! Finance.",
       "latest_stable": "1.8.0",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
@@ -62948,7 +62948,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "CLI tool for running Yeoman generators.",
+      "summary": "yo is the CLI for running Yeoman generators: Yeoman helps kickstart new projects by prescribing best practices, and a generator is a plugin run with yo to scaffold complete projects.",
       "latest_stable": "8.1.0",
       "license_spdx": "BSD-2-Clause",
       "software_status": "active",
@@ -63467,7 +63467,7 @@
       "tags": [
         "open-source"
       ],
-      "summary": "Zstandard bindings for Python.",
+      "summary": "python-zstandard provides Python bindings for the Zstandard compression library, with a C extension and CFFI interface exposing a rich, Pythonic interface to the underlying C API.",
       "latest_stable": "0.26.0",
       "license_spdx": "BSD-3-Clause",
       "software_status": "active",

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "@octokit/rest"
 aliases: []
-summary: "GitHub REST API client for Node.js."
+summary: '@octokit/rest is a GitHub REST API client for JavaScript, used in Node via import { Octokit } from "@octokit/rest" and in browsers via esm.sh.'
 primary_category: "infrastructure-ops"
 subcategory: "cloud-hosting"
 tags: ["open-source"]
@@ -56,6 +56,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40octokit%2Frest). npm time: major 14 last published 2018-02-09; major 17 first published 2020-02-03; zero publishes since || npm time: major 15…'
     source_url: https://registry.npmjs.org/%40octokit%2Frest
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@octokit/rest). Registry channel=registry (npm package page for @octokit/rest; spec.package_name matches): ''> GitHub REST API client for JavaScript''; usage ta…'
+    source_url: https://www.npmjs.com/package/@octokit/rest
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

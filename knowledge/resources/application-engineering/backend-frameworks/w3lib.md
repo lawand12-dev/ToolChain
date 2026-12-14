@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "w3lib"
 aliases: []
-summary: "Library of web-related functions."
+summary: w3lib is a Python library of web-related functions, such as removing comments or tags from HTML, extracting base URLs, translating entities, sanitizing URLs and converting pages to unicode.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-14"
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/scrapy/w3lib). README.rst Overview: ''This is a Python library of web-related functions, such as:'' followed by removing comments/tags from HTML, extracting base url, tran…'
+    source_url: https://github.com/scrapy/w3lib
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

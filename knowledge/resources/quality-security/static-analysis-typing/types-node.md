@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "Node.js types"
 aliases: []
-summary: "TypeScript definitions for node."
+summary: '@types/node contains type definitions for node (nodejs.org), with files exported from DefinitelyTyped''s types/node directory, including dependencies such as undici-types.'
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Fnode). npm registry @types/node@26.6.12 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript de…'
     source_url: https://registry.npmjs.org/%40types%2Fnode
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@types/node). Registry channel=registry (npm package page for @types/node; spec.package_name matches): ''This package contains type definitions for node (https…'
+    source_url: https://www.npmjs.com/package/@types/node
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

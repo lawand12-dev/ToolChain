@@ -5,7 +5,7 @@ record_revision: 1
 kind: "developer_tool"
 name: "yo"
 aliases: []
-summary: "CLI tool for running Yeoman generators."
+summary: 'yo is the CLI for running Yeoman generators: Yeoman helps kickstart new projects by prescribing best practices, and a generator is a plugin run with yo to scaffold complete projects.'
 primary_category: "developer-tools"
 subcategory: "terminal-shells"
 tags: ["open-source"]
@@ -124,6 +124,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/yo). npm time: major 1 last published 2016-09-01; major 3 first published 2019-07-01; zero publishes since || npm time: major 2 last published 20…'
     source_url: https://registry.npmjs.org/yo
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-013
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/yeoman/yo). README: ''Yeoman helps you to kickstart new projects, prescribing best practices and tools to help you stay productive.''; ''A generator is basically a plugin t…'
+    source_url: https://github.com/yeoman/yo
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

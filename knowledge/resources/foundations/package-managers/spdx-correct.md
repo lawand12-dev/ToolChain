@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "spdx-correct"
 aliases: []
-summary: "correct invalid SPDX expressions."
+summary: spdx-correct corrects invalid SPDX license expressions, turning 'mit' into 'MIT' and 'Apache 2' into 'Apache-2.0', and returns null for licenses it does not recognize.
 primary_category: "foundations"
 subcategory: "package-managers"
 tags: ["open-source"]
@@ -71,6 +71,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jslicense/spdx-correct.js). npm registry spdx-correct@4.0.0 (main/types/exports inspected) plus README for jslicense/spdx-correct.js describing “correct invalid SP…'
     source_url: https://github.com/jslicense/spdx-correct.js
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/spdx-correct). Registry channel=registry (npm package page for spdx-correct; spec.package_name matches): usage examples "correct(''mit''), ''MIT''", "correct(''Apa…'
+    source_url: https://www.npmjs.com/package/spdx-correct
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

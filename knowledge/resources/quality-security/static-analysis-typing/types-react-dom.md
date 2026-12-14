@@ -5,7 +5,7 @@ record_revision: 1
 kind: "library"
 name: "@types/react-dom"
 aliases: []
-summary: "TypeScript definitions for react-dom."
+summary: '@types/react-dom contains type definitions for react-dom (react.dev), exported from DefinitelyTyped''s types/react-dom directory, with @types/react as a peer dependency.'
 primary_category: "quality-security"
 subcategory: "static-analysis-typing"
 tags: ["open-source"]
@@ -60,6 +60,12 @@ evidence:
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Freact-dom). npm registry @types/react-dom@19.3.0 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “Type…'
     source_url: https://registry.npmjs.org/%40types%2Freact-dom
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-007
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://www.npmjs.com/package/@types/react-dom). Registry channel=registry (npm package page for @types/react-dom; spec.package_name matches): ''This package contains type definitions for r…'
+    source_url: https://www.npmjs.com/package/@types/react-dom
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'

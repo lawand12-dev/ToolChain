@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "wcmatch"
 aliases: []
-summary: "Wildcard/glob file name matcher."
+summary: Wildcard Match (wcmatch) translates glob patterns to regular expressions for iterating and matching file systems, providing enhanced fnmatch, glob and pathlib libraries following Bash features.
 primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source"]
@@ -69,6 +69,12 @@ evidence:
     claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/wcmatch/json). pypi releases: major 1 last published 2018-06-18; major 5 first published 2019-10-12; zero publishes since || pypi releases: major 2 la…'
     source_url: https://pypi.org/pypi/wcmatch/json
     source_tier: tier2_registry_advisory
+    version_scope: null
+    observed_at: '2026-12-14'
+  - id: ev-008
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/facelessuser/wcmatch). README Overview: ''Wildcard Match translates the more simple, path-centric syntax of glob patterns to regular expression for the purpose of iterati…'
+    source_url: https://github.com/facelessuser/wcmatch
+    source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
 unknowns:

@@ -5,7 +5,7 @@ record_revision: 2
 kind: "library"
 name: "tree-kill"
 aliases: []
-summary: "kill trees of processes."
+summary: tree-kill kills all processes in a process tree, including the root process, sending a signal (SIGTERM by default) to all descendant processes of a given pid.
 primary_category: "foundations"
 subcategory: "build-systems"
 tags: ["open-source"]
@@ -49,6 +49,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
+  - id: ev-005
+    claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pkrumins/node-tree-kill). README: ''Kill all processes in the process tree, including the root process.''; ''Sends signal signal to all children processes of the process wi…'
+    source_url: https://github.com/pkrumins/node-tree-kill
+    source_tier: tier1_official_primary
+    version_scope: null
+    observed_at: '2026-12-14'
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
