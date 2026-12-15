@@ -77,11 +77,6 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function describe(state: RevisionState): string {
-  if (state.kind === "ok") return String(state.value);
-  return state.kind;
-}
-
 /** Assert `after` increased over `before`; absent `before` means a new file (must at least parse). */
 function checkIncrease(
   failures: string[],

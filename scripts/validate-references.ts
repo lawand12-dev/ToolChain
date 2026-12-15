@@ -88,26 +88,28 @@ export function checkDuplicateRepositories(records: CatalogRecord[]): {
 } {
   const problems: string[] = [];
   const warnings: string[] = [];
-  const seenRepos = new Map<string, CatalogRecord>();
+  const byRepo = new Map<string, CatalogRecord[]>();
   for (const r of records) {
+    if (r.id.startsWith("skill:")) continue;
     const repo = normalizeUrl(r.links?.repository);
     if (!repo) continue;
-    const prev = seenRepos.get(repo);
-    if (!prev) {
-      seenRepos.set(repo, r);
-      continue;
-    }
-    if (r.id.startsWith("skill:")) {
-      seenRepos.set(repo, r);
-      continue;
-    }
-    const prevKey = packageIdentityKey(prev);
-    const key = packageIdentityKey(r);
-    const detail = `duplicate repository URL "${repo}" between ${prev.id} and ${r.id}`;
-    if (prevKey !== null && prevKey === key) {
-      problems.push(`${detail} (same package identity "${key}")`);
-    } else {
-      warnings.push(detail);
+    byRepo.set(repo, [...(byRepo.get(repo) ?? []), r]);
+  }
+  for (const [repo, group] of byRepo) {
+    for (let i = 0; i < group.length; i++) {
+      for (let j = i + 1; j < group.length; j++) {
+        const a = group[i];
+        const b = group[j];
+        if (!a || !b) continue;
+        const aKey = packageIdentityKey(a);
+        const bKey = packageIdentityKey(b);
+        const detail = `duplicate repository URL "${repo}" between ${a.id} and ${b.id}`;
+        if (aKey !== null && aKey === bKey) {
+          problems.push(`${detail} (same package identity "${aKey}")`);
+        } else {
+          warnings.push(detail);
+        }
+      }
     }
   }
   return { problems, warnings };
@@ -182,6 +184,7 @@ function main(): void {
       ...(r.fit?.use_when ?? []).flatMap((f) => f.evidence_ids),
       ...(r.fit?.avoid_when ?? []).flatMap((f) => f.evidence_ids),
       ...(r.fit?.tradeoffs ?? []).flatMap((f) => f.evidence_ids),
+      ...(r.profile?.capabilities ?? []).flatMap((c) => c.evidence_ids ?? []),
       ...(r.relationships ?? []).flatMap((c) => c.evidence_ids),
     ];
     for (const ref of refs) {

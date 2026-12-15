@@ -49,25 +49,34 @@ for (const [alias, owners] of aliasOwners) {
   }
 }
 
-const subcategories = new Set(
-  taxonomy.categories.flatMap((category) => category.subcategories.map((sub) => sub.slug)),
+const subcategoriesByCategory = new Map(
+  taxonomy.categories.map(
+    (category) => [category.slug, new Set(category.subcategories.map((sub) => sub.slug))] as const,
+  ),
 );
 const subcategoryCount = new Map<string, number>();
 for (const record of records) {
   if (record.subcategory) {
     subcategoryCount.set(record.subcategory, (subcategoryCount.get(record.subcategory) ?? 0) + 1);
-    if (!subcategories.has(record.subcategory)) {
-      errors.push(`${record.id}: unknown subcategory "${record.subcategory}"`);
+    const allowed = record.primary_category
+      ? subcategoriesByCategory.get(record.primary_category)
+      : undefined;
+    if (!allowed?.has(record.subcategory)) {
+      errors.push(
+        `${record.id}: unknown subcategory "${record.subcategory}" under "${record.primary_category}"`,
+      );
     }
   }
 
   const known = evidenceIds(record);
   const referenced = [
+    ...(record.license?.evidence_ids ?? []),
+    ...(record.pricing?.evidence_ids ?? []),
     ...(record.fit?.use_when ?? []),
     ...(record.fit?.avoid_when ?? []),
     ...(record.fit?.tradeoffs ?? []),
     ...(record.profile?.capabilities ?? []),
-  ].flatMap((item) => item.evidence_ids ?? []);
+  ].flatMap((item) => (typeof item === "string" ? [item] : (item.evidence_ids ?? [])));
   for (const edge of record.relationships ?? []) {
     referenced.push(...(edge.evidence_ids ?? []));
     if (!byId.has(edge.target_id)) {

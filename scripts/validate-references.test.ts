@@ -125,6 +125,30 @@ describe("checkDuplicateRepositories", () => {
     expect(bothMissing.warnings).toHaveLength(1);
   });
 
+  it("compares every pair in a shared-repository group, not just the first record", () => {
+    const a = makeRecord({
+      id: "tech:pkg-a",
+      spec: { package_name: "pkg-a" },
+      links: { official_site: null, documentation: null, repository: MONOREPO },
+    });
+    const b = makeRecord({
+      id: "tech:pkg-b",
+      spec: { package_name: "pkg-b" },
+      links: { official_site: null, documentation: null, repository: MONOREPO },
+    });
+    const c = makeRecord({
+      id: "tech:pkg-b-copy",
+      spec: { package_name: "pkg-b" },
+      links: { official_site: null, documentation: null, repository: MONOREPO },
+    });
+
+    const { problems, warnings } = checkDuplicateRepositories([a, b, c]);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("tech:pkg-b");
+    expect(problems[0]).toContain("tech:pkg-b-copy");
+    expect(warnings).toHaveLength(2);
+  });
+
   it("reports nothing for distinct repositories or skill: records", () => {
     const a = makeRecord({
       id: "tech:a",
