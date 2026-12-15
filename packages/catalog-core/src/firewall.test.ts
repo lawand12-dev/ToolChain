@@ -463,7 +463,10 @@ describe("evaluateDependencyProposals with repo policy", () => {
     const [noAge] = evaluateDependencyProposals([record], [{ name: "Clean Tool" }], {
       policy: { license_policy: "any", min_package_age_days: 30 },
     });
-    expect(noAge?.verdict).toBe("pass");
+    // Missing age under a min-age policy is unknown, not safe (matches the
+    // registry/cooldown branches).
+    expect(noAge?.verdict).toBe("unknown");
+    expect(noAge?.reason_codes).toContain("policy-package-age");
   });
 
   it("applies proposal-only policy rules to unresolved proposals", () => {
@@ -602,7 +605,7 @@ describe("release cooldown policy", () => {
     }
   });
 
-  it("leaves min_package_age_days behavior unchanged", () => {
+  it("flags missing age under min_package_age_days as unknown", () => {
     // Young by age_days still warns under min_package_age_days, even with an
     // old publish date; publish data alone never computes age.
     const [young] = evaluateDependencyProposals(
@@ -613,14 +616,14 @@ describe("release cooldown policy", () => {
     expect(young?.verdict).toBe("unknown");
     expect(young?.reason_codes).toContain("policy-package-age");
 
-    // No age_days and a fresh release date: min age stays silent (unchanged)
-    // and no cooldown is configured.
+    // No age_days: missing age under a min-age policy is unknown, not safe.
     const [noAge] = evaluateDependencyProposals(
       [cleanRecord()],
       [{ name: "Clean Tool", published_at: "2026-12-11" }],
       { policy: { license_policy: "any", min_package_age_days: 30 }, now },
     );
-    expect(noAge?.verdict).toBe("pass");
+    expect(noAge?.verdict).toBe("unknown");
+    expect(noAge?.reason_codes).toContain("policy-package-age");
   });
 
   it("counts a fresh release as blocking in the preflight receipt", () => {

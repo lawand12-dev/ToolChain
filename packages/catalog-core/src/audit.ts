@@ -451,7 +451,16 @@ function findTagClose(
 }
 
 /** VCS/URL reference prefixes skipped by the requirements parser (input already lowercased+trimmed). */
-const VCS_OR_URL_PREFIXES = ["https://", "http://", "git+", "git", "hg+", "svn+", "bzr+"];
+const VCS_OR_URL_PREFIXES = [
+  "https://",
+  "http://",
+  "git+",
+  "git://",
+  "git@",
+  "hg+",
+  "svn+",
+  "bzr+",
+];
 
 function hasVcsOrUrlPrefix(lowerTrimmed: string): boolean {
   return VCS_OR_URL_PREFIXES.some((p) => lowerTrimmed.startsWith(p));
@@ -744,7 +753,8 @@ export function parsePackageLockManifest(content: string): ParsedDependency[] {
     }
   }
   if (out.length === 0) {
-    const visit = (deps: Record<string, unknown>): void => {
+    const visit = (deps: Record<string, unknown>, depth: number): void => {
+      if (depth > 100) return;
       for (const [name, entry] of Object.entries(deps)) {
         if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
         const rec = entry as Record<string, unknown>;
@@ -762,13 +772,13 @@ export function parsePackageLockManifest(content: string): ParsedDependency[] {
         }
         const nested = rec["dependencies"];
         if (nested && typeof nested === "object" && !Array.isArray(nested)) {
-          visit(nested as Record<string, unknown>);
+          visit(nested as Record<string, unknown>, depth + 1);
         }
       }
     };
     const deps = lock["dependencies"];
     if (deps && typeof deps === "object" && !Array.isArray(deps)) {
-      visit(deps as Record<string, unknown>);
+      visit(deps as Record<string, unknown>, 0);
     }
   }
   return out;
@@ -2215,6 +2225,7 @@ function derivePackageLockDirectness(content: string): Map<string, SbomDirectnes
   }
 
   const visit = (deps: unknown, depth: number): void => {
+    if (depth > 100) return;
     if (!deps || typeof deps !== "object" || Array.isArray(deps)) return;
     for (const [name, entry] of Object.entries(deps as Record<string, unknown>)) {
       set(name, depth === 0 ? "direct" : "transitive");

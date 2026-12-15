@@ -7,6 +7,7 @@
  */
 import type { RepoPolicy } from "./policy.js";
 import type { CatalogRecord } from "./types.js";
+import { extractMajorVersion } from "./version.js";
 
 export type LicensePolicy = "permissive-only" | "no-copyleft" | "any";
 
@@ -100,11 +101,6 @@ const HIGH_RISK_STATUS = new Set([
 ]);
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-function firstIntGroup(raw: string): string | null {
-  const match = raw.match(/\d+/);
-  return match ? match[0] : null;
-}
 
 function parseTime(value: string | Date | null | undefined): number | null {
   if (!value) return null;
@@ -362,13 +358,15 @@ function proposalPolicyCodes(
     unknownCodes.push("policy-install-scripts");
   }
 
-  if (
-    policy.min_package_age_days !== undefined &&
-    typeof proposal.age_days === "number" &&
-    Number.isFinite(proposal.age_days) &&
-    proposal.age_days < policy.min_package_age_days
-  ) {
-    unknownCodes.push("policy-package-age");
+  if (policy.min_package_age_days !== undefined) {
+    if (typeof proposal.age_days === "number" && Number.isFinite(proposal.age_days)) {
+      if (proposal.age_days < policy.min_package_age_days) {
+        unknownCodes.push("policy-package-age");
+      }
+    } else {
+      // Missing age under a min-age policy is unknown, not safe.
+      unknownCodes.push("policy-package-age");
+    }
   }
 
   const cooldown = policy.release_cooldown_days ?? 0;
@@ -447,7 +445,7 @@ function checkResolved(
   nowTime: number,
 ): DependencyCheck {
   const versionRaw = proposal.version?.trim() ? proposal.version.trim() : null;
-  const versionMajor = versionRaw ? firstIntGroup(versionRaw) : null;
+  const versionMajor = versionRaw ? extractMajorVersion(versionRaw) : null;
   const tracked = record.versions?.tracked_majors ?? [];
   const eolMajors = tracked.filter((m) => m.status === "eol").map((m) => m.major);
   const { advisories, max_cvss: maxCvss } = summarizeAdvisories(record);
@@ -503,10 +501,13 @@ function checkResolved(
   }
   const latestStable = record.versions?.latest_stable ?? null;
   if (versionRaw && tracked.length === 0 && latestStable) {
-    const latestMajor = firstIntGroup(latestStable);
+    const latestMajor = extractMajorVersion(latestStable);
     if (versionRaw !== latestStable.trim() && versionMajor !== latestMajor) {
       unknownCodes.push("version-unverified");
     }
+  } else if (versionRaw && tracked.length === 0 && !latestStable) {
+    // No version facts at all to check a proposed version against.
+    unknownCodes.push("version-unverified");
   }
   const proposalKind = proposal.kind?.trim() ? proposal.kind.trim() : null;
   if (proposalKind && proposalKind !== record.kind) {
@@ -584,7 +585,7 @@ function checkResolved(
     advisories,
     eol_majors: eolMajors,
     lifecycle_status: lifecycleStatus,
-    maintenance_risk: maintenanceRiskFor(record),
+    maintenance_risk: maintenanceRiskFor(record, new Date(nowTime)),
     vetting: buildVetting(record),
     note,
   };

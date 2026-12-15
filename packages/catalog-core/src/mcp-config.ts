@@ -509,11 +509,16 @@ function buildCommandPreview(tokens: string[]): string {
   for (const token of tokens) {
     const lower = token.toLowerCase();
     if (maskNext) {
-      masked.push(maskPreviewToken(token));
+      masked.push(maskSecret(token));
       maskNext = false;
       continue;
     }
-    if (SECRET_FLAG_NAMES.has(lower)) {
+    if (
+      SECRET_FLAG_NAMES.has(lower) ||
+      /^--[a-z0-9-]*(token|secret|password|passwd|auth|credential|api-key|apikey|access-key|private-key)/.test(
+        lower,
+      )
+    ) {
       masked.push(token);
       maskNext = true;
       continue;
@@ -577,7 +582,11 @@ function urlHasAuth(url: string): boolean {
 }
 
 function hasHeaderAuth(headers: Record<string, unknown>): boolean {
-  return Object.entries(headers).some(([, value]) => {
+  return Object.entries(headers).some(([key, value]) => {
+    const name = key.trim().toLowerCase();
+    if (!AUTH_HEADER_NAMES.has(name) && !/auth|api-key|apikey|token|secret/.test(name)) {
+      return false;
+    }
     if (typeof value === "string") return value.trim() !== "";
     return value !== null && value !== undefined;
   });
