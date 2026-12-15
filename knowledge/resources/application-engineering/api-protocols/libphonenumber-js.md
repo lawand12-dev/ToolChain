@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:libphonenumber-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Libphonenumber.js"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "libphonenumber-js"}
 links:
   official_site: null
-  documentation: https://gitlab.com/catamphetamine/libphonenumber-js#readme
-  repository: null
+  documentation: https://gitlab.com/catamphetamine/libphonenumber-js/-/blob/master/README.md
+  repository: https://gitlab.com/catamphetamine/libphonenumber-js
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.13.18 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.13.18", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-11-23"}, {major: "1", status: "current", released_at: "2018-01-21"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:phonenumbers"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "libphonenumber-js and phonenumbers both port Google's libphonenumber parsing logic, in JavaScript and Python respectively."
+    status: "conditional"
+    evidence_ids: ["ev-006", "ev-004"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "libphonenumber-js is a JavaScript and TypeScript library usable from Node.js applications."
+    status: "conditional"
+    evidence_ids: ["ev-007", "ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists libphonenumber-js version 1.13.18 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/libphonenumber-js", "source_tier": "tier2_registry_advisory", "version_scope": "1.13.18", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 49,845,695 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/libphonenumber-js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms libphonenumber-js module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/libphonenumber-js","source_tier":"tier2_registry_advisory","version_scope":"1.13.18","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:libphonenumber-js: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/libphonenumber-js).'
-    source_url: https://registry.npmjs.org/libphonenumber-js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official libphonenumber-js package.json on GitLab lists libphonenumber-js at version 1.13.18 under the MIT license.", source_url: "https://gitlab.com/catamphetamine/libphonenumber-js/-/raw/master/package.json", source_tier: "tier1_official_primary", version_scope: "1.13.18", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official libphonenumber-js LICENSE file on GitLab states the MIT license terms for the library.", source_url: "https://gitlab.com/catamphetamine/libphonenumber-js/-/raw/master/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official GitLab project is the canonical source repository for libphonenumber-js.", source_url: "https://gitlab.com/catamphetamine/libphonenumber-js", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official libphonenumber-js README on GitLab describes it as a smaller rewrite of Google's libphonenumber library in JavaScript and TypeScript."
+    source_url: "https://gitlab.com/catamphetamine/libphonenumber-js/-/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:typescript for tech:libphonenumber-js: README heading ''# libphonenumber-js'' + ''A simpler and smaller rewrite of Google Android''s [`libphonenumber`] library in javascript/typescript.'' (JavaScript has no…'
-    source_url: https://raw.githubusercontent.com/catamphetamine/libphonenumber-js/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official libphonenumber-js README describes the library as written in JavaScript and TypeScript, supporting its TypeScript usage."
+    source_url: "https://gitlab.com/catamphetamine/libphonenumber-js/-/raw/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official phonenumbers repository on GitHub presents phonenumbers as a Python library."
+    source_url: "https://github.com/daviddrysdale/python-phonenumbers"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Node.js site presents Node.js as an open-source, cross-platform JavaScript runtime."
+    source_url: "https://nodejs.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

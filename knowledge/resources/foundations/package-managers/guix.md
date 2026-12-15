@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guix"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "GNU Guix"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "GNU Project", "type": "foundation", "url": "https://guix.g
 links:
   official_site: "https://guix.gnu.org"
   documentation: "https://guix.gnu.org/manual/en/html_node/"
-  repository: null
+  repository: "https://git.savannah.gnu.org/cgit/guix.git/"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Canonical source is GNU Savannah; repository omitted to avoid presenting mirrors as canonical."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "1.5.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "1.5.0", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You need reproducible, rollable-back environments or a declarative OS (Guix System) defined in Scheme code."
@@ -40,16 +40,17 @@ fit:
 relationships:
   - {"target_id": "tech:nix", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Nix is the other declarative reproducible package system; Guix differs in Scheme-based definitions and GNU governance.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:apt", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apt imperatively installs distro binaries; Guix declaratively builds a profile/graph from source definitions.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew imperatively installs developer packages on macOS and Linux; Guix builds declarative, rollable profiles from source.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Guix store paths are content-addressed; still review channel commits and substitutes signing keys before trusting binaries."}
 evidence:
   - {"id": "ev-001", "claim": "GNU Guix source files declare GPLv3-or-later licensing for the Guix system and its package definitions.", "source_url": "https://git.savannah.gnu.org/cgit/guix.git/tree/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official GNU Guix manual describes Guix as a transactional, declarative package manager/system built on Guile Scheme.", "source_url": "https://guix.gnu.org/manual/en/html_node/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:guix: versions.latest_stable (source: https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/).'
-    source_url: https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official GNU Guix release announcement confirms GNU Guix 1.5.0 as the latest stable release."
+    source_url: "https://guix.gnu.org/en/blog/2026/gnu-guix-1.5.0-released/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Guix minor was not recorded; check guix.gnu.org/manual release news before pinning channels."
 spec:

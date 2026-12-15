@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:aurora
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Amazon Aurora"
 aliases: ["Aurora"]
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are already on AWS and need a managed MySQL- or PostgreSQL-compatible relational database with fast failover.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Amazon Aurora PostgreSQL-Compatible Edition targets PostgreSQL workloads wanting AWS-managed storage separation and failover.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Amazon Aurora MySQL-Compatible Edition offers MySQL compatibility with a distributed AWS storage layer.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:rds, relation: works_with, status: conditional, conditions: "Amazon Aurora clusters are provisioned and managed as RDS database engines through Amazon RDS.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -71,12 +72,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon Aurora as a managed relational database with separated distributed storage and compute.", source_url: "https://aws.amazon.com/aurora/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Aurora documentation covers MySQL- and PostgreSQL-compatible editions, clusters, and reader instances.", source_url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:aurora: license.spdx (source: https://aws.amazon.com/aurora/).'
-    source_url: https://aws.amazon.com/aurora/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "AWS presents Amazon Aurora as a managed relational database service on its official Aurora page."
+    source_url: "https://aws.amazon.com/aurora/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:aurora: pricing.tiers (source: https://aws.amazon.com/rds/aurora/pricing/).'
     source_url: https://aws.amazon.com/rds/aurora/pricing/

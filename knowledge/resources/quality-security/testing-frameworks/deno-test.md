@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deno-test"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Deno test runner"
 aliases: ["deno test"]
@@ -13,7 +13,7 @@ maintainer: {"name": "Deno", "type": "company", "url": "https://deno.com"}
 links:
   official_site: "https://deno.com"
   documentation: "https://docs.deno.com/"
-  repository: null
+  repository: "https://github.com/denoland/deno"
   changelog: null
   pricing: null
   security_advisories: null
@@ -27,13 +27,16 @@ software_status:
   note: "Built into Deno: *_test.ts/js discovery, Deno.test steps, permissions flags, coverage/lint/check integration, and JSON reporters per version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 2.9.9
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "Deno TypeScript/JavaScript projects wanting unit/integration tests with explicit permission flags and no test-framework dependency."
@@ -47,6 +50,7 @@ fit:
 relationships:
   - {"target_id": "tech:deno", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "deno test ships inside the Deno runtime and enforces Deno permissions/module rules while testing.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:vitest", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Deno's built-in permission-aware runner with Vitest's Vite/Node-ecosystem testing for JS/TS suites.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:jest", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Jest is the mainstream JavaScript test runner; deno test instead runs inside Deno with its permission model.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -56,12 +60,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Deno repository containing the test runner is distributed under the MIT license; repository link omitted here because tech:deno already uses it.", "source_url": "https://github.com/denoland/deno", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Deno documentation describes the deno test command, --allow permissions, and test discovery.", "source_url": "https://docs.deno.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:deno-test: versions.latest_stable (source: https://deno.com).'
-    source_url: https://deno.com
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official denoland/deno release v2.9.9 confirms Deno latest stable version 2.9.9."
+    source_url: "https://github.com/denoland/deno/releases/tag/v2.9.9"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.9"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Deno version was not pinned in this entry; check deno.com/GitHub releases before pinning."
   - "@std/assert and @std/testing APIs evolve separately from the built-in runner; pin JSR dependencies for assertions."

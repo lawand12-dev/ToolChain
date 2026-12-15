@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:extjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ext JS"
 aliases: ["Sencha Ext JS"]
@@ -35,13 +35,16 @@ software_status:
   note: "Commercially licensed product; confirm the edition and licence terms applicable to your version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '8.1'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "8"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You are building a data-heavy enterprise web application and want Sencha's grid, form, chart, and data widgets under commercial support.", evidence_ids: ["ev-002"]}
@@ -54,6 +57,7 @@ fit:
 relationships:
   - {target_id: "tech:mui", relation: "alternative_to", status: "conditional", conditions: "MUI is an open-source React component library; Ext JS is a commercial standalone widget framework with its own data layer.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap provides open-source CSS and JavaScript components; Ext JS provides a commercial widget framework and data package.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:angular", relation: "alternative_to", status: "conditional", conditions: "Angular is an open-source TypeScript framework with components and data binding, unlike Sencha's commercial Ext JS widget framework.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,12 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sencha presents Ext JS on sencha.com as its commercial JavaScript framework product, so no SPDX identifier is claimed in this record.", source_url: "https://www.sencha.com/products/extjs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sencha Ext JS documentation covers the component model, data package, grids, forms, charts, and MVVM application structure.", source_url: "https://docs.sencha.com/extjs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:extjs: license.spdx (source: https://www.sencha.com/products/extjs/).'
-    source_url: https://www.sencha.com/products/extjs/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Sencha presents Ext JS as its commercial JavaScript framework product sold under proprietary licence terms rather than an SPDX licence."
+    source_url: "https://www.sencha.com/products/extjs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:extjs: pricing.tiers (source: https://jp.sencha.com/product-packages-and-pricing/).'
     source_url: https://jp.sencha.com/product-packages-and-pricing/

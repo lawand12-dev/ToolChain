@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitbook"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GitBook"
 aliases: ["GitBook (hosted)"]
@@ -47,12 +47,15 @@ software_status:
   note: "Modern hosted GitBook platform; the legacy open-source GitBook 3 generator is discontinued and is not this product."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You want hosted, collaborative documentation publishing with search and a custom domain without running infrastructure.", evidence_ids: ["ev-002"]}
@@ -65,6 +68,7 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both publish documentation sites; Docusaurus is a free repo-built static generator, GitBook is a hosted collaborative platform.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vitepress", relation: "alternative_to", conditions: "Both serve searchable docs; VitePress builds static pages from your repo, GitBook hosts collaborative editing and publishing.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:hugo", relation: "alternative_to", conditions: "Hugo builds static documentation sites from a repository, unlike GitBook's hosted collaborative publishing.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]
@@ -72,12 +76,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official GitBook site describes GitBook as a documentation platform for publishing product and knowledge-base content.", source_url: "https://www.gitbook.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GitBook documentation covers spaces, publishing, Git sync, and site customisation.", source_url: "https://docs.gitbook.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gitbook: license.spdx (source: https://www.gitbook.com/).'
-    source_url: https://www.gitbook.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official GitBook site describes its hosted documentation platform offered under proprietary SaaS terms rather than an SPDX licence."
+    source_url: "https://www.gitbook.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:gitbook: pricing.tiers (source: https://www.gitbook.com/pricing).'
     source_url: https://www.gitbook.com/pricing

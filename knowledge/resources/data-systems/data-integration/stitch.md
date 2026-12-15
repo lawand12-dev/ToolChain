@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:stitch
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Stitch (Talend)"
 summary: "Managed cloud ELT service that replicates databases and SaaS sources into data warehouses using Singer-based taps and scheduled extraction."
@@ -14,7 +14,7 @@ maintainer:
   url: "https://www.talend.com"
 links:
   official_site: "https://www.stitchdata.com"
-  documentation: null
+  documentation: "https://www.stitchdata.com/docs"
   repository: null
   pricing: "https://www.stitchdata.com/pricing/"
 license:
@@ -43,13 +43,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "Your team wants a managed ELT service replicating databases and SaaS sources into a warehouse on a schedule.", evidence_ids: ["ev-002"]}
@@ -74,12 +74,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Official Stitch pricing page lists managed ELT plans scaled by destination, sources, users, and replicated row volume.", source_url: "https://www.stitchdata.com/pricing/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Stitch site describes Stitch as simple, extensible ETL built for data teams.", source_url: "https://www.stitchdata.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:stitch: pricing.tiers (source: https://www.stitchdata.com/pricing/).'
-    source_url: https://www.stitchdata.com/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Stitch pricing page lists managed ELT plans scaled by replicated row volume, destinations, sources, and users."
+    source_url: "https://www.stitchdata.com/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Current Stitch pricing amounts, plan limits, and connector counts were not verified in this record."

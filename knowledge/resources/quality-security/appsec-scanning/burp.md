@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:burp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Burp Suite"
 aliases: ["burp-suite-professional", "burp-suite-community"]
@@ -41,13 +41,13 @@ software_status:
   note: "Intercepting proxy + Burp Scanner (Professional); extensions via BApp Store; DAST in CI via Burp Scanner/Enterprise where licensed."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.12.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "An authorised web/API assessment needs manual proxy-driven testing plus automated scanning against staging/test targets."
@@ -71,6 +71,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Pair Burp web-app testing with Nmap host-service discovery in an authorised assessment."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:sqlmap"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Burp Suite manual testing can be paired with sqlmap for automated SQL injection detection in authorised assessments."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:
@@ -98,12 +105,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2026.12.2"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:burp: license.spdx (source: https://portswigger.net/burp).'
-    source_url: https://portswigger.net/burp
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "PortSwigger presents Burp Suite as its web security testing product on its official Burp page."
+    source_url: "https://portswigger.net/burp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:burp: pricing.tiers (source: https://portswigger.net/pricing).'
     source_url: https://portswigger.net/pricing

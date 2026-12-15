@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:browserstack"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "BrowserStack"
 aliases: ["browserstack-automate"]
@@ -26,13 +26,13 @@ software_status:
   note: "Automate (WebDriver/Selenium), App Automate, and related products run tests on hosted real-device and browser infrastructure reached over the network."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Cross-browser and real-device coverage is needed without buying devices or running a browser farm."
@@ -46,6 +46,7 @@ fit:
 relationships:
   - {"target_id": "tech:selenium", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "BrowserStack Automate executes standard Selenium WebDriver sessions on hosted browsers and devices.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:playwright", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Playwright suites can target BrowserStack's hosted browsers through its Playwright integration endpoints.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:browserbase", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "BrowserStack and Browserbase both provide hosted browser infrastructure for automated testing and browser agents.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -55,12 +56,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "BrowserStack is a commercial hosted cross-browser testing platform; no SPDX licence is pinned here.", "source_url": "https://www.browserstack.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official BrowserStack pages describe hosted WebDriver/Selenium testing across browsers and real devices.", "source_url": "https://www.browserstack.com/automate", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:browserstack: pricing.tiers (source: https://www.browserstack.com/pricing).'
-    source_url: https://www.browserstack.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official BrowserStack pricing page presents pricing plans for BrowserStack testing products."
+    source_url: "https://www.browserstack.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.browserstack.com/release-notes/en). Release notes are dated feature entries: ''December 02, 2026'', ''BrowserStack Accessibility Toolkit now avail…'
     source_url: https://www.browserstack.com/release-notes/en

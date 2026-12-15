@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vorflux"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Vorflux"
 aliases: []
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want agents to own recurring responsibilities (planned, designed, built, tested, reviewed on cloud machines) and surface PRs/decisions in Slack/desktop instead of interactive prompting."
@@ -104,42 +104,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:vorflux: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes."
+    source_url: "https://vorflux.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:vorflux: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start."
+    source_url: "https://vorflux.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:vorflux: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Y Combinator directory page lists Vorflux in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/vorflux"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:vorflux: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official site describes Vorflux AutoBots, PR reviews, scheduled/event sessions, cloud execution, memory/context, and BYO-subscription pricing modes."
+    source_url: "https://vorflux.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:vorflux: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing: prepaid credits, machine hours by size ($0.2117-$3.3868/hr), tokens at provider rates or via your Claude/Codex plan; $70 free credits to start."
+    source_url: "https://vorflux.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:vorflux: license.spdx (source: https://vorflux.com/pricing).'
-    source_url: https://vorflux.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Y Combinator directory page lists Vorflux in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/vorflux"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Proprietary service license terms were not pinned here."
   - "Token prices per model change; the pricing page rate table is the source to re-check."

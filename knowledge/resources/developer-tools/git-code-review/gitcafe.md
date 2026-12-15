@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitcafe"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "GitCafe"
 aliases: ["git.cafe", "Cafe CLI"]
@@ -53,13 +53,13 @@ software_status:
   note: "Hosted Git platform in public beta (private repos free during beta); GitHub import/sync is one-way or both-ways per repo."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want stacked pull requests reviewed and merged in order, standalone or synced with GitHub."
@@ -120,42 +120,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:gitcafe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official GitCafe site describes Git hosting, code review, and stacked PRs usable alone or synced with GitHub, plus the Cafe CLI and agent skills."
+    source_url: "https://git.cafe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:gitcafe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists Free $0, Pro $20/month, Team $40/seat/month (5x) or $80/seat/month (10x), and Enterprise contact-sales, with per-plan repo/storage/transfer limits."
+    source_url: "https://git.cafe/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:gitcafe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "YC directory lists GitCafe (git.cafe) as a Summer 2026 company."
+    source_url: "https://www.ycombinator.com/companies/gitcafe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:gitcafe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official GitCafe site describes Git hosting, code review, and stacked PRs usable alone or synced with GitHub, plus the Cafe CLI and agent skills."
+    source_url: "https://git.cafe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitnexus for tech:gitcafe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists Free $0, Pro $20/month, Team $40/seat/month (5x) or $80/seat/month (10x), and Enterprise contact-sales, with per-plan repo/storage/transfer limits."
+    source_url: "https://git.cafe/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:gitcafe: license.spdx (source: https://git.cafe/pricing).'
-    source_url: https://git.cafe/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "YC directory lists GitCafe (git.cafe) as a Summer 2026 company."
+    source_url: "https://www.ycombinator.com/companies/gitcafe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Self-hosting availability, CI/runner features, and the product licence were not pinned here; the git-dot-cafe GitHub org holds only mirror fixtures/forks."
 spec:

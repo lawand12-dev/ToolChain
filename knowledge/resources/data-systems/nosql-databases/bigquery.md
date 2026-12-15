@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bigquery
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Google BigQuery"
 aliases: ["BigQuery"]
@@ -44,13 +44,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Analysts need serverless SQL over very large datasets without provisioning or tuning warehouse clusters.", evidence_ids: ["ev-002"]}
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both run columnar analytical SQL; BigQuery is serverless and Google-managed while ClickHouse is operated as a database deployment.", evidence_ids: ["ev-002"]}
   - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Both answer analytical SQL; BigQuery is a hosted petabyte warehouse while DuckDB is an embedded local analytical engine.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:snowflake, relation: alternative_to, status: conditional, conditions: "BigQuery and Snowflake are both cloud data warehouses for analytical SQL; BigQuery is serverless and Google-managed.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -74,12 +75,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Google Cloud describes BigQuery as a serverless data warehouse for analytics at petabyte scale.", source_url: "https://cloud.google.com/bigquery", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official BigQuery documentation covers datasets, tables, partitioning, and standard SQL queries.", source_url: "https://cloud.google.com/bigquery/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:bigquery: license.spdx (source: https://cloud.google.com/bigquery).'
-    source_url: https://cloud.google.com/bigquery
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Google Cloud presents BigQuery as a serverless data warehouse for analytics on its official BigQuery page."
+    source_url: "https://cloud.google.com/bigquery"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:bigquery: pricing.tiers (source: https://cloud.google.com/bigquery/pricing).'
     source_url: https://cloud.google.com/bigquery/pricing

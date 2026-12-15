@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:algolia
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Algolia"
 summary: "Hosted search-as-a-service platform providing typo-tolerant full-text and hybrid search APIs with merchandising and relevance controls."
@@ -46,13 +46,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You want hosted search with relevance tuning and merchandising without operating a search cluster.", evidence_ids: ["ev-002"]}
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: tech:meilisearch, relation: alternative_to, status: conditional, conditions: "Both provide search APIs; Algolia is fully hosted while Meilisearch can be self-hosted.", evidence_ids: ["ev-002"]}
   - {target_id: tech:typesense, relation: alternative_to, status: conditional, conditions: "Both offer typo-tolerant search; Algolia adds hosted merchandising and relevance tooling.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:elasticsearch"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide full-text search APIs; Algolia is a managed hosted service while Elasticsearch is typically self-hosted or run as a managed cluster you operate."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -76,12 +83,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Algolia describes its platform as a hosted search and discovery service with search APIs and relevance tooling.", source_url: "https://www.algolia.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Algolia documentation covers indexing, search configuration, facets, and API clients.", source_url: "https://www.algolia.com/doc/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:algolia: license.spdx (source: https://www.algolia.com).'
-    source_url: https://www.algolia.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Algolia site presents Algolia as a hosted search and discovery platform sold under commercial plans."
+    source_url: "https://www.algolia.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:algolia: pricing.tiers (source: https://www.algolia.com/pricing).'
     source_url: https://www.algolia.com/pricing

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gdscript"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "GDScript"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "Godot Engine community", type: "community", url: "https://go
 links:
   official_site: "https://godotengine.org/"
   documentation: "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
-  repository: null
+  repository: "https://github.com/godotengine/godot"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Built into Godot Engine; the language ships with the engine rather than as a standalone runtime."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You write gameplay, UI, and tooling scripts inside Godot Engine and want tight scene-tree integration."
@@ -40,10 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:godot", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "GDScript is the built-in scripting language of Godot Engine, tightly integrated with its scene tree.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GDScript uses Python-like indentation and syntax but is independent from Python and tied to Godot.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are embeddable scripting languages; GDScript is built into Godot scenes and editor tooling while Lua is embedded host-side for extensibility."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Scripts run with engine privileges inside the editor and exported game; only run project code you trust."}
 evidence:
   - {"id": "ev-001", "claim": "The godotengine/godot repository LICENSE states Godot Engine, including GDScript, is distributed under the MIT license.", "source_url": "https://github.com/godotengine/godot/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Godot documentation describes GDScript as a high-level, gradually typed language built for Godot with indentation-based syntax.", "source_url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {id: "ev-003", claim: "Official Lua site describes Lua as a powerful, efficient, lightweight, embeddable scripting language.", source_url: "https://www.lua.org/about.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest Godot Engine version paired with GDScript was not recorded; check the Godot documentation for your release."
   - "Whether your project relies on static GDScript typing features beyond dynamically typed Variants was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openhack"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OpenHack"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://openhack.com"
   documentation: "https://openhack.com/docs"
-  repository: null
+  repository: "https://github.com/openhackai/openhack"
   changelog: null
   pricing: "https://openhack.com/pricing"
   security_advisories: null
@@ -44,13 +44,13 @@ software_status:
   note: "Hosted platform plus CLI; pricing page displays SOC2/HIPAA/GDPR compliance report badges via its trust site."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You ship fast and want AI codebase scanning, vulnerability management with autofix PRs, and security review on pull requests without hiring a large AppSec team."
@@ -111,42 +111,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer."
+    source_url: "https://openhack.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits."
+    source_url: "https://openhack.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists OpenHack (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/openhack"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official OpenHack pricing page describes an AI codebase-scanning and vulnerability-management platform with PR security reviews, secret scanning, supply-chain analysis, and an 'always on AI security engineer' footer."
+    source_url: "https://openhack.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:openhack: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists Free (Pay as you go) at $0 with 1 project and 5 free PR reviews/month, and Enterprise at custom pricing with pooled AI credits."
+    source_url: "https://openhack.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:openhack: license.spdx (source: https://openhack.com/pricing).'
-    source_url: https://openhack.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official openhackai/OpenHack repository presents OpenHack as an open-source agentic security scanner for source code."
+    source_url: "https://github.com/openhackai/openhack"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Enterprise/workload rates beyond the free allowances are custom and were not pinned here; obtain a quote for scan/PR-review volume."
   - "Exact model-routing and data-retention behavior for AI scanning was not pinned here; check official docs/privacy terms before connecting production repositories."

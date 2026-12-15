@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sdcc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "SDCC"
 aliases: ["Small Device C Compiler"]
@@ -12,7 +12,7 @@ tags: ["compiler", "embedded", "gpl", "cross-platform"]
 maintainer: {"name": "SDCC community", "type": "community", "url": "https://sdcc.sourceforge.io/"}
 links:
   official_site: "https://sdcc.sourceforge.io/"
-  documentation: null
+  documentation: "https://sdcc.sourceforge.net/doc/sdccman.pdf"
   repository: null
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "SDCC is actively maintained as the principal open-source C compiler for small microcontroller families."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "4.6.0", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "4.6.0", "lts": null, "tracked_majors": [{"major": "4", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You write firmware in C for 8051, Z80-class, STM8, or similar small microcontrollers and need an open cross-compiler."
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "SDCC compiles C source programs for small-device microcontroller targets.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:gcc", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GCC is the alternative compiler for larger processors; SDCC covers 8/16-bit microcontroller families GCC does not target.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:clang"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Clang is a general-purpose C compiler frontend for application platforms while SDCC targets 8/16-bit microcontroller families."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Compilers execute build scripts with your privileges; obtain SDCC from the project site and pin the exact release and port."}
 evidence:
   - {"id": "ev-001", "claim": "The SDCC project site presents SDCC as free software distributed under the GNU General Public License for small-device development.", "source_url": "https://sdcc.sourceforge.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

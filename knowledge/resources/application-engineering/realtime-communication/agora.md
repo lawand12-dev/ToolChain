@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agora"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Agora"
 aliases: ["Agora RTC"]
@@ -31,13 +31,13 @@ software_status:
   note: "Agora is a continuously updated managed SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You need hosted voice/video calls, live streaming, or realtime messaging SDKs without operating media infrastructure.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,13 @@ fit:
 relationships:
   - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "LiveKit offers an open-source self-hostable SFU plus cloud; Agora is a fully managed RTC SaaS.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pusher", relation: "alternative_to", status: "conditional", conditions: "Pusher focuses on hosted data pub/sub; Agora additionally provides managed RTC media and engagement SDKs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:100ms"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide managed realtime engagement; Agora centres on RTC and RTM channels and SDKs while 100ms centres on interactive live-video rooms, streaming, and recording."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -59,12 +66,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Agora presents Agora on agora.io as its managed realtime voice, video, and messaging platform.", source_url: "https://www.agora.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Agora documentation covers RTC voice/video, RTM messaging, tokens, client SDKs, and cloud recording integrations.", source_url: "https://docs.agora.io/en", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:agora: license.spdx (source: https://www.agora.io).'
-    source_url: https://www.agora.io
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Agora site presents Agora as a managed realtime voice, video, and messaging platform sold under commercial plans."
+    source_url: "https://www.agora.io"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:agora: pricing.tiers (source: https://www.agora.io/en/pricing/).'
     source_url: https://www.agora.io/en/pricing/

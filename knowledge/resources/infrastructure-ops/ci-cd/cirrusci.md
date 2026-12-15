@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cirrusci"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Cirrus CI"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: "Hosted CI service rolls continuously; the `cirrus` CLI/helper releases independently and is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want fast, simple cloud CI defined by a single `.cirrus.yml` with VM/container execution, dependency caching, and matrix/parallel tasks without running runners."
@@ -78,6 +78,13 @@ relationships:
     conditions: "Cirrus tasks commonly build/test inside Docker containers or cloud VMs with cached layers/images per official docs."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:circleci"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cirrus CI and CircleCI both provide hosted continuous integration pipelines from repository configuration."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -97,12 +104,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cirrusci: license.spdx (source: https://cirrus-ci.org/pricing).'
-    source_url: https://cirrus-ci.org/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Cirrus CI pricing documentation describes free public-repository access and paid private repository plans."
+    source_url: "https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:cirrusci: pricing.tiers (source: https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md).'
     source_url: https://raw.githubusercontent.com/cirruslabs/cirrus-ci-docs/master/docs/pricing.md

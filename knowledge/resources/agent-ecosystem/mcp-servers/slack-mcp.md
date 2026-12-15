@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:slack-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Slack MCP Server
 aliases:
@@ -22,7 +22,7 @@ maintainer:
 external_ids: {}
 links:
   official_site: https://docs.slack.dev/ai/slack-mcp-server/
-  documentation: null
+  documentation: https://docs.slack.dev/ai/slack-mcp-server/developing
   repository: null
   changelog: https://docs.slack.dev/changelog/2026/02/17/slack-mcp/
   pricing: null
@@ -57,13 +57,13 @@ software_status:
   note: Official hosted Slack MCP endpoint over Streamable HTTP; workspace admins approve MCP client apps.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your agent needs to search Slack messages/files/users/channels or send Slack messages through an official hosted endpoint.
@@ -80,6 +80,20 @@ fit:
     evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "resource:mcp-specification", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Slack MCP authentication relies on OAuth 2.0 Authorization Server Metadata discovery per the MCP spec for MCP clients.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: "tech:slack-bolt"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Slack MCP clients connect through a registered Slack app, the same Slack app model that Bolt frameworks build against."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "mcp:github-mcp-server"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are official MCP servers exposing a platform to agents; Slack MCP covers Slack workspace content and messages while GitHub MCP covers GitHub repositories and issues."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amazon-eks"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Amazon EKS"
 aliases: ["EKS", "Amazon Elastic Kubernetes Service"]
@@ -36,13 +36,13 @@ software_status:
   note: "Rolling AWS service; you choose a supported Kubernetes minor version per cluster and upgrade on AWS's support window."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "rolling"
   latest_stable: "1.37"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "1", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You run containerised workloads on Kubernetes and want AWS to operate the control plane while you own nodes and add-ons.", evidence_ids: ["ev-001", "ev-002"]}
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:kubernetes", relation: "requires", status: "verified", conditions: "EKS runs upstream Kubernetes; clusters expose the standard Kubernetes API with AWS-managed control-plane components.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:docker", relation: "works_with", status: "conditional", conditions: "Container images built for OCI runtimes run on EKS node groups regardless of where they were built.", evidence_ids: ["ev-001"]}
+  - target_id: "tech:amazon-ec2"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "EKS managed node groups run Kubernetes worker nodes on Amazon EC2 capacity."
+    status: "verified"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -65,12 +72,12 @@ evidence:
   - {id: "ev-001", claim: "Official EKS user guide covers cluster creation, managed node groups, Fargate profiles, IAM roles for service accounts and add-ons.", source_url: "https://docs.aws.amazon.com/eks/latest/userguide/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon EKS product page describes running Kubernetes on AWS with a managed control plane and worker nodes.", source_url: "https://aws.amazon.com/eks/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.37 confirmed via Official Amazon EKS docs 'Available versions on standard support': '1.37 1.36 1.35' currently available; release calendar lists 1.37 (EKS release Oct 1, 2026) as newest. (accessed 2026-12-12).", "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html", "source_tier": "tier1_official_primary", "version_scope": "1.37", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:amazon-eks: license.spdx (source: https://aws.amazon.com/eks/pricing/).'
-    source_url: https://aws.amazon.com/eks/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Amazon EKS pricing page presents EKS clusters under commercial usage-based pricing."
+    source_url: "https://aws.amazon.com/eks/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable release is not pinned for this rolling AWS service (null); supported Kubernetes minor versions rotate on AWS's schedule."
   - "Exact control-plane, node and load-balancer prices by Region were not pinned; confirm them on the live pricing page before budgeting."

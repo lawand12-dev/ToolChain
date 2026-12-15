@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:charles"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Charles Proxy"
 aliases: ["Charles Web Debugging Proxy", "Charles"]
@@ -50,12 +50,12 @@ software_status:
   note: "Long-established GUI web debugging proxy for HTTP/HTTPS inspection on desktop operating systems."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.2.3"
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You debug web or mobile HTTP/HTTPS traffic and need request/response inspection, rewriting, and breakpoints.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,7 @@ fit:
 relationships:
   - {target_id: "tech:mitmproxy", relation: "alternative_to", conditions: "Both intercept HTTP/HTTPS traffic for inspection; mitmproxy is open-source and scriptable in the terminal, Charles is a commercial GUI proxy.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wireshark", relation: "alternative_to", conditions: "Both inspect network traffic; Charles works at decoded HTTP/HTTPS request level, Wireshark dissects raw packets across protocols.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:owasp-zap", relation: "alternative_to", status: "conditional", conditions: "Charles and OWASP ZAP both intercept HTTP traffic for inspection; Charles is a commercial GUI proxy while ZAP is open source.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "local_process", "outbound_network"]
@@ -76,12 +77,12 @@ evidence:
   - {id: "ev-001", claim: "The official Charles Proxy site describes Charles as an HTTP proxy and web debugging tool for inspecting web and mobile traffic.", source_url: "https://www.charlesproxy.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Charles documentation covers SSL proxying, throttling, breakpoints, and request rewriting.", source_url: "https://www.charlesproxy.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.2.3 confirmed via Official Charles Proxy download page: 'Version 5.2.3 ... The latest version of Charles is 5.2.3'. (accessed 2026-12-12).", "source_url": "https://www.charlesproxy.com/download/", "source_tier": "tier1_official_primary", "version_scope": "5.2.3", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:charles: license.spdx (source: https://www.charlesproxy.com/buy/purchase-charles-licenses/).'
-    source_url: https://www.charlesproxy.com/buy/purchase-charles-licenses/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Charles Proxy licensing page presents options for purchasing Charles Proxy licenses."
+    source_url: "https://www.charlesproxy.com/buy/purchase-charles-licenses/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No SPDX identifier applies to this proprietary product; no public repository is linked here."

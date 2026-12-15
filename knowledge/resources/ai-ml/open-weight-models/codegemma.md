@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codegemma"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "CodeGemma"
 aliases: ["CodeGemma 2B", "CodeGemma 7B"]
@@ -37,13 +37,13 @@ software_status:
   note: "Fine-tuned Gemma code checkpoints (completion and instruction variants, 2B/7B); pin exact variant and revision."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need downloadable code-completion/chat weights derived from Gemma for self-hosted inference.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {"target_id": "tech:gemma", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "General Gemma family alternative; CodeGemma is the code-fine-tuned variant.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "CodeGemma checkpoints are published for the Hugging Face / Transformers ecosystem.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:codellama", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "CodeGemma and Code Llama are both code-focused language model families for code generation and completion.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -65,12 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Google states Gemma models are trained on an 8192-token context and describes CodeGemma 2B/7B code fine-tunes.", "source_url": "https://developers.googleblog.com/en/gemma-explained-overview-gemma-model-family-architectures/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Google publishes CodeGemma checkpoints on Hugging Face for download.", "source_url": "https://huggingface.co/google/codegemma-7b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:codegemma: license.spdx (source: https://gemma.ai/resources/terms/).'
-    source_url: https://gemma.ai/resources/terms/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Google's official Hugging Face model page for codegemma-7b publishes the CodeGemma 7B checkpoint details."
+    source_url: "https://huggingface.co/google/codegemma-7b"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Context window 8192 is the Gemma-family training length confirmed for CodeGemma; confirm per variant before relying on it."
   - "max_output_tokens is recorded as 4096, a conservative generation budget within the shared context, not a reported architecture cap; verify per variant."

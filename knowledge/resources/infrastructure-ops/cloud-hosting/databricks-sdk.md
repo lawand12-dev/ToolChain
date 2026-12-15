@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:databricks-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "databricks-sdk"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {pypi_package: "databricks-sdk"}
 links:
   official_site: "https://databricks-sdk-py.readthedocs.io"
-  documentation: null
-  repository: null
+  documentation: "https://databricks-sdk-py.readthedocs.io/en/latest/getting-started.html"
+  repository: "https://github.com/databricks/databricks-sdk-py"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.175.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.175.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2023-03-24"}]}
 fit:
   use_when:
@@ -96,105 +96,105 @@ relationships:
     evidence_ids: ["ev-018"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists databricks-sdk version 0.175.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/databricks-sdk/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.175.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 87,499,200 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/databricks-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms databricks-sdk module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/databricks-sdk/json","source_tier":"tier2_registry_advisory","version_scope":"0.175.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:databricks-sdk: versions.tracked_majors (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official databricks/databricks-sdk-py release v0.175.0 confirms databricks-sdk version 0.175.0.", source_url: "https://github.com/databricks/databricks-sdk-py/releases/tag/v0.175.0", source_tier: "tier1_official_primary", version_scope: "0.175.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official databricks-sdk-py LICENSE file states the Apache License 2.0 terms for the repository.", source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official databricks-sdk pyproject.toml at v0.175.0 declares the databricks-sdk package and its runtime dependencies.", source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/v0.175.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.175.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official databricks/databricks-sdk-py releases page publishes the databricks-sdk release history used for tracked majors."
+    source_url: "https://github.com/databricks/databricks-sdk-py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official databricks-sdk pyproject.toml at HEAD lists requests>=2.28.1,<3 among runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: requests<3,>=2.28.1 (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official databricks-sdk pyproject.toml at HEAD lists google-auth~=2.0 among runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: google-auth~=2.0 (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official databricks-sdk pyproject.toml at HEAD lists urllib3>=1.26,<3 among runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: urllib3<3,>=1.26 (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares pytest in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: pytest; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares pytest-cov in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares pytest-xdist>=3.6.1,<4.0 in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: pytest-xdist<4.0,>=3.6.1; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares pytest-mock in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares ruff==0.5.6 in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: ruff==0.5.6; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares wheel in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: wheel; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares ipython in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: ipython; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares openai in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: openai; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares httpx in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: httpx; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares grpcio>=1.81.1,<2 in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: grpcio<2,>=1.81.1; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official databricks-sdk pyproject.toml at HEAD declares build in its dev extra."
+    source_url: "https://raw.githubusercontent.com/databricks/databricks-sdk-py/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:databricks-sdk: PyPI requires_dist of databricks-sdk@0.175.0: build; extra == "dev" (source: https://pypi.org/pypi/databricks-sdk/json).'
-    source_url: https://pypi.org/pypi/databricks-sdk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official databricks/databricks-sdk-py repository is the canonical source repository for the Databricks SDK for Python."
+    source_url: "https://github.com/databricks/databricks-sdk-py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: registry draft applied to tech:databricks-sdk: maintainer.name, maintainer.type, maintainer.url (source: https://databricks-sdk-py.readthedocs.io/en/latest/).'
-    source_url: https://databricks-sdk-py.readthedocs.io/en/latest/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-020
     claim: 'Staging draft evidence: summary enriched from official page (source: https://databricks-sdk-py.readthedocs.io/en/latest/). Official docs: ''The Databricks SDK for Python includes functionality to accelerate development with Python for the Databricks Lakehous…'
     source_url: https://databricks-sdk-py.readthedocs.io/en/latest/

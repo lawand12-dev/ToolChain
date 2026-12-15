@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gcs"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Google Cloud Storage"
 aliases: ["GCS", "Google Cloud Storage (GCS)"]
@@ -36,13 +36,16 @@ software_status:
   note: "Rolling Google Cloud service; buckets have a chosen location and storage class, managed through APIs and IAM."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You store files, backups, media or data-lake objects in buckets and access them through Google Cloud APIs or client libraries.", evidence_ids: ["ev-001", "ev-002"]}
@@ -55,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:gcp", relation: "works_with", status: "verified", conditions: "GCS is a Google Cloud service integrated with IAM, service accounts and gcloud/client libraries.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:cloudflare-r2", relation: "alternative_to", status: "conditional", conditions: "Both are managed object stores; R2 exposes an S3-compatible API, GCS uses Google Cloud APIs and IAM.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:amazon-s3", relation: "alternative_to", status: "conditional", conditions: "Amazon S3 is AWS's object storage service, the main alternative platform and API to Google Cloud Storage.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -64,12 +68,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Cloud Storage documentation covers buckets, objects, storage classes, lifecycle policies, IAM and signed URLs.", source_url: "https://cloud.google.com/storage/docs", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Google Cloud Storage product page describes object storage for data lakes, backups, archives and serving content.", source_url: "https://cloud.google.com/storage", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gcs: license.spdx (source: https://cloud.google.com/storage/pricing).'
-    source_url: https://cloud.google.com/storage/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Google Cloud Storage pricing page lists usage-based object storage prices under Google Cloud proprietary terms."
+    source_url: "https://cloud.google.com/storage/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.cloud.google.com/storage/docs/release-notes). Cloud Storage release notes are dated feature/deprecation entries: ''January 30, 2026 Object chan…'
     source_url: https://docs.cloud.google.com/storage/docs/release-notes

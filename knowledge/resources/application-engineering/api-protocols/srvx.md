@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:srvx"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "srvx"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "srvx"}
 links:
   official_site: "https://srvx.h3.dev"
-  documentation: null
-  repository: null
+  documentation: "https://srvx.h3.dev/guide"
+  repository: "https://github.com/h3js/srvx"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.10", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-09-16"}, {major: "1", status: "current", released_at: "2026-09-02"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists srvx version 1.0.10 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/srvx", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 38,384,356 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/srvx", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms srvx module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/srvx","source_tier":"tier2_registry_advisory","version_scope":"1.0.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:srvx: maintainer.name, maintainer.type (source: https://registry.npmjs.org/srvx).'
-    source_url: https://registry.npmjs.org/srvx
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official h3js/srvx release v1.0.10 confirms srvx version 1.0.10.", source_url: "https://github.com/h3js/srvx/releases/tag/v1.0.10", source_tier: "tier1_official_primary", version_scope: "1.0.10", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official h3js/srvx LICENSE file states the MIT license terms for the repository.", source_url: "https://raw.githubusercontent.com/h3js/srvx/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official srvx package.json at HEAD lists srvx version 1.0.10 under the MIT license.", source_url: "https://raw.githubusercontent.com/h3js/srvx/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "1.0.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official h3js/srvx repository is the canonical source repository for srvx."
+    source_url: "https://github.com/h3js/srvx"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:bun for tech:srvx: README intro: "Universal Server based on web standards. Works with Deno, Bun and Node.js" (source: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official srvx README presents srvx as a universal server based on web standards that works with Deno, Bun and Node.js."
+    source_url: "https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:deno for tech:srvx: README intro: "Universal Server based on web standards. Works with Deno, Bun and Node.js" (source: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official srvx README states srvx works with Deno, Bun and Node.js runtimes."
+    source_url: "https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:srvx: README intro: "Universal Server based on web standards. Works with Deno, Bun and Node.js" (source: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/h3js/srvx/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official srvx site presents srvx as a universal server based on web standards working with Node.js, Deno and Bun."
+    source_url: "https://srvx.h3.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://srvx.h3.dev). Official site: ''Universal Server'' ''Based on web standards. Works with Node.js, Deno and Bun.'''
     source_url: https://srvx.h3.dev

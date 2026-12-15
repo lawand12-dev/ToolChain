@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:vercel-sandbox
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Vercel Sandbox
 aliases: []
@@ -25,7 +25,7 @@ external_ids:
 links:
   official_site: https://vercel.com/docs/vercel-sandbox
   documentation: https://vercel.com/docs/vercel-sandbox/quickstart
-  repository: null
+  repository: https://github.com/vercel/sandbox
   changelog: null
   pricing: null
   security_advisories: null
@@ -58,13 +58,13 @@ software_status:
   note: Managed Vercel sandbox platform vendored into Vercel's cloud; SDKs are @vercel/sandbox (JS/TS) and vercel-sandbox (Python).
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your Vercel-hosted agents need isolated ephemeral sandboxes to run untrusted code/commands via JS/TS or Python SDKs.
@@ -94,6 +94,13 @@ relationships:
   conditions: Both provide managed sandboxes for agent code; Vercel Sandbox is Vercel-integrated, E2B is a standalone Firecracker sandbox service.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:modal"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide managed sandboxes for agent code; Vercel Sandbox is Vercel-integrated microVMs while Modal adds serverless and GPU platform features."
+  status: "conditional"
+  evidence_ids: ["ev-003"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -113,6 +120,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official Modal documentation describes Sandboxes for running commands with scaling, persistence, and snapshots."
+  source_url: "https://modal.com/docs/guide/sandbox"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact Vercel Sandbox pricing, quotas, regions, and retention were not pinned here.
 - Service license/terms were not verified from a LICENSE file; recorded as Proprietary/unknown.

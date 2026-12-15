@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deps-dev"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Deps.dev"
 aliases: ["open-source-insights"]
@@ -13,7 +13,7 @@ maintainer: {"name": "Google", "type": "company", "url": "https://deps.dev"}
 links:
   official_site: "https://deps.dev"
   documentation: "https://docs.deps.dev/api/"
-  repository: null
+  repository: "https://github.com/google/deps.dev"
   changelog: null
   pricing: null
   security_advisories: null
@@ -26,13 +26,16 @@ software_status:
   note: "Web UI and versioned REST API over package metadata (deps.dev API v3 and alphas) built on OSV and ecosystem registry data."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "Supply-chain research and CI enrichment: dependency graphs, advisory status, and licence signals for public packages by ecosystem/version."
@@ -46,6 +49,7 @@ fit:
 relationships:
   - {"target_id": "tech:dep-scan", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Complement local dep-scan SBOM/vulnerability gates with deps.dev graph and advisory enrichment for public packages.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:snyk-cli", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare deps.dev's free public package intelligence with Snyk CLI's hosted scanning platform and fix workflows.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:osv-scanner", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "deps.dev package intelligence complements OSV-Scanner vulnerability scanning in supply-chain gates.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -55,12 +59,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Deps.dev is Google's Open Source Insights service/API for package dependency and advisory data; no SPDX licence is pinned here.", "source_url": "https://deps.dev", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official deps.dev API documentation describes API versions and endpoints for package/version queries.", "source_url": "https://docs.deps.dev/api/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:deps-dev: license.spdx (source: https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The LICENSE file in the official google/deps.dev repository states the Apache License 2.0 terms for deps.dev."
+    source_url: "https://raw.githubusercontent.com/google/deps.dev/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://deps.dev/). Google-operated live service; GitHub repo has no releases (''There aren’t any releases here'') and homepage announces features without a…'
     source_url: https://deps.dev/

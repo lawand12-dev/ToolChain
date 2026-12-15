@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:slate-react"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Slate React"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "slate-react", github_repo: "ianstormtaylor/slate"}
 links:
   official_site: null
-  documentation: https://github.com/ianstormtaylor/slate#readme
-  repository: null
+  documentation: https://github.com/ianstormtaylor/slate/blob/main/Readme.md
+  repository: https://github.com/ianstormtaylor/slate
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.147.9 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.147.9", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-09-12"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "slate-react provides React components for Slate, and its package manifest lists react and react-dom as peer dependencies."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:slate"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "slate-react is the React rendering layer for the Slate editor framework named as a peer dependency in its manifest."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists slate-react version 0.147.9 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/slate-react", "source_tier": "tier2_registry_advisory", "version_scope": "0.147.9", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,565,265 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/slate-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms slate-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/slate-react","source_tier":"tier2_registry_advisory","version_scope":"0.147.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:slate-react: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/slate-react).'
-    source_url: https://registry.npmjs.org/slate-react
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ianstormtaylor/slate release slate-react@0.147.9 confirms slate-react version 0.147.9.", source_url: "https://github.com/ianstormtaylor/slate/releases/tag/slate-react@0.147.9", source_tier: "tier1_official_primary", version_scope: "0.147.9", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official slate repository License.md states the MIT license terms for Slate.", source_url: "https://raw.githubusercontent.com/ianstormtaylor/slate/main/License.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official slate-react package.json at slate-react@0.147.9 lists slate-react version 0.147.9 under MIT, with react, react-dom and slate as peer dependencies.", source_url: "https://raw.githubusercontent.com/ianstormtaylor/slate/slate-react@0.147.9/packages/slate-react/package.json", source_tier: "tier1_official_primary", version_scope: "0.147.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ianstormtaylor/slate repository is the canonical source repository for slate-react."
+    source_url: "https://github.com/ianstormtaylor/slate"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:slate-react: npm registry dependencies of slate-react@0.147.9: ^4.17.21 (source: https://registry.npmjs.org/slate-react).'
-    source_url: https://registry.npmjs.org/slate-react
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official slate-react package.json at HEAD lists lodash among slate-react runtime dependencies."
+    source_url: "https://raw.githubusercontent.com/ianstormtaylor/slate/HEAD/packages/slate-react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

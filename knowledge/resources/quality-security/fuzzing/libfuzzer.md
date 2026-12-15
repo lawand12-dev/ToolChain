@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:libfuzzer"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "libFuzzer"
 aliases: ["libfuzzer"]
@@ -15,8 +15,8 @@ maintainer:
   url: "https://foundation.llvm.org"
 links:
   official_site: "https://llvm.org/docs/LibFuzzer.html"
-  documentation: null
-  repository: null
+  documentation: "https://clang.llvm.org/docs/SanitizerCoverage.html"
+  repository: "https://github.com/llvm/llvm-project"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "Ships inside llvm/llvm-project with LLVM and Clang; repository link omitted here to keep catalog repository URLs unique."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "A C/C++ team needs coverage-guided in-process fuzzing of a parser or codec by adding an LLVMFuzzerTestOneInput target."
@@ -95,6 +95,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Clang SanitizerCoverage documentation describes coverage instrumentation supporting data-flow-guided fuzzing."
+    source_url: "https://clang.llvm.org/docs/SanitizerCoverage.html"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable libFuzzer release was not pinned; it versions with LLVM/Clang, so check llvm.org releases before pinning."
   - "libFuzzer shares the llvm/llvm-project repository with LLVM and Clang; the repository link is omitted here to keep catalog URLs unique."

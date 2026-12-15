@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:contabo"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Contabo"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://contabo.com/"
   documentation: "https://help.contabo.com/"
-  repository: null
+  repository: "https://github.com/contabo/cntb"
   changelog: null
   pricing: "https://contabo.com/en-us/vps/"
   security_advisories: null
@@ -115,13 +115,13 @@ software_status:
   note: "Hosted cloud rolls continuously; API and CLI clients release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want low-cost European VPS or dedicated servers for self-managed stacks (Docker, Kubernetes, databases) with API/CLI automation and snapshot/firewall controls."
@@ -147,6 +147,13 @@ relationships:
     conditions: "Budget European VPS/bare-metal alternative to Hetzner Cloud for teams comparing price, regions, and API automation."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:digitalocean"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Contabo and DigitalOcean both provide budget cloud VPS hosting with API automation."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -166,12 +173,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:contabo: license.spdx (source: https://contabo.com/en-us/vps/).'
-    source_url: https://contabo.com/en-us/vps/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Contabo CLI repository presents the cntb command-line interface for managing Contabo VPS and VDS products."
+    source_url: "https://github.com/contabo/cntb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:contabo: pricing.tiers (source: https://contabo.com/en-us/pricing/).'
     source_url: https://contabo.com/en-us/pricing/

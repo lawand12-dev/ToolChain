@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:routerplus"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "RouterPlus"
 aliases: []
@@ -41,13 +41,13 @@ software_status:
   note: "Gateway rolls continuously; docs state signup alone adds no credit, purchases start at $10, and first $100 in credit purchases is matched dollar-for-dollar (max $100/account)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want one key/balance across OpenAI, Anthropic, and other providers, callable from either OpenAI-format or Anthropic-format SDKs without rewriting calls per provider."
@@ -110,42 +110,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response."
+    source_url: "https://app.routerplus.com/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD."
+    source_url: "https://app.routerplus.com/docs/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official YC page lists RouterPlus (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/routerplus"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official RouterPlus docs describe an LLM gateway: one API key and prepaid balance for many providers over OpenAI-compatible and Anthropic-compatible APIs, with failover before output starts and usage.cost on every billed response."
+    source_url: "https://app.routerplus.com/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:routerplus: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official RouterPlus pricing docs state you pay the provider's per-token price with no markup/fee line, prepaid credits start at $10, and every response carries usage.cost in USD."
+    source_url: "https://app.routerplus.com/docs/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:routerplus: license.spdx (source: https://app.routerplus.com/docs/pricing).'
-    source_url: https://app.routerplus.com/docs/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official YC page lists RouterPlus (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/routerplus"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No monthly subscription tiers exist to pin; per-model prices live in the public catalog (app.routerplus.com/api/models.json) and change per model."
   - "Request-log content retention (up to 30 days for non-dedicated endpoints per docs) and BYOK/dedicated-endpoint terms should be confirmed in the data-policy docs for regulated workloads."

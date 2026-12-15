@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hyperprobe"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "HyperProbe"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Managed cloud rolls continuously; SDK runtimes listed are JavaScript, TypeScript, Java, Kotlin, Python, and Ruby (Go on roadmap per pricing FAQ)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You debug production incidents and need the actual runtime values at a suspect line, captured live instead of guessed from logs or a redeploy."
@@ -114,42 +114,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:hyperprobe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official HyperProbe pricing page describes read-only production probes with TTL, rate limit, and hit expiry, driven by coding agents through an MCP server; footer states YC S26."
+    source_url: "https://hyperprobe.co/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:hyperprobe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists Free at $0 for 1 service, Professional at $99 per service/month ($79 annually, 3-service minimum), and Enterprise custom."
+    source_url: "https://hyperprobe.co/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:hyperprobe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists HyperProbe in the S26 batch (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/hyperprobe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:hyperprobe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official HyperProbe pricing page describes read-only production probes with TTL, rate limit, and hit expiry, driven by coding agents through an MCP server; footer states YC S26."
+    source_url: "https://hyperprobe.co/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:hyperprobe: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists Free at $0 for 1 service, Professional at $99 per service/month ($79 annually, 3-service minimum), and Enterprise custom."
+    source_url: "https://hyperprobe.co/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:hyperprobe: license.spdx (source: https://hyperprobe.co/pricing).'
-    source_url: https://hyperprobe.co/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official YC page lists HyperProbe in the S26 batch (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/hyperprobe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SDK wire protocol and capture-store retention mechanics were not pinned here; check official docs before installing in production services."
   - "Hosted service license identifier recorded as unknown per record policy."

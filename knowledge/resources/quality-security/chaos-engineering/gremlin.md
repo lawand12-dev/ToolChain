@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gremlin"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Gremlin"
 aliases: ["gremlin-chaos", "gremlin-platform"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.gremlin.com"
 links:
   official_site: "https://www.gremlin.com"
-  documentation: null
+  documentation: "https://www.gremlin.com/docs"
   repository: null
   changelog: null
   pricing: "https://www.gremlin.com/pricing"
@@ -44,13 +44,13 @@ software_status:
   note: "Agents installed on hosts/Kubernetes run experiments (CPU/memory, latency, packet loss, process kill) defined in the SaaS control plane, with guardrails and halt conditions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: "A platform/SRE team wants managed chaos experiments with steady-state checks, guardrails, and reliability scoring across cloud/Kubernetes estates."
@@ -102,12 +102,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gremlin: license.spdx (source: https://www.gremlin.com/pricing).'
-    source_url: https://www.gremlin.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Gremlin pricing page presents Gremlin as a commercial chaos-engineering platform sold per service with a trial."
+    source_url: "https://www.gremlin.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://www.gremlin.com/release-notes/general). Gremlin platform release notes headed by month/date (''November 2025 — November 19, 2025'', ''Updates to the G…'
     source_url: https://www.gremlin.com/release-notes/general

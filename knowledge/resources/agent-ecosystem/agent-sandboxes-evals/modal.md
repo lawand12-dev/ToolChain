@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:modal
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Modal
 aliases: []
@@ -25,7 +25,7 @@ external_ids: {}
 links:
   official_site: https://modal.com
   documentation: https://modal.com/docs/guide/intro
-  repository: null
+  repository: https://github.com/modal-labs/modal-client
   changelog: null
   pricing: null
   security_advisories: null
@@ -57,13 +57,13 @@ software_status:
   note: Serverless cloud platform; Modal Sandboxes are its isolated code-execution surface for agents.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your agents need isolated cloud code execution (Modal Sandboxes) without managing servers.
@@ -93,6 +93,13 @@ relationships:
   conditions: Modal documents a coding-agent example combining Modal Sandboxes with LangGraph.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:fly-machines"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Fly Machines provide general-purpose lightweight VMs via API while Modal Sandboxes sit inside a serverless and GPU platform for agent code."
+  status: "conditional"
+  evidence_ids: ["ev-003"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -112,6 +119,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official Fly.io Machines documentation describes Machines as lightweight VMs for applications and workloads."
+  source_url: "https://docs.fly.io/machines/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact Modal pricing, sandbox limits, regions, and GPU availability were not pinned here.
 - Service license/terms for the hosted platform were not verified from a LICENSE file; recorded as Proprietary/unknown.

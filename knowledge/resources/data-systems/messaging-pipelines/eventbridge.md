@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:eventbridge
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Amazon EventBridge"
 aliases: ["EventBridge"]
@@ -38,13 +38,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "AWS-native producers need serverless event routing to Lambda, queues, or SaaS targets without running brokers.", evidence_ids: ["ev-002"]}
@@ -56,6 +59,7 @@ fit:
 relationships:
   - {target_id: tech:sqs, relation: integrates_with, status: conditional, conditions: "EventBridge rules commonly target SQS queues as downstream consumers of routed events.", evidence_ids: ["ev-002"]}
   - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Both move events between systems; EventBridge is a managed AWS router while Kafka is a replayable partitioned log.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:aws-lambda, relation: integrates_with, status: conditional, conditions: "EventBridge rules commonly target Lambda functions as the handlers for routed events.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -68,12 +72,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon EventBridge as a serverless event bus for routing events from AWS services and applications.", source_url: "https://aws.amazon.com/eventbridge/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official EventBridge documentation covers event buses, rules, event patterns, targets, and schema registry.", source_url: "https://docs.aws.amazon.com/eventbridge/latest/userguide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:eventbridge: license.spdx (source: https://aws.amazon.com/eventbridge/).'
-    source_url: https://aws.amazon.com/eventbridge/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "AWS describes Amazon EventBridge as a serverless event bus service offered under AWS proprietary terms."
+    source_url: "https://aws.amazon.com/eventbridge/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:eventbridge: pricing.tiers (source: https://aws.amazon.com/eventbridge/pricing/).'
     source_url: https://aws.amazon.com/eventbridge/pricing/

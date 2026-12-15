@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:papaya"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Papaya"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted agent-monitoring rolls continuously; pricing page headline: simple pricing for agents that keep getting better."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Production agents degrade silently and you want continuous trace monitoring with ranked, impact-scored fixes instead of manual log-diving."
@@ -114,42 +114,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:acyclic-labs for tech:papaya: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring."
+    source_url: "https://papaya.fyi/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agnost for tech:papaya: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom."
+    source_url: "https://papaya.fyi/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:autosana for tech:papaya: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists Papaya (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/papaya"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cekura for tech:papaya: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Papaya pricing page describes continuous monitoring of AI agents with ranked recommendations, observability dashboards, and quality, latency, and cost impact scoring."
+    source_url: "https://papaya.fyi/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:confident-ai for tech:papaya: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists Developer free (1 agent, 1,000 traces/month), Business at $500/month (3 agents, 50,000 traces/month), and Enterprise custom."
+    source_url: "https://papaya.fyi/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:papaya: license.spdx (source: https://papaya.fyi/pricing).'
-    source_url: https://papaya.fyi/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official YC page lists Papaya (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/papaya"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact trace-ingestion SDK/API and retention periods were not pinned here; check official docs before sending production traces."
   - "Hosted service license identifier recorded as unknown per record policy."

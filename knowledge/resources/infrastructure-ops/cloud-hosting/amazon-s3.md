@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amazon-s3"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Amazon S3"
 aliases: ["S3", "Amazon Simple Storage Service"]
@@ -33,13 +33,13 @@ software_status:
   note: "Rolling AWS service; buckets are pinned to one AWS Region and accessed through the S3 API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You store files, backups, media or data-lake objects and retrieve them by key through the S3 API or SDKs.", evidence_ids: ["ev-001", "ev-002"]}
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:cloudflare-r2", relation: "alternative_to", status: "conditional", conditions: "Both expose S3-compatible object APIs; R2 pairs with Cloudflare networking, S3 pairs with the wider AWS service set.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aws", relation: "works_with", status: "verified", conditions: "S3 is an AWS service integrated with IAM, Lambda triggers, CloudFront and the AWS SDKs and CLI.", evidence_ids: ["ev-001"]}
+  - target_id: "tech:aws-lambda"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "S3 event notifications can trigger Lambda functions when objects are created or changed in a bucket."
+    status: "verified"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -61,12 +68,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official AWS S3 documentation covers buckets, objects, storage classes, versioning, lifecycle and access control through the S3 API.", source_url: "https://docs.aws.amazon.com/s3/index.html", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Amazon S3 product page describes object storage for data backup, archives, data lakes and static websites at any scale.", source_url: "https://aws.amazon.com/s3/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:amazon-s3: license.spdx (source: https://aws.amazon.com/s3/pricing/).'
-    source_url: https://aws.amazon.com/s3/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Amazon S3 pricing page presents S3 storage under usage-based commercial pricing by class and request."
+    source_url: "https://aws.amazon.com/s3/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/). AWS What''s New S3 entry is a dated featu…'
     source_url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/

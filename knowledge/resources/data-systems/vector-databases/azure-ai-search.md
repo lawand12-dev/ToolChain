@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:azure-ai-search
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Azure AI Search"
 aliases: []
@@ -56,13 +56,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Azure applications needing managed hybrid search combining keyword relevance with vector similarity for RAG retrieval.", evidence_ids: ["ev-002"]}
@@ -74,6 +74,7 @@ fit:
 relationships:
   - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Both provide full-text and vector search; Azure AI Search is Microsoft managed on Azure while Elasticsearch can be self-hosted or cloud operated.", evidence_ids: ["ev-002"]}
   - {target_id: tech:opensearch, relation: alternative_to, status: conditional, conditions: "Both serve keyword and vector retrieval; Azure AI Search is an Azure managed service while OpenSearch is open-source software you operate.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:vertex-ai, relation: alternative_to, status: conditional, conditions: "Azure AI Search and Vertex AI both offer managed search and retrieval for cloud applications in their respective clouds.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -86,12 +87,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Microsoft describes Azure AI Search as a managed search service for building search and RAG experiences.", source_url: https://azure.microsoft.com/en-us/products/ai-search, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Azure AI Search documentation covers indexers, hybrid search, vector fields, and skillsets.", source_url: https://learn.microsoft.com/en-us/azure/search/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-ai-search: license.spdx (source: https://azure.microsoft.com/en-us/products/ai-search).'
-    source_url: https://azure.microsoft.com/en-us/products/ai-search
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Azure pricing page presents pricing details for Azure AI Search."
+    source_url: "https://azure.microsoft.com/en-us/pricing/details/search/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:azure-ai-search: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/search/).'
     source_url: https://azure.microsoft.com/en-us/pricing/details/search/

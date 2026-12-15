@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:acorn-walk"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "acorn-walk"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {npm_package: "acorn-walk", github_repo: "acornjs/acorn"}
 links:
   official_site: null
-  documentation: https://github.com/acornjs/acorn
-  repository: null
+  documentation: https://github.com/acornjs/acorn/blob/HEAD/acorn-walk/README.md
+  repository: https://github.com/acornjs/acorn
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.3.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "8.3.5", lts: null, tracked_majors: [{"major": "8", "status": "current", "released_at": "2020-08-12"}]}
 fit:
   use_when:
@@ -39,24 +39,63 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:acorn", relation: "works_with", status: "conditional", conditions: "Acorn parses JavaScript source into an ESTree AST, while acorn-walk traverses ESTree ASTs such as those parsed by Acorn.", evidence_ids: ["ev-001"]}
+  - target_id: "tech:typescript"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TypeScript and acorn-walk both work with JavaScript ASTs, but TypeScript is a full compiler while acorn-walk is a lightweight ESTree walker for Acorn output."
+    status: "conditional"
+    evidence_ids: ["ev-007", "ev-002"]
+  - target_id: "tech:babel"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Babel and acorn-walk both traverse JavaScript ASTs, but Babel is a full transpiler toolchain while acorn-walk walks Acorn ESTree trees."
+    status: "conditional"
+    evidence_ids: ["ev-008", "ev-002"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "acorn-walk runs in Node.js projects that use Acorn to parse JavaScript."
+    status: "conditional"
+    evidence_ids: ["ev-009", "ev-001"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists acorn-walk version 8.3.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/acorn-walk", "source_tier": "tier2_registry_advisory", "version_scope": "8.3.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 108,934,912 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/acorn-walk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/acorn-walk", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms acorn-walk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/acorn-walk","source_tier":"tier2_registry_advisory","version_scope":"8.3.5","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:acorn-walk: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/acorn-walk).'
-    source_url: https://registry.npmjs.org/acorn-walk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official acornjs/acorn acorn-walk/package.json at HEAD lists acorn-walk at version 8.3.5 under the MIT license.", source_url: "https://raw.githubusercontent.com/acornjs/acorn/HEAD/acorn-walk/package.json", source_tier: "tier1_official_primary", version_scope: "8.3.5", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official acornjs/acorn repository is the canonical source repository for acorn-walk, the ESTree AST walker package.", source_url: "https://github.com/acornjs/acorn", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official acornjs/acorn releases page publishes the Acorn release history behind the tracked 8.x major.", source_url: "https://github.com/acornjs/acorn/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official acorn-walk README in acornjs/acorn describes acorn-walk as an AST walker for the ESTree format.", source_url: "https://github.com/acornjs/acorn/blob/HEAD/acorn-walk/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official acorn-walk package.json lists acorn as a dependency, tying the walker to Acorn's ESTree AST output."
+    source_url: "https://raw.githubusercontent.com/acornjs/acorn/HEAD/acorn-walk/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/acornjs/acorn/blob/master/acorn-walk/README.md). README at acorn-walk/README.md: heading ''Acorn AST walker'' and ''An abstract syntax tree walker for the ESTree format.'''
     source_url: https://github.com/acornjs/acorn/blob/master/acorn-walk/README.md
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official TypeScript site presents TypeScript as a strongly typed language that builds on JavaScript."
+    source_url: "https://www.typescriptlang.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Babel site presents Babel as a JavaScript compiler toolchain for transpiling JavaScript."
+    source_url: "https://babeljs.io"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Node.js site presents Node.js as an open-source, cross-platform JavaScript runtime."
+    source_url: "https://nodejs.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

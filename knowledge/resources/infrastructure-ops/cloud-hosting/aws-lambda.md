@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-lambda"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "AWS Lambda"
 aliases: ["AWS Lambda"]
@@ -33,13 +33,13 @@ software_status:
   note: "Rolling AWS service; functions run for a bounded duration per invocation inside an AWS Region."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You handle event-driven work (HTTP, queue, stream or file triggers) in short bursts without running servers.", evidence_ids: ["ev-001", "ev-002"]}
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "tech:cloudflare-workers", relation: "alternative_to", status: "conditional", conditions: "Both run short functions without servers; Lambda is regional AWS-native, Workers is globally distributed at the edge.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:aws", relation: "works_with", status: "verified", conditions: "Lambda integrates with IAM roles and triggers from S3, SQS, API Gateway and other AWS services.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:sqs", relation: "works_with", status: "conditional", conditions: "Amazon SQS queues can trigger Lambda functions as event sources for queued messages.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -61,12 +62,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Lambda developer guide covers functions, triggers, execution roles, concurrency, layers and runtime behaviour.", source_url: "https://docs.aws.amazon.com/lambda/latest/dg/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official AWS Lambda product page describes running code without provisioning or managing servers in response to events.", source_url: "https://aws.amazon.com/lambda/", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:aws-lambda: license.spdx (source: https://aws.amazon.com/lambda/pricing/).'
-    source_url: https://aws.amazon.com/lambda/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AWS Lambda pricing page presents pricing for Lambda requests and duration usage."
+    source_url: "https://aws.amazon.com/lambda/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26). What''s New dated ''Posted on: Nov 20, 2026''; ''AWS will automatically apply updates…'
     source_url: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-nodejs-26

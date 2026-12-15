@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:octave"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Octave"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "GNU Octave project", type: "community", url: "https://octave
 links:
   official_site: "https://octave.org/"
   documentation: "https://docs.octave.org/"
-  repository: null
+  repository: "https://github.com/gnu-octave/octave"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Octave is largely compatible with MATLAB syntax for numerical scripts, matrices, and plotting, and runs a GUI or console interpreter."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You need MATLAB-style numerical computing, matrix algebra, and plots without a commercial licence, or to run existing .m scripts."
@@ -40,10 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:julia", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Julia is a modern high-performance alternative for numerical computing where MATLAB compatibility is not required.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python with NumPy/SciPy is a common alternative when you also need general-purpose application code.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:matlab"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Octave implements MATLAB-compatible syntax for numerical scripts without a commercial licence, trading off toolbox and Simulink parity."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Octave scripts execute local code with your privileges, including system() calls; only run .m files from trusted sources."}
 evidence:
   - {id: "ev-001", claim: "The GNU Octave copyright page states Octave is free software under the GNU General Public License version 3 or later.", source_url: "https://octave.org/copyright/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU Octave site describes a mathematics-oriented syntax with built-in 2D/3D plotting, largely compatible with many MATLAB scripts.", source_url: "https://octave.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official Octave download page offers GNU Octave releases and packaged versions for GNU/Linux and other platforms.", source_url: "https://octave.org/download", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest stable Octave minor was not recorded; check octave.org before pinning a release."
 spec:

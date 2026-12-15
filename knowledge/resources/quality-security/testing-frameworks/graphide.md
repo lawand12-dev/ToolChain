@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphide"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Graphide"
 aliases: []
@@ -44,13 +44,13 @@ software_status:
   note: "GitHub Actions runner change only (`runs-on: graphide-small`); Linux and Windows on x64/ARM64, macOS jobs stay on GitHub per pricing page."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your GitHub Actions suite is slow/expensive on fixed-size runners and tests parallelize well when the machine scales up mid-job."
@@ -111,42 +111,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:acyclic-labs for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator."
+    source_url: "https://graphide.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agnost for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option."
+    source_url: "https://graphide.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:autosana for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists Graphide (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/graphide"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cekura for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Graphide pricing page describes CI runners that pay for a quarter of the top machine size and scale up to 4x when tests need power, billed by the second; footer states backed by Y Combinator."
+    source_url: "https://graphide.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:confident-ai for tech:graphide: co-members of collection yc-ai-quality-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-ai-quality-startups).'
-    source_url: https://toolchain.run/collections#yc-ai-quality-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists 5,000 free minutes/month then per-second billing ($0.0020/billed CPU minute, $0.0005 at full scale), with shared/benchmark rate tables and a fixed-price Enterprise option."
+    source_url: "https://graphide.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:graphide: license.spdx (source: https://graphide.com/pricing).'
-    source_url: https://graphide.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official YC page lists Graphide (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/graphide"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Fixed Enterprise monthly prices are quote-based and were not pinned here."
   - "Benchmark speedups on the pricing page are Graphide-measured (22 repositories/migrations, Nov 2026 notes); reproduce on your own suite before switching runners."

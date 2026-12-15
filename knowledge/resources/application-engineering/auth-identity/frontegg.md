@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:frontegg"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Frontegg"
 aliases: []
@@ -34,13 +34,16 @@ software_status:
   note: "Frontegg is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Your B2B SaaS needs hosted customer auth plus ready-made user-management and admin portal components.", evidence_ids: ["ev-002"]}
@@ -53,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk is a developer-first hosted auth platform; Frontegg emphasizes built-in B2B user-management and admin portal components.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is a broad managed identity platform; Frontegg bundles customer identity with SaaS admin-portal tooling.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:okta", relation: "alternative_to", status: "conditional", conditions: "Okta is an enterprise hosted identity platform; Frontegg bundles customer identity with SaaS admin-portal tooling.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -63,12 +67,12 @@ evidence:
   - {id: "ev-001", claim: "Frontegg presents Frontegg on frontegg.com as its managed customer-identity and user-management platform.", source_url: "https://frontegg.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Frontegg documentation covers authentication, users and tenants, roles, hosted admin components, and SDK integration.", source_url: "https://frontegg.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Pay-as-you-go starts at $0/month for up to 7,500 monthly active users and 5 enterprise SSO/SCIM connections with no credit card; you are billed for users who log in, per official Frontegg pricing page. (accessed 2026-12-12).", "source_url": "https://frontegg.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:frontegg: license.spdx (source: https://frontegg.com/pricing).'
-    source_url: https://frontegg.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Frontegg pricing page lists pay-as-you-go and subscription plans for its proprietary hosted customer-identity platform."
+    source_url: "https://frontegg.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Frontegg pricing, MAU limits, and plan-gated features were not verified in this revision; check frontegg.com/pricing."

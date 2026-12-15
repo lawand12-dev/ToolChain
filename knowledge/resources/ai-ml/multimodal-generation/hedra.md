@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hedra"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hedra"
 aliases: ["Hedra AI"]
@@ -41,13 +41,16 @@ software_status:
   note: "Managed character/avatar video platform animating still images with speech or generated voice via web app and API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need a still character image animated into a talking video from audio or text-driven speech.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +63,7 @@ fit:
 relationships:
   - {"target_id": "tech:heygen", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Image-animated character video versus HeyGen scripted stock/custom presenter avatars.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:runway", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Single-character talking performance versus Runway general text/image-to-video generation.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:sora", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenAI Sora generates video from text prompts, unlike Hedra's image-and-audio character performance API.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +73,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Hedra documentation describes its character video generation API for creating videos from image and audio inputs.", "source_url": "https://docs.hedra.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hedra's official site presents its hosted AI character video platform and API offering.", "source_url": "https://www.hedra.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hedra: license.spdx (source: https://www.hedra.com/pricing).'
-    source_url: https://www.hedra.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Hedra pricing page lists plans for its proprietary hosted AI character video generation platform."
+    source_url: "https://www.hedra.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Model names, character/audio input fields, and credit rates change across plans; pin model and request schema from current Hedra docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

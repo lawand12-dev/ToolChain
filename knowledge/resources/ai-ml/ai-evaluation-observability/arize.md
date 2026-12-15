@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:arize"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Arize Platform"
 aliases: ["Arize AX", "Arize AI platform"]
@@ -47,13 +47,13 @@ software_status:
   note: "Commercial managed counterpart to the open-source Phoenix: same OpenTelemetry/OpenInference instrumentation, vendor-operated at production scale."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {"statement": "You need managed production observability/evaluation for LLM agents (traces, online evals, drift) without operating the stack.", "evidence_ids": ["ev-001", "ev-003"]}
@@ -66,6 +66,13 @@ fit:
 relationships:
   - {"target_id": "tech:arize-phoenix", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Distinct products: AX is the managed commercial platform; Phoenix (tech:arize-phoenix) is Arize's open-source self-hosted platform on the same instrumentation.", "status": "conditional", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Self-hostable LLM observability/evaluation alternative to the managed Arize platform.", "status": "conditional", "evidence_ids": ["ev-001", "ev-003"]}
+  - target_id: "tech:opentelemetry"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Arize AX ingests OpenTelemetry traces from production LLM applications for observability and evaluation."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -76,12 +83,12 @@ evidence:
   - {"id": "ev-001", "claim": "Arize AI presents Arize AX as its managed all-in-one platform for observing, evaluating, and improving AI systems in production.", "source_url": "https://arize.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Arize pricing page lists managed AX tiers including a free tier and paid plans beyond it; verify current limits at adoption.", "source_url": "https://arize.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Arize documentation contrasts Phoenix (open-source, self-hosted) with Arize AX (commercial managed platform) as complementary products from the same company.", "source_url": "https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:arize: pricing.tiers (source: https://arize.com/pricing).'
-    source_url: https://arize.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Arize pricing page lists managed Arize AX tiers beyond the free tier."
+    source_url: "https://arize.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Distinct from tech:arize-phoenix: Phoenix is Arize's open-source self-hosted platform (Elastic-2.0); this record is the managed Arize AX commercial platform, not the Phoenix OSS server."
   - "Pricing tiers, ingestion limits, retention, regions, and compliance terms change over time; verify them on the official pricing/docs pages at adoption."

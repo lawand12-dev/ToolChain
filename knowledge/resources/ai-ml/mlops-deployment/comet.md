@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:comet"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Comet"
 aliases: ["Comet ML"]
@@ -56,13 +56,13 @@ software_status:
   note: "Comet ML platform (experiments, model registry, panels) plus the Opik LLM product; hosted or self-hosted."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want hosted experiment tracking/model registry with dashboards and team sharing.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -75,6 +75,7 @@ fit:
 relationships:
   - {"target_id": "tech:mlflow", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted experiment/model-registry alternative to open-source MLflow.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:opik", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Opik is Comet's LLM observability/evaluation product alongside Comet ML tracking.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:weights-and-biases", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Comet and Weights and Biases both provide experiment tracking and model management platforms for machine learning teams.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -84,12 +85,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Comet documentation covers experiment tracking, model management, and integrations.", "source_url": "https://www.comet.com/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Comet presents its ML platform and Opik LLM offering on its official site.", "source_url": "https://www.comet.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:comet: license.spdx (source: https://www.comet.com).'
-    source_url: https://www.comet.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Comet presents its machine learning platform and Opik offering on its official site."
+    source_url: "https://www.comet.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:comet: pricing.tiers (source: https://www.comet.com/site/pricing/).'
     source_url: https://www.comet.com/site/pricing/

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepinfra"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "DeepInfra"
 aliases: ["DeepInfra API"]
@@ -47,13 +47,16 @@ software_status:
   note: "Hosted inference across open-weight models; each base model's licence still applies to weights and outputs as specified by its publisher."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want cheap, elastic hosted inference for open-weight models without running GPUs yourself.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,6 +69,7 @@ fit:
 relationships:
   - {"target_id": "tech:together-ai", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted open-weight inference alternative; choose by catalogue, price, and latency benchmarks.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:vllm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Managed hosted inference instead of self-hosting vLLM on owned GPUs.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:fireworks", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Fireworks AI is another hosted inference provider for open-weight models, chosen by catalogue, latency, and price.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -75,12 +79,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepInfra documentation describes its hosted inference API for open-weight models behind HTTP endpoints.", "source_url": "https://deepinfra.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepInfra's official site presents hosted GPU inference for LLMs, embeddings, and ML models on a pay-per-use basis.", "source_url": "https://deepinfra.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:deepinfra: license.spdx (source: https://deepinfra.com).'
-    source_url: https://deepinfra.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "DeepInfra presents hosted GPU inference for open-weight models on pay-per-use terms under proprietary service terms."
+    source_url: "https://deepinfra.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:deepinfra: pricing.tiers (source: https://deepinfra.com/pricing).'
     source_url: https://deepinfra.com/pricing

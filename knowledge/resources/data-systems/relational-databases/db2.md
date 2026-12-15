@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:db2
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "IBM Db2"
 aliases: []
@@ -50,13 +50,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 12.1.6
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "12"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Enterprise OLTP and warehouse workloads already standardized on IBM Db2, BLU columnar acceleration, or mainframe-adjacent estates.", evidence_ids: ["ev-002"]}
@@ -68,6 +71,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both provide ACID relational SQL storage; Db2 is IBM proprietary enterprise software while PostgreSQL is open source.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both serve relational OLTP; Db2 targets IBM enterprise editions and analytic acceleration while MySQL targets broad web and application workloads.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:oracle, relation: alternative_to, status: conditional, conditions: "Oracle Database is Db2's proprietary enterprise relational rival for transactional and analytical workloads.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -80,12 +84,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "IBM publishes Db2 as its enterprise relational database for transactional and analytical workloads.", source_url: https://www.ibm.com/products/db2-database, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official IBM Db2 documentation covers SQL, installation, BLU acceleration, high availability, and administration.", source_url: https://www.ibm.com/docs/en/db2, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:db2: license.spdx (source: https://www.ibm.com/products/db2-database).'
-    source_url: https://www.ibm.com/products/db2-database
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "IBM publishes Db2 Database as its proprietary enterprise relational database product for transactional and analytical workloads."
+    source_url: "https://www.ibm.com/products/db2-database"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:db2: pricing.tiers (source: https://www.ibm.com/products/db2-database/pricing).'
     source_url: https://www.ibm.com/products/db2-database/pricing

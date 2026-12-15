@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:dynamodb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Amazon DynamoDB"
 aliases: ["DynamoDB"]
@@ -38,13 +38,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You are already on AWS and need a fully managed key-value/document store with no cluster operations.", evidence_ids: ["ev-002"]}
@@ -56,6 +59,7 @@ fit:
 relationships:
   - {target_id: tech:mongodb, relation: alternative_to, status: conditional, conditions: "Both are NoSQL stores; DynamoDB is AWS-hosted key/document while MongoDB is a broader document database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:cassandra, relation: alternative_to, status: conditional, conditions: "Both target high-scale key/document workloads; DynamoDB is fully managed by AWS.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:documentdb, relation: alternative_to, status: conditional, conditions: "Amazon DocumentDB is AWS's managed MongoDB-compatible document service, an alternative to DynamoDB's key-value model.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -68,12 +72,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes DynamoDB as a serverless NoSQL database service for key-value and document data at any scale.", source_url: "https://aws.amazon.com/dynamodb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "AWS DynamoDB developer guide documents tables, items, queries, PartiQL, and transactions.", source_url: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dynamodb: license.spdx (source: https://aws.amazon.com/dynamodb/).'
-    source_url: https://aws.amazon.com/dynamodb/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "AWS describes DynamoDB as a serverless key-value and document database service offered under AWS proprietary terms."
+    source_url: "https://aws.amazon.com/dynamodb/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:dynamodb: pricing.tiers (source: https://aws.amazon.com/dynamodb/pricing/).'
     source_url: https://aws.amazon.com/dynamodb/pricing/

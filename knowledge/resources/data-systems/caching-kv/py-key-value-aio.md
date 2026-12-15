@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:py-key-value-aio"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "py-key-value-aio"
 aliases: []
@@ -12,8 +12,8 @@ tags: ["open-source"]
 external_ids: {pypi_package: "py-key-value-aio"}
 links:
   official_site: null
-  documentation: null
-  repository: null
+  documentation: "https://strawgate.com/py-key-value/"
+  repository: "https://github.com/strawgate/py-key-value"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.5.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2025-09-29"}]}
 fit:
   use_when:
@@ -100,111 +100,111 @@ relationships:
     evidence_ids: ["ev-019"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists py-key-value-aio version 0.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/py-key-value-aio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 119,734,235 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/py-key-value-aio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms py-key-value-aio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/py-key-value-aio/json","source_tier":"tier2_registry_advisory","version_scope":"0.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:py-key-value-aio: versions.tracked_majors (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official strawgate/py-key-value LICENSE file is the Apache License 2.0 text covering py-key-value-aio.", source_url: "https://raw.githubusercontent.com/strawgate/py-key-value/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.5.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official strawgate/py-key-value README presents py-key-value-aio as an async key-value store library with multiple backends.", source_url: "https://github.com/strawgate/py-key-value/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at HEAD declares py-key-value-aio version 0.5.0 with the uv_build backend.", source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official strawgate/py-key-value release 0.5.0 marks the 0.5.0 release of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/releases/tag/0.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.5.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml declares beartype>=0.20.0 as a core dependency of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:beartype for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: beartype>=0.20.0 (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml declares azure-core>=1.29.0 in the azure-tables extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:azure-core for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: azure-core>=1.29.0; extra == "azure-tables" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml declares mkdocs-material>=9.5.0 in the docs extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: mkdocs-material>=9.5.0; extra == "docs" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml declares duckdb>=1.1.1 in the duckdb extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: duckdb>=1.1.1; extra == "duckdb" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml declares pytz>=2025.2 in the duckdb extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: pytz>=2025.2; extra == "duckdb" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml declares aiohttp>=3.12 in the elasticsearch extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: aiohttp>=3.12; extra == "elasticsearch" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml declares aiofile in the filetree extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:aiofile for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio: aiofile!=3.9.0,<3.10,>=3.8.8 (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml declares anyio>=4.4.0 in the filetree extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: anyio>=4.4.0; extra == "filetree" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pyproject.toml declares google-auth>=2.24.0 in the firestore extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: google-auth>=2.24.0; extra == "firestore" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pyproject.toml declares keyring>=25.6.0 in the keyring extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:keyring for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: keyring>=25.6.0; extra == "keyring" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pyproject.toml declares cachetools>=5.0.0 in the memory extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: cachetools>=5.0.0; extra == "memory" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pyproject.toml declares pymongo>=4.9.0 in the mongodb extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: pymongo>=4.9.0; extra == "mongodb" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pyproject.toml declares asyncpg>=0.30.0 in the postgresql extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: asyncpg>=0.30.0; extra == "postgresql" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pyproject.toml declares pydantic>=2.11.9 in the pydantic extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: pydantic>=2.11.9; extra == "pydantic" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pyproject.toml declares cryptography>=45.0.0 in the wrappers-encryption extra of py-key-value-aio."
+    source_url: "https://github.com/strawgate/py-key-value/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:py-key-value-aio: PyPI requires_dist of py-key-value-aio@0.5.0: cryptography>=45.0.0; extra == "wrappers-encryption" (source: https://pypi.org/pypi/py-key-value-aio/json).'
-    source_url: https://pypi.org/pypi/py-key-value-aio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official strawgate/py-key-value repository publishes the py-key-value-aio source under the strawgate account."
+    source_url: "https://github.com/strawgate/py-key-value"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: registry draft applied to tech:py-key-value-aio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/strawgate/py-key-value).'
-    source_url: https://github.com/strawgate/py-key-value
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

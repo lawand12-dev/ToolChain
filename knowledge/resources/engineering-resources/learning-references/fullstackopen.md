@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:fullstackopen"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Full Stack Open"
 aliases: ["Full Stack Open", "fullstackopen"]
@@ -15,8 +15,8 @@ maintainer:
   url: "https://fullstackopen.com/en/"
 links:
   official_site: "https://fullstackopen.com/en/"
-  documentation: null
-  repository: null
+  documentation: "https://fullstackopen.com/en/part0"
+  repository: "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io"
   changelog: null
 license:
   spdx: CC-BY-NC-SA-3.0
@@ -33,12 +33,12 @@ software_status:
   note: "University of Helsinki deep-web-development course covering React, state/effect patterns, Node/Express, GraphQL, SQL/NoSQL, and deployment topics."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You want a rigorous, exercise-driven deep dive into React and modern JavaScript full-stack development.", evidence_ids: ["ev-001"]}
@@ -61,12 +61,12 @@ evidence:
   - {id: "ev-001", claim: "The official Full Stack Open site presents the University of Helsinki course on modern web development with React and JavaScript exercises.", source_url: "https://fullstackopen.com/en/", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Full Stack Open part 0 introduces the course structure and working through parts including backend and GraphQL topics.", source_url: "https://fullstackopen.com/en/part0", source_tier: "tier1_official_primary", version_scope: "current course", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Course material is licensed under Creative Commons BY-NC-SA 3.0; free to use/distribute with attribution, commercial use forbidden without permission, per official site. (accessed 2026-12-12).", "source_url": "https://fullstackopen.com/en/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:fullstackopen: license.spdx (source: https://fullstackopen.com).'
-    source_url: https://fullstackopen.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Full Stack Open repository README states the course material is licensed under Creative Commons BY-NC-SA 3.0."
+    source_url: "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for course text/exercises was not pinned for this record on 2026-12-11; confirm on the course site before redistributing materials."
   - "Exact current part catalogue and prerequisites change over time and were not pinned for this record; check the course front page."

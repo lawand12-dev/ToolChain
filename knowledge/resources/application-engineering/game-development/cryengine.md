@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cryengine"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CryEngine"
 aliases: ["CRYENGINE"]
@@ -32,13 +32,13 @@ software_status:
   note: "CRYENGINE is treated as maintenance-stage here; verify current Crytek release, licensing, and platform support before committing new large projects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '5.6'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Maintaining existing CRYENGINE titles or building C++ 3D games around Sandbox level/gameplay entity workflows.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is an actively developed C# multiplatform engine/editor with a large asset ecosystem; CRYENGINE is a Crytek C++ engine treated as maintenance-stage here.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:unreal", relation: "alternative_to", status: "conditional", conditions: "Unreal Engine is an actively developed C++ engine with broad platform support; CRYENGINE centers on Crytek's Sandbox pipeline under its own licence.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "CRYENGINE and Godot are both 3D game engines; CRYENGINE is Crytek's C++ engine while Godot is open source.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,12 +62,12 @@ evidence:
   - {id: "ev-001", claim: "CRYENGINE is presented by Crytek at cryengine.com as its source-available 3D engine under the CRYENGINE license agreement, so no SPDX identifier is claimed in this record.", source_url: "https://www.cryengine.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CRYENGINE documentation covers installation, Sandbox, entities/components, rendering, physics, animation, and building games.", source_url: "https://docs.cryengine.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Use CRYENGINE for free; 5% royalty applies when you ship a project, with first $5K annual revenue per project royalty-free, per official Crytek homepage. (accessed 2026-12-12).", "source_url": "https://www.cryengine.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cryengine: license.spdx (source: https://www.cryengine.com).'
-    source_url: https://www.cryengine.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official CRYENGINE site presents CRYENGINE licensing and royalty terms for shipping games."
+    source_url: "https://www.cryengine.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:cryengine: pricing.tiers (source: https://www.cryengine.com/).'
     source_url: https://www.cryengine.com/

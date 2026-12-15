@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:azure-openai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Azure OpenAI"
 aliases: ["Azure OpenAI Service", "Microsoft Azure OpenAI"]
@@ -47,13 +47,13 @@ software_status:
   note: "Azure-hosted deployments of OpenAI models with region pinning and enterprise controls; model catalogue varies by region."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You are already on Azure and need OpenAI models behind Entra ID, private networking, and Azure Monitor governance.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,6 +66,7 @@ fit:
 relationships:
   - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Azure-managed OpenAI-compatible API instead of the direct OpenAI API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:amazon-bedrock", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Multi-model AI service alternative inside the Azure cloud boundary instead of AWS Bedrock.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:vertex-ai", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Azure OpenAI and Vertex AI both provide hosted model APIs inside their respective enterprise clouds.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -75,12 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Azure OpenAI documentation describes OpenAI-compatible APIs for Azure-hosted model deployments with Azure authentication.", "source_url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft's Azure OpenAI product page presents hosted OpenAI models with enterprise security and regional deployment options.", "source_url": "https://azure.microsoft.com/en-us/products/ai-services/openai-service/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-openai: license.spdx (source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/).'
-    source_url: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Azure pricing page presents pricing details for Azure OpenAI."
+    source_url: "https://azure.microsoft.com/en-us/pricing/details/azure-openai/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:azure-openai: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/).'
     source_url: https://azure.microsoft.com/en-us/pricing/details/azure-openai/

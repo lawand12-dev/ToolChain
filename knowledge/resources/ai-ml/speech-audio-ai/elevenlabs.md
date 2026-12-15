@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:elevenlabs"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "ElevenLabs"
 aliases: ["Eleven Labs"]
@@ -59,13 +59,16 @@ software_status:
   note: "Managed speech API (TTS flagship) with voice library, cloning, and streaming; character quotas gate usage."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need high-naturalness hosted TTS, voice cloning, or dubbing without operating synthesis infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -78,6 +81,7 @@ fit:
 relationships:
   - {"target_id": "tech:piper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted expressive TTS alternative to Piper's offline local synthesis.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted speech API alternative focused on TTS/voice rather than Deepgram transcription.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "The OpenAI API offers hosted text-to-speech models, an alternative to ElevenLabs' expressive voice APIs.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -88,12 +92,12 @@ evidence:
   - {"id": "ev-001", "claim": "ElevenLabs documentation describes text-to-speech, voice cloning, and speech-to-text APIs for developers.", "source_url": "https://elevenlabs.io/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ElevenLabs' official site presents its AI voice platform and the hosted speech APIs.", "source_url": "https://elevenlabs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official ElevenLabs pricing page lists Free, Starter, Creator, Pro, Scale, Business and Enterprise subscription plans with monthly prices and credit allowances (accessed 2026-12-12).", "source_url": "https://elevenlabs.io/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:elevenlabs: license.spdx (source: https://elevenlabs.io/pricing).'
-    source_url: https://elevenlabs.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ElevenLabs pricing page lists subscription plans for its proprietary hosted AI voice platform."
+    source_url: "https://elevenlabs.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Voice catalogue, quota multipliers, and per-character pricing change across tiers; verify current rates at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

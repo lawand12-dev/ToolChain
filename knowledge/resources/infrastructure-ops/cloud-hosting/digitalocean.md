@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:digitalocean"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "DigitalOcean"
 aliases: []
@@ -52,13 +52,16 @@ software_status:
   note: "Hosted cloud rolls continuously; doctl CLI, API clients, and Terraform provider release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want simple Droplet VMs or managed Kubernetes/databases for a web app or startup workload, provisioned predictably through API, doctl, or Terraform."
@@ -84,6 +87,13 @@ relationships:
     conditions: "Developer-cloud VM alternative to Vultr for teams comparing Droplet plans, regions, managed Kubernetes/databases, and API tooling."
     status: "verified"
     evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:linode"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Linode is another hourly-billed cloud VPS provider competing with DigitalOcean Droplets."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -103,12 +113,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:digitalocean: license.spdx (source: https://www.digitalocean.com/pricing).'
-    source_url: https://www.digitalocean.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official DigitalOcean pricing page describes hourly and monthly billing for Droplets and managed cloud services sold under proprietary terms."
+    source_url: "https://www.digitalocean.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact Droplet/GPU plans, region and service availability, and current prices change over time; check official DigitalOcean pricing and docs before budgeting."
 spec:

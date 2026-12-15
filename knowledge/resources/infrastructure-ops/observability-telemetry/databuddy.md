@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:databuddy"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Databuddy"
 aliases: []
@@ -56,13 +56,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want cookieless product analytics (events, funnels, goals, retention, replay, Web Vitals, errors) with an AI analyst and MCP/API access, without fingerprinting."
@@ -119,42 +119,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:databuddy: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official site/docs index describes Databuddy as hosted cookieless analytics with events/funnels/replay/errors/Web Vitals, Databunny AI, flags/links/uptime; source not public, no self-hosted edition."
+    source_url: "https://www.databuddy.cc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:databuddy: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing: Free $0/10k events, Hobby $9.99, Pro $49.99, Business $299, Scale $799, Enterprise custom; tiered overage and $1 extra investigations on Business+."
+    source_url: "https://databuddy.cc/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:databuddy: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Y Combinator directory page lists Databuddy in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/databuddy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:databuddy: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official site/docs index describes Databuddy as hosted cookieless analytics with events/funnels/replay/errors/Web Vitals, Databunny AI, flags/links/uptime; source not public, no self-hosted edition."
+    source_url: "https://www.databuddy.cc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:databuddy: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing: Free $0/10k events, Hobby $9.99, Pro $49.99, Business $299, Scale $799, Enterprise custom; tiered overage and $1 extra investigations on Business+."
+    source_url: "https://databuddy.cc/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:databuddy: license.spdx (source: https://databuddy.cc/pricing).'
-    source_url: https://databuddy.cc/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Y Combinator directory page lists Databuddy in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/databuddy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Proprietary service license terms were not pinned here."
   - "Exact overage totals depend on plan band widths; use the official pricing calculator for a given volume."

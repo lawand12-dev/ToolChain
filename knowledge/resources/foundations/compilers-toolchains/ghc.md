@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ghc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "GHC"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "GHC team", type: "community", url: "https://www.haskell.org/
 links:
   official_site: "https://www.haskell.org/ghc/"
   documentation: "https://downloads.haskell.org/ghc/latest/docs/users_guide/"
-  repository: null
+  repository: "https://gitlab.haskell.org/ghc/ghc"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "GHC is the reference Haskell compiler: one program acts as batch compiler (ghc) and interactive interpreter (ghci)."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: "9.14.2", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "major_minor", latest_stable: "9.14.2", lts: null, tracked_majors: [{major: "9", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You compile Haskell 2010 (plus GHC extensions) to native code and need its optimising compiler, GHCi, and profiling tooling."
@@ -40,16 +40,17 @@ fit:
 relationships:
   - {"target_id": "tech:haskell", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "GHC compiles Haskell programs and provides the GHCi interactive environment for the Haskell language.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:shake", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Shake build scripts are Haskell programs typically compiled and run with GHC via Cabal or Stack.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:stack", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Stack builds Haskell projects by invoking GHC with a pinned compiler version.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "GHC compiles arbitrary Haskell (including Template Haskell) with host privileges; only build trusted source trees with your pinned GHC."}
 evidence:
   - {id: "ev-001", claim: "The GHC User's Guide licence section states GHC redistribution terms under a BSD-style 3-clause licence.", source_url: "https://downloads.haskell.org/ghc/latest/docs/users_guide/intro.html", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GHC User's Guide introduction describes GHC as an interactive and batch compilation system for Haskell 2010, with GHCi as its interpreter.", source_url: "https://downloads.haskell.org/ghc/latest/docs/users_guide/intro.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ghc: versions.latest_stable (source: https://www.haskell.org/ghc/).'
-    source_url: https://www.haskell.org/ghc/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official GHC 9.14.2 release page confirms latest stable version 9.14.2 of the Glasgow Haskell Compiler."
+    source_url: "https://gitlab.haskell.org/ghc/ghc/-/releases/ghc-9.14.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.14.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Repository link omitted: github.com/haskell/ghc is already used by the Haskell record, so it is set to null here per the unique-repository rule."
   - "The exact latest stable GHC major/minor was not recorded; check downloads.haskell.org before pinning a compiler."

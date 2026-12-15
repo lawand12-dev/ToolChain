@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nodus-compute"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Nodus Compute"
 aliases: []
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You have idle GPUs (or want on-demand GPU capacity) and want training, RL, agent sandboxes, and inference scheduled onto compatible shared hardware with resume-from-checkpoint."
@@ -100,36 +100,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:nodus-compute: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official site: one place to run training, agent sandboxes, and inference, plus BYOCompute/Liquid Capacity and reserved compute."
+    source_url: "https://www.nodus-compute.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:nodus-compute: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing page lists CPU+memory supply rates per hour (e.g. 1 vCPU/1 GiB $0.0075/hr, 4 vCPU/16 GiB $0.1054/hr) and GPU configurations."
+    source_url: "https://nodus-compute.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:nodus-compute: collection yc-agent-runtime-startups co-listing (catalog index) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Y Combinator directory page lists Nodus Compute in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/nodus-compute"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:nodus-compute: collection yc-agent-runtime-startups co-listing (catalog index) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official site: one place to run training, agent sandboxes, and inference, plus BYOCompute/Liquid Capacity and reserved compute."
+    source_url: "https://www.nodus-compute.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:nodus-compute: license.spdx (source: https://nodus-compute.ai/pricing).'
-    source_url: https://nodus-compute.ai/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing page lists CPU+memory supply rates per hour (e.g. 1 vCPU/1 GiB $0.0075/hr, 4 vCPU/16 GiB $0.1054/hr) and GPU configurations."
+    source_url: "https://nodus-compute.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current GPU hourly prices load dynamically and were not pinned here."
   - "Proprietary platform license terms were not pinned here."

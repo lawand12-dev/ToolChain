@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:doppler"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Doppler"
 aliases: []
@@ -46,13 +46,16 @@ software_status:
   note: "Hosted secrets service rolls continuously; the Doppler CLI is a client tool, but the service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "A small or app-focused team wants .env secrets synced to local dev, CI, and cloud directly from a dashboard without operating Vault."
@@ -77,6 +80,13 @@ relationships:
     target_version_range: null
     conditions: "Managed SaaS alternative to Infisical's self-hosted-first secrets platform for teams that prefer vendor hosting."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:secrets-manager"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AWS Secrets Manager is Amazon's hosted secrets store, an alternative to Doppler for cloud-native secret storage."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
@@ -103,12 +113,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:doppler: license.spdx (source: https://www.doppler.com/pricing).'
-    source_url: https://www.doppler.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Doppler pricing page lists per-seat Developer, Team and Enterprise plans for its proprietary hosted secrets platform."
+    source_url: "https://www.doppler.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current plan limits and prices change over time; check official Doppler pricing before budgeting."
 spec:

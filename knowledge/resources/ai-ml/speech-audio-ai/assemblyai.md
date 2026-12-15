@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:assemblyai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "AssemblyAI"
 aliases: ["AssemblyAI API"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.assemblyai.com"
   documentation: "https://www.assemblyai.com/docs"
-  repository: null
+  repository: "https://github.com/AssemblyAI/assemblyai-python-sdk"
   changelog: null
   pricing: "https://www.assemblyai.com/pricing"
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "Managed STT API for prerecorded files and realtime streams, with diarisation, PII, and summarisation features."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need hosted transcription of prerecorded audio with diarisation and related speech features without operating ASR infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,6 +66,7 @@ fit:
 relationships:
   - {"target_id": "tech:deepgram", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted STT with diarisation/summarisation features versus Deepgram's transcription-first API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Managed hosted transcription instead of self-running Whisper models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:elevenlabs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "AssemblyAI and ElevenLabs both offer hosted speech APIs; AssemblyAI focuses on transcription and speech understanding while ElevenLabs also offers synthesis.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -75,12 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "AssemblyAI documentation describes speech-to-text APIs for prerecorded and realtime transcription.", "source_url": "https://www.assemblyai.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "AssemblyAI's official site presents its hosted speech-to-text platform and pricing for developers.", "source_url": "https://www.assemblyai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:assemblyai: license.spdx (source: https://www.assemblyai.com/pricing).'
-    source_url: https://www.assemblyai.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AssemblyAI Python SDK repository presents AssemblyAI's Python SDK for building with transcription and speech-understanding models."
+    source_url: "https://github.com/AssemblyAI/assemblyai-python-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Model tiers, feature pricing (diarisation, PII, summarisation), and retention defaults change; verify current rates and settings at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:interfaze"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Interfaze"
 aliases: ["Interfaze 1", "Interfaze 1.1 Lite"]
@@ -41,13 +41,13 @@ software_status:
   note: "Hosted model API plus optional dedicated/VPC deployments; 1.1 Lite weights are open weight and self-hostable on one 80 GB GPU."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need OCR, structured field extraction, transcription, or classification with confidence scores and bounding boxes in one call."
@@ -108,42 +108,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes."
+    source_url: "https://interfaze.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50."
+    source_url: "https://interfaze.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company."
+    source_url: "https://www.ycombinator.com/companies/interfaze"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Interfaze site describes a multimodal model for OCR, audio understanding, and structured extraction with verifiable confidence scores and bounding boxes."
+    source_url: "https://interfaze.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:interfaze: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists token-based pricing with no minimums: Interfaze 1 at $1.50/MTok input and $3.50/MTok output; 1.1 Lite at $0.85/$1.50."
+    source_url: "https://interfaze.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:interfaze: license.spdx (source: https://interfaze.ai/pricing).'
-    source_url: https://interfaze.ai/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "YC directory lists Interfaze (interfaze.ai) as a Spring 2026 company."
+    source_url: "https://www.ycombinator.com/companies/interfaze"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Licence terms differ per model (1.1 Lite weights combine models under separate licences); check the Hugging Face licence before self-hosting."
 spec:

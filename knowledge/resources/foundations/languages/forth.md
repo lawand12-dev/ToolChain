@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:forth"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Forth"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Gforth team (GNU Project)", "type": "community", "url": "h
 links:
   official_site: "https://www.gnu.org/software/gforth/"
   documentation: "https://www.gnu.org/software/gforth/manual/"
-  repository: null
+  repository: "https://git.savannah.gnu.org/cgit/gforth.git/"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "ANS Forth standardised the language; Gforth is the living open implementation."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: unversioned, latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: unversioned, latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build tiny embedded controllers, interpreters, or domain DSLs where interactive incremental compilation on the target matters."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "C is the conventional compiled systems language where Forth would be the interactive stack-based choice.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:lua", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lua is the mainstream embeddable scripting language; Forth embeds a whole interactive compiler instead.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:assembly", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Assembly is the lower-level alternative where Forth would provide an interactive stack-based compiler on the target.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The GNU Project presents Gforth as a free implementation of Forth, while other Forth implementations are independent or commercial, so licensing varies by implementation.", "source_url": "https://www.gnu.org/software/gforth/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gforth manual describes Forth as a stack-based language compiled interactively, with ANS Forth compliance in Gforth.", "source_url": "https://www.gnu.org/software/gforth/manual/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.gnu.org/software/gforth/). The Gforth page describes Gforth as the GNU Project Forth implementation, lists Free among its design goals, and records…","source_url":"https://www.gnu.org/software/gforth/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:forth: license.spdx (source: https://ftp.gnu.org/gnu/gforth/gforth-0.7.3.tar.gz).'
-    source_url: https://ftp.gnu.org/gnu/gforth/gforth-0.7.3.tar.gz
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "The official GNU mirror distributes the Gforth 0.7.3 source tarball, the GNU Project's free-software Forth implementation."
+    source_url: "https://ftp.gnu.org/gnu/gforth/gforth-0.7.3.tar.gz"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier was recorded: Gforth is free software while other Forth implementations differ."
   - "The exact latest stable Gforth minor was not recorded; check gnu.org/software/gforth before pinning."

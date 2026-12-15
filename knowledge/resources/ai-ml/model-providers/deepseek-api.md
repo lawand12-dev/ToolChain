@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepseek-api"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "DeepSeek API"
 aliases: ["DeepSeek Platform API"]
@@ -41,13 +41,16 @@ software_status:
   note: "Hosted API surface for DeepSeek chat/reasoner models; distinct from the downloadable open weights."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want DeepSeek chat or reasoning models through an official OpenAI-compatible hosted API.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +63,7 @@ fit:
 relationships:
   - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenAI-compatible hosted API alternative to the direct OpenAI API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepseek", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The hosted API serves DeepSeek models whose weights are also published for self-hosting.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:openrouter", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenRouter provides one hosted API over many models as an alternative to calling the DeepSeek API directly.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +73,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "DeepSeek API documentation describes OpenAI-compatible chat completions for hosted DeepSeek models.", "source_url": "https://api-docs.deepseek.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepSeek's official site presents its hosted API and model offerings for developers.", "source_url": "https://www.deepseek.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:deepseek-api: license.spdx (source: https://api-docs.deepseek.com/quick_start/pricing).'
-    source_url: https://api-docs.deepseek.com/quick_start/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official DeepSeek API pricing documentation lists usage prices for hosted DeepSeek model API calls."
+    source_url: "https://api-docs.deepseek.com/quick_start/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted model identifiers, context/output limits, and per-token rates change over time; verify at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

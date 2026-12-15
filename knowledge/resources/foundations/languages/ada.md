@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ada"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Ada"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "GNAT (GCC, AdaCore) is the reference open implementation; Alire manages crates."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "2023", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "2023", "lts": null, "tracked_majors": [{"major": "2023", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build safety-critical avionics, rail, defence, or embedded code where contracts, strong typing, and tasking prevent classes of defects."
@@ -40,16 +40,23 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "C shares Ada's low-level systems niche but lacks Ada's contracts, strong typing, and built-in tasking safety checks.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:rust", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Rust targets memory-safe systems programming with ownership instead of Ada's contract and SPARK verification model.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:cpp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "C++ shares the systems-programming niche but lacks Ada contracts, tasking, and built-in safety checks."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "GNAT builds run local code including tool-generated sources; review Alire crates and pin the compiler in gprbuild manifests."}
 evidence:
   - {"id": "ev-001", "claim": "The GNU GNAT page describes GNAT as a free Ada compiler integrated into GCC, which is distributed under GPLv3 licensing.", "source_url": "https://www.gnu.org/software/gnat/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ISO catalogue entry for ISO/IEC 8652:2023 specifies the form and meaning of Ada programs to promote portability across systems.", "source_url": "https://www.iso.org/standard/83621.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ada: versions.latest_stable (source: https://webstore.iec.ch/en/publication/85296).'
-    source_url: https://webstore.iec.ch/en/publication/85296
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official IEC webstore entry presents ISO/IEC 8652:2023, the Ada programming language standard."
+    source_url: "https://webstore.iec.ch/en/publication/85296"
+    source_tier: "tier1_official_primary"
+    version_scope: "2023"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable GNAT minor release was not recorded; check docs.adacore.com before pinning a compiler version."
 spec:

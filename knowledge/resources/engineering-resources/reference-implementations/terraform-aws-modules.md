@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:terraform-aws-modules"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "terraform-aws-modules"
 aliases: ["terraform-aws-modules", "terraform aws modules"]
@@ -38,12 +38,12 @@ software_status:
   note: "Widely used organisation of versioned Terraform AWS modules (VPC, EKS, RDS, ALB, etc.) with examples and generated docs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You provision AWS infrastructure and want proven, reusable Terraform modules instead of hand-writing every resource.", evidence_ids: ["ev-001"]}
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:terraform", relation: "requires", conditions: "terraform-aws-modules are Terraform configurations consumed by the Terraform CLI/provider workflow.", status: "verified", evidence_ids: ["ev-001"]}
   - {target_id: "tech:aws", relation: "works_with", conditions: "The modules provision Amazon Web Services resources via the AWS Terraform provider.", status: "verified", evidence_ids: ["ev-001"]}
+  - target_id: "tech:terragrunt"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Terragrunt wraps Terraform configurations, so these AWS modules can be consumed through Terragrunt-managed stacks."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -63,12 +70,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official terraform-aws-modules GitHub organisation publishes reusable Terraform AWS module repositories.", source_url: "https://github.com/terraform-aws-modules", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The terraform-aws-modules/terraform-aws-vpc repository is an organisation module example for AWS VPC provisioning.", source_url: "https://github.com/terraform-aws-modules/terraform-aws-vpc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:terraform-aws-modules: license.spdx (source: https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE).'
-    source_url: https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official terraform-aws-vpc LICENSE file states the Apache License 2.0 terms for that module."
+    source_url: "https://github.com/terraform-aws-modules/terraform-aws-vpc/blob/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/terraform-aws-modules). The official terraform-aws-modules GitHub org page shows Apache-2.0 on its pinned repositories, and terraform-aws-mo…'
     source_url: https://github.com/terraform-aws-modules

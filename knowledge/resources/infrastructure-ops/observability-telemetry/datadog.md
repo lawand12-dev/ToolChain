@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:datadog"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Datadog"
 aliases: []
@@ -47,13 +47,16 @@ software_status:
   note: "Hosted platform rolls continuously; the Datadog Agent and client libraries are open source, but the service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want one vendor for metrics, logs, APM, RUM, and security monitoring with managed alerting instead of running a telemetry stack."
@@ -78,6 +81,13 @@ relationships:
     target_version_range: null
     conditions: "Managed observability alternative to self-hosted Grafana stack: Datadog hosts storage, querying, and alerting."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prometheus is the open-source metrics system Datadog replaces as a managed observability alternative."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
@@ -104,12 +114,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:datadog: license.spdx (source: https://www.datadoghq.com/pricing/).'
-    source_url: https://www.datadoghq.com/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Datadog pricing page lists per-host and per-product module pricing for the hosted observability platform sold under proprietary terms."
+    source_url: "https://www.datadoghq.com/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current prices per host/ingested GB and module differ by contract; check official Datadog pricing before budgeting."
 spec:

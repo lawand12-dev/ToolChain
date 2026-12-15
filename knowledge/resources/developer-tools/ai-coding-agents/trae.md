@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:trae
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Trae
 aliases:
@@ -22,7 +22,7 @@ maintainer:
 external_ids: {}
 links:
   official_site: https://www.trae.ai
-  documentation: null
+  documentation: https://www.trae.ai/docs
   repository: null
   changelog: null
   pricing: https://www.trae.ai/pricing
@@ -62,13 +62,13 @@ software_status:
   note: Proprietary AI IDE sold freemium with usage-based paid tiers; rolling desktop releases.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: rolling
   latest_stable: 3.4.21
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "3", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want a GUI AI IDE with agent coding, autocomplete, and optional concurrent cloud tasks on a freemium plan.
@@ -98,6 +98,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:windsurf"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are proprietary AI-first IDEs with agent and autocomplete features; Trae adds usage-based cloud-task tiers."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "tech:github-copilot"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide AI coding assistance in the editor; Trae is a standalone AI IDE while Muse operates as an assistant inside existing editors."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: null

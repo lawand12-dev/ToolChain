@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bamboo"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Bamboo"
 aliases: ["Atlassian Bamboo"]
@@ -46,13 +46,13 @@ software_status:
   note: "Bamboo is a self-hosted Server/Data Center product (no SaaS equivalent); check Atlassian lifecycle/EOL notices before new deployments."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "13.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "13", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your organisation is Atlassian-centric (Jira/Bitbucket/Confluence) and wants plans/stages/jobs CI bound into that workflow on your own servers."
@@ -77,6 +77,13 @@ relationships:
     target_version_range: null
     conditions: "Self-hosted, server-based alternative to hosted GitHub Actions runners for organisations standardised on Atlassian tooling."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:circleci"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bamboo and CircleCI both provide continuous integration pipelines; Bamboo is self-hosted while CircleCI is primarily hosted."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
@@ -103,12 +110,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "13.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bamboo: license.spdx (source: https://www.atlassian.com/software/bamboo).'
-    source_url: https://www.atlassian.com/software/bamboo
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Atlassian Bamboo page describes Bamboo as a self-hosted continuous integration and deployment server."
+    source_url: "https://www.atlassian.com/software/bamboo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:bamboo: pricing.tiers (source: https://www.atlassian.com/software/bamboo/pricing).'
     source_url: https://www.atlassian.com/software/bamboo/pricing

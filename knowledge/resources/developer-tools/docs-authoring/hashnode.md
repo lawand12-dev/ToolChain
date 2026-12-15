@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hashnode"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hashnode"
 aliases: ["Hashnode blogging platform"]
@@ -44,12 +44,15 @@ software_status:
   note: "Hosted developer blogging platform with publications, custom domains, and a public GraphQL API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You want a hosted developer blog or publication with a custom domain without operating your own CMS.", evidence_ids: ["ev-001"]}
@@ -62,6 +65,7 @@ fit:
 relationships:
   - {target_id: "tech:ghost", relation: "alternative_to", conditions: "Both are publishing platforms for blogs and newsletters; Hashnode targets developer publications with built-in distribution, Ghost is a general-purpose open-source CMS with a hosted tier.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", conditions: "Both publish web content at scale; Hashnode is a focused hosted developer-blogging service, WordPress is a general CMS usable self-hosted or hosted.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:devto", relation: "alternative_to", conditions: "DEV Community (dev.to) is a hosted developer blogging platform competing with Hashnode publications.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["outbound_network", "api_key"]
@@ -69,12 +73,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Hashnode documentation describes Hashnode publications, posts, drafts, and API access for developer blogging.", source_url: "https://docs.hashnode.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hashnode site presents Hashnode as a hosted blogging and publication platform for developers and engineering teams.", source_url: "https://hashnode.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hashnode: license.spdx (source: https://hashnode.com).'
-    source_url: https://hashnode.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Hashnode site presents its hosted blogging and publication platform offered under proprietary SaaS terms."
+    source_url: "https://hashnode.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:hashnode: pricing.tiers (source: https://hashnode.com/pricing).'
     source_url: https://hashnode.com/pricing

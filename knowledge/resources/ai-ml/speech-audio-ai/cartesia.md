@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cartesia"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Cartesia"
 aliases: ["Cartesia AI"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://cartesia.ai"
   documentation: "https://docs.cartesia.ai"
-  repository: null
+  repository: "https://github.com/cartesia-ai/cartesia-python"
   changelog: null
   pricing: "https://cartesia.ai/pricing"
   security_advisories: null
@@ -53,13 +53,13 @@ software_status:
   note: "Managed realtime speech API (Sonic TTS models) optimised for low-latency streaming synthesis, plus speech-to-text."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need low-latency streaming hosted TTS for voice agents or realtime applications without operating synthesis infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,7 @@ fit:
 relationships:
   - {"target_id": "tech:elevenlabs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Low-latency streaming-first TTS versus ElevenLabs expressive voice/cloning platform.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:piper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted streaming TTS instead of Piper's offline local synthesis.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:coqui-tts", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Cartesia provides hosted streaming text-to-speech while Coqui TTS is an open-source local synthesis toolkit.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -81,12 +82,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cartesia documentation describes streaming text-to-speech APIs for realtime voice applications.", "source_url": "https://docs.cartesia.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cartesia's official site presents its hosted realtime speech AI platform and API offering.", "source_url": "https://cartesia.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cartesia: license.spdx (source: https://cartesia.ai/pricing).'
-    source_url: https://cartesia.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Cartesia Python API library repository provides convenient access to the Cartesia REST API from Python applications."
+    source_url: "https://github.com/cartesia-ai/cartesia-python"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:cartesia: pricing.tiers (source: https://www.cartesia.ai/pricing).'
     source_url: https://www.cartesia.ai/pricing

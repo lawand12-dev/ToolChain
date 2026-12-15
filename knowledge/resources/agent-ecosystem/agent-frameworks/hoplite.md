@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hoplite"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hoplite"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted platform rolls continuously; no pinned service version is recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want several coding agents running at once on your repos in cloud sandboxes, with threads shared across the team instead of one developer's local agent."
@@ -110,36 +110,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:hoplite: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI."
+    source_url: "https://hoplite.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:hoplite: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage."
+    source_url: "https://hoplite.sh/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:hoplite: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists Hoplite (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/hoplite"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:hoplite: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Hoplite site describes multiplayer coding agents in cloud sandboxes, a Slack agent, automations, PR auto-fix, a platform API, and a CLI."
+    source_url: "https://hoplite.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:hoplite: license.spdx (source: https://hoplite.sh/pricing).'
-    source_url: https://hoplite.sh/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists Free at $0, Team at $60 per seat/month ($50 billed yearly), and Enterprise custom, with prepaid usage credits beyond included usage."
+    source_url: "https://hoplite.sh/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact Platform API auth scopes and sandbox networking controls were not pinned here; check official docs before connecting production repositories."
   - "Hosted service license identifier recorded as unknown per record policy."

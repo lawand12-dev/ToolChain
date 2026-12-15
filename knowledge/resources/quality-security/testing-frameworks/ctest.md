@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ctest"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CTest"
 aliases: ["ctest-cmake"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://cmake.org"
   documentation: "https://cmake.org/cmake/help/latest/manual/ctest.1.html"
-  repository: null
+  repository: "https://github.com/Kitware/CMake"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "Ships with CMake (repository catalogued under tech:cmake); tests registered in CMakeLists run via ctest --test-dir build."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "4.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "CMake C/C++ projects needing one CI command (ctest) to run unit/integration suites from the build tree."
@@ -67,6 +67,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "GoogleTest executables registered with CMake are discovered and run through CTest/gtests integration."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:catch2"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Catch2 test executables built with CMake can be registered with CTest for unified test execution."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:
@@ -94,12 +101,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "4.5.1"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ctest: license.spdx (source: https://cmake.org/licensing/).'
-    source_url: https://cmake.org/licensing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Kitware/CMake repository contains the CMake source tree, which includes the CTest test runner."
+    source_url: "https://github.com/Kitware/CMake"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable CMake/CTest version was not pinned here (see tech:cmake); pin the CMake version per project."
   - "CTest dashboard/CDash submission endpoints and drop-site terms vary by project; verify before submitting results."

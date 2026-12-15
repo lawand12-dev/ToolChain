@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adobe-commerce"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Adobe Commerce (Magento)"
 aliases: ["Adobe Commerce", "Magento Commerce"]
@@ -38,13 +38,13 @@ software_status:
   note: "Adobe Commerce is the paid enterprise edition; the separately licensed Magento Open Source codebase is a different product record scope."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.4.9"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "2", status: "current", released_at: null}]
 fit:
   use_when:
     - {statement: "You are a large PHP organisation needing enterprise catalog, B2B, multi-store, and extension-based commerce on Adobe Commerce.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Adobe Commerce is written in PHP and runs on a PHP web stack.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mysql", relation: "works_with", status: "conditional", conditions: "Adobe Commerce deployments use MySQL-compatible databases such as MySQL or MariaDB depending on hosting option.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:woocommerce"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both power online stores with catalogues and checkout; Adobe Commerce is an enterprise PHP platform evolved from Magento while WooCommerce runs as a WordPress plugin."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "Packagist"
@@ -67,12 +74,12 @@ evidence:
   - {id: "ev-001", claim: "Adobe presents Adobe Commerce on business.adobe.com as its enterprise commerce product evolved from Magento, sold under commercial licence terms.", source_url: "https://business.adobe.com/products/commerce/adobe-commerce.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Adobe Commerce documentation covers installation, architecture, themes, modules, REST and GraphQL APIs, B2B features, and cloud deployment options.", source_url: "https://experienceleague.adobe.com/docs/commerce.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.4.9 confirmed via Official Adobe Commerce 'Released versions' page: 2.4.9 released May 12, 2026 is the newest stable line; the only 2.4.10 entry is 2.4.10-alpha1 (Oct 13, 2026) and is excluded as alpha. (accessed 2026-12-12).", "source_url": "https://experienceleague.adobe.com/en/docs/commerce-operations/release/versions", "source_tier": "tier1_official_primary", "version_scope": "2.4.9", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:adobe-commerce: license.spdx (source: https://business.adobe.com/products/commerce/pricing.html).'
-    source_url: https://business.adobe.com/products/commerce/pricing.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Adobe Commerce documentation presents Adobe Commerce as Adobe enterprise commerce platform for catalog, checkout, and B2B features."
+    source_url: "https://experienceleague.adobe.com/docs/commerce.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest Adobe Commerce patch version was not verified in this revision; check Adobe Commerce release notes."
   - "Exact licence pricing, edition boundaries, and Adobe-managed cloud terms were not verified in this revision."

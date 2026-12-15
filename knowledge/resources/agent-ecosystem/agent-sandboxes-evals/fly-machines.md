@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:fly-machines
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Fly Machines
 aliases:
@@ -80,13 +80,13 @@ software_status:
   note: Managed Fly.io Machines API; flyctl is the companion CLI (separate Apache-2.0 client tooling).
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your agents/workloads need lightweight VMs you create, stop, snapshot, and schedule programmatically via a REST API.
@@ -109,6 +109,20 @@ relationships:
   conditions: Both support isolated agent execution; Fly Machines are general-purpose lightweight VMs via API, E2B is a purpose-built code-interpreter sandbox service.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:vercel-sandbox"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run isolated agent code; Fly Machines are general-purpose lightweight VMs you assemble via API while Vercel Sandbox is a managed ephemeral sandbox service."
+  status: "conditional"
+  evidence_ids: ["ev-003"]
+- target_id: "tech:modal"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both support isolated agent execution; Fly Machines are raw VM primitives via REST API while Modal packages sandboxes inside a serverless and GPU platform."
+  status: "conditional"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -128,6 +142,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official Vercel documentation describes Vercel Sandbox for running code in isolated ephemeral environments."
+  source_url: "https://vercel.com/docs/vercel-sandbox"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Modal documentation describes Sandboxes for running commands with scaling, persistence, and snapshots."
+  source_url: "https://modal.com/docs/guide/sandbox"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact Fly Machines pricing, regions, machine sizes, and snapshot/retention limits were not pinned here.
 - Service license/terms were not verified from a LICENSE file; recorded as Proprietary/unknown.

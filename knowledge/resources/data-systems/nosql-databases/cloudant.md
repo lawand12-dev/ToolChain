@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:cloudant
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "IBM Cloudant"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.ibm.com/products/cloudant"
   documentation: "https://cloud.ibm.com/docs/cloudant"
-  repository: null
+  repository: "https://github.com/IBM/cloudant-python-sdk"
 license:
   spdx: Proprietary
   status: unknown
@@ -38,13 +38,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Applications needing a managed CouchDB-compatible document store with HTTP APIs and multi-region replication on IBM Cloud.", evidence_ids: ["ev-002"]}
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {target_id: tech:couchdb, relation: alternative_to, status: conditional, conditions: "Both store JSON documents over HTTP; Cloudant is IBM managed CouchDB-compatible service while CouchDB is a self-hosted database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:cosmosdb, relation: alternative_to, status: conditional, conditions: "Both are managed distributed document services; Cloudant follows the CouchDB replication model while Cosmos DB offers multiple APIs on Azure.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:couchbase, relation: alternative_to, status: conditional, conditions: "IBM Cloudant and Couchbase both provide distributed document databases; Cloudant is IBM managed and CouchDB-compatible.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -68,12 +69,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "IBM describes Cloudant as a managed NoSQL document database service compatible with CouchDB.", source_url: https://www.ibm.com/products/cloudant, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official IBM Cloudant documentation covers provisioning, documents, replication, queries, and search.", source_url: https://cloud.ibm.com/docs/cloudant, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudant: license.spdx (source: https://www.ibm.com/products/cloudant).'
-    source_url: https://www.ibm.com/products/cloudant
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official IBM Cloudant Python SDK repository presents a client library that interacts with the IBM Cloudant APIs."
+    source_url: "https://github.com/IBM/cloudant-python-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:cloudant: pricing.tiers (source: https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-pricing&locale=en).'
     source_url: https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-pricing&locale=en

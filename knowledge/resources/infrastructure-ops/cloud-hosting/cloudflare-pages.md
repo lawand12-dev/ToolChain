@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudflare-pages"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Cloudflare Pages"
 aliases: ["Pages", "Cloudflare Pages"]
@@ -39,13 +39,13 @@ software_status:
   note: "Rolling hosted platform; builds are configured per project in the dashboard or via the API/Wrangler."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You deploy a static site or front-end app from a Git repository and want preview deployments per branch or pull request.", evidence_ids: ["ev-001"]}
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:cloudflare-workers", relation: "works_with", status: "verified", conditions: "Pages Functions run on the Workers runtime, so bindings and Web Standards APIs follow Workers semantics.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:vercel", relation: "alternative_to", status: "conditional", conditions: "Both host front-end deployments from Git; Pages pairs tightly with Cloudflare Workers, R2 and D1 bindings.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:netlify", relation: "alternative_to", status: "conditional", conditions: "Cloudflare Pages and Netlify both host front-end deployments from Git repositories with preview deployments.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -73,12 +74,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudflare-pages: license.spdx (source: https://pages.cloudflare.com/).'
-    source_url: https://pages.cloudflare.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Cloudflare Pages page describes Cloudflare Pages as a platform for building and deploying front-end applications."
+    source_url: "https://www.cloudflare.com/products/pages/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://developers.cloudflare.com/pages/platform/changelog/). Pages changelog entries are dated features only: ''2025-04-18'', ''2024-10-24 Updating Bun versi…'
     source_url: https://developers.cloudflare.com/pages/platform/changelog/

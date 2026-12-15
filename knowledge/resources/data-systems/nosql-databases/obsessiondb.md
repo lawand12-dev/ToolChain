@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:obsessiondb"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "ObsessionDB"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Runs native ClickHouse software (same wire protocol/SQL/client libraries per pricing FAQ); prices indicative and may vary by cloud/region."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You run ClickHouse workloads (real-time analytics, observability, BI) and want managed clusters sized by compute units and compressed TB with free ingress/egress."
@@ -116,42 +116,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:posthog for tech:obsessiondb: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ObsessionDB pricing page describes fully managed ObsessionDB on AWS, Google Cloud, and Azure in every public region, as a drop-in native ClickHouse replacement."
+    source_url: "https://obsessiondb.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:supabase for tech:obsessiondb: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing calculator rules state compute at $20/GB memory/node/month ($160/compute unit), storage $25/TB/month compressed, free ingress/egress, and a free developer tier up to 4 vCPU/8 GB."
+    source_url: "https://obsessiondb.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:unsloth for tech:obsessiondb: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists ObsessionDB (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/obsessiondb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:archil for tech:obsessiondb: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ObsessionDB pricing page describes fully managed ObsessionDB on AWS, Google Cloud, and Azure in every public region, as a drop-in native ClickHouse replacement."
+    source_url: "https://obsessiondb.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:assistant-ui for tech:obsessiondb: co-members of collection yc-infra-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-infra-startups).'
-    source_url: https://toolchain.run/collections#yc-infra-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing calculator rules state compute at $20/GB memory/node/month ($160/compute unit), storage $25/TB/month compressed, free ingress/egress, and a free developer tier up to 4 vCPU/8 GB."
+    source_url: "https://obsessiondb.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:obsessiondb: license.spdx (source: https://obsessiondb.com/pricing).'
-    source_url: https://obsessiondb.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official YC page lists ObsessionDB (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/obsessiondb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Final per-region prices vary (page states indicative pricing); confirm a sized quote for your cloud/region before committing."
   - "BYOC annual fee amount was not displayed on the fetched pricing page."

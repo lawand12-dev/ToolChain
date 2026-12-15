@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:traceforce"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Traceforce"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "On-device agent plus hosted control plane; homepage highlights an open-source MCP scanner (github.com/traceforce/mcp-xray)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Employees run Claude Code, Cursor, Codex, desktop AI, and MCP servers across a device fleet and you need inventory plus runtime blocking, not just network logs."
@@ -114,42 +114,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:greptile for tech:traceforce: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories."
+    source_url: "https://www.traceforce.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:caution for tech:traceforce: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom."
+    source_url: "https://www.traceforce.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cubic for tech:traceforce: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official YC page lists Traceforce (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/traceforce"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:ellipsis for tech:traceforce: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Traceforce homepage describes on-device visibility and control over browser AI, desktop apps, and CLI agents, tracking MCP-to-CLI tool calls and stopping dangerous actions; it publishes security advisories."
+    source_url: "https://www.traceforce.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:gitcafe for tech:traceforce: co-members of collection yc-developer-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-developer-startups).'
-    source_url: https://toolchain.run/collections#yc-developer-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing lists a $0 Free Trial (10 devices, 30 days), a per-device Pro plan whose price is not displayed on the fetched page, and Enterprise custom."
+    source_url: "https://www.traceforce.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:traceforce: license.spdx (source: https://www.traceforce.ai/pricing).'
-    source_url: https://www.traceforce.ai/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official YC page lists Traceforce (per triage verification, 2026-12-12)."
+    source_url: "https://www.ycombinator.com/companies/traceforce"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-device Pro price was not displayed on the fetched pricing page; obtain it from Traceforce before budgeting (no price invented here)."
   - "Exact on-device agent permissions per OS were not pinned here; check official docs/security pages before fleet deployment."

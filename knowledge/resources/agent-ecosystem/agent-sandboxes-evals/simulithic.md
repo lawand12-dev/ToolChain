@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:simulithic"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Simulithic"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You ship web/phone flows fast and want every PR verified on real browsers/devices/networks without writing or maintaining Playwright scripts."
@@ -106,36 +106,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:simulithic: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production."
+    source_url: "https://www.simulithic.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:simulithic: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices."
+    source_url: "https://www.simulithic.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:simulithic: collection yc-agent-runtime-startups co-listing (catalog index) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Y Combinator directory page lists Simulithic in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/simulithic"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:simulithic: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official site: `simulithic map` explores and maps every user flow; flows verified on macOS/Windows/iPhone/Android in isolated VMs, locally, in CI, and in production."
+    source_url: "https://www.simulithic.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:simulithic: license.spdx (source: https://www.simulithic.com/pricing).'
-    source_url: https://www.simulithic.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pricing page lists Starter/Team/Enterprise allowances (PR checks, monitored journeys, sessions/month, replay retention) via 'Talk to us', with no published dollar prices."
+    source_url: "https://www.simulithic.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: pricing model set to paid from official pricing page (source: https://www.simulithic.com/pricing). Simulithic''s official pricing page lists Starter, Team and Enterprise plans sized by monitored journeys and states prices are quoted o…'
     source_url: https://www.simulithic.com/pricing
