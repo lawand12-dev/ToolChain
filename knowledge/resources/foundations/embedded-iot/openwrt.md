@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openwrt"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "OpenWrt"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Community firmware OS for routers and network appliances, built from source or flashed from prebuilt images."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"25.12.6","lts":null,"tracked_majors":[{"major":"21","status":"eol","released_at":"2022-02-28","eol_at":"2023-05-31"},{"major":"22","status":"eol","released_at":"2022-09-06","eol_at":"2024-07-31","snapshot_path":"knowledge/versions/tech-openwrt/22.md","migration_url":"https://endoflife.date/api/v1/products/openwrt/releases/21.02"},{"major":"23","status":"eol","released_at":"2023-10-19","eol_at":"2025-08-31","snapshot_path":"knowledge/versions/tech-openwrt/23.md","migration_url":"https://endoflife.date/api/v1/products/openwrt/releases/21.02"},{"major":"24","status":"eol","released_at":"2025-02-06","eol_at":"2026-09-30","snapshot_path":"knowledge/versions/tech-openwrt/24.md","migration_url":"https://endoflife.date/api/v1/products/openwrt/releases/21.02"},{"major":"25","status":"current","released_at":"2026-03-05"}]}
 fit:
   use_when:
@@ -40,23 +40,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr targets constrained MCU firmware; OpenWrt is full Linux for network appliances.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:wireguard"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenWrt documentation covers WireGuard VPN configuration on OpenWrt when the WireGuard packages are installed."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:buildroot"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenWrt and Buildroot both produce embedded Linux systems; OpenWrt is a router-oriented distribution while Buildroot is a toolkit for building custom embedded Linux systems."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Firmware is privileged network-edge code; flash verified images, change defaults, and track security advisories."}
 evidence:
   - {"id": "ev-001", "claim": "The openwrt/openwrt repository LICENSE states OpenWrt is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/openwrt/openwrt/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenWrt documentation describes OpenWrt as a Linux operating system targeting embedded devices, replacing stock router firmware.", "source_url": "https://openwrt.org/docs/start", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms openwrt/openwrt latest stable version 25.12.6 (accessed 2026-12-12).","source_url":"https://github.com/openwrt/openwrt/releases/tag/v25.12.6","source_tier":"tier2_registry_advisory","version_scope":"25.12.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openwrt: versions.tracked_majors (source: https://github.com/openwrt/openwrt/releases).'
-    source_url: https://github.com/openwrt/openwrt/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official openwrt/openwrt release v25.12.6 confirms latest stable version 25.12.6.", source_url: "https://github.com/openwrt/openwrt/releases/tag/v25.12.6", source_tier: "tier1_official_primary", version_scope: "25.12.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official openwrt/openwrt releases page publishes the OpenWrt release history."
+    source_url: "https://github.com/openwrt/openwrt/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/openwrt/releases/21.02). endoflife.date product ''openwrt'' (https://endoflife.date/api/v1/products/openwrt), latest cycle ''25.12'', obs…'
-    source_url: https://endoflife.date/api/v1/products/openwrt/releases/21.02
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openwrt/openwrt releases page lists versioned OpenWrt releases."
+    source_url: "https://github.com/openwrt/openwrt/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OpenWrt documentation provides a WireGuard guide for configuring WireGuard VPN on OpenWrt."
+    source_url: "https://openwrt.org/docs/guide-user/network/wan/wireguard/start"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Buildroot site describes Buildroot as making embedded Linux easy."
+    source_url: "https://buildroot.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable OpenWrt release was not recorded; check openwrt.org releases before flashing devices."
   - "Hardware support status for a specific router model was not recorded."

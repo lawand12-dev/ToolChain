@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:loco"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Loco (Rust)"
 aliases: ["Loco.rs"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:axum", relation: "works_with", status: "verified", conditions: "Loco is built on Axum and reuses Axum handlers, extractors, and routing inside its framework lifecycle.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:actix-web", relation: "alternative_to", status: "conditional", conditions: "Actix Web is a lower-level Rust HTTP framework on its own runtime; Loco is a batteries-included full-stack framework on Axum.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:redis"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Loco background jobs can run on a Redis backed queue."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Loco is distributed under the MIT License in the loco-rs/loco repository on GitHub.", source_url: "https://github.com/loco-rs/loco/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Loco documentation covers getting started, controllers, models, jobs, mailers, generators, deployment, and the CLI.", source_url: "https://loco.rs/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms loco-rs/loco latest stable version 1.3.1 (accessed 2026-12-12).","source_url":"https://github.com/loco-rs/loco/releases/tag/v1.3.1","source_tier":"tier2_registry_advisory","version_scope":"1.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:loco: versions.tracked_majors (source: https://crates.io/api/v1/crates/loco/versions).'
-    source_url: https://crates.io/api/v1/crates/loco/versions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official loco-rs/loco release v1.3.1 confirms latest stable version 1.3.1.", source_url: "https://github.com/loco-rs/loco/releases/tag/v1.3.1", source_tier: "tier1_official_primary", version_scope: "1.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official loco-rs/loco releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/loco-rs/loco/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Loco README describes background jobs performed with a Redis backed queue or with threads via the Worker trait."
+    source_url: "https://github.com/loco-rs/loco"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Loco releases."
   - "Loco, Axum, and SeaORM major-version alignment specifics were not pinned here."

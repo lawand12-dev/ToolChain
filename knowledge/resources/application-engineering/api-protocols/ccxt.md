@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ccxt"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ccxt"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.5.97 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.5.97", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-07-12"}, {major: "2", status: "unknown", released_at: "2022-10-12"}, {major: "3", status: "unknown", released_at: "2023-03-13"}, {major: "4", status: "current", released_at: "2023-07-01"}]}
 fit:
   use_when:
@@ -80,81 +80,81 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists ccxt version 4.5.97 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ccxt/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.5.97", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official ccxt/ccxt LICENSE.txt at tag v4.5.97 states ccxt is distributed under MIT terms.", source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "4.5.97", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 2,577,024 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/ccxt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ccxt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ccxt/json","source_tier":"tier2_registry_advisory","version_scope":"4.5.97","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ccxt: links.documentation (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ccxt/ccxt release v4.5.97 confirms latest stable version 4.5.97.", source_url: "https://github.com/ccxt/ccxt/releases/tag/v4.5.97", source_tier: "tier1_official_primary", version_scope: "4.5.97", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official CCXT wiki documentation describes the CCXT library and exchange integration."
+    source_url: "https://github.com/ccxt/ccxt/wiki"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ccxt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ccxt/ccxt).'
-    source_url: https://github.com/ccxt/ccxt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ccxt/ccxt repository contains the ccxt source code."
+    source_url: "https://github.com/ccxt/ccxt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: requests<3,>=2.32 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: cryptography<51,>=50 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: aiohttp<3.15,>=3.14.3 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: uvloop==0.22.1; platform_system != "Windows" and implementation_name == "cpython" (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:ccxt: PyPI requires_dist of ccxt: orjson<4,>=3.11.9 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: attrs==26.1.0 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: urllib3==2.8.0 (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: ruff==0.0.292; extra == "qa" (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:tox for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: tox==4.56.1; extra == "qa" (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:ccxt: PyPI requires_dist of ccxt@4.5.97: mypy==1.6.1; extra == "type" (source: https://pypi.org/pypi/ccxt/json).'
-    source_url: https://pypi.org/pypi/ccxt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares requests>=2.32,<3 as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares cryptography>=50,<51 as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares aiohttp>=3.14.3,<3.15 as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares uvloop==0.22.1; platform_system != \"Windows\" and implementation_name == \"cpython\" as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares orjson>=3.11.9,<4; implementation_name == \"cpython\" and python_version < \"3.15\" and platform_machine in \"x86_64 AMD64 aarch64 arm64 armv7l i686 ppc64le s390x\" as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares attrs==26.1.0 as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares urllib3==2.8.0 as a core dependency."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares ruff==0.0.292 under extra \"qa\"."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares tox==4.56.1 under extra \"qa\"."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official ccxt/ccxt pyproject.toml at tag v4.5.97 declares mypy==1.6.1 under extra \"type\"."
+    source_url: "https://github.com/ccxt/ccxt/blob/v4.5.97/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.97"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rainbow-me-rainbowkit"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@rainbow-me/rainbowkit"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@rainbow-me/rainbowkit", github_repo: "rainbow-me/rainbowkit"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://www.rainbowkit.com/docs/introduction"
   repository: "https://github.com/rainbow-me/rainbowkit"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.2.11 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.2.11", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-03-10"}, {major: "1", status: "unknown", released_at: "2023-05-10"}, {major: "2", status: "current", released_at: "2024-02-11"}]}
 fit:
   use_when:
@@ -46,22 +46,22 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @rainbow-me/rainbowkit version 2.2.11 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@rainbow-me%2frainbowkit", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.11", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official rainbow-me/rainbowkit packages/rainbowkit/package.json lists @rainbow-me/rainbowkit version 2.2.11 under the MIT license.", source_url: "https://github.com/rainbow-me/rainbowkit/blob/HEAD/packages/rainbowkit/package.json", source_tier: "tier1_official_primary", version_scope: "2.2.11", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 200,814 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@rainbow-me%2Frainbowkit", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:wagmi documented: The RainbowKit repository states that it is built on top of wagmi and viem and scaffolds RainbowKit with wagmi apps.", "source_url": "https://github.com/rainbow-me/rainbowkit", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @rainbow-me/rainbowkit module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40rainbow-me%2Frainbowkit","source_tier":"tier2_registry_advisory","version_scope":"2.2.11","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rainbow-me-rainbowkit: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40rainbow-me%2Frainbowkit).'
-    source_url: https://registry.npmjs.org/%40rainbow-me%2Frainbowkit
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official rainbow-me/rainbowkit packages/rainbowkit/package.json defines ESM entry points for @rainbow-me/rainbowkit through its type module setting and main ./dist/index.js field.", source_url: "https://github.com/rainbow-me/rainbowkit/blob/HEAD/packages/rainbowkit/package.json", source_tier: "tier1_official_primary", version_scope: "2.2.11", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official rainbow-me/rainbowkit repository contains the @rainbow-me/rainbowkit source and documentation."
+    source_url: "https://github.com/rainbow-me/rainbowkit"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:rainbow-me-rainbowkit: npm registry dependencies of @rainbow-me/rainbowkit@2.2.11: 2.1.1 (source: https://registry.npmjs.org/%40rainbow-me%2Frainbowkit).'
-    source_url: https://registry.npmjs.org/%40rainbow-me%2Frainbowkit
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official rainbow-me/rainbowkit packages/rainbowkit/package.json lists clsx 2.1.1 as a dependency of @rainbow-me/rainbowkit."
+    source_url: "https://github.com/rainbow-me/rainbowkit/blob/HEAD/packages/rainbowkit/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/rainbow-me/rainbowkit). README: ''RainbowKit is a React library that makes it easy to add wallet connection to your dapp.'' and ''Out-of-the-box wallet management''.'
     source_url: https://github.com/rainbow-me/rainbowkit

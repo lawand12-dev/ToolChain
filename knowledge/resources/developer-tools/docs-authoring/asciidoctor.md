@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:asciidoctor"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Asciidoctor"
 aliases: ["asciidoctor cli"]
@@ -34,7 +34,7 @@ software_status:
   note: "Reference open-source AsciiDoc processor; Antora and many book pipelines build on Asciidoctor.js or the Ruby implementation."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,13 @@ fit:
 relationships:
   - {target_id: "tech:mdbook", relation: "alternative_to", conditions: "Both convert authored text to documentation sites/books; Asciidoctor processes AsciiDoc to multiple formats, mdBook builds linear Markdown books.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mkdocs-material", relation: "alternative_to", conditions: "Both produce documentation output; Asciidoctor is a document converter, MkDocs Material is a Markdown site generator and theme.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:ruby"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The core Asciidoctor implementation is written in Ruby; AsciidoctorJ and Asciidoctor.js provide JVM and JavaScript variants."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "static_build_pipeline"]
@@ -68,19 +75,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official asciidoctor/asciidoctor repository publishes Asciidoctor under the MIT licence terms.", source_url: "https://github.com/asciidoctor/asciidoctor", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Asciidoctor documentation covers the CLI, attributes, extensions, and converting AsciiDoc documents.", source_url: "https://docs.asciidoctor.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms asciidoctor/asciidoctor latest stable version 2.0.26 (accessed 2026-12-12).","source_url":"https://github.com/asciidoctor/asciidoctor/releases/tag/v2.0.26","source_tier":"tier2_registry_advisory","version_scope":"2.0.26","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:asciidoctor: versions.tracked_majors (source: https://github.com/asciidoctor/asciidoctor/releases).'
-    source_url: https://github.com/asciidoctor/asciidoctor/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official asciidoctor/asciidoctor release v2.0.26 confirms latest stable version 2.0.26.", source_url: "https://github.com/asciidoctor/asciidoctor/releases/tag/v2.0.26", source_tier: "tier1_official_primary", version_scope: "2.0.26", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official asciidoctor/asciidoctor releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/asciidoctor/asciidoctor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official asciidoctor/asciidoctor releases page lists versioned Asciidoctor releases."
+    source_url: "https://github.com/asciidoctor/asciidoctor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Asciidoctor README states Asciidoctor is written in Ruby, while also running on JVM or JavaScript via AsciidoctorJ or Asciidoctor.js."
+    source_url: "https://raw.githubusercontent.com/asciidoctor/asciidoctor/main/README.adoc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/asciidoctor/asciidoctor/releases?per_page=100&page=1). github releases asciidoctor/asciidoctor: major 0 last tag v0.1.4 published 2013-09-05; m…'
-    source_url: https://api.github.com/repos/asciidoctor/asciidoctor/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "PDF conversion uses the separate asciidoctor-pdf toolchain; its version is tracked independently of the core converter."

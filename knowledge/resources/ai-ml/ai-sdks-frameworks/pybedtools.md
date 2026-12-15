@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pybedtools"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pybedtools"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pybedtools", github_repo: "daler/pybedtools"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://daler.github.io/pybedtools/"
   repository: "https://github.com/daler/pybedtools"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.12.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2011-09-26"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pybedtools version 0.12.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pybedtools/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 170,308 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/pybedtools", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pybedtools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pybedtools/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pybedtools: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pybedtools/json).'
-    source_url: https://pypi.org/pypi/pybedtools/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pybedtools LICENSE.txt file states MIT terms.", source_url: "https://raw.githubusercontent.com/daler/pybedtools/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official daler/pybedtools repository presents pybedtools as a wrapper around BEDTools for bioinformatics work.", source_url: "https://github.com/daler/pybedtools", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official daler/pybedtools release v0.12.1 confirms pybedtools version 0.12.1.", source_url: "https://github.com/daler/pybedtools/releases/tag/v0.12.1", source_tier: "tier1_official_primary", version_scope: "0.12.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official daler/pybedtools releases page publishes the pybedtools release history used for tracked majors."
+    source_url: "https://github.com/daler/pybedtools/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pybedtools pyproject.toml lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/daler/pybedtools/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: numpy (source: https://pypi.org/pypi/pybedtools/json).'
-    source_url: https://pypi.org/pypi/pybedtools/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pybedtools pyproject.toml lists pysam as a dependency."
+    source_url: "https://raw.githubusercontent.com/daler/pybedtools/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pysam for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: pysam (source: https://pypi.org/pypi/pybedtools/json).'
-    source_url: https://pypi.org/pypi/pybedtools/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pybedtools pyproject.toml lists pandas as a dependency."
+    source_url: "https://raw.githubusercontent.com/daler/pybedtools/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:pybedtools: PyPI requires_dist of pybedtools@0.12.1: pandas (source: https://pypi.org/pypi/pybedtools/json).'
-    source_url: https://pypi.org/pypi/pybedtools/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -124,7 +124,7 @@ See the upstream documentation; this record intentionally does not reproduce ups
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | PyPI registry lists pybedtools version 0.12.1 under license MIT (accessed 2026-12-12). | pypi.org/pypi/pybedtools/json | 2026-12-12 |
-| `ev-002` | Demand evidence: 170,308 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org. | pypistats.org/packages/pybedtools | 2026-12-12 |
+| `ev-001` | Official pybedtools LICENSE.txt file states MIT terms. | https://raw.githubusercontent.com/daler/pybedtools/HEAD/LICENSE.txt | 2026-12-15 |
+| `ev-002` | Official daler/pybedtools repository presents pybedtools as a wrapper around BEDTools for bioinformatics work. | https://github.com/daler/pybedtools | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

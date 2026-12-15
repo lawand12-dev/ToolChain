@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oauthlib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "oauthlib"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-04-11"},{"major":"1","status":"eol","released_at":"2015-07-20","snapshot_path":"knowledge/versions/tech-oauthlib/1.md","migration_url":"https://pypi.org/pypi/oauthlib/json"},{"major":"2","status":"eol","released_at":"2016-09-03","snapshot_path":"knowledge/versions/tech-oauthlib/2.md","migration_url":"https://pypi.org/pypi/oauthlib/json"},{"major":"3","status":"unknown","released_at":"2019-01-08"},{"major":"4","status":"current","released_at":"2026-09-28"}]}
 fit:
   use_when:
@@ -58,47 +58,47 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists oauthlib version 4.0.1 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/oauthlib/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 264,217,036 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/oauthlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/oauthlib/oauthlib/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official oauthlib/oauthlib release v4.0.1 confirms oauthlib version 4.0.1.", source_url: "https://github.com/oauthlib/oauthlib/releases/tag/v4.0.1", source_tier: "tier1_official_primary", version_scope: "4.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official oauthlib/oauthlib repository hosts the oauthlib project source and release history.", source_url: "https://github.com/oauthlib/oauthlib", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official LICENSE file in the oauthlib/oauthlib repository identifies BSD-3-Clause terms.", source_url: "https://raw.githubusercontent.com/oauthlib/oauthlib/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: OAuthLib is under the BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/oauthlib/oauthlib", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms oauthlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/oauthlib/json","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:oauthlib: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/oauthlib/json).'
-    source_url: https://pypi.org/pypi/oauthlib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official oauthlib/oauthlib package manifest at tag v4.0.1 defines the oauthlib package configuration.", source_url: "https://github.com/oauthlib/oauthlib/blob/v4.0.1/setup.py", source_tier: "tier1_official_primary", version_scope: "4.0.1", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official oauthlib/oauthlib releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/oauthlib/oauthlib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official oauthlib/oauthlib repository provides the oauthlib project documentation and README."
+    source_url: "https://github.com/oauthlib/oauthlib"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:oauthlib: links.documentation (source: https://github.com/oauthlib/oauthlib).'
-    source_url: https://github.com/oauthlib/oauthlib
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: cryptography>=3.0.0; extra == "rsa" (source: https://pypi.org/pypi/oauthlib/json).'
-    source_url: https://pypi.org/pypi/oauthlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: pyjwt<3,>=2.0.0; extra == "signedtoken" (source: https://pypi.org/pypi/oauthlib/json).'
-    source_url: https://pypi.org/pypi/oauthlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:blinker for tech:oauthlib: PyPI requires_dist of oauthlib@4.0.1: blinker>=1.4.0; extra == "signals" (source: https://pypi.org/pypi/oauthlib/json).'
-    source_url: https://pypi.org/pypi/oauthlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/oauthlib/json). pypi releases: major 0 last published 2014-11-13; major 2 first published 2016-09-03; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/oauthlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official oauthlib/oauthlib setup.py at tag v4.0.1 lists dependency cryptography."
+    source_url: "https://github.com/oauthlib/oauthlib/blob/v4.0.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official oauthlib/oauthlib setup.py at tag v4.0.1 lists dependency pyjwt."
+    source_url: "https://github.com/oauthlib/oauthlib/blob/v4.0.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official oauthlib/oauthlib setup.py at tag v4.0.1 lists dependency blinker."
+    source_url: "https://github.com/oauthlib/oauthlib/blob/v4.0.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official oauthlib/oauthlib releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/oauthlib/oauthlib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

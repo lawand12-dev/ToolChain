@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ractive"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ractive.js"
 aliases: ["Ractive"]
@@ -29,7 +29,7 @@ software_status:
   note: "Ractive is a mature maintenance-mode library; check current activity before adopting it for new products."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue is the actively developed component framework; Ractive is its maintenance-mode predecessor in spirit.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:svelte", relation: "alternative_to", status: "conditional", conditions: "Svelte compiles components to vanilla JS today; Ractive interpreted templates at runtime.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:react"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ractive and React both build component-based interfaces in the browser; Ractive uses runtime templates and data binding while React is the actively developed ecosystem standard."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -66,19 +73,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ractivejs/ractive repository distributes Ractive under the MIT License.", source_url: "https://github.com/ractivejs/ractive", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Ractive site presents Ractive.js for building reusable JavaScript components with templates and data binding.", source_url: "https://ractivejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ractive latest stable version 1.4.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ractive","source_tier":"tier2_registry_advisory","version_scope":"1.4.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ractive: versions.tracked_majors (source: https://registry.npmjs.org/ractive).'
-    source_url: https://registry.npmjs.org/ractive
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ractivejs/ractive release v1.4.4 confirms version 1.4.4 in this record.", source_url: "https://github.com/ractivejs/ractive/releases/tag/v1.4.4", source_tier: "tier1_official_primary", version_scope: "1.4.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ractivejs/ractive releases page publishes the Ractive release history used for tracked majors."
+    source_url: "https://github.com/ractivejs/ractive/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ractive). npm time: major 0 last published 2019-02-04; major 2 first published 2020-10-25; zero publishes since'
-    source_url: https://registry.npmjs.org/ractive
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ractivejs/ractive releases page lists versioned Ractive releases with publication dates."
+    source_url: "https://github.com/ractivejs/ractive/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official React site describes React as a library for building user interfaces out of components."
+    source_url: "https://react.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable ractive version was not pinned in this revision; check official Ractive releases."
   - "Exact current release activity level was not pinned beyond maintenance status here."

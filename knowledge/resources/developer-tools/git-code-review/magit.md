@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:magit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Magit"
 aliases: ["magit emacs git"]
@@ -34,7 +34,7 @@ software_status:
   note: "Flagship Emacs package, actively maintained; requires Emacs 25+ era runtime and Git, typically installed via MELPA."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -68,6 +68,13 @@ fit:
 relationships:
   - {target_id: "tech:emacs", relation: "works_with", conditions: "Magit is an Emacs package: it runs inside Emacs, uses its buffers and keybinding system, and shells out to Git.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:lazygit", relation: "alternative_to", conditions: "Both are keyboard-driven Git interfaces; Magit lives inside Emacs as buffers/menus, lazygit is a standalone terminal TUI.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:git"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Magit requires Git; it is a text-based user interface to Git inside Emacs per the official site."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -75,19 +82,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official magit/magit repository publishes Magit under the GNU General Public License version 3 or later terms.", source_url: "https://github.com/magit/magit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Magit manual at magit.vc documents status buffers, staging, branching, log browsing, and transient command menus.", source_url: "https://magit.vc/manual/magit.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms magit/magit latest stable version 4.7.2 (accessed 2026-12-12).","source_url":"https://github.com/magit/magit/releases/tag/v4.7.2","source_tier":"tier2_registry_advisory","version_scope":"4.7.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:magit: versions.tracked_majors (source: https://github.com/magit/magit/releases).'
-    source_url: https://github.com/magit/magit/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/magit/magit/releases?per_page=100&page=1). github releases magit/magit: major 1 last tag 1.4.2 published 2015-06-11; major 3 first tag v3.0.0 p…'
-    source_url: https://api.github.com/repos/magit/magit/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official magit/magit release v4.7.2 confirms latest stable version 4.7.2.", source_url: "https://github.com/magit/magit/releases/tag/v4.7.2", source_tier: "tier1_official_primary", version_scope: "4.7.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official magit/magit releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/magit/magit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official magit/magit releases page lists 4.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/magit/magit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Magit site describes Magit as a Git Porcelain inside Emacs and a complete text-based user interface to Git."
+    source_url: "https://magit.vc/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check magit.vc or GitHub releases before citing one."
   - "Magit depends on the user's Emacs version and package set (transient, dash, with-editor); pin the full package set for reproducible setups."

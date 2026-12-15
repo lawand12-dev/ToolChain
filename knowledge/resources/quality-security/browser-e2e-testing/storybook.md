@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:storybook"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Storybook"
 aliases: ["storybookjs"]
@@ -39,7 +39,7 @@ software_status:
   note: "Renderer-specific packages (React, Vue, Angular, web-components) plug into the Storybook core."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -79,6 +79,20 @@ relationships:
     conditions: "Stories and config can be written in TypeScript with typed Meta/StoryObj helpers."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Install Storybook with the React framework/renderer option in a React project."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Node.js 22.12+ must be installed per the Storybook install documentation version list."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -98,18 +112,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms storybookjs/storybook latest stable version 11.0.5 (accessed 2026-12-12)."
-    source_url: https://github.com/storybookjs/storybook/releases/tag/v11.0.5
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official storybookjs/storybook release v11.0.5 corresponds to recorded latest stable version 11.0.5."
+    source_url: "https://github.com/storybookjs/storybook/releases/tag/v11.0.5"
+    source_tier: "tier1_official_primary"
     version_scope: "11.0.5"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:storybook: versions.tracked_majors (source: https://github.com/storybookjs/storybook/releases).'
-    source_url: https://github.com/storybookjs/storybook/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official storybookjs/storybook releases page publishes the 11.x release history used for tracked majors."
+    source_url: "https://github.com/storybookjs/storybook/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Storybook install documentation lists Frameworks including React, Vue, Angular, and Web Components for installing Storybook in a project."
+    source_url: "https://storybook.js.org/docs/get-started/install"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Storybook install documentation states to ensure the following versions are installed including Node.js 22.12+."
+    source_url: "https://storybook.js.org/docs/get-started/install"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Storybook version was not pinned in this entry; check the current major and renderer compatibility matrix."
   - "Package layout changed across Storybook majors (for example addon package names); verify per-major migration notes."

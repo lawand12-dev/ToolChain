@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:mcp-redis
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Redis MCP Server
 aliases:
@@ -51,7 +51,7 @@ software_status:
   note: Official Redis server; supports stdio and HTTP-style transports per README, with a read-only mode.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -92,6 +92,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The README Python badge requires Python 3.14+; uv python install 3.14 is shown for setup."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:uv"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The README runs redis-mcp-server@latest via uvx, which downloads and runs the server on the fly."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: mixed
   osv_ecosystem: PyPI
@@ -119,6 +133,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "0.5.1"
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official redis/mcp-redis README shows a Python 3.14+ badge and uv python install 3.14 with pip install redis-mcp-server instructions."
+  source_url: "https://github.com/redis/mcp-redis/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official redis/mcp-redis README shows running the server with uvx redis-mcp-server@latest, so uvx downloads and runs it on the fly."
+  source_url: "https://github.com/redis/mcp-redis/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact read-only flag spelling across transports was not recorded; see the README configuration section.
 spec:

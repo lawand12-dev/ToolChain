@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grunt"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Grunt"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Mature configuration-driven runner; new projects usually choose Gulp, npm scripts, or a bundler instead."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "1.6.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2020-03-17"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Grunt runs on Node.js and loads its tasks and plugins from a Gruntfile.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:make", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GNU Make and Grunt are both task runners; Grunt configures plugin tasks, Make executes Makefile graphs.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grunt and its plugins are installed via npm; grunt-cli is installed globally with npm."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The gruntjs/grunt repository states Grunt is distributed under the MIT License.", "source_url": "https://github.com/gruntjs/grunt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Grunt official documentation describes Grunt as the JavaScript task runner driven by a Gruntfile with plugin tasks.", "source_url": "https://gruntjs.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms gruntjs/grunt latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://github.com/gruntjs/grunt/releases/tag/v1.6.1","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grunt: versions.tracked_majors (source: https://github.com/gruntjs/grunt/releases).'
-    source_url: https://github.com/gruntjs/grunt/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official gruntjs/grunt release v1.6.1 publishes version 1.6.1.", source_url: "https://github.com/gruntjs/grunt/releases/tag/v1.6.1", source_tier: "tier1_official_primary", version_scope: "1.6.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official gruntjs/grunt releases page publishes the Grunt release history used for tracked majors."
+    source_url: "https://github.com/gruntjs/grunt/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Grunt getting-started documentation states Grunt and Grunt plugins are installed and managed via npm, the Node.js package manager."
+    source_url: "https://gruntjs.com/getting-started"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Grunt minor was not recorded; check gruntjs.com before pinning plugins."
   - "Maintenance status of specific grunt-contrib plugins on current Node.js was not recorded."

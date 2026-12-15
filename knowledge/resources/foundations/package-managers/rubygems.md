@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rubygems"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "RubyGems"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Ships with Ruby as `gem`; applications normally pin dependencies through Bundler Gemfile/Gemfile.lock on top of it."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "4.1.2", "lts": null, "tracked_majors": [{major: "3", status: "unknown", released_at: "2020-12-10"}, {major: "4", status: "current", released_at: "2025-12-03"}]}
 fit:
   use_when:
@@ -40,17 +40,43 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:ruby", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "RubyGems ships with Ruby and installs the gems Ruby applications and tools load.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:ruby-on-rails"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Rails apps install dependencies with bundle install, which resolves and installs gems through RubyGems; end-to-end resolution is Bundler's layer above raw gems."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:pip"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RubyGems and pip are both language-ecosystem package installers; RubyGems targets Ruby gems while pip targets Python packages."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": "RubyGems", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Installing gems runs their code and native extensions; prefer Bundler lockfiles for apps and verify gem publishers before installing."}
 evidence:
   - {"id": "ev-001", "claim": "The rubygems/rubygems repository LICENSE.txt states RubyGems is distributed under the MIT License.", "source_url": "https://github.com/rubygems/rubygems/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official RubyGems guides describe RubyGems as Ruby's standard package manager for discovering, installing, and managing gems and their dependencies.", "source_url": "https://guides.rubygems.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.1.2 confirmed via GitHub releases/latest redirects to tag v4.1.2 (repo renamed rubygems/rubygems -> ruby/rubygems). (accessed 2026-12-12).", "source_url": "https://github.com/ruby/rubygems/releases/tag/v4.1.2", "source_tier": "tier1_official_primary", "version_scope": "4.1.2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rubygems: versions.tracked_majors (source: https://github.com/rubygems/rubygems/releases).'
-    source_url: https://github.com/rubygems/rubygems/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official ruby/rubygems releases page (repository formerly rubygems/rubygems) publishes RubyGems release history used for tracked majors."
+    source_url: "https://github.com/ruby/rubygems/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Ruby on Rails Getting Started guide runs bundle install when setting up a Rails application, resolving and installing its gems on top of RubyGems."
+    source_url: "https://guides.rubyonrails.org/getting_started.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pip documentation describes pip as the package installer for Python, used to install packages from the Python Package Index and other indexes."
+    source_url: "https://pip.pypa.io/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable RubyGems release bundled per Ruby version was not recorded; check rubygems.org or `gem update --system` before pinning."
 spec:

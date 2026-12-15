@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:selenium"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Selenium"
 aliases: ["Selenium WebDriver", "Selenium 4"]
@@ -42,7 +42,7 @@ software_status:
   note: "Actively maintained with frequent 4.x releases; selenium-4.55.0 verified on 2026-12-11 via GitHub releases and PyPI."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -138,30 +138,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:trio for tech:selenium: PyPI requires_dist of selenium@4.55.0: trio<1.0,>=0.31.0 (source: https://pypi.org/pypi/selenium/json).'
-    source_url: https://pypi.org/pypi/selenium/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official seleniumhq/selenium py/pyproject.toml at selenium-4.55.0 lists trio>=0.31.0,<1.0 as a dependency of selenium."
+    source_url: "https://github.com/seleniumhq/selenium/blob/selenium-4.55.0/py/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:selenium: PyPI requires_dist of selenium@4.55.0: urllib3[socks]<3.0,>=2.6.3 (source: https://pypi.org/pypi/selenium/json).'
-    source_url: https://pypi.org/pypi/selenium/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official seleniumhq/selenium py/pyproject.toml at selenium-4.55.0 lists urllib3[socks]>=2.6.3,<3.0 as a dependency of selenium."
+    source_url: "https://github.com/seleniumhq/selenium/blob/selenium-4.55.0/py/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:websocket-client for tech:selenium: PyPI requires_dist of selenium@4.55.0: websocket-client<2.0,>=1.8.0 (source: https://pypi.org/pypi/selenium/json).'
-    source_url: https://pypi.org/pypi/selenium/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official seleniumhq/selenium py/pyproject.toml at selenium-4.55.0 lists websocket-client>=1.8.0,<2.0 as a dependency of selenium."
+    source_url: "https://github.com/seleniumhq/selenium/blob/selenium-4.55.0/py/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:selenium: npm registry dependencies of selenium-webdriver@4.55.0: ws ^8.23.1 (source: https://registry.npmjs.org/selenium-webdriver).'
-    source_url: https://registry.npmjs.org/selenium-webdriver
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official seleniumhq/selenium javascript/selenium-webdriver/package.json at selenium-4.55.0 lists ws ^8.23.1 as a dependency of selenium-webdriver."
+    source_url: "https://github.com/seleniumhq/selenium/blob/selenium-4.55.0/javascript/selenium-webdriver/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact Selenium Manager driver resolution behavior for pinned browser versions in air-gapped CI should be verified in the 4.55.0 release notes when pre-provisioning drivers."
 spec:

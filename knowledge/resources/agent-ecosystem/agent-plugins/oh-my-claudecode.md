@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "plugin:oh-my-claudecode"
-record_revision: 1
+record_revision: 2
 kind: "plugin_extension"
 name: "Oh My Claudecode"
 aliases:
@@ -58,7 +58,7 @@ software_status:
   note: "Plugin manifest and npm runtime both at 5.8.10; project branded oh-my-claudecode while the npm package is oh-my-claude-sisyphus."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -177,48 +177,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.8.10"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: @modelcontextprotocol/sdk ^1.32.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ajv for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: ajv ^8.18.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:better-sqlite3 for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: better-sqlite3 ^12.10.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:chalk for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: chalk ^5.3.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:commander for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: commander ^12.1.0 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:tsx for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: tsx ^4.19.2 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:zod for plugin:oh-my-claudecode: npm registry dependencies of oh-my-claude-sisyphus@5.8.10: zod ^3.23.8 (source: https://registry.npmjs.org/oh-my-claude-sisyphus).'
-    source_url: https://registry.npmjs.org/oh-my-claude-sisyphus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists @modelcontextprotocol/sdk ^1.32.0 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists ajv ^8.18.0 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists better-sqlite3 ^12.10.0 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists chalk ^5.3.0 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists commander ^12.1.0 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists tsx ^4.19.2 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official package.json in Yeachan-Heo/oh-my-claudecode at tag v5.8.10 lists zod ^3.23.8 as a dependency of oh-my-claude-sisyphus."
+    source_url: "https://github.com/Yeachan-Heo/oh-my-claudecode/blob/v5.8.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.8.10"
+    observed_at: "2026-12-15"
 unknowns:
   - "Worker CLI availability and pricing change per vendor; verify codex/gemini/cursor-agent installs before enabling teams."
 spec:

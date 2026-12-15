@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphql-yoga"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "GraphQL Yoga"
 aliases: ["GraphQL Yoga Server"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,31 +94,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "GraphQL Yoga is distributed under the MIT License in the dotansimha/graphql-yoga repository on GitHub.", source_url: "https://github.com/dotansimha/graphql-yoga/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GraphQL Yoga documentation (The Guild) covers creating schema/server, transports, and deployment runtimes.", source_url: "https://www.the-guild.dev/graphql/yoga-server/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms graphql-yoga latest stable version 6.2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/graphql-yoga","source_tier":"tier2_registry_advisory","version_scope":"6.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:graphql-yoga: versions.tracked_majors (source: https://registry.npmjs.org/graphql-yoga).'
-    source_url: https://registry.npmjs.org/graphql-yoga
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dotansimha/graphql-yoga release graphql-yoga@6.2.0 confirms latest stable version 6.2.0.", source_url: "https://github.com/dotansimha/graphql-yoga/releases/tag/graphql-yoga@6.2.0", source_tier: "tier1_official_primary", version_scope: "6.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotansimha/graphql-yoga releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/dotansimha/graphql-yoga/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official graphql-yoga package manifest at graphql-yoga@6.2.0 declares dependency lru-cache ^10.0.0."
+    source_url: "https://raw.githubusercontent.com/dotansimha/graphql-yoga/graphql-yoga@6.2.0/packages/graphql-yoga/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:graphql-yoga: npm registry dependencies of graphql-yoga@6.2.0: ^10.0.0 (source: https://registry.npmjs.org/graphql-yoga).'
-    source_url: https://registry.npmjs.org/graphql-yoga
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official graphql-yoga package manifest at graphql-yoga@6.2.0 declares dependency tslib ^2.8.1."
+    source_url: "https://raw.githubusercontent.com/dotansimha/graphql-yoga/graphql-yoga@6.2.0/packages/graphql-yoga/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:graphql-yoga: npm registry dependencies of graphql-yoga@6.2.0: ^2.8.1 (source: https://registry.npmjs.org/graphql-yoga).'
-    source_url: https://registry.npmjs.org/graphql-yoga
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dotansimha/graphql-yoga releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/dotansimha/graphql-yoga/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/graphql-yoga). npm time: major 0 last published 2018-01-05; major 2 first published 2021-11-18; zero publishes since || npm time: major 1 last pu…'
-    source_url: https://registry.npmjs.org/graphql-yoga
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official GraphQL Yoga releases."
 spec:

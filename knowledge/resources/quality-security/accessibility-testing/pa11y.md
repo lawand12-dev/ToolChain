@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pa11y"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "pa11y"
 aliases: ["pa11y-cli"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "pa11y/pa11y"
 links:
   official_site: "https://pa11y.org"
-  documentation: null
+  documentation: "https://pa11y.org/"
   repository: "https://github.com/pa11y/pa11y"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "CLI runs headless Chrome via puppeteer; pa11y-ci runs URL lists, config via .pa11yci JSON."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -109,18 +109,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms pa11y/pa11y latest stable version 10.0.0 and license LGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/pa11y/pa11y/releases/tag/10.0.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official pa11y/pa11y release 10.0.0 publishes Pa11y version 10.0.0."
+    source_url: "https://github.com/pa11y/pa11y/releases/tag/10.0.0"
+    source_tier: "tier1_official_primary"
     version_scope: "10.0.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pa11y: versions.tracked_majors (source: https://github.com/pa11y/pa11y/releases).'
-    source_url: https://github.com/pa11y/pa11y/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pa11y/pa11y releases page publishes the Pa11y release history used for tracked majors."
+    source_url: "https://github.com/pa11y/pa11y/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Pa11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Exact licence terms were not pinned here; confirm in the repository if redistribution matters."

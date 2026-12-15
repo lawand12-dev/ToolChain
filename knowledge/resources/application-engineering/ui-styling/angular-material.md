@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:angular-material"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Angular Material"
 aliases: ["Material Design for Angular", "@angular/material"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:rxjs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@angular/material declares RxJS as a peer dependency in its official package.json."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,14 +67,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Angular Material is distributed under the MIT License in the angular/components repository on GitHub.", source_url: "https://github.com/angular/components/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Angular Material getting-started guide covers installing @angular/material and @angular/cdk, theming, and component use.", source_url: "https://material.angular.io/guide/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @angular/material latest stable version 22.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@angular%2fmaterial","source_tier":"tier2_registry_advisory","version_scope":"22.3.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (21, 22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://angular.dev/reference/releases", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:angular-material: npm registry dependencies of @angular/material@22.3.3: ^2.3.0 (source: https://registry.npmjs.org/%40angular%2Fmaterial).'
-    source_url: https://registry.npmjs.org/%40angular%2Fmaterial
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official angular/components release v22.3.3 publishes Angular Material 22.3.3 in the Angular monorepo.", source_url: "https://github.com/angular/components/releases/tag/v22.3.3", source_tier: "tier1_official_primary", version_scope: "22.3.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Angular releases page publishes @angular/material version history for tracked majors 21 and 22.", source_url: "https://angular.dev/reference/releases", source_tier: "tier1_official_primary", version_scope: "21.x-22.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official angular/components material package.json declares tslib ^2.3.0 as a dependency of @angular/material."
+    source_url: "https://raw.githubusercontent.com/angular/components/main/src/material/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official angular/components material package.json declares rxjs as a peer dependency (^6.5.3 || ^7.4.0) of @angular/material."
+    source_url: "https://raw.githubusercontent.com/angular/components/main/src/material/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Angular releases."
 spec:

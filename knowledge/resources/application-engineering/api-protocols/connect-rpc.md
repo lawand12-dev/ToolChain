@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:connect-rpc"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Connect"
 aliases: ["Connect RPC", "connect-go", "Connect Protocol"]
@@ -33,7 +33,7 @@ software_status:
   note: "Connect implementations exist for multiple languages; this entry records the Go implementation and protocol."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,18 +75,18 @@ evidence:
     source_url: "https://connectrpc.com/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms connectrpc/connect-go latest stable version 2.2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/connectrpc/connect-go/releases/tag/v2.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official connectrpc/connect-go release v2.2.0 confirms Connect Go version 2.2.0."
+    source_url: "https://github.com/connectrpc/connect-go/releases/tag/v2.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:connect-rpc: versions.tracked_majors (source: https://proxy.golang.org/connectrpc.com/connect/@v/list).'
-    source_url: https://proxy.golang.org/connectrpc.com/connect/@v/list
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official connectrpc/connect-go releases page lists versioned releases with publication dates, supporting the tracked-major release dates (2.x)."
+    source_url: "https://github.com/connectrpc/connect-go/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   package_ecosystem: "go"

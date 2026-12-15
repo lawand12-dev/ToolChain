@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:garnet
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Garnet"
 summary: "Microsoft open-source Redis-compatible cache and key-value store built on a cache-store model for low-latency workloads."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -59,6 +59,13 @@ fit:
 relationships:
   - {target_id: tech:redis, relation: alternative_to, status: conditional, conditions: "Both speak RESP and cache key-value data; Garnet is Microsoft's .NET cache-store implementation.", evidence_ids: ["ev-002"]}
   - {target_id: tech:valkey, relation: alternative_to, status: conditional, conditions: "Both are Redis-compatible stores; Garnet uses a thread-per-core cache-store model rather than a Redis fork.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:dotnet-runtime"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Garnet site states the Garnet server is written in modern .NET C#."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -71,13 +78,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Garnet GitHub repository publishes Microsoft's cache-store under the MIT License.", source_url: "https://github.com/microsoft/garnet", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Garnet documentation describes RESP compatibility, clustering, persistence, and C# procedures.", source_url: "https://microsoft.github.io/garnet/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/garnet latest stable version 2.2.15 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/garnet/releases/tag/v2.2.15","source_tier":"tier2_registry_advisory","version_scope":"2.2.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:garnet: versions.tracked_majors (source: https://github.com/microsoft/garnet/releases).'
-    source_url: https://github.com/microsoft/garnet/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official microsoft/garnet release v2.2.15 confirms version 2.2.15 exists as a published GitHub release.", source_url: "https://github.com/microsoft/garnet/releases/tag/v2.2.15", source_tier: "tier1_official_primary", version_scope: "2.2.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official microsoft/garnet releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/microsoft/garnet/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Garnet site states the Garnet server is written in modern .NET C# and runs on Windows and Linux."
+    source_url: "https://microsoft.github.io/garnet/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Garnet service offerings and pricing were not verified in this record."

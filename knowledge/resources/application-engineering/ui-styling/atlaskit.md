@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:atlaskit"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Atlassian Atlaskit"
 aliases: ["Atlaskit"]
@@ -33,7 +33,7 @@ software_status:
   note: "Atlaskit packages version independently; confirm per-package terms for the versions you install."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Atlaskit components are React components consumed in React applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mui", relation: "alternative_to", status: "conditional", conditions: "MUI is a Material Design React library under MIT terms; Atlaskit follows Atlassian design patterns across many packages.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:styled-components"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Atlaskit frontend mirror README lists styled-components as a peer dependency to install with Atlaskit packages."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -61,20 +68,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "The atlassian/atlaskit repository is the source for Atlaskit packages; exact licensing is mixed per package and was not pinned to a single SPDX identifier here.", source_url: "https://github.com/atlassian/atlaskit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Atlaskit site describes Atlaskit React components, tokens, and per-package installation for Atlassian-style interfaces.", source_url: "https://atlaskit.atlassian.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @atlaskit/button latest stable version 25.8.6 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@atlaskit%2fbutton","source_tier":"tier2_registry_advisory","version_scope":"25.8.6","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40atlaskit%2Fbutton", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:atlaskit: links.documentation (source: https://registry.npmjs.org/%40atlaskit%2Fbutton).'
-    source_url: https://registry.npmjs.org/%40atlaskit%2Fbutton
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Atlaskit @atlaskit/button package changelog page documents button package releases from Atlassian.", source_url: "https://atlaskit.atlassian.com/packages/button/changelog", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Atlaskit button changelog page lists button package release history used for tracked majors.", source_url: "https://atlaskit.atlassian.com/packages/button/changelog", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official Atlaskit site provides the @atlaskit/button package page with installation and usage details for the Button component."
+    source_url: "https://atlaskit.atlassian.com/packages/button"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md). New angles checked this session: https://www.atlassian.com/software/atlaskit r…'
     source_url: https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Atlassian frontend mirror README lists styled-components among the peer dependencies to install alongside React packages."
+    source_url: "https://bitbucket.org/atlassian/atlassian-frontend-mirror/raw/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence terms applicable to a given Atlaskit package and version were not pinned in this revision."
   - "Exact latest stable patch versions per package were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fish"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Fish"
 aliases: ["fish shell", "friendly interactive shell"]
@@ -34,7 +34,7 @@ software_status:
   note: "Opinionated interactive shell; deliberately not POSIX-compatible, so scripts stay in sh/Bash."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,13 @@ fit:
 relationships:
   - {target_id: "tech:nushell", relation: "alternative_to", conditions: "Both are modern opinionated interactive shells; Fish keeps text pipelines with better defaults, Nushell uses typed structured data.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "Fish commonly runs as the pane shell inside tmux sessions; tmux provides multiplexing, Fish provides the interactive shell.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:bash"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fish documentation includes guidance for Bash users; Fish is a non-POSIX interactive shell alternative to Bash for interactive use, while scripts still target Bash."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["terminal_shell", "filesystem_read", "filesystem_write"]
@@ -68,19 +75,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official fish-shell/fish-shell repository publishes Fish under GPLv2 licence terms.", source_url: "https://github.com/fish-shell/fish-shell", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Fish documentation covers interactive features, syntax, scripting, and configuration for the shell.", source_url: "https://fishshell.com/docs/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms fish-shell/fish-shell latest stable version 4.9.3 (accessed 2026-12-12).","source_url":"https://github.com/fish-shell/fish-shell/releases/tag/4.9.3","source_tier":"tier2_registry_advisory","version_scope":"4.9.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fish: versions.tracked_majors (source: https://github.com/fish-shell/fish-shell/releases).'
-    source_url: https://github.com/fish-shell/fish-shell/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official fish-shell/fish-shell release 4.9.3 confirms version 4.9.3 exists as a published GitHub release.", source_url: "https://github.com/fish-shell/fish-shell/releases/tag/4.9.3", source_tier: "tier1_official_primary", version_scope: "4.9.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fish-shell/fish-shell releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/fish-shell/fish-shell/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fish-shell/fish-shell releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/fish-shell/fish-shell/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/fish-shell/fish-shell/releases?per_page=100&page=1). github releases fish-shell/fish-shell: major 2 last tag 2.7.1 published 2017-12-22; major…'
-    source_url: https://api.github.com/repos/fish-shell/fish-shell/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Fish documentation includes a fish for Bash users page describing how Fish differs for Bash users."
+    source_url: "https://fishshell.com/docs/current/fish_for_bash_users.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Third-party Fisher plugins carry their own licences and maintenance status; vet them separately."

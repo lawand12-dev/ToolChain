@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:coqui-tts"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Coqui TTS"
 aliases: ["Coqui TTS (TTS)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Original company Coqui shut down; codebase is now community-maintained (coqui-ai/TTS). Pin fork/release and model licence."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -152,133 +152,133 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The coqui-ai/TTS repository is MPL-2.0 licensed for code and presents the Coqui TTS toolkit.", "source_url": "https://github.com/coqui-ai/TTS", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Coqui TTS documentation covers model zoo usage and training recipes.", "source_url": "https://tts.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms TTS latest stable version 0.22.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/TTS/json","source_tier":"tier2_registry_advisory","version_scope":"0.22.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:coqui-tts: versions.tracked_majors (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: cython >=0.29.30 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: scipy >=1.11.2 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: torch >=2.1 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: torchaudio (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: librosa >=0.10.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: scikit-learn >=1.3.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: tqdm >=4.64.1 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: pyyaml >=6.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: fsspec >=2023.6.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: aiohttp >=3.8.1 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: packaging >=23.1 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: flask >=2.0.1 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: pandas <2.0,>=1.4 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: matplotlib >=3.7.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: nltk (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: transformers >=4.33.0 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:spacy for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: spacy[ja] >=3 (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: numba ==0.55.1 ; python_version < "3.9" (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: numpy ==1.22.0 ; python_version <= "3.10" (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:coqui-tts: PyPI requires_dist of TTS@0.22.0: coverage ; extra == ''all'' (source: https://pypi.org/pypi/TTS/json).'
-    source_url: https://pypi.org/pypi/TTS/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official coqui-ai/TTS release v0.22.0 confirms version 0.22.0.", source_url: "https://github.com/coqui-ai/TTS/releases/tag/v0.22.0", source_tier: "tier1_official_primary", version_scope: "0.22.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official coqui-ai/TTS releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/coqui-ai/TTS/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TTS requirements file lists cython>=0.29.30 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TTS requirements file lists scipy>=1.11.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official TTS requirements file lists torch>=2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official TTS requirements file lists torchaudio as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official TTS requirements file lists librosa>=0.10.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official TTS requirements file lists scikit-learn>=1.3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official TTS requirements file lists tqdm>=4.64.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official TTS requirements file lists pyyaml>=6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official TTS requirements file lists fsspec>=2023.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official TTS requirements file lists aiohttp>=3.8.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official TTS requirements file lists packaging>=23.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official TTS requirements file lists flask>=2.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official TTS requirements file lists pandas>=1.4,<2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official TTS requirements file lists matplotlib>=3.7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official TTS requirements file lists nltk as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official TTS requirements file lists transformers>=4.33.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official TTS requirements file lists spacy[ja]>=3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official TTS requirements file lists numba==0.55.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official TTS requirements file lists numpy==1.22.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official TTS requirements file lists coverage as a dependency."
+    source_url: "https://raw.githubusercontent.com/coqui-ai/TTS/v0.22.0/requirements.dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-model licences (code MPL-2.0 vs model weights/voices) differ; confirm the exact model terms before shipping."
   - "Latest stable version is not asserted here; pin the community release from the official releases page at adoption time."

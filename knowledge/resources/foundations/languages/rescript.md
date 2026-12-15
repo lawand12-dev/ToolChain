@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rescript"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "ReScript"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "ReScript compiles to readable JavaScript and is used mainly for web frontends."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"12.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-08-31"},{"major":"2","status":"eol","released_at":"2018-03-19","snapshot_path":"knowledge/versions/tech-rescript/2.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2018-04-15","snapshot_path":"knowledge/versions/tech-rescript/3.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2019-09-23","snapshot_path":"knowledge/versions/tech-rescript/5.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"6","status":"eol","released_at":"2019-09-25","snapshot_path":"knowledge/versions/tech-rescript/6.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"7","status":"eol","released_at":"2019-12-08","snapshot_path":"knowledge/versions/tech-rescript/7.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"8","status":"eol","released_at":"2020-06-24","snapshot_path":"knowledge/versions/tech-rescript/8.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"9","status":"eol","released_at":"2021-02-10","snapshot_path":"knowledge/versions/tech-rescript/9.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"10","status":"eol","released_at":"2022-08-24","snapshot_path":"knowledge/versions/tech-rescript/10.md","migration_url":"https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1"},{"major":"11","status":"unknown","released_at":"2024-01-11"},{"major":"12","status":"current","released_at":"2025-11-25"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:typescript", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both bring static typing to JavaScript development, but ReScript compiles its own functional syntax to JS.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ocaml", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "ReScript descends from the OCaml/Reason tradition while targeting JavaScript instead of native code.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ReScript compiles to JavaScript that runs in browsers and Node.js runtimes."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Compiled JavaScript runs in browsers and Node; audit npm dependencies and generated bundles as normal web code."}
 evidence:
   - {"id": "ev-001", "claim": "The rescript-lang/rescript repository LICENSE states ReScript is distributed under the MIT license.", "source_url": "https://github.com/rescript-lang/rescript/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ReScript documentation describes ReScript as a statically typed language compiling to readable JavaScript.", "source_url": "https://rescript-lang.org/docs/manual/latest/introduction", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms rescript-lang/rescript latest stable version 12.3.1 (accessed 2026-12-12).","source_url":"https://github.com/rescript-lang/rescript/releases/tag/v12.3.1","source_tier":"tier2_registry_advisory","version_scope":"12.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rescript: versions.tracked_majors (source: https://github.com/rescript-lang/rescript/releases).'
-    source_url: https://github.com/rescript-lang/rescript/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official rescript-lang/rescript release v12.3.1 confirms version 12.3.1 in this record.", source_url: "https://github.com/rescript-lang/rescript/releases/tag/v12.3.1", source_tier: "tier1_official_primary", version_scope: "12.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rescript-lang/rescript releases page publishes the ReScript release history used for tracked majors."
+    source_url: "https://github.com/rescript-lang/rescript/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1). github releases rescript-lang/rescript: major 1 last tag 1.9.0 published 2017-08-25; majo…'
-    source_url: https://api.github.com/repos/rescript-lang/rescript/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rescript-lang/rescript releases page lists versioned ReScript releases with publication dates."
+    source_url: "https://github.com/rescript-lang/rescript/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Node.js site describes Node.js as a JavaScript runtime built on the V8 JavaScript engine."
+    source_url: "https://nodejs.org/en"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable ReScript minor was not recorded; check rescript-lang.org before pinning a compiler."
   - "Which ReScript-to-JavaScript interop bindings your project needs was not recorded."

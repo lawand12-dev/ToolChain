@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-sdk-client-s3"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@aws-sdk/client-s3"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.1189.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.1189.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2020-12-15"}]}
 fit:
   use_when:
@@ -46,29 +46,29 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @aws-sdk/client-s3 version 3.1189.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-sdk%2fclient-s3", "source_tier": "tier2_registry_advisory", "version_scope": "3.1189.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 83,865,509 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@aws-sdk/client-s3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fclient-s3", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official aws/aws-sdk-js-v3 LICENSE at tag v3.1189.0 states @aws-sdk/client-s3 is distributed under the Apache License 2.0 terms.", source_url: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.1189.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aws/aws-sdk-js-v3 repository contains the @aws-sdk/client-s3 source under clients/client-s3 and its release history.", source_url: "https://github.com/aws/aws-sdk-js-v3", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aws/aws-sdk-js-v3 releases page publishes the 3.x release history used for tracked majors of @aws-sdk/client-s3.", source_url: "https://github.com/aws/aws-sdk-js-v3/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:amazon-s3 documented: The client README describes the AWS SDK for JavaScript S3 Client and notes that Amazon S3 supports the REST API.", "source_url": "https://github.com/aws/aws-sdk-js-v3/blob/main/clients/client-s3/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/client-s3 module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fclient-s3","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-s3: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3).'
-    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official clients/client-s3/package.json in aws/aws-sdk-js-v3 at tag v3.1189.0 declares main ./dist-cjs/index.js and module ./dist-es/index.js entry points for @aws-sdk/client-s3.", source_url: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/clients/client-s3/package.json", source_tier: "tier1_official_primary", version_scope: "3.1189.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official aws/aws-sdk-js-v3 repository is the Amazon Web Services home of the @aws-sdk/client-s3 package."
+    source_url: "https://github.com/aws/aws-sdk-js-v3"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-s3: links.repository (source: https://github.com/aws/aws-sdk-js-v3).'
-    source_url: https://github.com/aws/aws-sdk-js-v3
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aws/aws-sdk-js-v3 repository contains the @aws-sdk/client-s3 package under clients/client-s3/."
+    source_url: "https://github.com/aws/aws-sdk-js-v3"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-sdk-client-s3: npm registry dependencies of @aws-sdk/client-s3@3.1189.0: ^2.6.2 (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3).'
-    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official clients/client-s3/package.json in aws/aws-sdk-js-v3 at tag v3.1189.0 lists tslib ^2.6.2 as a dependency of @aws-sdk/client-s3."
+    source_url: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1189.0/clients/client-s3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1189.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

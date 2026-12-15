@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:meld"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Meld"
 aliases: ["Meld diff merge tool"]
@@ -37,12 +37,12 @@ software_status:
   note: "Canonical development is on GNOME GitLab; the GitHub repository is a read-only mirror."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.24.1"
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need to compare files or directories side by side and resolve differences, including three-way merges with a base version.", evidence_ids: ["ev-001"]}

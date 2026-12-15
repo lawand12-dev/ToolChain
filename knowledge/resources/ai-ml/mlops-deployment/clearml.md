@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clearml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ClearML"
 aliases: ["ClearML Platform"]
@@ -41,7 +41,7 @@ software_status:
   note: "Full MLOps stack (tracking, artifact/data versioning, agents/queues for remote runs); hosted or self-hosted server."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -142,115 +142,115 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The clearml/clearml-server repository is Apache-2.0 licensed and presents the ClearML MLOps server.", "source_url": "https://github.com/clearml/clearml-server", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ClearML documentation covers experiment tracking, data/model versioning, and remote execution.", "source_url": "https://docs.clearml.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms clearml latest stable version 2.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/clearml/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:clearml: versions.tracked_majors (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:clearml: PyPI requires_dist of clearml@2.4.2: attrs>=18.0 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:clearml: PyPI requires_dist of clearml@2.4.2: jsonschema>=2.6.0 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:clearml: PyPI requires_dist of clearml@2.4.2: psutil>=3.4.2 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:clearml: PyPI requires_dist of clearml@2.4.2: pyparsing>=2.0.3 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:clearml: PyPI requires_dist of clearml@2.4.2: python-dateutil>=2.6.1 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:clearml: PyPI requires_dist of clearml@2.4.2: pyjwt<3.0.0,>=2.4.0 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:clearml: PyPI requires_dist of clearml@2.4.2: PyYAML>=3.12 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:clearml: PyPI requires_dist of clearml@2.4.2: urllib3>=1.21.1 (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:clearml: PyPI requires_dist of clearml@2.4.2: numpy<1.20,>=1.19.5; python_version < "3.7" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:clearml: PyPI requires_dist of clearml@2.4.2: Pillow>=7.0.0; python_version < "3.8" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:clearml: PyPI requires_dist of clearml@2.4.2: requests>=2.20.0; python_version < "3.8" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:clearml: PyPI requires_dist of clearml@2.4.2: fastapi>=0.115.2; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:clearml: PyPI requires_dist of clearml@2.4.2: uvicorn>=0.31.1; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:clearml: PyPI requires_dist of clearml@2.4.2: httpx>=0.27.2; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:clearml: PyPI requires_dist of clearml@2.4.2: websockets>=10.4; extra == "router" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:clearml: PyPI requires_dist of clearml@2.4.2: boto3>=1.9; extra == "s3" (source: https://pypi.org/pypi/clearml/json).'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/clearml/json). pypi releases: major 0 last published 2021-04-11; major 2 first published 2025-04-20; zero publishes since'
-    source_url: https://pypi.org/pypi/clearml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official clearml/clearml release v2.4.1 confirms latest stable version 2.4.1.", source_url: "https://github.com/clearml/clearml/releases/tag/v2.4.1", source_tier: "tier1_official_primary", version_scope: "2.4.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official clearml/clearml releases page publishes the ClearML release history used for tracked majors, including the 2.x line."
+    source_url: "https://github.com/clearml/clearml/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares attrs>=18.0 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares jsonschema>=2.6.0 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares psutil>=3.4.2 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares pyparsing>=2.0.3 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares python-dateutil>=2.6.1 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares pyjwt>=2.4.0,<3.0.0 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares PyYAML>=3.12 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares urllib3>=1.21.1 as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares numpy>=1.19.5,<1.20 ; python_version < '3.7' as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares Pillow>=7.0.0 ; python_version < '3.8' as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official clearml/clearml requirements.txt at tag v2.4.2 declares requests>=2.20.0 ; python_version < '3.8' as a core dependency."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official clearml/clearml setup.py at tag v2.4.2 declares fastapi>=0.115.2 under extra \"router\"."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official clearml/clearml setup.py at tag v2.4.2 declares uvicorn>=0.31.1 under extra \"router\"."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official clearml/clearml setup.py at tag v2.4.2 declares httpx>=0.27.2 under extra \"router\"."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official clearml/clearml setup.py at tag v2.4.2 declares websockets>=10.4 under extra \"router\"."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official clearml/clearml setup.py at tag v2.4.2 declares boto3>=1.9 under extra \"s3\"."
+    source_url: "https://github.com/clearml/clearml/blob/v2.4.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.2"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official clearml/clearml releases page lists ClearML releases with their publication dates."
+    source_url: "https://github.com/clearml/clearml/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted tiers, agent topologies, and storage backends change over time; verify server/hardware requirements at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

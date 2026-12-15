@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pony"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Pony"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Pony is maintained by its community with a slower release cadence than mainstream languages."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.78.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2016-08-28"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both pursue memory-safe systems programming, but Pony uses actors and capability types instead of lifetimes.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:erlang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both use the actor model for safe concurrency, but Pony compiles to native code with static typing.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pony and Go are both compiled languages for concurrent systems software; Pony uses actors and capability types while Go uses goroutines."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Pony compiles to native code and uses FFI for C libraries; audit native dependencies as privileged code."}
 evidence:
   - {"id": "ev-001", "claim": "The ponylang/ponyc repository LICENSE states Pony is distributed under the BSD 2-Clause license.", "source_url": "https://github.com/ponylang/ponyc/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Pony website describes Pony as a memory-safe, actor-model, statically typed compiled language.", "source_url": "https://www.ponylang.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ponylang/ponyc latest stable version 0.78.2 (accessed 2026-12-12).","source_url":"https://github.com/ponylang/ponyc/releases/tag/0.78.2","source_tier":"tier2_registry_advisory","version_scope":"0.78.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pony: versions.tracked_majors (source: https://github.com/ponylang/ponyc/releases).'
-    source_url: https://github.com/ponylang/ponyc/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ponylang/ponyc release 0.78.2 confirms latest stable version 0.78.2.", source_url: "https://github.com/ponylang/ponyc/releases/tag/0.78.2", source_tier: "tier1_official_primary", version_scope: "0.78.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ponylang/ponyc releases page publishes the ponyc release history used for tracked majors."
+    source_url: "https://github.com/ponylang/ponyc/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Go site describes Go as an open-source programming language for building simple, secure, scalable systems."
+    source_url: "https://go.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable ponyc release was not recorded; check the Pony repository before pinning."
   - "Whether your team can absorb Pony's capability-type learning curve was not recorded."

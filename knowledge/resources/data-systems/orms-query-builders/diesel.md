@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:diesel
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Diesel"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -77,19 +77,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Diesel GitHub repository publishes Diesel under Apache-2.0 and MIT license files.", source_url: "https://github.com/diesel-rs/diesel", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Diesel guides cover schema files, queries, relations, transactions, and migrations.", source_url: "https://diesel.rs/guides/getting-started/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim": ", confirming latest stable version 2.4.1.","source_url": "https://github.com/diesel-rs/diesel/releases","source_tier":"tier1_official_primary","version_scope":"2.4.1","observed_at": "2026-12-13"}
+  - {id: "ev-003", claim: "Official diesel-rs/diesel GitHub releases page lists v2.4.1, confirming latest stable version 2.4.1 (accessed 2026-12-15).", source_url: "https://github.com/diesel-rs/diesel/releases", source_tier: "tier1_official_primary", version_scope: "2.4.1", observed_at: "2026-12-15"}
   - id: ev-004
     claim: "Official diesel-rs/diesel GitHub release v2.0.0 published 2022-08-29 confirms tracked major 2 released_at 2022-08-29 (majors 0 and 1 not asserted)."
     source_url: https://github.com/diesel-rs/diesel/releases/tag/v2.0.0
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://crates.io/api/v1/crates/diesel/versions). crates.io versions: major 0 last published 2017-11-28; major 2 first published 2022-04-22; zero publishes since'
-    source_url: https://crates.io/api/v1/crates/diesel/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-005"
+    claim: "Official diesel-rs/diesel GitHub releases page lists the 2.x release history used for tracked majors, including v2.0.0 and v2.4.1 (accessed 2026-12-15)."
+    source_url: "https://github.com/diesel-rs/diesel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Diesel backend feature parity across PostgreSQL, MySQL, and SQLite was not verified in this record."

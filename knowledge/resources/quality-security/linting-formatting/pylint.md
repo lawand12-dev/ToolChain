@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pylint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Pylint"
 aliases: ["pylint"]
@@ -39,7 +39,7 @@ software_status:
   note: "Hundreds of checks (errors, conventions, refactoring, design) with `# pylint: disable` suppressions and plugins."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Pylint statically analyses Python packages and modules."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:flake8"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pylint and Flake8 both lint Python code for style and errors; Pylint adds inference-based checks and refactoring messages."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -99,24 +106,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms pylint-dev/pylint latest stable version 4.2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/pylint-dev/pylint/releases/tag/v4.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official pylint-dev/pylint release v4.2.0 confirms latest stable version 4.2.0."
+    source_url: "https://github.com/pylint-dev/pylint/releases/tag/v4.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pylint: versions.tracked_majors (source: https://github.com/pylint-dev/pylint/releases).'
-    source_url: https://github.com/pylint-dev/pylint/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pylint-dev/pylint releases page publishes the Pylint release history used for tracked majors."
+    source_url: "https://github.com/pylint-dev/pylint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pylint-dev/pylint/releases?per_page=100&page=1). github releases pylint-dev/pylint: major 2 last tag v2.17.7 published 2023-09-30; major 4 firs…'
-    source_url: https://api.github.com/repos/pylint-dev/pylint/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pylint-dev/pylint releases page lists versioned Pylint releases."
+    source_url: "https://github.com/pylint-dev/pylint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Flake8 documentation describes Flake8 as a tool for style-guide enforcement when linting Python code."
+    source_url: "https://flake8.pycqa.org/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Pylint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "New or reclassified checks between releases can break --fail-under gates; pin versions and review new warnings on upgrade."

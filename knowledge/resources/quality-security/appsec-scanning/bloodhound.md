@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bloodhound"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "BloodHound"
 aliases: ["specterops-bloodhound"]
@@ -29,7 +29,7 @@ software_status:
   note: "Collectors ingest directory relationships into a graph database; the BloodHound UI then queries shortest/pruned attack paths from compromised principals to high-value targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,20 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:nmap", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Authorised reconnaissance may combine network discovery (for example Nmap) with BloodHound directory attack-path analysis, only within the same written scope.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:neo4j"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "BloodHound Community Edition is deployed with a Neo4j graph database alongside its PostgreSQL application database."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:postgresql"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "BloodHound Community Edition is deployed with a PostgreSQL application database alongside its Neo4j graph database."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -72,20 +86,32 @@ security:
 evidence:
   - {id: "ev-001", claim: "BloodHound is distributed by SpecterOps as a community edition and a commercial Enterprise edition, so no single SPDX licence is pinned here.", source_url: "https://bloodhound.specterops.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official BloodHound documentation describes ingesting collected Active Directory and Entra ID data and querying attack paths in the BloodHound interface.", source_url: "https://bloodhound.specterops.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms SpecterOps/BloodHound latest stable version 9.11.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/SpecterOps/BloodHound/releases/tag/v9.11.0","source_tier":"tier2_registry_advisory","version_scope":"9.11.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official SpecterOps/BloodHound release v9.11.0 publishes BloodHound version 9.11.0.", source_url: "https://github.com/SpecterOps/BloodHound/releases/tag/v9.11.0", source_tier: "tier1_official_primary", version_scope: "9.11.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo Licensing section: files released under Apache-2.0 unless otherwise annotated; no price stated in repo highlights. (accessed 2026-12-12).", "source_url": "https://github.com/SpecterOps/BloodHound", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:bloodhound: links.documentation (source: https://github.com/SpecterOps/BloodHound).'
-    source_url: https://github.com/SpecterOps/BloodHound
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SpecterOps/BloodHound repository contains the BloodHound Community Edition source code."
+    source_url: "https://github.com/SpecterOps/BloodHound"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:bloodhound: versions.tracked_majors (source: https://github.com/SpecterOps/BloodHound/releases).'
-    source_url: https://github.com/SpecterOps/BloodHound/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SpecterOps/BloodHound releases page publishes the BloodHound release history used for tracked majors."
+    source_url: "https://github.com/SpecterOps/BloodHound/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official BloodHound README states BloodHound Community Edition is deployed with a Neo4j graph database."
+    source_url: "https://github.com/SpecterOps/BloodHound/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official BloodHound README states BloodHound Community Edition is deployed with a PostgreSQL application database."
+    source_url: "https://github.com/SpecterOps/BloodHound/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable BloodHound version was not pinned in this entry; check official releases before pinning."
   - "Community versus Enterprise edition features and licensing differ and were not pinned here; confirm which edition you are deploying."

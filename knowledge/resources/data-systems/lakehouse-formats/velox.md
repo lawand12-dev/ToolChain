@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:velox
-record_revision: 1
+record_revision: 3
 kind: library
 name: "Velox"
 aliases: []
@@ -12,13 +12,13 @@ tags: ["analytics", "performance", "open-source", "sql", "self-hosted"]
 maintainer:
   name: "Velox contributors"
   type: community
-  url: "https://velox.io"
+  url: "https://velox-lib.io"
 external_ids:
-  github_repo: facebookincubator/velox
+  github_repo: velox-foundation/velox
 links:
-  official_site: "https://velox.io/"
-  documentation: "https://velox.io/docs/"
-  repository: "https://github.com/facebookincubator/velox"
+  official_site: "https://velox-lib.io/"
+  documentation: "https://velox-lib.io/docs/"
+  repository: "https://github.com/velox-foundation/velox"
 license:
   spdx: "Apache-2.0"
   status: verified
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2026.12.04.00"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": "2026-12-04"}]
 fit:
   use_when:
     - {statement: "Analytical engines need a reusable vectorized execution library for scans, joins, aggregations, and expressions.", evidence_ids: ["ev-002"]}
@@ -65,16 +65,16 @@ lock_in:
   level: low
   notes: "Apache-2.0 C++ library with standard columnar vectors; engines own their planning and connector layers."
 evidence:
-  - {id: ev-001, claim: "Velox GitHub repository publishes Velox under the Apache License 2.0.", source_url: "https://github.com/facebookincubator/velox", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {id: ev-002, claim: "Official Velox documentation covers the execution engine, operators, memory pools, and type system.", source_url: "https://velox.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 2026.12.04.00 confirmed via Official Velox GitHub tags page: newest tag is v2026.12.04.00, above v2026.10.23.00 and earlier weekly tags. (accessed 2026-12-12).", "source_url": "https://github.com/facebookincubator/velox/tags", "source_tier": "tier1_official_primary", "version_scope": "2026.12.04.00", "observed_at": "2026-12-12"}
+  - {id: ev-001, claim: "Velox GitHub repository publishes Velox under the Apache License 2.0.", source_url: "https://github.com/velox-foundation/velox", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {id: ev-002, claim: "Official Velox documentation covers the execution engine, operators, memory pools, and type system.", source_url: "https://velox-lib.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
+  - {"id": "ev-003", "claim": "Latest stable version 2026.12.04.00 confirmed via Official Velox GitHub tags page: newest tag is v2026.12.04.00, above v2026.10.23.00 and earlier weekly tags. (accessed 2026-12-12).", "source_url": "https://github.com/velox-foundation/velox/tags", "source_tier": "tier1_official_primary", "version_scope": "2026.12.04.00", "observed_at": "2026-12-12"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Velox connector and function coverage per embedding engine was not verified in this record."
 spec:
   package_ecosystem: "C++ library (CMake)"
   package_name: "velox"
-  install_command: "git clone https://github.com/facebookincubator/velox.git && cd velox && make"
+  install_command: "git clone https://github.com/velox-foundation/velox.git && cd velox && make"
   module_formats: ["c++ library", "static library"]
 ---
 
@@ -92,7 +92,7 @@ Velox is a C++ execution engine library for analytical querying. It provides vec
 
 ## Installation and setup
 ```bash
-git clone https://github.com/facebookincubator/velox.git && cd velox && make -j4
+git clone https://github.com/velox-foundation/velox.git && cd velox && make -j4
 ```
 
 ## Configuration and usage

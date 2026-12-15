@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:firecrawl-mcp-server
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Firecrawl MCP Server
 aliases:
@@ -75,7 +75,7 @@ software_status:
   note: Official Firecrawl MCP server; local stdio/Streamable HTTP plus hosted remote at mcp.firecrawl.dev.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -170,24 +170,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 3.x
   observed_at: '2026-12-11'
-- id: ev-004
-  claim: npm registry lists firecrawl-mcp latest dist-tag 3.43.1 published 2026-12-10 with MIT license, ahead of GitHub release tags.
-  source_url: https://www.npmjs.com/package/firecrawl-mcp
-  source_tier: tier2_registry_advisory
-  version_scope: 3.43.1
-  observed_at: '2026-12-11'
+- id: "ev-004"
+  claim: "Official firecrawl/firecrawl-mcp-server GitHub releases page lists published releases for the MCP server (accessed 2026-12-15)."
+  source_url: "https://github.com/firecrawl/firecrawl-mcp-server/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: Official Firecrawl pricing page lists Free, Hobby $16, Standard $83, Growth $333, and Scale $599 per month billed annually with credit allowances, plus custom Enterprise.
   source_url: https://www.firecrawl.dev/pricing
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-006
-  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
-  source_url: https://www.npmjs.com/package/firecrawl-mcp
-  source_tier: tier1_official_primary
+- id: "ev-006"
+  claim: "Official firecrawl/firecrawl-mcp-server README documents installation and local or remote usage of the server (accessed 2026-12-15)."
+  source_url: "https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - GitHub release tags lag npm publishes (v3.36.1 on GitHub vs 3.43.1 on npm), so pin the npm version used.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hydrogen"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Shopify Hydrogen"
 aliases: ["Hydrogen"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.10.4"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a headless Shopify storefront and want React server components wired to the Storefront API.", evidence_ids: ["ev-002"]}
@@ -62,13 +62,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Shopify Hydrogen is distributed under the MIT License in the Shopify/hydrogen repository on GitHub.", source_url: "https://github.com/Shopify/hydrogen/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Shopify Hydrogen documentation describes headless storefronts, Storefront API integration, and Oxygen deployment.", source_url: "https://shopify.dev/docs/api/hydrogen", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @shopify/hydrogen latest stable version 2026.10.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@shopify%2fhydrogen","source_tier":"tier2_registry_advisory","version_scope":"2026.10.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:hydrogen: npm registry dependencies of @shopify/hydrogen@2026.10.4: cross-spawn 7.0.6 (source: https://registry.npmjs.org/%40shopify%2Fhydrogen).'
-    source_url: https://registry.npmjs.org/%40shopify%2Fhydrogen
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official Shopify/hydrogen release @shopify/hydrogen@2026.10.4 confirms version 2026.10.4.", source_url: "https://github.com/Shopify/hydrogen/releases/tag/@shopify%2Fhydrogen%402026.10.4", source_tier: "tier1_official_primary", version_scope: "2026.10.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official @shopify/hydrogen package manifest lists cross-spawn 7.1.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Shopify/hydrogen/main/packages/hydrogen/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.10.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Hydrogen releases."
   - "Feature parity between Oxygen hosting and self-hosted Node deployment was not pinned in this revision."

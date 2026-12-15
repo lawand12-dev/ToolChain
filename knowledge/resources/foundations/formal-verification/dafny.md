@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dafny"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Dafny"
 aliases: ["Dafny programming language"]
@@ -35,7 +35,7 @@ software_status:
   note: "Verification-aware language with LSP-based tooling, IDE plugins, and compilers to several mainstream targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions: {"scheme":"semver","latest_stable":"4.11.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-06-18"},{"major":"2","status":"eol","released_at":"2017-09-22","snapshot_path":"knowledge/versions/tech-dafny/2.md","migration_url":"https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1"},{"major":"3","status":"unknown","released_at":"2021-02-03"},{"major":"4","status":"current","released_at":"2023-03-03"}]}
 fit:
@@ -61,18 +61,18 @@ evidence:
   - {id: "ev-001", claim: "The official dafny-lang/dafny repository states Dafny is a verification-ready language licensed under MIT and compiles to C#, Go, Python, Java, or JavaScript.", source_url: "https://github.com/dafny-lang/dafny", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Dafny site describes a verification-aware language with native specifications, a static verifier, compilers, IDE plugins, and an LSP language server.", source_url: "https://dafny.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.11.0 confirmed via Official Dafny GitHub releases: 'Dafny 4.11.0 Latest' (v4.11.0). (accessed 2026-12-12).", "source_url": "https://github.com/dafny-lang/dafny/releases", "source_tier": "tier1_official_primary", "version_scope": "4.11.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dafny: versions.tracked_majors (source: https://github.com/dafny-lang/dafny/releases).'
-    source_url: https://github.com/dafny-lang/dafny/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official dafny-lang/dafny releases page lists versioned releases with publication dates, supporting the tracked-major release dates (4.x)."
+    source_url: "https://github.com/dafny-lang/dafny/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1). github releases dafny-lang/dafny: major 1 last tag v1.9.9 published 2017-04-16; major 3 first t…'
-    source_url: https://api.github.com/repos/dafny-lang/dafny/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dafny-lang/dafny releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/dafny-lang/dafny/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Dafny release minor was not pinned in this record; check the official releases before pinning a toolchain version."
   - "Which compile targets are fully supported varies by release; confirm the target list for your pinned Dafny version."

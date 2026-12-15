@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-turbo"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-turbo"
 aliases: ["create-turbo CLI", "npm create turbo"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained in lockstep with Turborepo; 2.11.14 verified on 2026-12-11 via GitHub releases and npm."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -143,30 +143,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.11.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: commander 11.0.0 (source: https://registry.npmjs.org/create-turbo).'
-    source_url: https://registry.npmjs.org/create-turbo
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official create-turbo package manifest at v2.11.14 declares dependency commander 11.0.0."
+    source_url: "https://raw.githubusercontent.com/vercel/turbo/v2.11.14/packages/create-turbo/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: fs-extra 11.1.1 (source: https://registry.npmjs.org/create-turbo).'
-    source_url: https://registry.npmjs.org/create-turbo
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official create-turbo package manifest at v2.11.14 declares dependency fs-extra 11.1.1."
+    source_url: "https://raw.githubusercontent.com/vercel/turbo/v2.11.14/packages/create-turbo/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:picocolors for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: picocolors 1.0.1 (source: https://registry.npmjs.org/create-turbo).'
-    source_url: https://registry.npmjs.org/create-turbo
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official create-turbo package manifest at v2.11.14 declares dependency picocolors 1.0.1."
+    source_url: "https://raw.githubusercontent.com/vercel/turbo/v2.11.14/packages/create-turbo/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:semver for resource:create-turbo: npm registry dependencies of create-turbo@2.11.14: semver 7.7.3 (source: https://registry.npmjs.org/create-turbo).'
-    source_url: https://registry.npmjs.org/create-turbo
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official create-turbo package manifest at v2.11.14 declares dependency semver 7.7.3."
+    source_url: "https://raw.githubusercontent.com/vercel/turbo/v2.11.14/packages/create-turbo/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact bundled example templates and default app choices for 2.11.14 should be taken from the generated tree of a trial scaffold before standardizing team templates."
 spec:

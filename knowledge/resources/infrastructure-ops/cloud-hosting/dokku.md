@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dokku"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Dokku"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Designed for a single host (or a small fleet of Dokku servers); it is not a distributed orchestrator."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Self-hosted, single-server PaaS alternative to managed Fly.io; you operate the VPS, Dokku operates deployments."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dokku deployments are triggered by git push to a Dokku app repository."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms dokku/dokku latest stable version 0.38.34 (accessed 2026-12-12)."
-    source_url: https://github.com/dokku/dokku/releases/tag/v0.38.34
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official dokku/dokku release v0.38.34 confirms latest stable version 0.38.34."
+    source_url: "https://github.com/dokku/dokku/releases/tag/v0.38.34"
+    source_tier: "tier1_official_primary"
     version_scope: "0.38.34"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dokku: versions.tracked_majors (source: https://github.com/dokku/dokku/releases).'
-    source_url: https://github.com/dokku/dokku/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official dokku/dokku releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/dokku/dokku/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Dokku Git Deployment documentation describes git-based deployment via git push building applications through the build pipeline."
+    source_url: "https://dokku.com/docs/deployment/methods/git/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Dokku release number is not pinned in this entry; check dokku/dokku releases before pinning an install."
 spec:

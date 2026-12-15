@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terragrunt"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Terragrunt"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Terragrunt never provisions by itself: it generates Terraform/OpenTofu configuration and invokes those CLIs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Terragrunt can equally drive OpenTofu via its tofu integration."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:terramate"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Terragrunt and Terramate both orchestrate Terraform/OpenTofu work across multiple stacks; Terragrunt uses HCL configurations and run-all while Terramate is presented as an IaC platform for Terraform and OpenTofu."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms gruntwork-io/terragrunt latest stable version 1.2.4 (accessed 2026-12-12)."
-    source_url: https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official gruntwork-io/terragrunt GitHub release v1.2.4 confirms latest stable version 1.2.4."
+    source_url: "https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4"
+    source_tier: "tier1_official_primary"
     version_scope: "1.2.4"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:terragrunt: versions.tracked_majors (source: https://github.com/gruntwork-io/terragrunt/releases).'
-    source_url: https://github.com/gruntwork-io/terragrunt/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official gruntwork-io/terragrunt GitHub releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/gruntwork-io/terragrunt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Terramate documentation presents Terramate as an IaC Development Platform for Terraform and OpenTofu."
+    source_url: "https://terramate.io/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Terragrunt release number is not pinned in this entry; check gruntwork-io/terragrunt releases before pinning."
 spec:

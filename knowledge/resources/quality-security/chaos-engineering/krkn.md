@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:krkn"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Krkn"
 aliases: ["krkn-chaos"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "krkn-chaos/krkn"
 links:
   official_site: "https://krkn-chaos.github.io/krkn/"
-  documentation: null
+  documentation: "https://krkn-chaos.dev/docs/"
   repository: "https://github.com/krkn-chaos/krkn"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Runs chaos scenarios (pod/node/network faults, application actions) against OpenShift/Kubernetes clusters via container or kube-burner-adjacent workflows."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -112,18 +112,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms krkn-chaos/krkn latest stable version 5.3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/krkn-chaos/krkn/releases/tag/v5.3.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official krkn-chaos/krkn release v5.3.0 publishes Krkn version 5.3.0."
+    source_url: "https://github.com/krkn-chaos/krkn/releases/tag/v5.3.0"
+    source_tier: "tier1_official_primary"
     version_scope: "5.3.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:krkn: versions.tracked_majors (source: https://github.com/krkn-chaos/krkn/releases).'
-    source_url: https://github.com/krkn-chaos/krkn/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official krkn-chaos/krkn releases page publishes the Krkn release history used for tracked majors."
+    source_url: "https://github.com/krkn-chaos/krkn/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Krkn version was not pinned in this entry; check GitHub/container releases before pinning."
   - "OpenShift/Kubernetes version support and scenario schema change per release; verify for the pinned version."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:parlant
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Parlant
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Python CX-agent framework from Emcie; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -83,6 +83,20 @@ relationships:
   conditions: Both build tool-using LLM agents in Python; Parlant centres controlled CX conversations, the OpenAI Agents SDK centres a general agent loop.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Parlant is installed with pip and used from Python via parlant.sdk."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:langgraph"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Parlant and LangGraph both build tool-using LLM agents in Python; Parlant centres controlled CX conversations while LangGraph is a general stateful agent orchestration framework."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -102,12 +116,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms parlant latest stable version 4.0.9 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/parlant/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official emcie-co/parlant release v4.0.9 confirms latest stable version 4.0.9."
+  source_url: "https://github.com/emcie-co/parlant/releases/tag/v4.0.9"
+  source_tier: "tier1_official_primary"
   version_scope: "4.0.9"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Parlant repository README shows installing Parlant with pip and building agents in Python with parlant.sdk."
+  source_url: "https://raw.githubusercontent.com/emcie-co/parlant/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official LangGraph repository README describes LangGraph as a low-level orchestration framework for building stateful agents."
+  source_url: "https://raw.githubusercontent.com/langchain-ai/langgraph/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

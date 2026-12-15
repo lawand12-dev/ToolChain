@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:alertmanager"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Alertmanager"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream in the Prometheus ecosystem; Alertmanager releases track Prometheus compatibility and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Self-hosted Prometheus-native alert routing alternative to Grafana Alerting for teams keeping notification routing inside the Prometheus stack."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pagerduty"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Alertmanager can route alerts to PagerDuty receivers per the official README."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms prometheus/alertmanager latest stable version 0.35.1 (accessed 2026-12-12)."
-    source_url: https://github.com/prometheus/alertmanager/releases/tag/v0.35.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official prometheus/alertmanager release v0.35.1 confirms latest stable version 0.35.1."
+    source_url: "https://github.com/prometheus/alertmanager/releases/tag/v0.35.1"
+    source_tier: "tier1_official_primary"
     version_scope: "0.35.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:alertmanager: versions.tracked_majors (source: https://github.com/prometheus/alertmanager/releases).'
-    source_url: https://github.com/prometheus/alertmanager/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official prometheus/alertmanager releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/prometheus/alertmanager/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Alertmanager README routes alerts to receiver integrations such as email, PagerDuty, and OpsGenie."
+    source_url: "https://raw.githubusercontent.com/prometheus/alertmanager/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Alertmanager release and Prometheus compatibility are not pinned here; check prometheus/alertmanager releases and pin Alertmanager/Prometheus versions together."
 spec:

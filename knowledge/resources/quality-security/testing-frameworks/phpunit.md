@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:phpunit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PHPUnit"
 aliases: ["phpunit/phpunit"]
@@ -39,7 +39,7 @@ software_status:
   note: "Reference PHP test runner; requires a PHP version matching the chosen PHPUnit major."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,6 +82,20 @@ relationships:
     conditions: "PHPUnit runs PHP test suites and integrates with Composer autoloading."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:composer"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PHPUnit can be installed with Composer, as documented in the official PHPUnit installation docs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:pytest"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PHPUnit and Pytest are both unit-testing frameworks; PHPUnit targets PHP while Pytest targets Python."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -101,18 +115,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms sebastianbergmann/phpunit latest stable version 13.5.2 (accessed 2026-12-12)."
-    source_url: https://github.com/sebastianbergmann/phpunit/releases/tag/13.5.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official sebastianbergmann/phpunit release 13.5.2 confirms latest stable version 13.5.2."
+    source_url: "https://github.com/sebastianbergmann/phpunit/releases/tag/13.5.2"
+    source_tier: "tier1_official_primary"
     version_scope: "13.5.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:phpunit: versions.tracked_majors (source: https://github.com/sebastianbergmann/phpunit/releases).'
-    source_url: https://github.com/sebastianbergmann/phpunit/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official sebastianbergmann/phpunit releases page publishes the PHPUnit release history used for tracked majors."
+    source_url: "https://github.com/sebastianbergmann/phpunit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official PHPUnit installation documentation includes installing PHPUnit with Composer."
+    source_url: "https://docs.phpunit.de/en/11.5/installation.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.5"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Pytest documentation describes Pytest as a testing framework for Python."
+    source_url: "https://docs.pytest.org/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable PHPUnit version was not pinned in this entry; confirm the major matching your PHP version before installing."
   - "Exact PHP version floor per PHPUnit major needs checking against the release you select."

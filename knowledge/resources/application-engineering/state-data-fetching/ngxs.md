@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ngxs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NGXS"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "NGXS publishes Angular-versioned packages; pin @ngxs/store to your Angular major."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,25 +82,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ngxs/store repository distributes NGXS under the MIT License.", source_url: "https://github.com/ngxs/store", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official NGXS site describes actions, state, selectors, and plugins for Angular state management.", source_url: "https://www.ngxs.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @ngxs/store latest stable version 22.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ngxs%2fstore","source_tier":"tier2_registry_advisory","version_scope":"22.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ngxs: versions.tracked_majors (source: https://registry.npmjs.org/%40ngxs%2Fstore).'
-    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ngxs/store release v22.0.0 publishes @ngxs/store version 22.0.0.", source_url: "https://github.com/ngxs/store/releases/tag/v22.0.0", source_tier: "tier1_official_primary", version_scope: "22.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ngxs/store releases page publishes the 22.x release history used for tracked majors."
+    source_url: "https://github.com/ngxs/store/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ngxs/store package.json at v22.0.0 lists tslib ^2.3.0 in its dependencies."
+    source_url: "https://github.com/ngxs/store/blob/v22.0.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:ngxs: npm registry dependencies of @ngxs/store@22.0.0: ^2.3.0 (source: https://registry.npmjs.org/%40ngxs%2Fstore).'
-    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ngxs/store releases page publishes the 22.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/ngxs/store/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40ngxs%2Fstore). npm time: major 2 last published 2018-04-05; major 18 first published 2024-06-10; zero publishes since'
-    source_url: https://registry.npmjs.org/%40ngxs%2Fstore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable NGXS version was not verified in this revision; check official NGXS releases."
   - "Exact @ngxs/store version per Angular major was not pinned in this revision; check the installed Angular major."

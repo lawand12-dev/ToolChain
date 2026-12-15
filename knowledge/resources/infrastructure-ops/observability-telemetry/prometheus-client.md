@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prometheus-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "prometheus-client"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "prometheus-client", github_repo: "prometheus/client_python"}
 links:
   official_site: "https://prometheus.github.io/client_python/"
-  documentation: null
+  documentation: "https://prometheus.github.io/client_python/"
   repository: "https://github.com/prometheus/client_python"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.26.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.26.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2015-02-09"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists prometheus-client version 0.26.0 under license Apache-2.0 AND BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/prometheus-client/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.26.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 178,642,811 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/prometheus-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms prometheus-client module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prometheus-client/json","source_tier":"tier2_registry_advisory","version_scope":"0.26.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prometheus-client: versions.tracked_majors (source: https://pypi.org/pypi/prometheus-client/json).'
-    source_url: https://pypi.org/pypi/prometheus-client/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official prometheus/client_python pyproject.toml at tag v0.26.0 lists license Apache-2.0 AND BSD-2-Clause.", source_url: "https://raw.githubusercontent.com/prometheus/client_python/v0.26.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.26.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official prometheus/client_python repository contains the client_python source code.", source_url: "https://github.com/prometheus/client_python", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official prometheus/client_python release v0.26.0 confirms version 0.26.0.", source_url: "https://github.com/prometheus/client_python/releases/tag/v0.26.0", source_tier: "tier1_official_primary", version_scope: "0.26.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official prometheus/client_python releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/prometheus/client_python/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:prometheus-client: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/prometheus/client_python).'
-    source_url: https://github.com/prometheus/client_python
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official prometheus/client_python repository is the source repository for prometheus-client."
+    source_url: "https://github.com/prometheus/client_python"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:twisted for tech:prometheus-client: PyPI requires_dist of prometheus-client@0.26.0: twisted; extra == "twisted" (source: https://pypi.org/pypi/prometheus-client/json).'
-    source_url: https://pypi.org/pypi/prometheus-client/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:prometheus-client: PyPI requires_dist of prometheus-client@0.26.0: aiohttp; extra == "aiohttp" (source: https://pypi.org/pypi/prometheus-client/json).'
-    source_url: https://pypi.org/pypi/prometheus-client/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:prometheus-client: PyPI requires_dist of prometheus-client@0.26.0: django; extra == "django" (source: https://pypi.org/pypi/prometheus-client/json).'
-    source_url: https://pypi.org/pypi/prometheus-client/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official prometheus/client_python pyproject.toml at tag v0.26.0 lists twisted under the twisted extra."
+    source_url: "https://raw.githubusercontent.com/prometheus/client_python/v0.26.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.26.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official prometheus/client_python pyproject.toml at tag v0.26.0 lists aiohttp under the aiohttp extra."
+    source_url: "https://raw.githubusercontent.com/prometheus/client_python/v0.26.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.26.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official prometheus/client_python pyproject.toml at tag v0.26.0 lists django under the django extra."
+    source_url: "https://raw.githubusercontent.com/prometheus/client_python/v0.26.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.26.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:sentry
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Sentry
 aliases:
@@ -79,7 +79,7 @@ software_status:
   note: Server uses calendar releases (26.11.0); JavaScript SDKs are on v11 (@sentry/node 11.21.0) with OpenTelemetry compatibility.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: calver
@@ -172,24 +172,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40sentry%2Fnode
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official getsentry/sentry-javascript releases page publishes the SDK release history used for tracked major 11."
+    source_url: "https://github.com/getsentry/sentry-javascript/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40sentry%2Fnode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official getsentry/sentry-javascript releases page lists 11.x SDK releases used for tracked major 11."
+    source_url: "https://github.com/getsentry/sentry-javascript/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:sentry: npm registry dependencies of @sentry/node@11.27.0: @opentelemetry/api ^1.9.1 (source: https://registry.npmjs.org/%40sentry%2Fnode).'
-    source_url: https://registry.npmjs.org/%40sentry%2Fnode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official getsentry/sentry-javascript @sentry/node package manifest at 11.27.0 lists @opentelemetry/api ^1.9.1 as a dependency."
+    source_url: "https://github.com/getsentry/sentry-javascript/blob/11.27.0/packages/node/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact self-hosted hardware sizing requirements vary significantly with span ingestion volume and retention days.
 spec:

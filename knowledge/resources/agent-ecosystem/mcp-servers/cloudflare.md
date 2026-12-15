@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:cloudflare"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "Cloudflare MCP Servers"
 aliases:
@@ -72,7 +72,7 @@ software_status:
   note: "Stateless streamable-HTTP servers; retired /sse URLs answer 410 Gone naming the /mcp endpoint."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -182,42 +182,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.2.0"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chalk for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: chalk ^5.3.0 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
-    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency chalk ^5.3.0."
+    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: dotenv ^16.4.5 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
-    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency dotenv ^16.4.5."
+    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:undici for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: undici ^5.28.4 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
-    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency undici ^5.28.4."
+    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:which for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: which ^5.0.0 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
-    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency which ^5.0.0."
+    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:cloudflare: npm registry dependencies of @cloudflare/mcp-server-cloudflare@0.2.0: zod ^3.23.8 (source: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare).'
-    source_url: https://registry.npmjs.org/%40cloudflare%2Fmcp-server-cloudflare
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official @cloudflare/mcp-server-cloudflare package manifest at v0.2.0 declares dependency zod ^3.23.8."
+    source_url: "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/v0.2.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: context draft applied to mcp:cloudflare: pricing.tiers (source: https://www.cloudflare.com/plans/).'
-    source_url: https://www.cloudflare.com/plans/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Cloudflare plans page describes Cloudflare pricing tiers."
+    source_url: "https://www.cloudflare.com/plans/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "The recommended Cloudflare API MCP server is maintained in the separate cloudflare/mcp repository; track both for changes."
 spec:

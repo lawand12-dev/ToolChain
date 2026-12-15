@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parcel"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: Parcel
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Parcel 2 is the current line; config-free by default with a plugin system.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "1.12.5", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2021-10-13"}]}
 fit:
   use_when:
@@ -117,121 +117,121 @@ security: {execution_model: local_code, osv_ecosystem: npm, openssf_scorecard: n
 evidence:
   - {id: ev-001, claim: The parcel-bundler/parcel repository LICENSE states Parcel is distributed under the MIT License., source_url: 'https://github.com/parcel-bundler/parcel/blob/v2/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Official Parcel getting-started documentation describes Parcel as a zero-configuration web application bundler with a multi-asset pipeline., source_url: 'https://parceljs.org/getting-started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"npm registry confirms parcel-bundler latest stable version 1.12.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/parcel-bundler","source_tier":"tier2_registry_advisory","version_scope":"1.12.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:babel for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: @babel/core ^7.4.4 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: chalk ^2.1.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: commander ^2.11.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: cross-spawn ^6.0.4 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cssnano for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: cssnano ^4.0.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: dotenv ^5.0.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:dotenv-expand for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: dotenv-expand ^5.1.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: fast-glob ^2.2.2 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:get-port for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: get-port ^3.2.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: js-yaml ^3.10.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:micromatch for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: micromatch ^3.0.4 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: mkdirp ^0.5.1 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:node-forge for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: node-forge ^0.10.0 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: postcss ^7.0.11 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: semver ^5.4.1 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: serve-static ^1.12.4 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:terser for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: terser ^3.7.3 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:parcel: npm registry dependencies of parcel-bundler@1.12.5: ws ^5.1.1 (source: https://registry.npmjs.org/parcel-bundler).'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: registry draft applied to tech:parcel: versions.tracked_majors (source: https://github.com/parcel-bundler/parcel/releases).'
-    source_url: https://github.com/parcel-bundler/parcel/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official parcel-bundler/parcel release parcel-bundler@1.12.5 confirms latest stable version 1.12.5.", source_url: "https://github.com/parcel-bundler/parcel/releases/tag/parcel-bundler@1.12.5", source_tier: "tier1_official_primary", version_scope: "1.12.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"@babel/core\": \"^7.4.4\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"chalk\": \"^2.1.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"commander\": \"^2.11.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"cross-spawn\": \"^6.0.4\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"cssnano\": \"^4.0.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"dotenv\": \"^5.0.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"dotenv-expand\": \"^5.1.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"fast-glob\": \"^2.2.2\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"get-port\": \"^3.2.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"js-yaml\": \"^3.10.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"micromatch\": \"^3.0.4\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"mkdirp\": \"^0.5.1\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"node-forge\": \"^0.10.0\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"postcss\": \"^7.0.11\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"semver\": \"^5.4.1\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"serve-static\": \"^1.12.4\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"terser\": \"^3.7.3\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official parcel-bundler/parcel packages/core/parcel-bundler/package.json at tag parcel-bundler@1.12.5 declares \"ws\": \"^5.1.1\" in dependencies."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/parcel-bundler@1.12.5/packages/core/parcel-bundler/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.5"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official parcel-bundler/parcel releases page publishes the Parcel release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/parcel-bundler/parcel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable Parcel 2.x minor was not recorded; check parceljs.org or GitHub releases before pinning.
 spec:

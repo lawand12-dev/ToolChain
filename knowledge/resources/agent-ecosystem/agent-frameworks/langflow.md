@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langflow"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Langflow"
 aliases: []
@@ -40,7 +40,7 @@ software_status:
   note: "Python package and visual editor; Desktop/Docker installs are also documented."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -118,30 +118,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.14.0"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:langflow: versions.tracked_majors (source: https://pypi.org/pypi/langflow/json).'
-    source_url: https://pypi.org/pypi/langflow/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official langflow-ai/langflow releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/langflow-ai/langflow/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official langflow-ai/langflow pyproject.toml at v1.14.0 lists oauthlib>=4.0.1,<5.0.0 as a dependency of langflow."
+    source_url: "https://github.com/langflow-ai/langflow/blob/v1.14.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:oauthlib for tech:langflow: PyPI requires_dist of langflow@1.14.0: oauthlib<5.0.0,>=4.0.1 (source: https://pypi.org/pypi/langflow/json).'
-    source_url: https://pypi.org/pypi/langflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official langflow-ai/langflow pyproject.toml at v1.14.0 lists clickhouse-connect==0.7.19 under the clickhouse-connect extra of langflow."
+    source_url: "https://github.com/langflow-ai/langflow/blob/v1.14.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:clickhouse-connect for tech:langflow: PyPI requires_dist of langflow@1.14.0: clickhouse-connect==0.7.19; extra == "clickhouse-connect" (source: https://pypi.org/pypi/langflow/json).'
-    source_url: https://pypi.org/pypi/langflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official langflow-ai/langflow pyproject.toml at v1.14.0 lists sentence-transformers>=2.3.1 under the local extra of langflow."
+    source_url: "https://github.com/langflow-ai/langflow/blob/v1.14.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:sentence-transformers for tech:langflow: PyPI requires_dist of langflow@1.14.0: sentence-transformers>=2.3.1; extra == "local" (source: https://pypi.org/pypi/langflow/json).'
-    source_url: https://pypi.org/pypi/langflow/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted Langflow Cloud pricing/limits were not pinned here; this record covers the MIT OSS package."
 spec:

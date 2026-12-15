@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terraformer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Terraformer"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Upstream archived 2026-03-16 and read-only; no updates or security patches — prefer native Terraform import blocks for new adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Bootstrap alternative at adoption time: terraformer generates initial Terraform code/state from existing infra, which orchestration layers like Terragrunt then manage."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:aws"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Terraformer imports existing AWS infrastructure into Terraform with terraformer import aws per its README."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms GoogleCloudPlatform/terraformer latest stable version 0.8.30 (accessed 2026-12-12)."
-    source_url: https://github.com/GoogleCloudPlatform/terraformer/releases/tag/0.8.30
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official GoogleCloudPlatform/terraformer GitHub release 0.8.30 confirms latest stable version 0.8.30."
+    source_url: "https://github.com/GoogleCloudPlatform/terraformer/releases/tag/0.8.30"
+    source_tier: "tier1_official_primary"
     version_scope: "0.8.30"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:terraformer: versions.tracked_majors (source: https://github.com/GoogleCloudPlatform/terraformer/releases).'
-    source_url: https://github.com/GoogleCloudPlatform/terraformer/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GoogleCloudPlatform/terraformer GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/GoogleCloudPlatform/terraformer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official terraformer README lists AWS among supported providers and shows terraformer import aws examples for VPC and security groups."
+    source_url: "https://github.com/GoogleCloudPlatform/terraformer/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported provider/resource coverage per Terraform/provider version is not pinned; upstream is archived — validate any generated code with your pinned Terraform/provider versions."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:time
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Time MCP Server
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; stateless stdio time utilities.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -89,6 +89,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The README requires MCP Python SDK 2.x (mcp>=2.3,<3), so a Python runtime is required."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:uv"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Installation via uvx runs mcp-server-time directly with no separate install step."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -114,6 +128,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "2026.12.5"
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official MCP time server README states it requires MCP Python SDK 2.x (mcp>=2.3,<3)."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official MCP time server README installation section says using uv is recommended and uvx runs mcp-server-time directly."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/time/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

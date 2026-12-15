@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cellpose"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cellpose"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.2.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.2.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-01-29"},{"major":"1","status":"eol","released_at":"2022-01-25","snapshot_path":"knowledge/versions/tech-cellpose/1.md","migration_url":"https://pypi.org/pypi/cellpose/json"},{"major":"2","status":"unknown","released_at":"2022-04-03"},{"major":"3","status":"unknown","released_at":"2024-02-14"},{"major":"4","status":"current","released_at":"2025-05-03"}]}
 fit:
   use_when:
@@ -76,81 +76,81 @@ relationships:
     evidence_ids: ["ev-014"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cellpose version 4.2.1.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cellpose/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.1.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official MouseLand/cellpose LICENSE at tag v4.2.1.1 states BSD redistribution terms for cellpose under the three BSD conditions.", source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.2.1.1", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 247,650 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/cellpose", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cellpose module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cellpose/json","source_tier":"tier2_registry_advisory","version_scope":"4.2.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cellpose: maintainer.name, maintainer.type (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official MouseLand/cellpose release v4.2.1.1 confirms latest stable version 4.2.1.1.", source_url: "https://github.com/MouseLand/cellpose/releases/tag/v4.2.1.1", source_tier: "tier1_official_primary", version_scope: "4.2.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official MouseLand/cellpose repository contains the cellpose source code."
+    source_url: "https://github.com/MouseLand/cellpose"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cellpose: links.documentation (source: https://github.com/MouseLand/cellpose).'
-    source_url: https://github.com/MouseLand/cellpose
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MouseLand/cellpose GitHub repository hosts the cellpose source code and README documentation."
+    source_url: "https://github.com/MouseLand/cellpose"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: numpy>=1.20.0 (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: scipy (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: tqdm (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: torch>=1.6 (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: sphinx>=3.0; extra == "docs" (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: dask; extra == "distributed" (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: pyyaml; extra == "distributed" (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:zarr for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: zarr; extra == "distributed" (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:cellpose: PyPI requires_dist of cellpose@4.2.1.1: pyarrow; extra == "distributed" (source: https://pypi.org/pypi/cellpose/json).'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cellpose/json). pypi releases: major 0 last published 2022-01-19; major 3 first published 2024-02-14; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/cellpose/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares numpy>=1.20.0."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares scipy."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares tqdm."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares torch>=1.6."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares sphinx>=3.0."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares dask."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares pyyaml."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares zarr."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official MouseLand/cellpose setup.py at tag v4.2.1.1 declares pyarrow."
+    source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.2.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official MouseLand/cellpose releases page lists cellpose releases with their publication dates."
+    source_url: "https://github.com/MouseLand/cellpose/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
   - id: ev-016
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/MouseLand/cellpose). README: ''Cellpose-SAM: cell and nucleus segmentation with superhuman generalization. It can be optimized for your own data, applied in 3D,'''
     source_url: https://github.com/MouseLand/cellpose

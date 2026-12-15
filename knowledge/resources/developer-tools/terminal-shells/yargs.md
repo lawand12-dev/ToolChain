@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yargs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "yargs"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "yargs", github_repo: "yargs/yargs"}
 links:
   official_site: "https://yargs.js.org/"
-  documentation: null
+  documentation: "https://yargs.js.org/"
   repository: "https://github.com/yargs/yargs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 18.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"18.2.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-11-23"},{"major":"2","status":"eol","released_at":"2015-02-07","snapshot_path":"knowledge/versions/tech-yargs/2.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"3","status":"eol","released_at":"2015-02-12","snapshot_path":"knowledge/versions/tech-yargs/3.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"4","status":"eol","released_at":"2016-02-14","snapshot_path":"knowledge/versions/tech-yargs/4.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"5","status":"eol","released_at":"2016-08-16","snapshot_path":"knowledge/versions/tech-yargs/5.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"6","status":"eol","released_at":"2016-09-30","snapshot_path":"knowledge/versions/tech-yargs/6.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"7","status":"eol","released_at":"2017-02-26","snapshot_path":"knowledge/versions/tech-yargs/7.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"8","status":"eol","released_at":"2017-05-01","snapshot_path":"knowledge/versions/tech-yargs/8.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"9","status":"eol","released_at":"2017-09-03","snapshot_path":"knowledge/versions/tech-yargs/9.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"10","status":"eol","released_at":"2017-10-18","snapshot_path":"knowledge/versions/tech-yargs/10.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"11","status":"eol","released_at":"2018-01-22","snapshot_path":"knowledge/versions/tech-yargs/11.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"12","status":"eol","released_at":"2018-06-26","snapshot_path":"knowledge/versions/tech-yargs/12.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"13","status":"eol","released_at":"2019-02-12","snapshot_path":"knowledge/versions/tech-yargs/13.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"14","status":"eol","released_at":"2019-07-30","snapshot_path":"knowledge/versions/tech-yargs/14.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"15","status":"eol","released_at":"2019-11-10","snapshot_path":"knowledge/versions/tech-yargs/15.md","migration_url":"https://registry.npmjs.org/yargs"},{"major":"16","status":"unknown","released_at":"2020-09-09"},{"major":"17","status":"unknown","released_at":"2021-05-02"},{"major":"18","status":"current","released_at":"2025-05-27"},{"major":"19","status":"unknown","released_at":"2026-11-28"}]}
 fit:
   use_when:
@@ -50,34 +50,34 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists yargs version 18.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/yargs", "source_tier": "tier2_registry_advisory", "version_scope": "18.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 418,350,988 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/yargs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official yargs LICENSE file states MIT terms.", source_url: "https://raw.githubusercontent.com/yargs/yargs/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official yargs/yargs repository describes itself as a node.js library for parsing optstrings to build interactive command-line tools.", source_url: "https://github.com/yargs/yargs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Yargs describes itself as a node.js library for parsing optstrings to build interactive command-line tools.", "source_url": "https://github.com/yargs/yargs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms yargs module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/yargs","source_tier":"tier2_registry_advisory","version_scope":"18.2.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:yargs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/yargs).'
-    source_url: https://registry.npmjs.org/yargs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official yargs package.json declares type module.", source_url: "https://raw.githubusercontent.com/yargs/yargs/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "18.2.1", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official yargs/yargs repository is the project repository for yargs."
+    source_url: "https://github.com/yargs/yargs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cliui for tech:yargs: npm registry dependencies of yargs@18.2.1: ^9.0.1 (source: https://registry.npmjs.org/yargs).'
-    source_url: https://registry.npmjs.org/yargs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:yargs: npm registry dependencies of yargs@18.2.1: ^8.2.1 (source: https://registry.npmjs.org/yargs).'
-    source_url: https://registry.npmjs.org/yargs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/yargs). npm time: major 1 last published 2014-11-12; major 4 first published 2016-01-29; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/yargs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official yargs package.json lists cliui ^9.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/yargs/yargs/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official yargs package.json lists string-width ^8.2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/yargs/yargs/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official yargs/yargs releases page publishes the yargs release history used for tracked majors."
+    source_url: "https://github.com/yargs/yargs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -123,7 +123,7 @@ See the upstream documentation at https://yargs.js.org/; this record intentional
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | npm registry lists yargs version 18.2.1 under license MIT (accessed 2026-12-12). | registry.npmjs.org/yargs | 2026-12-12 |
-| `ev-002` | Demand evidence: 418,350,988 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/yargs | 2026-12-12 |
+| `ev-001` | Official yargs LICENSE file states MIT terms. | https://raw.githubusercontent.com/yargs/yargs/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official yargs/yargs repository describes itself as a node.js library for parsing optstrings to build interactive command-line tools. | https://github.com/yargs/yargs | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

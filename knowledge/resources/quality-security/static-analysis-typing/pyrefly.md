@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyrefly"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Pyrefly"
 aliases: ["pyrefly-python"]
@@ -39,7 +39,7 @@ software_status:
   note: "Rust implementation with CLI (`pyrefly check`) plus LSP server; incremental analysis targets fast editor and CI feedback on large repos."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,18 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms facebook/pyrefly latest stable version 1.5.3 and license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/facebook/pyrefly/releases/tag/1.5.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official facebook/pyrefly release 1.5.3 confirms latest stable version 1.5.3."
+    source_url: "https://github.com/facebook/pyrefly/releases/tag/1.5.3"
+    source_tier: "tier1_official_primary"
     version_scope: "1.5.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyrefly: versions.tracked_majors (source: https://github.com/facebook/pyrefly/releases).'
-    source_url: https://github.com/facebook/pyrefly/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official facebook/pyrefly releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/facebook/pyrefly/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Pyrefly version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onnx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ONNX"
 aliases: ["Open Neural Network Exchange"]
@@ -41,7 +41,7 @@ software_status:
   note: "Model interchange format + checker/converter tooling (onnx Python package); runtimes such as ONNX Runtime execute graphs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -81,26 +81,26 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/onnx repository is MIT licensed and presents ONNX as an open format for ML models.", "source_url": "https://github.com/microsoft/onnx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ONNX documentation introduces the format, graph IR, and Python tooling for working with models.", "source_url": "https://onnx.ai/onnx/intro/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms onnx latest stable version 1.23.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/onnx/json","source_tier":"tier2_registry_advisory","version_scope":"1.23.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/onnx/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:onnx: PyPI requires_dist of onnx@1.23.2: numpy>=1.23.2 (source: https://pypi.org/pypi/onnx/json).'
-    source_url: https://pypi.org/pypi/onnx/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official onnx/onnx release v1.23.2 publishes ONNX version 1.23.2.", source_url: "https://github.com/onnx/onnx/releases/tag/v1.23.2", source_tier: "tier1_official_primary", version_scope: "1.23.2", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official onnx/onnx releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/onnx/onnx/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official onnx/onnx pyproject.toml at v1.23.2 lists numpy>=1.23.2 as a dependency of onnx."
+    source_url: "https://github.com/onnx/onnx/blob/v1.23.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:onnx: PyPI requires_dist of onnx@1.23.2: protobuf>=6.31.1 (source: https://pypi.org/pypi/onnx/json).'
-    source_url: https://pypi.org/pypi/onnx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official onnx/onnx pyproject.toml at v1.23.2 lists protobuf>=6.31.1 as a dependency of onnx."
+    source_url: "https://github.com/onnx/onnx/blob/v1.23.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:onnx: PyPI requires_dist of onnx@1.23.2: Pillow>=12.2.0; extra == "reference" (source: https://pypi.org/pypi/onnx/json).'
-    source_url: https://pypi.org/pypi/onnx/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official onnx/onnx pyproject.toml at v1.23.2 lists Pillow>=12.2.0 under the reference extra of onnx."
+    source_url: "https://github.com/onnx/onnx/blob/v1.23.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Opset versions and operator coverage vary by exporter/runtime pair; pin onnx, exporter, runtime, and opset together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

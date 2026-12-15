@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:composer"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Composer"
 aliases: []
@@ -27,7 +27,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Resolves from Packagist by default; installs into vendor/ with PSR-4 autoloading."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"2.11.4","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2016-04-05","eol_at":"2026-05-30"},{"major":"2","status":"current","released_at":"2020-10-24"}]}
 fit:
   use_when:
@@ -44,48 +44,48 @@ evidence:
   - {"id": "ev-001", "claim": "The composer/composer repository LICENSE states Composer is distributed under the MIT License.", "source_url": "https://github.com/composer/composer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Composer documentation describes Composer as a dependency manager for PHP that pulls libraries from Packagist.", "source_url": "https://getcomposer.org/doc/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.11.4 confirmed via Official composer/composer GitHub latest release tag 2.11.4; Packagist composer/composer newest version 2.11.4 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/composer/composer/releases/tag/2.11.4", "source_tier": "tier1_official_primary", "version_scope": "2.11.4", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:composer: versions.tracked_majors (source: https://github.com/composer/composer/releases).'
-    source_url: https://github.com/composer/composer/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official composer/composer releases page publishes the Composer release history used for tracked majors."
+    source_url: "https://github.com/composer/composer/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:php for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL; Craft homepage capture was clean but thin and contained no such sentence): ''Composer…'
-    source_url: https://getcomposer.org/doc//00-intro.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Composer introduction states Composer in its latest version requires PHP 7.2.5 to run."
+    source_url: "https://getcomposer.org/doc/00-intro.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:git for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
-    source_url: https://getcomposer.org/doc//00-intro.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
+    source_url: "https://getcomposer.org/doc/00-intro.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:mercurial for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
-    source_url: https://getcomposer.org/doc//00-intro.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
+    source_url: "https://getcomposer.org/doc/00-intro.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:perforce for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
-    source_url: https://getcomposer.org/doc//00-intro.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
+    source_url: "https://getcomposer.org/doc/00-intro.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:svn for tech:composer: Official Composer Introduction (getcomposer.org docs, Context.dev highlight of the official URL): ''Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and…'
-    source_url: https://getcomposer.org/doc//00-intro.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Composer introduction states Composer integrates seamlessly with Fossil, Git, Mercurial, Perforce and Subversion."
+    source_url: "https://getcomposer.org/doc/00-intro.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/composer/releases/1). endoflife.date product ''composer'' (https://endoflife.date/api/v1/products/composer), latest cycle ''2.11'', obser…'
-    source_url: https://endoflife.date/api/v1/products/composer/releases/1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official composer/composer releases page lists versioned Composer releases with publication dates."
+    source_url: "https://github.com/composer/composer/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Composer minor release was not recorded; check getcomposer.org/download before pinning."
 spec:

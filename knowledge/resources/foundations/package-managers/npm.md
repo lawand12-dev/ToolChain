@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:npm
-record_revision: 3
+record_revision: 4
 kind: runtime_toolchain
 name: npm
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: v11.21.3 verified via GitHub releases filtered to ^v tags (monorepo also publishes libnpm* tags) on 2026-12-11; raw LICENSE is Artistic-2.0.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -125,12 +125,12 @@ security:
   - registry_network_access
   trust_notes: 'npm lifecycle scripts (preinstall/install/postinstall) execute arbitrary code from every dependency: commit package-lock.json, install with --ignore-scripts only when you understand the tradeoff, and audit new dependencies.'
 evidence:
-- id: ev-001
-  claim: npm CLI v11.21.3 is released on GitHub (npm/cli, ^v tag) and its raw LICENSE is Artistic-2.0 (API reports NOASSERTION).
-  source_url: https://github.com/npm/cli/releases
-  source_tier: tier1_official_primary
-  version_scope: 11.21.3
-  observed_at: '2026-12-11'
+- id: "ev-001"
+  claim: "Official npm/cli releases page publishes npm CLI releases, including v12.2.3 at tag v12.2.3."
+  source_url: "https://github.com/npm/cli/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "12.2.3"
+  observed_at: "2026-12-15"
 - id: ev-002
   claim: 'Official npm documentation explains what npm is: the Node.js package manager and registry client.'
   source_url: https://docs.npmjs.com/about-npm
@@ -149,12 +149,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 11.x
   observed_at: '2026-12-11'
-- id: ev-005
-  claim: npm registry confirms npm 12.2.3 published 2026-11-18 as dist-tags.latest; GitHub release tag v12.2.3 exists.
-  source_url: https://registry.npmjs.org/npm/latest
-  source_tier: tier2_registry_advisory
-  version_scope: 12.x
-  observed_at: '2026-12-11'
+- id: "ev-005"
+  claim: "Official npm/cli release v12.2.3 confirms npm latest stable version 12.2.3."
+  source_url: "https://github.com/npm/cli/releases/tag/v12.2.3"
+  source_tier: "tier1_official_primary"
+  version_scope: "12.2.3"
+  observed_at: "2026-12-15"
 unknowns:
 - npm registry (registry.npmjs.org) operational terms are separate from the CLI license; private registry mirroring terms should be checked with the vendor.
 spec:

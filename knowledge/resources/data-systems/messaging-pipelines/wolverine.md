@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:wolverine
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Wolverine (.NET)"
 aliases: ["Wolverine"]
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -92,13 +92,13 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Wolverine GitHub repository publishes Wolverine under the MIT License.", source_url: https://github.com/JasperFx/wolverine, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Wolverine documentation covers handlers, messaging transports, sagas, durable jobs, and scheduled execution.", source_url: https://wolverinefx.net/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms JasperFx/wolverine latest stable version 7.0.1 (accessed 2026-12-12).","source_url":"https://github.com/JasperFx/wolverine/releases/tag/V7.0.1","source_tier":"tier2_registry_advisory","version_scope":"7.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wolverine: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/wolverinefx/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/wolverinefx/index.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official JasperFx/wolverine release V7.0.1 confirms latest stable version 7.0.1.", source_url: "https://github.com/JasperFx/wolverine/releases/tag/V7.0.1", source_tier: "tier1_official_primary", version_scope: "7.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official JasperFx/wolverine releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/JasperFx/wolverine/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Wolverine transport and persistence provider compatibility per release was not verified in this record."

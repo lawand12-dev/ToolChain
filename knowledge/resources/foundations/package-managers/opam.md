@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opam"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "opam"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "opam continues to release versions anchoring the OCaml package ecosystem."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.6.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-07-03"},{"major":"2","status":"current","released_at":"2018-09-18"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:ocaml", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "opam installs OCaml compilers and libraries into switches used by OCaml projects.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:npm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both manage language packages with version resolution; opam is source-based and switch-oriented for OCaml.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:cargo"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are language package managers with dependency resolution; opam is source-based and switch-oriented for OCaml, Cargo is the Rust package manager and build tool."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "opam builds package source locally, running upstream build scripts; pin package versions and review unknown packages."}
 evidence:
   - {"id": "ev-001", "claim": "The ocaml/opam repository LICENSE states opam is distributed under the GNU Lesser General Public License version 2.1 or later.", "source_url": "https://github.com/ocaml/opam", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "opam documentation describes opam as a source-based package manager for OCaml with switch environments for isolated toolchains.", "source_url": "https://opam.ocaml.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.6.1 confirmed via GitHub releases/latest redirects to tag 2.6.1 in official ocaml/opam repo. (accessed 2026-12-12).", "source_url": "https://github.com/ocaml/opam/releases/tag/2.6.1", "source_tier": "tier1_official_primary", "version_scope": "2.6.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:opam: versions.tracked_majors (source: https://github.com/ocaml/opam/releases).'
-    source_url: https://github.com/ocaml/opam/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ocaml/opam releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/ocaml/opam/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ocaml/opam/releases?per_page=100&page=1). github releases ocaml/opam: major 1 last tag 1.2.2 published 2015-04-27; major 2 first tag 2.0.0 publ…'
-    source_url: https://api.github.com/repos/ocaml/opam/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ocaml/opam releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/ocaml/opam/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Cargo Book describes Cargo as the Rust package manager that downloads dependencies, compiles packages, makes distributable packages, and uploads them to crates.io."
+    source_url: "https://doc.rust-lang.org/cargo/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable opam release was not recorded; check opam.ocaml.org before pinning CI images."
   - "Which OCaml compiler version your project pins in its switch was not recorded."

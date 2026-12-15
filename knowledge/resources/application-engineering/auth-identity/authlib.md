@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:authlib"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Authlib"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Pin Authlib with your framework integration (Flask, Django, FastAPI, or Starlette) per release."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,20 +65,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The lepture/authlib repository distributes Authlib under the BSD-3-Clause License.", source_url: "https://github.com/lepture/authlib", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authlib documentation covers OAuth 1.0/2.0, OpenID Connect, JOSE, and framework integrations.", source_url: "https://docs.authlib.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms authlib latest stable version 1.9.11 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/authlib/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.11","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/authlib/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:authlib: PyPI requires_dist of authlib@1.9.11: cryptography>=45.0.1 (source: https://pypi.org/pypi/authlib/json).'
-    source_url: https://pypi.org/pypi/authlib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official lepture/authlib release v1.9.11 confirms latest stable version 1.9.11.", source_url: "https://github.com/lepture/authlib/releases/tag/v1.9.11", source_tier: "tier1_official_primary", version_scope: "1.9.11", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official lepture/authlib releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/lepture/authlib/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official authlib pyproject.toml at v1.9.11 declares dependency cryptography>=45.0.1."
+    source_url: "https://raw.githubusercontent.com/lepture/authlib/v1.9.11/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:joserfc for tech:authlib: PyPI requires_dist of authlib@1.9.11: joserfc>=1.6.8 (source: https://pypi.org/pypi/authlib/json).'
-    source_url: https://pypi.org/pypi/authlib/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official authlib pyproject.toml at v1.9.11 declares dependency joserfc>=1.6.8."
+    source_url: "https://raw.githubusercontent.com/lepture/authlib/v1.9.11/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable authlib version was not pinned in this revision; check official Authlib releases."
   - "Exact integration package per framework was not pinned; check the framework guide you follow."

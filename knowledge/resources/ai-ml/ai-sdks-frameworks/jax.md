@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jax"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "JAX"
 aliases: ["jax"]
@@ -42,7 +42,7 @@ software_status:
   note: "Functional transformations (jit, grad, vmap, pmap/shard_map) compile NumPy-style code to XLA executables."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,31 +82,31 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "JAX is Apache-2.0 licensed in the jax-ml/jax repository as a NumPy-interface ML framework with XLA acceleration.", "source_url": "https://github.com/jax-ml/jax/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official JAX documentation covers jit, grad, vmap, distributed arrays, and multi-device computation.", "source_url": "https://jax.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms jax latest stable version 0.12.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/jax/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jax: versions.tracked_majors (source: https://pypi.org/pypi/jax/json).'
-    source_url: https://pypi.org/pypi/jax/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official jax-ml/jax release jax-v0.12.1 publishes JAX version 0.12.1.", source_url: "https://github.com/jax-ml/jax/releases/tag/jax-v0.12.1", source_tier: "tier1_official_primary", version_scope: "0.12.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jax-ml/jax releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/jax-ml/jax/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jax-ml/jax setup.py at jax-v0.12.1 lists numpy>=2.2 as a dependency of jax."
+    source_url: "https://github.com/jax-ml/jax/blob/jax-v0.12.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:jax: PyPI requires_dist of jax@0.12.1: numpy>=2.2 (source: https://pypi.org/pypi/jax/json).'
-    source_url: https://pypi.org/pypi/jax/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jax-ml/jax setup.py at jax-v0.12.1 lists scipy>=1.15 as a dependency of jax."
+    source_url: "https://github.com/jax-ml/jax/blob/jax-v0.12.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:jax: PyPI requires_dist of jax@0.12.1: scipy>=1.15 (source: https://pypi.org/pypi/jax/json).'
-    source_url: https://pypi.org/pypi/jax/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jax-ml/jax setup.py at jax-v0.12.1 lists requests under the tpu extra of jax."
+    source_url: "https://github.com/jax-ml/jax/blob/jax-v0.12.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:jax: PyPI requires_dist of jax@0.12.1: requests; extra == "tpu" (source: https://pypi.org/pypi/jax/json).'
-    source_url: https://pypi.org/pypi/jax/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin jax/jaxlib wheels (cpu/cuda/tpu variants) from the official installation index.", "TPU-specific performance and sharding behaviour must be benchmarked on the target accelerator."]
 spec:
   package_ecosystem: "PyPI"

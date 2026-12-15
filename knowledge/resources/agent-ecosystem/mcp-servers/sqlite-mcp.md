@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:sqlite-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: SQLite MCP Server
 aliases:
@@ -52,7 +52,7 @@ software_status:
   note: 'Archived: resides in modelcontextprotocol/servers-archived (no longer maintained); pyproject version 0.6.2 observed in the archived source.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -87,6 +87,20 @@ relationships:
   conditions: Operates on a local SQLite database file passed with --db-path; exposes query/schema tools and an insights-memo resource.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The archived server declares requires-python >=3.10 in its pyproject.toml."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:docker"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "README documents Docker build and run usage for the mcp/sqlite server."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -106,12 +120,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/modelcontextprotocol/servers-archived). GitHub repo archived (archived_at absent)'
-  source_url: https://github.com/modelcontextprotocol/servers-archived
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official modelcontextprotocol/servers-archived repository hosts the archived SQLite MCP server source."
+  source_url: "https://github.com/modelcontextprotocol/servers-archived"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Archived SQLite MCP pyproject.toml declares requires-python >=3.10."
+  source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers-archived/main/src/sqlite/pyproject.toml"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Archived SQLite MCP README documents running the server with uvx and with Docker (docker build and docker run mcp/sqlite)."
+  source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers-archived/main/src/sqlite/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - 'Archived/unmaintained: resides in servers-archived; exact published PyPI freshness beyond the archived 0.6.2 source was not pinned here.'
 spec:

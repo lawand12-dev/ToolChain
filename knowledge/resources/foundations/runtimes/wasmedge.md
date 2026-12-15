@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wasmedge"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "WasmEdge"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Provides wasmedge CLI and embeddable VM; supports WASI and common extensions for serverless/edge use."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "0.18.1", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2019-11-29"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:wasmtime", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Wasmtime is the Bytecode Alliance standalone Wasm/WASI runtime; WasmEdge targets lightweight cloud/edge embedding instead.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Rust compiles to WebAssembly modules that WasmEdge executes via its WASI support.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:wasmer"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are WebAssembly runtimes; WasmEdge targets lightweight cloud and edge embedding while Wasmer also offers WASIX containers, a registry and edge hosting."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Run guests with least-privilege WASI grants (--dir/--env only where needed); treat module code as untrusted."}
 evidence:
   - {"id": "ev-001", "claim": "The WasmEdge/WasmEdge repository LICENSE states WasmEdge is distributed under the Apache License 2.0.", "source_url": "https://github.com/WasmEdge/WasmEdge/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official WasmEdge documentation describes WasmEdge as a lightweight, fast WebAssembly runtime for cloud/edge with WASI support.", "source_url": "https://wasmedge.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.18.1 confirmed via Official WasmEdge GitHub releases: 'WasmEdge 0.18.1' marked Latest. Newer entries above it (0.18.2-rc.2, 0.18.2-rc.1, 0.19.0-alpha.1) are prereleases. (accessed 2026-12-12).", "source_url": "https://github.com/WasmEdge/WasmEdge/releases", "source_tier": "tier1_official_primary", "version_scope": "0.18.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wasmedge: versions.tracked_majors (source: https://github.com/WasmEdge/WasmEdge/releases).'
-    source_url: https://github.com/WasmEdge/WasmEdge/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official WasmEdge/WasmEdge releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/WasmEdge/WasmEdge/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Wasmer documentation describes Wasmer as an ecosystem based on WebAssembly for running applications in the browser, embedded in a programming language, or standalone on the server."
+    source_url: "https://docs.wasmer.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable WasmEdge minor release was not recorded; check wasmedge.org/docs or GitHub releases before pinning."
 spec:

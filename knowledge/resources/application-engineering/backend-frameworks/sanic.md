@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sanic"
-record_revision: 1
+record_revision: 3
 kind: "framework"
 name: "Sanic"
 aliases: ["Sanic Python", "Sanic Framework"]
@@ -29,7 +29,7 @@ software_status:
   note: "Repository was not archived and showed recent pushes at observation, but release cadence/numbering looked irregular; verify current release health before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -43,27 +43,27 @@ versions:
       status: eol
       released_at: '2018-12-27'
       snapshot_path: "knowledge/versions/tech-sanic/18.md"
-      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
+      migration_url: "https://github.com/sanic-org/sanic/releases"
     - major: '19'
       status: eol
       released_at: '2019-03-17'
       snapshot_path: "knowledge/versions/tech-sanic/19.md"
-      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
+      migration_url: "https://github.com/sanic-org/sanic/releases"
     - major: '20'
       status: eol
       released_at: '2020-05-14'
       snapshot_path: "knowledge/versions/tech-sanic/20.md"
-      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
+      migration_url: "https://github.com/sanic-org/sanic/releases"
     - major: '21'
       status: eol
       released_at: '2021-03-21'
       snapshot_path: "knowledge/versions/tech-sanic/21.md"
-      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
+      migration_url: "https://github.com/sanic-org/sanic/releases"
     - major: '22'
       status: eol
       released_at: '2022-03-31'
       snapshot_path: "knowledge/versions/tech-sanic/22.md"
-      migration_url: "https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1"
+      migration_url: "https://github.com/sanic-org/sanic/releases"
     - major: '23'
       status: unknown
       released_at: '2023-03-26'
@@ -95,19 +95,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sanic is distributed under the MIT License in the sanic-org/sanic repository LICENSE (Copyright Sanic Community).", source_url: "https://github.com/sanic-org/sanic/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sanic site/docs present Sanic for building fast Python web applications/APIs with async handlers, routing, and middleware on asyncio.", source_url: "https://sanic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sanic-org/sanic latest stable version 25.12.1 (accessed 2026-12-12).","source_url":"https://github.com/sanic-org/sanic/releases/tag/v25.12.1","source_tier":"tier2_registry_advisory","version_scope":"25.12.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sanic: versions.tracked_majors (source: https://github.com/sanic-org/sanic/releases).'
-    source_url: https://github.com/sanic-org/sanic/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official sanic-org/sanic release v25.12.1 confirms latest stable version 25.12.1.", source_url: "https://github.com/sanic-org/sanic/releases/tag/v25.12.1", source_tier: "tier1_official_primary", version_scope: "25.12.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sanic-org/sanic releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/sanic-org/sanic/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1). github releases sanic-org/sanic: major 0 last tag 0.8.0 published 2018-08-17; major 20 first tag…'
-    source_url: https://api.github.com/repos/sanic-org/sanic/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for sanic-org/sanic releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/sanic-org/sanic/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Sanic version and release cadence were not pinned in this revision; GitHub releases showed irregular numbering/dates, so verify the current release and maintenance health before adopting."
   - "Exact Python/asyncio runtime pairing for the adopted Sanic release was not pinned in this revision."

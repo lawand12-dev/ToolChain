@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:monogame"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "MonoGame"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is an editor-driven multi-platform engine; MonoGame is a code-first C# framework without a bundled editor.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot bundles an editor and GDScript/C# support; MonoGame is a lower-level C# framework you build tooling around.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:dotnet-runtime"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MonoGame games target .NET and are written in C#."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,13 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "MonoGame is distributed under the MIT License in the MonoGame/MonoGame repository on GitHub.", source_url: "https://github.com/MonoGame/MonoGame/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MonoGame documentation describes templates, the game loop, content pipeline, graphics, input, and platform targets.", source_url: "https://docs.monogame.net", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms MonoGame/MonoGame latest stable version 3.8.6.1 (accessed 2026-12-12).","source_url":"https://github.com/MonoGame/MonoGame/releases/tag/v3.8.6.1","source_tier":"tier2_registry_advisory","version_scope":"3.8.6.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:monogame: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/monogame.framework/index.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official MonoGame/MonoGame release v3.8.6.1 confirms latest stable version 3.8.6.1.", source_url: "https://github.com/MonoGame/MonoGame/releases/tag/v3.8.6.1", source_tier: "tier1_official_primary", version_scope: "3.8.6.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official MonoGame/MonoGame releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/MonoGame/MonoGame/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MonoGame README describes MonoGame as a simple and powerful .NET framework for creating games using the C# programming language."
+    source_url: "https://raw.githubusercontent.com/MonoGame/MonoGame/develop/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official MonoGame releases."
   - "Current console platform support and SDK requirements were not pinned in this revision."

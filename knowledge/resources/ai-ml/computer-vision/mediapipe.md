@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mediapipe"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MediaPipe"
 aliases: ["media-pipe"]
@@ -42,7 +42,7 @@ software_status:
   note: "Graph-based on-device inference (Tasks API and legacy solutions) optimised for mobile/edge latency."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,26 +83,26 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The google-ai-edge/mediapipe repository is Apache-2.0 licensed and describes MediaPipe as a framework for on-device ML pipelines.", "source_url": "https://github.com/google-ai-edge/mediapipe", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MediaPipe vision documentation covers Tasks APIs for image and video understanding solutions.", "source_url": "https://developers.google.com/mediapipe/solutions/vision", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mediapipe latest stable version 1.4.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mediapipe/json","source_tier":"tier2_registry_advisory","version_scope":"1.4.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/mediapipe/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mediapipe: PyPI requires_dist of mediapipe@1.4.0: numpy (source: https://pypi.org/pypi/mediapipe/json).'
-    source_url: https://pypi.org/pypi/mediapipe/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official google-ai-edge/mediapipe release v1.4.0 publishes MediaPipe version 1.4.0.", source_url: "https://github.com/google-ai-edge/mediapipe/releases/tag/v1.4.0", source_tier: "tier1_official_primary", version_scope: "1.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official google-ai-edge/mediapipe releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/google-ai-edge/mediapipe/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official google-ai-edge/mediapipe requirements.txt at v1.4.0 lists numpy as a dependency of mediapipe."
+    source_url: "https://github.com/google-ai-edge/mediapipe/blob/v1.4.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:mediapipe: PyPI requires_dist of mediapipe@1.4.0: flatbuffers~=25.9 (source: https://pypi.org/pypi/mediapipe/json).'
-    source_url: https://pypi.org/pypi/mediapipe/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official google-ai-edge/mediapipe requirements.txt at v1.4.0 lists flatbuffers~=25.9 as a dependency of mediapipe."
+    source_url: "https://github.com/google-ai-edge/mediapipe/blob/v1.4.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:mediapipe: PyPI requires_dist of mediapipe@1.4.0: matplotlib (source: https://pypi.org/pypi/mediapipe/json).'
-    source_url: https://pypi.org/pypi/mediapipe/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official google-ai-edge/mediapipe requirements.txt at v1.4.0 lists matplotlib as a dependency of mediapipe."
+    source_url: "https://github.com/google-ai-edge/mediapipe/blob/v1.4.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Legacy solutions API vs Tasks API availability varies by platform and mediapipe release; pin the wheel per target platform."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

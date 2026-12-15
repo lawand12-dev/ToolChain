@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spacy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "spaCy"
 aliases: ["spaCy NLP"]
@@ -42,7 +42,7 @@ software_status:
   note: "Production NLP pipelines (tok2vec/textcat trainable components); language models are separate downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,62 +106,62 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The explosion/spaCy repository is MIT licensed and presents spaCy for industrial NLP pipelines.", "source_url": "https://github.com/explosion/spaCy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "spaCy usage documentation covers loading pipelines and running linguistic annotation.", "source_url": "https://spacy.io/usage", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms spacy latest stable version 3.8.21 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/spacy/json","source_tier":"tier2_registry_advisory","version_scope":"3.8.21","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/spacy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:spacy: PyPI requires_dist of spacy@3.8.21: typer<1.0.0,>=0.3.0 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:spacy: PyPI requires_dist of spacy@3.8.21: click<9.0.0,>=8.2.1 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:spacy: PyPI requires_dist of spacy@3.8.21: tqdm<5.0.0,>=4.38.0 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:spacy: PyPI requires_dist of spacy@3.8.21: numpy>=1.15.0; python_version < "3.9" (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:spacy: PyPI requires_dist of spacy@3.8.21: requests<3.0.0,>=2.13.0 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:spacy: PyPI requires_dist of spacy@3.8.21: pydantic<3.0.0,>=2.0.0 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:spacy: PyPI requires_dist of spacy@3.8.21: jinja2 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:spacy: PyPI requires_dist of spacy@3.8.21: setuptools (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:spacy: PyPI requires_dist of spacy@3.8.21: packaging>=20.0 (source: https://pypi.org/pypi/spacy/json).'
-    source_url: https://pypi.org/pypi/spacy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official explosion/spaCy release release-v3.8.21 confirms latest stable version 3.8.21.", source_url: "https://github.com/explosion/spaCy/releases/tag/release-v3.8.21", source_tier: "tier1_official_primary", version_scope: "3.8.21", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official explosion/spaCy releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/explosion/spaCy/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency typer."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency click."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency tqdm."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official explosion/spaCy pyproject.toml at tag release-v3.8.21 lists dependency numpy."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency requests."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency pydantic."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency jinja2."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official explosion/spaCy pyproject.toml at tag release-v3.8.21 lists dependency setuptools."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official explosion/spaCy setup.cfg at tag release-v3.8.21 lists dependency packaging."
+    source_url: "https://github.com/explosion/spaCy/blob/release-v3.8.21/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.21"
+    observed_at: "2026-12-15"
 unknowns:
   - "Pretrained language-model package names, sizes, and licences are separate from the MIT library; pin each model package."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hey-api-openapi-ts"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@hey-api/openapi-ts"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@hey-api/openapi-ts", github_repo: "hey-api/hey-api"}
 links:
   official_site: "https://heyapi.dev/docs/openapi/typescript/get-started"
-  documentation: null
+  documentation: "https://heyapi.dev/docs/openapi/typescript/get-started"
   repository: "https://github.com/hey-api/hey-api"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.99.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.99.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2024-03-22"}]}
 fit:
   use_when:
@@ -43,16 +43,16 @@ relationships:
   - {"target_id": "tech:openapi-typescript", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both generate TypeScript from OpenAPI schemas, with hey-api openapi-ts described as a TypeScript code generator per the evidence and the openapi-typescript catalog record describing conversion of OpenAPI 3.0 and 3.1 schemas to TypeScript.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @hey-api/openapi-ts version 0.99.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@hey-api%2fopenapi-ts", "source_tier": "tier2_registry_advisory", "version_scope": "0.99.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official hey-api/hey-api packages/openapi-ts/package.json lists @hey-api/openapi-ts version 0.99.0 under the MIT license.", source_url: "https://github.com/hey-api/hey-api/blob/HEAD/packages/openapi-ts/package.json", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,781,125 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@hey-api%2Fopenapi-ts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to resource:openapi-specification documented: The hey-api README states that openapi-ts accepts any OpenAPI specification and generates TypeScript clients from it.", "source_url": "https://github.com/hey-api/hey-api", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @hey-api/openapi-ts module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40hey-api%2Fopenapi-ts","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:hey-api-openapi-ts: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40hey-api%2Fopenapi-ts).'
-    source_url: https://registry.npmjs.org/%40hey-api%2Fopenapi-ts
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official hey-api/hey-api packages/openapi-ts/package.json defines an ESM entry point for @hey-api/openapi-ts through its type module setting and main ./dist/index.mjs field.", source_url: "https://github.com/hey-api/hey-api/blob/HEAD/packages/openapi-ts/package.json", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official hey-api/hey-api repository contains the @hey-api/openapi-ts source and documentation."
+    source_url: "https://github.com/hey-api/hey-api"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

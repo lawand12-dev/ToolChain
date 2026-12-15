@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiohttp"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "aiohttp"
 aliases: ["aiohttp Python", "aio-libs aiohttp"]
@@ -29,7 +29,7 @@ software_status:
   note: "aiohttp is a library used both as an async HTTP client and as a server framework; applications run it on asyncio."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,37 +83,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "aiohttp is distributed under the Apache License 2.0 in the aio-libs/aiohttp repository LICENSE.txt.", source_url: "https://github.com/aio-libs/aiohttp/blob/master/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official aiohttp README/docs present aiohttp as an async HTTP client/server framework supporting both client and server use on asyncio.", source_url: "https://docs.aiohttp.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms aio-libs/aiohttp latest stable version 3.14.5 (accessed 2026-12-12).","source_url":"https://github.com/aio-libs/aiohttp/releases/tag/v3.14.5","source_tier":"tier2_registry_advisory","version_scope":"3.14.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:aiohttp: versions.tracked_majors (source: https://pypi.org/pypi/aiohttp/json).'
-    source_url: https://pypi.org/pypi/aiohttp/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official aio-libs/aiohttp release v3.14.5 confirms latest stable version 3.14.5.", source_url: "https://github.com/aio-libs/aiohttp/releases/tag/v3.14.5", source_tier: "tier1_official_primary", version_scope: "3.14.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official aio-libs/aiohttp releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/aio-libs/aiohttp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official aiohttp pyproject.toml at v3.14.5 declares dependency async-timeout >=4.0, <6.0 for python_version < 3.11."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiohttp/v3.14.5/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:aiohttp: PyPI requires_dist of aiohttp@3.14.5: async-timeout<6.0,>=4.0; python_version < "3.11" (source: https://pypi.org/pypi/aiohttp/json).'
-    source_url: https://pypi.org/pypi/aiohttp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aiohttp pyproject.toml at v3.14.5 declares dependency attrs >=17.3.0."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiohttp/v3.14.5/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:aiohttp: PyPI requires_dist of aiohttp@3.14.5: attrs>=17.3.0 (source: https://pypi.org/pypi/aiohttp/json).'
-    source_url: https://pypi.org/pypi/aiohttp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aiohttp pyproject.toml at v3.14.5 declares dependency Brotli >=1.2 on CPython."
+    source_url: "https://raw.githubusercontent.com/aio-libs/aiohttp/v3.14.5/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:aiohttp: PyPI requires_dist of aiohttp: Brotli>=1.2 (source: https://pypi.org/pypi/aiohttp/json).'
-    source_url: https://pypi.org/pypi/aiohttp/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official aio-libs/aiohttp releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/aio-libs/aiohttp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/aiohttp/json). pypi releases: major 0 last published 2016-08-02; major 3 first published 2018-02-08; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/aiohttp/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable aiohttp version was not verified in this revision; check the official aiohttp releases/changelog."
   - "Exact Python version floor for the adopted aiohttp release was not pinned in this revision."

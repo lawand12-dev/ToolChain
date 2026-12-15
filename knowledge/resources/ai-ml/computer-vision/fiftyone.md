@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fiftyone"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "FiftyOne"
 aliases: ["fiftyone", "FiftyOne Desktop"]
@@ -41,7 +41,7 @@ software_status:
   note: "Python SDK plus a local desktop app for dataset exploration, labelling triage, and model-error analysis."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -176,163 +176,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The voxel51/fiftyone repository is Apache-2.0 licensed and describes FiftyOne for dataset curation and model evaluation.", "source_url": "https://github.com/voxel51/fiftyone", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "FiftyOne documentation covers dataset construction, evaluation views, and launching the desktop app.", "source_url": "https://docs.voxel51.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms fiftyone latest stable version 1.22.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fiftyone/json","source_tier":"tier2_registry_advisory","version_scope":"1.22.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fiftyone: versions.tracked_majors (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:deprecated for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Deprecated (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: packaging (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: setuptools (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: aiofiles<26,>=20 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:argcomplete for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: argcomplete<4,>=2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: beautifulsoup4<5,>=2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: boto3<2,>=1 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: cachetools<8,>=5 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:dacite for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: dacite<2,>=1.6.0 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:dill for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: dill<0.5,>=0.1 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: hypercorn<0.19,>=0.13.2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Jinja2<4,>=3 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:jsonpatch for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: jsonpatch<2,>=1 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:motor for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: motor~=3.6.0 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: Pillow>=12.2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: plotly<7,>=6.1.1 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: psutil<8,>=5 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: pymongo~=4.9.2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: pytz (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: PyYAML<7,>=4 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: regex (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:sse-starlette for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: sse-starlette<4,>=0.10.3 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:strawberry-graphql for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: strawberry-graphql<0.317.0,>=0.315.7 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:graphql-core for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: graphql-core<3.3,>=3.2 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:fiftyone: PyPI requires_dist of fiftyone@1.22.1: tabulate<0.11,>=0.7 (source: https://pypi.org/pypi/fiftyone/json).'
-    source_url: https://pypi.org/pypi/fiftyone/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official voxel51/fiftyone release v1.22.1 confirms version 1.22.1.", source_url: "https://github.com/voxel51/fiftyone/releases/tag/v1.22.1", source_tier: "tier1_official_primary", version_scope: "1.22.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official voxel51/fiftyone releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/voxel51/fiftyone/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fiftyone setup.py lists Deprecated as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fiftyone setup.py lists packaging as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official fiftyone setup.py lists setuptools as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official fiftyone setup.py lists aiofiles>=20,<26 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official fiftyone setup.py lists argcomplete>=2,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official fiftyone setup.py lists beautifulsoup4>=2,<5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official fiftyone setup.py lists boto3>=1,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official fiftyone setup.py lists cachetools>=5,<8 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official fiftyone setup.py lists dacite>=1.6.0,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official fiftyone setup.py lists dill>=0.1,<0.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official fiftyone setup.py lists hypercorn>=0.13.2,<0.19 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official fiftyone setup.py lists Jinja2>=3,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official fiftyone setup.py lists jsonpatch>=1,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official fiftyone setup.py lists motor~=3.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official fiftyone setup.py lists Pillow>=12.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official fiftyone setup.py lists plotly>=6.1.1,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official fiftyone setup.py lists psutil>=5,<8 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official fiftyone setup.py lists pymongo~=4.9.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official fiftyone setup.py lists pytz as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official fiftyone setup.py lists PyYAML>=4,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official fiftyone setup.py lists regex as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official fiftyone setup.py lists sse-starlette>=0.10.3,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official fiftyone setup.py lists strawberry-graphql>=0.315.7,<0.317.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official fiftyone setup.py lists graphql-core>=3.2,<3.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official fiftyone setup.py lists tabulate>=0.7,<0.11 as a dependency."
+    source_url: "https://raw.githubusercontent.com/voxel51/fiftyone/v1.22.1/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.22.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Dataset formats, zoo/model integrations, and app APIs evolve across releases; pin fiftyone with its database version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

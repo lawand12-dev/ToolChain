@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hasura"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hasura GraphQL Engine"
 aliases: ["Hasura", "Hasura DDN"]
@@ -32,7 +32,7 @@ software_status:
   note: "Hasura V2 engine is the open-source line; V3/DDN is the successor data-delivery stack in the same repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:postgresql", relation: "works_with", status: "verified", conditions: "Hasura connects to PostgreSQL data sources and generates GraphQL over tracked tables.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:graphql", relation: "works_with", status: "verified", conditions: "Hasura serves a GraphQL API generated from connected data sources.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mongodb"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hasura V3/DDN connects MongoDB data sources via data connectors; the tracked record line is V2, so MongoDB support applies to V3."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -66,19 +73,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hasura GraphQL Engine repository (hasura/graphql-engine) contains the open-source engine, with V2 as the stable line and V3/DDN in the v3 folder.", source_url: "https://github.com/hasura/graphql-engine", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hasura documentation covers connecting data sources, tracked tables, permissions, actions, remote schemas, and deployment.", source_url: "https://hasura.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hasura/graphql-engine latest stable version 2.51.9 (accessed 2026-12-12).","source_url":"https://github.com/hasura/graphql-engine/releases/tag/v2.51.9","source_tier":"tier2_registry_advisory","version_scope":"2.51.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hasura: versions.tracked_majors (source: https://github.com/hasura/graphql-engine/releases).'
-    source_url: https://github.com/hasura/graphql-engine/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official hasura/graphql-engine release v2.51.9 publishes version 2.51.9.", source_url: "https://github.com/hasura/graphql-engine/releases/tag/v2.51.9", source_tier: "tier1_official_primary", version_scope: "2.51.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hasura/graphql-engine releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/hasura/graphql-engine/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:hasura: pricing.tiers (source: https://hasura.io/docs/3.0/reference/pricing/).'
     source_url: https://hasura.io/docs/3.0/reference/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Hasura repository README states Hasura V3 supports PostgreSQL, MongoDB, ClickHouse, and MS SQL Server data sources."
+    source_url: "https://github.com/hasura/graphql-engine/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable V2 patch was not verified in this revision; check official Hasura releases."
   - "Current Hasura Cloud/DDN pricing, limits, and V2-versus-DDN licensing for new deployments were not verified here."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hugo"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Hugo"
 aliases: ["hugo site generator"]
@@ -35,7 +35,7 @@ software_status:
   note: "Single-binary Go generator known for very fast builds of large content trees with Go templates and shortcodes."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both generate documentation sites; Hugo is a Go-template static generator, Docusaurus is a React/MDX framework.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mkdocs-material", relation: "alternative_to", conditions: "Both render Markdown docs statically; Hugo uses Go templates and shortcodes, MkDocs Material uses Python and Jinja themes.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Building Hugo from source requires Go 1.27.0 or later; released binaries do not need a Go toolchain."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "static_build_pipeline"]
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gohugoio/hugo repository publishes Hugo under the Apache-2.0 licence.", source_url: "https://github.com/gohugoio/hugo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hugo documentation covers content organisation, templates, shortcodes, and building and serving sites.", source_url: "https://gohugo.io/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms gohugoio/hugo latest stable version 0.172.1 (accessed 2026-12-12).","source_url":"https://github.com/gohugoio/hugo/releases/tag/v0.172.1","source_tier":"tier2_registry_advisory","version_scope":"0.172.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hugo: versions.tracked_majors (source: https://github.com/gohugoio/hugo/releases).'
-    source_url: https://github.com/gohugoio/hugo/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official gohugoio/hugo release v0.172.1 confirms latest stable version 0.172.1.", source_url: "https://github.com/gohugoio/hugo/releases/tag/v0.172.1", source_tier: "tier1_official_primary", version_scope: "0.172.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official gohugoio/hugo releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/gohugoio/hugo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Hugo README states building Hugo from source requires Go version 1.27.0 or later."
+    source_url: "https://github.com/gohugoio/hugo/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

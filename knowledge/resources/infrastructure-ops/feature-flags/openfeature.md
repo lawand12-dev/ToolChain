@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openfeature"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "OpenFeature"
 aliases: ["OpenFeature SDKs"]
@@ -39,7 +39,7 @@ software_status:
   note: "OpenFeature is multi-language; this entry pins the JavaScript/TypeScript SDK as the representative package. Provider implementations are separate repositories."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,13 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The OpenFeature JS SDK repository describes its server SDK for use in Node.js and similar runtimes.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:launchdarkly", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenFeature provides a vendor-agnostic feature-flag evaluation API so application code can swap providers by configuration, while LaunchDarkly is a hosted feature-management platform with its own SDKs.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The OpenFeature ecosystem lists a Python server SDK implementing the OpenFeature standard."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -90,12 +97,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openfeature: versions.latest_stable (source: https://registry.npmjs.org/%40openfeature%2Fjs-sdk).'
-    source_url: https://registry.npmjs.org/%40openfeature%2Fjs-sdk
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official open-feature/js-sdk releases page publishes the JavaScript SDK releases."
+    source_url: "https://github.com/open-feature/js-sdk/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official OpenFeature ecosystem page lists a Python SDK (server) among the SDKs that work with OpenFeature."
+    source_url: "https://openfeature.dev/ecosystem"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable @openfeature/js-sdk release number is not pinned in this entry; check open-feature/js-sdk releases before pinning."
 spec:

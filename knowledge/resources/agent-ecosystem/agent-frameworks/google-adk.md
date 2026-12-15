@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:google-adk
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Google ADK
 aliases:
@@ -27,7 +27,7 @@ external_ids:
   pypi_package: google-adk
 links:
   official_site: https://google.github.io/adk-docs/
-  documentation: null
+  documentation: https://adk.dev/
   repository: https://github.com/google/adk-python
   changelog: https://github.com/google/adk-python/releases
   pricing: null
@@ -54,7 +54,7 @@ software_status:
   note: Open-source code-first toolkit for building, evaluating, and deploying sophisticated AI agents.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -116,18 +116,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms google-adk latest stable version 2.16.1 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/google-adk/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official google/adk-python release v2.16.1 publishes Google ADK for Python version 2.16.1."
+  source_url: "https://github.com/google/adk-python/releases/tag/v2.16.1"
+  source_tier: "tier1_official_primary"
   version_scope: "2.16.1"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/google-adk/json
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official google/adk-python releases page publishes the Google ADK release history used for tracked majors."
+  source_url: "https://github.com/google/adk-python/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.x"
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable google-adk version was not pinned during this verification; check PyPI or GitHub releases before pinning.
 - Google Cloud deployment costs and model pricing depend on chosen services and were not verified here.

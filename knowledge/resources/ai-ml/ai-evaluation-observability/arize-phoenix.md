@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:arize-phoenix"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Arize Phoenix"
 aliases: ["Phoenix", "arize-phoenix"]
@@ -53,7 +53,7 @@ software_status:
   note: "Actively maintained; arize-phoenix server v22.3.0 verified on 2026-12-11 (client/evals packages version separately in the same monorepo)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -247,168 +247,168 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: aiosqlite>=0.22.1 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: alembic<2,>=1.3.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: anthropic<2,>=1 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: authlib>=1.8.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: cachetools (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:email-validator for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: email-validator (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: fastapi>=0.142.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:gemini-api for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: google-genai<4,>=3.2.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:graphql-core for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: graphql-core<3.4,>=3.3.1 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: grpcio (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: jinja2 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: jmespath (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:joserfc for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: joserfc (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: jsonpath-ng>=1.16.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: jsonschema (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: numpy (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: orjson (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: pandas>=1.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: prometheus-client (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: psutil (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: pyarrow (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: pydantic>=2.12.0 (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: python-dateutil (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: python-multipart (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:arize-phoenix: PyPI requires_dist of arize-phoenix@23.0.0: pyyaml (source: https://pypi.org/pypi/arize-phoenix/json).'
-    source_url: https://pypi.org/pypi/arize-phoenix/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:openapi-fetch for tech:arize-phoenix: npm registry dependencies of @arizeai/phoenix-client@8.1.0: openapi-fetch ^0.17.0 (source: https://registry.npmjs.org/%40arizeai%2Fphoenix-client).'
-    source_url: https://registry.npmjs.org/%40arizeai%2Fphoenix-client
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-032
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:arize-phoenix: npm registry dependencies of @arizeai/phoenix-client@8.1.0: zod ^4.6.7 (source: https://registry.npmjs.org/%40arizeai%2Fphoenix-client).'
-    source_url: https://registry.npmjs.org/%40arizeai%2Fphoenix-client
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official arize-phoenix package manifest lists aiosqlite>=0.22.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official arize-phoenix package manifest lists alembic>=1.3.0, <2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official arize-phoenix package manifest lists anthropic>=1,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official arize-phoenix package manifest lists authlib>=1.8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official arize-phoenix package manifest lists cachetools as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official arize-phoenix package manifest lists email-validator as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official arize-phoenix package manifest lists fastapi>=0.142.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official arize-phoenix package manifest lists google-genai>=3.2.0,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official arize-phoenix package manifest lists graphql-core>=3.3.1,<3.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official arize-phoenix package manifest lists grpcio as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official arize-phoenix package manifest lists jinja2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official arize-phoenix package manifest lists jmespath as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official arize-phoenix package manifest lists joserfc as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official arize-phoenix package manifest lists jsonpath-ng>=1.16.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official arize-phoenix package manifest lists jsonschema as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official arize-phoenix package manifest lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official arize-phoenix package manifest lists orjson as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official arize-phoenix package manifest lists pandas>=1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official arize-phoenix package manifest lists prometheus_client as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official arize-phoenix package manifest lists psutil as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official arize-phoenix package manifest lists pyarrow as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official arize-phoenix package manifest lists pydantic>=2.12.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official arize-phoenix package manifest lists python-dateutil as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official arize-phoenix package manifest lists python-multipart as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official arize-phoenix package manifest lists PyYAML as a dependency."
+    source_url: "https://raw.githubusercontent.com/Arize-ai/phoenix/arize-phoenix-v23.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "23.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official @arizeai/phoenix-client package manifest lists openapi-fetch ^0.17.0 as a dependency."
+    source_url: "https://github.com/Arize-ai/phoenix/blob/%40arizeai%2Fphoenix-client%408.1.0/js/packages/phoenix-client/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-032"
+    claim: "Official @arizeai/phoenix-client package manifest lists zod ^4.6.7 as a dependency."
+    source_url: "https://github.com/Arize-ai/phoenix/blob/%40arizeai%2Fphoenix-client%408.1.0/js/packages/phoenix-client/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.1.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "The monorepo versions server, client, and evals packages separately (e.g. arize-phoenix-client v4.0.0); pin the arize-phoenix server package version independently of client SDKs."
 spec:

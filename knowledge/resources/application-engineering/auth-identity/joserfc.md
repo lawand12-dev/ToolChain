@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:joserfc"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "joserfc"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "joserfc", github_repo: "sponsors/authlib"}
 links:
   official_site: "https://jose.authlib.org/"
-  documentation: null
+  documentation: "https://jose.authlib.org/"
   repository: "https://github.com/sponsors/authlib"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.8.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-03-05"}, {major: "1", status: "current", released_at: "2024-07-14"}]}
 fit:
   use_when:
@@ -49,33 +49,33 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists joserfc version 1.8.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/joserfc/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 173,709,657 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/joserfc", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms joserfc module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/joserfc/json","source_tier":"tier2_registry_advisory","version_scope":"1.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:joserfc: versions.tracked_majors (source: https://pypi.org/pypi/joserfc/json).'
-    source_url: https://pypi.org/pypi/joserfc/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official joserfc LICENSE file states BSD 3-Clause terms.", source_url: "https://raw.githubusercontent.com/authlib/joserfc/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official authlib/joserfc repository presents joserfc as a Python library implementing JOSE standards including JWS, JWE, JWK, JWA and JWT.", source_url: "https://github.com/authlib/joserfc", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official authlib/joserfc release 1.8.0 confirms joserfc version 1.8.0.", source_url: "https://github.com/authlib/joserfc/releases/tag/1.8.0", source_tier: "tier1_official_primary", version_scope: "1.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official authlib/joserfc releases page publishes the joserfc release history used for tracked majors."
+    source_url: "https://github.com/authlib/joserfc/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official joserfc pyproject.toml lists cryptography>=45.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/authlib/joserfc/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:joserfc: PyPI requires_dist of joserfc@1.8.0: cryptography>=45.0.1 (source: https://pypi.org/pypi/joserfc/json).'
-    source_url: https://pypi.org/pypi/joserfc/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official joserfc pyproject.toml lists pycryptodome in the drafts optional-dependencies."
+    source_url: "https://raw.githubusercontent.com/authlib/joserfc/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pycryptodome for tech:joserfc: PyPI requires_dist of joserfc@1.8.0: pycryptodome; extra == "drafts" (source: https://pypi.org/pypi/joserfc/json).'
-    source_url: https://pypi.org/pypi/joserfc/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official authlib/joserfc repository is the project repository for joserfc."
+    source_url: "https://github.com/authlib/joserfc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:joserfc: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/authlib).'
-    source_url: https://github.com/authlib
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -122,7 +122,7 @@ See the upstream documentation at https://jose.authlib.org/; this record intenti
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | PyPI registry lists joserfc version 1.8.0 under license BSD License (accessed 2026-12-12). | pypi.org/pypi/joserfc/json | 2026-12-12 |
-| `ev-002` | Demand evidence: 173,709,657 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/joserfc | 2026-12-12 |
+| `ev-001` | Official joserfc LICENSE file states BSD 3-Clause terms. | https://raw.githubusercontent.com/authlib/joserfc/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official authlib/joserfc repository presents joserfc as a Python library implementing JOSE standards including JWS, JWE, JWK, JWA and JWT. | https://github.com/authlib/joserfc | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

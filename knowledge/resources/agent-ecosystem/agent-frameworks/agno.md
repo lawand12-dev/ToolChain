@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:agno
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Agno
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: Actively developed agent framework; managed agent-platform services are separate from the open-source SDK.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -116,18 +116,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms agno latest stable version 3.3.3 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/agno/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official agno-agi/agno release v3.3.3 confirms Agno version 3.3.3."
+  source_url: "https://github.com/agno-agi/agno/releases/tag/v3.3.3"
+  source_tier: "tier1_official_primary"
   version_scope: "3.3.3"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/agno/json
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official agno-agi/agno releases page lists versioned releases with publication dates, supporting the tracked-major release dates (3.x)."
+  source_url: "https://github.com/agno-agi/agno/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable Agno version was not pinned during this verification; check PyPI or GitHub releases before pinning a deployment.
 - Managed Agno platform pricing and limits are separate from the Apache-2.0 SDK and were not verified here.

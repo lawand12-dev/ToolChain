@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:k3d"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "k3d"
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "MIT-licensed upstream; k3d versions independently of the K3s and Kubernetes versions it installs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -113,24 +113,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms k3d-io/k3d latest stable version 5.9.0 (accessed 2026-12-12)."
-    source_url: https://github.com/k3d-io/k3d/releases/tag/v5.9.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official k3d-io/k3d release v5.9.0 confirms latest stable version 5.9.0."
+    source_url: "https://github.com/k3d-io/k3d/releases/tag/v5.9.0"
+    source_tier: "tier1_official_primary"
     version_scope: "5.9.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:k3d: versions.tracked_majors (source: https://github.com/k3d-io/k3d/releases).'
-    source_url: https://github.com/k3d-io/k3d/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official k3d-io/k3d releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/k3d-io/k3d/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official k3d-io/k3d releases page lists k3d releases with their publication dates."
+    source_url: "https://github.com/k3d-io/k3d/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/k3d-io/k3d/releases?per_page=100&page=1). github releases k3d-io/k3d: major 0 last tag v0.3.0 published 2019-04-12; major 3 first tag v3.0.0 pu…'
-    source_url: https://api.github.com/repos/k3d-io/k3d/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable k3d release number is not pinned here; check k3d-io/k3d releases before pinning in dev/CI images."
 spec:

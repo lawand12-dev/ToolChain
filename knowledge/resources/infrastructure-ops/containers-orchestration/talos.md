@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:talos"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Talos Linux"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "MPL-2.0 upstream from Sidero Labs; Talos versions track Kubernetes/Linux releases and the optional enterprise tier adds assurance/support on the same OS."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Talos documentation covers running on existing hypervisors, so Talos nodes commonly run as VMs on platforms such as Proxmox VE as well as on bare metal."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:k3s"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Talos Linux is an immutable API-driven OS for Kubernetes while K3s is a lightweight Kubernetes distribution; both deploy Kubernetes clusters with different OS and control-plane models."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms siderolabs/talos latest stable version 1.14.8 (accessed 2026-12-12)."
-    source_url: https://github.com/siderolabs/talos/releases/tag/v1.14.8
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official siderolabs/talos GitHub release v1.14.8 confirms latest stable version 1.14.8."
+    source_url: "https://github.com/siderolabs/talos/releases/tag/v1.14.8"
+    source_tier: "tier1_official_primary"
     version_scope: "1.14.8"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:talos: versions.tracked_majors (source: https://github.com/siderolabs/talos/releases).'
-    source_url: https://github.com/siderolabs/talos/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official siderolabs/talos GitHub releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/siderolabs/talos/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official K3s site describes K3s as a lightweight, certified Kubernetes distribution designed for production workloads."
+    source_url: "https://k3s.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Talos Linux release is not pinned here; check siderolabs/talos releases and pin Talos, Kubernetes, and image-factory extension versions per cluster."
 spec:

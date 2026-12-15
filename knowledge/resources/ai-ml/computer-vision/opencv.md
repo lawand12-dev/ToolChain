@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opencv"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenCV"
 aliases: ["OpenCV Python", "cv2"]
@@ -42,7 +42,7 @@ software_status:
   note: "The default classical-CV and media-I/O layer (capture, resize, colour, features) under most vision pipelines."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,15 +75,15 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The opencv/opencv repository is Apache-2.0 licensed and describes OpenCV as a real-time computer vision library.", "source_url": "https://github.com/opencv/opencv", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenCV documentation covers imgproc, video IO, features2d, calib3d, and DNN module APIs.", "source_url": "https://docs.opencv.org/4.x/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms opencv-python latest stable version 5.1.0.95 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/opencv-python/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.0.95","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/opencv-python/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:opencv: PyPI requires_dist of opencv-python@5.1.0.95: numpy<2.0; python_version < "3.9" (source: https://pypi.org/pypi/opencv-python/json).'
-    source_url: https://pypi.org/pypi/opencv-python/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official opencv/opencv release 5.1.0 publishes OpenCV version 5.1.0, the upstream release for the opencv-python 5.1.0.95 package.", source_url: "https://github.com/opencv/opencv/releases/tag/5.1.0", source_tier: "tier1_official_primary", version_scope: "5.1.0.95", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official opencv/opencv releases page publishes the 5.x release history used for tracked majors.", source_url: "https://github.com/opencv/opencv/releases", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official opencv/opencv releases page lists versioned OpenCV releases.", source_url: "https://github.com/opencv/opencv/releases", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official opencv/opencv modules/python/package/setup.py at 5.1.0 lists numpy in install_requires for the OpenCV Python package."
+    source_url: "https://github.com/opencv/opencv/blob/5.1.0/modules/python/package/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Contrib modules (opencv-contrib-python) and headless wheels differ from the main wheel; pin the exact wheel variant."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

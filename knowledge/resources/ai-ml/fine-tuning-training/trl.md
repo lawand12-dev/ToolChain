@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trl"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TRL"
 aliases: ["trl", "Transformer Reinforcement Learning"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained by Hugging Face with frequent releases; v1.20.0 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -190,138 +190,138 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:trl: PyPI requires_dist of trl@1.20.0: accelerate>=1.12.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:trl: PyPI requires_dist of trl@1.20.0: datasets>=4.7.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:trl: PyPI requires_dist of trl@1.20.0: huggingface_hub>=0.34.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:trl: PyPI requires_dist of trl@1.20.0: jinja2 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:trl: PyPI requires_dist of trl@1.20.0: numpy>=1.26.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:trl: PyPI requires_dist of trl@1.20.0: packaging>20.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:trl: PyPI requires_dist of trl@1.20.0: pandas>=2.1.1 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:trl: PyPI requires_dist of trl@1.20.0: psutil>=5.9.4 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:trl: PyPI requires_dist of trl@1.20.0: pyarrow>=21.0.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:trl: PyPI requires_dist of trl@1.20.0: pyyaml>=6.0.1 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:trl: PyPI requires_dist of trl@1.20.0: torch>=2.6.0 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:trl: PyPI requires_dist of trl@1.20.0: transformers!=5.25.0,>=4.56.2 (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:deepspeed for tech:trl: PyPI requires_dist of trl@1.20.0: deepspeed>=0.18.6; extra == "deepspeed" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:trl: PyPI requires_dist of trl@1.20.0: peft>=0.18.0; extra == "peft" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:trl: PyPI requires_dist of trl@1.20.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:trl: PyPI requires_dist of trl@1.20.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:trl: PyPI requires_dist of trl@1.20.0: pytest<9.2; extra == "test" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:vllm for tech:trl: PyPI requires_dist of trl@1.20.0: vllm<0.36.0,>=0.23.0; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:trl: PyPI requires_dist of trl@1.20.0: aiohttp>=3.13.3; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:trl: PyPI requires_dist of trl@1.20.0: requests; extra == "vllm" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:trl: PyPI requires_dist of trl@1.20.0: Pillow; extra == "vlm" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:trl: PyPI requires_dist of trl@1.20.0: jmespath; extra == "dev" (source: https://pypi.org/pypi/trl/json).'
-    source_url: https://pypi.org/pypi/trl/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official trl package manifest lists accelerate>=1.12.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official trl package manifest lists datasets>=4.7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official trl package manifest lists huggingface_hub>=0.34.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official trl package manifest lists jinja2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official trl package manifest lists numpy>=1.26.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official trl package manifest lists packaging>20.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official trl package manifest lists pandas>=2.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official trl package manifest lists psutil>=5.9.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official trl package manifest lists pyarrow>=21.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official trl package manifest lists pyyaml>=6.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official trl package manifest lists torch>=2.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official trl package manifest lists transformers>=4.56.2,!=5.25.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official trl package manifest lists deepspeed>=0.18.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official trl package manifest lists peft>=0.18.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official trl package manifest lists pytest-cov as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official trl package manifest lists pytest-xdist as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official trl package manifest lists pytest<9.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official trl package manifest lists vllm>=0.23.0,<0.36.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official trl package manifest lists aiohttp>=3.13.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official trl package manifest lists requests as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official trl package manifest lists Pillow as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official trl package manifest lists jmespath as a dependency."
+    source_url: "https://raw.githubusercontent.com/huggingface/trl/v1.20.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact supported Transformers/PEFT version matrix per TRL minor release changes frequently; pin the compatible stack from the release notes when upgrading."
 spec:

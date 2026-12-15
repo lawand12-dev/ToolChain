@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:gitleaks
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Gitleaks
 aliases:
@@ -26,7 +26,7 @@ external_ids:
   github_repo: gitleaks/gitleaks
 links:
   official_site: https://gitleaks.io
-  documentation: null
+  documentation: https://github.com/gitleaks/gitleaks#readme
   repository: https://github.com/gitleaks/gitleaks
   changelog: https://github.com/gitleaks/gitleaks/releases
   pricing: null
@@ -54,7 +54,7 @@ software_status:
   note: Standard pre-commit and CI secret-detection scanner across open-source and enterprise engineering teams.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -173,18 +173,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 8.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:gitleaks: versions.tracked_majors (source: https://github.com/gitleaks/gitleaks/releases).'
-    source_url: https://github.com/gitleaks/gitleaks/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1). github releases gitleaks/gitleaks: major 0 last tag v0.4.0 published 2018-03-10; major 2 first…'
-    source_url: https://api.github.com/repos/gitleaks/gitleaks/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-005"
+    claim: "Official gitleaks/gitleaks releases page publishes the Gitleaks release history used for tracked majors."
+    source_url: "https://github.com/gitleaks/gitleaks/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official gitleaks/gitleaks tags page lists version tags for Gitleaks releases."
+    source_url: "https://github.com/gitleaks/gitleaks/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Enterprise GitHub Action licensing applies specifically to gitleaks/gitleaks-action on private organization repos; running the MIT CLI binary directly in CI remains free.
 spec:

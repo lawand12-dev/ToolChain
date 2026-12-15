@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:rq
-record_revision: 1
+record_revision: 2
 kind: library
 name: "RQ"
 aliases: ["Redis Queue"]
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -87,31 +87,31 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RQ GitHub repository publishes RQ under the BSD 3-Clause license.", source_url: "https://github.com/rq/rq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RQ documentation covers queues, workers, job timeouts, retries, and scheduling on Redis.", source_url: "https://python-rq.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms rq/rq latest stable version 3.1 (accessed 2026-12-12).","source_url":"https://github.com/rq/rq/releases/tag/v3.1","source_tier":"tier2_registry_advisory","version_scope":"3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rq: versions.tracked_majors (source: https://pypi.org/pypi/rq/json).'
-    source_url: https://pypi.org/pypi/rq/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official rq/rq release v3.1 publishes RQ version 3.1.", source_url: "https://github.com/rq/rq/releases/tag/v3.1", source_tier: "tier1_official_primary", version_scope: "3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rq/rq releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/rq/rq/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rq/rq pyproject.toml at v3.1 lists click>=5 as a dependency of rq."
+    source_url: "https://github.com/rq/rq/blob/v3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:rq: PyPI requires_dist of rq@3.1.0: click>=5 (source: https://pypi.org/pypi/rq/json).'
-    source_url: https://pypi.org/pypi/rq/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official rq/rq pyproject.toml at v3.1 lists croniter as a dependency of rq."
+    source_url: "https://github.com/rq/rq/blob/v3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:rq: PyPI requires_dist of rq@3.1.0: croniter (source: https://pypi.org/pypi/rq/json).'
-    source_url: https://pypi.org/pypi/rq/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official rq/rq releases page publishes the 3.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/rq/rq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/rq/json). pypi releases: major 0 last published 2018-12-11; major 2 first published 2024-10-28; zero publishes since'
-    source_url: https://pypi.org/pypi/rq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RQ Redis compatibility and high-availability deployment guidance were not verified in this record."

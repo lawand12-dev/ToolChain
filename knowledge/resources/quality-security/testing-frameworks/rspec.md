@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rspec"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "RSpec"
 aliases: ["rspec-core"]
@@ -39,7 +39,7 @@ software_status:
   note: "Long-lived Ruby spec framework; rspec-core, rspec-expectations, rspec-mocks ship as coordinated gems."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,6 +76,20 @@ relationships:
     conditions: "RSpec specs run on Ruby and integrate with Rails test suites."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:minitest"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RSpec and Minitest both test Ruby code; RSpec uses BDD expectations and example groups while Minitest uses assertions in test cases."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:capybara"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Capybara acceptance tests are commonly run from RSpec feature specs in Rails applications."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "RubyGems"
@@ -95,24 +109,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rspec/rspec-core latest stable version 2.14.8 (accessed 2026-12-12)."
-    source_url: https://github.com/rspec/rspec-core/releases/tag/v2.14.8
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rspec/rspec-core release v2.14.8 is a published historical release recorded in this record."
+    source_url: "https://github.com/rspec/rspec-core/releases/tag/v2.14.8"
+    source_tier: "tier1_official_primary"
     version_scope: "2.14.8"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rspec: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/rspec.json).'
-    source_url: https://rubygems.org/api/v1/versions/rspec.json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rspec/rspec-core releases page publishes the RSpec release history used for tracked majors."
+    source_url: "https://github.com/rspec/rspec-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/rspec/rspec-core). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/rspec/rspec-core
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rspec/rspec-core releases page lists versioned RSpec releases with publication dates."
+    source_url: "https://github.com/rspec/rspec-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official minitest/minitest repository publishes Minitest, a suite of testing utilities for Ruby."
+    source_url: "https://github.com/minitest/minitest"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official teamcapybara/capybara repository describes Capybara as an acceptance test automation library for web applications."
+    source_url: "https://github.com/teamcapybara/capybara"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable RSpec gem versions were not pinned in this entry; check official releases before pinning in CI."
   - "Whether the meta-gem version you pin matches rspec-core, rspec-mocks, and rspec-expectations versions needs per-release checks."

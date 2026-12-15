@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:skaffold"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Skaffold"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Skaffold v2 is the current major line; the skaffold.yaml schema version must match your installed CLI."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Skaffold can deploy Helm charts as its deployment step, injecting built image tags into chart values."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Skaffold can build container images with its Docker builder."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -99,24 +106,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms GoogleContainerTools/skaffold latest stable version 2.26.0 (accessed 2026-12-12)."
-    source_url: https://github.com/GoogleContainerTools/skaffold/releases/tag/v2.26.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official GoogleContainerTools/skaffold release v2.26.0 confirms latest stable version 2.26.0 (accessed 2026-12-12)."
+    source_url: "https://github.com/GoogleContainerTools/skaffold/releases/tag/v2.26.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.26.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:skaffold: versions.tracked_majors (source: https://github.com/GoogleContainerTools/skaffold/releases).'
-    source_url: https://github.com/GoogleContainerTools/skaffold/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/GoogleContainerTools/skaffold/releases?per_page=100&page=1). github releases GoogleContainerTools/skaffold: major 0 last tag v0.41.0 published…'
-    source_url: https://api.github.com/repos/GoogleContainerTools/skaffold/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GoogleContainerTools/skaffold releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/GoogleContainerTools/skaffold/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GoogleContainerTools/skaffold releases page lists 2.x releases with their publication dates."
+    source_url: "https://github.com/GoogleContainerTools/skaffold/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Skaffold documentation lists Docker among Skaffold's builder types."
+    source_url: "https://skaffold.dev/docs/builders/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Skaffold release and current skaffold.yaml schema version are not pinned here; check releases and `skaffold diagnose` before pinning."
 spec:

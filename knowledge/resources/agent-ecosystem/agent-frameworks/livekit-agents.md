@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:livekit-agents
-record_revision: 1
+record_revision: 3
 kind: framework
 name: LiveKit Agents
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Python realtime voice-agent framework from LiveKit; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -74,6 +74,20 @@ relationships:
   conditions: LiveKit Agents workers join LiveKit rooms and media sessions provided by the LiveKit platform.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "LiveKit Agents is installed with pip and its examples are Python modules importing livekit.agents."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:openai-api"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "LiveKit Agents provides an OpenAI plugin (livekit.plugins.openai) for LLM inference."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -93,12 +107,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms livekit-agents latest stable version 1.9.2 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/livekit-agents/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official livekit/agents release livekit-agents@1.9.2 confirms latest stable version 1.9.2."
+  source_url: "https://github.com/livekit/agents/releases/tag/livekit-agents%401.9.2"
+  source_tier: "tier1_official_primary"
   version_scope: "1.9.2"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official LiveKit Agents README installs the Agents library with pip extras and shows Python agent code importing from livekit.agents."
+  source_url: "https://github.com/livekit/agents"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official LiveKit Agents README shows installing the openai plugin extra and constructing llm=openai.LLM(...) from livekit.plugins."
+  source_url: "https://github.com/livekit/agents"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

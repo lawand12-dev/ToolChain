@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpx-toolkit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "httpx (ProjectDiscovery)"
 aliases: ["projectdiscovery-httpx", "httpx-probing"]
@@ -29,7 +29,7 @@ software_status:
   note: "Probes URL/host lists with status/title/tech/TLS/cipher/WAF signals and JSON output; distinct from the Python httpx HTTP client library."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {"target_id": "tech:nuclei", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Probe inventories with httpx, then run scoped Nuclei template scans only against confirmed in-scope live hosts.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nmap", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare httpx HTTP-layer probing/fingerprinting with Nmap's port/service scanning when scoping discovery stages.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "httpx requires Go to install/build (go install github.com/projectdiscovery/httpx/cmd/httpx@latest)."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -64,14 +71,20 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "ProjectDiscovery httpx is published on GitHub as an open-source probing tool; no SPDX licence is pinned for it here.", "source_url": "https://github.com/projectdiscovery/httpx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ProjectDiscovery documentation describes httpx probing flags, outputs, and usage.", "source_url": "https://docs.projectdiscovery.io/tools/httpx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms projectdiscovery/httpx latest stable version 1.13.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/projectdiscovery/httpx/releases/tag/v1.13.1","source_tier":"tier2_registry_advisory","version_scope":"1.13.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "GitHub repository license metadata lists MIT for this project (accessed 2026-12-12).", "source_url": "https://github.com/projectdiscovery/httpx", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:httpx-toolkit: versions.tracked_majors (source: https://github.com/projectdiscovery/httpx/releases).'
-    source_url: https://github.com/projectdiscovery/httpx/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official projectdiscovery/httpx release v1.13.1 publishes version 1.13.1.", source_url: "https://github.com/projectdiscovery/httpx/releases/tag/v1.13.1", source_tier: "tier1_official_primary", version_scope: "1.13.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official projectdiscovery/httpx repository states httpx is distributed under the MIT License (LICENSE.md).", source_url: "https://github.com/projectdiscovery/httpx", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official projectdiscovery/httpx releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/projectdiscovery/httpx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ProjectDiscovery httpx installation documentation states httpx requires the latest version of Go and installs via go install."
+    source_url: "https://docs.projectdiscovery.io/tools/httpx/install"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable httpx version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

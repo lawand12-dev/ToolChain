@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:msw"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MSW"
 aliases: ["mock service worker"]
@@ -36,7 +36,7 @@ software_status:
   note: "Intercepts via Service Worker (browser) or request interception (Node) so app code keeps calling real URLs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -88,37 +88,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official mswjs/msw repository publishes MSW under the MIT licence.", source_url: "https://github.com/mswjs/msw", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MSW documentation covers request handlers, browser/Node setup (`msw init`), and testing integration.", source_url: "https://mswjs.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mswjs/msw latest stable version 3.0.10 (accessed 2026-12-12).","source_url":"https://github.com/mswjs/msw/releases/tag/v3.0.10","source_tier":"tier2_registry_advisory","version_scope":"3.0.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:msw: versions.tracked_majors (source: https://registry.npmjs.org/msw).'
-    source_url: https://registry.npmjs.org/msw
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mswjs/msw release v3.0.10 publishes MSW version 3.0.10.", source_url: "https://github.com/mswjs/msw/releases/tag/v3.0.10", source_tier: "tier1_official_primary", version_scope: "3.0.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mswjs/msw releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/mswjs/msw/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mswjs/msw package.json at v3.0.10 lists cookie ^2.0.2 as a dependency of msw."
+    source_url: "https://github.com/mswjs/msw/blob/v3.0.10/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:msw: npm registry dependencies of msw@3.0.10: ^2.0.2 (source: https://registry.npmjs.org/msw).'
-    source_url: https://registry.npmjs.org/msw
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mswjs/msw package.json at v3.0.10 lists tough-cookie ^6.1.0 as a dependency of msw."
+    source_url: "https://github.com/mswjs/msw/blob/v3.0.10/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tough-cookie for tech:msw: npm registry dependencies of msw@3.0.10: ^6.1.0 (source: https://registry.npmjs.org/msw).'
-    source_url: https://registry.npmjs.org/msw
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mswjs/msw package.json at v3.0.10 lists type-fest ^5.5.0 as a dependency of msw."
+    source_url: "https://github.com/mswjs/msw/blob/v3.0.10/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:msw: npm registry dependencies of msw@3.0.10: ^5.5.0 (source: https://registry.npmjs.org/msw).'
-    source_url: https://registry.npmjs.org/msw
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mswjs/msw package.json at v3.0.10 lists yargs ^18.2.0 as a dependency of msw."
+    source_url: "https://github.com/mswjs/msw/blob/v3.0.10/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:msw: npm registry dependencies of msw@3.0.10: ^18.2.0 (source: https://registry.npmjs.org/msw).'
-    source_url: https://registry.npmjs.org/msw
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Exact handler API surface differs across MSW majors; pin the major your handlers were written against."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flash-attention"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "FlashAttention"
 aliases: ["flash-attn"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/flash-attn"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Dao-AILab/flash-attention#readme"
   repository: "https://github.com/Dao-AILab/flash-attention"
   changelog: "https://github.com/Dao-AILab/flash-attention/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Optimized attention kernels (flash-attn package) integrated by PyTorch SDPA/Transformers; CUDA pairing is critical."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,25 +82,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Dao-AILab/flash-attention repository is BSD-3-Clause licensed and presents FlashAttention kernels.", "source_url": "https://github.com/Dao-AILab/flash-attention", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The FlashAttention README documents installation requirements and using its attention functions from PyTorch.", "source_url": "https://github.com/Dao-AILab/flash-attention#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms flash-attn latest stable version 2.8.3.post2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flash-attn/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.3.post2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flash-attention: versions.tracked_majors (source: https://pypi.org/pypi/flash-attn/json).'
-    source_url: https://pypi.org/pypi/flash-attn/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Dao-AILab/flash-attention release v2.8.3.post2 publishes FlashAttention version 2.8.3.post2.", source_url: "https://github.com/Dao-AILab/flash-attention/releases/tag/v2.8.3.post2", source_tier: "tier1_official_primary", version_scope: "2.8.3.post2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Dao-AILab/flash-attention releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/Dao-AILab/flash-attention/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Dao-AILab/flash-attention setup.py lists torch as a dependency of flash-attn."
+    source_url: "https://github.com/Dao-AILab/flash-attention/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:flash-attention: PyPI requires_dist of flash-attn@2.8.3.post2: torch (source: https://pypi.org/pypi/flash-attn/json).'
-    source_url: https://pypi.org/pypi/flash-attn/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Dao-AILab/flash-attention releases page publishes the 2.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/Dao-AILab/flash-attention/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flash-attn/json). pypi info.version=2.8.3.post2; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-cu…'
-    source_url: https://pypi.org/pypi/flash-attn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported GPU generations, CUDA/PyTorch pairings, and dtype/feature coverage vary by release; pin the exact wheel."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

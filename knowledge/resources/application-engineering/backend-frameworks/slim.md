@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:slim"
-record_revision: 1
+record_revision: 3
 kind: "framework"
 name: "Slim (PHP)"
 aliases: ["Slim Framework", "Slim PHP"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,19 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Slim is distributed under the MIT License in the slimphp/Slim repository on GitHub.", source_url: "https://github.com/slimphp/Slim", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Slim documentation covers installation, routing, middleware, PSR-7 request/response handling, and the Slim 4 application skeleton.", source_url: "https://www.slimframework.com/docs/v4/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms slimphp/Slim latest stable version 4.16.1 (accessed 2026-12-12).","source_url":"https://github.com/slimphp/Slim/releases/tag/4.16.1","source_tier":"tier2_registry_advisory","version_scope":"4.16.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:slim: versions.tracked_majors (source: https://github.com/slimphp/Slim/releases).'
-    source_url: https://github.com/slimphp/Slim/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official slimphp/Slim release 4.16.1 confirms latest stable version 4.16.1.", source_url: "https://github.com/slimphp/Slim/releases/tag/4.16.1", source_tier: "tier1_official_primary", version_scope: "4.16.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official slimphp/Slim releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/slimphp/Slim/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/slimphp/Slim/releases?per_page=100&page=1). github releases slimphp/Slim: major 2 last tag 2.6.3 published 2017-01-07; major 4 first tag 4.0.0…'
-    source_url: https://api.github.com/repos/slimphp/Slim/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for slimphp/Slim releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/slimphp/Slim/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Slim patch version was not verified in this revision; check the official Slim releases."
   - "Slim 4 support horizon and any future major roadmap details were not pinned in this revision."

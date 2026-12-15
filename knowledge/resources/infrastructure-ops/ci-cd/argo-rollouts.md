@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:argo-rollouts"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Argo Rollouts"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 Argoproj project; controller versions roll independently of the Kubernetes/app versions it deploys."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Argo CD syncs Rollout manifests from Git while the Rollouts controller steers traffic/analysis during the release."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Argo Rollouts can query Prometheus metrics to verify KPIs and drive promotion or rollback."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms argoproj/argo-rollouts latest stable version 1.11.0 (accessed 2026-12-12)."
-    source_url: https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official argoproj/argo-rollouts release v1.11.0 confirms latest stable version 1.11.0."
+    source_url: "https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.11.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:argo-rollouts: versions.tracked_majors (source: https://github.com/argoproj/argo-rollouts/releases).'
-    source_url: https://github.com/argoproj/argo-rollouts/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official argoproj/argo-rollouts releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/argoproj/argo-rollouts/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Argo Rollouts README lists metric provider integration including Prometheus for verifying updates and driving promotion or rollback."
+    source_url: "https://raw.githubusercontent.com/argoproj/argo-rollouts/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Argo Rollouts release number is not pinned here; check argoproj/argo-rollouts releases before pinning controller images."
 spec:

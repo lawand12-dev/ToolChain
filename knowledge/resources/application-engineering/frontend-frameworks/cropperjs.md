@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cropperjs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Cropperjs"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-08-25"},{"major":"1","status":"unknown","released_at":"2017-09-03"},{"major":"2","status":"current","released_at":"2025-03-01"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cropperjs version 2.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cropperjs", "source_tier": "tier2_registry_advisory", "version_scope": "2.3.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,870,073 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cropperjs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms cropperjs module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cropperjs","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cropperjs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cropperjs).'
-    source_url: https://registry.npmjs.org/cropperjs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official cropperjs LICENSE at tag v2.3.1 states MIT license terms for cropperjs 2.3.1.", source_url: "https://github.com/fengyuanchen/cropperjs/blob/v2.3.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.3.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official fengyuanchen/cropperjs GitHub repository page shows 13,930 stars, demand evidence for cropperjs.", source_url: "https://github.com/fengyuanchen/cropperjs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official cropperjs package.json at tag v2.3.1 is the package manifest for cropperjs 2.3.1.", source_url: "https://github.com/fengyuanchen/cropperjs/blob/v2.3.1/package.json", source_tier: "tier1_official_primary", version_scope: "2.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fengyuanchen/cropperjs repository is the project repository for Cropperjs."
+    source_url: "https://github.com/fengyuanchen/cropperjs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cropperjs: links.documentation (source: https://github.com/fengyuanchen/cropperjs).'
-    source_url: https://github.com/fengyuanchen/cropperjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fengyuanchen/cropperjs repository contains the Cropperjs source and documentation."
+    source_url: "https://github.com/fengyuanchen/cropperjs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:angular for tech:cropperjs: README Related projects lists "angular-cropperjs" wrapper (source: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Cropperjs README Related projects lists the angular-cropperjs wrapper for Angular."
+    source_url: "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:react for tech:cropperjs: README Related projects lists "cropperjs-react-wrapper (compatible with v2)" (source: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Cropperjs README Related projects lists cropperjs-react-wrapper (compatible with v2) for React."
+    source_url: "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:cropperjs: README Related projects lists "vue-cropperjs" wrapper (source: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Cropperjs README Related projects lists the vue-cropperjs wrapper for Vue."
+    source_url: "https://raw.githubusercontent.com/fengyuanchen/cropperjs/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/cropperjs). npm time: major 0 last published 2016-09-03; major 2 first published 2019-03-09; zero publishes since'
-    source_url: https://registry.npmjs.org/cropperjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official fengyuanchen/cropperjs releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/fengyuanchen/cropperjs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

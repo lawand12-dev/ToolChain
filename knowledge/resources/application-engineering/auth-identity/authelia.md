@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:authelia"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Authelia"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Authelia is a self-hosted server, not a hosted SaaS; you operate it in front of your reverse proxy."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:authentik", relation: "alternative_to", status: "conditional", conditions: "Authentik is a fuller self-hosted identity provider with flows and SCIM; Authelia focuses on SSO/MFA portals.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:keycloak", relation: "alternative_to", status: "conditional", conditions: "Keycloak is a full identity broker; Authelia is a lighter SSO/MFA front door for proxied apps.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nginx"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Authelia documents NGINX forward-auth integration for proxied applications."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The authelia/authelia repository distributes Authelia under the Apache-2.0 License.", source_url: "https://github.com/authelia/authelia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Authelia documentation covers deployment, forward auth, multi-factor authentication, and identity providers.", source_url: "https://www.authelia.com/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms authelia/authelia latest stable version 4.39.28 (accessed 2026-12-12).","source_url":"https://github.com/authelia/authelia/releases/tag/v4.39.28","source_tier":"tier2_registry_advisory","version_scope":"4.39.28","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:authelia: versions.tracked_majors (source: https://github.com/authelia/authelia/releases).'
-    source_url: https://github.com/authelia/authelia/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official authelia/authelia release v4.39.28 confirms latest stable version 4.39.28.", source_url: "https://github.com/authelia/authelia/releases/tag/v4.39.28", source_tier: "tier1_official_primary", version_scope: "4.39.28", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official authelia/authelia releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/authelia/authelia/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Authelia documentation provides an NGINX integration guide for using Authelia as a forward-auth provider with NGINX."
+    source_url: "https://www.authelia.com/integration/proxies/nginx/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Authelia version was not verified in this revision; check official Authelia releases."
   - "Exact latest stable Authelia version was not verified in this revision; check the Authelia releases."

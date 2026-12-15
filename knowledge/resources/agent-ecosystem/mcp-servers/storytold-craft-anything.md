@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:storytold-craft-anything
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Craft Anything MCP
 aliases:
@@ -26,6 +26,7 @@ external_ids:
   github_repo: storytold/craft-anything
 links:
   official_site: https://getartcraft.com
+  documentation: https://getartcraft.com/apps/craft-anything
   repository: https://github.com/storytold/craft-anything
   changelog: https://github.com/storytold/craft-anything/releases
 license:
@@ -52,7 +53,7 @@ software_status:
   note: Early-alpha badge upstream; fast release cadence with nightly builds separate from stable; v0.7.0 verified on 2026-12-11.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver

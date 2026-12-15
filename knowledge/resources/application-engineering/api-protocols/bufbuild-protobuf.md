@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bufbuild-protobuf"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@bufbuild/protobuf"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@bufbuild/protobuf", github_repo: "bufbuild/protobuf-es"}
 links:
   official_site: "https://protobufes.com/"
-  documentation: null
+  documentation: "https://protobufes.com/"
   repository: "https://github.com/bufbuild/protobuf-es"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.17.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-03-07"},{"major":"1","status":"unknown","released_at":"2022-12-20"},{"major":"2","status":"current","released_at":"2024-07-30"}]}
 fit:
   use_when:
@@ -43,22 +43,22 @@ relationships:
   - {"target_id": "tech:protobufjs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are JavaScript and TypeScript Protocol Buffers runtimes, with @bufbuild/protobuf serializing messages to the Protobuf wire format per the evidence and the protobufjs catalog record describing Protocol Buffers for JavaScript and…", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @bufbuild/protobuf version 2.17.0 under license (Apache-2.0 AND BSD-3-Clause) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@bufbuild%2fprotobuf", "source_tier": "tier2_registry_advisory", "version_scope": "2.17.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official bufbuild/protobuf-es packages/protobuf/package.json lists @bufbuild/protobuf version 2.17.0 under the (Apache-2.0 AND BSD-3-Clause) license.", source_url: "https://github.com/bufbuild/protobuf-es/blob/HEAD/packages/protobuf/package.json", source_tier: "tier1_official_primary", version_scope: "2.17.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 47,908,392 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@bufbuild%2Fprotobuf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:bufbuild-protoc-gen-es documented: The repository packages list pairs the @bufbuild/protobuf runtime library with @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation.", "source_url": "https://github.com/bufbuild/protobuf-es", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @bufbuild/protobuf module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40bufbuild%2Fprotobuf","source_tier":"tier2_registry_advisory","version_scope":"2.17.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:bufbuild-protobuf: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40bufbuild%2Fprotobuf).'
-    source_url: https://registry.npmjs.org/%40bufbuild%2Fprotobuf
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official bufbuild/protobuf-es packages/protobuf/package.json sets type module with main ./dist/cjs/index.js and exports entry points for @bufbuild/protobuf.", source_url: "https://github.com/bufbuild/protobuf-es/blob/HEAD/packages/protobuf/package.json", source_tier: "tier1_official_primary", version_scope: "2.17.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official bufbuild/protobuf-es repository contains the @bufbuild/protobuf source and documentation."
+    source_url: "https://github.com/bufbuild/protobuf-es"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40bufbuild%2Fprotobuf). npm time: major 0 last published 2022-12-14; major 2 first published 2024-04-22; zero publishes since'
-    source_url: https://registry.npmjs.org/%40bufbuild%2Fprotobuf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bufbuild/protobuf-es releases page publishes the 2.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/bufbuild/protobuf-es/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

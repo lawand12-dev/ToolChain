@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepface"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "DeepFace"
 aliases: ["deepface"]
@@ -41,7 +41,7 @@ software_status:
   note: "High-level face verification/representation/analysis API wrapping VGG-Face, Facenet, ArcFace and other backends with pluggable detectors."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -128,97 +128,97 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The serengil/deepface repository is MIT licensed and presents DeepFace as a hybrid face recognition framework for verification and analysis.", "source_url": "https://github.com/serengil/deepface", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepFace documentation covers verify, represent, analyze, find, and streaming APIs with configurable models and detectors.", "source_url": "https://serengil.github.io/deepface/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deepface latest stable version 0.0.106 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepface/json","source_tier":"tier2_registry_advisory","version_scope":"0.0.106","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deepface: versions.tracked_majors (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:deepface: PyPI requires_dist of deepface@0.0.106: requests>=2.27.1 (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:deepface: PyPI requires_dist of deepface@0.0.106: numpy>=1.14.0 (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:deepface: PyPI requires_dist of deepface@0.0.106: tqdm>=4.30.0 (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:deepface: PyPI requires_dist of deepface@0.0.106: onnxruntime>=1.13.0 (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:deepface: PyPI requires_dist of deepface@0.0.106: pandas>=0.23.4 (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:deepface: PyPI requires_dist of deepface@0.0.106: Flask>=1.1.2; extra == "api" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:deepface: PyPI requires_dist of deepface@0.0.106: gunicorn>=20.1.0; extra == "api" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:deepface: PyPI requires_dist of deepface@0.0.106: python-dotenv>=1.0.1; extra == "api" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:fire for tech:deepface: PyPI requires_dist of deepface@0.0.106: fire>=0.4.0; extra == "cli" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:deepface: PyPI requires_dist of deepface@0.0.106: grpcio>=1.48.0; extra == "grpc" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:deepface: PyPI requires_dist of deepface@0.0.106: mcp>=2.0.0; extra == "mcp" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:deepface: PyPI requires_dist of deepface@0.0.106: torch>=2.1.2; extra == "pytorch" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tensorflow for tech:deepface: PyPI requires_dist of deepface@0.0.106: tensorflow>=1.9.0; extra == "tensorflow" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:keras for tech:deepface: PyPI requires_dist of deepface@0.0.106: keras>=2.2.0; extra == "tensorflow" (source: https://pypi.org/pypi/deepface/json).'
-    source_url: https://pypi.org/pypi/deepface/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official serengil/deepface release v0.0.106 confirms latest stable version 0.0.106.", source_url: "https://github.com/serengil/deepface/releases/tag/v0.0.106", source_tier: "tier1_official_primary", version_scope: "0.0.106", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official serengil/deepface releases page publishes the DeepFace release history used for tracked majors, including the 0.x line."
+    source_url: "https://github.com/serengil/deepface/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official serengil/deepface requirements_base.txt at tag v0.0.106 declares requests>=2.27.1 as a core dependency."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_base.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official serengil/deepface requirements_base.txt at tag v0.0.106 declares numpy>=1.14.0 as a core dependency."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_base.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official serengil/deepface requirements_base.txt at tag v0.0.106 declares tqdm>=4.30.0 as a core dependency."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_base.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official serengil/deepface requirements_base.txt at tag v0.0.106 declares onnxruntime>=1.13.0 as a core dependency."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_base.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official serengil/deepface requirements_base.txt at tag v0.0.106 declares pandas>=0.23.4 as a core dependency."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_base.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official serengil/deepface requirements_api.txt at tag v0.0.106 declares Flask>=1.1.2 under extra \"api\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_api.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official serengil/deepface requirements_api.txt at tag v0.0.106 declares gunicorn>=20.1.0 under extra \"api\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_api.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official serengil/deepface requirements_api.txt at tag v0.0.106 declares python-dotenv>=1.0.1 under extra \"api\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_api.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official serengil/deepface requirements_cli.txt at tag v0.0.106 declares fire>=0.4.0 under extra \"cli\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_cli.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official serengil/deepface requirements_grpc.txt at tag v0.0.106 declares grpcio>=1.48.0 under extra \"grpc\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_grpc.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official serengil/deepface requirements_mcp.txt at tag v0.0.106 declares mcp>=2.0.0 under extra \"mcp\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_mcp.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official serengil/deepface requirements_pytorch.txt at tag v0.0.106 declares torch>=2.1.2 under extra \"pytorch\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_pytorch.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official serengil/deepface requirements_tf.txt at tag v0.0.106 declares tensorflow>=1.9.0 under extra \"tensorflow\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_tf.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official serengil/deepface requirements_tf.txt at tag v0.0.106 declares keras>=2.2.0 under extra \"tensorflow\"."
+    source_url: "https://github.com/serengil/deepface/blob/v0.0.106/requirements_tf.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.0.106"
+    observed_at: "2026-12-15"
 unknowns:
   - "Backend weights, detector options, and required frameworks (TensorFlow/Keras extras) vary by release; pin deepface with chosen backends and verify weight licences."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

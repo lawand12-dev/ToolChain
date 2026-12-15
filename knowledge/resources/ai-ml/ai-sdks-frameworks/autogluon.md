@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:autogluon"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "AutoGluon"
 aliases: ["AutoGluon (AWS)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Broad AutoML suite (tabular/text/image/time-series predictors) from AWS; install only the sub-package your task needs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,8 +70,8 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The awslabs/autogluon repository is Apache-2.0 licensed and presents AutoGluon for automated machine learning across modalities.", "source_url": "https://github.com/awslabs/autogluon", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "AutoGluon documentation covers tabular/text/image/time-series predictors, fitting, prediction, and leaderboards.", "source_url": "https://auto.gluon.ai/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms autogluon latest stable version 1.6.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/autogluon/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/autogluon/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official awslabs/autogluon release v1.6.3 confirms AutoGluon version 1.6.3.", source_url: "https://github.com/awslabs/autogluon/releases/tag/v1.6.3", source_tier: "tier1_official_primary", version_scope: "1.6.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official awslabs/autogluon releases page lists versioned releases with publication dates, supporting the tracked-major release dates (1.x).", source_url: "https://github.com/awslabs/autogluon/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Sub-package installs (tabular/text/timeseries/multimodal) and available model families vary by release; pin the exact autogluon sub-package set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

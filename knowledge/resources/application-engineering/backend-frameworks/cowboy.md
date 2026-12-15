@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cowboy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Cowboy (Erlang)"
 aliases: ["Cowboy Erlang", "Cowboy HTTP Server"]
@@ -29,7 +29,7 @@ software_status:
   note: "Cowboy is an Erlang/OTP HTTP server library you embed in a BEAM release; frameworks such as Phoenix reach it via adapters such as Plug.Cowboy."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,12 +65,12 @@ evidence:
   - {id: "ev-001", claim: "Cowboy is distributed under the ISC license per the ninenines/cowboy repository LICENSE (permission to use, copy, modify, and distribute for any purpose with or without fee).", source_url: "https://github.com/ninenines/cowboy/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Cowboy repository presents Cowboy as a small, fast, modern HTTP server for Erlang/OTP providing routing and dispatch to Erlang handlers.", source_url: "https://github.com/ninenines/cowboy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.22.0 confirmed via Official ninenines/cowboy GitHub tags: highest version tag is 2.22.0 (followed by 2.21.0, 2.20.0...); no release is marked Latest. (accessed 2026-12-12).", "source_url": "https://github.com/ninenines/cowboy/tags", "source_tier": "tier1_official_primary", "version_scope": "2.22.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cowboy: versions.tracked_majors (source: https://hex.pm/api/packages/cowboy).'
-    source_url: https://hex.pm/api/packages/cowboy
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official ninenines/cowboy GitHub release 2.22.0 confirms latest stable version 2.22.0 (accessed 2026-12-15)."
+    source_url: "https://github.com/ninenines/cowboy/releases/tag/2.22.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.22.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Cowboy version was not verified in this revision; check the official Nine Nines Cowboy releases."
   - "Exact Erlang/OTP version floor for the adopted Cowboy line was not pinned in this revision."

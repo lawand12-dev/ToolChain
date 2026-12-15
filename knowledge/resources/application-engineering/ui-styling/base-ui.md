@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:base-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Base UI"
 aliases: ["Base UI (MUI)"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,8 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Base UI is distributed under the MIT License in the mui/base-ui repository on GitHub.", source_url: "https://github.com/mui/base-ui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Base UI documentation covers quick-start installation, primitives, styling hooks, accessibility, and component guides.", source_url: "https://base-ui.com/react/overview/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @base-ui/react latest stable version 1.9.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@base-ui%2freact","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40base-ui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official mui/base-ui release v1.9.0 confirms Base UI version 1.9.0.", source_url: "https://github.com/mui/base-ui/releases/tag/v1.9.0", source_tier: "tier1_official_primary", version_scope: "1.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official mui/base-ui releases page lists versioned releases with publication dates, supporting the tracked-major release dates (1.x).", source_url: "https://github.com/mui/base-ui/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Base UI releases."
   - "Base UI migration specifics from MUI Base and Radix-style APIs were not pinned here."

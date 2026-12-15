@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:eino
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Eino (CloudWeGo)
 aliases:
@@ -48,7 +48,7 @@ software_status:
   note: Go LLM agent and workflow framework from the CloudWeGo project; exact latest version was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -86,6 +86,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:go"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Eino is a Golang LLM framework and lists Go 1.18 and above as a dependency."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:ollama"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Eino defines component abstractions with official Ollama implementations in its ecosystem."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -106,12 +120,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms cloudwego/eino latest stable version 0.9.23 (accessed 2026-12-12)."
-  source_url: https://github.com/cloudwego/eino/releases/tag/v0.9.23
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official cloudwego/eino release v0.9.23 confirms latest stable version 0.9.23."
+  source_url: "https://github.com/cloudwego/eino/releases/tag/v0.9.23"
+  source_tier: "tier1_official_primary"
   version_scope: "0.9.23"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Eino repository README describes Eino as an LLM application development framework in Golang and lists Go 1.18 and above under Dependencies."
+  source_url: "https://github.com/cloudwego/eino"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Eino repository README states Eino components have official implementations for OpenAI, Claude, Gemini, Ark, Ollama, Elasticsearch, and more."
+  source_url: "https://github.com/cloudwego/eino"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted or commercial CloudWeGo offerings and their pricing were not pinned here.
 spec:

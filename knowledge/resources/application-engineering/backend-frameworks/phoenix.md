@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:phoenix"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Phoenix"
 aliases: ["Phoenix Framework"]
@@ -33,7 +33,7 @@ software_status:
   note: "Phoenix 1.8 documentation was current in official HexDocs at verification time; exact patch not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "Phoenix generators configure Ecto with PostgreSQL by default for application data.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redis", relation: "works_with", conditions: "Phoenix PubSub and presence can be backed by Redis in distributed deployments.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:elixir"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Phoenix is written in Elixir and requires the Elixir toolchain to build an app."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Hex"
@@ -74,18 +81,24 @@ evidence:
     source_url: "https://phoenix.hexdocs.pm/installation.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms phoenixframework/phoenix latest stable version 1.8.18 (accessed 2026-12-12)."
-    source_url: https://github.com/phoenixframework/phoenix/releases/tag/v1.8.18
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official phoenixframework/phoenix release v1.8.18 confirms latest stable version 1.8.18."
+    source_url: "https://github.com/phoenixframework/phoenix/releases/tag/v1.8.18"
+    source_tier: "tier1_official_primary"
     version_scope: "1.8.18"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:phoenix: versions.tracked_majors (source: https://github.com/phoenixframework/phoenix/releases).'
-    source_url: https://github.com/phoenixframework/phoenix/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official phoenixframework/phoenix releases page publishes the Phoenix release history used for tracked majors."
+    source_url: "https://github.com/phoenixframework/phoenix/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Elixir site describes Elixir as a functional programming language."
+    source_url: "https://elixir-lang.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "http_web_backend"

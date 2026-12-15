@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nannyml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NannyML"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "Post-deployment monitoring library (CBPE performance estimation, drift, univariate/multivariate checks) for tabular models."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -154,134 +154,134 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The NannyML/nannyml repository is Apache-2.0 licensed and presents NannyML for post-deployment ML monitoring.", "source_url": "https://github.com/NannyML/nannyml", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NannyML documentation covers drift detection, performance estimation, and data-quality monitoring workflows.", "source_url": "https://docs.nannyml.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms nannyml latest stable version 0.13.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nannyml/json","source_tier":"tier2_registry_advisory","version_scope":"0.13.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nannyml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:flaml for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: FLAML[automl]<3.0.0,>=2.3.3 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: Jinja2>=3.1 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: PyYAML<7.0,>=6.0 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: click<9.0,>=8.1 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: joblib<2.0,>=1.1 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:lightgbm for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: lightgbm<4.6,>=3.3 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: matplotlib<4.0,>=3.7 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: numpy>=1.23 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: pandas>=1.4 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: plotly<6.0,>=5.6 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: psycopg2-binary<3.0,>=2.9; extra == "db" (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: pyarrow>=13.0 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: pydantic>=2.7 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pyfiglet for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: pyfiglet<0.9,>=0.8.post1 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: python-dateutil<3.0,>=2.8 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: python-dotenv<2.0,>=1.0 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: rich>=12.5 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: s3fs>=2022.8 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: scikit-learn>=1.3 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: scipy>=1.9.2 (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:sqlmodel for tech:nannyml: PyPI requires_dist of nannyml@0.13.1: sqlmodel<0.1,>=0.0; extra == "db" (source: https://pypi.org/pypi/nannyml/json).'
-    source_url: https://pypi.org/pypi/nannyml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official NannyML/nannyml release v0.13.1 confirms version 0.13.1.", source_url: "https://github.com/NannyML/nannyml/releases/tag/v0.13.1", source_tier: "tier1_official_primary", version_scope: "0.13.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official NannyML/nannyml releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/NannyML/nannyml/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official nannyml package manifest lists FLAML = {extras = [ as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nannyml package manifest lists Jinja2 = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official nannyml package manifest lists PyYAML = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nannyml package manifest lists click = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nannyml package manifest lists joblib = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official nannyml package manifest lists lightgbm = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official nannyml package manifest lists matplotlib = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official nannyml package manifest lists numpy = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official nannyml package manifest lists pandas = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official nannyml package manifest lists plotly = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official nannyml package manifest lists psycopg2-binary = {version = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official nannyml package manifest lists pyarrow = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official nannyml package manifest lists pydantic = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official nannyml package manifest lists pyfiglet = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official nannyml package manifest lists python-dateutil = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official nannyml package manifest lists python-dotenv = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official nannyml package manifest lists rich = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official nannyml package manifest lists s3fs = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official nannyml package manifest lists scikit-learn = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official nannyml package manifest lists scipy = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official nannyml package manifest lists sqlmodel = {version = as a dependency."
+    source_url: "https://raw.githubusercontent.com/NannyML/nannyml/v0.13.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.13.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Calculator/chunk APIs and estimator assumptions evolve across releases; pin nannyml and validate estimates against labelled samples."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

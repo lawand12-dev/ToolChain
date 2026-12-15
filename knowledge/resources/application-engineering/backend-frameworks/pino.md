@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pino"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Pino"
 aliases: ["pino"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "javascript", "nodejs", "observability", "performance"]
 maintainer: {name: "Pino contributors (Matteo Collina)", type: "community", url: "https://github.com/pinojs/pino"}
 external_ids: {npm_package: "pino", purl: "pkg:npm/pino", github_repo: "pinojs/pino"}
-links: {official_site: "https://getpino.io", documentation: null, repository: "https://github.com/pinojs/pino", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://getpino.io", documentation: "https://getpino.io", repository: "https://github.com/pinojs/pino", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -108,25 +108,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pino is distributed under the MIT License in the pinojs/pino repository LICENSE file on GitHub.", source_url: "https://github.com/pinojs/pino/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official pinojs/pino README describes Pino as a very fast JSON logger for Node.js with child loggers, redaction, and destination streams.", source_url: "https://github.com/pinojs/pino#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms pino latest stable version 10.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pino","source_tier":"tier2_registry_advisory","version_scope":"10.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pino: versions.tracked_majors (source: https://registry.npmjs.org/pino).'
-    source_url: https://registry.npmjs.org/pino
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pinojs/pino release v10.4.0 publishes Pino version 10.4.0.", source_url: "https://github.com/pinojs/pino/releases/tag/v10.4.0", source_tier: "tier1_official_primary", version_scope: "10.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pinojs/pino releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/pinojs/pino/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pinojs/pino package.json lists safe-stable-stringify ^2.3.1 as a dependency of pino."
+    source_url: "https://github.com/pinojs/pino/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:safe-stable-stringify for tech:pino: npm registry dependencies of pino@10.4.0: ^2.3.1 (source: https://registry.npmjs.org/pino).'
-    source_url: https://registry.npmjs.org/pino
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pinojs/pino releases page publishes the 10.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/pinojs/pino/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/pino). npm time: major 0 last published 2016-03-16; major 5 first published 2018-04-28; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/pino
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pino releases."
 spec:

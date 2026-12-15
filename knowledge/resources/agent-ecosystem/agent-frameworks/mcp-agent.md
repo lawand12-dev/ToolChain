@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:mcp-agent
-record_revision: 1
+record_revision: 2
 kind: framework
 name: mcp-agent
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Python MCP agent framework from LastMile AI; exact latest version was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -88,6 +88,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:mcp"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "mcp-agent builds agents over MCP and fully implements MCP per its README; tech:mcp is the MCP Python SDK it builds on."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "mcp-agent requires Python >=3.10 per its pyproject.toml."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -109,12 +123,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms mcp-agent latest stable version 0.2.6 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/mcp-agent/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official lastmile-ai/mcp-agent release v0.2.6 confirms latest stable version 0.2.6."
+  source_url: "https://github.com/lastmile-ai/mcp-agent/releases/tag/v0.2.6"
+  source_tier: "tier1_official_primary"
   version_scope: "0.2.6"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official mcp-agent README describes a framework to build effective agents using Model Context Protocol and fully implements MCP server connection lifecycle."
+  source_url: "https://github.com/lastmile-ai/mcp-agent/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: "current"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official mcp-agent pyproject.toml sets requires-python >=3.10."
+  source_url: "https://github.com/lastmile-ai/mcp-agent/blob/main/pyproject.toml"
+  source_tier: "tier1_official_primary"
+  version_scope: "current"
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted LastMile services, if any, and their pricing were not pinned here.
 spec:

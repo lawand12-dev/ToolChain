@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:hnswlib
-record_revision: 1
+record_revision: 2
 kind: library
 name: "hnswlib"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -74,19 +74,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "hnswlib GitHub repository publishes the HNSW library under the Apache License 2.0.", source_url: "https://github.com/nmslib/hnswlib", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official hnswlib README documents the HNSW algorithm, Python bindings, and index parameters.", source_url: "https://github.com/nmslib/hnswlib/blob/master/README.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms nmslib/hnswlib latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://github.com/nmslib/hnswlib/releases/tag/v0.9.0","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hnswlib: versions.tracked_majors (source: https://pypi.org/pypi/hnswlib/json).'
-    source_url: https://pypi.org/pypi/hnswlib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official nmslib/hnswlib release v0.9.0 confirms latest stable version 0.9.0.", source_url: "https://github.com/nmslib/hnswlib/releases/tag/v0.9.0", source_tier: "tier1_official_primary", version_scope: "0.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official nmslib/hnswlib releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/nmslib/hnswlib/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hnswlib setup.py declares numpy in install_requires."
+    source_url: "https://raw.githubusercontent.com/nmslib/hnswlib/master/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:hnswlib: PyPI requires_dist of hnswlib@0.8.0: numpy (source: https://pypi.org/pypi/hnswlib/json).'
-    source_url: https://pypi.org/pypi/hnswlib/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "hnswlib options beyond dense-vector HNSW search in related forks were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swagger"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "Swagger tooling"
 aliases: ["Swagger", "Swagger.io tools"]
@@ -29,7 +29,7 @@ software_status:
   note: "This record covers the Swagger tooling ecosystem, not the OpenAPI Specification itself; individual tools version separately."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,20 +67,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Swagger UI, the flagship Swagger tooling repository swagger-api/swagger-ui, is distributed under the Apache License 2.0 on GitHub.", source_url: "https://github.com/swagger-api/swagger-ui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Swagger documentation describes Swagger UI, Swagger Editor, and related tools for OpenAPI design, documentation, and interactive API exploration.", source_url: "https://swagger.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms swagger-api/swagger-ui latest stable version 5.36.0 (accessed 2026-12-12).","source_url":"https://github.com/swagger-api/swagger-ui/releases/tag/v5.36.0","source_tier":"tier2_registry_advisory","version_scope":"5.36.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official swagger-api/swagger-ui release v5.36.0 confirms latest stable version 5.36.0.", source_url: "https://github.com/swagger-api/swagger-ui/releases/tag/v5.36.0", source_tier: "tier1_official_primary", version_scope: "5.36.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Swagger UI repo states SwaggerUI is licensed under the Apache 2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/swagger-api/swagger-ui", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:swagger: versions.tracked_majors (source: https://github.com/swagger-api/swagger-ui/releases).'
-    source_url: https://github.com/swagger-api/swagger-ui/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official swagger-api/swagger-ui releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/swagger-api/swagger-ui/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/swagger-api/swagger-ui/releases?per_page=100&page=1). github releases swagger-api/swagger-ui: major 3 last tag v3.52.5 published 2021-10-14; ma…'
-    source_url: https://api.github.com/repos/swagger-api/swagger-ui/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official GitHub API for swagger-api/swagger-ui releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/swagger-api/swagger-ui/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable versions per Swagger tool were not verified in this revision; each tool releases independently."
   - "SwaggerHub hosted plan pricing and feature boundaries were not verified in this revision."

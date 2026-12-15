@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ts-jest"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ts-jest"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ts-jest", github_repo: "kulshekhar/ts-jest"}
 links:
   official_site: "https://kulshekhar.github.io/ts-jest"
-  documentation: null
+  documentation: "https://kulshekhar.github.io/ts-jest"
   repository: "https://github.com/kulshekhar/ts-jest"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 29.4.15 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"29.4.15","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-31"},{"major":"17","status":"eol","released_at":"2016-11-09","snapshot_path":"knowledge/versions/tech-ts-jest/17.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"18","status":"eol","released_at":"2016-12-23","snapshot_path":"knowledge/versions/tech-ts-jest/18.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"19","status":"eol","released_at":"2017-02-21","snapshot_path":"knowledge/versions/tech-ts-jest/19.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"20","status":"eol","released_at":"2017-05-06","snapshot_path":"knowledge/versions/tech-ts-jest/20.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"21","status":"eol","released_at":"2017-09-05","snapshot_path":"knowledge/versions/tech-ts-jest/21.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"22","status":"eol","released_at":"2017-12-18","snapshot_path":"knowledge/versions/tech-ts-jest/22.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"23","status":"eol","released_at":"2018-06-30","snapshot_path":"knowledge/versions/tech-ts-jest/23.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"24","status":"eol","released_at":"2019-02-18","snapshot_path":"knowledge/versions/tech-ts-jest/24.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"25","status":"eol","released_at":"2020-01-23","snapshot_path":"knowledge/versions/tech-ts-jest/25.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"26","status":"eol","released_at":"2020-05-15","snapshot_path":"knowledge/versions/tech-ts-jest/26.md","migration_url":"https://registry.npmjs.org/ts-jest"},{"major":"27","status":"unknown","released_at":"2021-05-25"},{"major":"28","status":"unknown","released_at":"2022-05-03"},{"major":"29","status":"current","released_at":"2022-09-09"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists ts-jest version 29.4.15 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ts-jest", "source_tier": "tier2_registry_advisory", "version_scope": "29.4.15", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 35,902,675 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ts-jest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms ts-jest module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ts-jest","source_tier":"tier2_registry_advisory","version_scope":"29.4.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ts-jest: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ts-jest).'
-    source_url: https://registry.npmjs.org/ts-jest
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official kulshekhar/ts-jest LICENSE.md file states MIT license terms.", source_url: "https://raw.githubusercontent.com/kulshekhar/ts-jest/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "29.4.15", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official kulshekhar/ts-jest repository contains the ts-jest source code.", source_url: "https://github.com/kulshekhar/ts-jest", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official kulshekhar/ts-jest release v29.4.15 confirms version 29.4.15.", source_url: "https://github.com/kulshekhar/ts-jest/releases/tag/v29.4.15", source_tier: "tier1_official_primary", version_scope: "29.4.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official kulshekhar/ts-jest repository is the source repository for ts-jest."
+    source_url: "https://github.com/kulshekhar/ts-jest"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:handlebars for tech:ts-jest: npm registry dependencies of ts-jest@29.4.15: ^4.7.10 (source: https://registry.npmjs.org/ts-jest).'
-    source_url: https://registry.npmjs.org/ts-jest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kulshekhar/ts-jest package.json at tag v29.4.15 lists handlebars ^4.7.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/kulshekhar/ts-jest/v29.4.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "29.4.15"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kulshekhar/ts-jest package.json at tag v29.4.15 lists semver ^7.8.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/kulshekhar/ts-jest/v29.4.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "29.4.15"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official kulshekhar/ts-jest package.json at tag v29.4.15 lists type-fest ^4.41.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/kulshekhar/ts-jest/v29.4.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "29.4.15"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official kulshekhar/ts-jest releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/kulshekhar/ts-jest/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:ts-jest: npm registry dependencies of ts-jest@29.4.15: ^7.8.5 (source: https://registry.npmjs.org/ts-jest).'
-    source_url: https://registry.npmjs.org/ts-jest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:ts-jest: npm registry dependencies of ts-jest@29.4.15: ^4.41.0 (source: https://registry.npmjs.org/ts-jest).'
-    source_url: https://registry.npmjs.org/ts-jest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ts-jest). npm time: major 0 last published 2016-11-07; major 22 first published 2017-12-18; zero publishes since || npm time: major 17 last publi…'
-    source_url: https://registry.npmjs.org/ts-jest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

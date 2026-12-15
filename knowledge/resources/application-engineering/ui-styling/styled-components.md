@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:styled-components"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "styled-components"
 aliases: ["styled components"]
@@ -41,7 +41,7 @@ software_status:
   note: "Project entered maintenance mode in March 2025 according to the official styled-components blog."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,6 +94,20 @@ fit:
     - {statement: "The project announced a maintenance-mode posture in March 2025, so new adoption carries longevity risk.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Styled-components targets React (and React Native) component styling.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "In TypeScript v6+ projects, import CSSProp directly without installing @types/styled-components."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:react-native"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Use the same styled-components import in React Native applications per the official basics documentation."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -103,19 +117,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "styled-components is distributed under the MIT License in the styled-components/styled-components repository on GitHub.", source_url: "https://github.com/styled-components/styled-components/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for styled-components describes its purpose, installation, and core APIs at the official site.", source_url: "https://styled-components.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms styled-components latest stable version 6.7.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/styled-components","source_tier":"tier2_registry_advisory","version_scope":"6.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:styled-components: versions.tracked_majors (source: https://registry.npmjs.org/styled-components).'
-    source_url: https://registry.npmjs.org/styled-components
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official styled-components/styled-components release styled-components@6.7.0 corresponds to recorded latest stable version 6.7.0.", source_url: "https://github.com/styled-components/styled-components/releases/tag/styled-components%406.7.0", source_tier: "tier1_official_primary", version_scope: "6.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official styled-components/styled-components releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/styled-components/styled-components/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official styled-components/styled-components releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/styled-components/styled-components/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/styled-components). npm time: major 0 last published 2016-10-13; major 3 first published 2018-01-22; zero publishes since || npm time: major 1 la…'
-    source_url: https://registry.npmjs.org/styled-components
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official styled-components API documentation Usage with TypeScript section states for v6+ you do not need to install @types/styled-components and can directly import the CSSProp."
+    source_url: "https://styled-components.com/docs/api"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official styled-components basics documentation React Native section states styled-components can be used with React Native in the same way and with the same import."
+    source_url: "https://styled-components.com/docs/basics"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

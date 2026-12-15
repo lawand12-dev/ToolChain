@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-beautiful-dnd"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React Beautiful DND"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-beautiful-dnd", github_repo: "atlassian/react-beautiful-dnd"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/atlassian/react-beautiful-dnd/tree/master/docs"
   repository: "https://github.com/atlassian/react-beautiful-dnd"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 13.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"13.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2017-08-10"},{"major":"2","status":"eol","released_at":"2017-08-22"},{"major":"3","status":"eol","released_at":"2017-11-28"},{"major":"4","status":"eol","released_at":"2018-01-11"},{"major":"5","status":"eol","released_at":"2018-02-23"},{"major":"6","status":"eol","released_at":"2018-03-13"},{"major":"7","status":"eol","released_at":"2018-04-11"},{"major":"8","status":"eol","released_at":"2018-07-03"},{"major":"9","status":"eol","released_at":"2018-08-09"},{"major":"10","status":"eol","released_at":"2018-11-11"},{"major":"11","status":"eol","released_at":"2019-04-15"},{"major":"12","status":"eol","released_at":"2019-10-28"},{"major":"13","status":"current","released_at":"2020-02-24"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-beautiful-dnd version 13.1.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-beautiful-dnd", "source_tier": "tier2_registry_advisory", "version_scope": "13.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,658,282 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-beautiful-dnd", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-beautiful-dnd module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-beautiful-dnd","source_tier":"tier2_registry_advisory","version_scope":"13.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-beautiful-dnd: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-beautiful-dnd).'
-    source_url: https://registry.npmjs.org/react-beautiful-dnd
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official atlassian/react-beautiful-dnd LICENSE file states Apache-2.0 license terms.", source_url: "https://raw.githubusercontent.com/atlassian/react-beautiful-dnd/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "13.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official atlassian/react-beautiful-dnd repository contains the react-beautiful-dnd source code.", source_url: "https://github.com/atlassian/react-beautiful-dnd", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official atlassian/react-beautiful-dnd release v13.1.1 confirms version 13.1.1.", source_url: "https://github.com/atlassian/react-beautiful-dnd/releases/tag/v13.1.1", source_tier: "tier1_official_primary", version_scope: "13.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official atlassian/react-beautiful-dnd repository is the source repository for react-beautiful-dnd."
+    source_url: "https://github.com/atlassian/react-beautiful-dnd"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:memoize-one for tech:react-beautiful-dnd: npm registry dependencies of react-beautiful-dnd@13.1.1: ^5.1.1 (source: https://registry.npmjs.org/react-beautiful-dnd).'
-    source_url: https://registry.npmjs.org/react-beautiful-dnd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official atlassian/react-beautiful-dnd package.json at tag v13.1.1 lists memoize-one ^5.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/atlassian/react-beautiful-dnd/v13.1.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official atlassian/react-beautiful-dnd package.json at tag v13.1.1 lists react-redux ^7.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/atlassian/react-beautiful-dnd/v13.1.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official atlassian/react-beautiful-dnd package.json at tag v13.1.1 lists redux ^4.0.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/atlassian/react-beautiful-dnd/v13.1.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official atlassian/react-beautiful-dnd repository README states the project is now archived."
+    source_url: "https://github.com/atlassian/react-beautiful-dnd"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react-redux for tech:react-beautiful-dnd: npm registry dependencies of react-beautiful-dnd@13.1.1: ^7.2.0 (source: https://registry.npmjs.org/react-beautiful-dnd).'
-    source_url: https://registry.npmjs.org/react-beautiful-dnd
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:redux for tech:react-beautiful-dnd: npm registry dependencies of react-beautiful-dnd@13.1.1: ^4.0.4 (source: https://registry.npmjs.org/react-beautiful-dnd).'
-    source_url: https://registry.npmjs.org/react-beautiful-dnd
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/atlassian/react-beautiful-dnd). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/atlassian/react-beautiful-dnd
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:soketi"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Soketi"
 aliases: ["soketi"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Soketi is distributed under the MIT License in the soketi/soketi repository on GitHub.", source_url: "https://github.com/soketi/soketi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Soketi documentation covers installing the server, app configuration, Pusher-protocol clients, channels, presence, and scaling.", source_url: "https://docs.soketi.app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms soketi/soketi latest stable version 1.6.1 (accessed 2026-12-12).","source_url":"https://github.com/soketi/soketi/releases/tag/1.6.1","source_tier":"tier2_registry_advisory","version_scope":"1.6.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:soketi: versions.tracked_majors (source: https://github.com/soketi/soketi/releases).'
-    source_url: https://github.com/soketi/soketi/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official soketi/soketi release 1.6.1 confirms latest stable version 1.6.1.", source_url: "https://github.com/soketi/soketi/releases/tag/1.6.1", source_tier: "tier1_official_primary", version_scope: "1.6.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official soketi/soketi releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/soketi/soketi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Soketi version was not verified in this revision; check the official Soketi releases."
   - "Managed hosting options and pricing for Soketi were not verified in this revision."

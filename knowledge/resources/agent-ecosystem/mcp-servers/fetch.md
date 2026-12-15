@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:fetch
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Fetch MCP Server
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; read-only fetching with prompt-injection surface.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -89,6 +89,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Installation requires Python 3.11.5 or newer (or a uvx-fetched interpreter)."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:uv"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "uvx fetches a suitable Python interpreter on its own when running mcp-server-fetch."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -115,6 +129,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "2026.12.11"
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official MCP fetch server README states installation requires Python 3.11.5 or newer and requires MCP Python SDK 2.x."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official MCP fetch server README says uvx fetches a suitable Python interpreter on its own."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/fetch/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:nextjs-commerce"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Next.js Commerce template"
 aliases: ["Next.js Commerce", "vercel/commerce"]
@@ -37,7 +37,7 @@ software_status:
   note: "Repository archived and template deprecated per README; development moved to vercel/shop — prefer the successor for new storefronts."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:nextjs", relation: "requires", conditions: "Next.js Commerce is a Next.js App Router storefront template using React Server Components and Server Actions.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "works_with", conditions: "The template builds its storefront UI with React Server Components, Suspense, and useOptimistic.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:shopify"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "This template Shopify provider implementation targets Shopify stores per the official README."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -66,12 +73,18 @@ evidence:
   - {id: "ev-001", claim: "The official vercel/commerce repository states it is archived and the template deprecated, with development moved to vercel/shop; the repository is MIT-licensed.", source_url: "https://github.com/vercel/commerce", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Next.js Commerce README describes a template using React Server Components, Server Actions, Suspense, and useOptimistic, run locally after linking Vercel and pulling environment variables.", source_url: "https://github.com/vercel/commerce/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "archived", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1 confirmed via Official vercel/commerce GitHub releases: /releases/latest redirects to the sole release tag 'v1' (archived template; ls-remote shows v1 is the only tag). (accessed 2026-12-12).", "source_url": "https://github.com/vercel/commerce/releases/tag/v1", "source_tier": "tier1_official_primary", "version_scope": "1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:nextjs-commerce: versions.tracked_majors (source: https://github.com/vercel/commerce/releases).'
-    source_url: https://github.com/vercel/commerce/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official vercel/commerce releases page publishes the template versioned releases."
+    source_url: "https://github.com/vercel/commerce/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Next.js Commerce README lists Shopify as this repository commerce provider (Providers: Shopify, this repository)."
+    source_url: "https://github.com/vercel/commerce/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact dependency and environment-variable set must be taken from the archived commit you fork; upstream no longer updates the template."
   - "Migration path to the successor vercel/shop template was not pinned for this record; follow the archived README pointer for new storefronts."

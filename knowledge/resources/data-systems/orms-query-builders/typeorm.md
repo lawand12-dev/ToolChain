@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:typeorm
-record_revision: 1
+record_revision: 2
 kind: library
 name: "TypeORM"
 summary: "TypeScript and JavaScript ORM supporting DataMapper and Active Record patterns across SQL and MongoDB databases."
@@ -18,7 +18,7 @@ external_ids:
   npm_package: typeorm
 links:
   official_site: "https://typeorm.io"
-  documentation: null
+  documentation: "https://typeorm.io/"
   repository: "https://github.com/typeorm/typeorm"
 license:
   spdx: "MIT"
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -93,43 +93,43 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TypeORM GitHub repository publishes the ORM under the MIT License.", source_url: "https://github.com/typeorm/typeorm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TypeORM documentation covers entities, repositories, DataSource configuration, and migrations.", source_url: "https://typeorm.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms typeorm latest stable version 1.1.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/typeorm","source_tier":"tier2_registry_advisory","version_scope":"1.1.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:typeorm: versions.tracked_majors (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^1.11.23 (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^4.4.3 (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dedent for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^1.7.2 (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^2.9.1 (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:typeorm: npm registry dependencies of typeorm@1.1.4: ^18.2.0 (source: https://registry.npmjs.org/typeorm).'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official typeorm/typeorm release 1.1.4 confirms typeorm version 1.1.4.", source_url: "https://github.com/typeorm/typeorm/releases/tag/1.1.4", source_tier: "tier1_official_primary", version_scope: "1.1.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official typeorm/typeorm releases page publishes the TypeORM release history used for tracked majors."
+    source_url: "https://github.com/typeorm/typeorm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official typeorm packages/typeorm/package.json lists dayjs ^1.11.23 as a dependency."
+    source_url: "https://raw.githubusercontent.com/typeorm/typeorm/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official typeorm packages/typeorm/package.json lists debug ^4.4.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/typeorm/typeorm/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official typeorm packages/typeorm/package.json lists dedent ^1.7.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/typeorm/typeorm/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official typeorm packages/typeorm/package.json lists tslib ^2.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/typeorm/typeorm/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official typeorm packages/typeorm/package.json lists yargs ^18.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/typeorm/typeorm/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TypeORM experimental features and driver-specific behavior were not verified in this record."

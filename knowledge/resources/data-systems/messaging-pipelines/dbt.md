@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:dbt
-record_revision: 1
+record_revision: 2
 kind: library
 name: "dbt"
 summary: "SQL-based transformation framework that builds, tests, and documents analytics models in the warehouse with versioned project code."
@@ -49,7 +49,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -141,109 +141,109 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "dbt Core GitHub repository publishes dbt Core under the Apache License 2.0.", source_url: "https://github.com/dbt-labs/dbt-core", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official dbt documentation describes models, refs, tests, documentation, and adapters for warehouse transformations.", source_url: "https://docs.getdbt.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dbt-labs/dbt-core latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/dbt-labs/dbt-core/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dbt: versions.tracked_majors (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: click<9.0,>=8.3.0 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: jinja2<4,>=3.1.3 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: jsonschema<5.0,>=4.19.1 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:mashumaro for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: mashumaro[msgpack]<3.18,>=3.9 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: networkx<4.0,>=2.3 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: packaging>20.9 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pathspec<1.1,>=0.9 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: protobuf<8.0,>=6.0 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pydantic<3 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: python-dotenv>=1.2 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pytz>=2015.7 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: pyyaml>=6.0 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: requests<3.0.0 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:sqlparse for tech:dbt: PyPI requires_dist of dbt-core@1.12.8: sqlparse<0.7.0,>=0.5.5 (source: https://pypi.org/pypi/dbt-core/json).'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official dbt-labs/dbt-core release v2.0.15 confirms latest stable version 2.0.15.", source_url: "https://github.com/dbt-labs/dbt-core/releases/tag/v2.0.15", source_tier: "tier1_official_primary", version_scope: "2.0.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dbt-labs/dbt-core releases page publishes the dbt release history used for tracked majors, including the 2.x line."
+    source_url: "https://github.com/dbt-labs/dbt-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares click>=8.3.0,<9.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares Jinja2>=3.1.3,<4 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares jsonschema>=4.19.1,<5.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares mashumaro[msgpack]>=3.9,<3.18 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares networkx>=2.3,<4.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares packaging>20.9 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares pathspec>=0.9,<1.1 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares protobuf>=6.0,<8.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares pydantic<3 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares python-dotenv>=1.2 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares pytz>=2015.7 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares pyyaml>=6.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares requests<3.0.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official dbt-labs/dbt-core core/pyproject.toml at tag v1.12.8 declares sqlparse>=0.5.5,<0.7.0 as a core dependency."
+    source_url: "https://github.com/dbt-labs/dbt-core/blob/v1.12.8/core/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.8"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: 'Staging draft evidence: context draft applied to tech:dbt: pricing.tiers (source: https://www.getdbt.com/pricing).'
     source_url: https://www.getdbt.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-020
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dbt-core/json). pypi releases: major 0 last published 2021-11-29; major 2 first published 2026-06-01; zero publishes since'
-    source_url: https://pypi.org/pypi/dbt-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-020"
+    claim: "Official dbt-labs/dbt-core releases page lists dbt releases with their publication dates."
+    source_url: "https://github.com/dbt-labs/dbt-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "dbt Cloud pricing and edition feature boundaries were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:compose-multiplatform"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Compose Multiplatform"
 aliases: ["Compose for Mobile and Desktop", "JetBrains Compose"]
@@ -31,7 +31,7 @@ software_status:
   note: "Compose Multiplatform versions track Kotlin and AndroidX Compose releases; pin the Compose compiler/plugin versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,20 @@ fit:
     - {statement: "Shared Compose UI reduces duplicate screens across Kotlin targets, but each platform still needs native entry points, lifecycle, and testing.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:flutter", relation: "alternative_to", conditions: "Compose Multiplatform shares Kotlin Compose UI; Flutter shares Dart UI rendered by its own engine.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:kotlin"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compose Multiplatform projects are Kotlin Multiplatform projects with shared Kotlin Compose UI code."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:gradle"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compose Multiplatform is added and built through the Compose Multiplatform Gradle plugin in Gradle builds."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -68,18 +82,30 @@ evidence:
     source_url: "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms JetBrains/compose-multiplatform latest stable version 1.13.0 (accessed 2026-12-12)."
-    source_url: https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official JetBrains/compose-multiplatform release v1.13.0 confirms latest stable version 1.13.0."
+    source_url: "https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.13.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:compose-multiplatform: versions.tracked_majors (source: https://github.com/JetBrains/compose-multiplatform/releases).'
-    source_url: https://github.com/JetBrains/compose-multiplatform/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official JetBrains/compose-multiplatform releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/JetBrains/compose-multiplatform/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "JetBrains Compose Multiplatform getting-started documentation describes adding Compose Multiplatform to a Kotlin Multiplatform project using the Compose Multiplatform Gradle plugin."
+    source_url: "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "JetBrains Compose Multiplatform getting-started documentation describes building the project with Gradle through the Compose Multiplatform Gradle plugin."
+    source_url: "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "cross_platform_ui"

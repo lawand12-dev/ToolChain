@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:micro-editor"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Micro"
 aliases: ["micro editor", "micro text editor"]
@@ -35,7 +35,7 @@ software_status:
   note: "Single-binary terminal editor with mouse support and a Lua plugin system; a friendlier on-ramp than modal editors for quick edits."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,20 @@ fit:
     - {statement: "Immediate usability and a tiny single binary, traded against less modal-editor depth and a smaller plugin ecosystem.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are terminal editors; Micro emphasises sane defaults and mouse use, Neovim emphasises modal editing and Lua extensibility.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Micro plugins are written in Lua per the official README feature list."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:go"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Micro is built for Go platforms; the README states it should work on all platforms Go runs on."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "terminal_shell"]
@@ -65,19 +79,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official zyedidia/micro repository publishes Micro under the MIT licence.", source_url: "https://github.com/zyedidia/micro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Micro README documents installation, keybindings, options, and the Lua plugin system.", source_url: "https://github.com/zyedidia/micro/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms zyedidia/micro latest stable version 2.0.15 (accessed 2026-12-12).","source_url":"https://github.com/zyedidia/micro/releases/tag/v2.0.15","source_tier":"tier2_registry_advisory","version_scope":"2.0.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:micro-editor: versions.tracked_majors (source: https://github.com/zyedidia/micro/releases).'
-    source_url: https://github.com/zyedidia/micro/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/zyedidia/micro/releases?per_page=100&page=1). github releases zyedidia/micro: major 1 last tag v1.4.1 published 2018-08-10; major 2 first tag v…'
-    source_url: https://api.github.com/repos/zyedidia/micro/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official micro-editor/micro release v2.0.15 confirms latest stable version 2.0.15 (canonical repo; zyedidia/micro redirects here).", source_url: "https://github.com/micro-editor/micro/releases/tag/v2.0.15", source_tier: "tier1_official_primary", version_scope: "2.0.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official micro-editor/micro releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/micro-editor/micro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official micro-editor/micro releases page lists 2.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/micro-editor/micro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Micro README feature list says its plugin system plugins are written in Lua."
+    source_url: "https://github.com/micro-editor/micro/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Micro README says Micro should work on all the platforms Go runs on."
+    source_url: "https://github.com/micro-editor/micro/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

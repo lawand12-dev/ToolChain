@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Spin"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Built on Wasmtime; SDKs for Rust, Go, JavaScript/TypeScript, Python, and managed Fermyon Cloud hosting."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"4.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-03-31"},{"major":"1","status":"eol","released_at":"2023-03-21","snapshot_path":"knowledge/versions/tech-spin/1.md","migration_url":"https://api.github.com/repos/fermyon/spin/releases?per_page=100&page=1"},{"major":"2","status":"unknown","released_at":"2023-11-03"},{"major":"3","status":"unknown","released_at":"2024-11-08"},{"major":"4","status":"current","released_at":"2026-04-20"}]}
 fit:
   use_when:
@@ -40,23 +40,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:wasmtime", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Spin is built on Wasmtime as its WebAssembly execution engine.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Write Spin components with the Rust SDK and language guide linked from the official README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:go"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Go/TinyGo SDK support exists for Spin components, with per-feature support varying in the README table."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Spin components run sandboxed with declared capabilities only; audit component dependencies and secrets granted via variables/stores."}
 evidence:
   - {"id": "ev-001", "claim": "The fermyon/spin repository LICENSE states Spin is distributed under the Apache License 2.0.", "source_url": "https://github.com/fermyon/spin/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Spin documentation describes Spin as a framework for developing and running serverless applications with WebAssembly.", "source_url": "https://developer.fermyon.com/spin/v3/documentation", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.3.1 confirmed via GitHub releases/latest redirects to tag v4.3.1 (official repo renamed fermyon/spin -> spinframework/spin). (accessed 2026-12-12).", "source_url": "https://github.com/spinframework/spin/releases/tag/v4.3.1", "source_tier": "tier1_official_primary", "version_scope": "4.3.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:spin: versions.tracked_majors (source: https://github.com/fermyon/spin/releases).'
-    source_url: https://github.com/fermyon/spin/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official spinframework/spin releases page (repository renamed from fermyon/spin) publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/spinframework/spin/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official spinframework/spin releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/spinframework/spin/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/fermyon/spin/releases?per_page=100&page=1). github releases fermyon/spin: major 0 last tag v0.10.1 published 2023-03-08; major 3 first tag v3.0…'
-    source_url: https://api.github.com/repos/fermyon/spin/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Spin README links language guides for Rust, JavaScript, Python, and Go components and its feature table lists Rust SDK support."
+    source_url: "https://raw.githubusercontent.com/spinframework/spin/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Spin README feature table lists Tiny Go SDK support and links the Go language guide for Spin components."
+    source_url: "https://raw.githubusercontent.com/spinframework/spin/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Spin release minor was not recorded; check spin.fermyon.com/releases before pinning an SDK or runtime version."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ultralytics"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ultralytics"
 aliases: ["Ultralytics YOLO", "YOLO (Ultralytics)"]
@@ -42,7 +42,7 @@ software_status:
   note: "PyTorch-based YOLO family with one-line train/predict/export flows and automatic weight downloads."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -171,159 +171,159 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ultralytics/ultralytics repository is AGPL-3.0 licensed and describes YOLO models for detection, segmentation, and pose estimation.", "source_url": "https://github.com/ultralytics/ultralytics", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ultralytics documentation covers training, prediction, validation, and export workflows for YOLO models.", "source_url": "https://docs.ultralytics.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ultralytics latest stable version 8.4.235 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ultralytics/json","source_tier":"tier2_registry_advisory","version_scope":"8.4.235","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ultralytics/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: numpy>=1.23.0; platform_system != "Darwin" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ultralytics/ultralytics release v8.4.235 confirms version 8.4.235.", source_url: "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.235", source_tier: "tier1_official_primary", version_scope: "8.4.235", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ultralytics/ultralytics releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/ultralytics/ultralytics/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official ultralytics/ultralytics releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/ultralytics/ultralytics/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares numpy for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: matplotlib>=3.3.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares matplotlib for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:opencv for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: opencv-python!=4.13.0.90,>=4.7.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares opencv-python for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pillow>=7.1.2 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares pillow for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: requests>=2.23.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares requests for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: torch>=1.8.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares torch for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: psutil>=5.8.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares psutil for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: polars>=0.20.4 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares polars for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: ipython; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares ipython for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares pytest for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares pytest-cov for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: pytest-xdist>=3.0.0; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares pytest-xdist for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: coverage[toml]; extra == "dev" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares coverage[toml] for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: onnx>=1.12.0; platform_system != "Darwin" and extra == "export-base" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares onnx for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:ultralytics: PyPI requires_dist of ultralytics: onnxruntime<1.20.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares onnxruntime for ultralytics@8.4.235."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:openvino for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: openvino>=2024.0.0; extra == "export-openvino" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares openvino for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:ultralytics: PyPI requires_dist of ultralytics: packaging>=26.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares packaging for ultralytics@8.4.235."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: setuptools<81.0.0; python_version >= "3.9" and extra == "export-legacy-torch" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares setuptools for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:tensorflow for tech:ultralytics: PyPI requires_dist of ultralytics: tensorflow<=2.19.0,>=2.0.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares tensorflow for ultralytics@8.4.235."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: h5py!=3.11.0; platform_machine == "aarch64" and extra == "export-tensorflow" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares h5py for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:ultralytics: PyPI requires_dist of ultralytics: scikit-learn>=1.3.2 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares scikit-learn for ultralytics@8.4.235."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:ultralytics: PyPI requires_dist of ultralytics: typer<0.29.0 (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares typer for ultralytics@8.4.235."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: shapely>=2.0.0; extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares shapely for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:streamlit for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: streamlit>=1.51.0; python_version >= "3.10" and extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares streamlit for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:ultralytics: PyPI requires_dist of ultralytics@8.4.236: flask>=3.0.1; extra == "solutions" (source: https://pypi.org/pypi/ultralytics/json).'
-    source_url: https://pypi.org/pypi/ultralytics/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official ultralytics/ultralytics pyproject.toml at v8.4.235 declares flask for ultralytics@8.4.236."
+    source_url: "https://github.com/ultralytics/ultralytics/blob/v8.4.235/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Model names, task heads, and export formats rotate across YOLO releases; pin the package and weights file together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

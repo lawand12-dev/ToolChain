@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nivo-bar"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Nivo Bar"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@nivo/bar", github_repo: "plouc/nivo"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://nivo.rocks"
   repository: https://github.com/plouc/nivo
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.99.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.99.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2017-12-05"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @nivo/bar version 0.99.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@nivo%2fbar", "source_tier": "tier2_registry_advisory", "version_scope": "0.99.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,410,511 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@nivo/bar", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @nivo/bar module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40nivo%2Fbar","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nivo-bar: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40nivo%2Fbar).'
-    source_url: https://registry.npmjs.org/%40nivo%2Fbar
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official plouc/nivo packages/bar/package.json at tag v0.99.0 lists license MIT.", source_url: "https://raw.githubusercontent.com/plouc/nivo/v0.99.0/packages/bar/package.json", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official plouc/nivo repository contains the nivo source code.", source_url: "https://github.com/plouc/nivo", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official plouc/nivo release v0.99.0 confirms version 0.99.0.", source_url: "https://github.com/plouc/nivo/releases/tag/v0.99.0", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official plouc/nivo repository is the source repository for the @nivo/bar package."
+    source_url: "https://github.com/plouc/nivo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:nivo-bar: links.repository (source: https://github.com/plouc/nivo).'
-    source_url: https://github.com/plouc/nivo
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official plouc/nivo repository is the source repository for the @nivo/bar package."
+    source_url: "https://github.com/plouc/nivo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:nivo-core for tech:nivo-bar: npm registry dependencies of @nivo/bar@0.99.0: 0.99.0 (source: https://registry.npmjs.org/%40nivo%2Fbar).'
-    source_url: https://registry.npmjs.org/%40nivo%2Fbar
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:react-spring-web for tech:nivo-bar: npm registry dependencies of @nivo/bar@0.99.0: 9.4.5 || ^9.7.2 || ^10.0 (source: https://registry.npmjs.org/%40nivo%2Fbar).'
-    source_url: https://registry.npmjs.org/%40nivo%2Fbar
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:nivo-bar: npm registry dependencies of @nivo/bar@0.99.0: ^4.17.21 (source: https://registry.npmjs.org/%40nivo%2Fbar).'
-    source_url: https://registry.npmjs.org/%40nivo%2Fbar
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official plouc/nivo packages/bar/package.json at tag v0.99.0 lists @nivo/core workspace:* as a dependency."
+    source_url: "https://raw.githubusercontent.com/plouc/nivo/v0.99.0/packages/bar/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.99.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official plouc/nivo packages/bar/package.json at tag v0.99.0 lists @react-spring/web 9.4.5 || ^9.7.2 || ^10.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/plouc/nivo/v0.99.0/packages/bar/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.99.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official plouc/nivo packages/bar/package.json at tag v0.99.0 lists lodash ^4.17.21 as a dependency."
+    source_url: "https://raw.githubusercontent.com/plouc/nivo/v0.99.0/packages/bar/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.99.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

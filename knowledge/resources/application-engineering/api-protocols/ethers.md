@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ethers"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Ethers.js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ethers", github_repo: "ethers-io/ethers"}
 links:
   official_site: "https://ethers.org"
-  documentation: null
+  documentation: "https://docs.ethers.org/v6/"
   repository: "https://github.com/ethers-io/ethers"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.17.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.17.0","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2017-04-05"},{"major":"3","status":"eol","released_at":"2018-03-05","snapshot_path":"knowledge/versions/tech-ethers/3.md","migration_url":"https://registry.npmjs.org/ethers"},{"major":"4","status":"unknown","released_at":"2018-09-28"},{"major":"5","status":"unknown","released_at":"2020-06-13"},{"major":"6","status":"current","released_at":"2023-02-03"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists ethers version 6.17.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ethers", "source_tier": "tier2_registry_advisory", "version_scope": "6.17.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 5,296,033 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ethers", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms ethers module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ethers","source_tier":"tier2_registry_advisory","version_scope":"6.17.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ethers: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ethers).'
-    source_url: https://registry.npmjs.org/ethers
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ethers-io/ethers.js LICENSE.md at v6.17.0 states MIT license terms.", source_url: "https://github.com/ethers-io/ethers.js/blob/v6.17.0/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "6.17.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ethers-io/ethers.js releases page publishes versioned releases and release activity for Ethers.js.", source_url: "https://github.com/ethers-io/ethers.js/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ethers-io/ethers.js release v6.17.0 confirms latest stable version 6.17.0.", source_url: "https://github.com/ethers-io/ethers.js/releases/tag/v6.17.0", source_tier: "tier1_official_primary", version_scope: "6.17.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ethers-io/ethers.js repository contains the Ethers.js source code and project documentation."
+    source_url: "https://github.com/ethers-io/ethers.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:ethers: npm registry dependencies of ethers@6.17.0: 22.7.5 (source: https://registry.npmjs.org/ethers).'
-    source_url: https://registry.npmjs.org/ethers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ethers-io/ethers.js package.json at v6.17.0 declares @types/node as a dependency of ethers@6.17.0."
+    source_url: "https://github.com/ethers-io/ethers.js/blob/v6.17.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:ethers: npm registry dependencies of ethers@6.17.0: 2.7.0 (source: https://registry.npmjs.org/ethers).'
-    source_url: https://registry.npmjs.org/ethers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ethers-io/ethers.js package.json at v6.17.0 declares tslib as a dependency of ethers@6.17.0."
+    source_url: "https://github.com/ethers-io/ethers.js/blob/v6.17.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:ethers: npm registry dependencies of ethers@6.17.0: 8.21.0 (source: https://registry.npmjs.org/ethers).'
-    source_url: https://registry.npmjs.org/ethers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ethers-io/ethers.js package.json at v6.17.0 declares ws as a dependency of ethers@6.17.0."
+    source_url: "https://github.com/ethers-io/ethers.js/blob/v6.17.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ethers). npm time: major 2 last published 2018-02-08; major 5 first published 2019-03-08; zero publishes since || npm time: major 3 last publishe…'
-    source_url: https://registry.npmjs.org/ethers
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ethers-io/ethers.js releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/ethers-io/ethers.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

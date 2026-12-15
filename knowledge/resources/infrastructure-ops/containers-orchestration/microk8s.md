@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:microk8s"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "MicroK8s"
 aliases: ["MicroK8s (Canonical)"]
@@ -38,7 +38,7 @@ software_status:
   note: "Canonical's snap-packaged distribution; snap channel revisions and bundled Kubernetes versions roll on Canonical's release cadence."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,6 +73,13 @@ relationships:
     conditions: "Snap-packaged upstream Kubernetes alternative to K3s for single-node/edge clusters where Canonical packaging fits."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MicroK8s integrates Helm through its microk8s-helm wrapper scripts in the official repository; docs-site Helm page was not reachable, so this is conditional."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -92,18 +99,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms canonical/microk8s latest stable version 1.36 (accessed 2026-12-12)."
-    source_url: https://github.com/canonical/microk8s/releases/tag/v1.36
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official canonical/microk8s release v1.36 confirms latest stable version 1.36."
+    source_url: "https://github.com/canonical/microk8s/releases/tag/v1.36"
+    source_tier: "tier1_official_primary"
     version_scope: "1.36"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:microk8s: versions.tracked_majors (source: https://github.com/canonical/microk8s/releases).'
-    source_url: https://github.com/canonical/microk8s/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official canonical/microk8s releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/canonical/microk8s/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MicroK8s repository ships microk8s-helm and microk8s-helm3 wrapper scripts integrating the Helm CLI with the cluster."
+    source_url: "https://github.com/canonical/microk8s/blob/master/microk8s-resources/wrappers/microk8s-helm.wrapper"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current snap channel/Kubernetes version mapping is not pinned here; check official MicroK8s docs and snap channels before pinning."
 spec:

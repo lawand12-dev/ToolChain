@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:networkx"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "networkx"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.7 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.7","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2007-04-13"},{"major":"1","status":"eol","released_at":"2010-01-11","snapshot_path":"knowledge/versions/tech-networkx/1.md","migration_url":"https://pypi.org/pypi/networkx/json"},{"major":"2","status":"unknown","released_at":"2017-09-20"},{"major":"3","status":"current","released_at":"2023-01-08"}]}
 fit:
   use_when:
@@ -108,129 +108,129 @@ relationships:
     evidence_ids: ["ev-022"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists networkx version 3.7 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/networkx/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official networkx/networkx LICENSE.txt states NetworkX is distributed with the 3-clause BSD license.", source_url: "https://raw.githubusercontent.com/networkx/networkx/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "3.7", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 309,907,225 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/networkx", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms networkx module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/networkx/json","source_tier":"tier2_registry_advisory","version_scope":"3.7","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:networkx: versions.tracked_majors (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official networkx/networkx release networkx-3.7 confirms version 3.7.", source_url: "https://github.com/networkx/networkx/releases/tag/networkx-3.7", source_tier: "tier1_official_primary", version_scope: "3.7", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official networkx/networkx releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/networkx/networkx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official networkx/networkx repository is maintained by networkx."
+    source_url: "https://github.com/networkx/networkx"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:networkx: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/networkx/networkx).'
-    source_url: https://github.com/networkx/networkx
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official networkx package manifest lists virtualenv as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official networkx package manifest lists numpy>=2.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official networkx package manifest lists scipy>=1.15 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official networkx package manifest lists matplotlib>=3.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official networkx package manifest lists pandas>=2.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official networkx package manifest lists mypy>=1.15 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official networkx package manifest lists sphinx>=8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official networkx package manifest lists pillow>=10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official networkx package manifest lists contextily>=1.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official networkx package manifest lists scikit-learn>=1.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official networkx package manifest lists lxml>=4.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official networkx package manifest lists sympy>=1.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official networkx package manifest lists build>=0.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official networkx package manifest lists wheel>=0.40 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official networkx package manifest lists pytest>=7.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official networkx package manifest lists pytest-cov>=4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official networkx package manifest lists pytest-xdist>=3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/networkx/networkx/networkx-3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official networkx/networkx releases page lists networkx releases with their publication dates."
+    source_url: "https://github.com/networkx/networkx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:networkx: PyPI requires_dist of networkx@3.7: virtualenv; extra == "benchmarking" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:networkx: PyPI requires_dist of networkx@3.7: numpy>=2.2; extra == "default" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:networkx: PyPI requires_dist of networkx@3.7: scipy>=1.15; extra == "default" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:networkx: PyPI requires_dist of networkx@3.7: matplotlib>=3.10; extra == "default" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:networkx: PyPI requires_dist of networkx@3.7: pandas>=2.3; extra == "default" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:networkx: PyPI requires_dist of networkx@3.7: mypy>=1.15; extra == "developer" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:networkx: PyPI requires_dist of networkx@3.7: sphinx>=8.0; extra == "doc" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:networkx: PyPI requires_dist of networkx@3.7: pillow>=10; extra == "doc" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:contextily for tech:networkx: PyPI requires_dist of networkx@3.7: contextily>=1.6; extra == "example" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:networkx: PyPI requires_dist of networkx@3.7: scikit-learn>=1.6; extra == "example" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:networkx: PyPI requires_dist of networkx@3.7: lxml>=4.6; extra == "extra" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:networkx: PyPI requires_dist of networkx@3.7: sympy>=1.10; extra == "extra" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:networkx: PyPI requires_dist of networkx@3.7: build>=0.10; extra == "release" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:networkx: PyPI requires_dist of networkx@3.7: wheel>=0.40; extra == "release" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:networkx: PyPI requires_dist of networkx@3.7: pytest>=7.2; extra == "test" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:networkx: PyPI requires_dist of networkx@3.7: pytest-cov>=4.0; extra == "test" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:networkx: PyPI requires_dist of networkx@3.7: pytest-xdist>=3.0; extra == "test" (source: https://pypi.org/pypi/networkx/json).'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/networkx/json). pypi releases: major 0 last published 2008-11-18; major 2 first published 2017-09-20; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/networkx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

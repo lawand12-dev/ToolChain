@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lens"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Lens (Kubernetes IDE)"
 aliases: []
@@ -57,7 +57,7 @@ software_status:
   note: "Proprietary-ish desktop product (source-available components); exact licence terms belong on official Lens docs and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,6 +103,13 @@ relationships:
     conditions: "Graphical multi-cluster management alternative to Rancher for teams preferring a local desktop IDE over a server-hosted Rancher UI."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lens documentation covers managing Helm charts and browsing Helm releases in a cluster."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -122,30 +129,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms lensapp/lens latest stable version 2024.1.300751-latest and license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/lensapp/lens/releases/tag/v2024.1.300751-latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official lensapp/lens release v2024.1.300751-latest confirms latest stable version 2024.1.300751-latest."
+    source_url: "https://github.com/lensapp/lens/releases/tag/v2024.1.300751-latest"
+    source_tier: "tier1_official_primary"
     version_scope: "2024.1.300751-latest"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lens: versions.tracked_majors (source: https://github.com/lensapp/lens/releases).'
-    source_url: https://github.com/lensapp/lens/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official lensapp/lens releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/lensapp/lens/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:lens: pricing.tiers (source: https://lensapp.io/pricing/).'
     source_url: https://lensapp.io/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/lensapp/lens/releases?per_page=100&page=1). github releases lensapp/lens: major 3 last tag v3.6.10 published 2021-01-20; major 6 first tag v6.0…'
-    source_url: https://api.github.com/repos/lensapp/lens/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official lensapp/lens releases page lists versioned releases."
+    source_url: "https://github.com/lensapp/lens/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Lens documentation includes managing Helm charts and a Helm section with Helm Charts and Releases views for clusters."
+    source_url: "https://docs.lenshq.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current Lens pricing tiers, licence terms for commercial use, and extension/updates policy are not pinned here; check official Lens docs/pricing before standardising a team on it."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:primevue"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PrimeVue"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Upstream primefaces/primevue states security fixes only, with development continuing at PrimeUI; existing MIT versions remain MIT."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,19 +80,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Existing PrimeVue versions published under MIT remain MIT; the primefaces/primevue repository states security fixes only and development continuing at PrimeUI.", source_url: "https://github.com/primefaces/primevue", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official PrimeVue site describes a Vue UI component library with 90+ components installed via the primevue npm package.", source_url: "https://primevue.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms primevue latest stable version 5.0.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primevue","source_tier":"tier2_registry_advisory","version_scope":"5.0.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:primevue: versions.tracked_majors (source: https://registry.npmjs.org/primevue).'
-    source_url: https://registry.npmjs.org/primevue
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official PrimeVue changelog lists version 5.0.6.", source_url: "https://primevue.org/changelog", source_tier: "tier1_official_primary", version_scope: "5.0.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official PrimeVue changelog lists 5.x releases including 5.0.6, used for tracked major 5."
+    source_url: "https://primevue.org/changelog"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/primevue). npm time: major 0 last published 2018-12-04; major 2 first published 2020-05-15; zero publishes since || npm time: major 1 last publis…'
-    source_url: https://registry.npmjs.org/primevue
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official PrimeVue changelog lists 5.0.6 as a current 5.x release, used for lifecycle classification of tracked major 5."
+    source_url: "https://primevue.org/changelog"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable primevue version was not pinned in this revision; check official PrimeVue and PrimeUI releases."
   - "Exact current PrimeUI licence and migration terms were not pinned in this revision."

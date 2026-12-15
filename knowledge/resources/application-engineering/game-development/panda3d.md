@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:panda3d"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Panda3D"
 aliases: ["Panda3D Engine"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "Panda3D applications can be authored through its Python API on desktop platforms.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:threejs", relation: "alternative_to", status: "conditional", conditions: "Three.js renders 3D in the browser with JavaScript; Panda3D is a native engine with Python and C++ APIs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cpp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Panda3D is designed for Python and C++ programming, including its native C++ API."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -60,13 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Panda3D is distributed under the BSD-3-Clause license in the panda3d/panda3d repository on GitHub.", source_url: "https://github.com/panda3d/panda3d/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Panda3D documentation covers installation, the ShowBase application, scene graph, collision, lighting, and deployment.", source_url: "https://docs.panda3d.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms panda3d latest stable version 1.10.16 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/panda3d/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.16","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:panda3d: versions.tracked_majors (source: https://pypi.org/pypi/panda3d/json).'
-    source_url: https://pypi.org/pypi/panda3d/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official panda3d/panda3d release v1.10.16 confirms latest stable version 1.10.16.", source_url: "https://github.com/panda3d/panda3d/releases/tag/v1.10.16", source_tier: "tier1_official_primary", version_scope: "1.10.16", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official panda3d/panda3d releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/panda3d/panda3d/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Panda3D site describes Panda3D as an open-source, cross-platform game engine designed for Python and C++ programming."
+    source_url: "https://www.panda3d.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Panda3D releases."
   - "Current Panda3D platform packaging specifics were not pinned here."

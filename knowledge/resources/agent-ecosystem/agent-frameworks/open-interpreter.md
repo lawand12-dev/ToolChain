@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:open-interpreter
-record_revision: 1
+record_revision: 3
 kind: framework
 name: Open Interpreter
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Python natural-language computer interface; exact latest version and license were not pinned here, so no SPDX identifier is claimed."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,6 +71,20 @@ relationships:
   conditions: Both drive LLM tool/code execution; Open Interpreter is a ready interactive computer CLI, the OpenAI Agents SDK is a library for building your own agents.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:python"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Install the Python Open Interpreter via pip and use it from Python with from interpreter import interpreter."
+  status: "verified"
+  evidence_ids: ["ev-006"]
+- target_id: "tech:ollama"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Point Open Interpreter at a local Ollama OpenAI-compatible server via api_base, or use local mode."
+  status: "verified"
+  evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -90,24 +104,36 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms open-interpreter latest stable version 0.4.3 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/open-interpreter/json
-  source_tier: tier2_registry_advisory
-  version_scope: "0.4.3"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "GitHub latest release confirms openinterpreter/open-interpreter license Apache-2.0 (accessed 2026-12-12)."
-  source_url: https://github.com/openinterpreter/open-interpreter/releases/latest
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "The endolith/open-interpreter releases page publishes releases for the community-maintained Python continuation of Open Interpreter, which the canonical openinterpreter/openinterpreter README identifies as where the original Python project lives on."
+  source_url: "https://github.com/endolith/open-interpreter/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Canonical openinterpreter/openinterpreter LICENSE contains Apache-2.0 text; original URL redirects here and README notes the Python project lives on at endolith/open-interpreter."
+  source_url: "https://raw.githubusercontent.com/openinterpreter/openinterpreter/main/LICENSE"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: "Official pricing page states: Apache-2.0 licensed open-source coding agent repository per official GitHub repository (now openinterpreter/openinterpreter). (accessed 2026-12-12)."
   source_url: https://github.com/openinterpreter/open-interpreter
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: "ev-006"
+  claim: "Community-maintained Python Open Interpreter README states it lets LLMs run code and shell commands locally including Python, installs via pip, and provides a Python package used as from interpreter import interpreter."
+  source_url: "https://raw.githubusercontent.com/endolith/open-interpreter/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-007"
+  claim: "Community-maintained Python Open Interpreter README describes running locally against OpenAI-compatible servers including Ollama, LM Studio and Jan.ai via api_base, or with --local."
+  source_url: "https://raw.githubusercontent.com/endolith/open-interpreter/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - License SPDX identifier was not pinned here (MIT was not evidenced in this verification), so license.spdx is null rather than guessed.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:glommio"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Glommio"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Thread-per-core design on io_uring; Linux-only benefit must be measured against Tokio before adoption."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "0.7.0", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2021-07-15"}]}
 fit:
   use_when:
@@ -40,22 +40,48 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Glommio is an async runtime library for Rust programs built on io_uring.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:tokio"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Rust async runtimes; Glommio is thread-per-core on io_uring (Linux) while Tokio uses thread pools."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Glommio thread-per-core apps run on Kubernetes when pods are matched to physical cores and not oversubscribed."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": ["network_outbound", "filesystem_read_write"], "trust_notes": "io_uring submissions run with process privileges; validate untrusted input, keep glommio patched, and confirm kernel and io_uring availability on target hosts."}
 evidence:
   - {"id": "ev-001", "claim": "The DataDog/glommio repository LICENSE states Glommio is distributed under the MIT License.", "source_url": "https://github.com/DataDog/glommio/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Glommio documentation describes a thread-per-core Rust async runtime built on io_uring for networking and storage.", "source_url": "https://docs.rs/glommio/latest/glommio/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:glommio: versions.latest_stable (source: https://github.com/DataDog/glommio/releases/tag/v0.7.0).'
-    source_url: https://github.com/DataDog/glommio/releases/tag/v0.7.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official DataDog/glommio release v0.7.0 publishes version 0.7.0."
+    source_url: "https://github.com/DataDog/glommio/releases/tag/v0.7.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official DataDog/glommio releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/DataDog/glommio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "DataDog's Glommio announcement contrasts Glommio per-thread io_uring rings with Tokio thread pools for file I/O."
+    source_url: "https://www.datadoghq.com/blog/engineering/introducing-glommio/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:glommio: versions.tracked_majors (source: https://github.com/DataDog/glommio/releases).'
-    source_url: https://github.com/DataDog/glommio/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "DataDog's Glommio announcement states thread-per-core applications will run on any Kubernetes infrastructure when matched to physical cores."
+    source_url: "https://www.datadoghq.com/blog/engineering/introducing-glommio/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable glommio minor and release cadence were not recorded; benchmark on target kernels before adopting for production services."
 spec:

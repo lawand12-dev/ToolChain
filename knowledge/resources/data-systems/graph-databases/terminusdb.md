@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:terminusdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "TerminusDB"
 aliases: ["Terminus"]
@@ -43,7 +43,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -90,6 +90,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both query connected data; TerminusDB versions document-graph data with branching while Neo4j excels at property graph traversal.", evidence_ids: ["ev-002"]}
   - {target_id: tech:janusgraph, relation: alternative_to, status: conditional, conditions: "Both store graphs; TerminusDB emphasizes versioned RDF documents while JanusGraph is a distributed property graph on Cassandra or HBase backends.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:graphql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TerminusDB can be queried through its GraphQL API documented in the official how-to guide."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -102,26 +109,32 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TerminusDB GitHub repository is a primary source for the versioned document-graph database implementation.", source_url: "https://github.com/terminusdb/terminusdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TerminusDB documentation covers branches, schemas, GraphQL, and WOQL querying.", source_url: "https://terminusdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms terminusdb/terminusdb latest stable version 12.0.9 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9","source_tier":"tier2_registry_advisory","version_scope":"12.0.9","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Official pricing page states: Official site: 'Open source, Apache-2.0. Free to run locally or self-host' and FAQ says commercial work focuses on enterprise deployment, support and managed paths; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://terminusdb.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:terminusdb: versions.tracked_majors (source: https://github.com/terminusdb/terminusdb/releases).'
-    source_url: https://github.com/terminusdb/terminusdb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official terminusdb/terminusdb GitHub release v12.0.9 confirms latest stable version 12.0.9.", source_url: "https://github.com/terminusdb/terminusdb/releases/tag/v12.0.9", source_tier: "tier1_official_primary", version_scope: "12.0.9", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official TerminusDB site states TerminusDB is open source, Apache-2.0, and free to run locally or self-host.", source_url: "https://terminusdb.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official terminusdb/terminusdb GitHub releases page publishes the 12.x release history used for tracked majors."
+    source_url: "https://github.com/terminusdb/terminusdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TerminusDB pricing page describes TerminusDB pricing and self-hosting options."
+    source_url: "https://terminusdb.com/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: context draft applied to tech:terminusdb: pricing.tiers (source: https://terminusdb.com/pricing/).'
-    source_url: https://terminusdb.com/pricing/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official terminusdb/terminusdb GitHub tags page lists released TerminusDB version tags."
+    source_url: "https://github.com/terminusdb/terminusdb/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1). github releases terminusdb/terminusdb: major 1 last tag v1.1.3 published 2020-01-23; major…'
-    source_url: https://api.github.com/repos/terminusdb/terminusdb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official TerminusDB documentation includes a how-to guide for querying TerminusDB with GraphQL."
+    source_url: "https://terminusdb.com/docs/how-to-query-with-graphql/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TerminusDB license terms, edition limits, and hosted options were not verified in this record."

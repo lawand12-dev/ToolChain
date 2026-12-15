@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:smol"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "smol"
 aliases: ["smol runtime"]
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Minimal building-block runtime from the smol-rs collective; complement to async-io and async-executor crates."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"2.0.2","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2022-11-29"},{"major":"2","status":"current","released_at":"2023-12-31"}]}
 fit:
   use_when:
@@ -40,23 +40,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "smol is an async runtime library for Rust programs using async-io and async-task building blocks.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:tokio"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Tokio-based libraries can be used with smol through the async-compat adapter."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Add smol as a Cargo crate dependency from crates.io in Rust projects."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": ["network_outbound", "filesystem_read_write"], "trust_notes": "smol tasks run in-process; validate untrusted network input in handlers and keep smol, async-io, and async-task patched via Cargo.lock."}
 evidence:
   - {"id": "ev-001", "claim": "The smol-rs/smol repository distributes smol under the MIT License or Apache License 2.0 as shown in its LICENSE-MIT and LICENSE-APACHE files.", "source_url": "https://github.com/smol-rs/smol/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official smol documentation describes smol as a small fast async runtime composed of smaller async-io, async-task, and async-executor crates.", "source_url": "https://docs.rs/smol/latest/smol/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.0.2 confirmed via GitHub releases/latest redirects to tag v2.0.2 in official smol-rs/smol repo (crates.io max_stable_version agrees). (accessed 2026-12-12).", "source_url": "https://github.com/smol-rs/smol/releases/tag/v2.0.2", "source_tier": "tier1_official_primary", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:smol: versions.tracked_majors (source: https://github.com/smol-rs/smol/releases).'
-    source_url: https://github.com/smol-rs/smol/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official smol-rs/smol releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/smol-rs/smol/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official smol-rs/smol releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/smol-rs/smol/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/smol-rs/smol/releases?per_page=100&page=1). github releases smol-rs/smol: major 1 last tag v1.3.0 published 2022-11-29; major 2 first tag v2.0.…'
-    source_url: https://api.github.com/repos/smol-rs/smol/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official smol README states: To use tokio-based libraries with smol, apply the async-compat adapter to futures and I/O types."
+    source_url: "https://raw.githubusercontent.com/smol-rs/smol/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official smol README displays a Cargo badge linking to crates.io/crates/smol, showing smol is distributed as a Cargo crate through crates.io."
+    source_url: "https://raw.githubusercontent.com/smol-rs/smol/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable smol minor was not recorded; pin smol together with async-io and async-executor versions in Cargo.lock."
 spec:

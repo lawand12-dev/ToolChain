@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:freeswitch"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "FreeSWITCH"
 aliases: ["FreeSWITCH telecom stack"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:webrtc", relation: "works_with", status: "conditional", conditions: "FreeSWITCH bridges WebRTC clients to SIP/PSTN media through its media stack when configured.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "LiveKit is a WebRTC SFU for browser media; FreeSWITCH targets telephony switching and PSTN/SIP interconnect.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FreeSWITCH README links example Dockerfiles for building FreeSWITCH from source."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -60,19 +67,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "FreeSWITCH is distributed under the Mozilla Public License 1.1 per the LICENSE file in signalwire/freeswitch.", source_url: "https://github.com/signalwire/freeswitch/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FreeSWITCH repository describes FreeSWITCH as a software-defined telecom stack for PSTN, SIP trunking, and media switching.", source_url: "https://freeswitch.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms signalwire/freeswitch latest stable version 1.11.5 (accessed 2026-12-12).","source_url":"https://github.com/signalwire/freeswitch/releases/tag/v1.11.5","source_tier":"tier2_registry_advisory","version_scope":"1.11.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:freeswitch: links.documentation (source: https://github.com/signalwire/freeswitch).'
-    source_url: https://github.com/signalwire/freeswitch
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official signalwire/freeswitch release v1.11.5 confirms version 1.11.5 exists as a published GitHub release.", source_url: "https://github.com/signalwire/freeswitch/releases/tag/v1.11.5", source_tier: "tier1_official_primary", version_scope: "1.11.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official signalwire/freeswitch repository publishes the FreeSWITCH source code."
+    source_url: "https://github.com/signalwire/freeswitch"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:freeswitch: versions.tracked_majors (source: https://github.com/signalwire/freeswitch/releases).'
-    source_url: https://github.com/signalwire/freeswitch/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official signalwire/freeswitch releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/signalwire/freeswitch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official FreeSWITCH README links example Dockerfiles to build FreeSWITCH and dependencies from source."
+    source_url: "https://raw.githubusercontent.com/signalwire/freeswitch/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official FreeSWITCH releases."
   - "SignalWire commercial support/pricing boundaries were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:k9s"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "k9s"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "derailed/k9s"
 links:
   official_site: "https://k9scli.io"
-  documentation: "https://github.com/derailed/k9s/blob/main/README.md"
+  documentation: "https://github.com/derailed/k9s/blob/master/README.md"
   repository: "https://github.com/derailed/k9s"
   changelog: "https://github.com/derailed/k9s/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream from Derailed; k9s releases independently of the Kubernetes versions it observes."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Terminal cluster-inspection alternative to the Rancher UI for single-operator troubleshooting without a hosted management server."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "k9s can run as a Docker container with kubeconfig mounted via docker run."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -83,28 +90,34 @@ security:
 evidence:
   - id: "ev-001"
     claim: "The derailed/k9s repository LICENSE is the Apache License 2.0 text."
-    source_url: "https://github.com/derailed/k9s/blob/main/LICENSE"
+    source_url: "https://github.com/derailed/k9s/blob/master/LICENSE"
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
   - id: "ev-002"
     claim: "Official k9s README/docs cover interactive Kubernetes resource browsing, logs, describe/edit, exec/port-forward, contexts/namespaces, and plugin commands."
-    source_url: "https://github.com/derailed/k9s/blob/main/README.md"
+    source_url: "https://github.com/derailed/k9s/blob/master/README.md"
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms derailed/k9s latest stable version 0.60.0 (accessed 2026-12-12)."
-    source_url: https://github.com/derailed/k9s/releases/tag/v0.60.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official derailed/k9s release v0.60.0 confirms latest stable version 0.60.0."
+    source_url: "https://github.com/derailed/k9s/releases/tag/v0.60.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.60.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:k9s: versions.tracked_majors (source: https://github.com/derailed/k9s/releases).'
-    source_url: https://github.com/derailed/k9s/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official derailed/k9s releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/derailed/k9s/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official k9s README states you can run k9s as a Docker container by mounting your KUBECONFIG and shows a docker run command."
+    source_url: "https://github.com/derailed/k9s/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable k9s release and supported Kubernetes-version range are not pinned here; check derailed/k9s releases and pin the binary used by operators."
 spec:

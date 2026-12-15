@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openobserve"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenObserve"
 aliases: []
@@ -52,7 +52,7 @@ software_status:
   note: "Open-source core plus Cloud/Enterprise editions; check the repository LICENSE and edition terms before redistribution or commercial self-hosting at scale."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,13 @@ relationships:
     conditions: "Self-hosted observability alternative to SigNoz for teams preferring OpenObserve's single-binary/storage and deployment model."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:loki"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenObserve and Loki both serve log analytics deployments; OpenObserve unifies logs, metrics, and traces while Loki is the log component of the Grafana LGTM stack."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -109,24 +116,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms openobserve/openobserve latest stable version 1.3.0-rc1 (accessed 2026-12-12)."
-    source_url: https://github.com/openobserve/openobserve/releases/tag/v1.3.0-rc1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official openobserve/openobserve release v1.3.0-rc1 confirms version 1.3.0-rc1 listed as latest_stable in this record."
+    source_url: "https://github.com/openobserve/openobserve/releases/tag/v1.3.0-rc1"
+    source_tier: "tier1_official_primary"
     version_scope: "1.3.0-rc1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openobserve: versions.tracked_majors (source: https://github.com/openobserve/openobserve/releases).'
-    source_url: https://github.com/openobserve/openobserve/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openobserve/openobserve releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/openobserve/openobserve/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:openobserve: pricing.tiers (source: https://openobserve.ai/pricing/).'
     source_url: https://openobserve.ai/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official OpenObserve documentation includes a migration path from Grafana LGTM, moving Loki workloads onto a single platform."
+    source_url: "https://openobserve.ai/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact edition boundaries, Cloud/Enterprise pricing, and latest release are not pinned here; verify the repository LICENSE (AGPL-3.0 core) and official pricing before redistribution or budgeting."
 spec:

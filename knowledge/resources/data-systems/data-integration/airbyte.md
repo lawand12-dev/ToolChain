@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:airbyte
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Airbyte"
 summary: "Open-core ELT platform that replicates data from APIs, databases, and files into warehouses and lakes with managed or self-hosted connectors."
@@ -51,7 +51,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -91,25 +91,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Airbyte GitHub repository root LICENSE file is the Elastic License 2.0 text; component terms vary and were not fully verified.", source_url: "https://github.com/airbytehq/airbyte", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Airbyte documentation describes connector-based ELT replication between sources and destinations.", source_url: "https://docs.airbyte.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms airbytehq/airbyte latest stable version 2.0.0 (accessed 2026-12-12).","source_url":"https://github.com/airbytehq/airbyte/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:airbyte: versions.tracked_majors (source: https://github.com/airbytehq/airbyte/releases).'
-    source_url: https://github.com/airbytehq/airbyte/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official airbytehq/airbyte release v2.0.0 confirms latest stable version 2.0.0.", source_url: "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0", source_tier: "tier1_official_primary", version_scope: "2.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official airbytehq/airbyte releases page publishes the Airbyte release history used for tracked majors, including the 2.x line."
+    source_url: "https://github.com/airbytehq/airbyte/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official airbytehq/airbyte repository LICENSE file is the Elastic License 2.0 text for the repository root."
+    source_url: "https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:airbyte: license.spdx (source: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Airbyte pricing page presents Airbyte plans and pricing tiers."
+    source_url: "https://airbyte.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: context draft applied to tech:airbyte: pricing.tiers (source: https://airbyte.com/pricing).'
-    source_url: https://airbyte.com/pricing
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Airbyte edition license boundaries and Cloud pricing were not verified in this record."

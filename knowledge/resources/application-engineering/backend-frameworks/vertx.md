@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vertx"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Eclipse Vert.x"
 aliases: ["Vert.x", "Vertx"]
@@ -29,13 +29,16 @@ software_status:
   note: "Vert.x is a toolkit/framework you embed in JVM applications; it is not a standalone application server distribution in recent lines."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 5.2.4
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: "current"
+      released_at: "2026-12-09"
 fit:
   use_when:
     - {statement: "You build reactive JVM services needing a non-blocking HTTP server/client and event-bus messaging on the event loop.", evidence_ids: ["ev-002"]}
@@ -58,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The eclipse-vertx/vert.x LICENSE.md states the program is made available under the Eclipse Public License 2.0 or the Apache Software License 2.0.", source_url: "https://github.com/eclipse-vertx/vert.x/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vert.x site and docs present Vert.x as a toolkit for reactive applications on the JVM, covering HTTP servers/clients and verticles.", source_url: "https://vertx.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:vertx: versions.latest_stable (source: https://vertx.io/blog/category/releases/).'
-    source_url: https://vertx.io/blog/category/releases/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official eclipse-vertx/vert.x release 5.2.4 confirms latest stable version 5.2.4 published 2026-12-09."
+    source_url: "https://github.com/eclipse-vertx/vert.x/releases/tag/5.2.4"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.2.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Vert.x version was not verified in this revision; check the official Vert.x downloads and releases."
   - "Exact JDK version floor for the adopted Vert.x line was not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tempo"
-record_revision: 1
+record_revision: 3
 kind: "database_engine"
 name: "Grafana Tempo"
 aliases: ["Tempo"]
@@ -39,7 +39,7 @@ software_status:
   note: "Tempo OSS is AGPL-3.0-only; scaling it (ingesters, compactors, queriers) is a distributed-system deployment, not a single binary for production."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -53,7 +53,7 @@ versions:
       status: eol
       released_at: '2021-06-08'
       snapshot_path: "knowledge/versions/tech-tempo/1.md"
-      migration_url: "https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1"
+      migration_url: "https://github.com/grafana/tempo/releases"
     - major: '2'
       status: unknown
       released_at: '2023-01-31'
@@ -111,24 +111,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms grafana/tempo latest stable version 3.1.2 (accessed 2026-12-12)."
-    source_url: https://github.com/grafana/tempo/releases/tag/v3.1.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official grafana/tempo release v3.1.2 confirms latest stable version 3.1.2."
+    source_url: "https://github.com/grafana/tempo/releases/tag/v3.1.2"
+    source_tier: "tier1_official_primary"
     version_scope: "3.1.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tempo: versions.tracked_majors (source: https://github.com/grafana/tempo/releases).'
-    source_url: https://github.com/grafana/tempo/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official grafana/tempo releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/grafana/tempo/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1). github releases grafana/tempo: major 0 last tag v0.7.0 published 2021-04-22; major 2 first tag v2.…'
-    source_url: https://api.github.com/repos/grafana/tempo/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for grafana/tempo releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/grafana/tempo/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Tempo release number is not pinned in this entry; check grafana/tempo releases before pinning."
 spec:

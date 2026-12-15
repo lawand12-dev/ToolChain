@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-remix"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-remix starter"
 aliases: ["create-remix"]
@@ -38,7 +38,7 @@ software_status:
   note: "create-remix scaffolds Remix v2-era apps; current Remix development continues as React Router v7 framework mode — check current docs before starting new projects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:remix", relation: "requires", conditions: "create-remix scaffolds new Remix applications; the remix-run/remix repository is recorded under tech:remix, so repository is null here.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
   - {target_id: "tech:react-router", relation: "works_with", conditions: "Generated Remix apps build on React Router primitives, and current Remix development continues as React Router v7 framework mode.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "create-remix is run via npx and npm per the official Remix quickstart."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -63,14 +70,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Remix quickstart documents creating a new Remix app with create-remix (npx create-remix@latest).", source_url: "https://remix.run/docs/start/quickstart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official remix-run/remix repository (MIT) publishes the Remix framework and the create-remix scaffolding package.", source_url: "https://github.com/remix-run/remix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms create-remix latest stable version 2.17.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/create-remix","source_tier":"tier2_registry_advisory","version_scope":"2.17.5","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/create-remix", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:create-remix: links.repository (source: https://registry.npmjs.org/create-remix).'
-    source_url: https://registry.npmjs.org/create-remix
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official remix-run/remix releases page publishes versioned Remix releases including the create-remix package line.", source_url: "https://github.com/remix-run/remix/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official remix-run/remix releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/remix-run/remix/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official remix-run/remix v2 branch packages/create-remix directory publishes the create-remix scaffolding package source."
+    source_url: "https://github.com/remix-run/remix/tree/v2/packages/create-remix"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Remix quickstart initializes projects with npx create-remix@latest and npm commands."
+    source_url: "https://remix.run/docs/start/quickstart"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact template/default dependency set varies by create-remix version; pin the version and inspect the generated package.json."
   - "For new apps after the React Router v7 transition, confirm in current Remix/React Router docs whether create-remix or the framework-mode setup is recommended."

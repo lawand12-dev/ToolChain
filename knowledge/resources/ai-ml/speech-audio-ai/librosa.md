@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:librosa"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "librosa"
 aliases: ["librosa"]
@@ -41,7 +41,7 @@ software_status:
   note: "The default Python audio-feature toolbox (load/display/spectrogram/MFCC/chroma/beat) feeding most NumPy/PyTorch audio pipelines."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -136,103 +136,103 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The librosa/librosa repository presents librosa as a Python library for audio and music signal processing built on NumPy and SciPy.", "source_url": "https://github.com/librosa/librosa", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "librosa documentation covers loading/resampling audio, spectrograms, MFCC/chroma features, tempo, and display helpers.", "source_url": "https://librosa.org/doc/main/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms librosa latest stable version 1.0.1 and license ISC (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/librosa/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:librosa: versions.tracked_majors (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:librosa: PyPI requires_dist of librosa@1.0.1: numba>=0.61.0 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:librosa: PyPI requires_dist of librosa@1.0.1: numpy>=2.1.0 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:librosa: PyPI requires_dist of librosa@1.0.1: scipy>=1.15.0 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:librosa: PyPI requires_dist of librosa@1.0.1: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:librosa: PyPI requires_dist of librosa@1.0.1: joblib>=1.2.0 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:decorator for tech:librosa: PyPI requires_dist of librosa@1.0.1: decorator>=5.2.1 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:librosa: PyPI requires_dist of librosa@1.0.1: msgpack>=1.0.5 (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:librosa: PyPI requires_dist of librosa@1.0.1: matplotlib>=3.10.0; extra == "display" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:librosa: PyPI requires_dist of librosa@1.0.1: packaging>=23.2; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:librosa: PyPI requires_dist of librosa@1.0.1: pytest>=9.0.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:librosa: PyPI requires_dist of librosa@1.0.1: pytest-cov>=6.0.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:librosa: PyPI requires_dist of librosa@1.0.1: coverage>=7.6.0; extra == "tests" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:librosa: PyPI requires_dist of librosa@1.0.1: sphinx>=8.1.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:librosa: PyPI requires_dist of librosa@1.0.1: ipython>=7.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:librosa: PyPI requires_dist of librosa@1.0.1: pandas>=2.0.0; extra == "docs" (source: https://pypi.org/pypi/librosa/json).'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official librosa/librosa LICENSE.md at tag 1.0.1 states librosa is distributed under ISC terms.", source_url: "https://github.com/librosa/librosa/blob/1.0.1/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "1.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official librosa/librosa releases page publishes the librosa release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/librosa/librosa/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares numba>=0.61.0 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares numpy>=2.1.0 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares scipy>=1.15.0 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares scikit-learn>=1.6.0 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares joblib>=1.2.0 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares decorator>=5.2.1 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares msgpack>=1.0.5 as a core dependency."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares matplotlib>=3.10.0 under extra \"display\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares packaging>=23.2 under extra \"tests\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares pytest>=9.0.0 under extra \"tests\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares pytest-cov>=6.0.0 under extra \"tests\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares coverage>=7.6.0 under extra \"tests\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares sphinx>=8.1.0 under extra \"docs\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares ipython>=7.0 under extra \"docs\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official librosa/librosa pyproject.toml at tag 1.0.1 declares pandas>=2.0.0 under extra \"docs\"."
+    source_url: "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX licence is not asserted in this record; verify the LICENSE file shipped with the pinned librosa release before redistribution."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

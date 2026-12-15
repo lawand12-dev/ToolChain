@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:javalin"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Javalin"
 aliases: ["Javalin Framework"]
@@ -29,13 +29,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 7.3.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: "2026-11-23"
 fit:
   use_when:
     - {statement: "You need a small Java/Kotlin HTTP service or API with a simple routing/handler API and minimal boilerplate.", evidence_ids: ["ev-002"]}
@@ -58,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Javalin is distributed under the Apache-2.0 License in the javalin/javalin repository on GitHub.", source_url: "https://github.com/javalin/javalin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Javalin documentation covers getting started, routing, handlers, context objects, configuration, and deployment.", source_url: "https://javalin.io/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:javalin: versions.latest_stable (source: https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0).'
-    source_url: https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official javalin/javalin GitHub release javalin-parent-7.3.0 confirms latest stable version 7.3.0 published 2026-11-23 (accessed 2026-12-15)."
+    source_url: "https://github.com/javalin/javalin/releases/tag/javalin-parent-7.3.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.3.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Javalin version was not verified in this revision; check the official Javalin releases."
   - "Exact Jetty version bundled by the adopted Javalin release was not pinned in this revision."

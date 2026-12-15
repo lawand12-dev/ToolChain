@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:caio"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "caio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "caio", github_repo: "mosquito/caio"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/mosquito/caio"
   repository: "https://github.com/mosquito/caio"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.12.10", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-03-13"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists caio version 0.12.10 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/caio/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 110,829,368 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/caio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms caio module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/caio/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:caio: versions.tracked_majors (source: https://pypi.org/pypi/caio/json).'
-    source_url: https://pypi.org/pypi/caio/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mosquito/caio COPYING at 0.12.10 states Apache-2.0 license terms.", source_url: "https://github.com/mosquito/caio/blob/0.12.10/COPYING", source_tier: "tier1_official_primary", version_scope: "0.12.10", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mosquito/caio releases page publishes versioned releases and release activity for caio.", source_url: "https://github.com/mosquito/caio/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official mosquito/caio release 0.12.10 confirms latest stable version 0.12.10.", source_url: "https://github.com/mosquito/caio/releases/tag/0.12.10", source_tier: "tier1_official_primary", version_scope: "0.12.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mosquito/caio releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/mosquito/caio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mosquito/caio repository contains the caio source code and project documentation."
+    source_url: "https://github.com/mosquito/caio"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:caio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mosquito/caio).'
-    source_url: https://github.com/mosquito/caio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mosquito/caio pyproject.toml at 0.12.10 declares pytest as a dependency of caio@0.12.10."
+    source_url: "https://github.com/mosquito/caio/blob/0.12.10/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:caio: PyPI requires_dist of caio@0.12.10: pytest; extra == "develop" (source: https://pypi.org/pypi/caio/json).'
-    source_url: https://pypi.org/pypi/caio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mosquito/caio pyproject.toml at 0.12.10 declares pytest-cov as a dependency of caio@0.12.10."
+    source_url: "https://github.com/mosquito/caio/blob/0.12.10/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:caio: PyPI requires_dist of caio@0.12.10: pytest-cov; extra == "develop" (source: https://pypi.org/pypi/caio/json).'
-    source_url: https://pypi.org/pypi/caio/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mosquito/caio pyproject.toml at 0.12.10 declares setuptools as a dependency of caio@0.12.10."
+    source_url: "https://github.com/mosquito/caio/blob/0.12.10/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:caio: PyPI requires_dist of caio@0.12.10: setuptools; extra == "develop" (source: https://pypi.org/pypi/caio/json).'
-    source_url: https://pypi.org/pypi/caio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

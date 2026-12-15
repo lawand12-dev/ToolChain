@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:semgrep
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Semgrep
 aliases:
@@ -73,7 +73,7 @@ software_status:
   note: Widely adopted lightweight SAST and custom guardrail linter for CI pull request checks.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -234,96 +234,96 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-13'
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: attrs>=21.3 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: click~=8.4.2 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: colorama~=0.4.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: jsonschema~=4.25.1 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: mcp==1.29.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: packaging>=21.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:peewee for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: peewee~=3.14 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: pyjwt[crypto]<3,>=2.15.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: requests~=2.22 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: rich>=13.5.2 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:ruamel-yaml for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: ruamel.yaml>=0.19.1 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:structlog for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: structlog~=26.1.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: tomli~=2.4.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: urllib3~=2.0 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:wcmatch for tech:semgrep: PyPI requires_dist of semgrep@1.189.0: wcmatch~=8.3 (source: https://pypi.org/pypi/semgrep/json).'
-    source_url: https://pypi.org/pypi/semgrep/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-008"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares attrs>=21.3 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares click~=8.4.2 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares colorama~=0.4.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares jsonschema~=4.25.1 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares mcp==1.29.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares packaging>=21.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares peewee~=3.14 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares pyjwt[crypto]>=2.15.0,<3 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares requests~=2.22 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares rich>=13.5.2 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares ruamel.yaml>=0.19.1 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares structlog~=26.1.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares tomli~=2.4.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares urllib3~=2.0 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official semgrep/semgrep cli/pyproject.toml at tag v1.189.0 declares wcmatch~=8.3 as a core dependency."
+    source_url: "https://github.com/semgrep/semgrep/blob/v1.189.0/cli/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.189.0"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact Pro per-contributor pricing and Semgrep Registry rule license terms vary by plan.
 spec:

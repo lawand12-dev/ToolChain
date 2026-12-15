@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vuetify"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Vuetify"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -47,6 +47,20 @@ fit:
     - {statement: "Vuetify accelerates Vue UIs with many components, but its Material styling and bundle surface become part of your design system.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:vue", relation: "requires", status: "verified", conditions: "Vuetify 3 components and plugins run inside a Vue 3 application.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:quasar"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Vue UI frameworks; Vuetify implements Material Design components for Vue 3 while Quasar is a cross-platform Vue framework also targeting SSR, mobile and Electron apps."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:bootstrap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide ready-made UI components and theming; Vuetify is Vue 3 and Material-specific while Bootstrap is framework-agnostic."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -56,9 +70,11 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vuetify is distributed under the MIT License in the vuetifyjs/vuetify repository on GitHub.", source_url: "https://github.com/vuetifyjs/vuetify", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vuetify documentation covers installation, the createVuetify plugin, components, theming, and Vue 3 integration.", source_url: "https://vuetifyjs.com/en/getting-started/installation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms vuetify latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vuetify","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/vuetify", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/vuetify", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official vuetifyjs/vuetify release v4.4.0 confirms latest stable version 4.4.0.", source_url: "https://github.com/vuetifyjs/vuetify/releases/tag/v4.4.0", source_tier: "tier1_official_primary", version_scope: "4.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official vuetifyjs/vuetify releases page publishes the 4.x release history used for tracked majors.", source_url: "https://github.com/vuetifyjs/vuetify/releases", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official vuetifyjs/vuetify releases page lists versioned releases.", source_url: "https://github.com/vuetifyjs/vuetify/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Quasar Framework repository describes Quasar as a cross-platform Vue.js framework for building high-performance Vue user interfaces.", source_url: "https://github.com/quasarframework/quasar", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-007", claim: "Official Bootstrap site describes Bootstrap as a framework-agnostic design toolkit with updated components and CSS-first theming.", source_url: "https://getbootstrap.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable Vuetify major and patch were not verified in this revision; check the official Vuetify releases."
   - "SSR and Nuxt integration specifics per release were not pinned in this revision."

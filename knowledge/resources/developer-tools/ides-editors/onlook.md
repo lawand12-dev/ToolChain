@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onlook"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Onlook"
 aliases: ["Onlook"]
@@ -46,7 +46,7 @@ software_status:
   note: "Desktop app releases roll from the OSS repo; hosted/team features are separate from the free local editor."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -81,6 +81,20 @@ relationships:
     conditions: "Onlook is a visual editor for React and Next.js code with AI assistance from Claude and Codex."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:codex"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Onlook runs ChatGPT through the Codex app-server, downloading Codex on setup, on your Mac under your own subscription."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:nextjs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Onlook v1 browser editor targeted Next.js and Tailwind projects; the current desktop app runs your existing codebase and dev command."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -112,24 +126,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.0.2"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:onlook: links.documentation (source: https://docs.onlook.com/start/welcome).'
-    source_url: https://docs.onlook.com/start/welcome
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Onlook documentation welcome page describes Onlook as a free, open-source editor for designers and visual engineers who shape their product in real code, with Claude or ChatGPT design in chat."
+    source_url: "https://docs.onlook.com/start/welcome"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:onlook: versions.tracked_majors (source: https://github.com/onlook-dev/onlook/releases).'
-    source_url: https://github.com/onlook-dev/onlook/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official onlook-dev/onlook releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/onlook-dev/onlook/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:onlook: pricing.tiers (source: https://www.onlook.com/pricing).'
     source_url: https://www.onlook.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-008"
+    claim: "Official Onlook architecture documentation states ChatGPT runs through Codex app-server, Onlook downloads Codex when you set it up, and both agents run on your Mac under your own subscription."
+    source_url: "https://docs.onlook.com/developers/architecture.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Onlook architecture documentation states the earlier browser-based v1 editor was the visual editor for Next.js and Tailwind projects."
+    source_url: "https://docs.onlook.com/developers/architecture.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Official documentation URL, current desktop version support matrix, and For Teams prices were not pinned here; check onlook.com/pricing and GitHub releases."
 spec:

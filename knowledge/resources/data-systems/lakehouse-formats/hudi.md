@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:hudi
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: "Apache Hudi"
 aliases: ["Hudi"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB can read Hudi tables through its Hudi support for compatible table types.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both serve analytical queries; Hudi is a table format on object storage while ClickHouse is a columnar database itself.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spark"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hudi integrates with Apache Spark for ingestion, queries, and table services via its Spark bundles."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -69,18 +76,24 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Hudi GitHub repository publishes Hudi under the Apache License 2.0.", source_url: "https://github.com/apache/hudi", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hudi documentation describes table types, upserts, incremental pulls, and clustering.", source_url: "https://hudi.apache.org/docs/overview", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hudi: versions.tracked_majors (source: https://github.com/apache/hudi/releases).'
-    source_url: https://github.com/apache/hudi/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apache/hudi releases page publishes the Apache Hudi release history used for tracked majors."
+    source_url: "https://github.com/apache/hudi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hudi: versions.latest_stable (source: https://github.com/apache/hudi/releases/tag/release-1.2.1).'
-    source_url: https://github.com/apache/hudi/releases/tag/release-1.2.1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apache/hudi release release-1.2.1 publishes version 1.2.1."
+    source_url: "https://github.com/apache/hudi/releases/tag/release-1.2.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Apache Hudi README describes built-in ingestion tools for Apache Spark/Flink users and Spark bundles built with Maven for Spark versions."
+    source_url: "https://github.com/apache/hudi/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Hudi is an Apache project and table format, recorded here as an engineering_resource with subtype open_standard."

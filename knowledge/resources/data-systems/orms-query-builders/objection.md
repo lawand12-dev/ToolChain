@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:objection
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Objection.js"
 summary: "SQL query builder and ORM for Node.js built on Knex, providing models, relations, eager loading, and transactions."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -94,30 +94,30 @@ evidence:
   - {id: ev-002, claim: "Official Objection.js guide describes models, relations, eager loading, and Knex integration.", source_url: "https://vincit.github.io/objection.js/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.4.6 confirmed via npm registry dist-tag latest for objection = 4.4.6 (npm metadata repository field now points to ditojs/objection, the successor org to the record's Vincit/objection.js link). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/objection/latest", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 4.4.6 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/objection", "source_tier": "tier1_official_primary", "version_scope": "4.4.6", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:objection: versions.tracked_majors (source: https://registry.npmjs.org/objection).'
-    source_url: https://registry.npmjs.org/objection
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official ditojs/objection releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/ditojs/objection/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ditojs/objection package.json at v4.4.6 lists ajv ^8.17.1 as a dependency of objection."
+    source_url: "https://github.com/ditojs/objection/blob/v4.4.6/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:objection: npm registry dependencies of objection@4.4.6: ^8.17.1 (source: https://registry.npmjs.org/objection).'
-    source_url: https://registry.npmjs.org/objection
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ditojs/objection package.json at v4.4.6 lists ajv-formats ^3.0.1 as a dependency of objection."
+    source_url: "https://github.com/ditojs/objection/blob/v4.4.6/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:objection: npm registry dependencies of objection@4.4.6: ^3.0.1 (source: https://registry.npmjs.org/objection).'
-    source_url: https://registry.npmjs.org/objection
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ditojs/objection releases page publishes the 4.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/ditojs/objection/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/objection). npm time: major 0 last published 2017-12-24; major 2 first published 2019-08-21; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/objection
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Knex and Objection.js version pairing was not verified in this record."

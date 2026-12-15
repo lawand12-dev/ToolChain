@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dirsearch"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "dirsearch"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Wordlist-driven path/extension brute-forcing with recursion, status filtering, proxy support, and report output; requires Python 3.11+ per official README."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:ffuf", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare dirsearch's wordlist-and-filter Python approach with ffuf's faster fuzzing engine for authorised content discovery.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nmap", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Use Nmap first for authorised host/port scope, then point dirsearch only at in-scope web services and paths.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dirsearch requires Python 3.11 or higher."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -61,13 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "dirsearch's official repository states the GNU General Public License version 2 (README license badge and License section).", source_url: "https://github.com/maurosoria/dirsearch", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official dirsearch documentation describes wordlists, CLI options, sessions, and scan configuration.", source_url: "https://github.com/maurosoria/dirsearch/blob/HEAD/docs/index.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms maurosoria/dirsearch latest stable version 0.5.0 (accessed 2026-12-12).","source_url":"https://github.com/maurosoria/dirsearch/releases/tag/v0.5.0","source_tier":"tier2_registry_advisory","version_scope":"0.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dirsearch: versions.tracked_majors (source: https://github.com/maurosoria/dirsearch/releases).'
-    source_url: https://github.com/maurosoria/dirsearch/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official maurosoria/dirsearch release v0.5.0 confirms latest stable version 0.5.0.", source_url: "https://github.com/maurosoria/dirsearch/releases/tag/v0.5.0", source_tier: "tier1_official_primary", version_scope: "0.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official maurosoria/dirsearch releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/maurosoria/dirsearch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dirsearch repository README states dirsearch requires Python 3.11 or higher."
+    source_url: "https://github.com/maurosoria/dirsearch"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable dirsearch version was not pinned in this entry; check GitHub releases/PyPI before pinning."
   - "No standalone LICENSE file was located at the repository root in this pass; GPL-2.0 claim rests on the official README statements."

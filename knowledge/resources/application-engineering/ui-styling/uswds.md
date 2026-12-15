@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uswds"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "USWDS"
 aliases: ["U.S. Web Design System"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:govuk-frontend", relation: "alternative_to", status: "conditional", conditions: "GOV.UK Frontend serves UK government services; USWDS serves United States federal websites and applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap is a generic framework; USWDS adds federal design tokens, content guidance, and accessibility patterns.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:tailwindcss"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both style web interfaces; USWDS provides federal design-system components and tokens, while Tailwind composes low-level utility classes in markup."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,8 +64,9 @@ security:
 evidence:
   - {id: "ev-001", claim: "USWDS is distributed under the MIT License in the uswds/uswds repository on GitHub.", source_url: "https://github.com/uswds/uswds/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official USWDS documentation covers components, design tokens, utilities, settings, and implementation guidance for the design system.", source_url: "https://designsystem.digital.gov/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms uswds latest stable version 2.14.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uswds","source_tier":"tier2_registry_advisory","version_scope":"2.14.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/uswds", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official uswds/uswds release tag v2.14.0 confirms latest stable version 2.14.0.", source_url: "https://github.com/uswds/uswds/releases/tag/v2.14.0", source_tier: "tier1_official_primary", version_scope: "2.14.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official uswds/uswds releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/uswds/uswds/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Tailwind CSS site describes Tailwind as a utility-first CSS framework packed with classes that can be composed in markup.", source_url: "https://tailwindcss.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official USWDS releases."
   - "USWDS 3.x migration specifics were not pinned in this revision."

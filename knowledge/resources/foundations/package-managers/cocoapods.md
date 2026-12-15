@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cocoapods"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "CocoaPods"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Generates an Xcode workspace (`.xcworkspace`) with Pods projects from a Podfile/Podfile.lock."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.17.0", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2013-07-03"}, {major: "1", status: "current", released_at: "2016-05-10"}]}
 fit:
   use_when:
@@ -40,17 +40,43 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:swift", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "CocoaPods integrates Swift and Objective-C library dependencies into Xcode workspaces for Apple platforms.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:xcode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CocoaPods integrates pods into Xcode workspaces, creating or updating the workspace and adding the CocoaPods project on pod install."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:swiftpm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CocoaPods and SwiftPM both manage Apple-platform code dependencies; CocoaPods uses a Podfile and Xcode workspaces while SwiftPM uses package manifests integrated into Xcode."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Pod installs/scripts execute Ruby and shell build phases; audit Podfile `post_install` hooks and pin Podfile.lock in git."}
 evidence:
   - {"id": "ev-001", "claim": "The CocoaPods/CocoaPods repository LICENSE states CocoaPods is distributed under the MIT License.", "source_url": "https://github.com/CocoaPods/CocoaPods/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official CocoaPods guides describe CocoaPods as a dependency manager for Swift and Objective-C Cocoa projects using a Podfile.", "source_url": "https://guides.cocoapods.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 1.17.0 confirmed via Official CocoaPods/CocoaPods GitHub latest release tag 1.17.0; RubyGems cocoapods latest 1.17.0 agrees. (accessed 2026-12-12).", "source_url": "https://github.com/CocoaPods/CocoaPods/releases/tag/1.17.0", "source_tier": "tier1_official_primary", "version_scope": "1.17.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cocoapods: versions.tracked_majors (source: https://github.com/CocoaPods/CocoaPods/releases).'
-    source_url: https://github.com/CocoaPods/CocoaPods/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official CocoaPods/CocoaPods release 1.17.0 publishes CocoaPods version 1.17.0.", source_url: "https://github.com/CocoaPods/CocoaPods/releases/tag/1.17.0", source_tier: "tier1_official_primary", version_scope: "1.17.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official CocoaPods/CocoaPods releases page publishes the CocoaPods release history used for tracked majors."
+    source_url: "https://github.com/CocoaPods/CocoaPods/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CocoaPods guides describe creating an Xcode workspace with pod install, stating CocoaPods creates or updates a workspace in Xcode and adds the CocoaPods project to the workspace."
+    source_url: "https://guides.cocoapods.org/using/using-cocoapods.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Swift Package Manager README describes SwiftPM as a tool for managing distribution of Swift source code, dependencies, and versioning."
+    source_url: "https://raw.githubusercontent.com/swiftlang/swift-package-manager/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable CocoaPods release minor was not recorded; check cocoapods.org releases before pinning a version in CI."
 spec:

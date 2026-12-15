@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kitura"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Kitura (Swift)"
 aliases: ["Kitura"]
@@ -29,7 +29,7 @@ software_status:
   note: "Community-run after its IBM handover per kitura.dev; no archived banner was observed on the official GitHub repository in this revision, and release cadence was not pinned."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: "tech:swift", relation: "requires", status: "verified", conditions: "Kitura applications are written in Swift and built as Swift packages for macOS or Linux servers.", evidence_ids: ["ev-002"]}
   - {target_id: "resource:openapi-specification", relation: "works_with", status: "conditional", conditions: "Kitura's site describes building REST APIs with support for databases, WebSockets, OpenAPI, and more through its package ecosystem.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:swiftpm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kitura tutorial creates the project with Swift Package Manager and adds Kitura as a Package.swift dependency."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -74,19 +81,25 @@ evidence:
   - {id: "ev-001", claim: "Kitura is distributed under the Apache-2.0 license in the Kitura/Kitura repository on GitHub.", source_url: "https://github.com/Kitura/Kitura", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Kitura site and repository describe a Swift web framework and HTTP server for web services and REST APIs with routing and middleware.", source_url: "https://www.kitura.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-003", claim: "Kitura.dev states Kitura is now a community run project and links the community handover discussion, with no archived banner observed on GitHub.", source_url: "https://www.kitura.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-004","claim":"GitHub latest release confirms Kitura/Kitura latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://github.com/Kitura/Kitura/releases/tag/3.0.0","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:kitura: versions.tracked_majors (source: https://github.com/Kitura/Kitura/releases).'
-    source_url: https://github.com/Kitura/Kitura/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official Kitura/Kitura release 3.0.0 confirms latest stable version 3.0.0.", source_url: "https://github.com/Kitura/Kitura/releases/tag/3.0.0", source_tier: "tier1_official_primary", version_scope: "3.0.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official Kitura/Kitura releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/Kitura/Kitura/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/Kitura/Kitura/releases?per_page=100&page=1). github releases Kitura/Kitura: major 0 last tag 0.32.0 published 2016-09-16; major 2 first tag 2.0…'
-    source_url: https://api.github.com/repos/Kitura/Kitura/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kitura/Kitura releases page lists versioned releases."
+    source_url: "https://github.com/Kitura/Kitura/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Kitura Hello World tutorial initializes the project with swift package init, notes Swift Package Manager (SPM) creates a Swift project stub, and adds Kitura to Package.swift dependencies."
+    source_url: "https://www.kitura.dev/docs/getting-started/hello-world/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version and release cadence were not verified in this revision; check official Kitura releases."
   - "Supported Swift versions per Kitura release were not pinned in this revision."

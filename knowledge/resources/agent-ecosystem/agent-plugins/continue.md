@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "plugin:continue"
-record_revision: 1
+record_revision: 2
 kind: "plugin_extension"
 name: "Continue"
 aliases: ["Continue Dev", "continue extension"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained for VS Code and JetBrains; latest stable VS Code build v2.0.0-vscode verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -124,12 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:js-yaml for plugin:continue: npm registry dependencies of @continuedev/cli@1.5.47: js-yaml ^4.1.1 (source: https://registry.npmjs.org/%40continuedev%2Fcli).'
-    source_url: https://registry.npmjs.org/%40continuedev%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official @continuedev/cli package.json in continuedev/continue lists js-yaml ^4.1.1 in dependencies."
+    source_url: "https://raw.githubusercontent.com/continuedev/continue/main/extensions/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-IDE build numbers (vscode vs JetBrains plugin builds) advance on separate release trains; check the exact IDE build before pinning in managed deployments."
 spec:

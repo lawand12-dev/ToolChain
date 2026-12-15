@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:express"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Express"
 aliases: ["Express.js", "ExpressJS"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,45 +94,45 @@ security:
 evidence:
   - {id: "ev-001", claim: "Express is distributed under the MIT License in the expressjs/express repository on GitHub.", source_url: "https://github.com/expressjs/express/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Express describes its purpose, installation, and core APIs at the official site.", source_url: "https://expressjs.com/en/starter/installing.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms express latest stable version 5.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/express","source_tier":"tier2_registry_advisory","version_scope":"5.3.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/express", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:express: npm registry dependencies of express@5.3.0: body-parser ^2.3.0 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:express: npm registry dependencies of express@5.3.0: cookie ^0.7.1 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:express: npm registry dependencies of express@5.3.0: debug ^4.4.0 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:express: npm registry dependencies of express@5.3.0: escape-html ^1.0.3 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:qs for tech:express: npm registry dependencies of express@5.3.0: qs ^6.16.0 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:serve-static for tech:express: npm registry dependencies of express@5.3.0: serve-static ^2.2.0 (source: https://registry.npmjs.org/express).'
-    source_url: https://registry.npmjs.org/express
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official express release v5.3.0 confirms latest stable version 5.3.0.", source_url: "https://github.com/expressjs/express/releases/tag/v5.3.0", source_tier: "tier1_official_primary", version_scope: "5.3.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official expressjs/express releases page publishes the release history used for tracked majors.", source_url: "https://github.com/expressjs/express/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official expressjs/express releases page publishes the release dates used for tracked majors.", source_url: "https://github.com/expressjs/express/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official express package.json at tag v5.3.0 lists body-parser ^2.3.0 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official express package.json at tag v5.3.0 lists cookie ^0.7.1 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official express package.json at tag v5.3.0 lists debug ^4.4.0 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official express package.json at tag v5.3.0 lists escape-html ^1.0.3 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official express package.json at tag v5.3.0 lists qs ^6.16.0 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official express package.json at tag v5.3.0 lists serve-static ^2.2.0 as a dependency."
+    source_url: "https://github.com/expressjs/express/blob/v5.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

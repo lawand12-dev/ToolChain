@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langwatch"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "LangWatch"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: "LLM engineering platform (traces, datasets/evals, guardrails, annotations); hosted cloud or self-hosted server."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ fit:
 relationships:
   - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "LLM tracing/evaluation platform alternative with hosted and self-hosted modes.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:langsmith", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted LLM observability/evaluation alternative to LangSmith's platform.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:langchain"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LangWatch provides LangChain instrumentation documented in its integration guides."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -83,20 +90,26 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The langwatch/langwatch repository presents LangWatch as an open LLM engineering platform.", "source_url": "https://github.com/langwatch/langwatch", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LangWatch documentation covers tracing, evaluation, and monitoring LLM applications.", "source_url": "https://docs.langwatch.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms langwatch/langwatch license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/langwatch/langwatch/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official langwatch/langwatch release v4.0.0 confirms latest stable version 4.0.0.", source_url: "https://github.com/langwatch/langwatch/releases/tag/v4.0.0", source_tier: "tier1_official_primary", version_scope: "4.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 4.0.0 confirmed via Official GitHub langwatch/langwatch release 'v4.0.0' (highest mainline vX.Y.Z tag; the monorepo also cuts per-package releases such as ksuid-python). (accessed 2026-12-12).", "source_url": "https://github.com/langwatch/langwatch/releases/tag/v4.0.0", "source_tier": "tier1_official_primary", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:langwatch: versions.tracked_majors (source: https://github.com/langwatch/langwatch/releases).'
-    source_url: https://github.com/langwatch/langwatch/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official langwatch/langwatch releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/langwatch/langwatch/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:langwatch: pricing.tiers (source: https://langwatch.ai/pricing).'
     source_url: https://langwatch.ai/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-007"
+    claim: "Official LangWatch LangChain instrumentation documentation provides a LangChain integration page for tracing LangChain applications."
+    source_url: "https://langwatch.ai/docs/integration/python/integrations/langchain"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted tiers, retention, guardrail features, and self-host requirements change over time; verify current terms."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

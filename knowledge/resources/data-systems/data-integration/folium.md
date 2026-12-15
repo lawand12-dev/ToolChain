@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:folium"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "folium"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2013-05-20"}, {major: "1", status: "current", released_at: "2026-11-15"}]}
 fit:
   use_when:
@@ -56,45 +56,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists folium version 1.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/folium/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,785,789 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/folium", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms folium module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/folium/json","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:folium: maintainer.name, maintainer.type (source: https://pypi.org/pypi/folium/json).'
-    source_url: https://pypi.org/pypi/folium/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official folium LICENSE.txt at tag v1.0.0 states MIT license terms for folium 1.0.0.", source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-visualization/folium GitHub repository page shows 7,423 stars, demand evidence for folium.", source_url: "https://github.com/python-visualization/folium", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official folium pyproject.toml at tag v1.0.0 is the package manifest for folium.", source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-visualization/folium repository is the project repository for Folium."
+    source_url: "https://github.com/python-visualization/folium"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:folium: links.documentation (source: https://github.com/python-visualization/folium).'
-    source_url: https://github.com/python-visualization/folium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-visualization/folium repository contains the Folium source and documentation."
+    source_url: "https://github.com/python-visualization/folium"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:folium: PyPI requires_dist of folium@1.0.0: jinja2>=2.9 (source: https://pypi.org/pypi/folium/json).'
-    source_url: https://pypi.org/pypi/folium/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:folium: PyPI requires_dist of folium@1.0.0: numpy (source: https://pypi.org/pypi/folium/json).'
-    source_url: https://pypi.org/pypi/folium/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:folium: PyPI requires_dist of folium@1.0.0: requests (source: https://pypi.org/pypi/folium/json).'
-    source_url: https://pypi.org/pypi/folium/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:folium: PyPI requires_dist of folium@1.0.0: pytest; extra == "testing" (source: https://pypi.org/pypi/folium/json).'
-    source_url: https://pypi.org/pypi/folium/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official folium requirements.txt at tag v1.0.0 lists jinja2>=2.9 as a dependency."
+    source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official folium requirements.txt at tag v1.0.0 lists numpy as a dependency."
+    source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official folium requirements.txt at tag v1.0.0 lists requests as a dependency."
+    source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official folium setup.py at tag v1.0.0 lists pytest in the testing extra."
+    source_url: "https://github.com/python-visualization/folium/blob/v1.0.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

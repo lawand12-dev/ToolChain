@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bullmq
-record_revision: 1
+record_revision: 2
 kind: library
 name: "BullMQ"
 summary: "Redis-based distributed job queue for Node.js providing delayed, prioritized, and repeatable jobs with workers, retries, and rate limiting."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -106,43 +106,43 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "BullMQ GitHub repository publishes the Node.js job queue under the MIT License.", source_url: "https://github.com/taskforcesh/bullmq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official BullMQ documentation describes queues, workers, retries, delayed and repeatable jobs over Redis.", source_url: "https://docs.bullmq.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms taskforcesh/bullmq latest stable version 6.7.14 (accessed 2026-12-12).","source_url":"https://github.com/taskforcesh/bullmq/releases/tag/v6.7.14","source_tier":"tier2_registry_advisory","version_scope":"6.7.14","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bullmq: versions.tracked_majors (source: https://registry.npmjs.org/bullmq).'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official taskforcesh/bullmq release v6.7.14 confirms latest stable version 6.7.14 of BullMQ.", source_url: "https://github.com/taskforcesh/bullmq/releases/tag/v6.7.14", source_tier: "tier1_official_primary", version_scope: "6.7.14", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official taskforcesh/bullmq releases page publishes the 6.x release history used for tracked majors of BullMQ."
+    source_url: "https://github.com/taskforcesh/bullmq/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json in taskforcesh/bullmq at tag v6.7.14 lists cron-parser 5.10.7 as a dependency of bullmq."
+    source_url: "https://github.com/taskforcesh/bullmq/blob/v6.7.14/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.7.14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json in taskforcesh/bullmq at tag v6.7.14 lists msgpackr 2.1.4 as a dependency of bullmq."
+    source_url: "https://github.com/taskforcesh/bullmq/blob/v6.7.14/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.7.14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in taskforcesh/bullmq at tag v6.7.14 lists semver 7.8.6 as a dependency of bullmq."
+    source_url: "https://github.com/taskforcesh/bullmq/blob/v6.7.14/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.7.14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json in taskforcesh/bullmq at tag v6.7.14 lists tslib 2.9.1 as a dependency of bullmq."
+    source_url: "https://github.com/taskforcesh/bullmq/blob/v6.7.14/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.7.14"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official taskforcesh/bullmq releases page lists versioned BullMQ releases with publication dates by major version."
+    source_url: "https://github.com/taskforcesh/bullmq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cron-parser for tech:bullmq: npm registry dependencies of bullmq@6.7.14: 5.10.7 (source: https://registry.npmjs.org/bullmq).'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:msgpackr for tech:bullmq: npm registry dependencies of bullmq@6.7.14: 2.1.4 (source: https://registry.npmjs.org/bullmq).'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:bullmq: npm registry dependencies of bullmq@6.7.14: 7.8.6 (source: https://registry.npmjs.org/bullmq).'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:bullmq: npm registry dependencies of bullmq@6.7.14: 2.9.1 (source: https://registry.npmjs.org/bullmq).'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/bullmq). npm time: major 0 last published 2015-04-04; major 4 first published 2019-09-30; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/bullmq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact BullMQ and Redis client version pairing was not verified in this record."

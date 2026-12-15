@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cherrypy"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "CherryPy"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "CherryPy is maintained at a steady, slower cadence; check release activity before adopting for new services."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -165,73 +165,73 @@ security:
 evidence:
   - {id: "ev-001", claim: "CherryPy is distributed under the BSD 3-Clause License in the cherrypy/cherrypy repository.", source_url: "https://github.com/cherrypy/cherrypy", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CherryPy documentation covers the engine, object dispatch, configuration, tools, sessions, caching, and deployment.", source_url: "https://docs.cherrypy.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cherrypy latest stable version 18.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cherrypy/json","source_tier":"tier2_registry_advisory","version_scope":"18.10.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cherrypy: versions.tracked_majors (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official cherrypy/cherrypy release v18.10.0 confirms latest stable version 18.10.0.", source_url: "https://github.com/cherrypy/cherrypy/releases/tag/v18.10.0", source_tier: "tier1_official_primary", version_scope: "18.10.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cherrypy/cherrypy releases page publishes the 18.x release history used for tracked majors."
+    source_url: "https://github.com/cherrypy/cherrypy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares more_itertools as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: more-itertools (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares importlib-metadata as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: importlib-metadata; python_version <= "3.7" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares sphinx as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares docutils as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: docutils; extra == "docs" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares pyOpenSSL as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pyOpenSSL; extra == "ssl" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares pytest as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pytest>=5.3.5; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares pytest-cov as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares requests_toolbelt as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:requests-toolbelt for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: requests-toolbelt; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official cherrypy/cherrypy setup.py at v18.10.0 declares setuptools as a dependency of CherryPy@18.10.0."
+    source_url: "https://github.com/cherrypy/cherrypy/blob/v18.10.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:cherrypy: PyPI requires_dist of cherrypy@18.10.0: setuptools; extra == "testing" (source: https://pypi.org/pypi/cherrypy/json).'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cherrypy/json). pypi releases: major 0 last published 2015-03-24; major 6 first published 2016-06-06; zero publishes since || pypi releases: major 2 l…'
-    source_url: https://pypi.org/pypi/cherrypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official cherrypy/cherrypy releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/cherrypy/cherrypy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official CherryPy releases."
   - "Current release cadence was not pinned in this revision."

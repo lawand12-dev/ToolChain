@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:diffusers"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Diffusers (Hugging Face)"
 aliases: ["HF Diffusers"]
@@ -42,7 +42,7 @@ software_status:
   note: "Standard diffusion-model toolkit (pipelines/schedulers/trainers) paired with Transformers text encoders and Hub checkpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -174,12 +174,12 @@ evidence:
   - {"id": "ev-001", "claim": "The huggingface/diffusers repository is Apache-2.0 licensed and presents Diffusers for diffusion models.", "source_url": "https://github.com/huggingface/diffusers", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Diffusers documentation covers pipelines, schedulers, and inference/training workflows.", "source_url": "https://huggingface.co/docs/diffusers/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": "Official huggingface/diffusers GitHub releases page lists \"v0.43.0 Latest\", confirming latest stable version 0.43.0.","source_url": "https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py","source_tier":"tier1_official_primary","version_scope":"0.43.0","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:diffusers: versions.tracked_majors (source: https://pypi.org/pypi/diffusers/json).'
-    source_url: https://pypi.org/pypi/diffusers/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official huggingface/diffusers GitHub release v0.43.0 confirms latest stable version 0.43.0 (accessed 2026-12-15)."
+    source_url: "https://github.com/huggingface/diffusers/releases/tag/v0.43.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "Official huggingface/diffusers setup.py at tag v0.43.0 declares importlib_metadata as a core dependency."
     source_url: https://github.com/huggingface/diffusers/blob/v0.43.0/setup.py

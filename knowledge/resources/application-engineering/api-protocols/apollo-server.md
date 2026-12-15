@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apollo-server"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Apollo Server"
 aliases: ["Apollo Server 4/5", "@apollo/server"]
@@ -33,7 +33,7 @@ software_status:
   note: "Apollo Server major versions change standalone-server and integration APIs; check the package major in official docs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,36 +80,36 @@ evidence:
     source_url: "https://www.apollographql.com/docs/apollo-server/getting-started"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms @apollo/server latest stable version 6.0.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/@apollo%2fserver
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apollographql/apollo-server release @apollo/server@6.0.0 confirms latest stable version 6.0.0."
+    source_url: "https://github.com/apollographql/apollo-server/releases/tag/%40apollo%2Fserver%406.0.0"
+    source_tier: "tier1_official_primary"
     version_scope: "6.0.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (4, 6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://www.apollographql.com/docs/apollo-server/previous-versions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apollographql/apollo-server releases page publishes the Apollo Server release history used for tracked majors."
+    source_url: "https://github.com/apollographql/apollo-server/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^2.2.2 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
-    source_url: https://registry.npmjs.org/%40apollo%2Fserver
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @apollo/server package manifest at @apollo/server@6.0.0 declares dependency body-parser ^2.2.2."
+    source_url: "https://raw.githubusercontent.com/apollographql/apollo-server/@apollo/server@6.0.0/packages/server/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cors for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^2.8.5 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
-    source_url: https://registry.npmjs.org/%40apollo%2Fserver
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @apollo/server package manifest at @apollo/server@6.0.0 declares dependency cors ^2.8.5."
+    source_url: "https://raw.githubusercontent.com/apollographql/apollo-server/@apollo/server@6.0.0/packages/server/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:apollo-server: npm registry dependencies of @apollo/server@6.0.0: ^11.1.0 (source: https://registry.npmjs.org/%40apollo%2Fserver).'
-    source_url: https://registry.npmjs.org/%40apollo%2Fserver
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @apollo/server package manifest at @apollo/server@6.0.0 declares dependency lru-cache ^11.1.0."
+    source_url: "https://raw.githubusercontent.com/apollographql/apollo-server/@apollo/server@6.0.0/packages/server/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest @apollo/server major/patch was not verified in this revision; check npm/releases for the current major."]
 spec:
   package_ecosystem: "npm"

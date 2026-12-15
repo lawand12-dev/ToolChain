@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:axios"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Axios"
 aliases: ["axios"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", status: "conditional", conditions: "Axios uses its Node.js HTTP adapter in Node.js and browser adapters in browsers.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Axios ships TypeScript types used by TypeScript HTTP client code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:ky"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ky README explicitly compares Ky with axios: Ky is a smaller Fetch-based HTTP client, while Axios predates the Fetch API."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,14 +64,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Axios is distributed under the MIT License in the axios/axios repository on GitHub.", source_url: "https://github.com/axios/axios/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official axios/axios README documents a promise-based HTTP client with instances, request/response configuration, and interceptors.", source_url: "https://github.com/axios/axios#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms axios latest stable version 1.22.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/axios","source_tier":"tier2_registry_advisory","version_scope":"1.22.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/axios", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:axios: links.documentation (source: https://registry.npmjs.org/axios).'
-    source_url: https://registry.npmjs.org/axios
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official axios/axios release v1.22.0 confirms latest stable version 1.22.0.", source_url: "https://github.com/axios/axios/releases/tag/v1.22.0", source_tier: "tier1_official_primary", version_scope: "1.22.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official axios/axios releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/axios/axios/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official axios/axios repository documents installation and usage of the promise-based HTTP client."
+    source_url: "https://github.com/axios/axios"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Ky README includes a section explaining how Ky is different from axios, describing Ky as a smaller Fetch-based HTTP client."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/ky/main/readme.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Axios releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

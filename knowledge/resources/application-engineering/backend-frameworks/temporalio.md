@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:temporalio"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "temporalio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "temporalio", github_repo: "temporalio/sdk-python"}
 links:
   official_site: "https://docs.temporal.io/docs/python"
-  documentation: null
+  documentation: "https://docs.temporal.io/docs/python"
   repository: "https://github.com/temporalio/sdk-python"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.38.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.38.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2023-01-05"}]}
 fit:
   use_when:
@@ -56,44 +56,44 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists temporalio version 1.38.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/temporalio/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.38.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 49,972,666 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/temporalio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:temporalio: versions.tracked_majors (source: https://pypi.org/pypi/temporalio/json).'
-    source_url: https://pypi.org/pypi/temporalio/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official temporalio/sdk-python LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/temporalio/sdk-python/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.38.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official temporalio/sdk-python repository contains the Temporal Python SDK source code.", source_url: "https://github.com/temporalio/sdk-python", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official temporalio/sdk-python releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/temporalio/sdk-python/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:temporalio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/temporalio/sdk-python).'
-    source_url: https://github.com/temporalio/sdk-python
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official temporalio/sdk-python repository is the source repository for the Temporal Python SDK."
+    source_url: "https://github.com/temporalio/sdk-python"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:temporalio: PyPI requires_dist of temporalio@1.38.0: protobuf<8.0.0,>=4.21.12 (source: https://pypi.org/pypi/temporalio/json).'
-    source_url: https://pypi.org/pypi/temporalio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:boto3 for tech:temporalio: PyPI extra "boto3" of temporalio@1.38.0 optionally pulls in boto3<2,>=1.26.0 (source: https://pypi.org/pypi/temporalio/json).'
-    source_url: https://pypi.org/pypi/temporalio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:grpc for tech:temporalio: PyPI extra "grpc" of temporalio@1.38.0 optionally pulls in grpcio<2,>=1.49.1 (source: https://pypi.org/pypi/temporalio/json).'
-    source_url: https://pypi.org/pypi/temporalio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:pydantic for tech:temporalio: PyPI extra "pydantic" of temporalio@1.38.0 optionally pulls in pydantic<3,>=2.0.0 (source: https://pypi.org/pypi/temporalio/json).'
-    source_url: https://pypi.org/pypi/temporalio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official temporalio/sdk-python pyproject.toml at tag 1.38.0 lists protobuf>=4.21.12,<8.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/temporalio/sdk-python/1.38.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.38.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official temporalio/sdk-python pyproject.toml at tag 1.38.0 lists boto3>=1.26.0,<2 under the boto3 extra."
+    source_url: "https://raw.githubusercontent.com/temporalio/sdk-python/1.38.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.38.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official temporalio/sdk-python pyproject.toml at tag 1.38.0 lists grpcio>=1.49.1,<2 under the grpc extra."
+    source_url: "https://raw.githubusercontent.com/temporalio/sdk-python/1.38.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.38.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official temporalio/sdk-python pyproject.toml at tag 1.38.0 lists pydantic>=2.0.0,<3 under the pydantic extra."
+    source_url: "https://raw.githubusercontent.com/temporalio/sdk-python/1.38.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.38.0"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/temporalio/sdk-python). README for temporalio/sdk-python describes “Temporal.io Python SDK.”; model/capabilities taken from README feature descriptions and install…'
     source_url: https://github.com/temporalio/sdk-python

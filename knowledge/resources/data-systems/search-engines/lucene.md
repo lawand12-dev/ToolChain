@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:lucene
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Apache Lucene"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -114,24 +114,24 @@ evidence:
   - {id: ev-001, claim: "Apache Lucene GitHub repository publishes Lucene under the Apache License 2.0.", source_url: "https://github.com/apache/lucene", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Lucene documentation covers indexes, analyzers, queries, scoring, and the Java APIs.", source_url: "https://lucene.apache.org/core/documentation.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 10.6.1 confirmed via Official Apache Lucene homepage: 'Apache Lucene 10.6.1 available (08.Dec)'; Maven Central lucene-core metadata release = 10.6.1. (accessed 2026-12-12).", "source_url": "https://lucene.apache.org/", "source_tier": "tier1_official_primary", "version_scope": "10.6.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lucene: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official apache/lucene releases page publishes the Lucene release history used for tracked majors."
+    source_url: "https://github.com/apache/lucene/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/lucene releases page lists Lucene releases with their publication dates."
+    source_url: "https://github.com/apache/lucene/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/apache-lucene/releases/7). endoflife.date product ''apache-lucene'' (https://endoflife.date/api/v1/products/apache-lucene), latest cycl…'
-    source_url: https://endoflife.date/api/v1/products/apache-lucene/releases/7
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/lucene releases page lists versioned Lucene releases for tracked majors."
+    source_url: "https://github.com/apache/lucene/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json). maven versions: major 1 last published 2006-06-11; major 3 fi…'
-    source_url: https://search.maven.org/solrsearch/select?q=g:org.apache.lucene+AND+a:lucene-core&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Lucene version compatibility across distributions such as Elasticsearch and Solr was not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wasp"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Wasp"
 aliases: ["Wasp Lang"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Wasp generates React frontend pages for declared routes.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:prisma", relation: "works_with", status: "conditional", conditions: "Wasp declares data models that compile to a Prisma schema and database access.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:blitzjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are full-stack frameworks with an integrated data layer and frontend; Wasp uses its own DSL compiling to React, Prisma and Node while Blitz builds on Next.js conventions."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,13 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Wasp is distributed under the MIT License in the wasp-lang/wasp repository on GitHub.", source_url: "https://github.com/wasp-lang/wasp/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wasp documentation covers the DSL, entities, operations, auth, frontend pages, and deployment targets.", source_url: "https://wasp.sh/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wasp-lang/wasp latest stable version 0.26.1 (accessed 2026-12-12).","source_url":"https://github.com/wasp-lang/wasp/releases/tag/v0.26.1","source_tier":"tier2_registry_advisory","version_scope":"0.26.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wasp: versions.tracked_majors (source: https://github.com/wasp-lang/wasp/releases).'
-    source_url: https://github.com/wasp-lang/wasp/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official wasp-lang/wasp release v0.26.1 confirms latest stable version 0.26.1.", source_url: "https://github.com/wasp-lang/wasp/releases/tag/v0.26.1", source_tier: "tier1_official_primary", version_scope: "0.26.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official wasp-lang/wasp releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/wasp-lang/wasp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Blitz.js site describes Blitz as a fullstack toolkit for Next.js providing libraries and conventions to manage everything from the database to the frontend in a single app."
+    source_url: "https://blitzjs.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Wasp releases."
   - "Wasp-managed hosting pricing and limits were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pandas"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "pandas"
 aliases: ["pandas-dev"]
@@ -42,7 +42,7 @@ software_status:
   note: "Default tabular wrangling layer feeding ML features, reports, and ETL in Python services."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -167,153 +167,153 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pandas-dev/pandas repository is BSD-3-Clause licensed and describes pandas as a data analysis and manipulation library.", "source_url": "https://github.com/pandas-dev/pandas", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pandas documentation covers DataFrame operations, IO formats, groupby/window functions, and indexing.", "source_url": "https://pandas.pydata.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pandas latest stable version 3.1.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pandas/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pandas/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/pandas/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pandas: PyPI requires_dist of pandas@3.1.2: numpy>=2.0.2; python_version < "3.14" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pandas-dev/pandas release v3.1.2 confirms version 3.1.2.", source_url: "https://github.com/pandas-dev/pandas/releases/tag/v3.1.2", source_tier: "tier1_official_primary", version_scope: "3.1.2", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pandas-dev/pandas releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/pandas-dev/pandas/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official pandas-dev/pandas releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/pandas-dev/pandas/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares numpy for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:pandas: PyPI requires_dist of pandas@3.1.2: python-dateutil>=2.9.0 (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares python-dateutil for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pandas: PyPI requires_dist of pandas@3.1.2: pytest>=8.3.4; extra == "test" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pytest for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:pandas: PyPI requires_dist of pandas@3.1.2: pytest-xdist>=3.6.1; extra == "test" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pytest-xdist for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:pandas: PyPI requires_dist of pandas@3.1.2: pyarrow>=16.0.0; extra == "pyarrow" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pyarrow for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:pandas: PyPI requires_dist of pandas@3.1.2: numba>=0.61.2; extra == "performance" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares numba for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:pandas: PyPI requires_dist of pandas@3.1.2: scipy>=1.16.1; extra == "computation" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares scipy for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:xarray for tech:pandas: PyPI requires_dist of pandas@3.1.2: xarray>=2025.7.1; extra == "computation" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares xarray for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:pandas: PyPI requires_dist of pandas@3.1.2: fsspec>=2025.7.0; extra == "fss" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares fsspec for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:pandas: PyPI requires_dist of pandas@3.1.2: s3fs>=2025.7.0; extra == "aws" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares s3fs for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:pandas: PyPI requires_dist of pandas@3.1.2: openpyxl>=3.1.5; extra == "excel" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares openpyxl for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:xlrd for tech:pandas: PyPI requires_dist of pandas@3.1.2: xlrd>=2.0.2; extra == "excel" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares xlrd for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:xlsxwriter for tech:pandas: PyPI requires_dist of pandas@3.1.2: xlsxwriter>=3.2.5; extra == "excel" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares xlsxwriter for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:pandas: PyPI requires_dist of pandas@3.1.2: pyiceberg>=0.9.1; extra == "iceberg" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pyiceberg for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tables for tech:pandas: PyPI requires_dist of pandas@3.1.2: tables>=3.10.2; extra == "hdf5" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares tables for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:pandas: PyPI requires_dist of pandas@3.1.2: SQLAlchemy>=2.0.42; extra == "postgresql" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares SQLAlchemy for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:pandas: PyPI requires_dist of pandas@3.1.2: pymysql>=1.1.1; extra == "mysql" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pymysql for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:pandas: PyPI requires_dist of pandas@3.1.2: beautifulsoup4>=4.13.4; extra == "html" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares beautifulsoup4 for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:pandas: PyPI requires_dist of pandas@3.1.2: lxml>=6.0.0; extra == "html" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares lxml for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:pandas: PyPI requires_dist of pandas@3.1.2: matplotlib>=3.10.5; extra == "plot" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares matplotlib for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pandas: PyPI requires_dist of pandas@3.1.2: jinja2>=3.1.6; extra == "output-formatting" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares jinja2 for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:pandas: PyPI requires_dist of pandas@3.1.2: tabulate>=0.9.0; extra == "output-formatting" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares tabulate for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:pandas: PyPI requires_dist of pandas@3.1.2: zstandard>=0.23.0; extra == "compression" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares zstandard for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:pandas: PyPI requires_dist of pandas@3.1.2: pytz>=2020.1; extra == "timezone" (source: https://pypi.org/pypi/pandas/json).'
-    source_url: https://pypi.org/pypi/pandas/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official pandas-dev/pandas pyproject.toml at v3.1.2 declares pytz for pandas@3.1.2."
+    source_url: "https://github.com/pandas-dev/pandas/blob/v3.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Copy-on-write and dtype (Arrow-backed) defaults differ across pandas majors; pin pandas with NumPy and your IO engines."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

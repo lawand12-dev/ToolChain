@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yii"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Yii"
 aliases: ["Yii PHP Framework", "Yii2"]
@@ -29,7 +29,7 @@ software_status:
   note: "Yii 2 is the established line covered here; newer Yii 3 work is a separate component-based line."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Yii license page states Yii framework licensing terms (BSD-style conditions for the framework) on yiiframework.com.", source_url: "https://www.yiiframework.com/license", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Yii 2 guide covers installation, MVC, ActiveRecord, requests, RBAC, caching, REST, and Gii code generation.", source_url: "https://www.yiiframework.com/doc/guide/2.0/en", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms yiisoft/yii2 latest stable version 2.0.55 (accessed 2026-12-12).","source_url":"https://github.com/yiisoft/yii2/releases/tag/2.0.55","source_tier":"tier2_registry_advisory","version_scope":"2.0.55","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:yii: versions.tracked_majors (source: https://github.com/yiisoft/yii2/releases).'
-    source_url: https://github.com/yiisoft/yii2/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official yiisoft/yii2 release 2.0.55 confirms latest stable version 2.0.55.", source_url: "https://github.com/yiisoft/yii2/releases/tag/2.0.55", source_tier: "tier1_official_primary", version_scope: "2.0.55", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official yiisoft/yii2 releases page publishes the Yii 2 release history used for tracked majors."
+    source_url: "https://github.com/yiisoft/yii2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Yii 2 patch version was not verified in this revision; check the official Yii releases."
   - "Adoption status and release cadence of the separate Yii 3 line were not pinned in this revision."

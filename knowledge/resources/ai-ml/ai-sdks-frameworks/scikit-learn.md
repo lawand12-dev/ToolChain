@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scikit-learn"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "scikit-learn"
 aliases: ["sklearn"]
@@ -42,7 +42,7 @@ software_status:
   note: "Reference implementation for classical ML in Python; the 1.x line is the current stable series."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,39 +87,39 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "scikit-learn is distributed under the 3-Clause BSD licence per its GitHub repository and COPYING file.", "source_url": "https://github.com/scikit-learn/scikit-learn/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official scikit-learn documentation covers supervised/unsupervised learning, pipelines, and model selection utilities.", "source_url": "https://scikit-learn.org/stable/modules/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms scikit-learn latest stable version 1.10.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scikit-learn/json","source_tier":"tier2_registry_advisory","version_scope":"1.10.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scikit-learn/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: numpy>=1.26.3 (source: https://pypi.org/pypi/scikit-learn/json).'
-    source_url: https://pypi.org/pypi/scikit-learn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: scipy>=1.12.0 (source: https://pypi.org/pypi/scikit-learn/json).'
-    source_url: https://pypi.org/pypi/scikit-learn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: joblib>=1.4.0 (source: https://pypi.org/pypi/scikit-learn/json).'
-    source_url: https://pypi.org/pypi/scikit-learn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: narwhals>=2.0.1 (source: https://pypi.org/pypi/scikit-learn/json).'
-    source_url: https://pypi.org/pypi/scikit-learn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:scikit-learn: PyPI requires_dist of scikit-learn@1.10.0: threadpoolctl>=3.5.0 (source: https://pypi.org/pypi/scikit-learn/json).'
-    source_url: https://pypi.org/pypi/scikit-learn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official scikit-learn release 1.10.0 confirms latest stable version 1.10.0.", source_url: "https://github.com/scikit-learn/scikit-learn/releases/tag/1.10.0", source_tier: "tier1_official_primary", version_scope: "1.10.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official scikit-learn/scikit-learn releases page publishes the release history used for tracked majors.", source_url: "https://github.com/scikit-learn/scikit-learn/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official scikit-learn/scikit-learn releases page publishes the release dates used for tracked majors.", source_url: "https://github.com/scikit-learn/scikit-learn/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official scikit-learn pyproject.toml at tag 1.10.0 lists numpy>=1.26.3 as a dependency."
+    source_url: "https://github.com/scikit-learn/scikit-learn/blob/1.10.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scikit-learn pyproject.toml at tag 1.10.0 lists scipy>=1.12.0 as a dependency."
+    source_url: "https://github.com/scikit-learn/scikit-learn/blob/1.10.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scikit-learn pyproject.toml at tag 1.10.0 lists joblib>=1.4.0 as a dependency."
+    source_url: "https://github.com/scikit-learn/scikit-learn/blob/1.10.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official scikit-learn pyproject.toml at tag 1.10.0 lists narwhals>=2.0.1 as a dependency."
+    source_url: "https://github.com/scikit-learn/scikit-learn/blob/1.10.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official scikit-learn pyproject.toml at tag 1.10.0 lists threadpoolctl>=3.5.0 as a dependency."
+    source_url: "https://github.com/scikit-learn/scikit-learn/blob/1.10.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.0"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin the scikit-learn wheel matched to your NumPy/SciPy/Python versions.", "Serialized pipelines are pickle-based; cross-version loading is not guaranteed — retrain or version artifacts explicitly."]
 spec:
   package_ecosystem: "PyPI"

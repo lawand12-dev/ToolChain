@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:anthropic-ai-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@anthropic-ai/sdk"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.20.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.20.0", lts: null, tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-10-21"}]}
 fit:
   use_when:
@@ -46,29 +46,29 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @anthropic-ai/sdk version 1.20.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@anthropic-ai%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "1.20.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 83,861,269 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@anthropic-ai/sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40anthropic-ai%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official anthropics/anthropic-sdk-typescript LICENSE at tag sdk-v1.20.0 states @anthropic-ai/sdk is distributed under the Apache License 2.0 terms.", source_url: "https://github.com/anthropics/anthropic-sdk-typescript/blob/sdk-v1.20.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.20.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official anthropics/anthropic-sdk-typescript repository contains the @anthropic-ai/sdk source code and release history.", source_url: "https://github.com/anthropics/anthropic-sdk-typescript", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official anthropics/anthropic-sdk-typescript releases page publishes the 1.x release history used for tracked majors of @anthropic-ai/sdk.", source_url: "https://github.com/anthropics/anthropic-sdk-typescript/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:anthropic-api documented: The repository describes access to Anthropic's language model APIs in TypeScript through this official SDK.", "source_url": "https://github.com/anthropics/anthropic-sdk-typescript", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @anthropic-ai/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40anthropic-ai%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"1.20.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:anthropic-ai-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40anthropic-ai%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40anthropic-ai%2Fsdk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official package.json in anthropics/anthropic-sdk-typescript at tag sdk-v1.20.0 declares type module with main entry point dist/index.js for @anthropic-ai/sdk.", source_url: "https://github.com/anthropics/anthropic-sdk-typescript/blob/sdk-v1.20.0/package.json", source_tier: "tier1_official_primary", version_scope: "1.20.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official anthropics/anthropic-sdk-typescript repository is the Anthropic home of the @anthropic-ai/sdk package."
+    source_url: "https://github.com/anthropics/anthropic-sdk-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:anthropic-ai-sdk: npm registry dependencies of @anthropic-ai/sdk@1.20.0: ^1.4.1 (source: https://registry.npmjs.org/%40anthropic-ai%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40anthropic-ai%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in anthropics/anthropic-sdk-typescript at tag sdk-v1.20.0 lists @opentelemetry/api ^1.4.1 as a dependency of @anthropic-ai/sdk."
+    source_url: "https://github.com/anthropics/anthropic-sdk-typescript/blob/sdk-v1.20.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official anthropics/anthropic-sdk-typescript repository documents the @anthropic-ai/sdk TypeScript library for the Anthropic API."
+    source_url: "https://github.com/anthropics/anthropic-sdk-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:anthropic-ai-sdk: links.documentation (source: https://github.com/anthropics/anthropic-sdk-typescript).'
-    source_url: https://github.com/anthropics/anthropic-sdk-typescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

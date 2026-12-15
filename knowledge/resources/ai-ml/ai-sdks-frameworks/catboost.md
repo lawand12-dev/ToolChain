@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:catboost"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "CatBoost"
 aliases: ["CatBoost (Yandex)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Oblique-tree gradient boosting with ordered boosting/categorical processing for tabular data."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,55 +103,55 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The catboost/catboost repository is Apache-2.0 licensed and presents the CatBoost boosting library.", "source_url": "https://github.com/catboost/catboost", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CatBoost documentation covers training, categorical features, and GPU usage.", "source_url": "https://catboost.ai/en/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms catboost latest stable version 1.2.10 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/catboost/json","source_tier":"tier2_registry_advisory","version_scope":"1.2.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:catboost: versions.tracked_majors (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official catboost release v1.2.10 confirms latest stable version 1.2.10.", source_url: "https://github.com/catboost/catboost/releases/tag/v1.2.10", source_tier: "tier1_official_primary", version_scope: "1.2.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official catboost/catboost releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/catboost/catboost/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:catboost: PyPI requires_dist of catboost@1.2.10: matplotlib (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:catboost: PyPI requires_dist of catboost@1.2.10: numpy<3.0,>=1.16.0 (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:catboost: PyPI requires_dist of catboost@1.2.10: pandas<4.0,>=0.24 (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:catboost: PyPI requires_dist of catboost@1.2.10: scipy (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:catboost: PyPI requires_dist of catboost@1.2.10: plotly (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:traitlets for tech:catboost: PyPI requires_dist of catboost@1.2.10: traitlets; extra == "widget" (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:catboost: PyPI requires_dist of catboost@1.2.10: ipython; extra == "widget" (source: https://pypi.org/pypi/catboost/json).'
-    source_url: https://pypi.org/pypi/catboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official catboost setup.py at tag v1.2.10 lists matplotlib as a dependency."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official catboost setup.py at tag v1.2.10 lists numpy (>=1.16.0, <3.0) as a dependency."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official catboost setup.py at tag v1.2.10 lists pandas (>=0.24, <4.0) as a dependency."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official catboost setup.py at tag v1.2.10 lists scipy as a dependency."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official catboost setup.py at tag v1.2.10 lists plotly as a dependency."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official catboost setup.py at tag v1.2.10 lists traitlets in the widget extra."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official catboost setup.py at tag v1.2.10 lists ipython in the widget extra."
+    source_url: "https://github.com/catboost/catboost/blob/v1.2.10/catboost/python-package/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.10"
+    observed_at: "2026-12-15"
 unknowns:
   - "GPU training support and losses vary by build/platform; pin catboost, driver, and task type together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

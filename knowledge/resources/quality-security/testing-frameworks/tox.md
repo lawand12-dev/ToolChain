@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tox"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "tox"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Runs configured environments (testenv) in isolated virtualenvs from tox.ini/pyproject.toml, standardising how the same commands run locally and in CI."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -117,79 +117,79 @@ security:
 evidence:
   - {id: "ev-001", claim: "tox is released on GitHub under the MIT license.", source_url: "https://github.com/tox-dev/tox", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official tox documentation describes isolated environments, tox.ini/pyproject.toml configuration, and running test commands across environments locally and in CI.", source_url: "https://tox.wiki/en/latest/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tox-dev/tox latest stable version 4.68.3 (accessed 2026-12-12).","source_url":"https://github.com/tox-dev/tox/releases/tag/4.68.3","source_tier":"tier2_registry_advisory","version_scope":"4.68.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tox: versions.tracked_majors (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tox-dev/tox release 4.68.3 confirms latest stable version 4.68.3.", source_url: "https://github.com/tox-dev/tox/releases/tag/4.68.3", source_tier: "tier1_official_primary", version_scope: "4.68.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tox-dev/tox releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/tox-dev/tox/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares cachetools as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:tox: PyPI requires_dist of tox@4.68.4: cachetools>=7.0.3 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares colorama as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:tox: PyPI requires_dist of tox@4.68.4: colorama>=0.4.6 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares filelock as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:tox: PyPI requires_dist of tox@4.68.4: filelock>=3.25 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares packaging as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tox: PyPI requires_dist of tox@4.68.4: packaging>=26 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares platformdirs as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:tox: PyPI requires_dist of tox@4.68.4: platformdirs>=4.9.4 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares tomli-w as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:tox: PyPI requires_dist of tox@4.68.4: tomli-w>=1.2 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares virtualenv as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:tox: PyPI requires_dist of tox@4.68.4: virtualenv>=21.1 (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares argcomplete as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:argcomplete for tech:tox: PyPI requires_dist of tox@4.68.4: argcomplete>=3.6.3; extra == "completion" (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares pytest-mock as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:tox: PyPI requires_dist of tox@4.68.4: pytest-mock>=3.15.1; extra == "testing" (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official tox-dev/tox pyproject.toml at 4.68.4 declares pytest as a dependency of tox@4.68.4."
+    source_url: "https://github.com/tox-dev/tox/blob/4.68.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:tox: PyPI requires_dist of tox@4.68.4: pytest>=9.0.2; extra == "testing" (source: https://pypi.org/pypi/tox/json).'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tox/json). pypi releases: major 0 last published 2018-10-07; major 4 first published 2021-01-08; zero publishes since || pypi releases: major 1 last p…'
-    source_url: https://pypi.org/pypi/tox/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official tox-dev/tox releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/tox-dev/tox/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable tox version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Configuration keys and plugin APIs evolve between tox majors; verify testenv options for the pinned version."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:stagehand
-record_revision: 1
+record_revision: 2
 kind: library
 name: Stagehand
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: TypeScript library by Browserbase; can drive a local browser or Browserbase cloud sessions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -97,6 +97,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:typescript"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Use the TypeScript SDK imported from @browserbasehq/stagehand in TypeScript projects."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:browserbase"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Use Browserbase hosted browsers instead of local Chrome when remote browser sessions are wanted."
+  status: "conditional"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -119,12 +133,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @browserbasehq/stagehand latest stable version 4.5.0 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@browserbasehq%2fstagehand
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official browserbase/stagehand release @browserbasehq/stagehand@4.5.0 corresponds to recorded latest stable version 4.5.0."
+  source_url: "https://github.com/browserbase/stagehand/releases/tag/@browserbasehq%2Fstagehand%404.5.0"
+  source_tier: "tier1_official_primary"
   version_scope: "4.5.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Stagehand README examples are TypeScript code importing Stagehand from @browserbasehq/stagehand."
+  source_url: "https://raw.githubusercontent.com/browserbase/stagehand/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Stagehand documentation choosing-your-path page lists requirements for browser-agent SDK applications as Chrome or Browserbase and describes the hosted Browserbase option."
+  source_url: "https://docs.stagehand.dev/v4/first-steps/choosing-your-path"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Browserbase cloud browser pricing and session limits were not pinned here.
 spec:

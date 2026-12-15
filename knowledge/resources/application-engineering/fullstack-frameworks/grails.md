@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grails"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Grails"
 aliases: ["Apache Grails"]
@@ -29,7 +29,7 @@ software_status:
   note: "Grails is treated honestly in this record as a maintenance-stage framework: existing Grails apps remain supportable, but new JVM projects should compare Spring Boot or Play first."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,25 +103,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Apache Grails is distributed under the Apache License 2.0 in the apache/grails-core repository on GitHub.", source_url: "https://github.com/apache/grails-core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache Grails site and documentation describe Grails as a Groovy-based JVM web framework built on Spring Boot with REST and full-stack profiles.", source_url: "https://grails.apache.org/documentation.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms apache/grails-core latest stable version 8.0.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/grails-core/releases/tag/v8.0.0","source_tier":"tier2_registry_advisory","version_scope":"8.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grails: versions.tracked_majors (source: https://github.com/apache/grails-core/releases).'
-    source_url: https://github.com/apache/grails-core/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/grails-core release v8.0.0 confirms latest stable version 8.0.0.", source_url: "https://github.com/apache/grails-core/releases/tag/v8.0.0", source_tier: "tier1_official_primary", version_scope: "8.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/grails-core releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/apache/grails-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/grails-core releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/apache/grails-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grails/releases/1). endoflife.date product ''grails'' (https://endoflife.date/api/v1/products/grails), latest cycle ''8.0'', observed 202…'
-    source_url: https://endoflife.date/api/v1/products/grails/releases/1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/grails-core releases page lists versioned Grails releases with publication dates."
+    source_url: "https://github.com/apache/grails-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/grails-core/releases?per_page=100&page=1). github releases apache/grails-core: major 0 last tag v0.6 published 2018-07-02; major 4 first…'
-    source_url: https://api.github.com/repos/apache/grails-core/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Grails releases."
   - "The support horizon for current Grails majors under Apache governance was not pinned in this revision."

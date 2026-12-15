@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:keydb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "KeyDB"
 summary: "Multithreaded Redis-compatible in-memory database using active-active replication and flash tiers for high-throughput key-value workloads."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {target_id: tech:redis, relation: alternative_to, status: conditional, conditions: "Both speak RESP for caching; KeyDB adds multithreading and active-active replication modes.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dragonfly, relation: alternative_to, status: conditional, conditions: "Both are multithreaded Redis-compatible stores; compare replication, persistence, and licensing before choosing.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:valkey"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "KeyDB and Valkey are both open-source Redis-compatible key/value data stores used for caching; KeyDB emphasises multithreading and active-active replication."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -74,13 +81,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "KeyDB GitHub repository is a primary source for the multithreaded Redis-compatible database.", source_url: "https://github.com/Snapchat/KeyDB", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official KeyDB documentation describes multithreading, active-active replication, flash storage, and RESP compatibility.", source_url: "https://docs.keydb.dev/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms Snapchat/KeyDB latest stable version 6.3.4 and license BSD-3-Clause (accessed 2026-12-12).","source_url":"https://github.com/Snapchat/KeyDB/releases/tag/v6.3.4","source_tier":"tier2_registry_advisory","version_scope":"6.3.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:keydb: versions.tracked_majors (source: https://github.com/Snapchat/KeyDB/releases).'
-    source_url: https://github.com/Snapchat/KeyDB/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Snapchat/KeyDB release v6.3.4 confirms latest stable version 6.3.4.", source_url: "https://github.com/Snapchat/KeyDB/releases/tag/v6.3.4", source_tier: "tier1_official_primary", version_scope: "6.3.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Snapchat/KeyDB releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/Snapchat/KeyDB/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Valkey site describes Valkey as an open source high-performance key/value datastore supporting caching workloads."
+    source_url: "https://valkey.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact KeyDB license terms for community and enterprise editions were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:pipecat
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Pipecat
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Python realtime voice/multimodal framework maintained by Daily and the community; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -74,6 +74,20 @@ relationships:
   conditions: Both support realtime voice agents; Pipecat is a transport-agnostic Python pipeline framework, LiveKit centres its own WebRTC platform and Agents SDK.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Pipecat is a Python framework whose agents are built as composable Python pipelines."
+  status: "verified"
+  evidence_ids: ["ev-002", "ev-004"]
+- target_id: "tech:webrtc"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Pipecat voice agents run over WebRTC transports for realtime audio interaction."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -93,12 +107,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms pipecat-ai latest stable version 1.18.0 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/pipecat-ai/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official pipecat-ai/pipecat release v1.18.0 confirms latest stable version 1.18.0."
+  source_url: "https://github.com/pipecat-ai/pipecat/releases/tag/v1.18.0"
+  source_tier: "tier1_official_primary"
   version_scope: "1.18.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Python site describes Python as a programming language that lets you work quickly and integrate systems effectively."
+  source_url: "https://www.python.org/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official WebRTC site describes WebRTC technologies for real-time communication in browsers and apps."
+  source_url: "https://webrtc.org/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

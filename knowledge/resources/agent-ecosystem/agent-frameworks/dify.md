@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dify"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Dify"
 aliases: []
@@ -52,7 +52,7 @@ software_status:
   note: "Community Edition is source-available under a modified Apache-2.0 license with extra conditions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,20 @@ relationships:
     conditions: "Dify is an agent platform with a visual workflow studio and RAG pipelines, while Langflow is a visual Python framework for building agents and flows."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:postgresql"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dify docker-compose defines a PostgreSQL service (postgres:15-alpine) that the API service depends on."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dify README says the easiest way to start the server is through Docker Compose with Docker installed."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -118,18 +132,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dify: versions.tracked_majors (source: https://github.com/langgenius/dify/releases).'
-    source_url: https://github.com/langgenius/dify/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official langgenius/dify releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/langgenius/dify/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official LICENSE file in the langgenius/dify repository states Dify is licensed under a modified Apache License 2.0 with additional conditions."
+    source_url: "https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:dify: license.spdx (source: https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/langgenius/dify/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Dify docker-compose file defines a db_postgres service using the postgres:15-alpine image that the API service depends on."
+    source_url: "https://github.com/langgenius/dify/blob/main/docker/docker-compose.yaml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Dify repository README states the easiest way to start the Dify server is through Docker Compose and to install Docker with a running daemon."
+    source_url: "https://github.com/langgenius/dify"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier is recorded: the modified Apache-2.0 terms (multi-tenant and branding/LOGO conditions) are not clean Apache-2.0."
   - "Monthly-equivalent Cloud prices were not pinned; only annual per-workspace prices above were observed."

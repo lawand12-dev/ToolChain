@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dbgate"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "DbGate"
 aliases: ["DbGate database tool"]
@@ -62,7 +62,7 @@ software_status:
   note: "Actively developed cross-platform database tool deployable as a Docker web app or desktop application, covering many SQL and NoSQL engines."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -85,6 +85,20 @@ fit:
     - {statement: "Broad multi-engine console deployable in browser or desktop, traded against GPL core plus commercial premium edition boundaries.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are multi-engine database GUIs; DBeaver is a Java desktop client, DbGate runs as a web app or desktop app with a Node/TypeScript stack.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DbGate supports PostgreSQL connections for querying and browsing PostgreSQL databases."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DbGate supports MySQL connections for querying and browsing MySQL databases."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security:
   execution_model: "mixed"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -92,26 +106,38 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dbgate/dbgate repository publishes DbGate's core under the GNU General Public License version 3 in its LICENSE file.", source_url: "https://github.com/dbgate/dbgate", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DbGate site documents its cross-platform web and desktop database management features across SQL and NoSQL engines.", source_url: "https://dbgate.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dbgate/dbgate latest stable version 7.3.7 (accessed 2026-12-12).","source_url":"https://github.com/dbgate/dbgate/releases/tag/v7.3.7","source_tier":"tier2_registry_advisory","version_scope":"7.3.7","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official dbgate/dbgate release v7.3.7 confirms latest stable version 7.3.7.", source_url: "https://github.com/dbgate/dbgate/releases/tag/v7.3.7", source_tier: "tier1_official_primary", version_scope: "7.3.7", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Open-source DbGate database client; Premium plan is $12/month or $120/year for individual professionals with cloud features, per official site. (accessed 2026-12-12).", "source_url": "https://dbgate.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dbgate: links.documentation (source: https://github.com/dbgate/dbgate).'
-    source_url: https://github.com/dbgate/dbgate
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official dbgate/dbgate repository documents DbGate as a cross-platform (no)SQL database client supported databases include MySQL, PostgreSQL, and SQLite."
+    source_url: "https://github.com/dbgate/dbgate"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:dbgate: versions.tracked_majors (source: https://github.com/dbgate/dbgate/releases).'
-    source_url: https://github.com/dbgate/dbgate/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dbgate/dbgate releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/dbgate/dbgate/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:dbgate: pricing.tiers (source: https://www.dbgate.io/pricing/).'
     source_url: https://www.dbgate.io/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-008"
+    claim: "Official DbGate README lists PostgreSQL among supported databases."
+    source_url: "https://github.com/dbgate/dbgate/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official DbGate README lists MySQL among supported databases."
+    source_url: "https://github.com/dbgate/dbgate/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dbgate.io before citing one."
   - "Premium edition feature boundaries were not pinned here; check dbgate.io licensing before standardising on paid features."

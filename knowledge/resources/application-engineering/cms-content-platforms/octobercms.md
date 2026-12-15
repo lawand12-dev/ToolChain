@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:octobercms"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "October CMS"
 aliases: ["October"]
@@ -39,7 +39,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,32 +77,32 @@ security:
 evidence:
   - {id: "ev-001", claim: "October CMS is distributed under its own EULA (LICENSE.md) in octobercms/october, so no single SPDX identifier is claimed here.", source_url: "https://github.com/octobercms/october/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official October CMS documentation covers installation with Composer, Twig templates, plugins, themes, and the backend guide.", source_url: "https://docs.octobercms.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms octobercms/october latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://github.com/octobercms/october/releases/tag/v4.4.0","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official octobercms/october release v4.4.0 publishes October CMS version 4.4.0.", source_url: "https://github.com/octobercms/october/releases/tag/v4.4.0", source_tier: "tier1_official_primary", version_scope: "4.4.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Source-available October CMS requires a production licence: $39 per licence (each website needs its own), perpetual for versions downloaded while active, with complimentary first-year licence for new accounts, per official…", "source_url": "https://octobercms.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:octobercms: versions.tracked_majors (source: https://github.com/octobercms/october/releases).'
-    source_url: https://github.com/octobercms/october/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official octobercms/october releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/octobercms/october/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official octobercms/october LICENSE.md sets out the October CMS End User License Agreement terms for the software."
+    source_url: "https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:octobercms: license.spdx (source: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/octobercms/october/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:octobercms: pricing.tiers (source: https://octobercms.com/pricing).'
     source_url: https://octobercms.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/octobercms/october/releases?per_page=100&page=1). github releases octobercms/october: major 2 last tag v2.2.0 published 2022-03-04; major 4 fir…'
-    source_url: https://api.github.com/repos/octobercms/october/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official octobercms/october releases page publishes the 4.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/octobercms/october/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official October CMS releases."
   - "Current license-key pricing and plan boundaries were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spec-kit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GitHub Spec Kit"
 aliases: ["spec-kit", "specify-cli", "Specify CLI"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained by GitHub; v1.5.0 verified on 2026-12-11 via GitHub releases and PyPI specify-cli 1.5.0."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -173,84 +173,84 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: click>=8.2.1 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares click as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: lark<2.0.0,>=1.3.1 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares lark as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: mcp<3.0.0,>=2.2.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares mcp as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: packaging>=23.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares packaging as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pathspec>=0.12.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pathspec as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pydantic<3.0.0,>=2.13.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pydantic as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pyyaml>=6.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pyyaml as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: rich (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares rich as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: typer>=0.24.0 (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares typer as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: cryptography; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares cryptography as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest-cov>=4.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pytest-cov as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest-xdist>=3.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pytest-xdist as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:spec-kit: PyPI requires_dist of specify-cli@1.5.0: pytest>=7.0; extra == "test" (source: https://pypi.org/pypi/specify-cli/json).'
-    source_url: https://pypi.org/pypi/specify-cli/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official github/spec-kit pyproject.toml at v1.5.0 declares pytest as a dependency of specify-cli@1.5.0."
+    source_url: "https://github.com/github/spec-kit/blob/v1.5.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported-agent list and template script details change per release; confirm the exact `--ai` agent names for v1.5.0 in its release notes."
 spec:

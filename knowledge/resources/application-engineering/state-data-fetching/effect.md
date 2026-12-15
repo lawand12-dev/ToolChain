@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:effect"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Effect"
 aliases: ["Effect-TS", "Effect (Effect-TS)"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -59,6 +59,20 @@ fit:
     - {statement: "Effect makes failure and interruption first-class in types, at the cost of a steep functional learning curve.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:typescript", relation: "requires", status: "verified", conditions: "Effect is a TypeScript-first library whose APIs are typed around Effect programs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Effect runs on Node.js, with Node.js 22.19 or newer as the stated minimum."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:rxjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both help TypeScript and JavaScript applications handle asynchronous work; Effect provides typed effects and structured concurrency while RxJS provides Observable-based reactive streams."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -68,13 +82,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Effect is distributed under the MIT License in the Effect-TS/effect repository on GitHub.", source_url: "https://github.com/Effect-TS/effect/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Effect documentation covers getting started, effects, errors, layers, and concurrency.", source_url: "https://effect.website/docs/getting-started/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms effect latest stable version 4.2.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/effect","source_tier":"tier2_registry_advisory","version_scope":"4.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:effect: versions.tracked_majors (source: https://registry.npmjs.org/effect).'
-    source_url: https://registry.npmjs.org/effect
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Effect-TS/effect release effect@4.2.1 confirms latest stable version 4.2.1.", source_url: "https://github.com/Effect-TS/effect/releases/tag/effect%404.2.1", source_tier: "tier1_official_primary", version_scope: "4.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Effect-TS/effect releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/Effect-TS/effect/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Effect repository README states Node.js 22.19 or newer is the general minimum for running Effect on Node.js."
+    source_url: "https://github.com/Effect-TS/effect"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official RxJS site describes RxJS as the Reactive Extensions Library for JavaScript."
+    source_url: "https://rxjs.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Effect releases."
   - "The exact current scope of @effect/platform and related packages was not pinned in this revision."

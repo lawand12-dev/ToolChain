@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:meltano
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Meltano"
 summary: "Python data integration CLI that orchestrates Singer taps and targets to extract, load, and schedule ELT pipelines from declarative project files."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -80,19 +80,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Meltano GitHub repository publishes Meltano under the MIT License.", source_url: "https://github.com/meltano/meltano", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Meltano documentation describes declarative ELT pipelines built on Singer extractors and loaders.", source_url: "https://docs.meltano.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms meltano/meltano latest stable version 4.4.1 (accessed 2026-12-12).","source_url":"https://github.com/meltano/meltano/releases/tag/v4.4.1","source_tier":"tier2_registry_advisory","version_scope":"4.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:meltano: versions.tracked_majors (source: https://github.com/meltano/meltano/releases).'
-    source_url: https://github.com/meltano/meltano/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official meltano/meltano release v4.4.1 confirms latest stable version 4.4.1.", source_url: "https://github.com/meltano/meltano/releases/tag/v4.4.1", source_tier: "tier1_official_primary", version_scope: "4.4.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official meltano/meltano releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/meltano/meltano/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official meltano/meltano releases page lists Meltano releases with their publication dates."
+    source_url: "https://github.com/meltano/meltano/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/meltano/meltano/releases?per_page=100&page=1). github releases meltano/meltano: major 1 last tag v1.105.0 published 2022-05-30; major 3 first t…'
-    source_url: https://api.github.com/repos/meltano/meltano/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Hosted Meltano offerings and pricing were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:leveldb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "LevelDB"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:rocksdb, relation: alternative_to, status: conditional, conditions: "Both are embeddable LSM key-value stores; RocksDB extends the LevelDB design with column families and richer operational controls.", evidence_ids: ["ev-002"]}
   - {target_id: tech:lmdb, relation: alternative_to, status: conditional, conditions: "Both embed key-value storage in-process; LevelDB writes an LSM log while LMDB memory-maps a B-tree.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cpp"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Applications use LevelDB through its C++ API (leveldb/db.h)."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,13 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "LevelDB GitHub repository publishes LevelDB under the BSD 3-Clause license.", source_url: "https://github.com/google/leveldb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official LevelDB documentation covers the LSM design, snapshots, WriteBatch atomicity, and the C++ API.", source_url: "https://github.com/google/leveldb/blob/main/doc/index.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms google/leveldb latest stable version 1.23 (accessed 2026-12-12).","source_url":"https://github.com/google/leveldb/releases/tag/1.23","source_tier":"tier2_registry_advisory","version_scope":"1.23","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:leveldb: versions.tracked_majors (source: https://github.com/google/leveldb/releases).'
-    source_url: https://github.com/google/leveldb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official google/leveldb release 1.23 confirms latest stable version 1.23.", source_url: "https://github.com/google/leveldb/releases/tag/1.23", source_tier: "tier1_official_primary", version_scope: "1.23", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official google/leveldb releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/google/leveldb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LevelDB documentation shows the C++ API, opening a database by including leveldb/db.h and calling leveldb::DB::Open."
+    source_url: "https://github.com/google/leveldb/blob/main/doc/index.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "LevelDB maintenance cadence and any successor guidance were not verified in this record."

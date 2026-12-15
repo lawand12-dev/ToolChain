@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:triton"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Triton Inference Server"
 aliases: ["NVIDIA Triton", "Triton Inference Server", "tritonserver"]
@@ -39,7 +39,7 @@ software_status:
   note: "High-performance multi-model/multi-framework server (concurrent models, dynamic batching, gRPC/HTTP) with model-repository deployment."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,19 +78,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The triton-inference-server/server repository is BSD-3-Clause licensed and describes the Triton Inference Server for multi-framework model serving.", "source_url": "https://github.com/triton-inference-server/server", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA Triton documentation covers model repositories, backends, dynamic batching, and HTTP/gRPC protocols.", "source_url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms triton-inference-server/server latest stable version 2.75.0 (accessed 2026-12-12).","source_url":"https://github.com/triton-inference-server/server/releases/tag/v2.75.0","source_tier":"tier2_registry_advisory","version_scope":"2.75.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:triton: versions.tracked_majors (source: https://github.com/triton-inference-server/server/releases).'
-    source_url: https://github.com/triton-inference-server/server/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/triton-inference-server/server/releases?per_page=100&page=1). github releases triton-inference-server/server: major 0 last tag v0.11.0 publishe…'
-    source_url: https://api.github.com/repos/triton-inference-server/server/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official triton-inference-server/server release v2.75.0 confirms latest stable version 2.75.0.", source_url: "https://github.com/triton-inference-server/server/releases/tag/v2.75.0", source_tier: "tier1_official_primary", version_scope: "2.75.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official triton-inference-server/server releases page publishes the Triton Inference Server release history used for tracked majors, including the 2.x line."
+    source_url: "https://github.com/triton-inference-server/server/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official triton-inference-server/server release v2.75.0 is the current 2.x release listed for Triton Inference Server."
+    source_url: "https://github.com/triton-inference-server/server/releases/tag/v2.75.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.75.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Container tags must match your CUDA/driver and backend set; pin the exact tritonserver image per GPU host."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

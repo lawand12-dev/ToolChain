@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:safetensors"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "safetensors"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.8.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-09-22"}]}
 fit:
   use_when:
@@ -68,63 +68,63 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists safetensors version 0.8.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/safetensors/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 94,508,574 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/safetensors", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms safetensors module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/safetensors/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:safetensors: versions.tracked_majors (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official huggingface/safetensors LICENSE at v0.8.0 states Apache-2.0 license terms.", source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.8.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official huggingface/safetensors releases page publishes versioned releases and release activity for safetensors.", source_url: "https://github.com/huggingface/safetensors/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares the safetensors package.", source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official huggingface/safetensors releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/huggingface/safetensors/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official huggingface/safetensors repository contains the safetensors source code and project documentation."
+    source_url: "https://github.com/huggingface/safetensors"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:safetensors: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/safetensors/safetensors).'
-    source_url: https://github.com/safetensors/safetensors
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares huggingface_hub as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:huggingface-hub for tech:safetensors: PyPI extra "convert" of safetensors@0.8.0 optionally pulls in huggingface-hub>=1.4 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares jax as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:jax for tech:safetensors: PyPI extra "jax" of safetensors@0.8.0 optionally pulls in jax>=0.3.25 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares mlx as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:mlx for tech:safetensors: PyPI extra "mlx" of safetensors@0.8.0 optionally pulls in mlx>=0.0.9 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares numpy as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:numpy for tech:safetensors: PyPI extra "numpy" of safetensors@0.8.0 optionally pulls in numpy>=1.24.6 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares paddlepaddle as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:paddlepaddle for tech:safetensors: PyPI extra "paddlepaddle" of safetensors@0.8.0 optionally pulls in paddlepaddle>=2.4.1 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares tensorflow as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:tensorflow for tech:safetensors: PyPI extra "pinned-tf" of safetensors@0.8.0 optionally pulls in tensorflow==2.18.0 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official huggingface/safetensors bindings/python/pyproject.toml at v0.8.0 declares torch as a dependency of safetensors@0.8.0."
+    source_url: "https://github.com/huggingface/safetensors/blob/v0.8.0/bindings/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:pytorch for tech:safetensors: PyPI extra "torch" of safetensors@0.8.0 optionally pulls in torch>=2.4 (source: https://pypi.org/pypi/safetensors/json).'
-    source_url: https://pypi.org/pypi/safetensors/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

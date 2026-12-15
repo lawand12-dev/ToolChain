@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agda"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Agda"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Agda programs are constructive proofs: the type checker verifies both programs and their stated properties before execution."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.9.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2023-10-06"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:haskell", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Agda can compile checked programs to Haskell with --compile, so Haskell is the usual execution backend.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ocaml", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OCaml is the pragmatic strongly typed functional alternative when full dependent proofs are not required.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:ghc"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Building Agda uses the GHC compiler via cabal or stack per the official HACKING guide."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Agda checks proofs before any compiled output runs; treat generated Haskell and foreign imports as normal untrusted code review targets."}
 evidence:
   - {id: "ev-001", claim: "The agda/agda repository LICENSE states Agda is distributed under the BSD 3-Clause license.", source_url: "https://github.com/agda/agda/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Agda documentation describes Agda as an interactive proof assistant and dependently typed programming language based on Martin-Löf type theory.", source_url: "https://agda.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms agda/agda latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://github.com/agda/agda/releases/tag/v2.9.0","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:agda: versions.tracked_majors (source: https://github.com/agda/agda/releases).'
-    source_url: https://github.com/agda/agda/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official agda/agda release v2.9.0 confirms latest stable version 2.9.0.", source_url: "https://github.com/agda/agda/releases/tag/v2.9.0", source_tier: "tier1_official_primary", version_scope: "2.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official agda/agda releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/agda/agda/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Agda HACKING guide builds Agda with cabal or stack using GHC options (--ghc-options) and a dedicated GHC environment."
+    source_url: "https://raw.githubusercontent.com/agda/agda/master/HACKING.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Agda minor was not recorded; check the Agda wiki before pinning a release."
 spec:

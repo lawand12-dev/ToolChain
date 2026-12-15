@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:just"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "just"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "just reads a justfile of recipes (a command runner, explicitly not a build system): recipes run shell commands but just tracks no file targets."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.59.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-11-24"}, {major: "1", status: "current", released_at: "2022-02-22"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:make", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "just is a human-oriented alternative to Make for running project commands, without Make's file-target build semantics.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Nx is a monorepo task orchestrator with caching/graph analysis where just's single-repo recipes are not enough.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "just README describes just as a more robust alternative to npm scripts for running project commands."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "justfile recipes execute shell commands with your privileges; review justfiles from untrusted repos before running them."}
 evidence:
   - {id: "ev-001", claim: "The casey/just repository LICENSE states just is distributed under the CC0 1.0 public domain dedication.", source_url: "https://github.com/casey/just/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The just manual describes just as a handy way to save and run project-specific commands in a justfile, explicitly not a build system.", source_url: "https://just.systems/man/en/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms casey/just latest stable version 1.59.0 (accessed 2026-12-12).","source_url":"https://github.com/casey/just/releases/tag/1.59.0","source_tier":"tier2_registry_advisory","version_scope":"1.59.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:just: versions.tracked_majors (source: https://github.com/casey/just/releases).'
-    source_url: https://github.com/casey/just/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official casey/just release 1.59.0 confirms latest stable version 1.59.0.", source_url: "https://github.com/casey/just/releases/tag/1.59.0", source_tier: "tier1_official_primary", version_scope: "1.59.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official casey/just releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/casey/just/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official just README describes just as a great more robust alternative to npm scripts."
+    source_url: "https://github.com/casey/just/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable just minor was not recorded; check just.systems releases before pinning."
 spec:

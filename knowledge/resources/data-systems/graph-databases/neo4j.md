@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:neo4j
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: Neo4j
 aliases:
@@ -71,7 +71,7 @@ software_status:
   note: Industry-standard native property graph database using calendar versioning (2026.x) alongside Cypher and GQL alignment.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: calver
@@ -174,18 +174,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:neo4j: versions.tracked_majors (source: https://github.com/neo4j/neo4j/releases).'
-    source_url: https://github.com/neo4j/neo4j/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official neo4j/neo4j releases page publishes the Neo4j release history used for tracked majors."
+    source_url: "https://github.com/neo4j/neo4j/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/neo4j/releases/1.9). endoflife.date product ''neo4j'' (https://endoflife.date/api/v1/products/neo4j), latest cycle ''2026.11'', observed…'
-    source_url: https://endoflife.date/api/v1/products/neo4j/releases/1.9
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official neo4j/neo4j releases page lists Neo4j releases with their publication dates."
+    source_url: "https://github.com/neo4j/neo4j/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - Exact Enterprise clustering license pricing and AuraDB memory/storage unit rates require vendor quote or current pricing lookup.
 spec:

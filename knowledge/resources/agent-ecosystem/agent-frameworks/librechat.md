@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:librechat"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "LibreChat"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted chat platform; official site notes LibreChat joining ClickHouse for the open-source agentic data stack."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,20 @@ relationships:
     conditions: "LibreChat unifies multiple model providers in one customizable chat interface, while Open WebUI connects any model behind one self-hosted workspace UI."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LibreChat ships bundled Docker Compose stacks for one-command setup."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:redis"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LibreChat supports horizontally scaled deployments with Redis."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,12 +110,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.8.9 pre-release"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:librechat: versions.tracked_majors, versions.latest_stable (source: https://github.com/LibreChat-AI/LibreChat/releases).'
-    source_url: https://github.com/LibreChat-AI/LibreChat/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official LibreChat-AI/LibreChat releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/LibreChat-AI/LibreChat/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LibreChat README describes bundled Docker Compose stacks for one-command setup and Docker deployment configuration."
+    source_url: "https://github.com/LibreChat-AI/LibreChat/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official LibreChat README states LibreChat works from single-server setups to horizontally scaled deployments with Redis."
+    source_url: "https://github.com/LibreChat-AI/LibreChat/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest_stable is null: the newest GitHub releases observed (v0.8.9 and earlier) are marked pre-release, so no stable version is invented here."
   - "Managed/hosted LibreChat pricing, if any, was not pinned here; this record covers the MIT self-hosted platform."

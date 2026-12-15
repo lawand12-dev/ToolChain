@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crawl4ai"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Crawl4AI"
 aliases: ["crawl4ai"]
@@ -41,7 +41,7 @@ software_status:
   note: "Async headless-browser crawler (Playwright-based) producing Markdown/fit-Markdown and structured extraction."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -170,163 +170,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Crawl4AI is Apache-2.0 licensed on GitHub; it renders pages headlessly and extracts Markdown/structured content for LLMs.", "source_url": "https://github.com/unclecode/crawl4ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Crawl4AI documentation covers async crawling, Markdown generation, and structured extraction strategies.", "source_url": "https://docs.crawl4ai.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms crawl4ai latest stable version 0.9.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/crawl4ai/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:crawl4ai: versions.tracked_majors (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: aiofiles>=24.1.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: aiohttp>=3.11.11 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: aiosqlite~=0.20 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: anyio>=4.0.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: lxml<7,>=5.3 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: numpy<3,>=1.26.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: pillow>=10.4 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: python-dotenv~=1.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: requests~=2.26 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: beautifulsoup4~=4.12 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:playwright-stealth for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: playwright-stealth>=2.0.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:xxhash for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: xxhash~=3.4 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: pydantic>=2.10 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: pyOpenSSL>=25.3.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: psutil>=6.1.1 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: PyYAML>=6.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: nltk>=3.9.1 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: rich>=13.9.4 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: httpx>=0.27.2 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:fake-useragent for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: fake-useragent>=2.0.3 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: click>=8.1.7 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: chardet>=5.2.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: brotli>=1.2.1 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: lark>=1.2.2 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:crawl4ai: PyPI requires_dist of crawl4ai@0.9.6: shapely>=2.0.0 (source: https://pypi.org/pypi/crawl4ai/json).'
-    source_url: https://pypi.org/pypi/crawl4ai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official unclecode/crawl4ai release v0.9.6 confirms version 0.9.6.", source_url: "https://github.com/unclecode/crawl4ai/releases/tag/v0.9.6", source_tier: "tier1_official_primary", version_scope: "0.9.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official unclecode/crawl4ai releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/unclecode/crawl4ai/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official crawl4ai package manifest lists aiofiles>=24.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official crawl4ai package manifest lists aiohttp>=3.11.11 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official crawl4ai package manifest lists aiosqlite~=0.20 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official crawl4ai package manifest lists anyio>=4.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official crawl4ai package manifest lists lxml>=5.3,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official crawl4ai package manifest lists numpy>=1.26.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official crawl4ai package manifest lists pillow>=10.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official crawl4ai package manifest lists python-dotenv~=1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official crawl4ai package manifest lists requests~=2.26 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official crawl4ai package manifest lists beautifulsoup4~=4.12 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official crawl4ai package manifest lists playwright-stealth>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official crawl4ai package manifest lists xxhash~=3.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official crawl4ai package manifest lists pydantic>=2.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official crawl4ai package manifest lists pyOpenSSL>=25.3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official crawl4ai package manifest lists psutil>=6.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official crawl4ai package manifest lists PyYAML>=6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official crawl4ai package manifest lists nltk>=3.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official crawl4ai package manifest lists rich>=13.9.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official crawl4ai package manifest lists httpx>=0.27.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official crawl4ai package manifest lists fake-useragent>=2.0.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official crawl4ai package manifest lists click>=8.1.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official crawl4ai package manifest lists chardet>=5.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official crawl4ai package manifest lists brotli>=1.2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official crawl4ai package manifest lists lark>=1.2.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official crawl4ai package manifest lists shapely>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unclecode/crawl4ai/v0.9.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.6"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; run crawl4ai-setup to install pinned browser binaries and record them.", "Target-site blocking, JS complexity, and ToS constraints decide feasibility per site; this entry asserts no bypass capability."]
 spec:
   package_ecosystem: "PyPI"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tracing"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "tracing"
 aliases: ["tracing crate"]
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "This entry is the Rust tracing crate from tokio-rs/tracing, not the general distributed-tracing concept; the crate ships spans and events, subscribers collect them."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "0.1.44", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2017-11-27"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "tracing is a Rust instrumentation framework; libraries depend only on the tracing crate and emit spans and events via its macros.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:tokio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "tracing is maintained by the Tokio project but does not require the Tokio runtime; async functions are instrumented with #[instrument] or Future::instrument.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:opentelemetry"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Via the separate tracing-opentelemetry layer, tracing spans are emitted to OpenTelemetry-compatible tracing systems when that bridge is installed."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": [], "trust_notes": "Libraries must not install a global subscriber; only the binary sets the default. Span fields can carry sensitive values, so avoid logging secrets and keep tracing crates patched via Cargo.lock."}
 evidence:
   - {"id": "ev-001", "claim": "The tokio-rs/tracing repository LICENSE file and README state tracing is licensed under the MIT license.", "source_url": "https://github.com/tokio-rs/tracing/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "tracing README describes a framework for instrumenting Rust programs for structured, event-based diagnostics, Tokio-maintained, runtime not required.", "source_url": "https://github.com/tokio-rs/tracing", "source_tier": "tier1_official_primary", "version_scope": "0.1.x", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 0.1.44 confirmed via crates.io tracing crate: max_stable_version / default_version 0.1.44 (crates.io API for crates/tracing). (accessed 2026-12-12).", "source_url": "https://crates.io/crates/tracing", "source_tier": "tier1_official_primary", "version_scope": "0.1.44", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tracing: versions.tracked_majors (source: https://crates.io/api/v1/crates/tracing/versions).'
-    source_url: https://crates.io/api/v1/crates/tracing/versions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tokio-rs/tracing release tracing-0.1.44 confirms tracing version 0.1.44.", source_url: "https://github.com/tokio-rs/tracing/releases/tag/tracing-0.1.44", source_tier: "tier1_official_primary", version_scope: "0.1.44", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tokio-rs/tracing releases page publishes the 0.1.x tracing crate release history used for tracked majors."
+    source_url: "https://github.com/tokio-rs/tracing/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tracing-opentelemetry crate documentation states it connects spans from tracing into a trace and emits them to OpenTelemetry-compatible distributed tracing systems."
+    source_url: "https://docs.rs/tracing-opentelemetry/latest/tracing_opentelemetry/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable tracing 0.1.x minor was not recorded; pin the tracing crate version in Cargo.lock before production."
   - "Which Subscriber a deployment needs (fmt, JSON, OpenTelemetry bridge, file appender) was not recorded; subscribers are separate crates."

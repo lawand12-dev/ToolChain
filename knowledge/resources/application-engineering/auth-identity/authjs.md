@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:authjs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Auth.js"
 aliases: ["Auth.js", "NextAuth.js", "next-auth"]
@@ -41,7 +41,7 @@ software_status:
   note: "Latest stable GitHub release is the 4.x line; the Auth.js v5 line is distributed via prerelease tags. Verified 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -122,36 +122,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "docs current; stable release 4.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^0.7.0 (source: https://registry.npmjs.org/next-auth).'
-    source_url: https://registry.npmjs.org/next-auth
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official next-auth package manifest at next-auth@4.24.15 declares dependency cookie ^0.7.0."
+    source_url: "https://raw.githubusercontent.com/nextauthjs/next-auth/next-auth@4.24.15/packages/next-auth/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^4.15.5 (source: https://registry.npmjs.org/next-auth).'
-    source_url: https://registry.npmjs.org/next-auth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official next-auth package manifest at next-auth@4.24.15 declares dependency jose ^4.15.5."
+    source_url: "https://raw.githubusercontent.com/nextauthjs/next-auth/next-auth@4.24.15/packages/next-auth/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:openid-client for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^5.4.0 (source: https://registry.npmjs.org/next-auth).'
-    source_url: https://registry.npmjs.org/next-auth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official next-auth package manifest at next-auth@4.24.15 declares dependency openid-client ^5.4.0."
+    source_url: "https://raw.githubusercontent.com/nextauthjs/next-auth/next-auth@4.24.15/packages/next-auth/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:preact for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^10.6.3 (source: https://registry.npmjs.org/next-auth).'
-    source_url: https://registry.npmjs.org/next-auth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official next-auth package manifest at next-auth@4.24.15 declares dependency preact ^10.6.3."
+    source_url: "https://raw.githubusercontent.com/nextauthjs/next-auth/next-auth@4.24.15/packages/next-auth/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:authjs: npm registry dependencies of next-auth@4.24.15: ^11.1.1 (source: https://registry.npmjs.org/next-auth).'
-    source_url: https://registry.npmjs.org/next-auth
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official next-auth package manifest at next-auth@4.24.15 declares dependency uuid ^11.1.1."
+    source_url: "https://raw.githubusercontent.com/nextauthjs/next-auth/next-auth@4.24.15/packages/next-auth/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The Auth.js v5 line ships as prerelease/beta npm tags; its final stable version numbering and migration path from 4.24.x should be re-checked before upgrading."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gvisor"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "gVisor"
 aliases: ["runsc", "GKE Sandbox runtime"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained with weekly dated releases; release-20261207.3 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "date_based"
@@ -127,12 +127,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "20261207.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:gvisor: versions.tracked_majors (source: https://pypi.org/pypi/gvisor/json).'
-    source_url: https://pypi.org/pypi/gvisor/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official google/gvisor GitHub release release-20261207.3 confirms latest stable version 20261207.3 (accessed 2026-12-15)."
+    source_url: "https://github.com/google/gvisor/releases/tag/release-20261207.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "20261207.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact syscall and kernel-feature compatibility gaps for a specific workload should be checked against the release notes of the pinned dated release before rollout."
 spec:

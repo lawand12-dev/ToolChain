@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sfml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SFML"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -53,6 +53,20 @@ fit:
     - {statement: "SFML gives a clean C++ media API, traded against building gameplay, assets, and tooling yourself.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is a complete editor-driven engine; SFML is a low-level C++ multimedia library beneath your own code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cpp"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SFML is written in C++ and consuming applications link its C++ API."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:unity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both support game development; SFML is a low-level C++ multimedia library while Unity is a full editor-driven game engine."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,15 +74,27 @@ security:
   permissions_required: ["filesystem_access", "network_socket"]
   trust_notes: "SFML is native C++: build only trusted sources, keep SFML and system media libraries patched, and validate assets and network peers."
 evidence:
-  - {id: "ev-001", claim: "SFML is distributed under the zlib/libpng licence in the SFML/SFML repository, recorded here with SPDX identifier Zlib.", source_url: "https://github.com/SFML/SFML/blob/master/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-001", claim: "SFML is distributed under the zlib/libpng licence in the SFML/SFML repository, recorded here with SPDX identifier Zlib.", source_url: "https://github.com/SFML/SFML/blob/master/license.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SFML documentation covers system, window, graphics, audio, and network modules and tutorials for windows and rendering.", source_url: "https://www.sfml-dev.org/documentation.php", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms SFML/SFML latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/SFML/SFML/releases/tag/3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sfml: versions.tracked_majors (source: https://github.com/SFML/SFML/releases).'
-    source_url: https://github.com/SFML/SFML/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official SFML/SFML release 3.1.0 confirms latest stable version 3.1.0 (accessed 2026-12-12).", source_url: "https://github.com/SFML/SFML/releases/tag/3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official SFML/SFML releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/SFML/SFML/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SFML README states SFML is written in C++ and provides access to windowing, graphics, audio and network."
+    source_url: "https://github.com/SFML/SFML/blob/master/readme.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Unity site presents Unity as a game engine for building 2D and 3D games for any platform."
+    source_url: "https://unity.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official SFML releases."
   - "SFML 2 to 3 migration specifics were not pinned in this revision."

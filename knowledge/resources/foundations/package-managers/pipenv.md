@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pipenv"
-record_revision: 1
+record_revision: 3
 kind: "runtime_toolchain"
 name: "Pipenv"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Creates venv per project, writes Pipfile + Pipfile.lock, and runs commands inside the environment."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme":"semver","latest_stable":"2026.12.6","lts":null,"tracked_majors":[{"major":"2018","status":"eol","released_at":"2018-06-25"},{"major":"2020","status":"eol","released_at":"2020-05-28","snapshot_path":"knowledge/versions/tech-pipenv/2020.md","migration_url":"https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1"},{"major":"2021","status":"eol","released_at":"2021-05-29","snapshot_path":"knowledge/versions/tech-pipenv/2021.md","migration_url":"https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1"},{"major":"2022","status":"eol","released_at":"2022-01-08","snapshot_path":"knowledge/versions/tech-pipenv/2022.md","migration_url":"https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1"},{"major":"2023","status":"unknown","released_at":"2023-02-04"},{"major":"2024","status":"unknown","released_at":"2024-06-07"},{"major":"2025","status":"unknown","released_at":"2025-04-24"},{"major":"2026","status":"current","released_at":"2025-12-10"}]}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme":"semver","latest_stable":"2026.12.6","lts":null,"tracked_majors":[{"major":"2018","status":"eol","released_at":"2018-06-25"},{"major":"2020","status":"eol","released_at":"2020-05-28","snapshot_path":"knowledge/versions/tech-pipenv/2020.md","migration_url":"https://github.com/pypa/pipenv/releases"},{"major":"2021","status":"eol","released_at":"2021-05-29","snapshot_path":"knowledge/versions/tech-pipenv/2021.md","migration_url":"https://github.com/pypa/pipenv/releases"},{"major":"2022","status":"eol","released_at":"2022-01-08","snapshot_path":"knowledge/versions/tech-pipenv/2022.md","migration_url":"https://github.com/pypa/pipenv/releases"},{"major":"2023","status":"unknown","released_at":"2023-02-04"},{"major":"2024","status":"unknown","released_at":"2024-06-07"},{"major":"2025","status":"unknown","released_at":"2025-04-24"},{"major":"2026","status":"current","released_at":"2025-12-10"}]}
 fit:
   use_when:
     - statement: "You deploy a Python application and want Pipfile/Pipfile.lock reproducibility with per-project venvs without hand-managing virtualenv activation."
@@ -47,18 +47,18 @@ evidence:
   - {"id": "ev-001", "claim": "The pypa/pipenv repository LICENSE states Pipenv is distributed under the MIT License.", "source_url": "https://github.com/pypa/pipenv/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Pipenv documentation describes Pipenv as a tool combining pip and virtualenv with Pipfile-based dependency management.", "source_url": "https://pipenv.pypa.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2026.12.6 confirmed via GitHub releases/latest redirects to tag v2026.12.6 in official pypa/pipenv repo. (accessed 2026-12-12).", "source_url": "https://github.com/pypa/pipenv/releases/tag/v2026.12.6", "source_tier": "tier1_official_primary", "version_scope": "2026.12.6", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pipenv: versions.tracked_majors (source: https://github.com/pypa/pipenv/releases).'
-    source_url: https://github.com/pypa/pipenv/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official pypa/pipenv releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/pypa/pipenv/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1). github releases pypa/pipenv: major 2018 last tag v2018.11.26 published 2018-11-26; major 2020 first…'
-    source_url: https://api.github.com/repos/pypa/pipenv/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for pypa/pipenv releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/pypa/pipenv/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Pipenv release minor was not recorded; check pypi.org/project/pipenv before pinning a version."
 spec:

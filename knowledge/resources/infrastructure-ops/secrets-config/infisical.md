@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:infisical
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Infisical
 aliases:
@@ -159,12 +159,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:infisical: versions.tracked_majors (source: https://github.com/Infisical/infisical/releases).'
-    source_url: https://github.com/Infisical/infisical/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official Infisical/infisical GitHub releases page lists versioned releases including v0.167.18 (accessed 2026-12-15)."
+    source_url: "https://github.com/Infisical/infisical/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact boundary between MIT core and enterprise-licensed features in self-hosted builds should be verified in the repository LICENSE files per release.
 spec:

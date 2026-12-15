@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:falcon"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Falcon (Python)"
 aliases: ["Falcon framework"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -81,25 +81,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Falcon is distributed under the Apache License 2.0 in the falconry/falcon repository on GitHub.", source_url: "https://github.com/falconry/falcon/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Falcon documentation covers WSGI/ASGI apps, routing, resources, middleware, testing, and deployment.", source_url: "https://falcon.readthedocs.io/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms falcon latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/falcon/json","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:falcon: versions.tracked_majors (source: https://pypi.org/pypi/falcon/json).'
-    source_url: https://pypi.org/pypi/falcon/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official falconry/falcon release 4.4.0 confirms latest stable version 4.4.0.", source_url: "https://github.com/falconry/falcon/releases/tag/4.4.0", source_tier: "tier1_official_primary", version_scope: "4.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official falconry/falcon releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/falconry/falcon/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official falcon pyproject.toml at 4.4.0 declares pytest in the test extra."
+    source_url: "https://raw.githubusercontent.com/falconry/falcon/4.4.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:falcon: PyPI requires_dist of falcon@4.4.0: pytest; extra == "test" (source: https://pypi.org/pypi/falcon/json).'
-    source_url: https://pypi.org/pypi/falcon/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official falconry/falcon releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/falconry/falcon/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/falcon/json). pypi releases: major 0 last published 2015-05-19; major 2 first published 2019-03-02; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/falcon/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Falcon releases."
   - "Falcon 4.x ASGI and testing migration specifics were not pinned here."

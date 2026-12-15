@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gtk"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "GTK"
 aliases: ["GTK 4", "GIMP Toolkit"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: 4.24.2
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build native Linux/GNOME desktop apps in C (or bindings) and want the platform widget toolkit.", evidence_ids: ["ev-002"]}
@@ -58,12 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "GTK is distributed under the LGPL-2.1-or-later license (COPYING file) in the GNOME/gtk repository on GitLab.", source_url: "https://gitlab.gnome.org/GNOME/gtk/-/blob/main/COPYING", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GTK 4 getting-started documentation covers building a first application with GtkApplication.", source_url: "https://docs.gtk.org/gtk4/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gtk: versions.latest_stable (source: https://www.gtk.org).'
-    source_url: https://www.gtk.org
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official GNOME download archive provides the GTK 4.24.2 source tarball."
+    source_url: "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official GTK releases on GitLab."
   - "Exact distro package names/versions for GTK development packages vary by distribution and were not pinned."

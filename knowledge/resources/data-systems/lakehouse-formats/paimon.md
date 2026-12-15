@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:paimon
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: "Apache Paimon"
 aliases: ["Paimon"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.1.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-11-25"}]
 fit:
   use_when:
     - {statement: "Streaming pipelines needing upsert and delete semantics with changelog streams over lakehouse tables on object storage.", evidence_ids: ["ev-002"]}

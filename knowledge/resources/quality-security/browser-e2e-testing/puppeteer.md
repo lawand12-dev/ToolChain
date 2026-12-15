@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:puppeteer"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Puppeteer"
 aliases: ["puppeteer-core", "Chrome DevTools Protocol automation"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained by Google; puppeteer package v26.1.0 verified on 2026-12-11 via GitHub tag puppeteer-v26.1.0 and npm latest."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -129,18 +129,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "26.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:puppeteer: npm registry dependencies of puppeteer@26.1.0: devtools-protocol 0.0.1734725 (source: https://registry.npmjs.org/puppeteer).'
-    source_url: https://registry.npmjs.org/puppeteer
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official puppeteer/puppeteer puppeteer package manifest at tag puppeteer-v26.1.0 lists devtools-protocol 0.0.1734725 as a dependency."
+    source_url: "https://github.com/puppeteer/puppeteer/blob/puppeteer-v26.1.0/packages/puppeteer/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lilconfig for tech:puppeteer: npm registry dependencies of puppeteer@26.1.0: lilconfig ^3.1.5 (source: https://registry.npmjs.org/puppeteer).'
-    source_url: https://registry.npmjs.org/puppeteer
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official puppeteer/puppeteer puppeteer package manifest at tag puppeteer-v26.1.0 lists lilconfig ^3.1.5 as a dependency."
+    source_url: "https://github.com/puppeteer/puppeteer/blob/puppeteer-v26.1.0/packages/puppeteer/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The monorepo also releases puppeteer-core and @puppeteer/browsers on their own cadences (e.g. browsers-v3.3.2 was the most recent combined /releases/latest); pin the puppeteer package version you install."
 spec:

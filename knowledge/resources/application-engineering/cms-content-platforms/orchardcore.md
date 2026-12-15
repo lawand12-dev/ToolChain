@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:orchardcore"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Orchard Core"
 aliases: ["OrchardCore"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:aspnet-core", relation: "works_with", status: "verified", conditions: "Orchard Core is an ASP.NET Core CMS framework built from modules running on ASP.NET Core.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress is a PHP publishing CMS with a theme/plugin ecosystem; Orchard Core is a modular .NET CMS framework for traditional and headless sites.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Orchard Core supports PostgreSQL as its relational database when PostgreSQL is selected as the database provider."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "NuGet"
@@ -66,13 +73,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Orchard Core is distributed under the BSD-3-Clause license in the OrchardCMS/OrchardCore repository on GitHub.", source_url: "https://github.com/OrchardCMS/OrchardCore/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Orchard Core documentation covers installation, recipes, content parts, themes/modules, Liquid/Razor templates, APIs, and multi-tenancy.", source_url: "https://docs.orchardcore.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms OrchardCMS/OrchardCore latest stable version 3.0.1 (accessed 2026-12-12).","source_url":"https://github.com/OrchardCMS/OrchardCore/releases/tag/v3.0.1","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orchardcore: versions.tracked_majors (source: https://github.com/OrchardCMS/OrchardCore/releases).'
-    source_url: https://github.com/OrchardCMS/OrchardCore/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official OrchardCMS/OrchardCore release v3.0.1 confirms latest stable version 3.0.1.", source_url: "https://github.com/OrchardCMS/OrchardCore/releases/tag/v3.0.1", source_tier: "tier1_official_primary", version_scope: "3.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official OrchardCMS/OrchardCore releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/OrchardCMS/OrchardCore/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Orchard Core documentation lists PostgreSQL among its supported databases alongside SQL Server, MySQL, MariaDB, and SQLite."
+    source_url: "https://docs.orchardcore.net/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Orchard Core releases."
   - "Orchard Core module ecosystem maintenance per module was not pinned here."

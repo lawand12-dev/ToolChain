@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:axe-core"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "axe-core"
 aliases: ["axe-core-npm"]
@@ -40,7 +40,7 @@ software_status:
   note: "Run via axe.run() in page, Playwright/Jest injectors, or axe DevTools; returns violations/passes/incomplete."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -112,24 +112,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms dequelabs/axe-core latest stable version 4.14.1 (accessed 2026-12-12)."
-    source_url: https://github.com/dequelabs/axe-core/releases/tag/v4.14.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official dequelabs/axe-core release v4.14.1 confirms axe-core version 4.14.1."
+    source_url: "https://github.com/dequelabs/axe-core/releases/tag/v4.14.1"
+    source_tier: "tier1_official_primary"
     version_scope: "4.14.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:axe-core: versions.tracked_majors (source: https://registry.npmjs.org/axe-core).'
-    source_url: https://registry.npmjs.org/axe-core
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official dequelabs/axe-core releases page lists versioned releases with publication dates, supporting the tracked-major release dates (4.x)."
+    source_url: "https://github.com/dequelabs/axe-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/axe-core). npm time: major 1 last published 2015-09-04; major 3 first published 2017-08-09; zero publishes since || npm time: major 2 last publis…'
-    source_url: https://registry.npmjs.org/axe-core
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dequelabs/axe-core releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/dequelabs/axe-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable axe-core version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Automated coverage percentage vs full WCAG conformance varies by page; manual testing still required."

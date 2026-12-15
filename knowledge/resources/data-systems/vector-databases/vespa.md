@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:vespa
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Vespa"
 summary: "Open-source search and ranking engine combining vector, text, and structured search with machine-learned ranking at large scale."
@@ -45,7 +45,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -69,6 +69,13 @@ fit:
 relationships:
   - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both do vector retrieval; Vespa additionally combines text and structured search with learned ranking.", evidence_ids: ["ev-002"]}
   - {target_id: tech:meilisearch, relation: alternative_to, status: conditional, conditions: "Vespa targets large-scale ranked search, while Meilisearch emphasizes simple typo-tolerant search APIs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:elasticsearch"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide search over documents and vectors; Vespa combines text and structured search with learned ranking, while Elasticsearch provides distributed search and analytics."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -81,19 +88,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Vespa engine repository on GitHub publishes the Vespa search engine under the Apache License 2.0.", source_url: "https://github.com/vespa-engine/vespa", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Vespa documentation describes YQL queries, document types, ranking, and vector search.", source_url: "https://docs.vespa.ai", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vespa-engine/vespa latest stable version 8.804.15 (accessed 2026-12-12).","source_url":"https://github.com/vespa-engine/vespa/releases/tag/v8.804.15","source_tier":"tier2_registry_advisory","version_scope":"8.804.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vespa: versions.tracked_majors (source: https://github.com/vespa-engine/vespa/releases).'
-    source_url: https://github.com/vespa-engine/vespa/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official vespa-engine/vespa release tag v8.804.15 confirms latest stable version 8.804.15.", source_url: "https://github.com/vespa-engine/vespa/releases/tag/v8.804.15", source_tier: "tier1_official_primary", version_scope: "8.804.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vespa-engine/vespa releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/vespa-engine/vespa/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:vespa: pricing.tiers (source: https://vespa.ai/pricing/).'
     source_url: https://vespa.ai/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Elastic site describes Elasticsearch as a distributed search and analytics engine and as a vector database for creating, storing, and searching vector embeddings."
+    source_url: "https://www.elastic.co/elasticsearch"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Vespa Cloud pricing and enterprise support terms were not verified in this record."

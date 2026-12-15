@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:odin"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Odin"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Odin is under active community development with frequent releases."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme": "semver", "latest_stable": "dev-2026-12", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2016-12-09"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both target low-level systems code; Odin adds modern typing, compile-time execution, and explicit memory features.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:rust", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Rust and Odin both target systems programming; Rust enforces ownership safety, Odin favours explicit manual control.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:llvm"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Odin compiler uses LLVM as its main backend to translate code to platform specific code."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "The compiler and build tools execute local code; review third-party packages before adding them to a build."}
 evidence:
   - {"id": "ev-001", "claim": "The odin-lang/Odin repository LICENSE states the Odin compiler is distributed under the BSD 3-Clause license.", "source_url": "https://github.com/odin-lang/Odin", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Odin documentation presents Odin as a systems programming language with explicit memory management and compile-time features.", "source_url": "https://odin-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version dev-2026-12 confirmed via GitHub releases/latest redirects to tag dev-2026-12 in official odin-lang/Odin repo. (accessed 2026-12-12).", "source_url": "https://github.com/odin-lang/Odin/releases/tag/dev-2026-12", "source_tier": "tier1_official_primary", "version_scope": "dev-2026-12", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:odin: versions.tracked_majors (source: https://github.com/odin-lang/Odin/releases).'
-    source_url: https://github.com/odin-lang/Odin/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official odin-lang/Odin releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/odin-lang/Odin/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Odin FAQ states the current backend uses LLVM to translate code to platform specific code, and that Odin supports LLVM as its main backend."
+    source_url: "https://odin-lang.org/docs/faq/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Odin release was not recorded; check odin-lang.org before pinning a compiler."
   - "Which platform targets your deployment needs beyond the host OS was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uikit"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "UIkit"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap provides a large CSS and JavaScript component set; UIkit provides modular components driven by uk- attributes.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tailwindcss", relation: "alternative_to", status: "conditional", conditions: "Tailwind composes low-level utilities in markup; UIkit provides ready-made styled components and behaviours.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:bulma"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are open-source CSS frameworks; UIkit provides ready-made components and JavaScript behaviours, while Bulma provides a Flexbox-based CSS framework."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "UIkit is distributed under the MIT License in the uikit/uikit repository.", source_url: "https://github.com/uikit/uikit", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official UIkit documentation covers installation, layout, components, JavaScript options, and theming.", source_url: "https://getuikit.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms uikit latest stable version 3.25.33 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uikit","source_tier":"tier2_registry_advisory","version_scope":"3.25.33","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:uikit: versions.tracked_majors (source: https://registry.npmjs.org/uikit).'
-    source_url: https://registry.npmjs.org/uikit
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official uikit/uikit release tag v3.25.33 confirms latest stable version 3.25.33.", source_url: "https://github.com/uikit/uikit/releases/tag/v3.25.33", source_tier: "tier1_official_primary", version_scope: "3.25.33", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official uikit/uikit releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/uikit/uikit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Bulma site describes Bulma as a free, open source, and modern CSS framework based on Flexbox."
+    source_url: "https://bulma.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official UIkit releases."
   - "UIkit major-version migration specifics were not pinned in this revision."

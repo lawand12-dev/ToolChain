@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:platformio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: PlatformIO
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Unified `platformio.ini` projects across ARM, ESP, AVR, and more, plus VS Code IDE.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-06-15"},{"major":"1","status":"eol","released_at":"2015-02-27","snapshot_path":"knowledge/versions/tech-platformio/1.md","migration_url":"https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2015-05-22","snapshot_path":"knowledge/versions/tech-platformio/2.md","migration_url":"https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2016-09-08","snapshot_path":"knowledge/versions/tech-platformio/3.md","migration_url":"https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1"},{"major":"4","status":"eol","released_at":"2019-07-10","snapshot_path":"knowledge/versions/tech-platformio/4.md","migration_url":"https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1"},{"major":"5","status":"unknown","released_at":"2020-09-03"},{"major":"6","status":"current","released_at":"2022-05-16"}]}
 fit:
   use_when:
@@ -40,23 +40,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: 'tech:cmake', relation: works_with, source_version_range: null, target_version_range: null, conditions: PlatformIO can integrate CMake-based projects and framework toolchains per environment., status: verified, evidence_ids: [ev-002]}
+  - target_id: "tech:arduino"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PlatformIO projects can target the Arduino framework through platformio.ini environments."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:vscode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PlatformIO IDE integrates with VS Code as an embedded development environment."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: Platforms/frameworks download toolchains at build time; mirror or pin them for offline/regulated builds.}
 evidence:
   - {id: ev-001, claim: The platformio/platformio-core repository LICENSE states PlatformIO Core is distributed under the Apache License 2.0., source_url: 'https://github.com/platformio/platformio-core/blob/develop/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'PlatformIO documentation describes a unified embedded workflow (build, test, debug, monitor) configured by `platformio.ini` across many platforms.', source_url: 'https://docs.platformio.org/en/latest/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"GitHub latest release confirms platformio/platformio-core latest stable version 6.2.0 (accessed 2026-12-12).","source_url":"https://github.com/platformio/platformio-core/releases/tag/v6.2.0","source_tier":"tier2_registry_advisory","version_scope":"6.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:platformio: versions.tracked_majors (source: https://github.com/platformio/platformio-core/releases).'
-    source_url: https://github.com/platformio/platformio-core/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official platformio/platformio-core release v6.2.0 confirms latest stable version 6.2.0.", source_url: "https://github.com/platformio/platformio-core/releases/tag/v6.2.0", source_tier: "tier1_official_primary", version_scope: "6.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official platformio/platformio-core releases page publishes the PlatformIO Core release history used for tracked majors."
+    source_url: "https://github.com/platformio/platformio-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1). github releases platformio/platformio-core: major 0 last tag v0.10.2 published 2015-0…'
-    source_url: https://api.github.com/repos/platformio/platformio-core/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official platformio/platformio-core releases page lists versioned PlatformIO Core releases."
+    source_url: "https://github.com/platformio/platformio-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official PlatformIO documentation covers the Arduino framework for PlatformIO projects."
+    source_url: "https://docs.piolabs.com/hardware/frameworks/arduino"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official PlatformIO documentation describes PlatformIO IDE for VS Code."
+    source_url: "https://docs.piolabs.com/guides/ide/vscode"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable PlatformIO Core minor was not recorded; check PlatformIO releases before pinning.
 spec:

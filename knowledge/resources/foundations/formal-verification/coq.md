@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:coq"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Coq (Rocq)"
 aliases: ["Coq", "Rocq", "Rocq Prover"]
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Coq was renamed Rocq; the coq/coq repository remains the project home and redirects to the Rocq organisation."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme": "semver", "latest_stable": "9.3.0", "lts": null, "tracked_majors": [{major: "8", status: "unknown", released_at: "2017-08-18"}, {major: "9", status: "current", released_at: "2025-03-12"}]}
 fit:
   use_when:
@@ -41,24 +41,37 @@ fit:
 relationships:
   - {"target_id": "tech:lean", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lean is the alternative dependent-type proof assistant with a large current mathematics community.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:agda", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Agda is the alternative Curry-Howard proof assistant centred on dependent programming.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:opam"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Rocq can be installed and managed with opam, including multiple Rocq Platform versions through opam."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Proofs are kernel-checked, but build scripts and plugins still execute locally; re-verify theories in CI with the pinned release."}
 evidence:
   - {"id": "ev-001", "claim": "The coq/coq repository is the Rocq Prover source tree; the project was renamed from Coq to Rocq.", "source_url": "https://github.com/coq/coq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Rocq documentation presents Rocq as an interactive theorem prover and dependently typed language for mechanised reasoning and verified programs.", "source_url": "https://rocq-prover.org/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-2.1 for this project (accessed 2026-12-12).", "source_url": "https://github.com/coq/coq", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official coq/coq repository page lists the Rocq Prover source tree under LGPL-2.1 license metadata.", source_url: "https://github.com/coq/coq", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 9.3.0 confirmed via The catalog repo coq/coq now redirects to rocq-prover/rocq (Coq renamed Rocq); its GitHub latest release tag is V9.3.0. (accessed 2026-12-12).", "source_url": "https://github.com/rocq-prover/rocq/releases/tag/V9.3.0", "source_tier": "tier1_official_primary", "version_scope": "9.3.0", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:coq: versions.tracked_majors (source: https://github.com/coq/coq/releases).'
-    source_url: https://github.com/coq/coq/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Rocq releases page (via the coq/coq redirect to rocq-prover/rocq) publishes Rocq releases used for tracked majors."
+    source_url: "https://github.com/coq/coq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/coq/coq). coq/coq LICENSE fetched via GitHub MCP is the GNU Lesser General Public License Version 2.1.'
     source_url: https://github.com/coq/coq
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Rocq installation page describes installing Rocq with opam, including Rocq Platform installs that abstract opam details."
+    source_url: "https://rocq-prover.org/install"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned Rocq release in the repository."
   - "The exact latest stable Rocq release and library versions to pin (for example Mathematical Components) were not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sparkjava"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Spark Java"
 aliases: ["Spark Framework", "SparkJava"]
@@ -29,13 +29,13 @@ software_status:
   note: "Spark Java is in maintenance mode: expect fixes and compatibility care rather than new feature development."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.9.4"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You maintain or need a very small Java web application/API defined by simple route lambdas on an embedded server.", evidence_ids: ["ev-002"]}

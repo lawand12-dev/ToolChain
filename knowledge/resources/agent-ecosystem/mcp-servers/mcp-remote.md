@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mcp-remote"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "mcp-remote"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.18.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.18.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2026-08-21"}]}
 fit:
   use_when:
@@ -52,38 +52,38 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists mcp-remote version 0.18.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mcp-remote", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,773,525 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/mcp-remote", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mcp-remote: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/punkpeye/mcp-remote).'
-    source_url: https://github.com/punkpeye/mcp-remote
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official punkpeye/mcp-remote LICENSE at tag v0.18.3 states mcp-remote is distributed under the MIT License terms.", source_url: "https://github.com/punkpeye/mcp-remote/blob/v0.18.3/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.18.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official punkpeye/mcp-remote repository contains the mcp-remote source code and release history.", source_url: "https://github.com/punkpeye/mcp-remote", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official punkpeye/mcp-remote repository is the home of the mcp-remote package."
+    source_url: "https://github.com/punkpeye/mcp-remote"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:express for tech:mcp-remote: npm registry dependencies of mcp-remote@0.18.3: express ^4.22.3 (source: https://registry.npmjs.org/mcp-remote).'
-    source_url: https://registry.npmjs.org/mcp-remote
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:open for tech:mcp-remote: npm registry dependencies of mcp-remote@0.18.3: open ^10.1.0 (source: https://registry.npmjs.org/mcp-remote).'
-    source_url: https://registry.npmjs.org/mcp-remote
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:undici for tech:mcp-remote: npm registry dependencies of mcp-remote@0.18.3: undici ^7.30.1 (source: https://registry.npmjs.org/mcp-remote).'
-    source_url: https://registry.npmjs.org/mcp-remote
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:mcp-remote: versions.tracked_majors (source: https://github.com/punkpeye/mcp-remote/releases).'
-    source_url: https://github.com/punkpeye/mcp-remote/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official package.json in punkpeye/mcp-remote at tag v0.18.3 lists express ^4.22.3 as a dependency of mcp-remote."
+    source_url: "https://github.com/punkpeye/mcp-remote/blob/v0.18.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.3"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json in punkpeye/mcp-remote at tag v0.18.3 lists open ^10.1.0 as a dependency of mcp-remote."
+    source_url: "https://github.com/punkpeye/mcp-remote/blob/v0.18.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.3"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json in punkpeye/mcp-remote at tag v0.18.3 lists undici ^7.30.1 as a dependency of mcp-remote."
+    source_url: "https://github.com/punkpeye/mcp-remote/blob/v0.18.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official punkpeye/mcp-remote releases page publishes the 0.x release history used for tracked majors of mcp-remote."
+    source_url: "https://github.com/punkpeye/mcp-remote/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/punkpeye/mcp-remote). README for punkpeye/mcp-remote describes “Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers u…'
     source_url: https://github.com/punkpeye/mcp-remote

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:great-expectations
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Great Expectations"
 aliases: ["GX"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -172,163 +172,163 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Great Expectations GitHub repository publishes Great Expectations under the Apache License 2.0.", source_url: "https://github.com/great-expectations/great_expectations", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Great Expectations documentation covers contexts, datasources, expectations, and validation runs.", source_url: "https://docs.greatexpectations.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms great-expectations/great_expectations latest stable version 1.25.0 (accessed 2026-12-12).","source_url":"https://github.com/great-expectations/great_expectations/releases/tag/1.25.0","source_tier":"tier2_registry_advisory","version_scope":"1.25.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:great-expectations: versions.tracked_majors (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official great-expectations/great_expectations release 1.25.0 confirms version 1.25.0.", source_url: "https://github.com/great-expectations/great_expectations/releases/tag/1.25.0", source_tier: "tier1_official_primary", version_scope: "1.25.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official great-expectations/great_expectations releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/great-expectations/great_expectations/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares cryptography for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: cryptography>=3.2 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares jinja2 for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: jinja2>=3 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares jsonschema for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: jsonschema>=2.5.1 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares marshmallow for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: marshmallow>=3.18.0 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares mistune for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:mistune for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: mistune>=0.8.4 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares numpy for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: numpy>=1.22.4; python_version >= "3.10" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares packaging for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: packaging (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares pandas for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: pandas>=1.3.0; python_version >= "3.10" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares pydantic for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: pydantic>=2.13.0; python_version >= "3.14" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares pyparsing for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: pyparsing!=3.2.4,>=2.4 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares python-dateutil for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: python-dateutil>=2.8.1 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares requests for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: requests>=2.20 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares ruamel.yaml for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:ruamel-yaml for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: ruamel.yaml>=0.16 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares scipy for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: scipy>=1.6.0 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares tqdm for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: tqdm>=4.59.0 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official great-expectations/great_expectations requirements.txt at 1.25.0 declares tzlocal for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tzlocal for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: tzlocal>=1.2 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-sqlalchemy1.txt at 1.25.0 declares sqlalchemy for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-sqlalchemy1.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: sqlalchemy<2.0.0; extra == "clickhouse" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-arrow.txt at 1.25.0 declares pyarrow for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-arrow.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: pyarrow>=14; python_version >= "3.12" and extra == "snowflake" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-snowflake.txt at 1.25.0 declares snowflake-connector-python for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-snowflake.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:snowflake-connector-python for tech:great-expectations: PyPI requires_dist of great-expectations: snowflake-connector-python>=3.5.0 (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-spark-connect.txt at 1.25.0 declares grpcio for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-spark-connect.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: grpcio>=1.48.1; extra == "spark-connect" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-spark-connect.txt at 1.25.0 declares zstandard for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-spark-connect.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: zstandard; extra == "spark-connect" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-cloud.txt at 1.25.0 declares orjson for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-cloud.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: orjson>=3.9.7; extra == "cloud" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-oracle.txt at 1.25.0 declares oracledb for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-oracle.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:oracledb for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: oracledb>=2.4.0; extra == "oracle" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-gx-redshift.txt at 1.25.0 declares psycopg2-binary for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-gx-redshift.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: psycopg2-binary>=2.7.6; extra == "gx-redshift" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official great-expectations/great_expectations reqs/requirements-dev-mysql.txt at 1.25.0 declares PyMySQL for great-expectations@1.25.0."
+    source_url: "https://github.com/great-expectations/great_expectations/blob/1.25.0/reqs/requirements-dev-mysql.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:great-expectations: PyPI requires_dist of great-expectations@1.25.0: PyMySQL>=1.1.1; extra == "mysql" (source: https://pypi.org/pypi/great-expectations/json).'
-    source_url: https://pypi.org/pypi/great-expectations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Classification note: Great Expectations is a data validation framework, not a lakehouse file or table format; it is placed under lakehouse-formats by theme in this record."

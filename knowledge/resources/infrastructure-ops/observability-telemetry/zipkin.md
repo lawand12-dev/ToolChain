@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zipkin"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Zipkin"
 aliases: ["OpenZipkin"]
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted Zipkin server; instrumentation libraries (Brave/OpenTelemetry Zipkin exporter) version independently of the server."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Grafana can query Zipkin through its Zipkin data source alongside dashboards for metrics/logs correlation."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:opentelemetry"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The OpenTelemetry Collector Zipkin receiver accepts Zipkin spans (V1 and V2) for processing and forwarding in OpenTelemetry pipelines."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -99,24 +106,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms openzipkin/zipkin latest stable version 3.6.1 (accessed 2026-12-12)."
-    source_url: https://github.com/openzipkin/zipkin/releases/tag/3.6.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official openzipkin/zipkin release 3.6.1 confirms latest stable version 3.6.1."
+    source_url: "https://github.com/openzipkin/zipkin/releases/tag/3.6.1"
+    source_tier: "tier1_official_primary"
     version_scope: "3.6.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zipkin: versions.tracked_majors (source: https://github.com/openzipkin/zipkin/releases).'
-    source_url: https://github.com/openzipkin/zipkin/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openzipkin/zipkin releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/openzipkin/zipkin/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openzipkin/zipkin releases page lists versioned releases."
+    source_url: "https://github.com/openzipkin/zipkin/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/openzipkin/zipkin/releases?per_page=100&page=1). github releases openzipkin/zipkin: major 1 last tag 1.30.3 published 2018-03-27; major 3 first…'
-    source_url: https://api.github.com/repos/openzipkin/zipkin/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OpenTelemetry Collector contrib Zipkin receiver documentation states this receiver receives spans from Zipkin (V1 and V2)."
+    source_url: "https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/receiver/zipkinreceiver/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Zipkin server release number is not pinned here; check openzipkin/zipkin releases before pinning container images."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepspeed"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "DeepSpeed"
 aliases: ["deepspeed"]
@@ -42,7 +42,7 @@ software_status:
   note: "ZeRO stages partition optimizer/gradient/parameter state across GPUs to train models larger than single-device memory."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -148,128 +148,128 @@ evidence:
   - {"id": "ev-001", "claim": "DeepSpeed is Microsoft's MIT-licensed deep-learning optimisation library for distributed training and inference.", "source_url": "https://github.com/deepspeedai/DeepSpeed/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official DeepSpeed documentation covers ZeRO, pipeline parallelism, and installation for distributed training.", "source_url": "https://www.deepspeed.ai/getting-started/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": ", confirming latest stable version 0.20.3.","source_url": "https://github.com/deepspeedai/DeepSpeed/releases","source_tier":"tier1_official_primary","version_scope":"0.20.3","observed_at": "2026-12-13"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepspeed/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: msgpack (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: numpy (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: packaging>=20.0 (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: psutil (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pydantic>=2.0.0 (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: torch>=2.0.0 (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: tqdm (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: docutils<0.18; extra == "readthedocs" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: accelerate; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: importlib-metadata>=4; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pytest<8.4.0,>=7.2.0; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: sphinx; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: transformers>=4.51.3; extra == "dev" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: tabulate; extra == "autotuning" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: xgboost; extra == "autotuning-ml" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: protobuf; extra == "inf" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: safetensors; extra == "inf" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: diffusers>=0.25.0; extra == "sd" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:deepspeed: PyPI requires_dist of deepspeed@0.20.3: scipy; extra == "deepcompile" (source: https://pypi.org/pypi/deepspeed/json).'
-    source_url: https://pypi.org/pypi/deepspeed/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-004", claim: "Official deepspeedai/DeepSpeed releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/deepspeedai/DeepSpeed/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official deepspeedai/DeepSpeed releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/deepspeedai/DeepSpeed/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official deepspeed requirements file lists msgpack as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official deepspeed requirements file lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official deepspeed requirements file lists packaging>=20.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official deepspeed requirements file lists psutil as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official deepspeed requirements file lists pydantic>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official deepspeed requirements file lists torch>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official deepspeed requirements file lists tqdm as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official deepspeed requirements file lists docutils<0.18 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official deepspeed requirements file lists accelerate as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official deepspeed requirements file lists importlib-metadata>=4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official deepspeed requirements file lists pytest>=7.2.0,<8.4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official deepspeed requirements file lists pytest-xdist as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official deepspeed requirements file lists sphinx as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official deepspeed requirements file lists transformers>=4.51.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-dev.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official deepspeed requirements file lists tabulate as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-autotuning.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official deepspeed requirements file lists xgboost as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-autotuning-ml.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official deepspeed requirements file lists protobuf as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-inf.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official deepspeed requirements file lists safetensors as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-inf.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official deepspeed requirements file lists diffusers>=0.25.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-sd.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official deepspeed requirements file lists scipy as a dependency."
+    source_url: "https://raw.githubusercontent.com/deepspeedai/DeepSpeed/v0.20.3/requirements/requirements-deepcompile.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.20.3"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin the DeepSpeed build matched to your PyTorch/CUDA versions.", "Optimal ZeRO stage and offload settings are workload/hardware specific and must be benchmarked."]
 spec:
   package_ecosystem: "PyPI"

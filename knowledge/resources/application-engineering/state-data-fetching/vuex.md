@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vuex"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Vuex"
 aliases: ["Vuex 4"]
@@ -29,7 +29,7 @@ software_status:
   note: "Vuex is in maintenance mode: Vuex 3 and 4 will still be maintained but new functionality is unlikely; Pinia is recommended for new apps."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -68,6 +68,13 @@ fit:
 relationships:
   - {target_id: "tech:vue", relation: "requires", status: "verified", conditions: "Vuex stores are Vue application state consumed by Vue components.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pinia", relation: "alternative_to", status: "conditional", conditions: "Pinia is the Vue core team's current default state library; Vuex is in maintenance mode for existing apps.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:redux"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both manage predictable application state; Vuex is Vue-specific while Redux is UI-layer agnostic."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -77,19 +84,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vuex is distributed under the MIT License in the vuejs/vuex repository on GitHub.", source_url: "https://github.com/vuejs/vuex/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vuex documentation states Pinia is now the default and Vuex 3 and 4 will still be maintained without likely new functionality.", source_url: "https://vuex.vuejs.org/guide", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms vuex latest stable version 4.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vuex","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vuex: versions.tracked_majors (source: https://registry.npmjs.org/vuex).'
-    source_url: https://registry.npmjs.org/vuex
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official vuejs/vuex release v4.1.0 confirms latest stable version 4.1.0.", source_url: "https://github.com/vuejs/vuex/releases/tag/v4.1.0", source_tier: "tier1_official_primary", version_scope: "4.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vuejs/vuex releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/vuejs/vuex/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vuejs/vuex releases page lists versioned releases."
+    source_url: "https://github.com/vuejs/vuex/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vuex). npm time: major 0 last published 2016-06-28; major 3 first published 2017-10-11; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/vuex
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Redux site describes Redux as a JS library for predictable and maintainable global state management that works with any UI layer."
+    source_url: "https://redux.js.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Vuex releases."
   - "The end-of-support horizon for Vuex 3 and 4 maintenance was not pinned in this revision."

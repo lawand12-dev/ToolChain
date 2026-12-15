@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:googletest"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "GoogleTest"
 aliases: ["gtest", "googletest-cpp"]
@@ -40,7 +40,7 @@ software_status:
   note: "Tests are TEST/TEST_F cases run by a gtest-linked executable; gmock matchers/expectations ship in the same repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,6 +75,13 @@ relationships:
     conditions: "Compare GoogleTest's library/mocking depth with doctest's single-header minimalism."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:cpp"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GoogleTest 1.18.x requires at least C++17."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -94,18 +101,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms google/googletest latest stable version 1.18.0 (accessed 2026-12-12)."
-    source_url: https://github.com/google/googletest/releases/tag/v1.18.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official google/googletest release v1.18.0 publishes version 1.18.0."
+    source_url: "https://github.com/google/googletest/releases/tag/v1.18.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.18.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:googletest: versions.tracked_majors (source: https://github.com/google/googletest/releases).'
-    source_url: https://github.com/google/googletest/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official google/googletest releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/google/googletest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GoogleTest README describes GoogleTest as Google's C++ test framework and notes the 1.18.x branch requires at least C++17."
+    source_url: "https://github.com/google/googletest/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable GoogleTest release was not pinned in this entry; check GitHub releases before pinning."
   - "CMake/Bazel integration details and C++ standard floors vary by release; verify the pinned release."

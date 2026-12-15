@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:celery
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Celery"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -152,109 +152,109 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Celery GitHub repository publishes Celery under the BSD 3-Clause license.", source_url: "https://github.com/celery/celery", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Celery documentation covers brokers, workers, tasks, routing, retries, and beat schedules.", source_url: "https://docs.celeryq.dev/en/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms celery/celery latest stable version 5.7.0 (accessed 2026-12-12).","source_url":"https://github.com/celery/celery/releases/tag/v5.7.0","source_tier":"tier2_registry_advisory","version_scope":"5.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:celery: versions.tracked_majors (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:billiard for tech:celery: PyPI requires_dist of celery@5.7.0: billiard>=4.3.2 (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:kombu for tech:celery: PyPI requires_dist of celery@5.7.0: kombu>=5.7.0 (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:celery: PyPI requires_dist of celery@5.7.0: click<9.0,>=8.3.1 (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click-plugins for tech:celery: PyPI requires_dist of celery@5.7.0: click-plugins>=1.1.1.2 (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:celery: PyPI requires_dist of celery@5.7.0: python-dateutil==2.9.0.post0 (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:tzlocal for tech:celery: PyPI requires_dist of celery@5.7.0: tzlocal (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:celery: PyPI requires_dist of celery@5.7.0: cryptography==50.0.2; extra == "auth" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:celery: PyPI requires_dist of celery@5.7.0: brotli>=1.2.1; platform_python_implementation == "CPython" and extra == "brotli" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:celery: PyPI requires_dist of celery@5.7.0: Django>=3.2.1; extra == "django" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:celery: PyPI requires_dist of celery@5.7.0: boto3>=1.26.143; extra == "dynamodb" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:celery: PyPI requires_dist of celery@5.7.0: gevent==26.9.0; extra == "gevent" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:celery: PyPI requires_dist of celery@5.7.0: grpcio==1.85.1; extra == "gcs" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:celery: PyPI requires_dist of celery@5.7.0: pydantic==2.14.1; extra == "pydantic" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:celery: PyPI requires_dist of celery@5.7.0: urllib3>=1.26.16; extra == "sqs" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:celery: PyPI requires_dist of celery@5.7.0: zstandard==0.23.0; extra == "zstd" (source: https://pypi.org/pypi/celery/json).'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/celery/json). pypi releases: major 0 last published 2010-02-05; major 3 first published 2012-07-07; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/celery/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official celery/celery release v5.7.0 confirms latest stable version 5.7.0.", source_url: "https://github.com/celery/celery/releases/tag/v5.7.0", source_tier: "tier1_official_primary", version_scope: "5.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official celery/celery releases page publishes the Celery release history used for tracked majors, including the 5.x line."
+    source_url: "https://github.com/celery/celery/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares billiard>=4.3.2 as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares kombu>=5.7.0 as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares click>=8.3.1,<9.0 as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares click-plugins>=1.1.1.2 as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares python-dateutil==2.9.0.post0 as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official celery/celery requirements/default.txt at tag v5.7.0 declares tzlocal as a core dependency."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official celery/celery requirements/extras/auth.txt at tag v5.7.0 declares cryptography==50.0.2 under extra \"auth\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/auth.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official celery/celery requirements/extras/brotli.txt at tag v5.7.0 declares brotli>=1.2.1;platform_python_implementation==\"CPython\" under extra \"brotli\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/brotli.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official celery/celery requirements/extras/django.txt at tag v5.7.0 declares Django>=3.2.1 under extra \"django\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/django.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official celery/celery requirements/extras/dynamodb.txt at tag v5.7.0 declares boto3>=1.26.143 under extra \"dynamodb\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/dynamodb.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official celery/celery requirements/extras/gevent.txt at tag v5.7.0 declares gevent==26.9.0 under extra \"gevent\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/gevent.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official celery/celery requirements/extras/gcs.txt at tag v5.7.0 declares grpcio==1.85.1 under extra \"gcs\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/gcs.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official celery/celery requirements/extras/pydantic.txt at tag v5.7.0 declares pydantic==2.14.1 under extra \"pydantic\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/pydantic.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official celery/celery requirements/extras/sqs.txt at tag v5.7.0 declares urllib3>=1.26.16 under extra \"sqs\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/sqs.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official celery/celery requirements/extras/zstd.txt at tag v5.7.0 declares zstandard==0.23.0 under extra \"zstd\"."
+    source_url: "https://github.com/celery/celery/blob/v5.7.0/requirements/extras/zstd.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official celery/celery releases page lists Celery releases with their publication dates."
+    source_url: "https://github.com/celery/celery/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Celery broker and backend compatibility matrices were not verified in this record."

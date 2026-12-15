@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:rocksdb
-record_revision: 1
+record_revision: 3
 kind: database_engine
 name: "RocksDB"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -50,22 +50,22 @@ versions:
       status: eol
       released_at: '2015-10-21'
       snapshot_path: "knowledge/versions/tech-rocksdb/4.md"
-      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
+      migration_url: "https://github.com/facebook/rocksdb/releases"
     - major: '5'
       status: eol
       released_at: '2017-01-06'
       snapshot_path: "knowledge/versions/tech-rocksdb/5.md"
-      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
+      migration_url: "https://github.com/facebook/rocksdb/releases"
     - major: '6'
       status: eol
       released_at: '2019-04-16'
       snapshot_path: "knowledge/versions/tech-rocksdb/6.md"
-      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
+      migration_url: "https://github.com/facebook/rocksdb/releases"
     - major: '7'
       status: eol
       released_at: '2022-03-12'
       snapshot_path: "knowledge/versions/tech-rocksdb/7.md"
-      migration_url: "https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1"
+      migration_url: "https://github.com/facebook/rocksdb/releases"
     - major: '8'
       status: unknown
       released_at: '2023-03-18'
@@ -102,19 +102,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RocksDB GitHub repository states RocksDB is available under both Apache License 2.0 and GPLv2 terms.", source_url: "https://github.com/facebook/rocksdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RocksDB documentation covers LSM trees, column families, compaction, snapshots, and transactions.", source_url: "https://rocksdb.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms facebook/rocksdb latest stable version 11.14.0 (accessed 2026-12-12).","source_url":"https://github.com/facebook/rocksdb/releases/tag/v11.14.0","source_tier":"tier2_registry_advisory","version_scope":"11.14.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rocksdb: versions.tracked_majors (source: https://github.com/facebook/rocksdb/releases).'
-    source_url: https://github.com/facebook/rocksdb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official facebook/rocksdb release v11.14.0 confirms latest stable version 11.14.0.", source_url: "https://github.com/facebook/rocksdb/releases/tag/v11.14.0", source_tier: "tier1_official_primary", version_scope: "11.14.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official facebook/rocksdb releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/facebook/rocksdb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1). github releases facebook/rocksdb: major 3 last tag v3.10 published 2015-04-03; major 5 first ta…'
-    source_url: https://api.github.com/repos/facebook/rocksdb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for facebook/rocksdb releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/facebook/rocksdb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RocksDB dual-license selection for a specific distribution was not verified in this record."

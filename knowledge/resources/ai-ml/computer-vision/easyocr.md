@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:easyocr"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "EasyOCR"
 aliases: ["EasyOCR (JaidedAI)"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/easyocr"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://www.jaided.ai/easyocr/documentation"
   repository: "https://github.com/JaidedAI/EasyOCR"
   changelog: "https://github.com/JaidedAI/EasyOCR/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Ready-to-use OCR reader (CRAFT detection + recognition models, many scripts/languages); models download on first use."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -96,49 +96,49 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The JaidedAI/EasyOCR repository is Apache-2.0 licensed and presents EasyOCR, a ready-to-use OCR.", "source_url": "https://github.com/JaidedAI/EasyOCR", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The EasyOCR README documents Reader usage, supported languages, and model downloads.", "source_url": "https://github.com/JaidedAI/EasyOCR#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms easyocr latest stable version 1.7.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/easyocr/json","source_tier":"tier2_registry_advisory","version_scope":"1.7.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:easyocr: versions.tracked_majors (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official JaidedAI/EasyOCR release v1.7.2 confirms latest stable version 1.7.2.", source_url: "https://github.com/JaidedAI/EasyOCR/releases/tag/v1.7.2", source_tier: "tier1_official_primary", version_scope: "1.7.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official JaidedAI/EasyOCR releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/JaidedAI/EasyOCR/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares torch as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: torch (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares scipy as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: scipy (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares numpy as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: numpy (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares Pillow as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: Pillow (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares PyYAML as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: PyYAML (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official JaidedAI/EasyOCR requirements.txt at v1.7.2 declares Shapely as a dependency of easyocr@1.7.2."
+    source_url: "https://github.com/JaidedAI/EasyOCR/blob/v1.7.2/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:easyocr: PyPI requires_dist of easyocr@1.7.2: Shapely (source: https://pypi.org/pypi/easyocr/json).'
-    source_url: https://pypi.org/pypi/easyocr/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported languages/scripts, model files, and GPU behaviour vary by release; pin easyocr and downloaded models together."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:tortoise-orm
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Tortoise ORM"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -112,73 +112,73 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Tortoise ORM GitHub repository publishes Tortoise ORM under the Apache License 2.0.", source_url: https://github.com/tortoise/tortoise-orm, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Tortoise ORM documentation covers models, querysets, relations, transactions, and migrations.", source_url: https://tortoise.github.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tortoise/tortoise-orm latest stable version 1.1.9 (accessed 2026-12-12).","source_url":"https://github.com/tortoise/tortoise-orm/releases/tag/1.1.9","source_tier":"tier2_registry_advisory","version_scope":"1.1.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tortoise-orm: versions.tracked_majors (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tortoise/tortoise-orm release 1.1.9 confirms latest stable version 1.1.9.", source_url: "https://github.com/tortoise/tortoise-orm/releases/tag/1.1.9", source_tier: "tier1_official_primary", version_scope: "1.1.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tortoise/tortoise-orm releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/tortoise/tortoise-orm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares aiosqlite as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: aiosqlite<1.0.0,>=0.16.0 (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares anyio as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: anyio (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares tomlkit as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: tomlkit<1.0.0,>=0.11.4; python_version < "3.11" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares ipython as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: ipython; extra == "ipython" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares nest-asyncio as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: nest-asyncio>=1.6.0; extra == "ipython" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares uvloop as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:tortoise-orm: PyPI requires_dist of tortoise-orm: uvloop (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares orjson as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: orjson; extra == "accel" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares asyncpg as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: asyncpg; extra == "asyncpg" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares aiomysql as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:aiomysql for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: aiomysql; extra == "aiomysql" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official tortoise/tortoise-orm pyproject.toml at 1.1.9 declares psycopg as a dependency of tortoise-orm@1.1.9."
+    source_url: "https://github.com/tortoise/tortoise-orm/blob/1.1.9/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:tortoise-orm: PyPI requires_dist of tortoise-orm@1.1.9: psycopg[binary,pool]<4.0.0,>=3.0.12; extra == "psycopg" (source: https://pypi.org/pypi/tortoise-orm/json).'
-    source_url: https://pypi.org/pypi/tortoise-orm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Tortoise ORM backend compatibility and aerich migration behaviour per version were not verified in this record."

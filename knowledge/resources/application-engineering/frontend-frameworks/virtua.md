@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:virtua"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Virtua"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.56.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.56.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-10-22"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists virtua version 0.56.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/virtua", "source_tier": "tier2_registry_advisory", "version_scope": "0.56.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,852,499 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/virtua", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms virtua module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/virtua","source_tier":"tier2_registry_advisory","version_scope":"0.56.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:virtua: maintainer.name, maintainer.type (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the inokawa/virtua repository at tag 0.56.0 states MIT terms for Virtua.", source_url: "https://github.com/inokawa/virtua/blob/0.56.0/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official inokawa/virtua repository hosts the Virtua project source and release history.", source_url: "https://github.com/inokawa/virtua", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official inokawa/virtua package manifest at tag 0.56.0 defines the Virtua package configuration.", source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json", source_tier: "tier1_official_primary", version_scope: "0.56.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official inokawa/virtua repository is maintained under its inokawa owner on GitHub."
+    source_url: "https://github.com/inokawa/virtua"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:virtua: links.documentation (source: https://github.com/inokawa/virtua).'
-    source_url: https://github.com/inokawa/virtua
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official inokawa/virtua repository provides the Virtua project documentation and README."
+    source_url: "https://github.com/inokawa/virtua"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:vue for tech:virtua: npm registry marks optional peerDependency vue@>=3.2 for virtua@0.56.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:react for tech:virtua: npm registry marks optional peerDependency react@>=16.14.0 for virtua@0.56.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:svelte for tech:virtua: npm registry marks optional peerDependency svelte@>=5.0 for virtua@0.56.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:solidjs for tech:virtua: npm registry marks optional peerDependency solid-js@>=2.0 for virtua@0.56.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:angular for tech:virtua: npm registry marks optional peerDependency @angular/core@>=20.0.0 for virtua@0.56.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/virtua).'
-    source_url: https://registry.npmjs.org/virtua
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official inokawa/virtua package.json at tag 0.56.0 lists dependency vue."
+    source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official inokawa/virtua package.json at tag 0.56.0 lists dependency react."
+    source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official inokawa/virtua package.json at tag 0.56.0 lists dependency svelte."
+    source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official inokawa/virtua package.json at tag 0.56.0 lists dependency solid-js."
+    source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official inokawa/virtua package.json at tag 0.56.0 lists dependency @angular/core."
+    source_url: "https://github.com/inokawa/virtua/blob/0.56.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.56.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

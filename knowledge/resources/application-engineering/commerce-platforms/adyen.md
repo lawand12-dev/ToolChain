@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adyen"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Adyen"
 aliases:
@@ -30,7 +30,7 @@ pricing:
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "MIT-licensed client library for Adyen's hosted payments platform; processing itself is usage-priced."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "32.3.0", lts: null, tracked_majors: [{"major": "32", "status": "current", "released_at": "2026-07-15"}]}
 fit:
   use_when:
@@ -44,6 +44,13 @@ fit:
 relationships:
   - {target_id: "tech:stripe-node", relation: "alternative_to", status: "conditional", conditions: "Both are global payment platforms with Node SDKs; Adyen targets enterprise/global acquiring and unified commerce, Stripe targets API-first SaaS billing.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "The Adyen API library runs in Node.js servers using its built-in HTTP client for Adyen APIs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Adyen Node.js library is installed from npm as @adyen/api-library per the official README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -53,14 +60,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Adyen/adyen-node-api-library repository is the official MIT-licensed Adyen API library for Node.js.", source_url: "https://github.com/Adyen/adyen-node-api-library", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Adyen official library docs describe server-side API libraries, managed package installs, and test payment requests.", source_url: "https://docs.adyen.com/development-resources/libraries/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @adyen/api-library latest stable version 32.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@adyen%2fapi-library","source_tier":"tier2_registry_advisory","version_scope":"32.3.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (32) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adyen%2Fapi-library", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official Adyen/adyen-node-api-library release v32.3.0 confirms latest stable version 32.3.0.", source_url: "https://github.com/Adyen/adyen-node-api-library/releases/tag/v32.3.0", source_tier: "tier1_official_primary", version_scope: "32.3.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Adyen/adyen-node-api-library releases page publishes the 32.x release history used for tracked majors.", source_url: "https://github.com/Adyen/adyen-node-api-library/releases", source_tier: "tier1_official_primary", version_scope: "32.x", observed_at: "2026-12-15"}
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:adyen: pricing.tiers (source: https://www.adyen.com/pricing).'
     source_url: https://www.adyen.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Adyen Node.js API library README installs the package with npm install --save @adyen/api-library."
+    source_url: "https://raw.githubusercontent.com/Adyen/adyen-node-api-library/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Current per-transaction, scheme, and platform fees were not pinned; verify on the official pricing page."
   - "Terminal API local-communication requirements vary by device setup and were not pinned in this revision."

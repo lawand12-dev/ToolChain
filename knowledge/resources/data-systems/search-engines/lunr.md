@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:lunr
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Lunr.js"
 summary: "Client-side JavaScript full-text search library that builds an in-memory inverted index for fast offline queries in the browser."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {target_id: tech:pagefind, relation: alternative_to, status: conditional, conditions: "Both provide static-site search; Lunr builds an in-memory JS index at runtime while Pagefind prerenders indexes.", evidence_ids: ["ev-002"]}
   - {target_id: tech:algolia, relation: alternative_to, status: conditional, conditions: "Both offer full-text search; Lunr.js is embedded client-side while Algolia is a hosted service.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lunr runs server-side under Node.js as well as in the browser per the official site."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -74,13 +81,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Lunr.js GitHub repository publishes the client-side search library under the MIT License.", source_url: "https://github.com/lunrjs/lunr.js", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Lunr.js documentation describes building indexes and querying fields from JavaScript.", source_url: "https://lunrjs.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 2.3.9 confirmed via npm registry lunr package page: version 2.3.9 shown as current (public, 64 versions). (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/lunr", "source_tier": "tier1_official_primary", "version_scope": "2.3.9", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lunr: versions.tracked_majors (source: https://registry.npmjs.org/lunr).'
-    source_url: https://registry.npmjs.org/lunr
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official olivernn/lunr.js release v2.3.9 confirms latest stable version 2.3.9 (canonical repo linked from lunrjs.com).", source_url: "https://github.com/olivernn/lunr.js/releases/tag/v2.3.9", source_tier: "tier1_official_primary", version_scope: "2.3.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official olivernn/lunr.js releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/olivernn/lunr.js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lunr.js site says Lunr has no external dependencies and works in your browser or on the server with node.js."
+    source_url: "https://lunrjs.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Lunr.js release line and maintenance cadence were not verified in this record."

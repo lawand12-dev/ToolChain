@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zenml"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ZenML"
 aliases: ["zenml"]
@@ -41,7 +41,7 @@ software_status:
   note: "Pipeline-as-code layer (@step/@pipeline + stacks for orchestrators, artifact stores, experiment trackers) over your existing infra."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -169,158 +169,158 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The zenml-io/zenml repository is Apache-2.0 licensed and presents ZenML for building portable, reproducible ML pipelines.", "source_url": "https://github.com/zenml-io/zenml", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ZenML documentation covers @step/@pipeline workflows, stacks, orchestrators, artifact stores, and experiment trackers.", "source_url": "https://docs.zenml.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms zenml latest stable version 0.99.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/zenml/json","source_tier":"tier2_registry_advisory","version_scope":"0.99.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/zenml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:zenml: PyPI requires_dist of zenml@0.99.0: asgiref~=3.10.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official zenml-io/zenml release 0.99.0 confirms version 0.99.0.", source_url: "https://github.com/zenml-io/zenml/releases/tag/0.99.0", source_tier: "tier1_official_primary", version_scope: "0.99.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official zenml-io/zenml releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/zenml-io/zenml/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares asgiref for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:zenml: PyPI requires_dist of zenml@0.99.0: click<=8.5.0,>=8.3.3 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares click for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:zenml: PyPI requires_dist of zenml@0.99.0: cloudpickle>=2.0.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares cloudpickle for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:distro for tech:zenml: PyPI requires_dist of zenml@0.99.0: distro<2.0.0,>=1.6.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares distro for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:zenml: PyPI requires_dist of zenml@0.99.0: gitpython<4.0.0,>=3.1.18 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares gitpython for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jsonref for tech:zenml: PyPI requires_dist of zenml@0.99.0: jsonref (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares jsonref for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:zenml: PyPI requires_dist of zenml@0.99.0: packaging>=24.1 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares packaging for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:zenml: PyPI requires_dist of zenml@0.99.0: psutil>=5.0.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares psutil for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:zenml: PyPI requires_dist of zenml@0.99.0: pydantic<=2.12.5,>=2.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares pydantic for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:zenml: PyPI requires_dist of zenml@0.99.0: pydantic-settings<3.0.0,>=2.0.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares pydantic-settings for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:zenml: PyPI requires_dist of zenml@0.99.0: python-dateutil<3.0.0,>=2.8.1 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares python-dateutil for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:zenml: PyPI requires_dist of zenml@0.99.0: pyyaml>=6.0.1 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares pyyaml for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:zenml: PyPI requires_dist of zenml@0.99.0: rich>=12.0.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares rich for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:zenml: PyPI requires_dist of zenml@0.99.0: setuptools>=70.0.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares setuptools for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:structlog for tech:zenml: PyPI requires_dist of zenml@0.99.0: structlog>=25.5.0 (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares structlog for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:zenml: PyPI requires_dist of zenml@0.99.0: boto3>=1.16.0; extra == "aws-rds-iam" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares boto3 for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:zenml: PyPI requires_dist of zenml@0.99.0: requests<3.0.0,>=2.27.11; extra == "connectors-azure" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares requests for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:zenml: PyPI requires_dist of zenml@0.99.0: marshmallow<4.0.0; extra == "connectors-azure" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares marshmallow for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:zenml: PyPI requires_dist of zenml@0.99.0: ruff>=0.1.7; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares ruff for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:zenml: PyPI requires_dist of zenml@0.99.0: coverage[toml]<8.0.0,>=7.6.1; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares coverage[toml] for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:zenml: PyPI requires_dist of zenml@0.99.0: pytest<10.0.0,>=9.0.3; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares pytest for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:zenml: PyPI requires_dist of zenml@0.99.0: httpx<1.0.0,>=0.23.0; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares httpx for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:zenml: PyPI requires_dist of zenml@0.99.0: beautifulsoup4<5.0.0,>=4.12.0; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares beautifulsoup4 for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:zenml: PyPI requires_dist of zenml@0.99.0: mypy==1.18.2; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares mypy for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:tox for tech:zenml: PyPI requires_dist of zenml@0.99.0: tox>=3.24.3; extra == "dev" (source: https://pypi.org/pypi/zenml/json).'
-    source_url: https://pypi.org/pypi/zenml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official zenml-io/zenml pyproject.toml at 0.99.0 declares tox for zenml@0.99.0."
+    source_url: "https://github.com/zenml-io/zenml/blob/0.99.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Stack components, orchestrator integrations, and step/pipeline APIs evolve across majors; pin zenml with your stack configuration and test portability."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

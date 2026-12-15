@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:usql"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "usql"
 aliases: ["universal SQL CLI"]
@@ -35,7 +35,7 @@ software_status:
   note: "Actively developed universal SQL CLI (Go) with a psql-style interactive shell across many database drivers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official xo/usql repository publishes usql under the MIT License (Copyright Kenneth Shaw).", source_url: "https://github.com/xo/usql", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official usql README describes usql as a universal command-line interface for PostgreSQL, MySQL, Oracle Database, SQLite3, Microsoft SQL Server, and many other databases.", source_url: "https://github.com/xo/usql/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms xo/usql latest stable version 0.21.6 (accessed 2026-12-12).","source_url":"https://github.com/xo/usql/releases/tag/v0.21.6","source_tier":"tier2_registry_advisory","version_scope":"0.21.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:usql: versions.tracked_majors (source: https://github.com/xo/usql/releases).'
-    source_url: https://github.com/xo/usql/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official xo/usql release v0.21.6 confirms latest stable version 0.21.6.", source_url: "https://github.com/xo/usql/releases/tag/v0.21.6", source_tier: "tier1_official_primary", version_scope: "0.21.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official xo/usql releases page publishes the usql release history used for tracked majors."
+    source_url: "https://github.com/xo/usql/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the repository releases before citing one."
   - "Which database drivers are compiled into a given binary varies by build; verify support for your engine before standardising on usql."

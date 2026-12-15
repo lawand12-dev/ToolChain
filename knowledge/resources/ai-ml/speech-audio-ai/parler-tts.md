@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parler-tts"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Parler-TTS"
 aliases: ["Parler TTS"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/parler-tts"
 links:
   official_site: "https://huggingface.co/docs/transformers/main/model_doc/parler_tts"
-  documentation: null
+  documentation: "https://github.com/huggingface/parler-tts#readme"
   repository: "https://github.com/huggingface/parler-tts"
   changelog: "https://github.com/huggingface/parler-tts/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Description-conditioned TTS (Parler-TTS mini/large) built on Descript Audio Codec; pin checkpoint revision."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -93,44 +93,44 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The huggingface/parler-tts repository is Apache-2.0 licensed and presents Parler-TTS for text-to-speech.", "source_url": "https://github.com/huggingface/parler-tts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face documentation describes Parler-TTS models conditioned on text descriptions of the voice.", "source_url": "https://huggingface.co/docs/transformers/main/model_doc/parler_tts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms parler-tts latest stable version 0.2.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/parler-tts/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/parler-tts/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: transformers<=4.46.1,>=4.46.1 (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official huggingface/parler-tts repository contains the Parler-TTS source code.", source_url: "https://github.com/huggingface/parler-tts", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official huggingface/parler-tts repository contains the Parler-TTS source code.", source_url: "https://github.com/huggingface/parler-tts", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official huggingface/parler-tts setup.py lists transformers>=4.46.1,<=4.46.1 in install_requires."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: torch (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official huggingface/parler-tts setup.py lists torch in install_requires."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: protobuf>=4.0.0 (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official huggingface/parler-tts setup.py lists protobuf>=4.0.0 in install_requires."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: ruff<=0.0.259,>=0.0.241; extra == "dev" (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official huggingface/parler-tts setup.py lists ruff>=0.0.241,<=0.0.259 in the dev extra."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: accelerate; extra == "train" (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official huggingface/parler-tts setup.py lists accelerate in the train extra."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:parler-tts: PyPI requires_dist of parler-tts@0.2.3: datasets[audio]>=2.14.5; extra == "train" (source: https://pypi.org/pypi/parler-tts/json).'
-    source_url: https://pypi.org/pypi/parler-tts/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official huggingface/parler-tts setup.py lists datasets[audio]>=2.14.5 in the train extra."
+    source_url: "https://raw.githubusercontent.com/huggingface/parler-tts/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Checkpoint sizes, description conditioning, and DAC codec pairing vary by release; pin parler-tts with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

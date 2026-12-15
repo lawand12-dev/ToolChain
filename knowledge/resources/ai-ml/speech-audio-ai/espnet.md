@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:espnet"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ESPnet"
 aliases: ["ESPnet Toolkit"]
@@ -41,7 +41,7 @@ software_status:
   note: "End-to-end speech toolkit (ESPnet2 recipes, streaming ASR/TTS) built on PyTorch; pin recipe + model."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -244,180 +244,180 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The espnet/espnet repository is Apache-2.0 licensed and presents ESPnet as an end-to-end speech toolkit.", "source_url": "https://github.com/espnet/espnet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "ESPnet documentation covers ESPnet2 recipes for ASR, TTS, and related speech tasks.", "source_url": "https://espnet.github.io/espnet/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:espnet: versions.tracked_majors (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official espnet/espnet releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/espnet/espnet/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:espnet: PyPI requires_dist of espnet@202612.post1: setuptools<82,>=77.0.3 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares setuptools for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:espnet: PyPI requires_dist of espnet@202612.post1: packaging (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares packaging for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:typeguard for tech:espnet: PyPI requires_dist of espnet@202612.post1: typeguard (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares typeguard for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:espnet: PyPI requires_dist of espnet@202612.post1: scipy>=1.4.1 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares scipy for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:espnet: PyPI requires_dist of espnet@202612.post1: numpy>=2.0.0 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares numpy for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:espnet: PyPI requires_dist of espnet@202612.post1: PyYAML>=5.1.2 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares PyYAML for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:espnet: PyPI requires_dist of espnet@202612.post1: filelock (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares filelock for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:espnet: PyPI requires_dist of espnet@202612.post1: librosa>=0.10.2 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares librosa for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:espnet: PyPI requires_dist of espnet@202612.post1: tqdm>=4.64 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares tqdm for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:espnet: PyPI requires_dist of espnet@202612.post1: hydra-core<1.4,>=1.3 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares hydra-core for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:espnet: PyPI requires_dist of espnet@202612.post1: omegaconf<2.4,>=2.3 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares omegaconf for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:espnet: PyPI requires_dist of espnet@202612.post1: torch!=2.12.0,!=2.12.1,<2.15,>=2.11.0 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares torch for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:espnet: PyPI requires_dist of espnet@202612.post1: torchaudio<2.12,>=2.11.0 (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares torchaudio for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:espnet: PyPI requires_dist of espnet@202612.post1: huggingface-hub (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares huggingface-hub for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:espnet: PyPI requires_dist of espnet@202612.post1: transformers; extra == "all" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares transformers for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:espnet: PyPI requires_dist of espnet@202612.post1: scikit-learn>=1.0.0; extra == "cls" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares scikit-learn for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:espnet: PyPI requires_dist of espnet@202612.post1: gradio; extra == "demo" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares gradio for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:espnet: PyPI requires_dist of espnet@202612.post1: pytest<8.4.0,>=7.0.0; extra == "dev" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares pytest for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:espnet: PyPI requires_dist of espnet@202612.post1: pytest-cov>=2.7.1; extra == "dev" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares pytest-cov for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:espnet: PyPI requires_dist of espnet@202612.post1: sphinx<9.0.0; extra == "doc" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares sphinx for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:espnet: PyPI requires_dist of espnet@202612.post1: mcp>=2.0; extra == "mcp" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares mcp for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:espnet: PyPI requires_dist of espnet@202612.post1: peft; extra == "rst" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares peft for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:litgpt for tech:espnet: PyPI requires_dist of espnet@202612.post1: litgpt==0.4.3; extra == "sds" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares litgpt for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:whisper for tech:espnet: PyPI requires_dist of espnet@202612.post1: openai-whisper; extra == "sds" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares openai-whisper for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:espnet: PyPI requires_dist of espnet@202612.post1: sortedcontainers; extra == "speechlm" (source: https://pypi.org/pypi/espnet/json).'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official espnet/espnet pyproject.toml at v.202612.post1 declares sortedcontainers for espnet@202612.post1."
+    source_url: "https://github.com/espnet/espnet/blob/v.202612.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: registry draft applied to tech:espnet: versions.latest_stable (source: https://releasealert.dev/github/espnet/espnet).'
-    source_url: https://releasealert.dev/github/espnet/espnet
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official espnet/espnet release v.202612.post1 confirms version 202612.post1."
+    source_url: "https://github.com/espnet/espnet/releases/tag/v.202612.post1"
+    source_tier: "tier1_official_primary"
+    version_scope: "202612.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official espnet/espnet releases page publishes the release history used to classify tracked-major lifecycle status."
+    source_url: "https://github.com/espnet/espnet/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-030
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/espnet/json). pypi releases: major 0 last published 2022-02-08; major 202304 first published 2023-05-01; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-031
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/espnet/json). pypi info.version=202612.post1; first numeric component 202612 equals max tracked major 202612; RULE EXTENSION (leader-decision, wave-la…'
-    source_url: https://pypi.org/pypi/espnet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official espnet/espnet release v.202612.post1 confirms version 202612.post1 (first numeric component 202612)."
+    source_url: "https://github.com/espnet/espnet/releases/tag/v.202612.post1"
+    source_tier: "tier1_official_primary"
+    version_scope: "202612.post1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Recipe, pretrained-model, and streaming-serving coverage varies by task/language; pin espnet with the exact recipe."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

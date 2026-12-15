@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hypothesis"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Hypothesis"
 aliases: ["hypothesis-python"]
@@ -39,7 +39,7 @@ software_status:
   note: "Strategies generate and shrink examples; failing cases reproduce from the on-disk example database."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -175,108 +175,108 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms HypothesisWorks/hypothesis latest stable version 6.173.2 (accessed 2026-12-12)."
-    source_url: https://github.com/HypothesisWorks/hypothesis/releases/tag/v6.173.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official HypothesisWorks/hypothesis release v6.173.2 confirms latest stable version 6.173.2."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/releases/tag/v6.173.2"
+    source_tier: "tier1_official_primary"
     version_scope: "6.173.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hypothesis: versions.tracked_majors (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: sortedcontainers<3.0.0,>=2.1.0 (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: click>=7.0; extra == "cli" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: rich>=9.0.0; extra == "cli" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: python-dateutil>=1.4; extra == "dateutil" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: django>=5.2; extra == "django" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:hypercorn for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: hypercorn>=0.14.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: psutil>=3.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pytest>=7.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:trio for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: trio>=0.22.1; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: watchdog>=4.0.0; extra == "fuzz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: lark>=0.10.1; extra == "lark" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: numpy>=1.23.2; extra == "numpy" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pandas>=1.5; extra == "pandas" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:hypothesis: PyPI requires_dist of hypothesis@6.173.2: pytz>=2014.1; extra == "pytz" (source: https://pypi.org/pypi/hypothesis/json).'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/hypothesis/json). pypi releases: major 0 last published 2015-03-26; major 4 first published 2019-01-14; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/hypothesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official HypothesisWorks/hypothesis releases page publishes the Hypothesis release history used for tracked majors, including the 6.x line."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares sortedcontainers>=2.1.0,<3.0.0 as a core dependency."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares click>=7.0 under extra \"cli\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares rich>=9.0.0 under extra \"cli\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares python-dateutil>=1.4 under extra \"dateutil\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares django>=5.2 under extra \"django\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares hypercorn>=0.14.0 under extra \"fuzz\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares psutil>=3.0.0 under extra \"fuzz\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares pytest>=4.6 under extra \"pytest\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares trio>=0.22.1 under extra \"fuzz\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares watchdog>=4.0.0 under extra \"watchdog\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares lark>=0.10.1 under extra \"lark\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares numpy>=1.23.2 under extra \"numpy\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares pandas>=1.5 under extra \"pandas\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official HypothesisWorks/hypothesis hypothesis/pyproject.toml at tag v6.173.2 declares pytz>=2014.1 under extra \"pytz\"."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/blob/v6.173.2/hypothesis/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.173.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official HypothesisWorks/hypothesis releases page lists Hypothesis releases with their publication dates."
+    source_url: "https://github.com/HypothesisWorks/hypothesis/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Hypothesis version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Example-database and derandomize settings affect reproducibility in CI and need per-project conventions."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stack"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Stack (Haskell)"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Stack reads stack.yaml snapshots (LTS/Nightly) to select a GHC and a fixed dependency set, then builds and runs Haskell projects reproducibly."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.11.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-23"},{"major":"1","status":"eol","released_at":"2015-12-24","snapshot_path":"knowledge/versions/tech-stack/1.md","migration_url":"https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1"},{"major":"2","status":"unknown","released_at":"2019-05-26"},{"major":"3","status":"current","released_at":"2024-07-28"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:haskell", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Stack selects GHC versions and builds Haskell packages declared in stack.yaml and .cabal files.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:cargo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Cargo is Rust's analogous all-in-one build tool managing toolchain selection, dependencies, and builds.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:ghc"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Stack drives the selected GHC version for Haskell builds, including the stack ghc command and GHC options."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Stack downloads GHC and packages per your snapshot and runs build hooks with user privileges; pin snapshots and review extra-deps."}
 evidence:
   - {id: "ev-001", claim: "The commercialhaskell/stack repository LICENSE states Stack is distributed under the BSD 3-Clause license.", source_url: "https://github.com/commercialhaskell/stack/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Stack documentation describes Stack as a cross-platform build tool for Haskell using stack.yaml snapshots to pin GHC and dependencies.", source_url: "https://docs.haskellstack.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms commercialhaskell/stack latest stable version 3.11.1 (accessed 2026-12-12).","source_url":"https://github.com/commercialhaskell/stack/releases/tag/v3.11.1","source_tier":"tier2_registry_advisory","version_scope":"3.11.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:stack: versions.tracked_majors (source: https://github.com/commercialhaskell/stack/releases).'
-    source_url: https://github.com/commercialhaskell/stack/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official commercialhaskell/stack release v3.11.1 corresponds to recorded latest stable version 3.11.1.", source_url: "https://github.com/commercialhaskell/stack/releases/tag/v3.11.1", source_tier: "tier1_official_primary", version_scope: "3.11.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official commercialhaskell/stack releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/commercialhaskell/stack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official commercialhaskell/stack releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/commercialhaskell/stack/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1). github releases commercialhaskell/stack: major 0 last tag v0.1.10.1 published 2015-12-13…'
-    source_url: https://api.github.com/repos/commercialhaskell/stack/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Stack documentation lists the stack ghc command and topics including Cabal flags and GHC options and using GHC interactively."
+    source_url: "https://docs.haskellstack.org/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Stack minor was not recorded; check docs.haskellstack.org before pinning."
 spec:

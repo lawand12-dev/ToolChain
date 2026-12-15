@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scalar-api-reference"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Scalar API Reference"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@scalar/api-reference", github_repo: "scalar/scalar"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://scalar.com/products/api-references/getting-started"
   repository: "https://github.com/scalar/scalar"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.88.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.88.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-08-16"}, {major: "1", status: "current", released_at: "2023-11-02"}]}
 fit:
   use_when:
@@ -56,39 +56,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @scalar/api-reference version 1.88.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@scalar%2fapi-reference", "source_tier": "tier2_registry_advisory", "version_scope": "1.88.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,779,029 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@scalar%2Fapi-reference", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @scalar/api-reference module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40scalar%2Fapi-reference","source_tier":"tier2_registry_advisory","version_scope":"1.88.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:scalar-api-reference: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40scalar%2Fapi-reference).'
-    source_url: https://registry.npmjs.org/%40scalar%2Fapi-reference
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official scalar/scalar LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.88.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official scalar/scalar repository contains the @scalar/api-reference package source under packages/api-reference.", source_url: "https://github.com/scalar/scalar/tree/main/packages/api-reference", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official scalar/scalar packages/api-reference/package.json lists version 1.88.0 and declares type module.", source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/packages/api-reference/package.json", source_tier: "tier1_official_primary", version_scope: "1.88.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official scalar/scalar repository is the source repository for the @scalar/api-reference package."
+    source_url: "https://github.com/scalar/scalar"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fuse-js for tech:scalar-api-reference: npm registry dependencies of @scalar/api-reference@1.88.0: ^7.5.0 (source: https://registry.npmjs.org/%40scalar%2Fapi-reference).'
-    source_url: https://registry.npmjs.org/%40scalar%2Fapi-reference
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:nanoid for tech:scalar-api-reference: npm registry dependencies of @scalar/api-reference@1.88.0: ^6.0.2 (source: https://registry.npmjs.org/%40scalar%2Fapi-reference).'
-    source_url: https://registry.npmjs.org/%40scalar%2Fapi-reference
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:vue for tech:scalar-api-reference: npm registry dependencies of @scalar/api-reference@1.88.0: ^3.5.47 (source: https://registry.npmjs.org/%40scalar%2Fapi-reference).'
-    source_url: https://registry.npmjs.org/%40scalar%2Fapi-reference
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:scalar-api-reference: npm registry dependencies of @scalar/api-reference@1.88.0: ^2.9.1 (source: https://registry.npmjs.org/%40scalar%2Fapi-reference).'
-    source_url: https://registry.npmjs.org/%40scalar%2Fapi-reference
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official scalar/scalar packages/api-reference/package.json lists fuse.js catalog:* as a dependency."
+    source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/packages/api-reference/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.88.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official scalar/scalar packages/api-reference/package.json lists nanoid catalog:* as a dependency."
+    source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/packages/api-reference/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.88.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scalar/scalar packages/api-reference/package.json lists vue catalog:* as a dependency."
+    source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/packages/api-reference/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.88.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scalar/scalar packages/api-reference/package.json lists yaml catalog:* as a dependency."
+    source_url: "https://raw.githubusercontent.com/scalar/scalar/HEAD/packages/api-reference/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.88.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

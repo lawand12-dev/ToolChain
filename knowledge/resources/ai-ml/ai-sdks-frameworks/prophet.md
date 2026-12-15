@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prophet"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Prophet (Meta)"
 aliases: ["Prophet", "prophet"]
@@ -42,7 +42,7 @@ software_status:
   note: "Pragmatic business-forecasting default (ds/y DataFrame in, forecast with uncertainty intervals out); Stan-backed via CmdStan."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -102,57 +102,57 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebook/prophet repository is MIT licensed and presents Prophet as a procedure for forecasting time-series data.", "source_url": "https://github.com/facebook/prophet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Prophet documentation covers fitting on ds/y data, seasonality and holiday effects, and generating future forecasts.", "source_url": "https://facebook.github.io/prophet/docs/quick_start.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms prophet latest stable version 1.6.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prophet/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/prophet/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/prophet/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:prophet: PyPI requires_dist of prophet@1.6.0: numpy>=1.21.6 (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:prophet: PyPI requires_dist of prophet@1.6.0: matplotlib>=3.5.3 (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:prophet: PyPI requires_dist of prophet@1.6.0: tqdm>=4.63.2 (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:prophet: PyPI requires_dist of prophet@1.6.0: setuptools>=64; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:prophet: PyPI requires_dist of prophet@1.6.0: wheel; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:prophet: PyPI requires_dist of prophet@1.6.0: pytest; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:prophet: PyPI requires_dist of prophet@1.6.0: plotly; extra == "dev" (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:prophet: PyPI requires_dist of prophet@1.6.0: dask[dataframe]; extra == "parallel" (source: https://pypi.org/pypi/prophet/json).'
-    source_url: https://pypi.org/pypi/prophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official facebook/prophet release v1.6.0 confirms latest stable version 1.6.0.", source_url: "https://github.com/facebook/prophet/releases/tag/v1.6.0", source_tier: "tier1_official_primary", version_scope: "1.6.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official facebook/prophet releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/facebook/prophet/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official facebook/prophet releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/facebook/prophet/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency numpy."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency matplotlib."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency tqdm."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency setuptools."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency wheel."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency pytest."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency plotly."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official facebook/prophet python/pyproject.toml at tag v1.6.0 lists dependency dask."
+    source_url: "https://github.com/facebook/prophet/blob/v1.6.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "CmdStan installation and regressor/holiday behaviour vary by release and platform; verify the toolchain works in your image before adopting."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

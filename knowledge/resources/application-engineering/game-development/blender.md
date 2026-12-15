@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:blender"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Blender"
 aliases: ["Blender 3D"]
@@ -29,13 +29,16 @@ software_status:
   note: "Blender add-ons and exported assets carry their own licences; GPL applies to Blender itself."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "You author 3D game assets, animation, or cinematics in a full content-creation suite.", evidence_ids: ["ev-002"]}
@@ -48,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:unity", relation: "works_with", status: "conditional", conditions: "Blender-authored meshes and animation commonly export to Unity via FBX or glTF.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "works_with", status: "conditional", conditions: "Blender meshes and scenes commonly export to Godot via glTF.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:python", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Blender exposes a Python API (bpy) for scripting and automation inside Blender.", status: "verified", evidence_ids: ["ev-004"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -58,6 +62,7 @@ evidence:
   - {id: "ev-001", claim: "Blender is distributed under GPL-3.0-only terms by the Blender Foundation.", source_url: "https://www.blender.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Blender manual covers modelling, animation, rendering, and scripting workflows in Blender.", source_url: "https://docs.blender.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.3.1 confirmed via Official Blender download CDN index for the newest series directory Blender5.3/ lists blender-5.3.1 artifacts (2026-12-08) as the newest patch in the highest series. (accessed 2026-12-12).", "source_url": "https://download.blender.org/release/Blender5.3/", "source_tier": "tier1_official_primary", "version_scope": "5.3.1", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official Blender Python API documentation provides the bpy Python API for Blender scripting and automation.", source_url: "https://docs.blender.org/api/current/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable Blender version was not pinned in this revision; check blender.org releases."
   - "Exact add-on licences for pipeline tools were not pinned; check each add-on."

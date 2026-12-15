@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:parquet
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: "Apache Parquet"
 aliases: ["Parquet"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.14.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": "2026-09-11"}]
 fit:
   use_when:
     - {statement: "Analytical datasets on object storage need a compact columnar file format readable by many engines.", evidence_ids: ["ev-002"]}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:signalr"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SignalR"
 aliases: ["ASP.NET Core SignalR"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:aspnet-core", relation: "works_with", status: "verified", conditions: "SignalR for ASP.NET Core is a component of the ASP.NET Core framework and maps Hub endpoints in web apps.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dotnet-runtime", relation: "requires", status: "verified", conditions: "ASP.NET Core SignalR runs on the .NET runtime.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:grpc"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "For broadcast chat-style messaging, Microsoft's comparison steers readers to SignalR's persistent connections over per-call gRPC streaming."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -58,15 +65,21 @@ security:
   permissions_required: ["network_socket"]
   trust_notes: "SignalR hubs execute server code for connected clients: authenticate connections, validate hub arguments, and rate-limit invocations."
 evidence:
-  - {id: "ev-001", claim: "SignalR is distributed under the MIT License in the dotnet/SignalR repository on GitHub.", source_url: "https://github.com/dotnet/SignalR/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-001", claim: "SignalR ships as part of ASP.NET Core under the MIT License in the dotnet/aspnetcore repository on GitHub.", source_url: "https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft documentation introduces ASP.NET Core SignalR, hubs, transports, authentication, scale-out, and client libraries.", source_url: "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @microsoft/signalr latest stable version 11.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@microsoft%2fsignalr","source_tier":"tier2_registry_advisory","version_scope":"11.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:signalr: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr/index.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dotnet/aspnetcore release v11.0.0 confirms the latest ASP.NET Core release line that ships SignalR (accessed 2026-12-12).", source_url: "https://github.com/dotnet/aspnetcore/releases/tag/v11.0.0", source_tier: "tier1_official_primary", version_scope: "11.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotnet/aspnetcore releases page publishes ASP.NET Core release history for tracked majors; SignalR ships as part of ASP.NET Core."
+    source_url: "https://github.com/dotnet/aspnetcore/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Microsoft Learn gRPC comparison discusses scenarios where SignalR persistent connections and broadcasting fit instead of individual gRPC calls."
+    source_url: "https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ASP.NET Core releases."
   - "SignalR development now lives in the dotnet/aspnetcore repository; current package ownership was not pinned beyond official docs."

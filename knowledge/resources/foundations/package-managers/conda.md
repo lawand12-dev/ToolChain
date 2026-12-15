@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:conda"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Conda"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Miniconda/Miniforge installers; environment.yml captures channels and dependencies incl. compiled libraries."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"26.11.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2016-06-03"},{"major":"22","status":"eol","released_at":"2022-09-20","snapshot_path":"knowledge/versions/tech-conda/22.md","migration_url":"https://api.github.com/repos/conda/conda/releases?per_page=100&page=1"},{"major":"23","status":"eol","released_at":"2023-01-18","snapshot_path":"knowledge/versions/tech-conda/23.md","migration_url":"https://api.github.com/repos/conda/conda/releases?per_page=100&page=1"},{"major":"24","status":"unknown","released_at":"2024-01-31"},{"major":"25","status":"unknown","released_at":"2025-01-17"},{"major":"26","status":"current","released_at":"2026-01-30"}]}
 fit:
   use_when:
@@ -47,18 +47,18 @@ evidence:
   - {"id": "ev-001", "claim": "The conda/conda repository LICENSE.txt states Conda is distributed under the BSD 3-clause license.", "source_url": "https://github.com/conda/conda/blob/main/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Conda documentation describes Conda as an open-source package and environment manager for any language, especially Python scientific stacks.", "source_url": "https://docs.conda.io/projects/conda/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 26.11.0 confirmed via Official conda/conda GitHub latest release tag 26.11.0. (accessed 2026-12-12).", "source_url": "https://github.com/conda/conda/releases/tag/26.11.0", "source_tier": "tier1_official_primary", "version_scope": "26.11.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:conda: versions.tracked_majors (source: https://github.com/conda/conda/releases).'
-    source_url: https://github.com/conda/conda/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official conda/conda releases page lists versioned releases with publication dates, supporting the tracked-major release dates (26.x)."
+    source_url: "https://github.com/conda/conda/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/conda/conda/releases?per_page=100&page=1). github releases conda/conda: major 4 last tag 4.14.0 published 2022-08-03; major 24 first tag 24.1.0…'
-    source_url: https://api.github.com/repos/conda/conda/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official conda/conda releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/conda/conda/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Conda release minor was not recorded; check docs.conda.io releases before pinning a conda version."
 spec:

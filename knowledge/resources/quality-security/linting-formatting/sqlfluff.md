@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlfluff"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SQLFluff"
 aliases: ["sqlfluff-linter"]
@@ -39,7 +39,7 @@ software_status:
   note: "Dialect-aware parser with rule plugins, templater support (dbt/Jinja), `lint`/`fix`/`parse` commands, and a Python API."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,13 @@ relationships:
     conditions: "Keep EditorConfig for editor whitespace defaults while SQLFluff enforces SQL rules in CI."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The pip installation path requires an existing Python and pip environment."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -109,24 +116,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms sqlfluff/sqlfluff latest stable version 4.6.0 (accessed 2026-12-12)."
-    source_url: https://github.com/sqlfluff/sqlfluff/releases/tag/4.6.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official sqlfluff/sqlfluff release 4.6.0 corresponds to recorded latest stable version 4.6.0."
+    source_url: "https://github.com/sqlfluff/sqlfluff/releases/tag/4.6.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.6.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlfluff: versions.tracked_majors (source: https://github.com/sqlfluff/sqlfluff/releases).'
-    source_url: https://github.com/sqlfluff/sqlfluff/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official sqlfluff/sqlfluff releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/sqlfluff/sqlfluff/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sqlfluff/sqlfluff releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/sqlfluff/sqlfluff/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/sqlfluff/sqlfluff/releases?per_page=100&page=1). github releases sqlfluff/sqlfluff: major 0 last tag 0.13.2 published 2022-05-20; major 3 first…'
-    source_url: https://api.github.com/repos/sqlfluff/sqlfluff/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SQLFluff guide instructs pip install sqlfluff and notes seeing the installation guide if you do not have python or pip already installed."
+    source_url: "https://docs.sqlfluff.com/en/stable/guide/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable SQLFluff version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Dialect grammar coverage and rule defaults change between releases; pin dialect and rule set per project."

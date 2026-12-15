@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:opentelemetry-demo
-record_revision: 2
+record_revision: 3
 kind: engineering_resource
 name: OpenTelemetry Astronomy Shop Demo
 aliases:
@@ -148,12 +148,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 3.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:opentelemetry-demo: versions.tracked_majors (source: https://github.com/open-telemetry/opentelemetry-demo/releases).'
-    source_url: https://github.com/open-telemetry/opentelemetry-demo/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official open-telemetry/opentelemetry-demo GitHub releases page lists versioned releases including 3.1.0 (accessed 2026-12-15)."
+    source_url: "https://github.com/open-telemetry/opentelemetry-demo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Individual microservice SDK versions inside the polyglot demo update asynchronously across sub-releases.
 spec:

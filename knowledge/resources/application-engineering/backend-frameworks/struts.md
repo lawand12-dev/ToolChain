@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:struts"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Apache Struts"
 aliases: ["Apache Struts 2", "Struts2"]
@@ -29,13 +29,13 @@ software_status:
   note: "Struts is in maintenance mode; new Java web work generally favours Spring Boot, Jakarta EE, or Quarkus, and Struts apps should plan security updates carefully."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "7.5.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "7", "status": "current", "released_at": "2026-11-25"}]
 fit:
   use_when:
     - {statement: "You maintain an existing Apache Struts Java web application and must keep its action/interceptor model patched.", evidence_ids: ["ev-002"]}

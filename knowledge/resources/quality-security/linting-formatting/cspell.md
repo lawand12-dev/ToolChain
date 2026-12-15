@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cspell"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "cspell"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.7.0","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2021-09-01"},{"major":"6","status":"eol","released_at":"2022-05-21","snapshot_path":"knowledge/versions/tech-cspell/6.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"7","status":"eol","released_at":"2023-08-10","snapshot_path":"knowledge/versions/tech-cspell/7.md","migration_url":"https://registry.npmjs.org/cspell"},{"major":"8","status":"unknown","released_at":"2023-11-07"},{"major":"9","status":"unknown","released_at":"2025-05-05"},{"major":"10","status":"current","released_at":"2026-04-06"}]}
 fit:
   use_when:
@@ -56,62 +56,62 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cspell version 10.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cspell", "source_tier": "tier2_registry_advisory", "version_scope": "10.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,448,211 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cspell", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cspell: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/streetsidesoftware/cspell).'
-    source_url: https://github.com/streetsidesoftware/cspell
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the streetsidesoftware/cspell repository at tag v10.7.0 states MIT terms for cspell.", source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official streetsidesoftware/cspell repository hosts the cspell project source and release history.", source_url: "https://github.com/streetsidesoftware/cspell", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official streetsidesoftware/cspell repository is maintained under its streetsidesoftware owner on GitHub."
+    source_url: "https://github.com/streetsidesoftware/cspell"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:cspell: npm registry dependencies of cspell@10.7.0: chalk ^6.0.1 (source: https://registry.npmjs.org/cspell).'
-    source_url: https://registry.npmjs.org/cspell
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency chalk."
+    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency commander."
+    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency flatted."
+    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official streetsidesoftware/cspell packages/cspell/package.json at tag v10.7.0 lists dependency semver."
+    source_url: "https://github.com/streetsidesoftware/cspell/blob/v10.7.0/packages/cspell/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official streetsidesoftware/cspell releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/streetsidesoftware/cspell/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cspell documentation provides a getting-started guide."
+    source_url: "https://cspell.org/docs/getting-started"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:cspell: npm registry dependencies of cspell@10.7.0: commander ^15.1.0 (source: https://registry.npmjs.org/cspell).'
-    source_url: https://registry.npmjs.org/cspell
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flatted for tech:cspell: npm registry dependencies of cspell@10.7.0: flatted ^3.4.4 (source: https://registry.npmjs.org/cspell).'
-    source_url: https://registry.npmjs.org/cspell
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:cspell: npm registry dependencies of cspell@10.7.0: semver ^7.8.6 (source: https://registry.npmjs.org/cspell).'
-    source_url: https://registry.npmjs.org/cspell
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:cspell: versions.tracked_majors (source: https://github.com/streetsidesoftware/cspell/releases).'
-    source_url: https://github.com/streetsidesoftware/cspell/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:cspell: links.documentation (source: https://cspell.org/docs/getting-started).'
-    source_url: https://cspell.org/docs/getting-started
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/streetsidesoftware/cspell). README for streetsidesoftware/cspell describes “A Spelling Checker for Code!.” (heading: CSpell); install tokens seen: npm.'
     source_url: https://github.com/streetsidesoftware/cspell
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/cspell). npm time: major 5 last published 2022-05-21; major 8 first published 2023-11-07; zero publishes since || npm time: major 6 last publishe…'
-    source_url: https://registry.npmjs.org/cspell
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-011"
+    claim: "Official streetsidesoftware/cspell releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/streetsidesoftware/cspell/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
   - id: ev-012
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/streetsidesoftware/cspell). README: ''The CSpell mono-repo, a spell checker for code.'''
     source_url: https://github.com/streetsidesoftware/cspell

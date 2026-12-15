@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:unleash-client"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "unleash-client-node"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "unleash-client", github_repo: "Unleash/unleash-node-sdk"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.getunleash.io/sdks/node"
   repository: "https://github.com/Unleash/unleash-node-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.12.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.12.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-03-12"},{"major":"1","status":"eol","released_at":"2017-01-09","snapshot_path":"knowledge/versions/tech-unleash-client/1.md","migration_url":"https://registry.npmjs.org/unleash-client"},{"major":"2","status":"eol","released_at":"2017-02-15","snapshot_path":"knowledge/versions/tech-unleash-client/2.md","migration_url":"https://registry.npmjs.org/unleash-client"},{"major":"3","status":"eol","released_at":"2018-01-18","snapshot_path":"knowledge/versions/tech-unleash-client/3.md","migration_url":"https://registry.npmjs.org/unleash-client"},{"major":"4","status":"unknown","released_at":"2023-06-16"},{"major":"5","status":"unknown","released_at":"2023-10-30"},{"major":"6","status":"current","released_at":"2024-07-10"}]}
 fit:
   use_when:
@@ -62,33 +62,33 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists unleash-client version 6.12.2 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unleash-client", "source_tier": "tier2_registry_advisory", "version_scope": "6.12.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,201,591 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/unleash-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms unleash-client module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/unleash-client","source_tier":"tier2_registry_advisory","version_scope":"6.12.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:unleash-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/unleash-client).'
-    source_url: https://registry.npmjs.org/unleash-client
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Unleash Node SDK LICENSE file states Apache-2.0 terms.", source_url: "https://raw.githubusercontent.com/Unleash/unleash-node-sdk/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Unleash/unleash-node-sdk repository presents the official Unleash SDK for Node.js for evaluating feature flags in Node.js services and applications.", source_url: "https://github.com/Unleash/unleash-node-sdk", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Unleash/unleash-node-sdk release v6.12.2 confirms unleash-client version 6.12.2.", source_url: "https://github.com/Unleash/unleash-node-sdk/releases/tag/v6.12.2", source_tier: "tier1_official_primary", version_scope: "6.12.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Unleash/unleash-node-sdk repository is the project repository for the Unleash Node SDK."
+    source_url: "https://github.com/Unleash/unleash-node-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:unleash-client: npm registry dependencies of unleash-client@6.12.2: ^11.2.5 (source: https://registry.npmjs.org/unleash-client).'
-    source_url: https://registry.npmjs.org/unleash-client
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:unleash-client: npm registry dependencies of unleash-client@6.12.2: ^7.7.3 (source: https://registry.npmjs.org/unleash-client).'
-    source_url: https://registry.npmjs.org/unleash-client
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/unleash-client). npm time: major 0 last published 2015-03-12; major 1 first published 2016-09-27; zero publishes since || npm time: major 1 last…'
-    source_url: https://registry.npmjs.org/unleash-client
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official unleash-client package.json lists lru-cache ^11.2.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Unleash/unleash-node-sdk/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official unleash-client package.json lists semver ^7.7.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/Unleash/unleash-node-sdk/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Unleash/unleash-node-sdk releases page publishes the Unleash Node SDK release history used for tracked majors."
+    source_url: "https://github.com/Unleash/unleash-node-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -134,7 +134,7 @@ See the upstream documentation at https://github.com/Unleash/unleash-node-sdk; t
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | npm registry lists unleash-client version 6.12.2 under license Apache-2.0 (accessed 2026-12-12). | registry.npmjs.org/unleash-client | 2026-12-12 |
-| `ev-002` | Demand evidence: 1,201,591 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/unleash-client | 2026-12-12 |
+| `ev-001` | Official Unleash Node SDK LICENSE file states Apache-2.0 terms. | https://raw.githubusercontent.com/Unleash/unleash-node-sdk/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official Unleash/unleash-node-sdk repository presents the official Unleash SDK for Node.js for evaluating feature flags in Node.js services and applications. | https://github.com/Unleash/unleash-node-sdk | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

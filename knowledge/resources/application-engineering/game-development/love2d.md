@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:love2d"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "LÖVE"
 aliases: ["LOVE", "LÖVE 2D"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:phaser", relation: "alternative_to", status: "conditional", conditions: "Phaser builds 2D browser games in JavaScript; LÖVE builds 2D desktop games in Lua.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is an editor-driven 2D/3D engine; LÖVE is a code-first Lua 2D framework without an editor.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LÖVE games are written in Lua per the official site."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -64,13 +71,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "LÖVE is distributed under the zlib license in the love2d/love repository on GitHub.", source_url: "https://github.com/love2d/love/blob/HEAD/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LÖVE wiki documentation describes love.load, love.update, love.draw, graphics, physics, audio, and input APIs.", source_url: "https://love2d.org/wiki/Main_Page", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms love2d/love latest stable version 11.5 (accessed 2026-12-12).","source_url":"https://github.com/love2d/love/releases/tag/11.5","source_tier":"tier2_registry_advisory","version_scope":"11.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:love2d: versions.tracked_majors (source: https://github.com/love2d/love/releases).'
-    source_url: https://github.com/love2d/love/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official love2d/love release 11.5 confirms latest stable version 11.5.", source_url: "https://github.com/love2d/love/releases/tag/11.5", source_tier: "tier1_official_primary", version_scope: "11.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official love2d/love releases page publishes the 11.x release history used for tracked majors."
+    source_url: "https://github.com/love2d/love/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LÖVE site says LÖVE is a framework you can use to make 2D games in Lua."
+    source_url: "https://love2d.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official LÖVE releases."
   - "Mobile and web port efforts and their maintenance status were not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:surrealdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "SurrealDB"
 summary: "Multi-model database combining documents, graph relations, and real-time queries in one engine queryable with SurrealQL."
@@ -57,7 +57,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -87,6 +87,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "SurrealDB also models graph relations, but as one mode of a multi-model engine rather than a dedicated graph database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dgraph, relation: alternative_to, status: conditional, conditions: "Both handle graph-shaped data; SurrealDB combines document, graph, and real-time features in one engine.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:graphql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SurrealDB exposes a GraphQL interface alongside SurrealQL, REST and RPC per its documentation introduction."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -99,20 +106,26 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SurrealDB GitHub repository is the primary source for the multi-model database implementation.", source_url: "https://github.com/surrealdb/surrealdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SurrealDB documentation describes SurrealQL, records, graph relations, and live queries.", source_url: "https://surrealdb.com/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms surrealdb/surrealdb latest stable version 4.0.2 (accessed 2026-12-12).","source_url":"https://github.com/surrealdb/surrealdb/releases/tag/v4.0.2","source_tier":"tier2_registry_advisory","version_scope":"4.0.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/surrealdb/surrealdb/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:surrealdb: versions.tracked_majors (source: https://github.com/surrealdb/surrealdb/releases).'
-    source_url: https://github.com/surrealdb/surrealdb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official surrealdb/surrealdb GitHub release v4.0.2 confirms latest stable version 4.0.2.", source_url: "https://github.com/surrealdb/surrealdb/releases/tag/v4.0.2", source_tier: "tier1_official_primary", version_scope: "4.0.2", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official surrealdb/surrealdb LICENSE file identifies Apache-2.0 terms.", source_url: "https://raw.githubusercontent.com/surrealdb/surrealdb/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official surrealdb/surrealdb GitHub releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/surrealdb/surrealdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SurrealDB pricing page describes SurrealDB Earth and Cloud pricing tiers."
+    source_url: "https://surrealdb.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: context draft applied to tech:surrealdb: pricing.tiers (source: https://surrealdb.com/pricing).'
-    source_url: https://surrealdb.com/pricing
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official SurrealDB documentation introduction describes GraphQL among the interfaces feeding a single SurrealDB engine."
+    source_url: "https://surrealdb.com/docs/introduction"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SurrealDB license terms for the version being deployed were not verified in this record."

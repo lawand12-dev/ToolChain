@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pydeck"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pydeck"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.9.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.9.4", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-01-05"}]}
 fit:
   use_when:
@@ -58,41 +58,41 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pydeck version 0.9.4 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pydeck/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 21,149,823 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/pydeck", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/visgl/deck.gl/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official pydeck pyproject.toml in visgl/deck.gl lists version 0.9.4 for pydeck.", source_url: "https://github.com/visgl/deck.gl/blob/master/bindings/pydeck/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.9.4", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official visgl/deck.gl GitHub repository page shows 14,891 stars, demand evidence for the project containing pydeck.", source_url: "https://github.com/visgl/deck.gl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official visgl/deck.gl LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/visgl/deck.gl/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Linked deck.gl repository states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/visgl/deck.gl", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms pydeck module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydeck/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.4","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:pydeck: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pydeck/json).'
-    source_url: https://pypi.org/pypi/pydeck/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official pydeck setup.py in visgl/deck.gl is the package manifest for pydeck 0.9.4.", source_url: "https://github.com/visgl/deck.gl/blob/master/bindings/pydeck/setup.py", source_tier: "tier1_official_primary", version_scope: "0.9.4", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official visgl/deck.gl repository contains the pydeck bindings in bindings/pydeck, whose pyproject.toml version is 0.9.4."
+    source_url: "https://github.com/visgl/deck.gl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:pydeck: links.documentation (source: https://github.com/visgl/deck.gl).'
-    source_url: https://github.com/visgl/deck.gl
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official visgl/deck.gl repository contains the pydeck bindings in bindings/pydeck."
+    source_url: "https://github.com/visgl/deck.gl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: jinja2>=2.10.1 (source: https://pypi.org/pypi/pydeck/json).'
-    source_url: https://pypi.org/pypi/pydeck/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: numpy>=1.16.4 (source: https://pypi.org/pypi/pydeck/json).'
-    source_url: https://pypi.org/pypi/pydeck/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:traitlets for tech:pydeck: PyPI requires_dist of pydeck@0.9.4: traitlets>=4.3.2; extra == "jupyter" (source: https://pypi.org/pypi/pydeck/json).'
-    source_url: https://pypi.org/pypi/pydeck/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pydeck setup.py in visgl/deck.gl lists jinja2>=2.10.1 as a dependency of pydeck 0.9.4."
+    source_url: "https://github.com/visgl/deck.gl/blob/master/bindings/pydeck/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pydeck setup.py in visgl/deck.gl lists numpy>=1.16.4 as a dependency of pydeck 0.9.4."
+    source_url: "https://github.com/visgl/deck.gl/blob/master/bindings/pydeck/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pydeck setup.py in visgl/deck.gl lists traitlets>=4.3.2 in the jupyter extra of pydeck 0.9.4."
+    source_url: "https://github.com/visgl/deck.gl/blob/master/bindings/pydeck/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/visgl/deck.gl). README at bindings/pydeck/README.md: ''The pydeck library is a set of Python bindings for making spatial visualizations with deck.gl, optimized for a Jupy…'
     source_url: https://github.com/visgl/deck.gl

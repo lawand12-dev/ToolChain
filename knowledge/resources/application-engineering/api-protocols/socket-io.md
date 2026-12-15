@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:socket-io"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Socket.IO"
 aliases: ["Socket.IO server"]
@@ -33,7 +33,7 @@ software_status:
   note: "Socket.IO v4 is the current documented major line."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,30 +76,30 @@ evidence:
     source_url: "https://socket.io/docs/v4/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms socket.io latest stable version 4.8.4 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/socket.io
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official socketio/socket.io release socket.io@4.8.4 publishes socket.io version 4.8.4."
+    source_url: "https://github.com/socketio/socket.io/releases/tag/socket.io%404.8.4"
+    source_tier: "tier1_official_primary"
     version_scope: "4.8.4"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/socket.io
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official socketio/socket.io releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/socketio/socket.io/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official socketio/socket.io packages/socket.io/package.json at socket.io@4.8.4 lists cors ~2.8.5 as a dependency of socket.io."
+    source_url: "https://github.com/socketio/socket.io/blob/socket.io%404.8.4/packages/socket.io/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cors for tech:socket-io: npm registry dependencies of socket.io@4.8.4: ~2.8.5 (source: https://registry.npmjs.org/socket.io).'
-    source_url: https://registry.npmjs.org/socket.io
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official socketio/socket.io packages/socket.io/package.json at socket.io@4.8.4 lists debug ~4.4.1 as a dependency of socket.io."
+    source_url: "https://github.com/socketio/socket.io/blob/socket.io%404.8.4/packages/socket.io/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:socket-io: npm registry dependencies of socket.io@4.8.4: ~4.4.1 (source: https://registry.npmjs.org/socket.io).'
-    source_url: https://registry.npmjs.org/socket.io
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest Socket.IO patch was not verified in this revision; check the official Socket.IO releases."]
 spec:
   package_ecosystem: "npm"

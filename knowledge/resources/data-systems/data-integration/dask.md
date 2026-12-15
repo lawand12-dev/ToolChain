@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dask"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dask"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.11.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2026.11.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-29"},{"major":"1","status":"eol","released_at":"2018-11-28","snapshot_path":"knowledge/versions/tech-dask/1.md","migration_url":"https://pypi.org/pypi/dask/json"},{"major":"2","status":"eol","released_at":"2019-06-25","snapshot_path":"knowledge/versions/tech-dask/2.md","migration_url":"https://pypi.org/pypi/dask/json"},{"major":"2020","status":"eol","released_at":"2020-12-11","snapshot_path":"knowledge/versions/tech-dask/2020.md","migration_url":"https://pypi.org/pypi/dask/json"},{"major":"2021","status":"eol","released_at":"2021-01-15","snapshot_path":"knowledge/versions/tech-dask/2021.md","migration_url":"https://pypi.org/pypi/dask/json"},{"major":"2022","status":"eol","released_at":"2022-01-14","snapshot_path":"knowledge/versions/tech-dask/2022.md","migration_url":"https://pypi.org/pypi/dask/json"},{"major":"2023","status":"unknown","released_at":"2023-01-13"},{"major":"2024","status":"unknown","released_at":"2024-01-12"},{"major":"2025","status":"unknown","released_at":"2025-01-17"},{"major":"2026","status":"current","released_at":"2026-01-16"}]}
 fit:
   use_when:
@@ -108,129 +108,129 @@ relationships:
     evidence_ids: ["ev-022"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists dask version 2026.11.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dask/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.11.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official dask/dask LICENSE.txt is the BSD 3-Clause License text.", source_url: "https://raw.githubusercontent.com/dask/dask/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "2026.11.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 39,068,215 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/dask", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms dask module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dask/json","source_tier":"tier2_registry_advisory","version_scope":"2026.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dask: versions.tracked_majors (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dask/dask release 2026.11.0 confirms version 2026.11.0.", source_url: "https://github.com/dask/dask/releases/tag/2026.11.0", source_tier: "tier1_official_primary", version_scope: "2026.11.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dask/dask releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/dask/dask/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dask/dask repository is maintained by dask."
+    source_url: "https://github.com/dask/dask"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dask: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dask/dask).'
-    source_url: https://github.com/dask/dask
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dask package manifest lists click >= 8.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dask package manifest lists cloudpickle >= 3.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official dask package manifest lists fsspec >= 2021.09.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official dask package manifest lists packaging >= 20.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official dask package manifest lists pyyaml >= 5.4.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official dask package manifest lists toolz >= 0.12.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official dask package manifest lists importlib_metadata >= 4.13.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official dask package manifest lists numpy >= 1.24 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official dask package manifest lists pandas >= 2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official dask package manifest lists pyarrow >= 16.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official dask package manifest lists jinja2 >= 2.10.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official dask package manifest lists lz4 >= 4.3.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official dask package manifest lists pytest as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official dask package manifest lists pytest-cov as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official dask package manifest lists pytest-mock as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official dask package manifest lists pytest-timeout as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official dask package manifest lists pytest-xdist as a dependency."
+    source_url: "https://raw.githubusercontent.com/dask/dask/2026.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.11.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official dask/dask releases page lists dask releases with their publication dates."
+    source_url: "https://github.com/dask/dask/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:dask: PyPI requires_dist of dask@2026.11.0: click>=8.1 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:dask: PyPI requires_dist of dask@2026.11.0: cloudpickle>=3.0.0 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:dask: PyPI requires_dist of dask@2026.11.0: fsspec>=2021.09.0 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:dask: PyPI requires_dist of dask@2026.11.0: packaging>=20.0 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dask: PyPI requires_dist of dask@2026.11.0: pyyaml>=5.4.1 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:dask: PyPI requires_dist of dask@2026.11.0: toolz>=0.12.0 (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:dask: PyPI requires_dist of dask@2026.11.0: importlib_metadata>=4.13.0; python_version < "3.12" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:dask: PyPI requires_dist of dask@2026.11.0: numpy>=1.24; extra == "array" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:dask: PyPI requires_dist of dask@2026.11.0: pandas>=2.0; extra == "dataframe" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:dask: PyPI requires_dist of dask@2026.11.0: pyarrow>=16.0; extra == "dataframe" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:dask: PyPI requires_dist of dask@2026.11.0: jinja2>=2.10.3; extra == "diagnostics" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:lz4 for tech:dask: PyPI requires_dist of dask@2026.11.0: lz4>=4.3.2; extra == "complete" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest; extra == "test" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-mock; extra == "test" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:dask: PyPI requires_dist of dask@2026.11.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/dask/json).'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dask/json). pypi releases: major 0 last published 2018-11-15; major 2020 first published 2020-12-11; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/dask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-024
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/dask/dask). README.rst: ''Dask is a flexible parallel computing library for analytics.'' documentation link https://dask.org'
     source_url: https://github.com/dask/dask

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testng"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TestNG"
 aliases: ["testng-java"]
@@ -39,7 +39,7 @@ software_status:
   note: "Annotation-driven suites (@Test, @DataProvider, groups, listeners) executable via TestNG XML suites or build-tool providers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "TestNG targets Java/JVM codebases integrated through Maven/Gradle test providers."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:maven"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TestNG runs integrated with Maven via Surefire/Failsafe test providers per its README."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms cbeust/testng latest stable version 7.12.0 (accessed 2026-12-12)."
-    source_url: https://github.com/cbeust/testng/releases/tag/7.12.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official testng-team/testng GitHub release 7.12.0 confirms latest stable version 7.12.0; the repository formerly at cbeust/testng redirects to testng-team/testng."
+    source_url: "https://github.com/testng-team/testng/releases/tag/7.12.0"
+    source_tier: "tier1_official_primary"
     version_scope: "7.12.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:testng: versions.tracked_majors (source: https://github.com/cbeust/testng/releases).'
-    source_url: https://github.com/cbeust/testng/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official testng-team/testng GitHub releases page publishes the 7.x release history used for tracked majors; the repository formerly at cbeust/testng redirects to testng-team/testng."
+    source_url: "https://github.com/testng-team/testng/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TestNG README documents configuring Maven Surefire or Failsafe properties for TestNG runs."
+    source_url: "https://github.com/testng-team/testng/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable TestNG version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "TestNG XML suite defaults (thread counts, listeners) vary by configuration; verify for the pinned version."

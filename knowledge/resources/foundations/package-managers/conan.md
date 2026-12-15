@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:conan"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: Conan
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Conan 2.x is the current line; recipes build from source or consume prebuilt binaries.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.35.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-09-20"},{"major":"1","status":"unknown","released_at":"2018-01-10"},{"major":"2","status":"current","released_at":"2023-02-22"}]}
 fit:
   use_when:
@@ -40,23 +40,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: 'tech:cmake', relation: works_with, source_version_range: null, target_version_range: null, conditions: Conan generates CMakeDeps/CMakeToolchain files consumed by CMake builds., status: verified, evidence_ids: [ev-002]}
+  - target_id: "tech:meson"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Conan provides tested support for Meson builds alongside CMake and other build systems."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:cpp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Conan manages C and C++ packages for consumers in C/C++ builds."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: Conan recipes execute build code; review recipes and remotes before consuming packages.}
 evidence:
   - {id: ev-001, claim: The conan-io/conan repository LICENSE.md states Conan is distributed under the MIT License., source_url: 'https://github.com/conan-io/conan/blob/develop2/LICENSE.md', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Conan 2 documentation describes Conan as a decentralised C/C++ package manager using recipes, profiles, and lockfiles.', source_url: 'https://docs.conan.io/2/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"GitHub latest release confirms conan-io/conan latest stable version 2.35.0 (accessed 2026-12-12).","source_url":"https://github.com/conan-io/conan/releases/tag/2.35.0","source_tier":"tier2_registry_advisory","version_scope":"2.35.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:conan: versions.tracked_majors (source: https://github.com/conan-io/conan/releases).'
-    source_url: https://github.com/conan-io/conan/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official conan-io/conan release 2.35.0 confirms latest stable version 2.35.0.", source_url: "https://github.com/conan-io/conan/releases/tag/2.35.0", source_tier: "tier1_official_primary", version_scope: "2.35.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official conan-io/conan releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/conan-io/conan/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/conan-io/conan/releases?per_page=100&page=1). github releases conan-io/conan: major 0 last tag 0.30.3 published 2017-12-15; major 2 first tag 2…'
-    source_url: https://api.github.com/repos/conan-io/conan/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official conan-io/conan releases page lists published Conan releases used for tracked majors."
+    source_url: "https://github.com/conan-io/conan/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Conan README states Conan provides tested support for major build systems including Meson."
+    source_url: "https://github.com/conan-io/conan/blob/develop2/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Conan 2 documentation describes Conan as a C/C++ package manager using recipes, profiles, and lockfiles."
+    source_url: "https://docs.conan.io/2/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable Conan 2.x minor was not recorded; check docs.conan.io or GitHub releases before pinning.
 spec:

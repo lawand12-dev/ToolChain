@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:carbon"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Carbon Design System"
 aliases: ["Carbon"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,37 +78,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "Carbon is distributed under the MIT License in the carbon-design-system/carbon repository on GitHub.", source_url: "https://github.com/carbon-design-system/carbon/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Carbon documentation covers React and web components, design tokens, icons, theming, and accessibility guidance.", source_url: "https://carbondesignsystem.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @carbon/react latest stable version 1.122.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@carbon%2freact","source_tier":"tier2_registry_advisory","version_scope":"1.122.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:carbon: versions.tracked_majors (source: https://registry.npmjs.org/%40carbon%2Freact).'
-    source_url: https://registry.npmjs.org/%40carbon%2Freact
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official carbon-design-system/carbon release v11.122.1 publishes @carbon/react version 1.122.1, confirming latest stable version 1.122.1.", source_url: "https://github.com/carbon-design-system/carbon/releases/tag/v11.122.1", source_tier: "tier1_official_primary", version_scope: "1.122.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official carbon-design-system/carbon releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/carbon-design-system/carbon/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @carbon/react package manifest at v11.122.1 (version 1.122.1) declares dependency classnames 2.5.1."
+    source_url: "https://raw.githubusercontent.com/carbon-design-system/carbon/v11.122.1/packages/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:classnames for tech:carbon: npm registry dependencies of @carbon/react@1.122.1: 2.5.1 (source: https://registry.npmjs.org/%40carbon%2Freact).'
-    source_url: https://registry.npmjs.org/%40carbon%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @carbon/react package manifest at v11.122.1 (version 1.122.1) declares dependency flatpickr 4.6.13."
+    source_url: "https://raw.githubusercontent.com/carbon-design-system/carbon/v11.122.1/packages/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flatpickr for tech:carbon: npm registry dependencies of @carbon/react@1.122.1: 4.6.13 (source: https://registry.npmjs.org/%40carbon%2Freact).'
-    source_url: https://registry.npmjs.org/%40carbon%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @carbon/react package manifest at v11.122.1 (version 1.122.1) declares dependency motion ^14.0.0."
+    source_url: "https://raw.githubusercontent.com/carbon-design-system/carbon/v11.122.1/packages/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:motion for tech:carbon: npm registry dependencies of @carbon/react@1.122.1: ^14.0.0 (source: https://registry.npmjs.org/%40carbon%2Freact).'
-    source_url: https://registry.npmjs.org/%40carbon%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official carbon-design-system/carbon releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/carbon-design-system/carbon/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40carbon%2Freact). npm time: major 0 last published 2022-03-25; major 2 first published 2026-09-29; zero publishes since'
-    source_url: https://registry.npmjs.org/%40carbon%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Carbon releases."
   - "Carbon for Salesforce and other platform-specific variants were not pinned here."

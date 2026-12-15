@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:drone"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Drone CI"
 aliases: ["Drone"]
@@ -39,7 +39,7 @@ software_status:
   note: "Drone is now part of Harness; confirm which features are in the Apache-2.0 server versus commercial Harness CI before designing around them."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "The Kubernetes runner executes pipeline steps as pods, scaling runners with the cluster."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Drone pipelines trigger from source-control push, pull request, and tag events and can limit execution by git branch."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms drone/drone latest stable version 2.28.3 (accessed 2026-12-12)."
-    source_url: https://github.com/drone/drone/releases/tag/v2.28.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official drone/drone release v2.28.3 confirms latest stable version 2.28.3."
+    source_url: "https://github.com/drone/drone/releases/tag/v2.28.3"
+    source_tier: "tier1_official_primary"
     version_scope: "2.28.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:drone: versions.tracked_majors (source: https://github.com/drone/drone/releases).'
-    source_url: https://github.com/drone/drone/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official drone/drone releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/drone/drone/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Drone trigger documentation states the source control system sends a webhook on push, pull request, or tag, and the branch trigger limits execution based on the git branch."
+    source_url: "https://docs.drone.io/pipeline/triggers/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Drone release number is not pinned here; check drone/drone releases and confirm Apache-2.0 versus Harness commercial feature boundaries."
 spec:

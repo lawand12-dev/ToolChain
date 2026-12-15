@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:risingwave
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "RisingWave"
 aliases: []
@@ -46,7 +46,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -76,6 +76,13 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "RisingWave commonly ingests Kafka topics as sources and writes results to Kafka sinks.", evidence_ids: ["ev-002"]}
   - {target_id: tech:apache-pulsar, relation: works_with, status: conditional, conditions: "RisingWave supports Pulsar topics as streaming sources and sinks for materialized views.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RisingWave speaks PostgreSQL-flavored SQL, so PostgreSQL clients and dialect tooling can connect to it."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -88,25 +95,31 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RisingWave GitHub repository publishes the distributed streaming SQL database under the Apache License 2.0.", source_url: "https://github.com/risingwavelabs/risingwave", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RisingWave documentation covers sources, sinks, materialized views, and streaming SQL deployment.", source_url: "https://docs.risingwave.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms risingwavelabs/risingwave latest stable version 3.1.2 (accessed 2026-12-12).","source_url":"https://github.com/risingwavelabs/risingwave/releases/tag/v3.1.2","source_tier":"tier2_registry_advisory","version_scope":"3.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:risingwave: versions.tracked_majors (source: https://github.com/risingwavelabs/risingwave/releases).'
-    source_url: https://github.com/risingwavelabs/risingwave/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official risingwavelabs/risingwave release v3.1.2 confirms version 3.1.2 in this record.", source_url: "https://github.com/risingwavelabs/risingwave/releases/tag/v3.1.2", source_tier: "tier1_official_primary", version_scope: "3.1.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official risingwavelabs/risingwave releases page publishes the RisingWave release history used for tracked majors."
+    source_url: "https://github.com/risingwavelabs/risingwave/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:risingwave: pricing.tiers (source: https://risingwave.com/pricing/).'
     source_url: https://risingwave.com/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/risingwavelabs/risingwave/releases?per_page=100&page=1). github releases risingwavelabs/risingwave: major 0 last tag v0.19.3 published 2023-06-…'
-    source_url: https://api.github.com/repos/risingwavelabs/risingwave/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official risingwavelabs/risingwave releases page lists versioned RisingWave releases with publication dates."
+    source_url: "https://github.com/risingwavelabs/risingwave/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official RisingWave documentation describes RisingWave as a PostgreSQL-compatible system."
+    source_url: "https://docs.risingwave.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "RisingWave Cloud pricing, region availability, and connector support matrix were not verified in this record."

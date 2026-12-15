@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:albumentations"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Albumentations"
 aliases: []
@@ -41,7 +41,7 @@ software_status:
   note: "Composable augmentation pipelines (image/mask/bboxes/keypoints) optimized for training dataloaders."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -97,50 +97,50 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The albumentations-team/albumentations repository is MIT licensed and presents the augmentation library.", "source_url": "https://github.com/albumentations-team/albumentations", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Albumentations documentation covers composing transforms for images and additional targets.", "source_url": "https://albumentations.ai/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms albumentations latest stable version 2.0.8 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/albumentations/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.8","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/albumentations/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: numpy>=1.24.4 (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: scipy>=1.10.0 (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: PyYAML (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: pydantic>=2.9.2 (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: huggingface-hub; extra == "hub" (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: torch; extra == "pytorch" (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:albumentations: PyPI requires_dist of albumentations@2.0.8: pillow; extra == "text" (source: https://pypi.org/pypi/albumentations/json).'
-    source_url: https://pypi.org/pypi/albumentations/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official albumentations release 2.0.8 confirms latest stable version 2.0.8.", source_url: "https://github.com/albumentations-team/albumentations/releases/tag/2.0.8", source_tier: "tier1_official_primary", version_scope: "2.0.8", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official albumentations-team/albumentations releases page publishes the release history used for tracked majors.", source_url: "https://github.com/albumentations-team/albumentations/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official albumentations setup.py at tag 2.0.8 lists numpy>=1.24.4 as a dependency."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official albumentations setup.py at tag 2.0.8 lists scipy>=1.10.0 as a dependency."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official albumentations setup.py at tag 2.0.8 lists PyYAML as a dependency."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official albumentations setup.py at tag 2.0.8 lists pydantic>=2.9.2 as a dependency."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official albumentations pyproject.toml at tag 2.0.8 lists huggingface-hub in the hub extra."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official albumentations pyproject.toml at tag 2.0.8 lists torch in the pytorch extra."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official albumentations pyproject.toml at tag 2.0.8 lists pillow in the text extra."
+    source_url: "https://github.com/albumentations-team/albumentations/blob/2.0.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.8"
+    observed_at: "2026-12-15"
 unknowns:
   - "Transform/bbox APIs evolve across majors; pin albumentations and snapshot example pipelines as regression tests."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:selenoid"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Selenoid"
 aliases: ["aerokube-selenoid"]
@@ -29,7 +29,7 @@ software_status:
   note: "Single binary acts as Selenium Hub; each session launches a disposable browser container via the Docker API, with optional video recording and VNC live view."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {"target_id": "tech:selenium", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Selenoid implements the Hub side of the WebDriver protocol for Selenium clients instead of a classic Selenium Grid hub.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:docker", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Selenoid launches and removes browser containers through the local Docker API for every WebDriver session.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:playwright"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide browser-automation infrastructure; Selenoid is a Docker-based WebDriver hub while Playwright is a browser automation library driving Chromium, Firefox, and WebKit."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,13 +68,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Selenoid is released on GitHub under the Apache-2.0 license.", "source_url": "https://github.com/aerokube/selenoid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Selenoid documentation describes Docker-based browser launching, sessions, configuration, and video recording.", "source_url": "https://aerokube.com/selenoid/latest/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms aerokube/selenoid latest stable version 1.11.3 (accessed 2026-12-12).","source_url":"https://github.com/aerokube/selenoid/releases/tag/1.11.3","source_tier":"tier2_registry_advisory","version_scope":"1.11.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:selenoid: versions.tracked_majors (source: https://github.com/aerokube/selenoid/releases).'
-    source_url: https://github.com/aerokube/selenoid/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official aerokube/selenoid release 1.11.3 confirms latest stable version 1.11.3 (accessed 2026-12-12).", source_url: "https://github.com/aerokube/selenoid/releases/tag/1.11.3", source_tier: "tier1_official_primary", version_scope: "1.11.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official aerokube/selenoid releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/aerokube/selenoid/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Playwright site describes one API to drive Chromium, Firefox, and WebKit for testing, scripting, and agent workflows."
+    source_url: "https://playwright.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Selenoid version was not pinned in this entry; check GitHub releases before pinning."
   - "Supported browser image tags and Docker versions vary by release; pin hub and browser images together."

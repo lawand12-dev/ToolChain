@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:taipy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Taipy"
 aliases: ["taipy"]
@@ -41,7 +41,7 @@ software_status:
   note: "Two-part product: Taipy Core (data/scenario orchestration) and Taipy GUI (Python-built web apps); enterprise edition extends both."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,31 +91,31 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Avaiga/taipy repository is Apache-2.0 licensed and presents Taipy for data-driven web applications.", "source_url": "https://github.com/Avaiga/taipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Taipy documentation covers Taipy GUI pages/controls and Taipy Core data nodes and scenarios.", "source_url": "https://docs.taipy.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms taipy latest stable version 4.1.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/taipy/json","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:taipy: versions.tracked_majors (source: https://pypi.org/pypi/taipy/json).'
-    source_url: https://pypi.org/pypi/taipy/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Avaiga/taipy release 4.1.1 publishes Taipy version 4.1.1.", source_url: "https://github.com/Avaiga/taipy/releases/tag/4.1.1", source_tier: "tier1_official_primary", version_scope: "4.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Avaiga/taipy releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/Avaiga/taipy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Avaiga/taipy pyproject.toml at 4.1.1 lists pyarrow>=16.0.0,<19.0 under the arrow extra of taipy."
+    source_url: "https://github.com/Avaiga/taipy/blob/4.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:taipy: PyPI requires_dist of taipy@4.1.1: pyarrow<19.0,>=16.0.0; extra == "arrow" (source: https://pypi.org/pypi/taipy/json).'
-    source_url: https://pypi.org/pypi/taipy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Avaiga/taipy pyproject.toml at 4.1.1 lists pytest>=6.0 under the test extra of taipy."
+    source_url: "https://github.com/Avaiga/taipy/blob/4.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:taipy: PyPI requires_dist of taipy@4.1.1: pytest>=6.0; extra == "test" (source: https://pypi.org/pypi/taipy/json).'
-    source_url: https://pypi.org/pypi/taipy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Avaiga/taipy releases page publishes the 4.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/Avaiga/taipy/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/taipy/json). pypi releases: major 1 last published 2022-06-23; major 3 first published 2023-10-27; zero publishes since || pypi releases: major 2 last…'
-    source_url: https://pypi.org/pypi/taipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The boundary between the Apache-2.0 open-source packages and Taipy Enterprise features was not pinned here; verify which edition your app needs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

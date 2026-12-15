@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xstate"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "XState"
 aliases: ["XState Machines"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,20 @@ fit:
     - {statement: "Actor hierarchies scale to complex workflows at the cost of a steeper API learning curve.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "XState integrates with React through @xstate/react bindings.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "XState integrates with Vue through the @xstate/vue package and its useMachine composition function."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:redux"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both manage JavaScript application state; XState models explicit state machines and actors while Redux uses a central store updated by reducers."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -99,19 +113,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "XState is distributed under the MIT License in the statelyai/xstate repository on GitHub.", source_url: "https://github.com/statelyai/xstate/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for XState describes its purpose, installation, and core APIs at the official site.", source_url: "https://stately.ai/docs/xstate", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms xstate latest stable version 5.33.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/xstate","source_tier":"tier2_registry_advisory","version_scope":"5.33.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xstate: versions.tracked_majors (source: https://registry.npmjs.org/xstate).'
-    source_url: https://registry.npmjs.org/xstate
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official statelyai/xstate release xstate@5.33.5 confirms latest stable version 5.33.5.", source_url: "https://github.com/statelyai/xstate/releases/tag/xstate%405.33.5", source_tier: "tier1_official_primary", version_scope: "5.33.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official statelyai/xstate releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/statelyai/xstate/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official statelyai/xstate releases page lists versioned releases."
+    source_url: "https://github.com/statelyai/xstate/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/xstate). npm time: major 0 last published 2017-05-24; major 4 first published 2018-08-31; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/xstate
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @xstate/vue package README describes utilities for using XState with Vue, installed alongside xstate via npm."
+    source_url: "https://raw.githubusercontent.com/statelyai/xstate/main/packages/xstate-vue/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Redux site describes Redux as a JS library for predictable and maintainable global state management that works with any UI layer."
+    source_url: "https://redux.js.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

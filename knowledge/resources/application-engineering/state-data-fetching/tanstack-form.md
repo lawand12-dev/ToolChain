@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tanstack-form"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TanStack Form"
 aliases:
@@ -26,7 +26,7 @@ pricing:
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "TanStack/form is distinct from TanStack/query: it manages form state and validation, not server-cache fetching."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.33.6", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-04-25"}, {major: "1", status: "current", released_at: "2025-03-02"}, {major: "2", status: "unknown", released_at: "2026-08-10"}]}
 fit:
   use_when:
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Consumed via @tanstack/react-form hooks (useForm, useField) in React applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tanstack-query", relation: "works_with", status: "conditional", conditions: "Forms submit through mutations whose server state TanStack Query caches and invalidates after TanStack Form onSubmit.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TanStack Form provides a Vue adapter (@tanstack/vue-form) documented in its Vue quick-start."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -49,13 +56,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "TanStack Form official docs describe a headless, type-safe form-state library with field/form validation for React and other frameworks.", source_url: "https://tanstack.com/form/latest/docs/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The TanStack/form repository contains the MIT-licensed form library core and framework adapters.", source_url: "https://github.com/TanStack/form", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-form latest stable version 1.33.6 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tanstack%2freact-form","source_tier":"tier2_registry_advisory","version_scope":"1.33.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tanstack-form: versions.tracked_majors (source: https://registry.npmjs.org/%40tanstack%2Freact-form).'
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-form
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official TanStack/form GitHub release @tanstack/react-form@1.33.6 confirms @tanstack/react-form latest stable version 1.33.6.", source_url: "https://github.com/TanStack/form/releases/tag/%40tanstack%2Freact-form%401.33.6", source_tier: "tier1_official_primary", version_scope: "1.33.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TanStack/form GitHub releases page publishes TanStack Form package releases, including scoped @tanstack/react-form releases."
+    source_url: "https://github.com/TanStack/form/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TanStack Form Vue quick-start documentation shows using useForm from @tanstack/vue-form."
+    source_url: "https://tanstack.com/form/latest/docs/framework/vue/quick-start"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version and adapter parity (e.g. non-React adapters) were not pinned in this revision."
   - "Schema-validator adapter recommendations (Zod/Valibot/ArkType) per app were not pinned in this revision."

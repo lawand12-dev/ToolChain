@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stylelint"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "stylelint"
 aliases: ["stylelintrc"]
@@ -40,7 +40,7 @@ software_status:
   note: "Shared configs (for example stylelint-config-standard) provide opinionated rule sets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -192,66 +192,66 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms stylelint latest stable version 18.2.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official stylelint/stylelint release 18.2.0 confirms latest stable version 18.2.0."
+    source_url: "https://github.com/stylelint/stylelint/releases/tag/18.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "18.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:stylelint: versions.tracked_majors (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:colord for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^2.13.0 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cosmiconfig for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^10.0.1 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^7.0.14 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:import-meta-resolve for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^4.2.0 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^4.0.7 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^8.5.34 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:write-file-atomic for tech:stylelint: npm registry dependencies of stylelint@18.2.0: ^8.0.0 (source: https://registry.npmjs.org/stylelint).'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/stylelint). npm time: major 0 last published 2015-09-02; major 8 first published 2017-07-16; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/stylelint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official stylelint/stylelint releases page publishes the 18.x release history used for tracked majors."
+    source_url: "https://github.com/stylelint/stylelint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency colord."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency cosmiconfig."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency ignore."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency import-meta-resolve."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency picomatch."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency postcss."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official stylelint/stylelint package.json at tag 18.2.0 lists dependency write-file-atomic."
+    source_url: "https://github.com/stylelint/stylelint/blob/18.2.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official stylelint/stylelint releases page publishes the 18.x release history used for tracked majors."
+    source_url: "https://github.com/stylelint/stylelint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable stylelint version was not pinned in this entry; check releases and config compatibility before upgrading."
   - "Shareable config compatibility (for example stylelint-config-standard majors) must match your stylelint major."

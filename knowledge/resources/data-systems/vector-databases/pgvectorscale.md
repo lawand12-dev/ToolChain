@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:pgvectorscale
-record_revision: 1
+record_revision: 2
 kind: library
 name: "pgvectorscale (Timescale)"
 aliases: ["pgvectorscale"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -70,13 +70,13 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "pgvectorscale GitHub repository publishes pgvectorscale under the Apache License 2.0.", source_url: https://github.com/timescale/pgvectorscale, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Timescale documentation covers vector search with pgvectorscale, DiskANN indexes, and PostgreSQL integration.", source_url: https://docs.timescale.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms timescale/pgvectorscale latest stable version 0.9.1 (accessed 2026-12-12).","source_url":"https://github.com/timescale/pgvectorscale/releases/tag/0.9.1","source_tier":"tier2_registry_advisory","version_scope":"0.9.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pgvectorscale: versions.tracked_majors (source: https://github.com/timescale/pgvectorscale/releases).'
-    source_url: https://github.com/timescale/pgvectorscale/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official timescale/pgvectorscale release 0.9.1 confirms latest stable version 0.9.1.", source_url: "https://github.com/timescale/pgvectorscale/releases/tag/0.9.1", source_tier: "tier1_official_primary", version_scope: "0.9.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official timescale/pgvectorscale releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/timescale/pgvectorscale/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Supported PostgreSQL versions, Timescale Cloud availability, and benchmark claims for pgvectorscale were not verified in this record."

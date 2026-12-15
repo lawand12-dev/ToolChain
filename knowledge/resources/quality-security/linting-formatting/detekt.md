@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:detekt"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "detekt"
 aliases: ["detekt-gradle-plugin"]
@@ -39,7 +39,7 @@ software_status:
   note: "Gradle plugin io.github.detekt; YAML config + baseline file suppress existing debt during adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "detekt statically analyses Kotlin source in JVM/Android builds."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:gradle"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "detekt runs through its Gradle plugin and requires Gradle 6.8.3 or higher."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms detekt/detekt latest stable version 1.23.8 (accessed 2026-12-12)."
-    source_url: https://github.com/detekt/detekt/releases/tag/v1.23.8
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official detekt/detekt release v1.23.8 confirms latest stable version 1.23.8."
+    source_url: "https://github.com/detekt/detekt/releases/tag/v1.23.8"
+    source_tier: "tier1_official_primary"
     version_scope: "1.23.8"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:detekt: versions.tracked_majors (source: https://github.com/detekt/detekt/releases).'
-    source_url: https://github.com/detekt/detekt/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official detekt/detekt releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/detekt/detekt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official detekt documentation for running with the Gradle plugin states detekt requires Gradle 6.8.3 or higher."
+    source_url: "https://detekt.dev/docs/gettingstarted/gradle/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable detekt version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "GroupId/plugin coordinates changed across detekt majors; verify for your Gradle version."

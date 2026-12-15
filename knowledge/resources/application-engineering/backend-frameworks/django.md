@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:django"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Django"
 aliases: ["Django Python"]
@@ -33,7 +33,7 @@ software_status:
   note: "Long-term-support releases follow Django release policy; upgrade between LTS versions deliberately."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -85,42 +85,42 @@ evidence:
     source_url: "https://docs.djangoproject.com/en/stable/topics/http/views/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "PyPI registry confirms Django latest stable version 6.1.4 (accessed 2026-12-12)."
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official django/django release 6.1.4 confirms latest stable version 6.1.4."
+    source_url: "https://github.com/django/django/releases/tag/6.1.4"
+    source_tier: "tier1_official_primary"
     version_scope: "6.1.4"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official django/django releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/django/django/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Django pyproject.toml at 6.1.4 declares dependency asgiref>=3.9.1."
+    source_url: "https://raw.githubusercontent.com/django/django/6.1.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:django: PyPI requires_dist of Django@6.1.4: asgiref>=3.9.1 (source: https://pypi.org/pypi/Django/json).'
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Django pyproject.toml at 6.1.4 declares dependency sqlparse>=0.5.0."
+    source_url: "https://raw.githubusercontent.com/django/django/6.1.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:sqlparse for tech:django: PyPI requires_dist of Django@6.1.4: sqlparse>=0.5.0 (source: https://pypi.org/pypi/Django/json).'
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Django pyproject.toml at 6.1.4 declares dependency argon2-cffi>=23.1.0 in the argon2 extra."
+    source_url: "https://raw.githubusercontent.com/django/django/6.1.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:argon2-cffi for tech:django: PyPI requires_dist of Django@6.1.4: argon2-cffi>=23.1.0; extra == "argon2" (source: https://pypi.org/pypi/Django/json).'
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Django pyproject.toml at 6.1.4 declares dependency bcrypt>=4.1.1 in the bcrypt extra."
+    source_url: "https://raw.githubusercontent.com/django/django/6.1.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:bcrypt for tech:django: PyPI requires_dist of Django@6.1.4: bcrypt>=4.1.1; extra == "bcrypt" (source: https://pypi.org/pypi/Django/json).'
-    source_url: https://pypi.org/pypi/Django/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Django download page."]
 spec:
   domain: "http_web_backend"

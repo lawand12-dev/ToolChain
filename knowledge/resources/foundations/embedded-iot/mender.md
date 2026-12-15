@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mender"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Mender"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Mender continues releases for its open-source client and hosted platform."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme": "semver", "latest_stable": "5.2.0", "lts": null, "tracked_majors": [{major: "5", status: "current", released_at: "2026-05-12"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:yocto", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Yocto builds often produce the rootfs images and integration layers that Mender updates on devices.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:buildroot", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Buildroot-based embedded images can integrate the Mender client for A/B rootfs updates.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Mender server is installed and evaluated with Docker Compose per official docs."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {"execution_model": "mixed", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Update artifacts are signed and installed by a privileged client; protect signing keys and verify artifact provenance in CI."}
 evidence:
   - {"id": "ev-001", "claim": "The mendersoftware/mender client repository LICENSE states the Mender client is distributed under the Apache License 2.0.", "source_url": "https://github.com/mendersoftware/mender", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Mender presents itself as an over-the-air update manager for embedded and IoT devices with staged deployments and rollback.", "source_url": "https://mender.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.2.0 confirmed via GitHub releases/latest redirects to tag 5.2.0 in official mendersoftware/mender repo. (accessed 2026-12-12).", "source_url": "https://github.com/mendersoftware/mender/releases/tag/5.2.0", "source_tier": "tier1_official_primary", "version_scope": "5.2.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mender: versions.tracked_majors (source: https://github.com/mendersoftware/mender/releases).'
-    source_url: https://github.com/mendersoftware/mender/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official mendersoftware/mender releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/mendersoftware/mender/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:mender: pricing.tiers (source: https://mender.io/pricing/plans).'
     source_url: https://mender.io/pricing/plans
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Mender documentation provides a Docker Compose evaluation installation for the Mender server."
+    source_url: "https://docs.mender.io/server-installation/evaluation-with-docker-compose"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Mender release was not recorded; check docs.mender.io before integrating a client."
   - "Which Mender features require hosted or enterprise plans was not recorded."

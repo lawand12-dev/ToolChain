@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:assistant-ui"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "assistant-ui"
 aliases: []
@@ -40,7 +40,7 @@ software_status:
   note: "npm registry confirms @assistant-ui/react latest stable 0.15.40 (fetched 2026-12-12)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,41 +92,41 @@ evidence:
     version_scope: null
     observed_at: "2026-12-12"
   - id: "ev-002"
-    claim: "npm registry confirms @assistant-ui/react latest stable 0.15.40, MIT license, React 18/19 peers, described as an open-source TypeScript/React library for AI chat."
-    source_url: "https://registry.npmjs.org/@assistant-ui/react/latest"
+    claim: "Official assistant-ui/assistant-ui release @assistant-ui/react@0.15.40 confirms latest stable version 0.15.40."
+    source_url: "https://github.com/assistant-ui/assistant-ui/releases/tag/%40assistant-ui%2Freact%400.15.40"
     source_tier: "tier1_official_primary"
     version_scope: "0.15.40"
-    observed_at: "2026-12-12"
+    observed_at: "2026-12-15"
   - id: "ev-003"
     claim: "Official Y Combinator directory page lists assistant-ui in the Winter 2025 batch."
     source_url: "https://www.ycombinator.com/companies/assistant-ui"
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:assistant-ui: versions.tracked_majors (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
-    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official assistant-ui/assistant-ui releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/assistant-ui/assistant-ui/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:assistant-ui: links.documentation (source: https://www.assistant-ui.com/docs).'
-    source_url: https://www.assistant-ui.com/docs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Assistant UI documentation is published at assistant-ui.com/docs."
+    source_url: "https://www.assistant-ui.com/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:assistant-ui: npm registry dependencies of @assistant-ui/react@0.15.40: ^4.6.7 (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
-    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zod ^4.6.7."
+    source_url: "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:zustand for tech:assistant-ui: npm registry dependencies of @assistant-ui/react@0.15.40: ^5.1.0 (source: https://registry.npmjs.org/%40assistant-ui%2Freact).'
-    source_url: https://registry.npmjs.org/%40assistant-ui%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @assistant-ui/react package manifest at @assistant-ui/react@0.15.40 declares dependency zustand ^5.1.0."
+    source_url: "https://raw.githubusercontent.com/assistant-ui/assistant-ui/@assistant-ui/react@0.15.40/packages/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted assistant-cloud offerings and pricing were not pinned here; this record covers the open-source library."
 spec:

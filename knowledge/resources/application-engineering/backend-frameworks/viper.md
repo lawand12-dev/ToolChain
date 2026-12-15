@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:viper"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Viper (Go config)"
 aliases: ["viper", "github.com/spf13/viper"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -50,6 +50,20 @@ fit:
     - {statement: "Flexible layering over a global-state API: the package-level Viper singleton eases quick setups but complicates isolated testing across instances.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Viper is a Go module (github.com/spf13/viper) and must be built with the Go toolchain.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:etcd"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "When a remote etcd provider is configured, Viper reads configuration from etcd, a supported remote key/value store."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:consul"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "When a remote Consul provider is configured, Viper reads configuration from Consul, a supported remote key/value store."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -59,13 +73,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Viper GitHub repository publishes the Go configuration library under the MIT License.", source_url: "https://github.com/spf13/viper/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Viper documentation describes reading configuration from files, environment variables, flags, and remote key/value stores, with unmarshalling into structs.", source_url: "https://github.com/spf13/viper", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms spf13/viper latest stable version 1.21.0 (accessed 2026-12-12).","source_url":"https://github.com/spf13/viper/releases/tag/v1.21.0","source_tier":"tier2_registry_advisory","version_scope":"1.21.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:viper: versions.tracked_majors (source: https://proxy.golang.org/github.com/spf13/viper/@v/list).'
-    source_url: https://proxy.golang.org/github.com/spf13/viper/@v/list
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official spf13/viper release tag v1.21.0 confirms latest stable version 1.21.0.", source_url: "https://github.com/spf13/viper/releases/tag/v1.21.0", source_tier: "tier1_official_primary", version_scope: "1.21.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official spf13/viper releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/spf13/viper/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Viper README lists Etcd and Etcd3 among the remote key/value stores Viper supports."
+    source_url: "https://raw.githubusercontent.com/spf13/viper/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Viper README lists Consul among the remote key/value stores Viper supports."
+    source_url: "https://raw.githubusercontent.com/spf13/viper/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Viper version was not pinned in this revision; check the spf13/viper releases and pin the module version in go.mod."
   - "Remote-store backends (etcd, Consul, etc.) and their optional dependencies were not verified per deployment in this record."

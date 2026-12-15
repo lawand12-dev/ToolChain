@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flagsmith"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Flagsmith"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "BSD-3-Clause open-source repository plus hosted cloud; this entry covers the hosted/self-hosted platform, not only the SDKs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,20 @@ relationships:
     conditions: "Open-source/self-hostable feature-flag and remote-config alternative to LaunchDarkly SaaS."
     status: "conditional"
     evidence_ids: ["ev-003"]
+  - target_id: "tech:openfeature"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flagsmith OpenFeature page presents Flagsmith as an OpenFeature provider."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flagsmith self-hosting documentation provides a Docker hosting guide using docker-compose.yml from the Flagsmith repository."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -101,12 +115,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.299.0"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:flagsmith: versions.tracked_majors (source: https://github.com/Flagsmith/flagsmith/releases).'
-    source_url: https://github.com/Flagsmith/flagsmith/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Flagsmith/flagsmith releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/Flagsmith/flagsmith/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Flagsmith OpenFeature page states Flagsmith is a founding member of the OpenFeature ecosystem and presents Flagsmith as an OpenFeature provider."
+    source_url: "https://www.flagsmith.com/openfeature/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Flagsmith Docker hosting guide covers self-hosting Flagsmith with Docker and a docker-compose.yml fetched from the Flagsmith repository."
+    source_url: "https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The Start-Up plan's own monthly price was not shown in the fetched pricing text; only the $50/member/month yearly figure was pinned."
 spec:

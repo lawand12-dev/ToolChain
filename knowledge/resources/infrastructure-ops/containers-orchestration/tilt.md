@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tilt"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Tilt"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Tilt is a local development-loop tool; it is not a production deployment controller."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Tilt is commonly paired with a local kind (or Docker Desktop/k3d) cluster for the development loop."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Tiltfile helm() renders a Helm chart with helm template and deploys the resulting Kubernetes YAML with k8s_yaml."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms tilt-dev/tilt latest stable version 0.38.0 (accessed 2026-12-12)."
-    source_url: https://github.com/tilt-dev/tilt/releases/tag/v0.38.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official tilt-dev/tilt release tag v0.38.0 confirms latest stable version 0.38.0."
+    source_url: "https://github.com/tilt-dev/tilt/releases/tag/v0.38.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.38.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tilt: versions.tracked_majors (source: https://github.com/tilt-dev/tilt/releases).'
-    source_url: https://github.com/tilt-dev/tilt/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official tilt-dev/tilt releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/tilt-dev/tilt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Tilt documentation states Tilt supports Helm out of the box, and the helm() built-in runs helm template on a chart and deploys the YAML with k8s_yaml."
+    source_url: "https://docs.tilt.dev/helm.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Tilt release number is not pinned in this entry; check tilt-dev/tilt releases before pinning a version."
 spec:

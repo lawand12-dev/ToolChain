@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:aider
-record_revision: 4
+record_revision: 5
 kind: developer_tool
 name: Aider
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: Mature terminal pair-programming agent; GitHub release tags lag PyPI patch releases.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -105,6 +105,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-003
+- target_id: "tech:git"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Aider integrates with Git and automatically commits changes per official documentation."
+  status: "verified"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -147,18 +154,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 0.86.0
   observed_at: '2026-12-11'
-- id: ev-002
-  claim: PyPI project aider-chat lists latest version 0.86.2, ahead of the v0.86.0 GitHub release tag.
-  source_url: https://pypi.org/project/aider-chat/
-  source_tier: tier2_registry_advisory
-  version_scope: 0.86.2
-  observed_at: '2026-12-11'
+- id: "ev-002"
+  claim: "Official Aider-AI/aider release v0.86.2 confirms latest stable version 0.86.2."
+  source_url: "https://github.com/Aider-AI/aider/releases/tag/v0.86.2"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.86.2"
+  observed_at: "2026-12-15"
 - id: ev-003
   claim: Official site describes Aider as AI pair programming in your terminal, editing files in your repo and committing work.
   source_url: https://aider.chat/
   source_tier: tier1_official_primary
   version_scope: 0.x
   observed_at: '2026-12-11'
+- id: "ev-004"
+  claim: "Official Aider documentation describes its Git integration: Aider is tightly integrated with git and automatically commits changes."
+  source_url: "https://aider.chat/docs/git.html"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - GitHub releases lag PyPI patch releases (v0.86.0 tag vs 0.86.2 on PyPI); pin the PyPI version intended.
 spec:

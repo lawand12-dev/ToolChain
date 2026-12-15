@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:headlamp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Headlamp"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream under Kubernetes SIGs; Headlamp releases track Kubernetes client support independently of cluster versions."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Open-source web/desktop Kubernetes UI alternative to Lens for teams preferring Apache-2.0, in-cluster deployment, and plugins over a proprietary desktop IDE."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Headlamp is installed in-cluster via the headlamp/headlamp Helm chart."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms kubernetes-sigs/headlamp latest stable version 0.46.0 (accessed 2026-12-12)."
-    source_url: https://github.com/kubernetes-sigs/headlamp/releases/tag/v0.46.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official kubernetes-sigs/headlamp release v0.46.0 publishes version 0.46.0."
+    source_url: "https://github.com/kubernetes-sigs/headlamp/releases/tag/v0.46.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.46.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:headlamp: versions.tracked_majors (source: https://github.com/kubernetes-sigs/headlamp/releases).'
-    source_url: https://github.com/kubernetes-sigs/headlamp/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official kubernetes-sigs/headlamp releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/kubernetes-sigs/headlamp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Headlamp in-cluster installation documentation states the easiest way to install Headlamp in an existing cluster is to use Helm with the Headlamp chart (helm install headlamp/headlamp)."
+    source_url: "https://headlamp.dev/docs/latest/installation/in-cluster/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Headlamp release, supported Kubernetes versions, and in-cluster auth/OIDC setup details are not pinned here; check kubernetes-sigs/headlamp releases/docs for your cluster."
 spec:

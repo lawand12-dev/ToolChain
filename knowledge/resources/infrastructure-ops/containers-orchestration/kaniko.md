@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kaniko"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Kaniko"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Kaniko has no standalone website; the GitHub README is its primary documentation. The executor image runs as root inside its own container."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "The Kaniko executor commonly runs as a Kubernetes Job/pod to build and push images from inside the cluster."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:buildah"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kaniko README lists buildah among similar container-image build tools and contrasts their approaches."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,24 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms GoogleContainerTools/kaniko latest stable version 1.24.0 (accessed 2026-12-12)."
-    source_url: https://github.com/GoogleContainerTools/kaniko/releases/tag/v1.24.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official GoogleContainerTools/kaniko release v1.24.0 confirms latest stable version 1.24.0."
+    source_url: "https://github.com/GoogleContainerTools/kaniko/releases/tag/v1.24.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.24.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kaniko: versions.tracked_majors (source: https://github.com/GoogleContainerTools/kaniko/releases).'
-    source_url: https://github.com/GoogleContainerTools/kaniko/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GoogleContainerTools/kaniko releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/GoogleContainerTools/kaniko/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GoogleContainerTools/kaniko tags page lists tagged releases used for tracked-major lifecycle classification."
+    source_url: "https://github.com/GoogleContainerTools/kaniko/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/GoogleContainerTools/kaniko). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/GoogleContainerTools/kaniko
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kaniko README Comparison with Other Tools section lists buildah among similar tools that build container images."
+    source_url: "https://github.com/GoogleContainerTools/kaniko/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Kaniko executor release/digest is not pinned in this entry; pin gcr.io/kaniko-project/executor by digest in production."
 spec:

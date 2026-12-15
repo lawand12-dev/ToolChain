@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flask"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Flask"
 aliases: ["Flask Python"]
@@ -33,7 +33,7 @@ software_status:
   note: "Flask 3.x is the current stable line maintained by the Pallets project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -104,72 +104,72 @@ evidence:
     source_url: "https://flask.palletsprojects.com/en/stable/quickstart/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "PyPI registry confirms Flask latest stable version 3.1.3 (accessed 2026-12-12)."
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official pallets/flask release 3.1.3 confirms latest stable version 3.1.3."
+    source_url: "https://github.com/pallets/flask/releases/tag/3.1.3"
+    source_tier: "tier1_official_primary"
     version_scope: "3.1.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:blinker for tech:flask: PyPI requires_dist of Flask@3.1.3: blinker>=1.9.0 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:flask: PyPI requires_dist of Flask@3.1.3: click>=8.1.3 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:flask: PyPI requires_dist of Flask@3.1.3: importlib-metadata>=3.6.0; python_version < "3.10" (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:flask: PyPI requires_dist of Flask@3.1.3: itsdangerous>=2.2.0 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:flask: PyPI requires_dist of Flask@3.1.3: jinja2>=3.1.2 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:flask: PyPI requires_dist of Flask@3.1.3: markupsafe>=2.1.1 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:flask: PyPI requires_dist of Flask@3.1.3: werkzeug>=3.1.0 (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:asgiref for tech:flask: PyPI requires_dist of Flask@3.1.3: asgiref>=3.2; extra == "async" (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:flask: PyPI requires_dist of Flask@3.1.3: python-dotenv; extra == "dotenv" (source: https://pypi.org/pypi/Flask/json).'
-    source_url: https://pypi.org/pypi/Flask/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pallets/flask releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/pallets/flask/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency blinker."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency click."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency importlib-metadata."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency itsdangerous."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency jinja2."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency markupsafe."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency werkzeug."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency asgiref."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pallets/flask pyproject.toml at tag 3.1.3 lists dependency python-dotenv."
+    source_url: "https://github.com/pallets/flask/blob/3.1.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official Flask changelog."]
 spec:
   domain: "http_web_backend"

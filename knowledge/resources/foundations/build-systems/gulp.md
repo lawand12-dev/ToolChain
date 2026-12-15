@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gulp"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Gulp.js"
 aliases: ["Gulp"]
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Gulp 5 line; still widely used in legacy asset pipelines while newer projects favour bundlers and npm scripts."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2014-01-17"},{"major":"4","status":"eol","released_at":"2018-01-01","snapshot_path":"knowledge/versions/tech-gulp/4.md","migration_url":"https://api.github.com/repos/gulpjs/gulp/releases?per_page=100&page=1"},{"major":"5","status":"current","released_at":"2024-03-29"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Gulp runs on Node.js and reads its configuration and tasks from a gulpfile.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:make", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GNU Make and Gulp are both task runners; Make drives compiler graphs, Gulp drives Node file streams.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Gulp stream transformations are npm packages; gulpfile code loads packages from npm."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The gulpjs/gulp repository LICENSE states Gulp is distributed under the MIT License.", "source_url": "https://github.com/gulpjs/gulp", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Gulp homepage and getting-started docs describe Gulp as a toolkit to automate tedious workflows based on streams, run from a gulpfile.", "source_url": "https://gulpjs.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms gulpjs/gulp latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/gulpjs/gulp/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gulp: versions.tracked_majors (source: https://github.com/gulpjs/gulp/releases).'
-    source_url: https://github.com/gulpjs/gulp/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official gulpjs/gulp release v5.0.1 publishes version 5.0.1.", source_url: "https://github.com/gulpjs/gulp/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official gulpjs/gulp releases page publishes the Gulp release history used for tracked majors."
+    source_url: "https://github.com/gulpjs/gulp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gulpjs/gulp/releases?per_page=100&page=1). github releases gulpjs/gulp: major 3 last tag v3.9.1 published 2019-04-21; major 5 first tag v5.0.0…'
-    source_url: https://api.github.com/repos/gulpjs/gulp/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official gulpjs/gulp releases page publishes the tracked gulp release history including older majors."
+    source_url: "https://github.com/gulpjs/gulp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Gulp README states gulp uses npm modules and gulpfile projects can use all packages available on npm."
+    source_url: "https://github.com/gulpjs/gulp/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Gulp minor was not recorded; check gulpjs.com docs before pinning plugins."
   - "Compatibility of older gulp plugins with current Node.js LTS was not recorded."

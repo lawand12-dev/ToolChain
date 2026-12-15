@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mediatr"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MediatR"
 aliases: []
@@ -53,7 +53,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -133,20 +133,20 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "Official MediatR site states MediatR 13.0.0 and later use a dual RPL-1.5/commercial model, while earlier versions remain under their original MIT/Apache terms.", source_url: "https://mediatr.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MediatR documentation covers installing MediatR via NuGet, registering handlers, and dispatching requests, commands, queries, and notifications.", source_url: "https://docs.mediatr.io/en/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms LuckyPennySoftware/MediatR latest stable version 15.0.0 (accessed 2026-12-12).","source_url":"https://github.com/LuckyPennySoftware/MediatR/releases/tag/v15.0.0","source_tier":"tier2_registry_advisory","version_scope":"15.0.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official LuckyPennySoftware/MediatR release v15.0.0 confirms latest stable version 15.0.0.", source_url: "https://github.com/LuckyPennySoftware/MediatR/releases/tag/v15.0.0", source_tier: "tier1_official_primary", version_scope: "15.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site lists paid tier headings (Standard/Professional/Enterprise) with amounts such as $799/year, $1,499/year and $6,399/year, alongside an eligibility-based Community License described in the FAQ; no amount mapping…", "source_url": "https://mediatr.io/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mediatr: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/mediatr/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/mediatr/index.json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official LuckyPennySoftware/MediatR releases page publishes the 15.x release history used for tracked majors."
+    source_url: "https://github.com/LuckyPennySoftware/MediatR/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "15.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official LICENSE.md in LuckyPennySoftware/MediatR states code is governed by the Reciprocal Public License 1.5 (RPL1.5)."
+    source_url: "https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:mediatr: license.spdx (source: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/LuckyPennySoftware/MediatR/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:mediatr: pricing.tiers (source: https://mediatr.io/).'
     source_url: https://mediatr.io/

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:go-zero"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "go-zero"
 aliases: ["gozero", "zeromicro/go-zero"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework", "api-first", "observability", "typed"]
 maintainer: {name: "zeromicro", type: "community", url: "https://github.com/zeromicro/go-zero"}
 external_ids: {github_repo: "zeromicro/go-zero"}
-links: {official_site: "https://go-zero.dev/", documentation: null, repository: "https://github.com/zeromicro/go-zero", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://go-zero.dev/", documentation: "https://go-zero.dev/", repository: "https://github.com/zeromicro/go-zero", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "go-zero and its goctl generator release together; pin the framework, generator, and generated service versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "go-zero is distributed under the Apache License 2.0 in the zeromicro/go-zero repository on GitHub.", source_url: "https://github.com/zeromicro/go-zero", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official go-zero documentation describes a cloud-native Go microservices framework with REST and RPC services, gateway, goctl scaffolding, and observability features.", source_url: "https://go-zero.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms zeromicro/go-zero latest stable version 1.11.0 (accessed 2026-12-12).","source_url":"https://github.com/zeromicro/go-zero/releases/tag/v1.11.0","source_tier":"tier2_registry_advisory","version_scope":"1.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:go-zero: versions.tracked_majors (source: https://github.com/zeromicro/go-zero/releases).'
-    source_url: https://github.com/zeromicro/go-zero/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official zeromicro/go-zero release v1.11.0 publishes go-zero version 1.11.0.", source_url: "https://github.com/zeromicro/go-zero/releases/tag/v1.11.0", source_tier: "tier1_official_primary", version_scope: "1.11.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official zeromicro/go-zero releases page publishes the go-zero release history used for tracked majors."
+    source_url: "https://github.com/zeromicro/go-zero/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable go-zero patch version was not verified in this revision; check official go-zero releases."
   - "Exact goctl installation command variants and generated layout for the current release were not pinned in this revision."

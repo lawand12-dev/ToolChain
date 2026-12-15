@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dockerode"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dockerode"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dockerode", github_repo: "apocas/dockerode"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/apocas/dockerode"
   repository: "https://github.com/apocas/dockerode"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-09-01"},{"major":"1","status":"eol","released_at":"2013-12-29","snapshot_path":"knowledge/versions/tech-dockerode/1.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"2","status":"eol","released_at":"2014-06-09","snapshot_path":"knowledge/versions/tech-dockerode/2.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"3","status":"eol","released_at":"2019-09-23","snapshot_path":"knowledge/versions/tech-dockerode/3.md","migration_url":"https://registry.npmjs.org/dockerode"},{"major":"4","status":"unknown","released_at":"2023-10-11"},{"major":"5","status":"current","released_at":"2026-04-23"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists dockerode version 5.0.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dockerode", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 14,098,379 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dockerode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms dockerode module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dockerode","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dockerode: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dockerode).'
-    source_url: https://registry.npmjs.org/dockerode
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official apocas/dockerode LICENSE at v5.0.1 states Apache-2.0 license terms.", source_url: "https://github.com/apocas/dockerode/blob/v5.0.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official apocas/dockerode releases page publishes versioned releases and release activity for dockerode.", source_url: "https://github.com/apocas/dockerode/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official apocas/dockerode release v5.0.1 confirms latest stable version 5.0.1.", source_url: "https://github.com/apocas/dockerode/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apocas/dockerode repository contains the dockerode source code and project documentation."
+    source_url: "https://github.com/apocas/dockerode"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:grpc-grpc-js for tech:dockerode: npm registry dependencies of dockerode@5.0.1: ^1.11.1 (source: https://registry.npmjs.org/dockerode).'
-    source_url: https://registry.npmjs.org/dockerode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apocas/dockerode package.json at v5.0.1 declares @grpc/grpc-js as a dependency of dockerode@5.0.1."
+    source_url: "https://github.com/apocas/dockerode/blob/v5.0.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:grpc-proto-loader for tech:dockerode: npm registry dependencies of dockerode@5.0.1: ^0.7.13 (source: https://registry.npmjs.org/dockerode).'
-    source_url: https://registry.npmjs.org/dockerode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apocas/dockerode package.json at v5.0.1 declares @grpc/proto-loader as a dependency of dockerode@5.0.1."
+    source_url: "https://github.com/apocas/dockerode/blob/v5.0.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:protobufjs for tech:dockerode: npm registry dependencies of dockerode@5.0.1: ^7.3.2 (source: https://registry.npmjs.org/dockerode).'
-    source_url: https://registry.npmjs.org/dockerode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official apocas/dockerode package.json at v5.0.1 declares protobufjs as a dependency of dockerode@5.0.1."
+    source_url: "https://github.com/apocas/dockerode/blob/v5.0.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/dockerode). npm time: major 0 last published 2013-12-17; major 3 first published 2019-09-23; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/dockerode
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official apocas/dockerode releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/apocas/dockerode/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/apocas/dockerode). README: ''Not another Node.js Docker Remote API module.'' and ''Requires Node.js 20.19.0 or later on the 20.x release line, or Node.js 22.12.0 or later.'''
     source_url: https://github.com/apocas/dockerode

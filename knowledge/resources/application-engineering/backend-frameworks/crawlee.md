@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crawlee"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "crawlee"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.11.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.11.6", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-01-30"}, {major: "1", status: "current", released_at: "2025-09-29"}]}
 fit:
   use_when:
@@ -124,146 +124,146 @@ relationships:
     evidence_ids: ["ev-025"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists crawlee version 1.11.6 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/crawlee/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.11.6", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official apify/crawlee-python LICENSE file is the Apache License Version 2.0 text.", source_url: "https://raw.githubusercontent.com/apify/crawlee-python/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.11.6", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 856,538 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/crawlee", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:crawlee: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:crawlee: links.documentation (source: https://github.com/apify/crawlee-python).'
-    source_url: https://github.com/apify/crawlee-python
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: async-timeout>=5.0.1 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: cachetools>=5.5.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: colorama>=0.4.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: more-itertools>=10.2.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: psutil>=6.0.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: pydantic-settings>=2.12.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: pydantic>=2.11.0 (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:rapidfuzz for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: rapidfuzz>=3.0.0; extra == "adaptive-crawler" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: scikit-learn>=1.6.0; extra == "adaptive-crawler" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: beautifulsoup4[lxml]>=4.12.0; extra == "beautifulsoup" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: rich>=13.9.0; extra == "cli" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: typer>=0.26.0; extra == "cli" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:curl-cffi for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: curl-cffi>=0.9.0; extra == "curl-impersonate" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:parsel for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: parsel>=1.10.0; extra == "parsel" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: lxml[html-clean]>=5.2.0; extra == "pydantic-ai" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: sqlalchemy[asyncio]>=2.0.0; extra == "sql-mysql" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:aiomysql for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: aiomysql>=0.3.2; extra == "sql-mysql" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: pymysql<1.2.1; extra == "sql-mysql" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: cryptography>=46.0.5; extra == "sql-mysql" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: asyncpg>=0.24.0; extra == "sql-postgres" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:crawlee: PyPI requires_dist of crawlee@1.11.6: aiosqlite>=0.21.0; extra == "sql-sqlite" (source: https://pypi.org/pypi/crawlee/json).'
-    source_url: https://pypi.org/pypi/crawlee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official apify/crawlee-python releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/apify/crawlee-python/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Crawlee for Python documentation is published at crawlee.dev/python/."
+    source_url: "https://crawlee.dev/python/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official crawlee package manifest lists async-timeout>=5.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official crawlee package manifest lists cachetools>=5.5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official crawlee package manifest lists colorama>=0.4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official crawlee package manifest lists more-itertools>=10.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official crawlee package manifest lists psutil>=6.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official crawlee package manifest lists pydantic-settings>=2.12.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official crawlee package manifest lists pydantic>=2.11.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official crawlee package manifest lists rapidfuzz>=3.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official crawlee package manifest lists scikit-learn>=1.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official crawlee package manifest lists beautifulsoup4[lxml]>=4.12.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official crawlee package manifest lists rich>=13.9.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official crawlee package manifest lists typer>=0.26.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official crawlee package manifest lists curl-cffi>=0.9.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official crawlee package manifest lists parsel>=1.10.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official crawlee package manifest lists lxml[html_clean]>=5.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official crawlee package manifest lists sqlalchemy[asyncio]>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official crawlee package manifest lists aiomysql>=0.3.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official crawlee package manifest lists pymysql<1.2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official crawlee package manifest lists cryptography>=46.0.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official crawlee package manifest lists asyncpg>=0.24.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official crawlee package manifest lists aiosqlite>=0.21.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/apify/crawlee-python/v1.11.6/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.11.6"
+    observed_at: "2026-12-15"
   - id: ev-026
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/apify/crawlee-python). README for apify/crawlee-python describes “Crawlee for Python package.”; model/capabilities taken from README feature descriptions and insta…'
     source_url: https://github.com/apify/crawlee-python

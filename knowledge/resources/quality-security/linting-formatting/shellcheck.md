@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shellcheck"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ShellCheck"
 aliases: ["koalaman-shellcheck"]
@@ -39,7 +39,7 @@ software_status:
   note: "Implemented in Haskell; usually integrated via editor plugins, CI, or pre-commit hooks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,36 +91,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms koalaman/shellcheck latest stable version 0.12.0 (accessed 2026-12-12)."
-    source_url: https://github.com/koalaman/shellcheck/releases/tag/v0.12.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official koalaman/shellcheck release v0.12.0 publishes ShellCheck version 0.12.0."
+    source_url: "https://github.com/koalaman/shellcheck/releases/tag/v0.12.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.12.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:shellcheck: versions.tracked_majors (source: https://github.com/koalaman/shellcheck/releases).'
-    source_url: https://github.com/koalaman/shellcheck/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official koalaman/shellcheck releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/koalaman/shellcheck/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official koalaman/shellcheck README lists Emacs integration through Flycheck or Flymake."
+    source_url: "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:emacs for tech:shellcheck: README editor integrations: "Emacs, through Flycheck or Flymake" (source: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official koalaman/shellcheck README lists Vim integration through ALE, Neomake, or Syntastic."
+    source_url: "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:vim for tech:shellcheck: README editor integrations: "Vim, through ALE, Neomake, Syntastic" (editor plugin integrations listed) (source:…'
-    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official koalaman/shellcheck README lists VSCode integration through vscode-shellcheck."
+    source_url: "https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:vscode for tech:shellcheck: README editor integrations list: "VSCode, through vscode-shellcheck" (source: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/koalaman/shellcheck/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable ShellCheck version was not pinned in this entry; check GitHub releases before pinning."
   - "Editor/CI integration details vary by platform and need local verification."

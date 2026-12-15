@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gcc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "GCC"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Reference compiler mirrored at github.com/gcc-mirror/gcc; ships as gcc/g++ drivers on most Linux toolchains."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "16.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "16.2", "lts": null, "tracked_majors": [{"major": "16", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You compile native C/C++ (or Fortran/Ada) for Linux/embedded targets and need mature optimisation, wide architecture support, and cross-compilers."
@@ -41,11 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "GCC compiles C programs to native code across many architectures and operating systems.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "G++ (GCC) compiles C++ programs and links the libstdc++ runtime.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:gdb", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "GCC -ggdb produces debugging information for use by GDB.", status: "verified", evidence_ids: ["ev-004"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Compilers execute build scripts and plugins with your privileges; obtain GCC from your distribution and apply security updates."}
 evidence:
   - {"id": "ev-001", "claim": "The gcc-mirror/gcc COPYING file is the GNU General Public License v3 text under which GCC sources are distributed.", "source_url": "https://github.com/gcc-mirror/gcc/blob/trunk/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official GCC documentation describes GCC as the GNU Compiler Collection supporting C, C++, Objective-C, Fortran, Ada, D, and Go.", "source_url": "https://gcc.gnu.org/onlinedocs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 16.2 confirmed via Official GCC releases page timeline and homepage Supported Releases list GCC 16.2 as the newest supported release series (16.2 released 2026-08-07; 17.0 is development). (accessed 2026-12-12).", "source_url": "https://gcc.gnu.org/releases.html", "source_tier": "tier1_official_primary", "version_scope": "16.2", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official GCC Debugging Options documentation states -ggdb produces debugging information for use by GDB, and GDB can work with this debugging information.", source_url: "https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest stable GCC major/minor release was not recorded; check gcc.gnu.org/releases.html before pinning a toolchain version."
 spec:

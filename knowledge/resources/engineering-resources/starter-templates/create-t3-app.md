@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:create-t3-app
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: Create T3 App
 aliases:
@@ -57,7 +57,7 @@ software_status:
   note: Reference modular TypeScript full-stack starter template (v7.40.0) advocating strict type safety and opt-in pieces.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -157,48 +157,48 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 7.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chalk for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: chalk 5.2.0 (source: https://registry.npmjs.org/create-t3-app).'
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:commander for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: commander ^10.0.1 (source: https://registry.npmjs.org/create-t3-app).'
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:execa for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: execa ^7.2.0 (source: https://registry.npmjs.org/create-t3-app).'
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: fs-extra ^11.2.0 (source: https://registry.npmjs.org/create-t3-app).'
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ora for resource:create-t3-app: npm registry dependencies of create-t3-app@7.40.0: ora 6.3.1 (source: https://registry.npmjs.org/create-t3-app).'
-    source_url: https://registry.npmjs.org/create-t3-app
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official t3-oss/create-t3-app releases page publishes the 7.x release history used for tracked majors of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official t3-oss/create-t3-app releases page lists versioned create-t3-app releases with publication dates."
+    source_url: "https://github.com/t3-oss/create-t3-app/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cli/package.json in t3-oss/create-t3-app at tag create-t3-app@7.40.0 lists chalk 5.2.0 as a dependency of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/blob/create-t3-app@7.40.0/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.40.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official cli/package.json in t3-oss/create-t3-app at tag create-t3-app@7.40.0 lists commander ^10.0.1 as a dependency of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/blob/create-t3-app@7.40.0/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.40.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cli/package.json in t3-oss/create-t3-app at tag create-t3-app@7.40.0 lists execa ^7.2.0 as a dependency of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/blob/create-t3-app@7.40.0/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.40.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official cli/package.json in t3-oss/create-t3-app at tag create-t3-app@7.40.0 lists fs-extra ^11.2.0 as a dependency of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/blob/create-t3-app@7.40.0/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.40.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official cli/package.json in t3-oss/create-t3-app at tag create-t3-app@7.40.0 lists ora 6.3.1 as a dependency of create-t3-app."
+    source_url: "https://github.com/t3-oss/create-t3-app/blob/create-t3-app@7.40.0/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.40.0"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact default auth provider and Next.js minor version pinned in generated templates update incrementally with each 7.x release.
 spec:

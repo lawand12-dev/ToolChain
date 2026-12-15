@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oracledb"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "oracledb"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"26.2.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2022-05-25"},{"major":"2","status":"unknown","released_at":"2023-12-19"},{"major":"3","status":"unknown","released_at":"2025-03-03"},{"major":"4","status":"unknown","released_at":"2026-05-04"},{"major":"26","status":"current","released_at":"2026-09-10"}]}
 fit:
   use_when:
@@ -80,87 +80,87 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists oracledb version 26.2.0 under license UPL-1.0 OR Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/oracledb/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.2.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official oracle/python-oracledb LICENSE.txt at tag v26.2.0 states python-oracledb is dual-licensed under UPL 1.0 or Apache License 2.0.", source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "26.2.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 20,810,776 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/oracledb", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms oracledb module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/oracledb/json","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:oracledb: versions.tracked_majors (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official oracle/python-oracledb release v26.2.0 confirms latest stable version 26.2.0.", source_url: "https://github.com/oracle/python-oracledb/releases/tag/v26.2.0", source_tier: "tier1_official_primary", version_scope: "26.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official oracle/python-oracledb releases page publishes the oracledb release history used for tracked majors, including the 26.x line."
+    source_url: "https://github.com/oracle/python-oracledb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official oracle/python-oracledb repository contains the oracledb source code."
+    source_url: "https://github.com/oracle/python-oracledb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:oracledb: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/oracle/python-oracledb).'
-    source_url: https://github.com/oracle/python-oracledb
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: cryptography>=3.2.1 (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: anyio; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: numpy; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: pandas; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: pyarrow; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: pytest; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tox for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: tox; extra == "test" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: requests>=2.33; extra == "oci-auth" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:msal for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: msal; extra == "azure-auth" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:oracledb: PyPI requires_dist of oracledb@26.2.0: boto3; extra == "aws-config" (source: https://pypi.org/pypi/oracledb/json).'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/oracledb/json). pypi releases: major 1 last published 2023-10-10; major 3 first published 2025-03-03; zero publishes since'
-    source_url: https://pypi.org/pypi/oracledb/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares cryptography>=3.2.1 as a core dependency."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares anyio under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares numpy under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares pandas under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares pyarrow under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares pytest under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares tox under extra \"test\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares requests>=2.33 under extra \"oci_auth\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares msal under extra \"azure_auth\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official oracle/python-oracledb pyproject.toml at tag v26.2.0 declares boto3 under extra \"aws_config\"."
+    source_url: "https://github.com/oracle/python-oracledb/blob/v26.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official oracle/python-oracledb releases page lists oracledb releases with their publication dates."
+    source_url: "https://github.com/oracle/python-oracledb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
   - id: ev-017
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/oracle/python-oracledb). README: ''The python-oracledb driver is the widely used, open-source Python extension module allowing Python programs to connect directly to Orac…'
     source_url: https://github.com/oracle/python-oracledb

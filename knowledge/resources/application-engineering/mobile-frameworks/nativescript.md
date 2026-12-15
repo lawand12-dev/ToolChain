@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nativescript"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "NativeScript"
 aliases: ["NativeScript Core"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -155,121 +155,121 @@ security:
 evidence:
   - {id: "ev-001", claim: "NativeScript is distributed under the Apache-2.0 License in the NativeScript/NativeScript repository on GitHub.", source_url: "https://github.com/NativeScript/NativeScript/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official NativeScript documentation covers environment setup, creating apps, and platform APIs.", source_url: "https://docs.nativescript.org/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms nativescript latest stable version 9.1.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nativescript","source_tier":"tier2_registry_advisory","version_scope":"9.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:nativescript: npm registry dependencies of nativescript@9.1.2: axios 1.18.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nativescript: npm registry dependencies of nativescript@9.1.2: chokidar ^3.6.0 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:nativescript: npm registry dependencies of nativescript@9.1.2: lodash 4.18.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:log4js for tech:nativescript: npm registry dependencies of nativescript@9.1.2: log4js 6.9.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:marked for tech:nativescript: npm registry dependencies of nativescript@9.1.2: marked 15.0.12 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nativescript: npm registry dependencies of nativescript@9.1.2: minimatch 10.2.6 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:mkdirp for tech:nativescript: npm registry dependencies of nativescript@9.1.2: mkdirp 3.0.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:open for tech:nativescript: npm registry dependencies of nativescript@9.1.2: open 8.4.2 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nativescript: npm registry dependencies of nativescript@9.1.2: ora 5.4.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:prettier for tech:nativescript: npm registry dependencies of nativescript@9.1.2: prettier 3.9.6 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:nativescript: npm registry dependencies of nativescript@9.1.2: prompts 2.4.2 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:nativescript: npm registry dependencies of nativescript@9.1.2: semver 7.7.3 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:simple-git for tech:nativescript: npm registry dependencies of nativescript@9.1.2: simple-git 3.36.0 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:nativescript: npm registry dependencies of nativescript@9.1.2: uuid 11.1.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:nativescript: npm registry dependencies of nativescript@9.1.2: ws 8.21.1 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:nativescript: npm registry dependencies of nativescript@9.1.2: xml2js 0.6.2 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:nativescript: npm registry dependencies of nativescript@9.1.2: yargs 17.7.2 (source: https://registry.npmjs.org/nativescript).'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: registry draft applied to tech:nativescript: versions.tracked_majors (source: https://github.com/NativeScript/NativeScript/releases).'
-    source_url: https://github.com/NativeScript/NativeScript/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/nativescript). npm time: major 0 last published 2015-04-21; major 3 first published 2017-02-09; zero publishes since || npm time: major 1 last pu…'
-    source_url: https://registry.npmjs.org/nativescript
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official NativeScript/nativescript-cli release v9.1.2 confirms latest stable version 9.1.2.", source_url: "https://github.com/NativeScript/nativescript-cli/releases/tag/v9.1.2", source_tier: "tier1_official_primary", version_scope: "9.1.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"axios\": \"1.18.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"chokidar\": \"^3.6.0\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"lodash\": \"4.18.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"log4js\": \"6.9.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"marked\": \"15.0.12\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"minimatch\": \"10.2.6\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"mkdirp\": \"3.0.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"open\": \"8.4.2\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"ora\": \"5.4.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"prettier\": \"3.9.6\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"prompts\": \"2.4.2\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"semver\": \"7.7.3\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"simple-git\": \"3.36.0\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"uuid\": \"11.1.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"ws\": \"8.21.1\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"xml2js\": \"0.6.2\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official NativeScript/nativescript-cli package.json at tag v9.1.2 declares \"yargs\": \"17.7.2\" in dependencies."
+    source_url: "https://github.com/NativeScript/nativescript-cli/blob/v9.1.2/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official NativeScript/nativescript-cli releases page publishes the NativeScript release history used for tracked majors, including the 9.x line."
+    source_url: "https://github.com/NativeScript/nativescript-cli/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official NativeScript/nativescript-cli releases page lists NativeScript releases with their publication dates."
+    source_url: "https://github.com/NativeScript/nativescript-cli/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official NativeScript releases."
   - "Exact current template/flavor support (plain TS, Vue, Angular) was not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:open-webui"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Open WebUI"
 aliases: ["openwebui"]
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted interface; enterprise/sovereign offerings are separate. License carries a branding condition (see unknowns)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,20 @@ relationships:
     conditions: "Open WebUI connects any model behind one self-hosted workspace UI with chat and RAG, while LibreChat unifies multiple model providers in one customizable interface."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:ollama"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Connect Ollama models to Open WebUI via OLLAMA_BASE_URL or the bundled ollama image."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Install and run Open WebUI via its Docker image ghcr.io/open-webui/open-webui."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,18 +110,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.14.0"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:open-webui: versions.tracked_majors (source: https://github.com/open-webui/open-webui/releases).'
-    source_url: https://github.com/open-webui/open-webui/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official open-webui/open-webui releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/open-webui/open-webui/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:open-webui: license.spdx (source: https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official open-webui/open-webui LICENSE file contains the Open WebUI License text."
+    source_url: "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Open WebUI README states it connects local models through Ollama, with an OLLAMA_BASE_URL option and an ollama-bundled image tag."
+    source_url: "https://raw.githubusercontent.com/open-webui/open-webui/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Open WebUI README gives Docker installation with docker run ghcr.io/open-webui/open-webui:main and lists Docker image tags including slim, cuda, ollama and dev."
+    source_url: "https://raw.githubusercontent.com/open-webui/open-webui/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier is recorded: LICENSE_History/prior-license files and the clause-4 branding condition mean the current LICENSE is custom."
   - "Enterprise/sovereign pricing was not pinned here; the free tier is the self-hosted install."

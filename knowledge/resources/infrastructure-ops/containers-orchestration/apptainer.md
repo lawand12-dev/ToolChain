@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apptainer"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apptainer"
 aliases: ["Singularity (legacy name)"]
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream (successor to Singularity); Linux-only by design for HPC/shared-filesystem environments."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Rootless container execution alternative to Podman where HPC job schedulers, MPI, and shared filesystems are the centre of the workflow."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Building Apptainer from source requires the Go toolchain declared in go.mod."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms apptainer/apptainer latest stable version 1.6.0 (accessed 2026-12-12)."
-    source_url: https://github.com/apptainer/apptainer/releases/tag/v1.6.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apptainer/apptainer release v1.6.0 confirms latest stable version 1.6.0."
+    source_url: "https://github.com/apptainer/apptainer/releases/tag/v1.6.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.6.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:apptainer: versions.tracked_majors (source: https://github.com/apptainer/apptainer/releases).'
-    source_url: https://github.com/apptainer/apptainer/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apptainer/apptainer releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/apptainer/apptainer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apptainer/apptainer go.mod declares module github.com/apptainer/apptainer with go 1.26.10."
+    source_url: "https://raw.githubusercontent.com/apptainer/apptainer/main/go.mod"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Apptainer release number is not pinned here; check apptainer/apptainer releases before pinning on clusters."
 spec:

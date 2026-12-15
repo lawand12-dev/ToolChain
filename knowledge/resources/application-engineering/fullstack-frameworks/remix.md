@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:remix"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Remix"
 aliases: ["Remix v2"]
@@ -33,7 +33,7 @@ software_status:
   note: "Official Remix quickstart states the latest Remix is now React Router v7; Remix v2 remains documented for existing apps."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,24 +73,24 @@ evidence:
     source_url: "https://remix.run/docs/start/quickstart"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms @remix-run/react latest stable version 2.17.5 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/@remix-run%2freact
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official remix-run/remix release remix@2.17.5 publishes @remix-run/react version 2.17.5."
+    source_url: "https://github.com/remix-run/remix/releases/tag/remix%402.17.5"
+    source_tier: "tier1_official_primary"
     version_scope: "2.17.5"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40remix-run%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official remix-run/remix releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/remix-run/remix/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react-router for tech:remix: npm registry dependencies of @remix-run/react@2.17.5: react-router 6.30.4 (source: https://registry.npmjs.org/%40remix-run%2Freact).'
-    source_url: https://registry.npmjs.org/%40remix-run%2Freact
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official remix-run/remix @remix-run/react package manifest at remix@2.17.5 lists react-router 6.30.4 as a dependency."
+    source_url: "https://github.com/remix-run/remix/blob/remix@2.17.5/packages/remix-react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest Remix v2 patch was not verified in this revision; official docs direct new users to React Router v7."]
 spec:
   domain: "fullstack_web"

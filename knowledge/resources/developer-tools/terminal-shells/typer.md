@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typer"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Typer"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "typer", github_repo: "fastapi/typer"}
 links:
   official_site: "https://typer.tiangolo.com"
-  documentation: null
+  documentation: "https://typer.tiangolo.com"
   repository: "https://github.com/fastapi/typer"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.29.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.29.3", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2019-12-20"}]}
 fit:
   use_when:
@@ -54,35 +54,35 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists typer version 0.29.3 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/typer/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.29.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 323,268,745 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/typer", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/typer/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official fastapi/typer LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/fastapi/typer/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.29.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official fastapi/typer repository contains the typer source code.", source_url: "https://github.com/fastapi/typer", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official fastapi/typer releases page publishes the release history for tracked majors.", source_url: "https://github.com/fastapi/typer/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "requires tie to tech:click documented: Typer's official documentation states that since version 0.26.0 Typer has vendored Click instead of installing it as a third-party package.", "source_url": "https://typer.tiangolo.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms typer module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/typer/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.3","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:typer: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/fastapi/typer).'
-    source_url: https://github.com/fastapi/typer
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official fastapi/typer release 0.29.3 confirms version 0.29.3.", source_url: "https://github.com/fastapi/typer/releases/tag/0.29.3", source_tier: "tier1_official_primary", version_scope: "0.29.3", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official fastapi/typer repository is the source repository for typer."
+    source_url: "https://github.com/fastapi/typer"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:typer: PyPI requires_dist of typer@0.29.3: pydantic>=2.5.3 (source: https://pypi.org/pypi/typer/json).'
-    source_url: https://pypi.org/pypi/typer/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:typer: PyPI requires_dist of typer@0.29.3: rich>=13.8.0 (source: https://pypi.org/pypi/typer/json).'
-    source_url: https://pypi.org/pypi/typer/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:typer: PyPI requires_dist of typer@0.29.3: colorama; platform_system == "Windows" (source: https://pypi.org/pypi/typer/json).'
-    source_url: https://pypi.org/pypi/typer/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official fastapi/typer pyproject.toml at tag 0.29.3 lists pydantic >=2.5.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastapi/typer/0.29.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official fastapi/typer pyproject.toml at tag 0.29.3 lists rich >=13.8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastapi/typer/0.29.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.3"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official fastapi/typer pyproject.toml at tag 0.29.3 lists colorama for platform_system Windows as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastapi/typer/0.29.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

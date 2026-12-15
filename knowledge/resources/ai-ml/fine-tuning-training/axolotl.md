@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:axolotl
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Axolotl
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: Standard reproducible YAML trainer for multi-GPU open-weight post-training on PyTorch, DeepSpeed, and FSDP.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -237,18 +237,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.21.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official axolotl-ai-cloud/axolotl releases page lists versioned releases with publication dates, supporting the tracked-major release dates (0.x)."
+    source_url: "https://github.com/axolotl-ai-cloud/axolotl/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/axolotl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official axolotl-ai-cloud/axolotl releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/axolotl-ai-cloud/axolotl/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: "Official axolotl-ai-cloud/axolotl pyproject.toml at tag v0.21.1 declares torch>=2.13.0,<2.15.0 as a core dependency."
     source_url: https://github.com/axolotl-ai-cloud/axolotl/blob/v0.21.1/pyproject.toml

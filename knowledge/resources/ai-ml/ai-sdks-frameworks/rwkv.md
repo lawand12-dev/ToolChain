@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rwkv"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "RWKV"
 aliases: ["RWKV-LM"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/rwkv"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://wiki.rwkv.com/"
   repository: "https://github.com/BlinkDL/RWKV-LM"
   changelog: "https://github.com/BlinkDL/RWKV-LM/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Reference RWKV architecture code and checkpoints (RWKV-4/5/6) with training and inference entry points."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,19 +76,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The BlinkDL/RWKV-LM repository is MIT licensed and presents the RWKV language model implementation.", "source_url": "https://github.com/BlinkDL/RWKV-LM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The RWKV README documents training and inference workflows for RWKV models.", "source_url": "https://github.com/BlinkDL/RWKV-LM#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms rwkv latest stable version 0.8.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/rwkv/json","source_tier":"tier2_registry_advisory","version_scope":"0.8.32","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rwkv: versions.tracked_majors (source: https://pypi.org/pypi/rwkv/json).'
-    source_url: https://pypi.org/pypi/rwkv/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official BlinkDL/RWKV-LM releases page publishes RWKV reference implementation releases.", source_url: "https://github.com/BlinkDL/RWKV-LM/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official BlinkDL/RWKV-LM tags page lists version tags for the RWKV reference implementation."
+    source_url: "https://github.com/BlinkDL/RWKV-LM/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:rwkv: PyPI requires_dist of rwkv@0.8.32: tokenizers>=0.13.2 (source: https://pypi.org/pypi/rwkv/json).'
-    source_url: https://pypi.org/pypi/rwkv/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official BlinkDL/RWKV-LM repository includes RWKV tokenizer code and vocabulary files under RWKV-v5/tokenizer."
+    source_url: "https://github.com/BlinkDL/RWKV-LM/tree/main/RWKV-v5/tokenizer"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Checkpoint generation (RWKV-4/5/6), kernel, and CUDA pairings vary by release; pin rwkv code with the checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

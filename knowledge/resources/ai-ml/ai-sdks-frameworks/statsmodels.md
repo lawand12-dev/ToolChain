@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:statsmodels"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "statsmodels"
 aliases: ["statsmodels"]
@@ -41,7 +41,7 @@ software_status:
   note: "The inference/diagnostics layer of the Python stats stack (formula API, rich result objects) on top of NumPy/SciPy/pandas."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -145,121 +145,121 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The statsmodels/statsmodels repository is BSD-3-Clause licensed and presents statsmodels for statistical modelling in Python.", "source_url": "https://github.com/statsmodels/statsmodels", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "statsmodels documentation covers regression, GLM, time-series models, diagnostics, and the formula API.", "source_url": "https://www.statsmodels.org/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms statsmodels latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/statsmodels/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:statsmodels: versions.tracked_majors (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: numpy<3,>=1.23.5 (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: scipy!=1.9.2,>=1.8 (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pandas!=2.1.0,>=1.4 (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: packaging>=21.3 (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest<10,>=8.4.1; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: sphinx; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: pyyaml; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: jinja2; extra == "doc" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: cython<4,>=3.0.10; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:setuptools-scm for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: setuptools_scm~=9.0; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: matplotlib>=3; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: colorama; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: joblib; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: ruff; extra == "dev" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:statsmodels: PyPI requires_dist of statsmodels@0.15.0: polars>=1.0.0; extra == "polars" (source: https://pypi.org/pypi/statsmodels/json).'
-    source_url: https://pypi.org/pypi/statsmodels/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official statsmodels/statsmodels release v0.15.0 confirms version 0.15.0.", source_url: "https://github.com/statsmodels/statsmodels/releases/tag/v0.15.0", source_tier: "tier1_official_primary", version_scope: "0.15.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official statsmodels/statsmodels releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/statsmodels/statsmodels/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official statsmodels package manifest lists numpy>=1.23.5,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official statsmodels package manifest lists scipy>=1.8,!=1.9.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official statsmodels package manifest lists pandas>=1.4,!=2.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official statsmodels package manifest lists packaging>=21.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official statsmodels package manifest lists pytest>=8.4.1,<10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official statsmodels package manifest lists pytest-xdist as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official statsmodels package manifest lists pytest-cov as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official statsmodels package manifest lists coverage[toml] as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official statsmodels package manifest lists sphinx as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official statsmodels package manifest lists pyyaml as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official statsmodels package manifest lists jinja2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official statsmodels package manifest lists cython>=3.0.10,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official statsmodels package manifest lists setuptools_scm~=9.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official statsmodels package manifest lists matplotlib>=3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official statsmodels package manifest lists colorama as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official statsmodels package manifest lists joblib as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official statsmodels package manifest lists ruff as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official statsmodels package manifest lists polars>=1.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Model classes and result APIs evolve across majors; pin statsmodels with NumPy/SciPy/pandas and snapshot expected summary outputs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

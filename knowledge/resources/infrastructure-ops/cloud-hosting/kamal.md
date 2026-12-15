@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kamal"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Kamal"
 aliases: ["Kamal Deploy"]
@@ -39,7 +39,7 @@ software_status:
   note: "Kamal 2 is the current major line; Kamal 1 configuration differs, so pin the major version when adopting."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Kamal uses a Traefik proxy on servers to route traffic to the new container during zero-downtime deploys."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:ruby"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kamal installs via RubyGems (gem install kamal) when a Ruby environment is available; a Docker container option is documented otherwise."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "RubyGems"
@@ -99,24 +106,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms basecamp/kamal latest stable version 2.12.0 (accessed 2026-12-12)."
-    source_url: https://github.com/basecamp/kamal/releases/tag/v2.12.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official basecamp/kamal release v2.12.0 confirms latest stable version 2.12.0."
+    source_url: "https://github.com/basecamp/kamal/releases/tag/v2.12.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.12.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kamal: versions.tracked_majors (source: https://github.com/basecamp/kamal/releases).'
-    source_url: https://github.com/basecamp/kamal/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official basecamp/kamal releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/basecamp/kamal/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official basecamp/kamal tags page lists tagged releases used for tracked-major lifecycle classification."
+    source_url: "https://github.com/basecamp/kamal/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/basecamp/kamal/releases?per_page=100&page=1). github releases basecamp/kamal: major 0 last tag v0.16.1 published 2023-08-24; major 2 first tag…'
-    source_url: https://api.github.com/repos/basecamp/kamal/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kamal installation documentation states that with a Ruby environment Kamal can be installed globally with gem install kamal."
+    source_url: "https://kamal-deploy.org/docs/installation/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Kamal release number is not pinned in this entry; check basecamp/kamal releases before pinning a version."
 spec:

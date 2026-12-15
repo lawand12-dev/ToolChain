@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:redwoodjs"
-record_revision: 1
+record_revision: 3
 kind: "framework"
 name: "RedwoodJS"
 aliases: ["Redwood"]
@@ -29,7 +29,7 @@ software_status:
   note: "Original RedwoodJS framework is winding down after the 2025 split into RedwoodSDK and the renamed GraphQL-framework line; evaluate successors carefully for new apps."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -43,27 +43,27 @@ versions:
       status: eol
       released_at: '2022-04-04'
       snapshot_path: "knowledge/versions/tech-redwoodjs/1.md"
-      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
+      migration_url: "https://github.com/redwoodjs/redwood/releases"
     - major: '2'
       status: eol
       released_at: '2022-06-17'
       snapshot_path: "knowledge/versions/tech-redwoodjs/2.md"
-      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
+      migration_url: "https://github.com/redwoodjs/redwood/releases"
     - major: '3'
       status: eol
       released_at: '2022-09-14'
       snapshot_path: "knowledge/versions/tech-redwoodjs/3.md"
-      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
+      migration_url: "https://github.com/redwoodjs/redwood/releases"
     - major: '4'
       status: eol
       released_at: '2023-01-30'
       snapshot_path: "knowledge/versions/tech-redwoodjs/4.md"
-      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
+      migration_url: "https://github.com/redwoodjs/redwood/releases"
     - major: '5'
       status: eol
       released_at: '2023-04-27'
       snapshot_path: "knowledge/versions/tech-redwoodjs/5.md"
-      migration_url: "https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1"
+      migration_url: "https://github.com/redwoodjs/redwood/releases"
     - major: '6'
       status: unknown
       released_at: '2023-07-28'
@@ -95,19 +95,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "RedwoodJS is distributed under the MIT License in the redwoodjs/redwood repository on GitHub.", source_url: "https://github.com/redwoodjs/redwood/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official RedwoodJS quick-start documentation covers creating apps, cells, services, and GraphQL APIs.", source_url: "https://redwoodjs.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms redwoodjs/redwood latest stable version 8.9.0 (accessed 2026-12-12).","source_url":"https://github.com/redwoodjs/redwood/releases/tag/v8.9.0","source_tier":"tier2_registry_advisory","version_scope":"8.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:redwoodjs: versions.tracked_majors (source: https://github.com/redwoodjs/redwood/releases).'
-    source_url: https://github.com/redwoodjs/redwood/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official redwoodjs/redwood release v8.9.0 confirms latest stable version 8.9.0.", source_url: "https://github.com/redwoodjs/redwood/releases/tag/v8.9.0", source_tier: "tier1_official_primary", version_scope: "8.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official redwoodjs/redwood releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/redwoodjs/redwood/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1). github releases redwoodjs/redwood: major 0 last tag v0.50.0 published 2022-03-23; major 5 firs…'
-    source_url: https://api.github.com/repos/redwoodjs/redwood/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for redwoodjs/redwood releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/redwoodjs/redwood/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official RedwoodJS releases."
   - "The maintained successor path (RedwoodSDK versus renamed GraphQL line) needs project-specific verification before new adoption."

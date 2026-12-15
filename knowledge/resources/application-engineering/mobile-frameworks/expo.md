@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:expo
-record_revision: 2
+record_revision: 3
 kind: framework
 name: Expo
 aliases:
@@ -76,7 +76,7 @@ software_status:
   note: Official recommended React Native framework with Continuous Native Generation (CNG).
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -166,18 +166,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: "Tracked majors (58) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/expo
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official expo/expo releases page publishes the Expo release history used for tracked majors."
+    source_url: "https://github.com/expo/expo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "58.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official expo/expo releases page lists Expo releases with their publication dates."
+    source_url: "https://github.com/expo/expo/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (58) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/expo
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
 unknowns:
   - Exact EAS cloud build concurrency quotas and per-update pricing vary by plan tier.
 spec:

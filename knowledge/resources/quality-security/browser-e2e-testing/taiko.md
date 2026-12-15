@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:taiko"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Taiko"
 aliases: ["taiko-browser"]
@@ -39,7 +39,7 @@ software_status:
   note: "Drives Chromium (and headless Chrome) via DevTools protocol through taiko APIs (goto, write, click, assert) from Node scripts."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -116,48 +116,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms getgauge/taiko latest stable version 1.5.2 (accessed 2026-12-12)."
-    source_url: https://github.com/getgauge/taiko/releases/tag/v1.5.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official getgauge/taiko release v1.5.2 confirms latest stable version 1.5.2 of taiko."
+    source_url: "https://github.com/getgauge/taiko/releases/tag/v1.5.2"
+    source_tier: "tier1_official_primary"
     version_scope: "1.5.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:taiko: versions.tracked_majors (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:taiko: npm registry dependencies of taiko@1.5.2: ^9.5.0 (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:taiko: npm registry dependencies of taiko@1.5.2: ^4.4.3 (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:devtools-protocol for tech:taiko: npm registry dependencies of taiko@1.5.2: 0.0.1082910 (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:taiko: npm registry dependencies of taiko@1.5.2: ^11.4.0 (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:recast for tech:taiko: npm registry dependencies of taiko@1.5.2: ^0.23.21 (source: https://registry.npmjs.org/taiko).'
-    source_url: https://registry.npmjs.org/taiko
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official getgauge/taiko releases page publishes the 1.x release history used for tracked majors of taiko."
+    source_url: "https://github.com/getgauge/taiko/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official packages/taiko/package.json in getgauge/taiko at tag v1.5.2 lists commander ^9.5.0 as a dependency of taiko."
+    source_url: "https://github.com/getgauge/taiko/blob/v1.5.2/packages/taiko/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official packages/taiko/package.json in getgauge/taiko at tag v1.5.2 lists debug ^4.4.3 as a dependency of taiko."
+    source_url: "https://github.com/getgauge/taiko/blob/v1.5.2/packages/taiko/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official packages/taiko/package.json in getgauge/taiko at tag v1.5.2 lists devtools-protocol 0.0.1082910 as a dependency of taiko."
+    source_url: "https://github.com/getgauge/taiko/blob/v1.5.2/packages/taiko/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official packages/taiko/package.json in getgauge/taiko at tag v1.5.2 lists fs-extra ^11.4.0 as a dependency of taiko."
+    source_url: "https://github.com/getgauge/taiko/blob/v1.5.2/packages/taiko/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official packages/taiko/package.json in getgauge/taiko at tag v1.5.2 lists recast ^0.23.21 as a dependency of taiko."
+    source_url: "https://github.com/getgauge/taiko/blob/v1.5.2/packages/taiko/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Taiko version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Supported browser versions and Gauge-runner integration terms change; verify for the pinned Taiko major."

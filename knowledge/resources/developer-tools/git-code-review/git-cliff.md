@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:git-cliff"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-cliff"
 aliases: ["git-cliff changelog"]
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed Rust tool turning conventional-commit history into templated changelogs and release notes."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,13 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "git-cliff reads Git commit history and metadata locally to generate changelogs; Git remains the source of truth.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:gh-cli", relation: "integrates_with", conditions: "git-cliff output commonly feeds GitHub Releases via gh or Actions steps that publish generated release notes.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "git-cliff Cargo.toml declares a Cargo workspace with git-cliff and git-cliff-core crate members."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -68,19 +75,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official orhun/git-cliff repository publishes git-cliff under the MIT licence as a changelog generator for Git repositories.", source_url: "https://github.com/orhun/git-cliff", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official git-cliff documentation documents git-cliff's official product/documentation surface.", source_url: "https://git-cliff.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms orhun/git-cliff latest stable version 2.14.2 (accessed 2026-12-12).","source_url":"https://github.com/orhun/git-cliff/releases/tag/v2.14.2","source_tier":"tier2_registry_advisory","version_scope":"2.14.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:git-cliff: versions.tracked_majors (source: https://github.com/orhun/git-cliff/releases).'
-    source_url: https://github.com/orhun/git-cliff/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official orhun/git-cliff release v2.14.2 confirms version 2.14.2 exists as a published GitHub release.", source_url: "https://github.com/orhun/git-cliff/releases/tag/v2.14.2", source_tier: "tier1_official_primary", version_scope: "2.14.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official orhun/git-cliff releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/orhun/git-cliff/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official orhun/git-cliff releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/orhun/git-cliff/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/orhun/git-cliff/releases?per_page=100&page=1). github releases orhun/git-cliff: major 0 last tag v0.10.0 published 2022-11-20; major 2 first ta…'
-    source_url: https://api.github.com/repos/orhun/git-cliff/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official git-cliff Cargo.toml declares a Cargo workspace with git-cliff and git-cliff-core crate members."
+    source_url: "https://raw.githubusercontent.com/orhun/git-cliff/main/Cargo.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check git-cliff.org or GitHub releases before citing one."
   - "Output fidelity depends on Conventional Commits adoption; nonconforming commits land in fallback/uncategorised sections."

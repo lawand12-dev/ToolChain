@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lit"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Lit"
 aliases: ["LitElement", "lit-html"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {"target_id": "tech:react", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:vue", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lit documentation compares building highly interactive apps with Lit components to doing so with a framework like Vue, while minimizing lock-in to a framework.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lit documentation describes using TypeScript with Lit via decorators and type declarations."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -71,10 +78,11 @@ security:
 evidence:
   - {id: "ev-001", claim: "Lit is distributed under the BSD-3-Clause License in the lit/lit repository on GitHub.", source_url: "https://github.com/lit/lit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Lit describes its purpose, installation, and core APIs at the official site.", source_url: "https://lit.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms lit latest stable version 3.3.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lit","source_tier":"tier2_registry_advisory","version_scope":"3.3.3","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official lit/lit release lit@3.3.3 confirms latest stable version 3.3.3.", source_url: "https://github.com/lit/lit/releases/tag/lit%403.3.3", source_tier: "tier1_official_primary", version_scope: "3.3.3", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:react documented: Lit documentation says Lit components are standard web components comparable to building apps with a framework like React, while embracing the browser native component model.", "source_url": "https://lit.dev/docs/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/lit", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-006", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/lit", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-005", claim: "Official lit/lit releases page publishes the versioned release history used for tracked majors.", source_url: "https://github.com/lit/lit/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official lit/lit releases page lists versioned releases.", source_url: "https://github.com/lit/lit/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-007", claim: "Official Lit documentation states Lit works in vanilla JavaScript or with TypeScript for better ergonomics using decorators and type declarations.", source_url: "https://lit.dev/docs/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:gemini-api
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Google Gemini API
 aliases:
@@ -72,7 +72,7 @@ software_status:
   note: Unified google-genai SDK replaces legacy google-generativeai packages and targets both Gemini Developer API and Vertex AI.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -218,96 +218,96 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: anyio<5.0.0,>=4.8.0 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:google-auth for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: google-auth[requests]<3.0.0,>=2.56.0 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pydantic<3.0.0,>=2.12.5 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: requests<3.0.0,>=2.28.1 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: tenacity<9.2.0,>=8.2.3 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: websockets<18.0,>=13.0.0 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:distro for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: distro<2,>=1.7.0 (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: aiohttp<4.0.0,>=3.10.11; extra == "aiohttp" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: httpx<1.0.0,>=0.28.1; extra == "httpx" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: protobuf; extra == "local-tokenizer" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pillow; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: torch; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: transformers; extra == "local-tokenizer-transformers" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:gemini-api: PyPI requires_dist of google-genai@3.9.0: pyopenssl; extra == "pyopenssl" (source: https://pypi.org/pypi/google-genai/json).'
-    source_url: https://pypi.org/pypi/google-genai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official googleapis/python-genai releases page publishes the Google Gemini API release history used for tracked majors, including the 3.x line."
+    source_url: "https://github.com/googleapis/python-genai/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares anyio>=4.8.0, <5.0.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares google-auth[requests]>=2.56.0, <3.0.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares pydantic>=2.12.5, <3.0.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares requests>=2.28.1, <3.0.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares tenacity>=8.2.3, <9.2.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares websockets>=13.0.0, <18.0 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares distro>=1.7.0, <2 as a core dependency."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares aiohttp>=3.10.11, <4.0.0 under extra \"aiohttp\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares httpx>=0.28.1, <1.0.0 under extra \"httpx\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares protobuf under extra \"local-tokenizer\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares pillow under extra \"local-tokenizer-transformers\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares torch under extra \"local-tokenizer-transformers\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares transformers under extra \"local-tokenizer-transformers\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official googleapis/python-genai pyproject.toml at tag v3.9.0 declares pyopenssl under extra \"pyopenssl\"."
+    source_url: "https://github.com/googleapis/python-genai/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact free-tier RPM/RPD quotas and paid per-token prices vary by Gemini Flash/Pro model version.
 spec:

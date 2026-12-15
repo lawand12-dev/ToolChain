@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ty"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ty (Astral)"
 aliases: ["astral-ty"]
@@ -39,7 +39,7 @@ software_status:
   note: "Rust implementation with `ty check` CLI and LSP server; targets Python 3.10+ code with bundled stubs, configurable rule levels, and editor integrations."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,18 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms astral-sh/ty latest stable version 1.4.0 and license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/astral-sh/ty/releases/tag/1.4.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official astral-sh/ty release 1.4.0 confirms latest stable version 1.4.0."
+    source_url: "https://github.com/astral-sh/ty/releases/tag/1.4.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.4.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ty: versions.tracked_majors (source: https://github.com/astral-sh/ty/releases).'
-    source_url: https://github.com/astral-sh/ty/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official astral-sh/ty releases page publishes the ty release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/astral-sh/ty/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable ty version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

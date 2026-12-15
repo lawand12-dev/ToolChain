@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:honggfuzz
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Honggfuzz
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Build from source with make per the README, producing the honggfuzz binary and hfuzz_cc compiler wrappers; the README states this is not an official Google product."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -84,6 +84,13 @@ relationships:
   conditions: Both are coverage-guided fuzzers for native targets; Honggfuzz emphasises multi-process feedback with hardware coverage and persistent mode.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:clang"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Building Honggfuzz on Linux requires clang (listed dependency; hfuzz_cc wrappers are clang-based)."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -109,12 +116,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-004
-  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/google/honggfuzz/releases?per_page=100&page=1). github releases google/honggfuzz: major 0 last tag 0.9 published 2017-02-14; major 2 first tag…'
-  source_url: https://api.github.com/repos/google/honggfuzz/releases?per_page=100&page=1
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official google/honggfuzz releases page publishes the tagged Honggfuzz releases listed on GitHub."
+  source_url: "https://github.com/google/honggfuzz/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Honggfuzz README lists clang among Linux dependencies and compilation wrappers hfuzz_cc/hfuzz-clang for building targets."
+  source_url: "https://github.com/google/honggfuzz/blob/master/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable Honggfuzz version was not pinned; the latest GitHub release tag seen was oss-fuzz, not a version number, so latest_stable is null.
 - Windows support is via Cygwin per the README; native Windows build steps were not pinned here.

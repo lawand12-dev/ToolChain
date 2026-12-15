@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:firecrawl
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Firecrawl
 aliases:
@@ -78,7 +78,7 @@ software_status:
   note: Verify exact self-hosting feature parity vs hosted cloud service.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: major_minor
@@ -198,72 +198,72 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
-  - id: ev-006
-    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official mendableai/firecrawl releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/mendableai/firecrawl/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mendableai/firecrawl releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/mendableai/firecrawl/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency requests."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency httpx."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: requests (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency python-dotenv."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: httpx (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency websockets."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: python-dotenv (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency nest-asyncio."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:websockets for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: websockets (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency pydantic."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: nest-asyncio (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official mendableai/firecrawl apps/python-sdk/pyproject.toml at tag main lists dependency aiohttp."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: pydantic>=2.0 (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official mendableai/firecrawl apps/js-sdk/firecrawl/package.json at tag main lists dependency axios."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/js-sdk/firecrawl/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:firecrawl: PyPI requires_dist of firecrawl@4.61.0: aiohttp (source: https://pypi.org/pypi/firecrawl/json).'
-    source_url: https://pypi.org/pypi/firecrawl/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official mendableai/firecrawl apps/js-sdk/firecrawl/package.json at tag main lists dependency zod."
+    source_url: "https://github.com/mendableai/firecrawl/blob/main/apps/js-sdk/firecrawl/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:firecrawl: npm registry dependencies of @mendable/firecrawl-js@4.59.0: axios 1.20.0 (source: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js).'
-    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:firecrawl: npm registry dependencies of @mendable/firecrawl-js@4.59.0: zod ^3.25.28 || ^4.6.6 (source: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js).'
-    source_url: https://registry.npmjs.org/%40mendable%2Ffirecrawl-js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact current repository LICENSE text (AGPL-3.0 vs MIT) and self-host feature parity require direct re-check.
   - Enterprise pricing stability beyond current credit tiers.

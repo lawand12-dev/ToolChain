@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bulma"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Bulma"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap ships CSS plus optional JavaScript components; Bulma is CSS-only with no JavaScript required.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tailwindcss", relation: "alternative_to", status: "conditional", conditions: "Tailwind composes utilities in markup; Bulma provides semantic component classes out of the box.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sass"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bulma sites can be customized with Sass variables through the documented Sass customization path."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,9 +64,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bulma is distributed under the MIT License in the jgthms/bulma repository on GitHub.", source_url: "https://github.com/jgthms/bulma/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bulma documentation covers installation, CSS variables and themes, layout, elements, components, and utilities.", source_url: "https://bulma.io/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms bulma latest stable version 1.0.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bulma","source_tier":"tier2_registry_advisory","version_scope":"1.0.4","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bulma", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bulma", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official jgthms/bulma release 1.0.4 publishes Bulma version 1.0.4.", source_url: "https://github.com/jgthms/bulma/releases/tag/1.0.4", source_tier: "tier1_official_primary", version_scope: "1.0.4", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official jgthms/bulma releases page publishes the Bulma release history used for tracked majors.", source_url: "https://github.com/jgthms/bulma/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official jgthms/bulma releases page lists Bulma releases with their publication dates.", source_url: "https://github.com/jgthms/bulma/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Bulma customization documentation includes customizing Bulma with Sass variables.", source_url: "https://bulma.io/documentation/customize/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Bulma releases."
   - "Bulma 1.x variable and theme migration specifics were not pinned in this revision."

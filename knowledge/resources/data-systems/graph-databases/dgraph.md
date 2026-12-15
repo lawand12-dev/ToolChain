@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dgraph"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "Dgraph"
 aliases: ["dgraph", "Dgraph GraphQL Database"]
@@ -44,7 +44,7 @@ software_status:
   note: "Actively maintained distributed graph database; v25.5.1 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -86,6 +86,13 @@ relationships:
     conditions: "Both store property graphs; Memgraph emphasizes in-memory Cypher speed on a single node, Dgraph emphasizes distributed GraphQL serving."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:graphql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dgraph documentation describes generating a GraphQL API and graph backend from a GraphQL schema."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -111,6 +118,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-004"
+    claim: "Official Dgraph documentation describes using Dgraph as a property graph database or leveraging the GraphQL API to generate a GraphQL API and graph backend from a GraphQL schema."
+    source_url: "https://docs.dgraph.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Enterprise feature gating versus Apache-2.0 core capabilities should be confirmed against current install licensing docs before production clustering."
 spec:

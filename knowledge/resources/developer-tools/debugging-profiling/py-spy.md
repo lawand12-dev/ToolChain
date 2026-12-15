@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:py-spy"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "py-spy"
 aliases: ["pyspy"]
@@ -21,7 +21,7 @@ external_ids:
   context7_id: "/benfred/py-spy"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/benfred/py-spy#readme"
   repository: "https://github.com/benfred/py-spy"
   changelog: "https://github.com/benfred/py-spy/releases"
   security_advisories: "https://github.com/benfred/py-spy/security/advisories"
@@ -42,7 +42,7 @@ software_status:
   note: "Actively maintained sampling profiler; v0.4.4 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -126,12 +126,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.4.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:py-spy: PyPI requires_dist of py-spy@0.4.4: numpy; extra == "test" (source: https://pypi.org/pypi/py-spy/json).'
-    source_url: https://pypi.org/pypi/py-spy/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official py-spy pyproject.toml lists numpy in the test optional-dependencies extra."
+    source_url: "https://github.com/benfred/py-spy/blob/master/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Support for very new CPython minor versions and free-threaded builds should be checked per release."
 spec:

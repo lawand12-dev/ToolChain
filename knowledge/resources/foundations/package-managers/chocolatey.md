@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chocolatey"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Chocolatey"
 aliases: ["Choco"]
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Core CLI is open source Apache-2.0; licensed extensions add business features on top."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2022-01-19"},{"major":"1","status":"current","released_at":"2022-03-18"},{"major":"2","status":"current","released_at":"2023-05-30"}]}
 fit:
   use_when:
@@ -41,29 +41,42 @@ fit:
 relationships:
   - {"target_id": "tech:nuget", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Chocolatey packages are built on NuGet infrastructure and package format.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew manages user-space packages on macOS/Linux; Chocolatey manages Windows system software.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:scoop"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Chocolatey and Scoop are both command-line package managers for Windows; Chocolatey installs system software with admin rights while Scoop installs portable apps per-user without UAC prompts."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Package install scripts run elevated; review chocolateyinstall.ps1 scripts and pin versions before provisioning machines."}
 evidence:
   - {"id": "ev-001", "claim": "The chocolatey/choco repository LICENSE states the Chocolatey CLI is distributed under the Apache License 2.0.", "source_url": "https://github.com/chocolatey/choco", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Chocolatey documentation describes Chocolatey for Windows software management, the CLI, community repository, and licensed-extension offerings.", "source_url": "https://docs.chocolatey.org/en-us/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms chocolatey/choco latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://github.com/chocolatey/choco/releases/tag/2.8.0","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chocolatey: versions.tracked_majors (source: https://github.com/chocolatey/choco/releases).'
-    source_url: https://github.com/chocolatey/choco/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official chocolatey/choco release 2.8.0 publishes Chocolatey CLI version 2.8.0.", source_url: "https://github.com/chocolatey/choco/releases/tag/2.8.0", source_tier: "tier1_official_primary", version_scope: "2.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official chocolatey/choco releases page publishes the Chocolatey release history used for tracked majors."
+    source_url: "https://github.com/chocolatey/choco/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Chocolatey pricing page describes Chocolatey commercial licensing and support offerings."
+    source_url: "https://chocolatey.org/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: context draft applied to tech:chocolatey: pricing.tiers (source: https://chocolatey.org/pricing).'
-    source_url: https://chocolatey.org/pricing
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official chocolatey/choco release 2.8.0 publishes Chocolatey CLI version 2.8.0."
+    source_url: "https://github.com/chocolatey/choco/releases/tag/2.8.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Scoop README describes Scoop as a command-line installer for Windows that installs apps from the command line."
+    source_url: "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/chocolatey/choco/releases/tag/2.8.0). GitHub GET /repos/chocolatey/choco/releases/latest tag_name=2.8.0 prerelease=false; tag stripped of leading v = 2.8…'
-    source_url: https://github.com/chocolatey/choco/releases/tag/2.8.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Chocolatey CLI minor was not recorded; check docs.chocolatey.org before scripting output."
   - "Which features require the licensed Chocolatey for Business tier was not recorded."

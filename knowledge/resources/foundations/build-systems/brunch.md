@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:brunch"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Brunch"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Brunch is a mature tool whose development pace is slow compared with webpack and Vite."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.0.1","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2019-12-16"},{"major":"4","status":"current","released_at":"2021-02-18"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:webpack", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Webpack is the general-purpose module bundler with the largest ecosystem; Brunch optimises for fast asset rebuilds.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:vite", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Vite uses native ESM and on-demand transforms for development; Brunch pre-bundles assets per its config.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Brunch package.json declares engines node >= 12.13."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Build plugins execute local code with network access for installs; pin plugin versions and review brunch-config.js hooks."}
 evidence:
   - {"id": "ev-001", "claim": "The brunch/brunch repository LICENSE states Brunch is distributed under the MIT license.", "source_url": "https://github.com/brunch/brunch", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Brunch describes itself as an HTML5 application build tool compiling, concatenating, and minifying assets with fast rebuilds.", "source_url": "https://brunch.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 5.0.1 confirmed via npm registry 'brunch' package latest dist-tag 5.0.1 (published 2026-05-06; 5.0.0 on 2026-05-01). GitHub brunch/brunch tags top out at 4.0.2 (2023), so npm is the live release channel. (accessed 2026-12-12).", "source_url": "https://www.npmjs.com/package/brunch", "source_tier": "tier1_official_primary", "version_scope": "5.0.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:brunch: versions.tracked_majors (source: https://github.com/brunch/brunch/releases).'
-    source_url: https://github.com/brunch/brunch/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official brunch/brunch releases page publishes the Brunch GitHub release history.", source_url: "https://github.com/brunch/brunch/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official brunch/brunch releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/brunch/brunch/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/brunch/brunch/releases?per_page=100&page=1). github releases brunch/brunch: major 3 last tag 3.0.0 published 2019-12-16; major 4 first tag 4.0.…'
-    source_url: https://api.github.com/repos/brunch/brunch/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official brunch/brunch releases page lists Brunch releases with their publication dates."
+    source_url: "https://github.com/brunch/brunch/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official brunch package.json declares engines node >= 12.13, so Brunch requires Node.js 12.13 or newer."
+    source_url: "https://raw.githubusercontent.com/brunch/brunch/master/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Brunch release was not recorded; check brunch.io before pinning a plugin set."
   - "Which brunch plugins your legacy build needs was not recorded."

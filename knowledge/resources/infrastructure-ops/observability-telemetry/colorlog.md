@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:colorlog"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "colorlog"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "colorlog", github_repo: "borntyping/python-colorlog"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/borntyping/python-colorlog"
   repository: "https://github.com/borntyping/python-colorlog"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 6.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.12.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-05"},{"major":"1","status":"eol","released_at":"2012-10-11","snapshot_path":"knowledge/versions/tech-colorlog/1.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"2","status":"eol","released_at":"2013-09-06","snapshot_path":"knowledge/versions/tech-colorlog/2.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"3","status":"eol","released_at":"2017-07-25","snapshot_path":"knowledge/versions/tech-colorlog/3.md","migration_url":"https://pypi.org/pypi/colorlog/json"},{"major":"4","status":"unknown","released_at":"2018-12-14"},{"major":"5","status":"unknown","released_at":"2021-04-13"},{"major":"6","status":"current","released_at":"2021-08-23"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists colorlog version 6.12.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/colorlog/json", "source_tier": "tier2_registry_advisory", "version_scope": "6.12.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 49,426,901 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/colorlog", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms colorlog module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/colorlog/json","source_tier":"tier2_registry_advisory","version_scope":"6.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:colorlog: maintainer.name, maintainer.type (source: https://pypi.org/pypi/colorlog/json).'
-    source_url: https://pypi.org/pypi/colorlog/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official borntyping/python-colorlog LICENSE at v6.12.0 states MIT license terms.", source_url: "https://github.com/borntyping/python-colorlog/blob/v6.12.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "6.12.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official borntyping/python-colorlog releases page publishes versioned releases and release activity for colorlog.", source_url: "https://github.com/borntyping/python-colorlog/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official borntyping/python-colorlog release v6.12.0 confirms latest stable version 6.12.0.", source_url: "https://github.com/borntyping/python-colorlog/releases/tag/v6.12.0", source_tier: "tier1_official_primary", version_scope: "6.12.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official borntyping/python-colorlog repository contains the colorlog source code and project documentation."
+    source_url: "https://github.com/borntyping/python-colorlog"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:colorlog: PyPI requires_dist of colorlog@6.12.0: colorama; sys_platform == "win32" (source: https://pypi.org/pypi/colorlog/json).'
-    source_url: https://pypi.org/pypi/colorlog/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official borntyping/python-colorlog setup.py at v6.12.0 declares colorama as a dependency of colorlog@6.12.0."
+    source_url: "https://github.com/borntyping/python-colorlog/blob/v6.12.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:colorlog: PyPI requires_dist of colorlog@6.12.0: mypy; extra == "development" (source: https://pypi.org/pypi/colorlog/json).'
-    source_url: https://pypi.org/pypi/colorlog/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official borntyping/python-colorlog setup.py at v6.12.0 declares mypy as a dependency of colorlog@6.12.0."
+    source_url: "https://github.com/borntyping/python-colorlog/blob/v6.12.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:colorlog: PyPI requires_dist of colorlog@6.12.0: pytest; extra == "development" (source: https://pypi.org/pypi/colorlog/json).'
-    source_url: https://pypi.org/pypi/colorlog/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official borntyping/python-colorlog setup.py at v6.12.0 declares pytest as a dependency of colorlog@6.12.0."
+    source_url: "https://github.com/borntyping/python-colorlog/blob/v6.12.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/colorlog/json). pypi releases: major 0 last published 2012-09-06; major 2 first published 2013-09-06; zero publishes since || pypi releases: major 1 l…'
-    source_url: https://pypi.org/pypi/colorlog/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official borntyping/python-colorlog releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/borntyping/python-colorlog/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

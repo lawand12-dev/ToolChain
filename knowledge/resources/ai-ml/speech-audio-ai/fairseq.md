@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fairseq"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "fairseq"
 aliases: ["fairseq (Meta AI)"]
@@ -41,7 +41,7 @@ software_status:
   note: "fairseq is in maintenance; new sequence-modelling projects should evaluate current Meta/Hugging Face stacks first."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -100,55 +100,55 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/fairseq repository is MIT licensed and presents fairseq as a sequence-modelling toolkit for translation, language modelling, and speech.", "source_url": "https://github.com/facebookresearch/fairseq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "fairseq documentation covers tasks, model architectures, training commands, and generation with pretrained checkpoints.", "source_url": "https://fairseq.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms fairseq latest stable version 0.12.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairseq/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fairseq: versions.tracked_majors (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pytorch/fairseq release v0.12.2 confirms latest stable version 0.12.2.", source_url: "https://github.com/pytorch/fairseq/releases/tag/v0.12.2", source_tier: "tier1_official_primary", version_scope: "0.12.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pytorch/fairseq releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/pytorch/fairseq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: cython (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: hydra-core (<1.1,>=1.0.7) (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: omegaconf (<2.1) (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: regex (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: tqdm (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: torchaudio (>=0.8.0) (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:fairseq: PyPI requires_dist of fairseq@0.12.2: numpy (<1.20.0) ; python_version < "3.7" (source: https://pypi.org/pypi/fairseq/json).'
-    source_url: https://pypi.org/pypi/fairseq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists cython as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists hydra-core>=1.0.7,<1.1 as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists omegaconf<2.1 as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists regex as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists tqdm as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists torchaudio>=0.8.0 as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official fairseq setup.py at tag v0.12.2 lists numpy<1.20.0 for python_version<3.7 as a dependency."
+    source_url: "https://github.com/pytorch/fairseq/blob/v0.12.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported torch/CUDA/Python combinations are frozen to older stacks; upstream guidance for successor libraries is not pinned in this record."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

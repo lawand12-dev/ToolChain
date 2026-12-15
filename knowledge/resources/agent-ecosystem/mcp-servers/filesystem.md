@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:filesystem"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "Filesystem MCP Server"
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: "Actively released 2.x line serving both 2026-07-28 and 2025-era stdio clients; requires Node >=24."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -159,18 +159,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for mcp:filesystem: npm registry dependencies of @modelcontextprotocol/server-filesystem@2.4.3: minimatch ^11.0.8 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official @modelcontextprotocol/server-filesystem package.json in modelcontextprotocol/servers lists minimatch ^11.0.8 in dependencies."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:filesystem: npm registry dependencies of @modelcontextprotocol/server-filesystem@2.4.3: zod ^4.2.0 (source: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem).'
-    source_url: https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @modelcontextprotocol/server-filesystem package.json in modelcontextprotocol/servers lists zod ^4.2.0 in dependencies."
+    source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "License transition means some older contributions remain MIT; per-file headers may differ from the Apache-2.0 headline."
 spec:

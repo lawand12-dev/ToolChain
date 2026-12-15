@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:symfony"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Symfony"
 aliases: ["Symfony PHP"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: "tech:laravel", relation: "alternative_to", status: "conditional", conditions: "Symfony and Laravel are both full-stack PHP frameworks with different conventions and ecosystems.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Symfony applications run on PHP.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:composer"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Symfony projects are created and dependencies managed with Composer (composer create-project symfony/skeleton)."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -73,19 +80,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Symfony is distributed under the MIT License in the symfony/symfony repository on GitHub.", source_url: "https://github.com/symfony/symfony/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Symfony setup documentation covers creating projects, routing, controllers, and configuration.", source_url: "https://symfony.com/doc/current/setup.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms symfony/symfony latest stable version 8.2.1 (accessed 2026-12-12).","source_url":"https://github.com/symfony/symfony/releases/tag/v8.2.1","source_tier":"tier2_registry_advisory","version_scope":"8.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:symfony: versions.tracked_majors (source: https://github.com/symfony/symfony/releases).'
-    source_url: https://github.com/symfony/symfony/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official symfony/symfony GitHub release v8.2.1 confirms latest stable version 8.2.1.", source_url: "https://github.com/symfony/symfony/releases/tag/v8.2.1", source_tier: "tier1_official_primary", version_scope: "8.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official symfony/symfony GitHub releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/symfony/symfony/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Symfony releases page lists Symfony framework releases."
+    source_url: "https://symfony.com/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/symfony/releases/4.4). endoflife.date product ''symfony'' (https://endoflife.date/api/v1/products/symfony), latest cycle ''8.2'', observe…'
-    source_url: https://endoflife.date/api/v1/products/symfony/releases/4.4
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Symfony setup documentation instructs creating projects with composer create-project symfony/skeleton."
+    source_url: "https://symfony.com/doc/current/setup.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Symfony releases."
   - "Exact current LTS version support window was not pinned in this revision."

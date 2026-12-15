@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flyte"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Flyte"
 aliases: ["Flyte (flytekit)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Type-safe workflow orchestration (flytekit tasks/workflows registered to a Flyte backend on Kubernetes) from the LF AI & Data ecosystem."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -175,169 +175,169 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The flyteorg/flyte repository is Apache-2.0 licensed and presents Flyte as a workflow orchestration platform for ML and data pipelines.", "source_url": "https://github.com/flyteorg/flyte", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Flyte documentation covers flytekit tasks/workflows, registration, and deploying/running workflows on a Flyte backend.", "source_url": "https://docs.flyte.org", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms flytekit latest stable version 1.16.32 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flytekit/json","source_tier":"tier2_registry_advisory","version_scope":"1.16.32","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flyte: versions.tracked_majors (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official flyteorg/flytekit release v1.16.32 confirms version 1.16.32.", source_url: "https://github.com/flyteorg/flytekit/releases/tag/v1.16.32", source_tier: "tier1_official_primary", version_scope: "1.16.32", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official flyteorg/flytekit releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/flyteorg/flytekit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares cachetools for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:flyte: PyPI requires_dist of flytekit@1.16.32: cachetools>=5.3.3 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares click for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:flyte: PyPI requires_dist of flytekit@1.16.32: click>=6.6 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares cloudpickle for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:flyte: PyPI requires_dist of flytekit@1.16.32: cloudpickle>=2.0.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares croniter for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:flyte: PyPI requires_dist of flytekit@1.16.32: croniter>=0.3.20 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares docstring-parser for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:flyte: PyPI requires_dist of flytekit@1.16.32: docstring-parser>=0.9.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares fsspec for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:flyte: PyPI requires_dist of flytekit@1.16.32: fsspec>=2024.9.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares grpcio for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:flyte: PyPI requires_dist of flytekit@1.16.32: grpcio (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares importlib-metadata for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:flyte: PyPI requires_dist of flytekit@1.16.32: importlib-metadata (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares joblib for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:flyte: PyPI requires_dist of flytekit@1.16.32: joblib (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares keyring for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:keyring for tech:flyte: PyPI requires_dist of flytekit@1.16.32: keyring>=18.0.1 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares markdown-it-py for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it-py for tech:flyte: PyPI requires_dist of flytekit@1.16.32: markdown-it-py (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares marshmallow for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:flyte: PyPI requires_dist of flytekit@1.16.32: marshmallow<4,>=3 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares mashumaro for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:mashumaro for tech:flyte: PyPI requires_dist of flytekit@1.16.32: mashumaro>=3.15 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares msgpack for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:flyte: PyPI requires_dist of flytekit@1.16.32: msgpack>=1.1.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares protobuf for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:flyte: PyPI requires_dist of flytekit@1.16.32: protobuf!=4.25.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares pygments for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:flyte: PyPI requires_dist of flytekit@1.16.32: pygments (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares python-json-logger for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:python-json-logger for tech:flyte: PyPI requires_dist of flytekit@1.16.32: python-json-logger>=2.0.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares pyyaml for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:flyte: PyPI requires_dist of flytekit@1.16.32: pyyaml!=5.4.0,!=5.4.1,!=6.0.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares requests for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:flyte: PyPI requires_dist of flytekit@1.16.32: requests>=2.18.4 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares rich for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:flyte: PyPI requires_dist of flytekit@1.16.32: rich (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares rich_click for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:rich-click for tech:flyte: PyPI requires_dist of flytekit@1.16.32: rich_click (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares s3fs for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:flyte: PyPI requires_dist of flytekit@1.16.32: s3fs>=2024.9.0 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares urllib3 for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:flyte: PyPI requires_dist of flytekit@1.16.32: urllib3>=1.22 (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares httpx for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:flyte: PyPI requires_dist of flytekit@1.16.32: httpx; extra == "agent" (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official flyteorg/flytekit pyproject.toml at v1.16.32 declares prometheus-client for flytekit@1.16.32."
+    source_url: "https://github.com/flyteorg/flytekit/blob/v1.16.32/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:flyte: PyPI requires_dist of flytekit@1.16.32: prometheus-client; extra == "agent" (source: https://pypi.org/pypi/flytekit/json).'
-    source_url: https://pypi.org/pypi/flytekit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official flyteorg/flytekit releases page publishes the release history used to classify tracked-major lifecycle status."
+    source_url: "https://github.com/flyteorg/flytekit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/flyteorg/flyte/releases?per_page=100&page=1). github releases flyteorg/flyte: major 0 last tag v0.19.4 published 2022-04-15; major 2 first tag…'
-    source_url: https://api.github.com/repos/flyteorg/flyte/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Backend components, flytekit APIs, and registration tooling evolve across releases; pin flytekit with the Flyte backend/container versions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:snyk-cli"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Snyk CLI"
 aliases: ["snyk"]
@@ -51,7 +51,7 @@ software_status:
   note: "Actively maintained CLI on the 1.x line; v1.1309.1 verified on 2026-12-11 (GitHub release matches npm snyk latest)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -141,12 +141,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:sentry for tech:snyk-cli: npm registry dependencies of snyk@1.1309.1: @sentry/node ^7.120.4 (source: https://registry.npmjs.org/snyk).'
-    source_url: https://registry.npmjs.org/snyk
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official snyk/cli package manifest at v1.1309.1 lists @sentry/node ^7.120.4 as a dependency."
+    source_url: "https://github.com/snyk/cli/blob/v1.1309.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Current plan limits (tests/month, repos) and per-product entitlements should be checked against your Snyk plan before gating CI."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:skills-cli"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Skills CLI"
 aliases: ["skills", "npx skills"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained by Vercel Labs; v1.10.1 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -124,12 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:skills-cli: npm registry dependencies of skills@1.10.1: yaml ^2.9.1 (source: https://registry.npmjs.org/skills).'
-    source_url: https://registry.npmjs.org/skills
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official vercel-labs/skills package manifest at v1.10.1 lists yaml ^2.9.1 as a dependency of skills@1.10.1."
+    source_url: "https://github.com/vercel-labs/skills/blob/v1.10.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Which agent target directories each skills release writes to can change; verify with `skills add --help` for your pinned version."
 spec:

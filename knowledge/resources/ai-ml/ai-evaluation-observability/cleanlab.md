@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cleanlab"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Cleanlab"
 aliases: ["cleanlab (Data-Centric AI)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Data-centric AI toolkit (confident learning, dataset health) for classification data quality before training."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,61 +106,61 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The cleanlab/cleanlab repository is Apache-2.0 licensed and presents Cleanlab for data-centric AI.", "source_url": "https://github.com/cleanlab/cleanlab", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cleanlab documentation covers finding label errors and assessing dataset health.", "source_url": "https://docs.cleanlab.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cleanlab latest stable version 2.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cleanlab/json","source_tier":"tier2_registry_advisory","version_scope":"2.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cleanlab: versions.tracked_majors (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: numpy>=1.22 (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: scikit-learn>=1.1 (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: tqdm>=4.53.0 (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: pandas>=1.4.0 (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:termcolor for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: termcolor>=2.4.0 (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: datasets>=2.7.0; extra == "all" (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:cleanlab: PyPI requires_dist of cleanlab@2.9.0: matplotlib>=3.5.1; extra == "all" (source: https://pypi.org/pypi/cleanlab/json).'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cleanlab/json). pypi releases: major 0 last published 2020-02-17; major 1 first published 2021-04-18; zero publishes since'
-    source_url: https://pypi.org/pypi/cleanlab/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official cleanlab/cleanlab release v2.9.0 confirms latest stable version 2.9.0.", source_url: "https://github.com/cleanlab/cleanlab/releases/tag/v2.9.0", source_tier: "tier1_official_primary", version_scope: "2.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cleanlab/cleanlab releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/cleanlab/cleanlab/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency numpy."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency scikit-learn."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency tqdm."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency pandas."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cleanlab/cleanlab pyproject.toml at tag v2.9.0 lists dependency termcolor."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency datasets."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official cleanlab/cleanlab setup.py at tag v2.9.0 lists dependency matplotlib."
+    source_url: "https://github.com/cleanlab/cleanlab/blob/v2.9.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official cleanlab/cleanlab releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/cleanlab/cleanlab/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Issue-detection APIs and supported task types evolve across majors; pin cleanlab and snapshot expected issue formats."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mockoon"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Mockoon"
 aliases: ["mockoon mock api"]
@@ -42,7 +42,7 @@ software_status:
   note: "Runs mock REST servers from portable environment files in a desktop app, library, CLI, and deployable images."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -93,6 +93,13 @@ fit:
 relationships:
   - {target_id: "tech:bruno", relation: "alternative_to", conditions: "Both work developer-side with HTTP APIs; Mockoon serves mock responses, Bruno sends real requests from collections.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:msw", relation: "alternative_to", conditions: "Both mock APIs for development; Mockoon runs a standalone configurable server, MSW intercepts requests in app code and tests.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Run Mockoon CLI via the official mockoon/cli Docker image for headless, CI, or cloud deployments."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   permissions_required: ["network_listen", "filesystem_read", "filesystem_write"]
@@ -100,25 +107,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official mockoon/mockoon repository publishes Mockoon under the Mozilla Public License 2.0 terms.", source_url: "https://github.com/mockoon/mockoon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mockoon README describes the desktop app, CLI, environments, and running mock REST APIs locally.", source_url: "https://github.com/mockoon/mockoon/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mockoon/mockoon latest stable version 9.11.0 (accessed 2026-12-12).","source_url":"https://github.com/mockoon/mockoon/releases/tag/v9.11.0","source_tier":"tier2_registry_advisory","version_scope":"9.11.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mockoon: versions.tracked_majors (source: https://github.com/mockoon/mockoon/releases).'
-    source_url: https://github.com/mockoon/mockoon/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mockoon/mockoon release v9.11.0 confirms latest stable version 9.11.0.", source_url: "https://github.com/mockoon/mockoon/releases/tag/v9.11.0", source_tier: "tier1_official_primary", version_scope: "9.11.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mockoon/mockoon releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/mockoon/mockoon/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:mockoon: pricing.tiers (source: https://mockoon.com/pricing/).'
     source_url: https://mockoon.com/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1). github releases mockoon/mockoon: major 0 last tag v0.4.0 published 2018-08-07; major 3 first tag…'
-    source_url: https://api.github.com/repos/mockoon/mockoon/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official mockoon/mockoon releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/mockoon/mockoon/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Mockoon README states the Mockoon CLI is available as an official Docker image (mockoon/cli) and recommends the Docker image for cloud functions and serverless environments."
+    source_url: "https://raw.githubusercontent.com/mockoon/mockoon/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Free versus Pro feature boundaries change over time; verify current terms before standardising on Pro features."

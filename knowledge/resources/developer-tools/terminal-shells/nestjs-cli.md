@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nestjs-cli"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "NestJS CLI"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 12.0.15 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"12.0.15","lts":null,"tracked_majors":[{"major":"5","status":"eol","released_at":"2018-09-17"},{"major":"6","status":"eol","released_at":"2019-03-17","snapshot_path":"knowledge/versions/tech-nestjs-cli/6.md","migration_url":"https://registry.npmjs.org/%40nestjs%2Fcli"},{"major":"7","status":"eol","released_at":"2020-03-18","snapshot_path":"knowledge/versions/tech-nestjs-cli/7.md","migration_url":"https://registry.npmjs.org/%40nestjs%2Fcli"},{"major":"8","status":"eol","released_at":"2021-07-07","snapshot_path":"knowledge/versions/tech-nestjs-cli/8.md","migration_url":"https://registry.npmjs.org/%40nestjs%2Fcli"},{"major":"9","status":"eol","released_at":"2022-07-08","snapshot_path":"knowledge/versions/tech-nestjs-cli/9.md","migration_url":"https://registry.npmjs.org/%40nestjs%2Fcli"},{"major":"10","status":"unknown","released_at":"2023-06-15"},{"major":"11","status":"unknown","released_at":"2025-01-20"},{"major":"12","status":"current","released_at":"2026-08-27"}]}
 fit:
   use_when:
@@ -56,56 +56,56 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @nestjs/cli version 12.0.15 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@nestjs%2fcli", "source_tier": "tier2_registry_advisory", "version_scope": "12.0.15", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 13,480,934 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@nestjs%2Fcli", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:nestjs-cli: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/nestjs/nest-cli).'
-    source_url: https://github.com/nestjs/nest-cli
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official nest-cli LICENSE at tag 12.0.15 states MIT license terms for @nestjs/cli 12.0.15.", source_url: "https://github.com/nestjs/nest-cli/blob/12.0.15/LICENSE", source_tier: "tier1_official_primary", version_scope: "12.0.15", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official nestjs/nest-cli GitHub repository page shows 2,211 stars, demand evidence for @nestjs/cli.", source_url: "https://github.com/nestjs/nest-cli", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official nestjs/nest-cli repository is the project repository maintained by NestJS."
+    source_url: "https://github.com/nestjs/nest-cli"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: chokidar 5.0.0 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official @nestjs/cli package.json at tag 12.0.15 lists chokidar 5.0.0 as a dependency."
+    source_url: "https://github.com/nestjs/nest-cli/blob/12.0.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.0.15"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @nestjs/cli package.json at tag 12.0.15 lists commander 15.1.0 as a dependency."
+    source_url: "https://github.com/nestjs/nest-cli/blob/12.0.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.0.15"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @nestjs/cli package.json at tag 12.0.15 lists minimatch 11.0.9 as a dependency."
+    source_url: "https://github.com/nestjs/nest-cli/blob/12.0.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.0.15"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @nestjs/cli package.json at tag 12.0.15 lists ora 9.4.1 as a dependency."
+    source_url: "https://github.com/nestjs/nest-cli/blob/12.0.15/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.0.15"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nestjs/nest-cli releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/nestjs/nest-cli/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: commander 15.1.0 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: minimatch 11.0.9 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:nestjs-cli: npm registry dependencies of @nestjs/cli@12.0.15: ora 9.4.1 (source: https://registry.npmjs.org/%40nestjs%2Fcli).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:nestjs-cli: versions.tracked_majors (source: https://github.com/nestjs/nest-cli/releases).'
-    source_url: https://github.com/nestjs/nest-cli/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/nestjs/nest-cli). README for nestjs/nest-cli describes “The Nest CLI: create NestJS applications, generate modules, controllers and CRUD resources, and build, run…'
     source_url: https://github.com/nestjs/nest-cli
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40nestjs%2Fcli). npm time: major 5 last published 2019-01-18; major 7 first published 2020-03-13; zero publishes since || npm time: major 6 last…'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-010"
+    claim: "Official nestjs/nest-cli releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/nestjs/nest-cli/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

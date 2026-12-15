@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:toxiproxy"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Toxiproxy"
 aliases: ["shopify-toxiproxy"]
@@ -39,7 +39,7 @@ software_status:
   note: "toxiproxy-server + CLI/API manage proxies/toxins; client libraries integrate tests (Go/Ruby/Python ecosystem)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,24 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms Shopify/toxiproxy latest stable version 2.13.0 (accessed 2026-12-12)."
-    source_url: https://github.com/Shopify/toxiproxy/releases/tag/v2.13.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Shopify/toxiproxy release v2.13.0 confirms latest stable version 2.13.0."
+    source_url: "https://github.com/Shopify/toxiproxy/releases/tag/v2.13.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.13.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:toxiproxy: links.documentation (source: https://github.com/Shopify/toxiproxy).'
-    source_url: https://github.com/Shopify/toxiproxy
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Shopify/toxiproxy repository documents Toxiproxy, its proxies, and toxin-based fault simulation."
+    source_url: "https://github.com/Shopify/toxiproxy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:toxiproxy: versions.tracked_majors (source: https://github.com/Shopify/toxiproxy/releases).'
-    source_url: https://github.com/Shopify/toxiproxy/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Shopify/toxiproxy releases page publishes the Toxiproxy release history used for tracked majors, including the 2.x line."
+    source_url: "https://github.com/Shopify/toxiproxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Toxiproxy version was not pinned in this entry; check GitHub releases before pinning."
   - "Client library maturity varies by language; verify the client you import."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fairlearn"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Fairlearn"
 aliases: ["Fairlearn"]
@@ -41,7 +41,7 @@ software_status:
   note: "Assessment (MetricFrame, demographic parity/equalized odds) and mitigation (reductions, threshold optimizers) for tabular ML models."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,43 +92,43 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The fairlearn/fairlearn repository is BSD-3-Clause licensed and presents Fairlearn for assessing and improving fairness in ML.", "source_url": "https://github.com/fairlearn/fairlearn", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Fairlearn documentation covers fairness metrics, MetricFrame assessment, and mitigation algorithms.", "source_url": "https://fairlearn.org/main/user_guide/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms fairlearn latest stable version 0.15.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fairlearn/json","source_tier":"tier2_registry_advisory","version_scope":"0.15.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fairlearn: versions.tracked_majors (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: narwhals>=1.14.0 (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: numpy>=1.24.4 (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: pandas>=2.0.3 (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: scikit-learn>=1.6.0 (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:fairlearn: PyPI requires_dist of fairlearn@0.15.0: scipy>=1.9.3 (source: https://pypi.org/pypi/fairlearn/json).'
-    source_url: https://pypi.org/pypi/fairlearn/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official fairlearn/fairlearn release v0.15.0 confirms latest stable version 0.15.0 of fairlearn.", source_url: "https://github.com/fairlearn/fairlearn/releases/tag/v0.15.0", source_tier: "tier1_official_primary", version_scope: "0.15.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fairlearn/fairlearn releases page publishes the 0.x release history used for tracked majors of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml in fairlearn/fairlearn at tag v0.15.0 lists narwhals>=1.14.0 as a dependency of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/blob/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in fairlearn/fairlearn at tag v0.15.0 lists numpy>=1.24.4 as a dependency of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/blob/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml in fairlearn/fairlearn at tag v0.15.0 lists pandas>=2.0.3 as a dependency of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/blob/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml in fairlearn/fairlearn at tag v0.15.0 lists scikit-learn>=1.6.0 as a dependency of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/blob/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml in fairlearn/fairlearn at tag v0.15.0 lists scipy>=1.9.3 as a dependency of fairlearn."
+    source_url: "https://github.com/fairlearn/fairlearn/blob/v0.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.15.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Fairness metric definitions, mitigation constraints, and estimator wrappers evolve across releases; pin fairlearn with scikit-learn and record the chosen fairness definitions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

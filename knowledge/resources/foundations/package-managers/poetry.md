@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:poetry"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Poetry"
 aliases: []
@@ -27,7 +27,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Manages pyproject.toml dependencies plus poetry.lock and per-project venvs."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"2.5.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-01"},{"major":"1","status":"unknown","released_at":"2019-12-12"},{"major":"2","status":"current","released_at":"2025-01-05"}]}
 fit:
   use_when:
@@ -42,23 +42,36 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Poetry manages Python projects: interpreter selection, venvs, dependencies, and builds via pyproject.toml.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:uv", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "uv is a faster Rust-based alternative covering installation, locking, and environment management.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:pipenv"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Poetry and Pipenv both manage Python dependencies and virtual environments from project files; Poetry uses pyproject.toml and poetry.lock."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Review poetry.lock diffs on upgrades and use --no-interaction in CI; audit resolved packages like any dependency set."}
 evidence:
   - {"id": "ev-001", "claim": "The python-poetry/poetry repository LICENSE states Poetry is distributed under the MIT License.", "source_url": "https://github.com/python-poetry/poetry/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Poetry documentation describes dependency management, packaging, and publishing for Python projects via pyproject.toml.", "source_url": "https://python-poetry.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.5.3 confirmed via Official Poetry GitHub releases: newest entry 2.5.3 with poetry-2.5.3 wheels/sdist (above 2.5.0, 2.4.0). (accessed 2026-12-12).", "source_url": "https://github.com/python-poetry/poetry/releases", "source_tier": "tier1_official_primary", "version_scope": "2.5.3", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:poetry: versions.tracked_majors (source: https://github.com/python-poetry/poetry/releases).'
-    source_url: https://github.com/python-poetry/poetry/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official python-poetry/poetry releases page publishes the Poetry release history used for tracked majors."
+    source_url: "https://github.com/python-poetry/poetry/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/python-poetry/poetry/releases?per_page=100&page=1). github releases python-poetry/poetry: major 0 last tag 0.12.17 published 2019-07-03; major…'
-    source_url: https://api.github.com/repos/python-poetry/poetry/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-poetry/poetry releases page lists versioned Poetry releases."
+    source_url: "https://github.com/python-poetry/poetry/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Pipenv documentation describes Pipenv as a Python packaging and dependency-management tool."
+    source_url: "https://pipenv.pypa.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Poetry minor release was not recorded; check python-poetry.org changelog before pinning."
 spec:

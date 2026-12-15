@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:strongswan"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "strongSwan"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Open-source upstream releasing 5.x/6.x trains; exact license variant (only/or-later) is not pinned here — check official source headers before redistributing."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Kernel IPsec VPN alternative to OpenVPN/TLS remote-access stacks when peers/networks are IPsec-native and IKEv2 client support fits."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:openssl"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Use the OpenSSL command for PKCS#12 container generation in the documented strongSwan pki workflow."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,24 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms strongswan/strongswan latest stable version 6.2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/strongswan/strongswan/releases/tag/6.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official strongswan/strongswan release 6.2.0 corresponds to recorded latest stable version 6.2.0."
+    source_url: "https://github.com/strongswan/strongswan/releases/tag/6.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "6.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:strongswan: versions.tracked_majors (source: https://github.com/strongswan/strongswan/releases).'
-    source_url: https://github.com/strongswan/strongswan/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official strongswan/strongswan releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/strongswan/strongswan/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LICENSE file in the strongswan/strongswan repository states strongSwan is free software under the GNU General Public License version 2 or later, with exceptions for the des, md4, and md5 plugins."
+    source_url: "https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:strongswan: license.spdx (source: https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/strongswan/strongswan/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official strongSwan README notes the pki tool is not able to create PKCS#12 containers so openssl must be used, showing an openssl pkcs12 -export example."
+    source_url: "https://raw.githubusercontent.com/strongswan/strongswan/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX license expression and latest strongSwan release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

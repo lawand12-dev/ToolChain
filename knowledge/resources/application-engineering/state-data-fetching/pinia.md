@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pinia"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Pinia"
 aliases: ["Pinia State for Vue"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,20 @@ fit:
     - {statement: "Composition-style stores are flexible, so teams still need conventions for cross-store of ownership.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:vue", relation: "requires", status: "verified", conditions: "Pinia stores are built on Vue 3 reactivity and installed as a Vue plugin.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nuxt"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pinia supports Nuxt 3 and 4 through the @pinia/nuxt module."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:vuex"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pinia is the Vue state library that supersedes Vuex, with an official migration guide from Vuex 4."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,8 +84,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pinia is distributed under the MIT License in the vuejs/pinia repository on GitHub.", source_url: "https://github.com/vuejs/pinia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Pinia describes its purpose, installation, and core APIs at the official site.", source_url: "https://pinia.vuejs.org/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms pinia latest stable version 4.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pinia","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/pinia", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official vuejs/pinia release v4.1.0 confirms latest stable version 4.1.0.", source_url: "https://github.com/vuejs/pinia/releases/tag/v4.1.0", source_tier: "tier1_official_primary", version_scope: "4.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official vuejs/pinia releases page publishes the Pinia release history used for tracked majors.", source_url: "https://github.com/vuejs/pinia/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Pinia documentation describes using Pinia in Nuxt apps, including installing the @pinia/nuxt module.", source_url: "https://pinia.vuejs.org/ssr/nuxt.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Pinia documentation covers migrating from Vuex to Pinia.", source_url: "https://pinia.vuejs.org/cookbook/migration-vuex.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

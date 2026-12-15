@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chaos-mesh"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Chaos Mesh"
 aliases: ["chaos-mesh-cncf"]
@@ -39,7 +39,7 @@ software_status:
   note: "Install via Helm into a cluster; faults are Chaos CRs (NetworkChaos/PodChaos/etc.) scoped by selectors."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,18 +106,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms chaos-mesh/chaos-mesh latest stable version 2.8.9 (accessed 2026-12-12)."
-    source_url: https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official chaos-mesh/chaos-mesh release v2.8.9 confirms Chaos Mesh version 2.8.9."
+    source_url: "https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9"
+    source_tier: "tier1_official_primary"
     version_scope: "2.8.9"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chaos-mesh: versions.tracked_majors (source: https://github.com/chaos-mesh/chaos-mesh/releases).'
-    source_url: https://github.com/chaos-mesh/chaos-mesh/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official chaos-mesh/chaos-mesh releases page lists versioned releases with publication dates, supporting the tracked-major release dates (2.x)."
+    source_url: "https://github.com/chaos-mesh/chaos-mesh/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Chaos Mesh version was not pinned in this entry; check GitHub releases/Helm charts before pinning."
   - "Supported Kubernetes versions/CRD upgrades constrain installs; verify per cluster."

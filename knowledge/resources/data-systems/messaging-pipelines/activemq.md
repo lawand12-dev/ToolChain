@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:activemq
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache ActiveMQ"
 aliases: ["ActiveMQ"]
@@ -36,13 +36,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "6.4.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "6"
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "Java applications need a self-hosted JMS broker with queues, topics, and durable store-and-forward delivery.", evidence_ids: ["ev-002"]}
@@ -54,6 +57,7 @@ fit:
 relationships:
   - {target_id: tech:rabbitmq, relation: alternative_to, status: conditional, conditions: "Both broker messages to workers; ActiveMQ Classic centers on JMS while RabbitMQ centers on AMQP routing and exchanges.", evidence_ids: ["ev-002"]}
   - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Both move messages between systems; ActiveMQ is a traditional broker while Kafka is a replayable partitioned log.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:java", relation: "requires", source_version_range: null, target_version_range: null, conditions: "ActiveMQ Classic 6.4.0 lists Java compatibility 17, 21, and 25 (25+ recommended for Virtual Threads).", status: "verified", evidence_ids: ["ev-004"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -67,6 +71,7 @@ evidence:
   - {id: ev-001, claim: "Apache ActiveMQ GitHub repository publishes ActiveMQ under the Apache License 2.0.", source_url: "https://github.com/apache/activemq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ActiveMQ Classic documentation covers brokers, queues, topics, persistence, and clustering.", source_url: "https://activemq.apache.org/components/classic/documentation", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 6.4.0 confirmed via Official ActiveMQ homepage news: 'ActiveMQ 6.4.0 Release ... starting the 6.4.x series' (Oct 27 2026); GitHub latest release tag activemq-6.4.0 and Maven Central activemq-broker release 6.4.0 agree. Classic 5.19.x…", "source_url": "https://activemq.apache.org/", "source_tier": "tier1_official_primary", "version_scope": "6.4.0", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official ActiveMQ Classic 6.4.0 download page lists Java compatibility: 17, 21, 25 (25+ recommended for Virtual Threads).", source_url: "https://activemq.apache.org/components/classic/download/classic-06-04-00", source_tier: "tier1_official_primary", version_scope: "6.4.0", observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ActiveMQ Classic migration guidance toward Artemis and managed offerings were not verified in this record."

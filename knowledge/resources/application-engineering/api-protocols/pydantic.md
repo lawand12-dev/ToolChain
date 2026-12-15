@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pydantic"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pydantic"
 aliases:
@@ -54,7 +54,7 @@ software_status:
   note: "v2.14.x is current; v1.10.27 (Oct 2026) was the final v1 release and v1 support ends after it."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -146,12 +146,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:email-validator for tech:pydantic: PyPI requires_dist of pydantic@2.14.4: email-validator>=2.0.0; extra == "email" (source: https://pypi.org/pypi/pydantic/json).'
-    source_url: https://pypi.org/pypi/pydantic/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official pydantic/pydantic pyproject.toml at v2.14.4 defines the email extra with email-validator>=2.0.0."
+    source_url: "https://github.com/pydantic/pydantic/blob/v2.14.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Python 3.15 support was initial in 2.14.0b1; verify wheel availability for newer CPython versions."
 spec:

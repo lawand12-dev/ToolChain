@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sonarqube"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "SonarQube"
 aliases: ["sonarqube-server", "sonar"]
@@ -55,7 +55,7 @@ software_status:
   note: "Analysis runs via scanners in CI; the server stores issues, metrics, and quality-gate results."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,6 +103,20 @@ relationships:
     conditions: "Compare SonarQube's platform quality gates with Semgrep's lightweight pattern SAST."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Run SonarQube analysis in GitHub Actions using the documented CI integration setup."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:jenkins"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Add SonarQube analysis to a Jenkins job using the documented Jenkins integration."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -122,30 +136,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms SonarSource/sonarqube latest stable version 26.12.0.136340 and license LGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/SonarSource/sonarqube/releases/tag/26.12.0.136340
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official SonarSource/sonarqube release 26.12.0.136340 corresponds to recorded latest stable version 26.12.0.136340."
+    source_url: "https://github.com/SonarSource/sonarqube/releases/tag/26.12.0.136340"
+    source_tier: "tier1_official_primary"
     version_scope: "26.12.0.136340"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sonarqube: versions.tracked_majors (source: https://github.com/SonarSource/sonarqube/releases).'
-    source_url: https://github.com/SonarSource/sonarqube/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official SonarSource/sonarqube releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/SonarSource/sonarqube/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:sonarqube: pricing.tiers (source: https://www.sonarsource.com/plans-and-pricing/).'
     source_url: https://www.sonarsource.com/plans-and-pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1). github releases SonarSource/sonarqube: major 7 last tag 7.9.6 published 2021-03-30; major…'
-    source_url: https://api.github.com/repos/SonarSource/sonarqube/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official SonarSource/sonarqube releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/SonarSource/sonarqube/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official SonarQube Server documentation provides a dedicated GitHub Actions page under CI tools integration for analyzing source code."
+    source_url: "https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/github-actions"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official SonarQube Server documentation provides a Jenkins integration page covering key features, setting up Jenkins, and adding analysis to a Jenkins job."
+    source_url: "https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/jenkins-integration"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX/license for the SonarQube edition you deploy was not pinned here; Community and commercial editions differ, so confirm terms before production use."
   - "Exact latest stable SonarQube version and official Docker image tag were not pinned in this entry; check SonarSource download/Docker Hub pages."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prism"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "Prism (Stoplight)"
 aliases: ["stoplight prism", "prism mock server"]
@@ -35,7 +35,7 @@ software_status:
   note: "Turns an OpenAPI document into a validating mock server or a contract-checking proxy for upstream APIs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,12 +48,12 @@ versions:
       status: eol
       released_at: '2018-03-22'
       snapshot_path: "knowledge/versions/tech-prism/2.md"
-      migration_url: "https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1"
+      migration_url: "https://github.com/stoplightio/prism/releases"
     - major: '3'
       status: eol
       released_at: '2019-07-16'
       snapshot_path: "knowledge/versions/tech-prism/3.md"
-      migration_url: "https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1"
+      migration_url: "https://github.com/stoplightio/prism/releases"
     - major: '4'
       status: unknown
       released_at: '2020-08-25'
@@ -80,19 +80,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official stoplightio/prism repository publishes Prism under the MIT licence.", source_url: "https://github.com/stoplightio/prism", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Prism README documents mock and proxy modes driven by OpenAPI documents, validation, and examples.", source_url: "https://github.com/stoplightio/prism/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms stoplightio/prism latest stable version 5.16.0 (accessed 2026-12-12).","source_url":"https://github.com/stoplightio/prism/releases/tag/v5.16.0","source_tier":"tier2_registry_advisory","version_scope":"5.16.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prism: versions.tracked_majors (source: https://github.com/stoplightio/prism/releases).'
-    source_url: https://github.com/stoplightio/prism/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official stoplightio/prism release v5.16.0 confirms latest stable version 5.16.0.", source_url: "https://github.com/stoplightio/prism/releases/tag/v5.16.0", source_tier: "tier1_official_primary", version_scope: "5.16.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official stoplightio/prism releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/stoplightio/prism/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1). github releases stoplightio/prism: major 0 last tag v0.6.21 published 2017-04-20; major 3 firs…'
-    source_url: https://api.github.com/repos/stoplightio/prism/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for stoplightio/prism releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/stoplightio/prism/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

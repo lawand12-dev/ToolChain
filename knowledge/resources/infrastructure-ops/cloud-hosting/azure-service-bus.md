@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:azure-service-bus"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@azure/service-bus"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.10.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "7.10.0", lts: null, tracked_majors: [{"major": "7", "status": "current", "released_at": "2020-11-23"}]}
 fit:
   use_when:
@@ -46,29 +46,29 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @azure/service-bus version 7.10.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "7.10.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,119,327 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40azure%2Fservice-bus", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official Azure/azure-sdk-for-js LICENSE at tag @azure/service-bus_7.10.0 states @azure/service-bus is distributed under the MIT License terms.", source_url: "https://github.com/Azure/azure-sdk-for-js/blob/@azure/service-bus_7.10.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "7.10.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Azure/azure-sdk-for-js repository contains the @azure/service-bus source under sdk/servicebus/service-bus and its release history.", source_url: "https://github.com/Azure/azure-sdk-for-js", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Azure/azure-sdk-for-js releases page publishes the 7.x release history used for tracked majors of @azure/service-bus.", source_url: "https://github.com/Azure/azure-sdk-for-js/releases", source_tier: "tier1_official_primary", version_scope: "7.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:azure documented: The client library sends and receives messages to and from Azure Service Bus queues and topics.", "source_url": "https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @azure/service-bus module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40azure%2Fservice-bus","source_tier":"tier2_registry_advisory","version_scope":"7.10.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-service-bus: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40azure%2Fservice-bus).'
-    source_url: https://registry.npmjs.org/%40azure%2Fservice-bus
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official sdk/servicebus/service-bus/package.json in Azure/azure-sdk-for-js at tag @azure/service-bus_7.10.0 declares type module with main ./dist/commonjs/index.js and module ./dist/esm/index.js entry points for @azure/service-bus.", source_url: "https://github.com/Azure/azure-sdk-for-js/blob/@azure/service-bus_7.10.0/sdk/servicebus/service-bus/package.json", source_tier: "tier1_official_primary", version_scope: "7.10.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official Azure/azure-sdk-for-js repository is the Microsoft home of the @azure/service-bus package."
+    source_url: "https://github.com/Azure/azure-sdk-for-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-service-bus: links.repository (source: https://github.com/Azure/azure-sdk-for-js).'
-    source_url: https://github.com/Azure/azure-sdk-for-js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Azure/azure-sdk-for-js repository contains the @azure/service-bus package under sdk/servicebus/service-bus/."
+    source_url: "https://github.com/Azure/azure-sdk-for-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:azure-service-bus: npm registry dependencies of @azure/service-bus@7.10.0: ^2.8.1 (source: https://registry.npmjs.org/%40azure%2Fservice-bus).'
-    source_url: https://registry.npmjs.org/%40azure%2Fservice-bus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sdk/servicebus/service-bus/package.json in Azure/azure-sdk-for-js at tag @azure/service-bus_7.10.0 lists tslib ^2.8.1 as a dependency of @azure/service-bus."
+    source_url: "https://github.com/Azure/azure-sdk-for-js/blob/@azure/service-bus_7.10.0/sdk/servicebus/service-bus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.10.0"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md). README: ''Azure Service Bus is a highly-reliable cloud messaging service from Microsoft.'' and ''Use…'
     source_url: https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/servicebus/service-bus/README.md

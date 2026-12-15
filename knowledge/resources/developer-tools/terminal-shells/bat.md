@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bat"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "bat"
 aliases: ["bat cat"]
@@ -35,7 +35,7 @@ software_status:
   note: "Dual-licensed (MIT OR Apache-2.0) cat clone; the binary is often `batcat` on Debian/Ubuntu due to a name clash."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,20 @@ fit:
     - {statement: "Readable, highlighted file inspection with Git context, traded against paging behaviour that scripts must disable explicitly.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:delta", relation: "alternative_to", status: "conditional", conditions: "Bat displays terminal file contents with syntax highlighting and paging as a cat replacement, while git-delta is a syntax-highlighting pager for Git diffs.", evidence_ids: ["ev-001"]}
+  - target_id: "tech:fzf"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bat README documents using bat as the previewer for fzf."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:less"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bat automatically pages terminal output to less."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "pager_subprocess"]
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sharkdp/bat repository publishes bat under MIT OR Apache-2.0 dual licensing, as stated in its README and licence files.", source_url: "https://github.com/sharkdp/bat", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official bat README documents syntax highlighting themes, Git integration, paging, configuration, and the `batcat` Debian name.", source_url: "https://github.com/sharkdp/bat/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sharkdp/bat latest stable version 0.27.0 (accessed 2026-12-12).","source_url":"https://github.com/sharkdp/bat/releases/tag/v0.27.0","source_tier":"tier2_registry_advisory","version_scope":"0.27.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bat: versions.tracked_majors (source: https://github.com/sharkdp/bat/releases).'
-    source_url: https://github.com/sharkdp/bat/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official sharkdp/bat release v0.27.0 confirms latest stable version 0.27.0.", source_url: "https://github.com/sharkdp/bat/releases/tag/v0.27.0", source_tier: "tier1_official_primary", version_scope: "0.27.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sharkdp/bat releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/sharkdp/bat/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bat README documents using bat as a previewer for fzf with the --color=always option."
+    source_url: "https://raw.githubusercontent.com/sharkdp/bat/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bat README documents automatic paging to less when output is a terminal."
+    source_url: "https://raw.githubusercontent.com/sharkdp/bat/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

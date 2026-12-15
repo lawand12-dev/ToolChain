@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuxt"
-record_revision: 4
+record_revision: 5
 kind: "framework"
 name: "Nuxt"
 aliases: ["nuxt", "Nuxt 4"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained 4.x series; v4.7.1 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -162,66 +162,66 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:nuxt: npm registry dependencies of nuxt@4.7.1: chokidar ^6.0.0 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:consola for tech:nuxt: npm registry dependencies of nuxt@4.7.1: consola ^3.4.2 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:devalue for tech:nuxt: npm registry dependencies of nuxt@4.7.1: devalue ^6.0.4 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:nuxt: npm registry dependencies of nuxt@4.7.1: escape-string-regexp ^5.0.0 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:nuxt: npm registry dependencies of nuxt@4.7.1: ignore ^7.0.17 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:nuxt: npm registry dependencies of nuxt@4.7.1: magic-string ^1.4.5 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:ofetch for tech:nuxt: npm registry dependencies of nuxt@4.7.1: ofetch ^1.5.1 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:nuxt: npm registry dependencies of nuxt@4.7.1: picomatch ^4.0.7 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:undici for tech:nuxt: npm registry dependencies of nuxt@4.7.1: undici ^8.14.0 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:unplugin for tech:nuxt: npm registry dependencies of nuxt@4.7.1: unplugin ^3.7.0 (source: https://registry.npmjs.org/nuxt).'
-    source_url: https://registry.npmjs.org/nuxt
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency chokidar."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency consola."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency devalue."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency escape-string-regexp."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency ignore."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency magic-string."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency ofetch."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency picomatch."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency undici."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official nuxt/nuxt packages/nuxt/package.json at tag v4.7.1 lists dependency unplugin."
+    source_url: "https://github.com/nuxt/nuxt/blob/v4.7.1/packages/nuxt/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Nuxt 3-to-4 app-directory and compatibility changes are upgrade-guide territory; budgets differ per project and are not estimated here."
 spec:

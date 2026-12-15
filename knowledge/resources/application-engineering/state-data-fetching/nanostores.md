@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nanostores"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Nanostores"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "state-data-fetching"
 tags: ["open-source", "typescript", "javascript", "state-management", "frontend"]
 maintainer: {name: "Nanostores contributors", type: "community", url: "https://nanostores.github.io/"}
 external_ids: {npm_package: "nanostores", purl: "pkg:npm/nanostores", github_repo: "nanostores/nanostores"}
-links: {official_site: "https://nanostores.github.io/", documentation: null, repository: "https://github.com/nanostores/nanostores", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://nanostores.github.io/", documentation: "https://github.com/nanostores/nanostores#readme", repository: "https://github.com/nanostores/nanostores", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Framework adapters such as @nanostores/react are separate packages; pin core and adapter versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The nanostores/nanostores repository distributes Nanostores under the MIT License.", source_url: "https://github.com/nanostores/nanostores", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Nanostores site describes tiny atoms and stores for framework-agnostic client state management.", source_url: "https://nanostores.github.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms nanostores latest stable version 1.5.5 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/nanostores","source_tier":"tier2_registry_advisory","version_scope":"1.5.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nanostores: versions.tracked_majors (source: https://registry.npmjs.org/nanostores).'
-    source_url: https://registry.npmjs.org/nanostores
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official nanostores/nanostores release 1.5.5 publishes Nanostores version 1.5.5.", source_url: "https://github.com/nanostores/nanostores/releases/tag/1.5.5", source_tier: "tier1_official_primary", version_scope: "1.5.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official nanostores/nanostores releases page publishes the Nanostores release history used for tracked majors."
+    source_url: "https://github.com/nanostores/nanostores/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable nanostores version was not verified in this revision; check official Nanostores releases."
   - "Exact adapter versions for each framework integration were not pinned in this revision; check the adapter package you install."

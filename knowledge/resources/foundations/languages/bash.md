@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bash"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: Bash
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: Default shell on most Linux distributions; also available in POSIX mode.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: major_minor, latest_stable: "5.3", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: major_minor, latest_stable: "5.3", lts: null, tracked_majors: [{major: "5", status: current, released_at: null}]}
 fit:
   use_when:
     - statement: You glue Unix command-line tools together in scripts and CI steps, especially on Linux fleets and containers.
@@ -40,11 +40,13 @@ fit:
 relationships:
   - {target_id: 'tech:python', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'For non-trivial automation logic, Python scripts replace Bash as a safer, structured alternative.', status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:perl', relation: works_with, source_version_range: null, target_version_range: null, conditions: Bash pipelines commonly invoke Perl one-liners for text processing alongside POSIX tools., status: verified, evidence_ids: [ev-002]}
+  - {target_id: "tech:shellcheck", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "ShellCheck gives warnings and suggestions for bash/sh shell scripts, so it lints Bash scripts directly.", status: "verified", evidence_ids: ["ev-004"]}
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write], trust_notes: Scripts execute with the invoker's privileges; quote variables and avoid eval on untrusted input.}
 evidence:
-  - {id: ev-001, claim: 'GNU Bash is distributed under the GNU General Public License version 3 or later, as stated in the Bash manual''s copying notice.', source_url: 'https://www.gnu.org/software/bash/manual/html_node/Copying.html', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
+  - {id: "ev-001", claim: "The official GNU FTP bash-5.3 tarball includes a COPYING file containing the GNU General Public License Version 3 text under which Bash is distributed.", source_url: "https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz", source_tier: "tier1_official_primary", version_scope: "5.3", observed_at: "2026-12-15"}
   - {id: ev-002, claim: 'The GNU Bash manual documents Bash as a Unix shell and command language, backward compatible with sh and with job control and programming constructs.', source_url: 'https://www.gnu.org/software/bash/manual/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
   - {"id": "ev-003", "claim": "Latest stable version 5.3 confirmed via GNU FTP bash directory: newest stable tarball bash-5.3.tar.gz (2025-07-30); later entries are pre-releases of 5.3 only. (accessed 2026-12-12).", "source_url": "https://ftp.gnu.org/gnu/bash/", "source_tier": "tier1_official_primary", "version_scope": "5.3", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official ShellCheck README describes ShellCheck as a GPLv3 tool that gives warnings and suggestions for bash/sh shell scripts.", source_url: "https://github.com/koalaman/shellcheck/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - The exact latest stable Bash 5.x minor was not recorded; check gnu.org/software/bash before pinning.
 spec:

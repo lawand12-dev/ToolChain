@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testing-library-react"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Testing Library React"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 16.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"16.3.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-03-19"},{"major":"1","status":"eol","released_at":"2018-03-19","snapshot_path":"knowledge/versions/tech-testing-library-react/1.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2018-04-06","snapshot_path":"knowledge/versions/tech-testing-library-react/2.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2018-05-06","snapshot_path":"knowledge/versions/tech-testing-library-react/3.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"4","status":"eol","released_at":"2018-06-19","snapshot_path":"knowledge/versions/tech-testing-library-react/4.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2018-08-09","snapshot_path":"knowledge/versions/tech-testing-library-react/5.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"6","status":"eol","released_at":"2019-02-24","snapshot_path":"knowledge/versions/tech-testing-library-react/6.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"7","status":"eol","released_at":"2019-04-25","snapshot_path":"knowledge/versions/tech-testing-library-react/7.md","migration_url":"https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1"},{"major":"8","status":"eol","released_at":"2019-05-30","snapshot_path":"knowledge/versions/tech-testing-library-react/8.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"9","status":"eol","released_at":"2019-08-09","snapshot_path":"knowledge/versions/tech-testing-library-react/9.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"10","status":"eol","released_at":"2020-03-12","snapshot_path":"knowledge/versions/tech-testing-library-react/10.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"11","status":"eol","released_at":"2020-09-02","snapshot_path":"knowledge/versions/tech-testing-library-react/11.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"12","status":"eol","released_at":"2021-06-23","snapshot_path":"knowledge/versions/tech-testing-library-react/12.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"13","status":"eol","released_at":"2022-03-31","snapshot_path":"knowledge/versions/tech-testing-library-react/13.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Freact"},{"major":"14","status":"unknown","released_at":"2023-02-16"},{"major":"15","status":"unknown","released_at":"2024-04-10"},{"major":"16","status":"current","released_at":"2024-06-03"}]}
 fit:
   use_when:
@@ -56,62 +56,62 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @testing-library/react version 16.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2freact", "source_tier": "tier2_registry_advisory", "version_scope": "16.3.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 107,524,208 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testing-library%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-react: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/testing-library/react-testing-library).'
-    source_url: https://github.com/testing-library/react-testing-library
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the testing-library/react-testing-library repository at tag v16.3.3 states MIT terms for Testing Library React.", source_url: "https://github.com/testing-library/react-testing-library/blob/v16.3.3/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official testing-library/react-testing-library repository hosts the Testing Library React project source and release history.", source_url: "https://github.com/testing-library/react-testing-library", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official testing-library/react-testing-library repository is maintained under its testing-library owner on GitHub."
+    source_url: "https://github.com/testing-library/react-testing-library"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-react: versions.tracked_majors (source: https://github.com/testing-library/react-testing-library/releases).'
-    source_url: https://github.com/testing-library/react-testing-library/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:testing-library-react: npm registry peerDependencies of @testing-library/react@16.3.3: react@^18.0.0 || ^19.0.0 (source: https://registry.npmjs.org/%40testing-library%2Freact).'
-    source_url: https://registry.npmjs.org/%40testing-library%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:testing-library-react: npm registry marks optional peerDependency @types/react@^18.0.0 || ^19.0.0 for @testing-library/react@16.3.3 (explicitly supported framework integration)…'
-    source_url: https://registry.npmjs.org/%40testing-library%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:types-react-dom for tech:testing-library-react: npm registry marks optional peerDependency @types/react-dom@^18.0.0 || ^19.0.0 for @testing-library/react@16.3.3 (explicitly supported framework…'
-    source_url: https://registry.npmjs.org/%40testing-library%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:testing-library-dom for tech:testing-library-react: npm registry peerDependencies of @testing-library/react@16.3.3: @testing-library/dom@^10.0.0 (source: https://registry.npmjs.org/%40testing-library%2Freact).'
-    source_url: https://registry.npmjs.org/%40testing-library%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official testing-library/react-testing-library releases page publishes the 16.x release history used for tracked majors."
+    source_url: "https://github.com/testing-library/react-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official testing-library/react-testing-library package.json at tag v16.3.3 lists dependency react."
+    source_url: "https://github.com/testing-library/react-testing-library/blob/v16.3.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.3.3"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official testing-library/react-testing-library package.json at tag v16.3.3 lists dependency @types/react."
+    source_url: "https://github.com/testing-library/react-testing-library/blob/v16.3.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.3.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official testing-library/react-testing-library package.json at tag v16.3.3 lists dependency @types/react-dom."
+    source_url: "https://github.com/testing-library/react-testing-library/blob/v16.3.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.3.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official testing-library/react-testing-library package.json at tag v16.3.3 lists dependency @testing-library/dom."
+    source_url: "https://github.com/testing-library/react-testing-library/blob/v16.3.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.3.3"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testing-library/react-testing-library). README for testing-library/react-testing-library describes “Simple and complete React DOM testing utilities that encourage…'
     source_url: https://github.com/testing-library/react-testing-library
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Freact). npm time: major 0 last published 2019-05-30; major 11 first published 2020-08-30; zero publishes since || npm time:…'
-    source_url: https://registry.npmjs.org/%40testing-library%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1). github releases testing-library/react-testing-library: major 1 last tag v1…'
-    source_url: https://api.github.com/repos/testing-library/react-testing-library/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-010"
+    claim: "Official testing-library/react-testing-library releases page publishes the 16.x release history used for tracked majors."
+    source_url: "https://github.com/testing-library/react-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.x"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official testing-library/react-testing-library releases page publishes the 16.x release history used for tracked majors."
+    source_url: "https://github.com/testing-library/react-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "16.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

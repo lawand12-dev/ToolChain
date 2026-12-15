@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ruby"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Ruby"
 aliases: []
@@ -27,7 +27,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "CRuby is the reference implementation; JRuby and TruffleRuby are alternative VMs."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "major_minor", "latest_stable": "4.0.10", "lts": null, "tracked_majors": [{major: "4", status: "current", released_at: "2025-12-25"}]}
 fit:
   use_when:
@@ -41,29 +41,55 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Ruby and Python are both dynamic productivity languages used for scripting and web backends.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:rubygems"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RubyGems ships with Ruby and installs the gems Ruby applications and tools load."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:ruby-on-rails"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Rails applications require Ruby 3.2 or newer per the official Getting Started prerequisites."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": [], "trust_notes": null}
 evidence:
   - {"id": "ev-001", "claim": "The ruby/ruby COPYING file documents the license terms under which Ruby is distributed.", "source_url": "https://github.com/ruby/ruby/blob/master/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Ruby documentation describes Ruby as a dynamic, object-oriented language with blocks, exceptions, and a large standard library.", "source_url": "https://docs.ruby-lang.org/en/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.0.10 confirmed via Official Ruby downloads page: 'The current stable version is 4.0.10'; stable releases list starts Ruby 4.0.10. (accessed 2026-12-12).", "source_url": "https://www.ruby-lang.org/en/downloads/", "source_tier": "tier1_official_primary", "version_scope": "4.0.10", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ruby: versions.tracked_majors (source: https://github.com/ruby/ruby/releases).'
-    source_url: https://github.com/ruby/ruby/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official ruby/ruby releases page publishes Ruby release history used for tracked majors."
+    source_url: "https://github.com/ruby/ruby/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ruby/ruby). ruby/ruby COPYING states Ruby is copyrighted free software redistributable under the 2-clause BSDL or the GPL terms named there.'
     source_url: https://github.com/ruby/ruby
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:ruby: license.spdx (source: https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING).'
-    source_url: https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official ruby/ruby COPYING file in the repository documents the license terms under which Ruby is distributed."
+    source_url: "https://raw.githubusercontent.com/ruby/ruby/HEAD/COPYING"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official RubyGems guides describe RubyGems as Ruby's standard package manager for discovering, installing, and managing gems and their dependencies."
+    source_url: "https://guides.rubygems.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Ruby on Rails Getting Started guide prerequisites state that you will need Ruby 3.2 or newer and Rails 8.1.0 or newer."
+    source_url: "https://guides.rubyonrails.org/getting_started.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Ruby is distributed under the Ruby License with a GPL option rather than a single SPDX identifier, so license.spdx is left null."
   - "The exact latest stable Ruby minor release was not recorded; check ruby-lang.org downloads before pinning."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spack"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Spack"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Recipe-driven (Python package.py) builds for HPC; environments (spack.yaml) capture whole stacks reproducibly."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.2.2", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2015-02-24"}, {major: "1", status: "current", released_at: "2025-07-20"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:conan", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Conan manages C/C++ dependencies per-project in CI; Spack manages whole HPC software stacks across machines.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nix", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Nix offers reproducible isolated builds generically; Spack specializes in HPC compiler/variant matrices and modules.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Python (and Git) must be installed before installing or cloning Spack."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Spack builds recipes as code with network fetches; pin package hashes/versions in spack.yaml and mirror sources for air-gapped clusters."}
 evidence:
   - {"id": "ev-001", "claim": "The spack/spack repository LICENSE states Spack is distributed under the Apache License 2.0 (notices also cover MIT-licensed parts).", "source_url": "https://github.com/spack/spack/blob/develop/LICENSE-APACHE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Spack documentation describes Spack as a package manager for supercomputers building multiple configurations of libraries and tools.", "source_url": "https://spack.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.2.2 confirmed via GitHub releases/latest redirects to tag v1.2.2 in official spack/spack repo. (accessed 2026-12-12).", "source_url": "https://github.com/spack/spack/releases/tag/v1.2.2", "source_tier": "tier1_official_primary", "version_scope": "1.2.2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:spack: versions.tracked_majors (source: https://github.com/spack/spack/releases).'
-    source_url: https://github.com/spack/spack/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official spack/spack releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/spack/spack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Spack README installation section states to install Spack first make sure you have Python and Git, then clone the repository."
+    source_url: "https://raw.githubusercontent.com/spack/spack/develop/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Spack minor was not recorded; check spack.readthedocs.io release notes before pinning environments."
 spec:

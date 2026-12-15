@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cactus-compute"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Cactus Compute"
 aliases: ["Cactus"]
@@ -40,7 +40,7 @@ software_status:
   note: "Not the telecom company of the same name; this record covers the on-device AI framework at cactuscompute.com."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -145,84 +145,84 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cactus-compute: versions.latest_stable (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official cactus-compute/cactus release v4.3.1 confirms latest stable version 4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/releases/tag/v4.3.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Cactus documentation describes the cactus-compute Python framework, installation, and on-device model usage."
+    source_url: "https://docs.cactuscompute.com/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cactus-compute: links.documentation (source: https://docs.cactuscompute.com/latest/).'
-    source_url: https://docs.cactuscompute.com/latest/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares huggingface_hub as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: huggingface_hub (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares Pillow as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: Pillow>=10 (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares pydantic as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: pydantic>=2.11 (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares numpy as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: numpy; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares jax as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jax for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: jax; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares safetensors as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: safetensors; extra == "train" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares openai-whisper as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:whisper for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: openai-whisper; extra == "compare" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares moonshine-voice as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:moonshine for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: moonshine-voice; extra == "compare" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares pytest as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: pytest; extra == "test" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares mlx as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mlx for tech:cactus-compute: PyPI requires_dist of cactus-compute@4.3.1: mlx[cpu]; extra == "mlx" (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official cactus-compute/cactus pyproject.toml at v4.3.1 declares transformers as a dependency of cactus-compute@4.3.1."
+    source_url: "https://github.com/cactus-compute/cactus/blob/v4.3.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:cactus-compute: PyPI requires_dist of cactus-compute: transformers==5.22.2 (source: https://pypi.org/pypi/cactus-compute/json).'
-    source_url: https://pypi.org/pypi/cactus-compute/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable PyPI version was not pinned here; check PyPI/releases before budgeting an upgrade."
 spec:

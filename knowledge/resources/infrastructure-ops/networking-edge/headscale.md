@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:headscale"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Headscale"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "BSD-3-Clause upstream; the control server is yours to operate while clients remain Tailscale's open-source clients."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Headscale coordinates WireGuard tunnels between clients; the data plane is WireGuard itself."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:nix"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Headscale provides a NixOS module (in nix/) for users deploying on NixOS/Nix."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms juanfont/headscale latest stable version 0.29.8 (accessed 2026-12-12)."
-    source_url: https://github.com/juanfont/headscale/releases/tag/v0.29.8
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official juanfont/headscale release v0.29.8 publishes version 0.29.8."
+    source_url: "https://github.com/juanfont/headscale/releases/tag/v0.29.8"
+    source_tier: "tier1_official_primary"
     version_scope: "0.29.8"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:headscale: versions.tracked_majors (source: https://github.com/juanfont/headscale/releases).'
-    source_url: https://github.com/juanfont/headscale/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official juanfont/headscale releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/juanfont/headscale/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Headscale README states a NixOS module is available in the nix/ directory for NixOS users."
+    source_url: "https://github.com/juanfont/headscale/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Headscale release number is not pinned here; check juanfont/headscale releases before pinning server images."
 spec:

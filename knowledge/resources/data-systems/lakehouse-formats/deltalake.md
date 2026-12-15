@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deltalake"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "deltalake"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "deltalake", github_repo: "delta-io/delta-rs"}
 links:
   official_site: "https://delta-io.github.io/delta-rs/"
-  documentation: null
+  documentation: "https://delta-io.github.io/delta-rs/"
   repository: "https://github.com/delta-io/delta-rs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-11-01"}, {major: "1", status: "current", released_at: "2025-05-28"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists deltalake version 1.7.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deltalake/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 11,110,992 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/deltalake", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deltalake module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deltalake/json","source_tier":"tier2_registry_advisory","version_scope":"1.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deltalake: versions.tracked_majors (source: https://pypi.org/pypi/deltalake/json).'
-    source_url: https://pypi.org/pypi/deltalake/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official delta-io/delta-rs LICENSE.txt at python-v1.7.0 states Apache-2.0 license terms.", source_url: "https://github.com/delta-io/delta-rs/blob/python-v1.7.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official delta-io/delta-rs releases page publishes versioned releases and release activity for deltalake.", source_url: "https://github.com/delta-io/delta-rs/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official delta-io/delta-rs release python-v1.7.0 confirms latest stable version 1.7.0.", source_url: "https://github.com/delta-io/delta-rs/releases/tag/python-v1.7.0", source_tier: "tier1_official_primary", version_scope: "1.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official delta-io/delta-rs releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/delta-io/delta-rs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official delta-io/delta-rs repository contains the deltalake source code and project documentation."
+    source_url: "https://github.com/delta-io/delta-rs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:deltalake: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/delta-io/delta-rs).'
-    source_url: https://github.com/delta-io/delta-rs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official delta-io/delta-rs python/pyproject.toml at python-v1.7.0 declares deprecated as a dependency of deltalake@1.7.0."
+    source_url: "https://github.com/delta-io/delta-rs/blob/python-v1.7.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:deprecated for tech:deltalake: PyPI requires_dist of deltalake@1.7.0: deprecated>=1.2.18 (source: https://pypi.org/pypi/deltalake/json).'
-    source_url: https://pypi.org/pypi/deltalake/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official delta-io/delta-rs python/pyproject.toml at python-v1.7.0 declares pandas as a dependency of deltalake@1.7.0."
+    source_url: "https://github.com/delta-io/delta-rs/blob/python-v1.7.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:deltalake: PyPI requires_dist of deltalake@1.7.0: pandas; extra == "pandas" (source: https://pypi.org/pypi/deltalake/json).'
-    source_url: https://pypi.org/pypi/deltalake/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official delta-io/delta-rs python/pyproject.toml at python-v1.7.0 declares pyarrow as a dependency of deltalake@1.7.0."
+    source_url: "https://github.com/delta-io/delta-rs/blob/python-v1.7.0/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:deltalake: PyPI requires_dist of deltalake@1.7.0: pyarrow>=21; extra == "pyarrow" (source: https://pypi.org/pypi/deltalake/json).'
-    source_url: https://pypi.org/pypi/deltalake/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

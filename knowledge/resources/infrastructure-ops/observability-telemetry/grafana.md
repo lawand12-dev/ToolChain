@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grafana"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Grafana"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Distinguish AGPL-3.0 Grafana OSS from Grafana Cloud/Enterprise offerings sold by Grafana Labs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -86,6 +86,20 @@ relationships:
     conditions: "Grafana queries Prometheus through its native datasource and ships with Prometheus-focused dashboards and alerting."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:loki"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grafana queries Loki logs through its built-in Loki data source."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:tempo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grafana visualizes Tempo traces through its preinstalled Tempo data source."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -105,24 +119,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms grafana/grafana latest stable version 13.4.0 (accessed 2026-12-12)."
-    source_url: https://github.com/grafana/grafana/releases/tag/v13.4.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official grafana/grafana release v13.4.0 publishes version 13.4.0."
+    source_url: "https://github.com/grafana/grafana/releases/tag/v13.4.0"
+    source_tier: "tier1_official_primary"
     version_scope: "13.4.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grafana: versions.tracked_majors (source: https://github.com/grafana/grafana/releases).'
-    source_url: https://github.com/grafana/grafana/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official grafana/grafana releases page publishes the 13.x release history used for tracked majors."
+    source_url: "https://github.com/grafana/grafana/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official grafana/grafana releases page publishes the tracked Grafana release history including older majors."
+    source_url: "https://github.com/grafana/grafana/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/grafana/releases/9.5). endoflife.date product ''grafana'' (https://endoflife.date/api/v1/products/grafana), latest cycle ''13.4'', observ…'
-    source_url: https://endoflife.date/api/v1/products/grafana/releases/9.5
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Grafana documentation describes the built-in Loki data source in Grafana for querying and visualizing logs."
+    source_url: "https://grafana.com/docs/grafana/latest/datasources/loki/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Grafana documentation states Grafana ships preinstalled with the Tempo data source for Grafana Tempo traces."
+    source_url: "https://grafana.com/docs/grafana/latest/datasources/tempo/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Grafana release number is not pinned in this entry; check grafana/grafana releases before pinning."
 spec:

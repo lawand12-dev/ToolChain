@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mlrun"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "MLRun"
 aliases: ["MLRun (Iguazio)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Kubernetes-native MLOps pipelines from Python functions to serving (projects, artifacts, pipelines, feature store)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -175,163 +175,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mlrun/mlrun repository is Apache-2.0 licensed and presents MLRun MLOps orchestration.", "source_url": "https://github.com/mlrun/mlrun", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLRun documentation covers projects, pipelines, functions, and deployment on Kubernetes.", "source_url": "https://docs.mlrun.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mlrun latest stable version 1.13.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlrun/json","source_tier":"tier2_registry_advisory","version_scope":"1.13.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mlrun: versions.tracked_majors (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mlrun/mlrun release v1.13.0 confirms version 1.13.0.", source_url: "https://github.com/mlrun/mlrun/releases/tag/v1.13.0", source_tier: "tier1_official_primary", version_scope: "1.13.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mlrun/mlrun releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/mlrun/mlrun/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares urllib3 for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: urllib3~=2.6 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares GitPython for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: GitPython>=3.1.41,~=3.1 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares aiohttp for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: aiohttp~=3.11 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares aiohttp-retry for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp-retry for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: aiohttp-retry~=2.9 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares click for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: click~=8.1 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares nest-asyncio for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: nest-asyncio~=1.0 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares ipython for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: ipython~=8.10 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares numpy for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: numpy<1.27.0,>=1.26.4 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares pandas for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: pandas<2.2,>=1.2 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares pyarrow for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: pyarrow<24,>=10.0 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares pyyaml for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: pyyaml<7,>=6.0.2 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares requests for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: requests~=2.32 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares tabulate for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: tabulate~=0.8.6 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares pydantic for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: pydantic>=1.10.15 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares fsspec for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: fsspec<=2025.7.0,>=2025.5.1 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares python-dotenv for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: python-dotenv~=1.0 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares setuptools for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: setuptools>=75.2 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares deprecated for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:deprecated for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: deprecated~=1.2 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares jinja2 for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: jinja2>=3.1.6,~=3.1 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares orjson for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: orjson<4,>=3.9.15 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares docstring_parser for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:docstring-parser for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: docstring_parser~=0.16 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares deepdiff for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:deepdiff for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: deepdiff<9.0.0,>=8.6.1 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares pyjwt for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: pyjwt~=2.10 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares jsonpath-ng for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: jsonpath-ng~=1.7 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official mlrun/mlrun requirements.txt at v1.13.0 declares cachetools for mlrun@1.13.1."
+    source_url: "https://github.com/mlrun/mlrun/blob/v1.13.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:cachetools for tech:mlrun: PyPI requires_dist of mlrun@1.13.1: cachetools~=6.2 (source: https://pypi.org/pypi/mlrun/json).'
-    source_url: https://pypi.org/pypi/mlrun/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Platform topology, server components, and SDK APIs evolve across releases; verify deployment requirements at install."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

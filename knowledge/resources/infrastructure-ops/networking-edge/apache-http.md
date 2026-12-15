@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apache-http"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache HTTP Server"
 aliases: ["httpd", "Apache httpd"]
@@ -29,13 +29,16 @@ software_status:
   note: "Apache HTTP Server 2.4 line remains the reference here; exact latest stable patch release is not pinned."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.4.72"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "A long-lived web estate needs a mature HTTP daemon for static serving, TLS termination, virtual hosts, and reverse proxying to application backends.", evidence_ids: ["ev-002"]}
@@ -47,6 +50,7 @@ fit:
 relationships:
   - {target_id: "tech:nginx", relation: "alternative_to", conditions: "Both are general HTTP servers and reverse proxies; httpd leans on Apache modules/.htaccess hosting while nginx leans on event-driven proxying and simpler static serving.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:caddy", relation: "alternative_to", conditions: "Both front web backends over HTTPS; httpd is the mature module-hosting server while Caddy centres automatic HTTPS and a concise Caddyfile/JSON admin model.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:openssl", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Apache httpd mod_ssl provides an interface to the OpenSSL library for SSL/TLS encryption.", status: "verified", evidence_ids: ["ev-004"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -57,6 +61,7 @@ evidence:
   - {id: "ev-001", claim: "The apache/httpd repository LICENSE is the Apache License, Version 2.0 text.", source_url: "https://github.com/apache/httpd/blob/trunk/LICENSE", source_tier: tier1_official_primary, version_scope: "trunk", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache HTTP Server documentation covers configuration, virtual hosts, modules, proxying, security, and platform handling for the server.", source_url: "https://httpd.apache.org/docs/current/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.4.72 confirmed via Official Apache HTTP Server download page: 'Stable Release - Latest Version: 2.4.72 (released 2026-12-09)'. (accessed 2026-12-12).", "source_url": "https://httpd.apache.org/download.cgi", "source_tier": "tier1_official_primary", "version_scope": "2.4.72", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official Apache HTTP Server mod_ssl documentation states the Apache HTTP Server module mod_ssl provides an interface to the OpenSSL library.", source_url: "https://httpd.apache.org/docs/2.4/ssl/", source_tier: "tier1_official_primary", version_scope: "2.4", observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable httpd patch release is not pinned here; check official downloads and distribution packages before upgrading."
   - "Distribution-specific module packaging and defaults vary by OS; verify the adopted package's module set in its own documentation."

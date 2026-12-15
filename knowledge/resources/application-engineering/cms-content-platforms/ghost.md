@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ghost"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Ghost"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Ghost runs on Node.js and is installed and updated with the Ghost-CLI npm tooling or in containers.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mysql", relation: "requires", status: "verified", conditions: "Self-hosted Ghost stores content in MySQL or MariaDB in production.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sqlite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ghost local install documentation uses SQLite3 for development mode; production installations use MySQL or MariaDB."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -76,19 +83,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ghost is distributed under the MIT License in the TryGhost/Ghost repository on GitHub.", source_url: "https://github.com/TryGhost/Ghost/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ghost documentation covers installing Ghost, themes, the Content and Admin APIs, memberships, and newsletters.", source_url: "https://ghost.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TryGhost/Ghost latest stable version 6.83.0 (accessed 2026-12-12).","source_url":"https://github.com/TryGhost/Ghost/releases/tag/v6.83.0","source_tier":"tier2_registry_advisory","version_scope":"6.83.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ghost: versions.tracked_majors (source: https://github.com/TryGhost/Ghost/releases).'
-    source_url: https://github.com/TryGhost/Ghost/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official TryGhost/Ghost release v6.83.0 confirms version 6.83.0 exists as a published GitHub release.", source_url: "https://github.com/TryGhost/Ghost/releases/tag/v6.83.0", source_tier: "tier1_official_primary", version_scope: "6.83.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TryGhost/Ghost releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/TryGhost/Ghost/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:ghost: pricing.tiers (source: https://ghost.org/pricing).'
     source_url: https://ghost.org/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Ghost local installation documentation states a local Ghost install runs in development mode using SQLite3."
+    source_url: "https://ghost.org/docs/install/local"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ghost releases."
   - "Ghost(Pro) hosted pricing and limits were not verified in this revision."

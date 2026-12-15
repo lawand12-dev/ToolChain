@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:pinot
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Pinot"
 aliases: ["Pinot"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "1.6.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": "2026-10-23"}]
 fit:
   use_when:
     - {statement: "User-facing analytics must query fresh streaming data at low latency and high throughput without a separate serving layer.", evidence_ids: ["ev-002"]}

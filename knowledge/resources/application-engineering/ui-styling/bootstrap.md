@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bootstrap"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Bootstrap"
 aliases: ["Bootstrap CSS"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,20 @@ fit:
     - {statement: "Defaults are recognizable across the web, making visual differentiation a deliberate override effort.", evidence_ids: ["ev-002"]}
 relationships:
   - {"target_id": "tech:tailwindcss", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The official Bootstrap Webpack guide bundles Bootstrap CSS and JavaScript with Webpack."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:foundation-sites"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bootstrap and Foundation are both responsive front-end frameworks with grids and components; Bootstrap ships its own CSS and JS toolkit while Foundation emphasises a customisable grid, Sass mixins, and plugins."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,10 +84,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bootstrap is distributed under the MIT License in the twbs/bootstrap repository on GitHub.", source_url: "https://github.com/twbs/bootstrap/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Bootstrap describes its purpose, installation, and core APIs at the official site.", source_url: "https://getbootstrap.com/docs/5.3/getting-started/introduction/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms bootstrap latest stable version 5.3.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bootstrap","source_tier":"tier2_registry_advisory","version_scope":"5.3.9","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official twbs/bootstrap release v5.3.9 publishes Bootstrap version 5.3.9.", source_url: "https://github.com/twbs/bootstrap/releases/tag/v5.3.9", source_tier: "tier1_official_primary", version_scope: "5.3.9", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:tailwindcss documented: Bootstrap provides a responsive grid and prebuilt components as a component toolkit, whereas Tailwind CSS is the utility-first alternative for building custom layouts.", "source_url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bootstrap", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-006", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/bootstrap", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-005", claim: "Official twbs/bootstrap releases page publishes the Bootstrap release history used for tracked majors.", source_url: "https://github.com/twbs/bootstrap/releases", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official twbs/bootstrap releases page lists Bootstrap releases with their publication dates.", source_url: "https://github.com/twbs/bootstrap/releases", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - {id: "ev-007", claim: "Official Bootstrap Webpack guide describes including and bundling Bootstrap CSS and JavaScript using Webpack.", source_url: "https://getbootstrap.com/docs/5.3/getting-started/webpack/", source_tier: "tier1_official_primary", version_scope: "5.3", observed_at: "2026-12-15"}
+  - {id: "ev-008", claim: "Official Foundation for Sites repository describes Foundation as a responsive front-end framework with a customizable grid and JavaScript plugins.", source_url: "https://raw.githubusercontent.com/foundation/foundation-sites/master/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:storm
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache Storm"
 aliases: ["Storm"]
@@ -36,7 +36,7 @@ software_status:
   note: "Release and feature pace is slower than Flink and Spark; verify current support before adopting for new systems."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: tech:flink, relation: alternative_to, status: conditional, conditions: "Both process distributed streams; Storm runs spout and bolt topologies while Flink provides DataStream APIs with event-time checkpointing.", evidence_ids: ["ev-002"]}
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Storm spouts commonly consume Kafka topics as the input stream for topologies.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zookeeper"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "A ZooKeeper cluster is required to coordinate the Storm cluster (Nimbus and workers)."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -72,13 +79,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Storm GitHub repository publishes Storm under the Apache License 2.0.", source_url: "https://github.com/apache/storm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Storm documentation covers topologies, spouts and bolts, Nimbus submission, and cluster setup.", source_url: "https://storm.apache.org/releases/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms apache/storm latest stable version 3.2.0 (accessed 2026-12-12).","source_url":"https://github.com/apache/storm/releases/tag/v3.2.0","source_tier":"tier2_registry_advisory","version_scope":"3.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:storm: versions.tracked_majors (source: https://github.com/apache/storm/releases).'
-    source_url: https://github.com/apache/storm/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official apache/storm release v3.2.0 corresponds to recorded latest stable version 3.2.0.", source_url: "https://github.com/apache/storm/releases/tag/v3.2.0", source_tier: "tier1_official_primary", version_scope: "3.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/storm releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/apache/storm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Storm cluster setup documentation lists setting up a Zookeeper cluster as a first step and states Storm uses Zookeeper for coordinating the cluster, not for message passing."
+    source_url: "https://storm.apache.org/releases/current/Setting-up-a-Storm-cluster.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Storm maintenance cadence, connector support, and managed offerings were not verified in this record."

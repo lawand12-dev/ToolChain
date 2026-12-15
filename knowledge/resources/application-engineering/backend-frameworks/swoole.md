@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swoole"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Swoole"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Swoole keeps PHP workers resident; pin the extension and PHP versions together and test for state leakage between requests."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Swoole is a PHP extension; applications using it are written in PHP.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redis", relation: "works_with", status: "conditional", conditions: "Swoole apps commonly use coroutine-aware Redis clients and connection pools for shared state.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nginx"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both serve HTTP requests; Swoole is a resident PHP coroutine application server while nginx is a general HTTP and reverse-proxy server commonly paired with PHP-FPM."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -76,19 +83,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The swoole/swoole-src repository distributes Swoole under the Apache-2.0 License.", source_url: "https://github.com/swoole/swoole-src", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Swoole documentation covers coroutine HTTP and WebSocket servers, task workers, and async clients for PHP.", source_url: "https://wiki.swoole.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms swoole/swoole-src latest stable version 6.3.1 (accessed 2026-12-12).","source_url":"https://github.com/swoole/swoole-src/releases/tag/v6.3.1","source_tier":"tier2_registry_advisory","version_scope":"6.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:swoole: versions.tracked_majors (source: https://github.com/swoole/swoole-src/releases).'
-    source_url: https://github.com/swoole/swoole-src/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official swoole/swoole-src GitHub release v6.3.1 confirms latest stable version 6.3.1.", source_url: "https://github.com/swoole/swoole-src/releases/tag/v6.3.1", source_tier: "tier1_official_primary", version_scope: "6.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official swoole/swoole-src GitHub releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/swoole/swoole-src/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official swoole/swoole-src GitHub tags page lists released Swoole version tags."
+    source_url: "https://github.com/swoole/swoole-src/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1). github releases swoole/swoole-src: major 1 last tag v1.10.5 published 2018-05-14; major 5 firs…'
-    source_url: https://api.github.com/repos/swoole/swoole-src/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nginx site describes nginx (engine x) as an HTTP web server and reverse proxy."
+    source_url: "https://nginx.org/en/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Swoole version was not pinned in this revision; check official Swoole releases."
   - "Exact supported PHP version range per Swoole release was not pinned; check the release you build."

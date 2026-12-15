@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xgboost"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "XGBoost"
 aliases: ["XGBoost (Extreme Gradient Boosting)"]
@@ -42,7 +42,7 @@ software_status:
   note: "Gradient-boosted trees for tabular data (CPU/GPU histograms, DMatrix, sklearn-compatible API)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -98,50 +98,50 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The dmlc/xgboost repository is Apache-2.0 licensed and presents XGBoost gradient boosting.", "source_url": "https://github.com/dmlc/xgboost", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "XGBoost documentation covers training, prediction, and the scikit-learn API.", "source_url": "https://xgboost.readthedocs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms xgboost latest stable version 3.4.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xgboost/json","source_tier":"tier2_registry_advisory","version_scope":"3.4.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/xgboost/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: numpy (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: scipy (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: pandas>=1.2; extra == "pandas" (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: scikit-learn; extra == "scikit-learn" (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: dask; extra == "dask" (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: matplotlib; extra == "plotting" (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:xgboost: PyPI requires_dist of xgboost@3.4.1: cloudpickle; extra == "pyspark" (source: https://pypi.org/pypi/xgboost/json).'
-    source_url: https://pypi.org/pypi/xgboost/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official dmlc/xgboost release v3.4.1 confirms latest stable version 3.4.1.", source_url: "https://github.com/dmlc/xgboost/releases/tag/v3.4.1", source_tier: "tier1_official_primary", version_scope: "3.4.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official dmlc/xgboost releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/dmlc/xgboost/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency numpy."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency scipy."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency pandas."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency scikit-learn."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency dask."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency matplotlib."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official dmlc/xgboost python-package/pyproject.toml at tag v3.4.1 lists dependency cloudpickle."
+    source_url: "https://github.com/dmlc/xgboost/blob/v3.4.1/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "GPU histogram/device support and optional interfaces vary by build; pin wheel, CUDA build, and driver together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:perfetto"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Perfetto"
 aliases: ["Perfetto tracing"]
@@ -34,7 +34,7 @@ software_status:
   note: "Google production tracing stack used across Android and Chrome, with SDK instrumentation, traced daemon, and trace analysis tools."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -221,6 +221,20 @@ fit:
     - {statement: "Deep system-wide timelines queryable with SQL and a web UI, traded against instrumentation and trace-format learning curves.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:perf", relation: "alternative_to", conditions: "Both profile Linux performance; perf focuses on sampling counters and stacks, Perfetto records holistic system traces incl. Android for the web UI.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:valgrind"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Perfetto and Valgrind both profile native programs; Perfetto records holistic system traces while Valgrind instruments programs dynamically for debugging and profiling."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:bpftrace"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Perfetto and bpftrace both trace Linux systems; Perfetto records system traces to files for a trace viewer while bpftrace runs eBPF tracing programs on the fly."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -228,19 +242,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official google/perfetto repository publishes Perfetto under the Apache License 2.0 as a production-grade tracing and profiling stack.", source_url: "https://github.com/google/perfetto", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Perfetto documentation documents recording traces, the Perfetto SDK, trace_processor, and the web-based trace viewer.", source_url: "https://perfetto.dev/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms google/perfetto latest stable version 59.1 (accessed 2026-12-12).","source_url":"https://github.com/google/perfetto/releases/tag/v59.1","source_tier":"tier2_registry_advisory","version_scope":"59.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:perfetto: versions.tracked_majors (source: https://github.com/google/perfetto/releases).'
-    source_url: https://github.com/google/perfetto/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official google/perfetto release v59.1 confirms latest stable version 59.1.", source_url: "https://github.com/google/perfetto/releases/tag/v59.1", source_tier: "tier1_official_primary", version_scope: "59.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official google/perfetto releases page publishes the Perfetto release history."
+    source_url: "https://github.com/google/perfetto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1). github releases google/perfetto: major 18 last tag v18.0 published 2021-08-03; major 29 first ta…'
-    source_url: https://api.github.com/repos/google/perfetto/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official google/perfetto releases page lists versioned Perfetto releases."
+    source_url: "https://github.com/google/perfetto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Valgrind site describes Valgrind as a system for debugging and profiling Linux programs."
+    source_url: "https://valgrind.org/info/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bpftrace site presents bpftrace as dynamic tracing for Linux."
+    source_url: "https://bpftrace.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check perfetto.dev before citing one."
   - "Trace categories and SQL tables differ by platform and build; confirm available data sources for your target operating system."

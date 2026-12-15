@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:faiss
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Faiss"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -79,25 +79,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Faiss GitHub repository publishes Faiss under the MIT License.", source_url: https://github.com/facebookresearch/faiss, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Faiss documentation covers index factories, Flat, IVF, PQ, HNSW, and GPU usage.", source_url: https://faiss.ai/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms facebookresearch/faiss latest stable version 1.16.1 (accessed 2026-12-12).","source_url":"https://github.com/facebookresearch/faiss/releases/tag/v1.16.1","source_tier":"tier2_registry_advisory","version_scope":"1.16.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:faiss: versions.tracked_majors (source: https://pypi.org/pypi/faiss-cpu/json).'
-    source_url: https://pypi.org/pypi/faiss-cpu/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official facebookresearch/faiss release v1.16.1 confirms latest stable version 1.16.1.", source_url: "https://github.com/facebookresearch/faiss/releases/tag/v1.16.1", source_tier: "tier1_official_primary", version_scope: "1.16.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official facebookresearch/faiss releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/facebookresearch/faiss/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official faiss-cpu pyproject.toml at v1.16.1 declares dependency numpy>=1.25."
+    source_url: "https://raw.githubusercontent.com/facebookresearch/faiss/v1.16.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:faiss: PyPI requires_dist of faiss-cpu@1.16.1: numpy>=1.25 (source: https://pypi.org/pypi/faiss-cpu/json).'
-    source_url: https://pypi.org/pypi/faiss-cpu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official faiss-cpu pyproject.toml at v1.16.1 declares dependency packaging."
+    source_url: "https://raw.githubusercontent.com/facebookresearch/faiss/v1.16.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:faiss: PyPI requires_dist of faiss-cpu@1.16.1: packaging (source: https://pypi.org/pypi/faiss-cpu/json).'
-    source_url: https://pypi.org/pypi/faiss-cpu/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Faiss GPU build availability and index factory defaults per platform were not verified in this record."

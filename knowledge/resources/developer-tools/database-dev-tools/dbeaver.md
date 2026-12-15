@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dbeaver"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "DBeaver"
 aliases: ["dbeaver community"]
@@ -45,7 +45,7 @@ software_status:
   note: "Community Edition is the universal JDBC/ODBC client; commercial editions add drivers and enterprise features."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -108,6 +108,13 @@ fit:
 relationships:
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "DBeaver connects to PostgreSQL through its JDBC driver for schema browsing, SQL editing, and data transfer.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sqlite", relation: "works_with", conditions: "DBeaver connects to SQLite files through bundled JDBC driver support for local embedded database inspection.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DBeaver Community supports the MySQL driver out of the box for browsing and editing MySQL databases."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "outbound_network", "database_credentials"]
@@ -115,25 +122,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dbeaver/dbeaver repository publishes the Community Edition under the Apache License 2.0 terms.", source_url: "https://github.com/dbeaver/dbeaver", source_tier: "tier1_official_primary", version_scope: "Community Edition", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official DBeaver documentation/wiki covers connections, editors, drivers, ER diagrams, and data transfer features.", source_url: "https://github.com/dbeaver/dbeaver/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dbeaver/dbeaver latest stable version 26.3.0 (accessed 2026-12-12).","source_url":"https://github.com/dbeaver/dbeaver/releases/tag/26.3.0","source_tier":"tier2_registry_advisory","version_scope":"26.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dbeaver: versions.tracked_majors (source: https://github.com/dbeaver/dbeaver/releases).'
-    source_url: https://github.com/dbeaver/dbeaver/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dbeaver/dbeaver release 26.3.0 confirms latest stable version 26.3.0.", source_url: "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0", source_tier: "tier1_official_primary", version_scope: "26.3.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dbeaver/dbeaver releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/dbeaver/dbeaver/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:dbeaver: pricing.tiers (source: https://dbeaver.com/edition/).'
     source_url: https://dbeaver.com/edition/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1). github releases dbeaver/dbeaver: major 3 last tag 3.8.5 published 2017-01-30; major 5 first tag…'
-    source_url: https://api.github.com/repos/dbeaver/dbeaver/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official dbeaver/dbeaver releases page lists published DBeaver releases used for tracked majors."
+    source_url: "https://github.com/dbeaver/dbeaver/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official DBeaver README lists MySQL among database drivers supported out of the box in the Community version."
+    source_url: "https://github.com/dbeaver/dbeaver/blob/devel/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Community versus PRO driver and feature boundaries change over time; verify current terms before standardising on PRO features."

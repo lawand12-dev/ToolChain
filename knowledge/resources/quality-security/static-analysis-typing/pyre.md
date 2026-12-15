@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyre"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Pyre"
 aliases: ["pyre-checker"]
@@ -39,7 +39,7 @@ software_status:
   note: "Archived upstream: Pyre type checking was replaced by Pyrefly and the Pysa security analyser moved to facebook/Pysa, per the archived repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Migrate Pyre type-check gates to Pyright when IDE-served checking is preferred."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pyrefly"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Pyre repository is archived and its type checking was replaced by Pyrefly, making Pyrefly the successor alternative."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms facebook/pyre-check latest stable version 0.9.23 (accessed 2026-12-12)."
-    source_url: https://github.com/facebook/pyre-check/releases/tag/v0.9.23
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official meta/pyre-check release v0.9.23 confirms latest stable version 0.9.23."
+    source_url: "https://github.com/meta/pyre-check/releases/tag/v0.9.23"
+    source_tier: "tier1_official_primary"
     version_scope: "0.9.23"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyre: versions.tracked_majors (source: https://github.com/facebook/pyre-check/releases).'
-    source_url: https://github.com/facebook/pyre-check/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official meta/pyre-check releases page publishes the Pyre release history used for tracked majors."
+    source_url: "https://github.com/meta/pyre-check/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Pyrefly site describes Pyrefly as a fast Python type checker and language server."
+    source_url: "https://pyrefly.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact final Pyre release was not pinned in this entry; check the archived repository before pinning legacy versions."
   - "Pyrefly/Pysa successor packaging and migration paths were not pinned here; confirm on Meta's successor pages."

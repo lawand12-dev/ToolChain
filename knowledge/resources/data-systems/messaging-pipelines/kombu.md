@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:kombu
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Kombu"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -134,85 +134,85 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Kombu GitHub repository publishes Kombu under the BSD 3-Clause License.", source_url: https://github.com/celery/kombu, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Kombu documentation covers transports, connections, producers, consumers, queues, and exchanges.", source_url: https://docs.celeryq.dev/projects/kombu/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms celery/kombu latest stable version 5.7.0 (accessed 2026-12-12).","source_url":"https://github.com/celery/kombu/releases/tag/v5.7.0","source_tier":"tier2_registry_advisory","version_scope":"5.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kombu: versions.tracked_majors (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official celery/kombu release v5.7.0 confirms latest stable version 5.7.0.", source_url: "https://github.com/celery/kombu/releases/tag/v5.7.0", source_tier: "tier1_official_primary", version_scope: "5.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official celery/kombu releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/celery/kombu/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official celery/kombu requirements/default.txt at v5.7.0 declares amqp as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/default.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:amqp for tech:kombu: PyPI requires_dist of kombu@5.7.0: amqp>=5.4.2 (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official celery/kombu requirements/extras/msgpack.txt at v5.7.0 declares msgpack as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/msgpack.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:kombu: PyPI requires_dist of kombu@5.7.0: msgpack==1.2.3; extra == "msgpack" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official celery/kombu requirements/extras/yaml.txt at v5.7.0 declares PyYAML as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/yaml.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:kombu: PyPI requires_dist of kombu@5.7.0: PyYAML==6.0.3; extra == "yaml" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official celery/kombu requirements/extras/redis.txt at v5.7.0 declares packaging as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/redis.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:kombu: PyPI requires_dist of kombu@5.7.0: packaging==26.3; extra == "redis" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official celery/kombu requirements/extras/mongodb.txt at v5.7.0 declares pymongo as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/mongodb.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:kombu: PyPI requires_dist of kombu@5.7.0: pymongo==4.18.3; extra == "mongodb" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official celery/kombu requirements/extras/sqs.txt at v5.7.0 declares boto3 as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/sqs.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:kombu: PyPI requires_dist of kombu@5.7.0: boto3>=1.26.143; extra == "sqs" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official celery/kombu requirements/extras/sqs.txt at v5.7.0 declares urllib3 as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/sqs.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:kombu: PyPI requires_dist of kombu@5.7.0: urllib3>=1.26.16; extra == "sqs" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official celery/kombu requirements/extras/gcpubsub.txt at v5.7.0 declares grpcio as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/gcpubsub.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:kombu: PyPI requires_dist of kombu@5.7.0: grpcio==1.85.1; extra == "gcpubsub" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official celery/kombu requirements/extras/gcpubsub.txt at v5.7.0 declares protobuf as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/gcpubsub.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:kombu: PyPI requires_dist of kombu@5.7.0: protobuf==7.36.2; extra == "gcpubsub" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official celery/kombu requirements/extras/sqlalchemy.txt at v5.7.0 declares sqlalchemy as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/sqlalchemy.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:kombu: PyPI requires_dist of kombu@5.7.0: sqlalchemy<2.2,>=1.4.54; extra == "sqlalchemy" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official celery/kombu requirements/extras/confluentkafka.txt at v5.7.0 declares confluent-kafka as a dependency of kombu@5.7.0."
+    source_url: "https://github.com/celery/kombu/blob/v5.7.0/requirements/extras/confluentkafka.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:confluent-kafka for tech:kombu: PyPI requires_dist of kombu@5.7.0: confluent-kafka==2.15.1; extra == "confluentkafka" (source: https://pypi.org/pypi/kombu/json).'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/kombu/json). pypi releases: major 0 last published 2010-11-30; major 2 first published 2012-01-15; zero publishes since || pypi releases: major 1 last…'
-    source_url: https://pypi.org/pypi/kombu/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official celery/kombu releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/celery/kombu/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Kombu transport feature parity across brokers was not verified in this record."

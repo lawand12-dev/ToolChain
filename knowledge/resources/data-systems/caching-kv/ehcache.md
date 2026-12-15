@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ehcache
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Ehcache"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:hazelcast, relation: alternative_to, status: conditional, conditions: "Both cache in JVM systems; Ehcache is primarily in-process with tiers while Hazelcast provides a distributed in-memory grid.", evidence_ids: ["ev-002"]}
   - {target_id: tech:redis, relation: alternative_to, status: conditional, conditions: "Both serve cached data; Ehcache lives inside each JVM process while Redis is a shared networked cache server.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:java"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ehcache runs on the JVM and the official homepage states a Java 8+ requirement for its current release line."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,12 +76,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ehcache GitHub repository publishes Ehcache under the Apache License 2.0.", source_url: https://github.com/ehcache/ehcache, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ehcache documentation covers configuration, tiers, eviction, clustering, and JCache integration.", source_url: https://www.ehcache.org/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ehcache: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:org.ehcache+AND+a:ehcache&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Ehcache downloads page lists Ehcache 3.10 as a previous stable download."
+    source_url: "https://www.ehcache.org/downloads/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Ehcache homepage states the current Ehcache release requires Java 8+."
+    source_url: "https://www.ehcache.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Ehcache clustering tier terms and version upgrade guidance were not verified in this record."

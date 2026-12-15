@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dragonfly"
-record_revision: 2
+record_revision: 3
 kind: "database_engine"
 name: "Dragonfly"
 aliases: ["DragonflyDB", "dragonflydb/dragonfly"]
@@ -50,7 +50,7 @@ software_status:
   note: "Actively maintained; v2.2.0 verified on 2026-12-11. GitHub license API reports NOASSERTION because DSAL is a custom license."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -92,6 +92,13 @@ relationships:
     conditions: "Both target Redis-compatible in-memory workloads; Valkey is BSD-3-Clause open source, Dragonfly is DSAL source-available."
     status: "verified"
     evidence_ids: ["ev-002", "ev-003"]
+  - target_id: "tech:memcached"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dragonfly is fully compatible with Redis and Memcached APIs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -123,6 +130,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
+  - id: "ev-005"
+    claim: "Official Dragonfly documentation states Dragonfly is a modern in-memory datastore fully compatible with Redis and Memcached APIs."
+    source_url: "https://www.dragonflydb.io/docs"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact commercial license pricing for deployments above the 100 vCPU DSAL limit is vendor-quoted, not published."
 spec:

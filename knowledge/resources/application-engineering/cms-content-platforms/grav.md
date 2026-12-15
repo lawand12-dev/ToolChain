@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grav"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Grav CMS"
 aliases: ["Grav"]
@@ -33,7 +33,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Grav requires PHP 8.3 or higher per the official repository requirements.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress is a database-backed CMS; Grav serves content from flat files on PHP.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:composer"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grav can be installed with Composer (composer create-project getgrav/grav) as one documented installation option alongside zip download."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -67,19 +74,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Grav core is distributed under the MIT License in the getgrav/grav repository on GitHub.", source_url: "https://github.com/getgrav/grav", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Grav documentation at learn.getgrav.org covers installation, content pages, Twig templating, plugins, admin, and configuration.", source_url: "https://learn.getgrav.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms getgrav/grav latest stable version 2.2.44 (accessed 2026-12-12).","source_url":"https://github.com/getgrav/grav/releases/tag/2.2.44","source_tier":"tier2_registry_advisory","version_scope":"2.2.44","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grav: versions.tracked_majors (source: https://github.com/getgrav/grav/releases).'
-    source_url: https://github.com/getgrav/grav/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official getgrav/grav release 2.2.44 publishes version 2.2.44.", source_url: "https://github.com/getgrav/grav/releases/tag/2.2.44", source_tier: "tier1_official_primary", version_scope: "2.2.44", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official getgrav/grav releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/getgrav/grav/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:grav: pricing.tiers (source: https://getgrav.org/).'
     source_url: https://getgrav.org/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Grav installation documentation describes installing Grav with Composer via composer create-project getgrav/grav."
+    source_url: "https://learn.getgrav.org/17/basics/installation"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Grav version was not verified in this revision; check the official Grav releases."
   - "Grav Premium pricing and plugin availability were not verified in this revision."

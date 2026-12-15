@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:solidity"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Solidity"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Contracts declare storage/memory/calldata data locations; the compiler targets EVM bytecode."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "0.9.0", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2015-08-21"}]}
 fit:
   use_when:
@@ -43,23 +43,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compile with solc via the official Docker image ghcr.io/argotorg/solc."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Use solc-js through Node.js/npm when embedding the compiler in JavaScript projects."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Smart-contract bugs are immutable money bugs: audit contracts, pin compiler versions, and verify deployed bytecode against sources."}
 evidence:
   - {"id": "ev-001", "claim": "The ethereum/solidity repository LICENSE states the Solidity compiler is distributed under the GNU GPL version 3.", "source_url": "https://github.com/ethereum/solidity/blob/develop/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Solidity documentation describes Solidity as a statically typed, contract-oriented language for implementing smart contracts on the EVM.", "source_url": "https://docs.soliditylang.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.9.0 confirmed via GitHub releases/latest redirects to tag v0.9.0 (official repo renamed ethereum/solidity -> argotorg/solidity). (accessed 2026-12-12).", "source_url": "https://github.com/argotorg/solidity/releases/tag/v0.9.0", "source_tier": "tier1_official_primary", "version_scope": "0.9.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:solidity: versions.tracked_majors (source: https://github.com/ethereum/solidity/releases).'
-    source_url: https://github.com/ethereum/solidity/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official argotorg/solidity releases page (repository renamed from ethereum/solidity) publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/argotorg/solidity/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Solidity README (argotorg/solidity, renamed from ethereum/solidity) states that to get started with Solidity you can use Remix, a browser-based IDE."
+    source_url: "https://raw.githubusercontent.com/argotorg/solidity/develop/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:remix for tech:solidity: README: ''To get started with Solidity, you can use [Remix](https://remix.ethereum.org/), which is a browser-based IDE.'' (source:…'
-    source_url: https://raw.githubusercontent.com/ethereum/solidity/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Solidity installation documentation gives Docker instructions using the ghcr.io/argotorg/solc:stable image and notes specific compiler versions are supported as Docker image tags."
+    source_url: "https://docs.soliditylang.org/en/latest/installing-solidity.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Solidity installation documentation describes solc-js for use in JavaScript projects directly (such as Remix), installed via npm install --global solc."
+    source_url: "https://docs.soliditylang.org/en/latest/installing-solidity.html"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Solidity compiler release was not recorded; check soliditylang.org/releases before pinning a solc version."
 spec:

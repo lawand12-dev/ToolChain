@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flagd"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "flagd"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 OpenFeature project; flagd and its provider/sync components version independently."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Self-hosted, vendor-neutral flag evaluation alternative to LaunchDarkly SaaS when analytics/experimentation UI is not required."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "flagd README states flagd can be run as part of the Kubernetes Operator."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:flagd: versions.tracked_majors (source: https://github.com/open-feature/flagd/releases).'
-    source_url: https://github.com/open-feature/flagd/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official open-feature/flagd releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/open-feature/flagd/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official open-feature/flagd release flagd/v0.19.0 confirms version 0.19.0 exists as a published GitHub release."
+    source_url: "https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.19.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official flagd README states flagd can also be run as part of the Kubernetes Operator and can run as a container."
+    source_url: "https://raw.githubusercontent.com/open-feature/flagd/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flagd: versions.latest_stable (source: https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0).'
-    source_url: https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable flagd release number is not pinned here; check open-feature/flagd releases before pinning daemon images."
 spec:

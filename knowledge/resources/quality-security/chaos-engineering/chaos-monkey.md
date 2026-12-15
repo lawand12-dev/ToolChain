@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chaos-monkey"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Chaos Monkey"
 aliases: ["netflix-chaos-monkey"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "Netflix/chaosmonkey"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://netflix.github.io/chaosmonkey"
   repository: "https://github.com/Netflix/chaosmonkey"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Netflix has moved successor efforts elsewhere (Chaos Kong/Simian Army lineage); treat Chaos Monkey as reference/legacy pattern."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -100,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms Netflix/chaosmonkey latest stable version 2.1.3 (accessed 2026-12-12)."
-    source_url: https://github.com/Netflix/chaosmonkey/releases/tag/v2.1.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Netflix/chaosmonkey release v2.1.3 publishes Chaos Monkey version 2.1.3."
+    source_url: "https://github.com/Netflix/chaosmonkey/releases/tag/v2.1.3"
+    source_tier: "tier1_official_primary"
     version_scope: "2.1.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chaos-monkey: versions.tracked_majors (source: https://github.com/Netflix/chaosmonkey/releases).'
-    source_url: https://github.com/Netflix/chaosmonkey/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Netflix/chaosmonkey releases page publishes the Chaos Monkey release history used for tracked majors."
+    source_url: "https://github.com/Netflix/chaosmonkey/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance status/versioning was not pinned here; check the Netflix repo before adopting."
   - "Modern Netflix chaos tooling has successor projects; confirm current recommendations before new adoption."

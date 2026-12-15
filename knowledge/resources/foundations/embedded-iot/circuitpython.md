@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:circuitpython"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "CircuitPython"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Fork of MicroPython with Adafruit-Blinka-compatible libraries, USB mass-storage code deployment, and bundle ecosystem."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"11.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-01-09"},{"major":"1","status":"eol","released_at":"2017-07-19","snapshot_path":"knowledge/versions/tech-circuitpython/1.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2017-09-12","snapshot_path":"knowledge/versions/tech-circuitpython/2.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2018-07-09","snapshot_path":"knowledge/versions/tech-circuitpython/3.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"4","status":"eol","released_at":"2019-05-20","snapshot_path":"knowledge/versions/tech-circuitpython/4.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"5","status":"eol","released_at":"2020-03-02","snapshot_path":"knowledge/versions/tech-circuitpython/5.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"6","status":"eol","released_at":"2020-11-16","snapshot_path":"knowledge/versions/tech-circuitpython/6.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"7","status":"eol","released_at":"2021-09-20","snapshot_path":"knowledge/versions/tech-circuitpython/7.md","migration_url":"https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1"},{"major":"8","status":"unknown","released_at":"2023-02-06"},{"major":"9","status":"unknown","released_at":"2024-03-18"},{"major":"10","status":"unknown","released_at":"2025-10-01"},{"major":"11","status":"current","released_at":"2026-12-08"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "CircuitPython implements a Python 3 subset derived from MicroPython; core syntax transfers from CPython with board-module differences.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:platformio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "PlatformIO ecosystems can target CircuitPython-capable boards and libraries alongside native firmware projects.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:micropython"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CircuitPython is a MicroPython-based beginner-friendly variant with USB and BLE file workflows, while MicroPython is the upstream base runtime with machine APIs CircuitPython omits."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Device `code.py` runs at boot with hardware access; review library bundles and protect deployed boards' USB/file access."}
 evidence:
   - {"id": "ev-001", "claim": "The adafruit/circuitpython repository LICENSE states CircuitPython is distributed under the MIT License.", "source_url": "https://github.com/adafruit/circuitpython/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official CircuitPython documentation describes CircuitPython as MicroPython-based Python for education with Adafruit libraries and workflows.", "source_url": "https://docs.circuitpython.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 11.0.0 confirmed via Official adafruit/circuitpython GitHub latest release tag 11.0.0. (accessed 2026-12-12).", "source_url": "https://github.com/adafruit/circuitpython/releases/tag/11.0.0", "source_tier": "tier1_official_primary", "version_scope": "11.0.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:circuitpython: versions.tracked_majors (source: https://github.com/adafruit/circuitpython/releases).'
-    source_url: https://github.com/adafruit/circuitpython/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official adafruit/circuitpython releases page publishes the CircuitPython release history used for tracked majors."
+    source_url: "https://github.com/adafruit/circuitpython/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official adafruit/circuitpython releases page lists CircuitPython releases with their publication dates."
+    source_url: "https://github.com/adafruit/circuitpython/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official CircuitPython README states CircuitPython is based on MicroPython and documents differences from MicroPython."
+    source_url: "https://raw.githubusercontent.com/adafruit/circuitpython/main/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1). github releases adafruit/circuitpython: major 0 last tag 0.10.1 published 2017-05-22; maj…'
-    source_url: https://api.github.com/repos/adafruit/circuitpython/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable CircuitPython release per board was not recorded; check circuitpython.org/downloads before flashing fleets."
 spec:

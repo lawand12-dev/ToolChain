@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:schemathesis"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Schemathesis"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -173,163 +173,163 @@ security:
 evidence:
   - {id: "ev-001", claim: "Schemathesis is licensed under the MIT License in the schemathesis/schemathesis repository on GitHub.", source_url: "https://github.com/schemathesis/schemathesis", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Schemathesis documentation describes generating property-based tests from OpenAPI and GraphQL schemas, validating responses, and chaining operations into workflows via CLI, pytest, and CI.", source_url: "https://schemathesis.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms schemathesis latest stable version 4.35.3 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/schemathesis/json","source_tier":"tier2_registry_advisory","version_scope":"4.35.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:schemathesis: versions.tracked_majors (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official schemathesis/schemathesis release v4.35.3 confirms version 4.35.3.", source_url: "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.3", source_tier: "tier1_official_primary", version_scope: "4.35.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official schemathesis/schemathesis releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/schemathesis/schemathesis/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares anyio for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: anyio<5,>=4.5 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares click for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: click<9,>=8.0 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares hypothesis for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: hypothesis<7,>=6.130.12 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pytest for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pytest<10,>=8.4 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pyyaml for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pyyaml<7.0,>=5.1 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares requests for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: requests<3,>=2.22 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares rich for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: rich>=13.9.4 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares tomli for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: tomli>=2.4.0; python_version < "3.15" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares werkzeug for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: werkzeug<4,>=0.16.0 (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pytest-asyncio for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pytest-asyncio<2.0,>=1.0; extra == "bench" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pytest-timeout for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pytest-timeout<3.0,>=2.3; extra == "bench" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares coverage[toml] for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: coverage[toml]<7.13.3,>=5.3; extra == "cov" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares django for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:django for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: django<6,>=5.2; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares fastapi for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: fastapi>=0.86.0; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares flask for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: flask<4.0,>=2.1.1; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares grpcio for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: grpcio>=1.72.1; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares httpx for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: httpx<1.0,>=0.22.0; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares protobuf for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: protobuf>=6.31.0; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pydantic for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pydantic>=1.10.2; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pytest-xdist for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pytest-xdist<4.0,>=3; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares strawberry-graphql[fastapi] for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:strawberry-graphql for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: strawberry-graphql[fastapi]>=0.109.0; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares tomli-w for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: tomli-w>=1.2.0; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares uvicorn for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: uvicorn<1.0,>=0.20; extra == "dev" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official schemathesis/schemathesis pyproject.toml at v4.35.3 declares pyinstrument for schemathesis@4.35.3."
+    source_url: "https://github.com/schemathesis/schemathesis/blob/v4.35.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:pyinstrument for tech:schemathesis: PyPI requires_dist of schemathesis@4.35.3: pyinstrument>=5.1; extra == "profiling" (source: https://pypi.org/pypi/schemathesis/json).'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official schemathesis/schemathesis releases page publishes the release history used to classify tracked-major lifecycle status."
+    source_url: "https://github.com/schemathesis/schemathesis/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/schemathesis/json). pypi releases: major 0 last published 2020-03-31; major 4 first published 2025-01-15; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/schemathesis/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable schemathesis patch version was not verified in this revision; check official Schemathesis releases."
   - "Exact supported OpenAPI minor versions and gRPC scope in the current release were not pinned beyond official documentation."

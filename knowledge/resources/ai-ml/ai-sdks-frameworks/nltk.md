@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nltk"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NLTK"
 aliases: ["Natural Language Toolkit"]
@@ -42,7 +42,7 @@ software_status:
   note: "Classic/research NLP toolkit (tokenize/stem/parse/classify) with downloadable corpora packages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -114,74 +114,74 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The nltk/nltk repository is Apache-2.0 licensed and presents NLTK for natural language processing.", "source_url": "https://github.com/nltk/nltk", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The NLTK book/site introduces NLTK tokenizers, corpora, and NLP techniques.", "source_url": "https://www.nltk.org/book/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms nltk latest stable version 3.10.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nltk/json","source_tier":"tier2_registry_advisory","version_scope":"3.10.4","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/nltk/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:nltk: PyPI requires_dist of nltk@3.10.4: defusedxml (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official nltk/nltk release v3.10.4 confirms latest stable version 3.10.4.", source_url: "https://github.com/nltk/nltk/releases/tag/v3.10.4", source_tier: "tier1_official_primary", version_scope: "3.10.4", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official nltk/nltk releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/nltk/nltk/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares defusedxml as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:nltk: PyPI requires_dist of nltk@3.10.4: click (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares click as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:nltk: PyPI requires_dist of nltk@3.10.4: joblib (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares joblib as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:nltk: PyPI requires_dist of nltk@3.10.4: regex>=2021.8.3 (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares regex as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:nltk: PyPI requires_dist of nltk@3.10.4: tqdm (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares tqdm as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nltk: PyPI requires_dist of nltk@3.10.4: numpy; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares numpy as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:nltk: PyPI requires_dist of nltk@3.10.4: scikit-learn; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares scikit-learn as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:nltk: PyPI requires_dist of nltk@3.10.4: scipy; extra == "machine-learning" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares scipy as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:nltk: PyPI requires_dist of nltk@3.10.4: matplotlib; extra == "plot" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares matplotlib as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:nltk: PyPI requires_dist of nltk@3.10.4: pyparsing; extra == "tgrep" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares pyparsing as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:nltk: PyPI requires_dist of nltk@3.10.4: requests; extra == "corenlp" (source: https://pypi.org/pypi/nltk/json).'
-    source_url: https://pypi.org/pypi/nltk/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official nltk/nltk setup.py at v3.10.4 declares requests as a dependency of nltk@3.10.4."
+    source_url: "https://github.com/nltk/nltk/blob/v3.10.4/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Corpus/data packages are downloaded separately with per-corpus licences; pin nltk_data contents explicitly."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:kubescape
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Kubescape
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "CNCF incubating project created by ARMO, per the repository README."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -87,6 +87,20 @@ relationships:
   conditions: Compare Kubescape's Kubernetes-focused open-source scanning with Prowler's multi-cloud security posture checks.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:kubernetes"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Kubescape is a Kubernetes security platform that scans clusters, YAML files, and Helm charts."
+  status: "verified"
+  evidence_ids: ["ev-006"]
+- target_id: "tech:helm"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Kubescape scans Helm charts for misconfigurations alongside clusters and YAML manifests."
+  status: "verified"
+  evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -112,18 +126,30 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-004
-  claim: "GitHub latest release confirms kubescape/kubescape latest stable version 4.0.21 (accessed 2026-12-12)."
-  source_url: https://github.com/kubescape/kubescape/releases/tag/v4.0.21
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official kubescape/kubescape release v4.0.21 confirms latest stable version 4.0.21."
+  source_url: "https://github.com/kubescape/kubescape/releases/tag/v4.0.21"
+  source_tier: "tier1_official_primary"
   version_scope: "4.0.21"
-  observed_at: '2026-12-12'
-- id: ev-005
-  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/kubescape/kubescape/releases?per_page=100&page=1). github releases kubescape/kubescape: major 0 last tag v0.0.38 published 2021-08-19; major 3…'
-  source_url: https://api.github.com/repos/kubescape/kubescape/releases?per_page=100&page=1
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official kubescape/kubescape releases page lists versioned releases."
+  source_url: "https://github.com/kubescape/kubescape/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
+- id: "ev-006"
+  claim: "Official Kubescape README presents Kubescape as an open-source Kubernetes security platform and describes scanning clusters against security benchmarks."
+  source_url: "https://github.com/kubescape/kubescape/blob/master/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-007"
+  claim: "Official Kubescape README describes misconfiguration scanning of clusters, YAML files, and Helm charts, with an example scanning a Helm chart path."
+  source_url: "https://github.com/kubescape/kubescape/blob/master/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Commercial ARMO platform features and pricing beyond the open-source CLI were not pinned here.
 - In-cluster operator and runtime-security component scope for a given deployment was not pinned here.

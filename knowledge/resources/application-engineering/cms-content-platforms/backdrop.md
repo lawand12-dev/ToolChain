@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:backdrop"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Backdrop CMS"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Backdrop continues the Drupal 7 codebase line independently; pin Backdrop core with its PHP version requirements."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Backdrop CMS requires a supported PHP version to run.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:drupal", relation: "alternative_to", status: "conditional", conditions: "Drupal is the upstream CMS Backdrop forked from version 7; Backdrop ships layouts and views in core.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Backdrop requires MySQL 5.5.0 or higher with PDO enabled for its site database."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -60,13 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The backdrop/backdrop repository distributes Backdrop CMS under GPL version 2 or later.", source_url: "https://github.com/backdrop/backdrop", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Backdrop documentation covers installation, content types, views, layouts, and configuration management.", source_url: "https://docs.backdropcms.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms backdrop/backdrop latest stable version 1.35.2 (accessed 2026-12-12).","source_url":"https://github.com/backdrop/backdrop/releases/tag/1.35.2","source_tier":"tier2_registry_advisory","version_scope":"1.35.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:backdrop: versions.tracked_majors (source: https://github.com/backdrop/backdrop/releases).'
-    source_url: https://github.com/backdrop/backdrop/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official backdrop/backdrop release 1.35.2 confirms latest stable version 1.35.2.", source_url: "https://github.com/backdrop/backdrop/releases/tag/1.35.2", source_tier: "tier1_official_primary", version_scope: "1.35.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official backdrop/backdrop releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/backdrop/backdrop/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Backdrop README lists MySQL 5.5.0 or higher with PDO enabled among requirements and instructs creating the site database in MySQL."
+    source_url: "https://raw.githubusercontent.com/backdrop/backdrop/1.x/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Backdrop CMS version was not verified in this revision; check official Backdrop CMS releases."
   - "Exact latest stable Backdrop version was not verified in this revision; check the Backdrop releases."

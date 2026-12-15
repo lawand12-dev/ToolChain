@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lmdeploy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LMDeploy"
 aliases: ["LMDeploy (InternLM)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Compression + deployment toolkit (quantization, TurboMind/vLLM backends, OpenAI-compatible serving)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -160,145 +160,145 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The InternLM/lmdeploy repository is Apache-2.0 licensed and presents LMDeploy for LLM/VLM deployment.", "source_url": "https://github.com/InternLM/lmdeploy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LMDeploy documentation covers quantization, deployment, and serving models.", "source_url": "https://lmdeploy.readthedocs.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms lmdeploy latest stable version 0.18.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lmdeploy/json","source_tier":"tier2_registry_advisory","version_scope":"0.18.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lmdeploy: versions.tracked_majors (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: cloudpickle (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: fastapi (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:fire for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: fire (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: numpy (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: openai>=2.45.0 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: pillow (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: protobuf (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: pydantic>2.0.0 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: pyzmq (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ray for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: ray (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:rdkit for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: rdkit (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: safetensors (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: tiktoken (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:lmdeploy: PyPI requires_dist of lmdeploy: transformers!=5.0.*,!=5.1.*,!=5.2.*,!=5.3.*,!=5.4.*,!=5.5.0,!=5.7.*,!=5.8.*,!=5.9.*,>=4.56.0 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: uvicorn (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: accelerate>=0.29.3 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: aiohttp (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: peft<=0.14.0 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: prometheus_client (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: torch<=2.12.1,>=2.0.0 (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: setuptools; extra == "all" (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:lmdeploy: PyPI requires_dist of lmdeploy@0.18.0: datasets; extra == "all" (source: https://pypi.org/pypi/lmdeploy/json).'
-    source_url: https://pypi.org/pypi/lmdeploy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official InternLM/lmdeploy release v0.18.0 confirms version 0.18.0.", source_url: "https://github.com/InternLM/lmdeploy/releases/tag/v0.18.0", source_tier: "tier1_official_primary", version_scope: "0.18.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official InternLM/lmdeploy releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/InternLM/lmdeploy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lmdeploy requirements file lists cloudpickle as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official lmdeploy requirements file lists fastapi as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official lmdeploy requirements file lists fire as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official lmdeploy requirements file lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official lmdeploy requirements file lists openai >= 2.45.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official lmdeploy requirements file lists pillow as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official lmdeploy requirements file lists protobuf as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official lmdeploy requirements file lists pydantic>2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official lmdeploy requirements file lists pyzmq as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official lmdeploy requirements file lists ray as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official lmdeploy requirements file lists rdkit as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official lmdeploy requirements file lists safetensors as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official lmdeploy requirements file lists tiktoken as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official lmdeploy requirements file lists transformers >= 4.56.0, != 5.0.*, != 5.1.*, != 5.2.*, != 5.3.*, != 5.4.*, != 5.5.0, !=5.7.*, !=5.8.*, !=5.9.* as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official lmdeploy requirements file lists uvicorn as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/common.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official lmdeploy requirements file lists accelerate>=0.29.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/runtime_cuda.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official lmdeploy requirements file lists aiohttp as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/runtime_cuda.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official lmdeploy requirements file lists peft<=0.14.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/runtime_cuda.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official lmdeploy requirements file lists prometheus_client as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/runtime_cuda.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official lmdeploy requirements file lists torch<=2.12.1,>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/runtime_cuda.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official lmdeploy requirements file lists setuptools as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/build.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official lmdeploy requirements file lists datasets as a dependency."
+    source_url: "https://raw.githubusercontent.com/InternLM/lmdeploy/v0.18.0/requirements/lite.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.18.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported models, backends, and quantization formats vary by release; pin lmdeploy with model revision and backend build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

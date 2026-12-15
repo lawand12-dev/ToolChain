@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:letta
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Letta
 aliases:
@@ -52,7 +52,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -95,6 +95,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:docker"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Letta documentation documents deploying a Letta server with Docker for self-hosting."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -116,18 +123,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms letta-client latest stable version 1.12.1 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/letta-client/json
-  source_tier: tier2_registry_advisory
-  version_scope: "1.12.1"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/letta-client/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official letta-ai/letta releases page lists versioned releases."
+  source_url: "https://github.com/letta-ai/letta/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official letta-ai/letta releases page publishes the versioned release history used for tracked majors."
+  source_url: "https://github.com/letta-ai/letta/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Letta documentation page titled Deploy a Letta server with Docker covers managing your own Letta server using Docker."
+  source_url: "https://docs.letta.com/v1-sdk/docker"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted Letta Cloud pricing/plan limits were not pinned here.
 spec:

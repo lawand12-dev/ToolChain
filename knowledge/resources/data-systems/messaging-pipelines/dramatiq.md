@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:dramatiq
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Dramatiq"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -88,37 +88,37 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Dramatiq GitHub repository publishes Dramatiq under the GNU LGPL version 3.", source_url: https://github.com/Bogdanp/dramatiq, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Dramatiq guide covers actors, brokers, middleware, retries, and result backends.", source_url: https://dramatiq.io/guide.html, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms Bogdanp/dramatiq latest stable version 2.2.1 (accessed 2026-12-12).","source_url":"https://github.com/Bogdanp/dramatiq/releases/tag/v2.2.1","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dramatiq: versions.tracked_majors (source: https://pypi.org/pypi/dramatiq/json).'
-    source_url: https://pypi.org/pypi/dramatiq/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Bogdanp/dramatiq release v2.2.1 confirms latest stable version 2.2.1.", source_url: "https://github.com/Bogdanp/dramatiq/releases/tag/v2.2.1", source_tier: "tier1_official_primary", version_scope: "2.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Bogdanp/dramatiq releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/Bogdanp/dramatiq/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dramatiq setup.py at v2.2.1 declares dependency gevent>=25.9.1 in the gevent extra."
+    source_url: "https://raw.githubusercontent.com/Bogdanp/dramatiq/v2.2.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: gevent>=25.9.1; extra == "gevent" (source: https://pypi.org/pypi/dramatiq/json).'
-    source_url: https://pypi.org/pypi/dramatiq/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dramatiq setup.py at v2.2.1 declares dependency prometheus-client>=0.2 in the prometheus extra."
+    source_url: "https://raw.githubusercontent.com/Bogdanp/dramatiq/v2.2.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: prometheus-client>=0.2; extra == "prometheus" (source: https://pypi.org/pypi/dramatiq/json).'
-    source_url: https://pypi.org/pypi/dramatiq/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dramatiq setup.py at v2.2.1 declares dependency watchdog>=6.0.0 in the watch extra."
+    source_url: "https://raw.githubusercontent.com/Bogdanp/dramatiq/v2.2.1/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:watchdog for tech:dramatiq: PyPI requires_dist of dramatiq@2.2.1: watchdog>=6.0.0; extra == "watch" (source: https://pypi.org/pypi/dramatiq/json).'
-    source_url: https://pypi.org/pypi/dramatiq/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Bogdanp/dramatiq releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/Bogdanp/dramatiq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/dramatiq/json). pypi releases: major 0 last published 2018-03-17; major 2 first published 2025-11-18; zero publishes since'
-    source_url: https://pypi.org/pypi/dramatiq/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Dramatiq broker and middleware compatibility matrices were not verified in this record."

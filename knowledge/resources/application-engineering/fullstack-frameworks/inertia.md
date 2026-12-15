@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:inertia"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Inertia.js"
 aliases: ["Inertia"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,12 +67,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Inertia.js client libraries are distributed under the MIT License in the inertiajs/inertiajs repository on GitHub.", source_url: "https://github.com/inertiajs/inertiajs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Inertia documentation covers server adapters, client apps for React/Vue/Svelte, visits, props, forms, and versioning.", source_url: "https://inertiajs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:inertia: versions.latest_stable (source: https://registry.npmjs.org/%40inertiajs%2Freact).'
-    source_url: https://registry.npmjs.org/%40inertiajs%2Freact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official inertiajs/inertia release v3.11.0 confirms latest stable version 3.11.0."
+    source_url: "https://github.com/inertiajs/inertia/releases/tag/v3.11.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.11.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Inertia major and patch were not verified in this revision; check the official Inertia releases."
   - "Community server-adapter maturity per backend framework was not pinned in this revision."

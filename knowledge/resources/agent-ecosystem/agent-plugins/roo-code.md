@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: plugin:roo-code
-record_revision: 1
+record_revision: 2
 kind: plugin_extension
 name: Roo Code
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "VS Code AI coding agent extension; exact latest extension version and license identifier were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -77,6 +77,13 @@ relationships:
   conditions: Both are open-source editor coding-agent extensions; Roo Code is VS Code-hosted with modes, Continue spans VS Code and JetBrains with YAML config.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:nodejs"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Roo Code package.json declares a Node 20.19.2 engine requirement."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms RooCodeInc/Roo-Code latest stable version 3.54.0 and license Apache-2.0 (accessed 2026-12-12)."
-  source_url: https://github.com/RooCodeInc/Roo-Code/releases/tag/v3.54.0
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official RooCodeInc/Roo-Code release v3.54.0 confirms latest stable version 3.54.0."
+  source_url: "https://github.com/RooCodeInc/Roo-Code/releases/tag/v3.54.0"
+  source_tier: "tier1_official_primary"
   version_scope: "3.54.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Official pricing page states: Apache-2.0 licensed and self-hostable on your own infrastructure; official page states you can read, self-host, modify and redistribute it (page now presents Roomote). (accessed 2026-12-12)."
   source_url: https://roocode.com/pricing
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: "ev-005"
+  claim: "Official RooCodeInc/Roo-Code package.json declares engines node 20.19.2."
+  source_url: "https://raw.githubusercontent.com/RooCodeInc/Roo-Code/main/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - License SPDX identifier was not pinned here, so license.spdx is null rather than guessed.
 spec:

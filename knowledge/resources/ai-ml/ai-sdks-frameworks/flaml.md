@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flaml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "FLAML"
 aliases: ["FLAML (Microsoft)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Lightweight cost-aware AutoML (AutoMLTask/AutoML search over sklearn/XGBoost/LightGBM etc.) from Microsoft Research."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -174,163 +174,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/FLAML repository is MIT licensed and presents FLAML as a lightweight AutoML library for cost-effective model tuning.", "source_url": "https://github.com/microsoft/FLAML", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "FLAML documentation covers AutoMLTask/AutoML usage, estimator lists, metrics, and time-budgeted search.", "source_url": "https://microsoft.github.io/FLAML/docs/Introduction", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms flaml latest stable version 2.8.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/flaml/json","source_tier":"tier2_registry_advisory","version_scope":"2.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flaml: versions.tracked_majors (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official microsoft/FLAML release v2.8.0 confirms version 2.8.0.", source_url: "https://github.com/microsoft/FLAML/releases/tag/v2.8.0", source_tier: "tier1_official_primary", version_scope: "2.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official microsoft/FLAML releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/microsoft/FLAML/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official flaml package manifest lists NumPy>=1.17 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official flaml package manifest lists lightgbm>=2.3.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official flaml package manifest lists xgboost>=0.90,<3.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official flaml package manifest lists scipy>=1.4.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official flaml package manifest lists pandas>=1.1.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official flaml package manifest lists scikit-learn>=1.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official flaml package manifest lists joblib<=1.3.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official flaml package manifest lists pyarrow<26 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official flaml package manifest lists pytest>=6.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official flaml package manifest lists pytest-asyncio as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official flaml package manifest lists coverage>=5.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official flaml package manifest lists torch as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official flaml package manifest lists catboost>=0.26 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official flaml package manifest lists statsmodels>=0.12.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official flaml package manifest lists psutil as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official flaml package manifest lists transformers[torch] as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official flaml package manifest lists datasets as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official flaml package manifest lists nltk!=3.8.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official flaml package manifest lists cryptography==46.0.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official flaml package manifest lists requests as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official flaml package manifest lists packaging as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official flaml package manifest lists dill as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official flaml package manifest lists ray[tune]>=1.13,<2.5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official flaml package manifest lists prophet>=1.1.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/microsoft/FLAML/v2.8.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official microsoft/FLAML releases page lists FLAML releases with their publication dates."
+    source_url: "https://github.com/microsoft/FLAML/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:flaml: PyPI requires_dist of flaml@2.8.0: NumPy>=1.17 (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lightgbm for tech:flaml: PyPI requires_dist of flaml@2.8.0: lightgbm>=2.3.1; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:xgboost for tech:flaml: PyPI requires_dist of flaml@2.8.0: xgboost<3.0.0,>=0.90; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:flaml: PyPI requires_dist of flaml@2.8.0: scipy>=1.4.1; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:flaml: PyPI requires_dist of flaml@2.8.0: pandas>=1.1.4; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:flaml: PyPI requires_dist of flaml@2.8.0: scikit-learn>=1.0.0; extra == "automl" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:flaml: PyPI requires_dist of flaml@2.8.0: joblib<=1.3.2; extra == "spark" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:flaml: PyPI requires_dist of flaml: pyarrow<26 (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:flaml: PyPI requires_dist of flaml@2.8.0: pytest>=6.1.1; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:flaml: PyPI requires_dist of flaml@2.8.0: pytest-asyncio; (sys_platform == "win32" and platform_machine == "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:flaml: PyPI requires_dist of flaml@2.8.0: coverage>=5.3; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:flaml: PyPI requires_dist of flaml@2.8.0: torch; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:catboost for tech:flaml: PyPI requires_dist of flaml@2.8.0: catboost>=0.26; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:flaml: PyPI requires_dist of flaml@2.8.0: statsmodels>=0.12.2; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:flaml: PyPI requires_dist of flaml@2.8.0: psutil; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:flaml: PyPI requires_dist of flaml@2.8.0: transformers[torch]; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:flaml: PyPI requires_dist of flaml@2.8.0: datasets; (sys_platform != "win32" or platform_machine != "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:flaml: PyPI requires_dist of flaml@2.8.0: nltk!=3.8.2; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:flaml: PyPI requires_dist of flaml@2.8.0: cryptography==46.0.3; (sys_platform == "win32" and platform_machine == "ARM64") and extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:flaml: PyPI requires_dist of flaml@2.8.0: requests; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:flaml: PyPI requires_dist of flaml@2.8.0: packaging; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:dill for tech:flaml: PyPI requires_dist of flaml@2.8.0: dill; extra == "test" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:ray for tech:flaml: PyPI requires_dist of flaml@2.8.0: ray[tune]<2.5.0,>=1.13; extra == "ray" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:flaml: PyPI requires_dist of flaml@2.8.0: prophet>=1.1.5; extra == "ts-forecast" (source: https://pypi.org/pypi/flaml/json).'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/flaml/json). pypi releases: major 0 last published 2022-03-03; major 2 first published 2023-06-09; zero publishes since'
-    source_url: https://pypi.org/pypi/flaml/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported estimators, tasks, and optional extras vary by release; pin flaml with backend libraries and confirm the estimator zoo for your task."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

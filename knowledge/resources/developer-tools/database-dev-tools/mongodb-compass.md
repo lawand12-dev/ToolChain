@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mongodb-compass"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "MongoDB Compass"
 aliases: ["mongodb compass gui"]
@@ -34,7 +34,7 @@ software_status:
   note: "MongoDB's official GUI, shipped alongside mongosh and the MongoDB shell ecosystem; actively developed by MongoDB."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:mongodb", relation: "works_with", conditions: "Compass connects to MongoDB deployments to browse collections, run queries and aggregations, and manage indexes.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are database GUIs; Compass is MongoDB's document-native tool, DBeaver is a universal JDBC/ODBC client for many engines.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Compass UI is built with React components from its compass-components package."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,20 +69,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "MongoDB's official Compass page presents Compass as the visual GUI for exploring MongoDB data, for builders and business users alike.", source_url: "https://www.mongodb.com/products/tools/compass", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "MongoDB Compass documentation covers connecting, browsing collections, query and aggregation builders, and schema views.", source_url: "https://www.mongodb.com/docs/compass/current/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mongodb-js/compass latest stable version 1.53.4 (accessed 2026-12-12).","source_url":"https://github.com/mongodb-js/compass/releases/tag/v1.53.4","source_tier":"tier2_registry_advisory","version_scope":"1.53.4","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official mongodb-js/compass release v1.53.4 confirms latest stable version 1.53.4.", source_url: "https://github.com/mongodb-js/compass/releases/tag/v1.53.4", source_tier: "tier1_official_primary", version_scope: "1.53.4", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: MongoDB Compass is described as the free GUI tool for data exploration with Download Free on official MongoDB page. (accessed 2026-12-12).", "source_url": "https://www.mongodb.com/products/tools/compass", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mongodb-compass: versions.tracked_majors (source: https://github.com/mongodb-js/compass/releases).'
-    source_url: https://github.com/mongodb-js/compass/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official mongodb-js/compass releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/mongodb-js/compass/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:mongodb-compass: license.spdx (source: https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mongodb-js/compass LICENSE file contains the Server Side Public License (SSPL) text."
+    source_url: "https://raw.githubusercontent.com/mongodb-js/compass/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mongodb-js/compass README lists @mongodb-js/compass-components as the React Components used in Compass."
+    source_url: "https://raw.githubusercontent.com/mongodb-js/compass/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check mongodb.com downloads before citing one."
   - "No single SPDX identifier is recorded here; Compass terms are set by MongoDB and should be checked before redistribution."

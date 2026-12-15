@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jotai"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Jotai"
 aliases: ["jotai"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,20 @@ fit:
     - {statement: "Derived atom graphs are powerful yet can become implicit if naming and ownership conventions are loose.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Jotai's primary React binding reads atoms with hooks inside React components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zustand"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jotai docs compare Jotai with Zustand (context-first vs module-first state); both manage React state with different store models."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:recoil"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jotai docs include a section comparing Jotai with Recoil as alternative React state libraries."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,8 +84,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Jotai is distributed under the MIT License in the pmndrs/jotai repository on GitHub.", source_url: "https://github.com/pmndrs/jotai/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Jotai describes its purpose, installation, and core APIs at the official site.", source_url: "https://jotai.org/docs/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms jotai latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/jotai","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/jotai", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official pmndrs/jotai release v3.1.0 confirms latest stable version 3.1.0.", source_url: "https://github.com/pmndrs/jotai/releases/tag/v3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pmndrs/jotai releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/pmndrs/jotai/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Jotai comparison documentation asks how Jotai is different from Zustand and compares their state stores.", source_url: "https://jotai.org/docs/basics/comparison", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Jotai comparison documentation includes a section comparing Jotai with Recoil for React state management.", source_url: "https://jotai.org/docs/basics/comparison", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

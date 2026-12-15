@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:sentry-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Sentry MCP Server
 aliases:
@@ -27,7 +27,7 @@ external_ids:
   context7_id: /getsentry/sentry-mcp
 links:
   official_site: https://mcp.sentry.dev
-  documentation: null
+  documentation: https://cli.sentry.dev/commands/mcp/
   repository: https://github.com/getsentry/sentry-mcp
   changelog: https://github.com/getsentry/sentry-mcp/releases
   security_advisories: https://github.com/getsentry/sentry-mcp/security/advisories
@@ -70,7 +70,7 @@ software_status:
   note: 'Official Sentry server: hosted remote at mcp.sentry.dev/mcp (OAuth) plus stdio mode via the Sentry CLI for self-hosted Sentry.'
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver

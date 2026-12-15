@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:libgdx"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "libGDX"
 aliases: ["libGDX framework"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "libGDX games are written in Java and built with Gradle/JVM tooling.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is an editor-driven C# engine; libGDX is a code-first Java framework without a built-in editor.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:gradle"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "libGDX README describes setting up libGDX through Gradle so the build tool handles the framework."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -64,13 +71,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "libGDX is distributed under the Apache-2.0 License in the libgdx/libgdx repository on GitHub.", source_url: "https://github.com/libgdx/libgdx", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official libGDX documentation describes setup, Scene2D, assets, input, audio, and platform backends.", source_url: "https://libgdx.com/dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms libgdx/libgdx latest stable version 1.14.2 (accessed 2026-12-12).","source_url":"https://github.com/libgdx/libgdx/releases/tag/1.14.2","source_tier":"tier2_registry_advisory","version_scope":"1.14.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:libgdx: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:com.badlogicgames.gdx+AND+a:gdx&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:com.badlogicgames.gdx+AND+a:gdx&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official libgdx/libgdx release 1.14.2 confirms latest stable version 1.14.2.", source_url: "https://github.com/libgdx/libgdx/releases/tag/1.14.2", source_tier: "tier1_official_primary", version_scope: "1.14.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official libgdx/libgdx releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/libgdx/libgdx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official libGDX README states that thanks to Gradle you can easily set up libGDX without downloading the framework itself, with a build tool handling the framework."
+    source_url: "https://github.com/libgdx/libgdx"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable gdx version was not verified in this revision; check the official libGDX releases."
   - "Current HTML5 backend status and browser support windows were not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:python-telegram-bot"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "python-telegram-bot"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 22.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"22.8","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-07-08"},{"major":"2","status":"eol","released_at":"2015-07-20","snapshot_path":"knowledge/versions/tech-python-telegram-bot/2.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"3","status":"eol","released_at":"2015-12-07","snapshot_path":"knowledge/versions/tech-python-telegram-bot/3.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"4","status":"eol","released_at":"2016-04-26","snapshot_path":"knowledge/versions/tech-python-telegram-bot/4.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"5","status":"eol","released_at":"2016-07-14","snapshot_path":"knowledge/versions/tech-python-telegram-bot/5.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"6","status":"eol","released_at":"2017-05-19","snapshot_path":"knowledge/versions/tech-python-telegram-bot/6.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"7","status":"eol","released_at":"2017-07-25","snapshot_path":"knowledge/versions/tech-python-telegram-bot/7.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"8","status":"eol","released_at":"2017-09-01","snapshot_path":"knowledge/versions/tech-python-telegram-bot/8.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"9","status":"eol","released_at":"2017-12-08","snapshot_path":"knowledge/versions/tech-python-telegram-bot/9.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"10","status":"eol","released_at":"2018-03-02","snapshot_path":"knowledge/versions/tech-python-telegram-bot/10.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"11","status":"eol","released_at":"2018-08-29","snapshot_path":"knowledge/versions/tech-python-telegram-bot/11.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"12","status":"eol","released_at":"2019-08-29","snapshot_path":"knowledge/versions/tech-python-telegram-bot/12.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"13","status":"eol","released_at":"2020-10-07","snapshot_path":"knowledge/versions/tech-python-telegram-bot/13.md","migration_url":"https://pypi.org/pypi/python-telegram-bot/json"},{"major":"20","status":"unknown","released_at":"2023-01-01"},{"major":"21","status":"unknown","released_at":"2024-03-06"},{"major":"22","status":"current","released_at":"2025-03-15"}]}
 fit:
   use_when:
@@ -60,57 +60,57 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists python-telegram-bot version 22.8 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-telegram-bot/json", "source_tier": "tier2_registry_advisory", "version_scope": "22.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,848,372 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/python-telegram-bot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms python-telegram-bot module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/python-telegram-bot/json","source_tier":"tier2_registry_advisory","version_scope":"22.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:python-telegram-bot: versions.tracked_majors (source: https://pypi.org/pypi/python-telegram-bot/json).'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official python-telegram-bot/python-telegram-bot release v22.8 confirms python-telegram-bot version 22.8.", source_url: "https://github.com/python-telegram-bot/python-telegram-bot/releases/tag/v22.8", source_tier: "tier1_official_primary", version_scope: "22.8", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official python-telegram-bot/python-telegram-bot repository hosts the python-telegram-bot project source and release history.", source_url: "https://github.com/python-telegram-bot/python-telegram-bot", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official python-telegram-bot/python-telegram-bot package manifest at tag v22.8 defines the python-telegram-bot package configuration.", source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "22.8", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-telegram-bot/python-telegram-bot releases page publishes the 22.x release history used for tracked majors."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-telegram-bot/python-telegram-bot repository is maintained under its python-telegram-bot owner on GitHub."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:python-telegram-bot: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-telegram-bot/python-telegram-bot).'
-    source_url: https://github.com/python-telegram-bot/python-telegram-bot
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:httpcore for tech:python-telegram-bot: PyPI requires_dist of python-telegram-bot@22.8: httpcore>=1.0.9 (source: https://pypi.org/pypi/python-telegram-bot/json).'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:python-telegram-bot: PyPI requires_dist of python-telegram-bot@22.8: httpx<0.29,>=0.27 (source: https://pypi.org/pypi/python-telegram-bot/json).'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:cachetools for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in cachetools<8.0.0,>=7.0.0 (source: https://pypi.org/pypi/python-telegram-bot/json).'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:cryptography for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in cryptography!=3.4,!=3.4.1,!=3.4.2,!=3.4.3,>=39.0.1 (source:…'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:tornado for tech:python-telegram-bot: PyPI extra "all" of python-telegram-bot@22.8 optionally pulls in tornado~=6.5 (source: https://pypi.org/pypi/python-telegram-bot/json).'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-telegram-bot/json). pypi releases: major 1 last published 2015-07-15; major 6 first published 2017-05-19; zero publishes since || pypi releases…'
-    source_url: https://pypi.org/pypi/python-telegram-bot/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-telegram-bot/python-telegram-bot pyproject.toml at tag v22.8 lists dependency httpcore."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official python-telegram-bot/python-telegram-bot pyproject.toml at tag v22.8 lists dependency httpx."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.8"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python-telegram-bot/python-telegram-bot pyproject.toml at tag v22.8 lists dependency cachetools."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.8"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official python-telegram-bot/python-telegram-bot pyproject.toml at tag v22.8 lists dependency cryptography."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.8"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official python-telegram-bot/python-telegram-bot pyproject.toml at tag v22.8 lists dependency tornado."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.8"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official python-telegram-bot/python-telegram-bot releases page publishes the 22.x release history used for tracked majors."
+    source_url: "https://github.com/python-telegram-bot/python-telegram-bot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

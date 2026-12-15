@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-expo-app"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-expo-app template"
 aliases: ["create-expo-app", "create expo"]
@@ -34,12 +34,12 @@ software_status:
   note: "Official Expo project generator supporting Expo-provided and third-party GitHub templates via --template."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.0.0
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You start an Expo React Native app for iOS/Android/web and want the official template scaffolded in one command.", evidence_ids: ["ev-002"]}
@@ -60,18 +60,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official expo/expo repository contains the create-expo package, including support for Expo and third-party GitHub templates via --template.", source_url: "https://github.com/expo/expo/tree/main/packages/create-expo", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Expo documentation pages for create-expo-app describe scaffolding a new Expo application.", source_url: "https://docs.expo.dev/more/create-expo/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:create-expo-app: links.repository (source: https://github.com/expo/expo).'
-    source_url: https://github.com/expo/expo
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official expo/expo repository is the repository for the Expo SDK monorepo containing the create-expo package."
+    source_url: "https://github.com/expo/expo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:create-expo-app: versions.latest_stable (source: https://www.npmjs.com/package/create-expo-app).'
-    source_url: https://www.npmjs.com/package/create-expo-app
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official expo/expo tags page publishes Expo release tags for the monorepo packages, including the create-expo package."
+    source_url: "https://github.com/expo/expo/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable release number and default template set were not pinned for this record on 2026-12-11; confirm the Expo SDK version your scaffold targets."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:micropython"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "MicroPython"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Ports target specific boards (PyBoard, ESP32/ESP8266, RP2040, STM32); upstream is MIT-licensed."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.29.0", "lts": null, "tracked_majors": [{major: "1", status: "current", released_at: "2017-08-23"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MicroPython implements a Python 3 subset; code and mental models transfer from CPython with hardware-module differences.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:platformio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "PlatformIO can build/upload MicroPython firmware alongside native embedded projects in one workflow.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:circuitpython"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CircuitPython is a beginner-focused MicroPython-derived implementation for microcontrollers; MicroPython is the fuller upstream implementation. Derivation is explicit on the CircuitPython site, hence conditional."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": "PyPI", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Device code has hardware privileges; audit micropython-lib packages and keep device credentials off shared REPL consoles."}
 evidence:
   - {"id": "ev-001", "claim": "The micropython/micropython repository LICENSE states MicroPython is distributed under the MIT License.", "source_url": "https://github.com/micropython/micropython/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official MicroPython documentation describes a lean Python 3 implementation for microcontrollers with REPL and hardware modules.", "source_url": "https://docs.micropython.org/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.29.0 confirmed via GitHub releases/latest redirects to tag v1.29.0 in official micropython/micropython repo. (accessed 2026-12-12).", "source_url": "https://github.com/micropython/micropython/releases/tag/v1.29.0", "source_tier": "tier1_official_primary", "version_scope": "1.29.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:micropython: versions.tracked_majors (source: https://github.com/micropython/micropython/releases).'
-    source_url: https://github.com/micropython/micropython/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official micropython/micropython releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/micropython/micropython/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CircuitPython site says CircuitPython would not exist without the MicroPython community work to reimplement Python on microcontrollers."
+    source_url: "https://circuitpython.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable MicroPython release per port was not recorded; check micropython.org/download before flashing production boards."
 spec:

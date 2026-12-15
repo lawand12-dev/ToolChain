@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flagger"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Flagger"
 aliases: ["Flux Flagger"]
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 Flux-ecosystem project; Flagger releases roll independently of Flux/Kubernetes versions it orchestrates."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Flagger is the progressive-delivery component commonly paired with Flux's GitOps controllers for automated releases."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flagger metric checks run Prometheus queries through MetricTemplates to validate canaries."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms fluxcd/flagger latest stable version 1.45.0 (accessed 2026-12-12)."
-    source_url: https://github.com/fluxcd/flagger/releases/tag/v1.45.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official fluxcd/flagger release v1.45.0 confirms version 1.45.0 exists as a published GitHub release."
+    source_url: "https://github.com/fluxcd/flagger/releases/tag/v1.45.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.45.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:flagger: versions.tracked_majors (source: https://github.com/fluxcd/flagger/releases).'
-    source_url: https://github.com/fluxcd/flagger/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official fluxcd/flagger releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/fluxcd/flagger/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Flagger documentation describes MetricTemplate custom resources that run a query against a metric provider and validate the canary by threshold, with a Prometheus queries section."
+    source_url: "https://docs.flagger.app/usage/metrics"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Flagger release number is not pinned here; check fluxcd/flagger releases before pinning operator images/charts."
 spec:

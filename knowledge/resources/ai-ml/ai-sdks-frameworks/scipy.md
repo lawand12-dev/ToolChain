@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scipy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SciPy"
 aliases: ["scipy"]
@@ -42,7 +42,7 @@ software_status:
   note: "The scientific-functions layer above NumPy for statistics, optimisation, and signal processing in Python services."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -135,105 +135,105 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The scipy/scipy repository is BSD-3-Clause licensed and describes SciPy as fundamental algorithms for scientific computing in Python.", "source_url": "https://github.com/scipy/scipy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SciPy documentation covers stats, optimize, signal, sparse, interpolate, and integrate submodules.", "source_url": "https://docs.scipy.org/doc/scipy/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms scipy latest stable version 1.18.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/scipy/json","source_tier":"tier2_registry_advisory","version_scope":"1.18.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/scipy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:scipy: PyPI requires_dist of scipy@1.18.1: numpy<2.8,>=2.0.0 (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest>=8.0.0; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-cov; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-timeout; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:scipy: PyPI requires_dist of scipy@1.18.1: pytest-xdist; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:scipy: PyPI requires_dist of scipy@1.18.1: threadpoolctl; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:scipy: PyPI requires_dist of scipy@1.18.1: hypothesis>=6.30; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:scipy: PyPI requires_dist of scipy@1.18.1: Cython; extra == "test" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:scipy: PyPI requires_dist of scipy@1.18.1: sphinx<8.2.0,>=5.0.0; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:scipy: PyPI requires_dist of scipy@1.18.1: matplotlib>=3.5; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:linkify-it-py for tech:scipy: PyPI requires_dist of scipy@1.18.1: linkify-it-py; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:scipy: PyPI requires_dist of scipy@1.18.1: tabulate; extra == "doc" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:scipy: PyPI requires_dist of scipy@1.18.1: click<8.3.0; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:scipy: PyPI requires_dist of scipy@1.18.1: mypy==1.19.1; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pycodestyle for tech:scipy: PyPI requires_dist of scipy@1.18.1: pycodestyle; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:scipy: PyPI requires_dist of scipy@1.18.1: ruff>=0.12.0; extra == "dev" (source: https://pypi.org/pypi/scipy/json).'
-    source_url: https://pypi.org/pypi/scipy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official scipy/scipy release v1.18.1 confirms latest stable version 1.18.1.", source_url: "https://github.com/scipy/scipy/releases/tag/v1.18.1", source_tier: "tier1_official_primary", version_scope: "1.18.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official scipy/scipy releases page publishes the SciPy release history used for tracked majors, including the 1.x line.", source_url: "https://github.com/scipy/scipy/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official scipy/scipy releases page publishes the SciPy release history used for tracked majors, including the 1.x line.", source_url: "https://github.com/scipy/scipy/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares numpy>=2.0.0,<2.8 as a core dependency."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares pytest>=8.0.0 under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares pytest-cov under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares pytest-timeout under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares pytest-xdist under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares threadpoolctl under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares hypothesis>=6.30 under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares Cython under extra \"test\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares sphinx>=5.0.0,<8.2.0 under extra \"doc\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares matplotlib>=3.5 under extra \"doc\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares linkify-it-py under extra \"doc\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares tabulate under extra \"doc\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares click<8.3.0 under extra \"dev\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares mypy==1.19.1 under extra \"dev\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares pycodestyle under extra \"dev\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official scipy/scipy pyproject.toml at tag v1.18.1 declares ruff>=0.12.0 under extra \"dev\"."
+    source_url: "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.18.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Submodule APIs and solver defaults shift between majors; pin SciPy with NumPy and your Python version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

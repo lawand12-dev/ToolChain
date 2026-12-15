@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:efcore
-record_revision: 1
+record_revision: 2
 kind: library
 name: "EF Core"
 aliases: ["Entity Framework Core"]
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -85,6 +85,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "EF Core connects to PostgreSQL through the Npgsql provider package.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlalchemy, relation: alternative_to, status: conditional, conditions: "Both are full ORMs with migrations; EF Core serves .NET LINQ applications while SQLAlchemy serves Python.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sqlite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "EF Core works with SQLite through its listed database provider."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -97,13 +104,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "EF Core GitHub repository publishes Entity Framework Core under the MIT License.", source_url: "https://github.com/dotnet/efcore", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official EF Core documentation covers DbContext models, LINQ queries, providers, and migrations.", source_url: "https://learn.microsoft.com/en-us/ef/core/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/efcore latest stable version 10.0.16 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/efcore/releases/tag/v10.0.16","source_tier":"tier2_registry_advisory","version_scope":"10.0.16","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:efcore: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/index.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dotnet/efcore release v10.0.16 confirms latest stable version 10.0.16.", source_url: "https://github.com/dotnet/efcore/releases/tag/v10.0.16", source_tier: "tier1_official_primary", version_scope: "10.0.16", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotnet/efcore releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/dotnet/efcore/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official EF Core database providers documentation lists a SQLite provider for SQLite 3.46.1 onwards among the EF Core providers."
+    source_url: "https://learn.microsoft.com/en-us/ef/core/providers/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "EF Core provider support matrices per .NET release were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:unleash"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Unleash"
 aliases: []
@@ -45,7 +45,7 @@ software_status:
   note: "AGPL-3.0 open-source server plus commercial Enterprise tiers; this entry covers the hosted/self-hosted platform product."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,6 +92,13 @@ relationships:
     conditions: "The Unleash server syncs flag state to SDK clients such as the Node unleash-client record."
     status: "conditional"
     evidence_ids: ["ev-003"]
+  - target_id: "tech:growthbook"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are feature-flag platforms with self-hostable open-source options; Unleash centers on feature-flag management and SDKs, while GrowthBook combines feature flags with experimentation and product analytics."
+    status: "conditional"
+    evidence_ids: ["ev-003", "ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -123,18 +130,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "8.4.0"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:unleash: versions.tracked_majors (source: https://github.com/Unleash/Unleash/releases).'
-    source_url: https://github.com/Unleash/Unleash/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Unleash/Unleash releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/Unleash/Unleash/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Unleash/Unleash releases page lists versioned releases with their publication dates."
+    source_url: "https://github.com/Unleash/Unleash/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/Unleash/Unleash/releases?per_page=100&page=1). github releases Unleash/Unleash: major 4 last tag v4.22.9 published 2023-06-06; major 6 first ta…'
-    source_url: https://api.github.com/repos/Unleash/Unleash/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official GrowthBook site presents Experimentation and Feature Flags as platform products and describes an open source self-hosted option."
+    source_url: "https://www.growthbook.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Annual Enterprise contract pricing beyond Pay-As-You-Go was not pinned here; check official Unleash pricing."
 spec:

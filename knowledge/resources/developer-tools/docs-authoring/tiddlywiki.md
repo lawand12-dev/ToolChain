@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tiddlywiki"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "TiddlyWiki"
 aliases: ["TiddlyWiki5"]
@@ -35,7 +35,7 @@ software_status:
   note: "Long-running single-file wiki/notebook, usable offline in a browser or as a Node.js server edition."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:joplin", relation: "alternative_to", conditions: "Both store notes locally; Joplin is a conventional notebook app with sync, TiddlyWiki is a single-file non-linear wiki.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:obsidian", relation: "alternative_to", conditions: "Both are local-first, link-centric note tools; Obsidian uses a folder of Markdown files, TiddlyWiki uses tiddlers in one HTML file.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TiddlyWiki can be installed with npm install -g tiddlywiki and used as a Node.js application."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "mixed"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TiddlyWiki5 repository publishes TiddlyWiki as open-source software under a permissive BSD 3-Clause License.", source_url: "https://github.com/TiddlyWiki/TiddlyWiki5", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official TiddlyWiki license page states TiddlyWiki is published under a permissive BSD 3-Clause License.", source_url: "https://tiddlywiki.com/static/License.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TiddlyWiki/TiddlyWiki5 latest stable version 5.4.1 (accessed 2026-12-12).","source_url":"https://github.com/TiddlyWiki/TiddlyWiki5/releases/tag/v5.4.1","source_tier":"tier2_registry_advisory","version_scope":"5.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tiddlywiki: versions.tracked_majors (source: https://github.com/TiddlyWiki/TiddlyWiki5/releases).'
-    source_url: https://github.com/TiddlyWiki/TiddlyWiki5/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official TiddlyWiki/TiddlyWiki5 release tag v5.4.1 confirms latest stable version 5.4.1.", source_url: "https://github.com/TiddlyWiki/TiddlyWiki5/releases/tag/v5.4.1", source_tier: "tier1_official_primary", version_scope: "5.4.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TiddlyWiki/TiddlyWiki5 releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/TiddlyWiki/TiddlyWiki5/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TiddlyWiki5 repository describes using TiddlyWiki on Node.js, with npm install -g tiddlywiki commands for the command line tools."
+    source_url: "https://github.com/TiddlyWiki/TiddlyWiki5"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check tiddlywiki.com before citing one."

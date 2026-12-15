@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gosec"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "gosec"
 aliases: ["securego-gosec"]
@@ -38,7 +38,7 @@ software_status:
   note: "AST-based checks (G101-G505 and successors) with `-exclude`, `-include`, and SARIF/JSON output for CI."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -102,18 +102,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms securego/gosec latest stable version 2.30.0 (accessed 2026-12-12)."
-    source_url: https://github.com/securego/gosec/releases/tag/v2.30.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official securego/gosec release v2.30.0 confirms latest stable version 2.30.0."
+    source_url: "https://github.com/securego/gosec/releases/tag/v2.30.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.30.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gosec: versions.tracked_majors (source: https://github.com/securego/gosec/releases).'
-    source_url: https://github.com/securego/gosec/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official securego/gosec releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/securego/gosec/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable gosec version was not pinned in this entry; check GitHub releases before pinning."
   - "New Gosec rules between releases can fail existing CI gates; pin versions and review rule additions on upgrade."

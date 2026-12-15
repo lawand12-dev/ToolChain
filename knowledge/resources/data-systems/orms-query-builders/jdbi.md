@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:jdbi
-record_revision: 1
+record_revision: 2
 kind: library
 name: "jDBI"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: jdbi/jdbi
 links:
   official_site: "https://jdbi.org/"
-  documentation: null
+  documentation: "https://jdbi.org/"
   repository: "https://github.com/jdbi/jdbi"
 license:
   spdx: "Apache-2.0"
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -70,13 +70,13 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "jDBI GitHub repository publishes jDBI under the Apache License 2.0.", source_url: https://github.com/jdbi/jdbi, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official jDBI site documents the fluent API, handles, queries, row mappers, and transaction support.", source_url: https://jdbi.org/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms jdbi/jdbi latest stable version 3.55.0 (accessed 2026-12-12).","source_url":"https://github.com/jdbi/jdbi/releases/tag/v3.55.0","source_tier":"tier2_registry_advisory","version_scope":"3.55.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jdbi: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:org.jdbi+AND+a:jdbi3-core&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official jdbi/jdbi release v3.55.0 publishes jDBI version 3.55.0.", source_url: "https://github.com/jdbi/jdbi/releases/tag/v3.55.0", source_tier: "tier1_official_primary", version_scope: "3.55.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jdbi/jdbi releases page publishes the jDBI release history used for tracked majors."
+    source_url: "https://github.com/jdbi/jdbi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "jDBI Kotlin and Spring integration module compatibility was not verified in this record."

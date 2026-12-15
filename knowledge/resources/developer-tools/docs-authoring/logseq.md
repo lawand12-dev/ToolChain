@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:logseq"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Logseq"
 aliases: ["Logseq notes", "logseq.com"]
@@ -34,7 +34,7 @@ software_status:
   note: "Outliner-style knowledge app (block references, queries, journals) storing Markdown/Org files locally; actively developed open source."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:obsidian", relation: "alternative_to", conditions: "Both are local-first linked-note apps; Logseq is open-source and outliner/block-first, Obsidian is proprietary and document-first.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:trilium", relation: "alternative_to", conditions: "Both are open-source knowledge apps; Logseq is local-file based, Trilium is self-hosted and database-backed with note trees.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:tiddlywiki"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are local-first knowledge tools; Logseq is block/outliner-based while TiddlyWiki is a single-file wiki. The README inspiration listing motivates a conditional alternative."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -65,14 +72,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Logseq's official site presents Logseq as an open-source, local-first platform for creating and organising knowledge, with mixed component licences upstream.", source_url: "https://logseq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logseq documentation documents Logseq's official product/documentation surface.", source_url: "https://docs.logseq.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms logseq/logseq latest stable version 2.0.4 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/logseq/logseq/releases/tag/2.0.4","source_tier":"tier2_registry_advisory","version_scope":"2.0.4","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official logseq/logseq release 2.0.4 confirms latest stable version 2.0.4.", source_url: "https://github.com/logseq/logseq/releases/tag/2.0.4", source_tier: "tier1_official_primary", version_scope: "2.0.4", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Open-source local-first app under AGPL-3.0 per official repository; paid sync/cloud services are separate from the app itself. (accessed 2026-12-12).", "source_url": "https://github.com/logseq/logseq", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:logseq: versions.tracked_majors (source: https://github.com/logseq/logseq/releases).'
-    source_url: https://github.com/logseq/logseq/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official logseq/logseq releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/logseq/logseq/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Logseq README lists TiddlyWiki among the tools and projects Logseq is inspired by."
+    source_url: "https://raw.githubusercontent.com/logseq/logseq/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check logseq.com or GitHub releases before citing one."
   - "Licensing is mixed across components (AGPL-3.0 core with other components); no single SPDX identifier is pinned here."

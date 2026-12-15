@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deno-shim-deno"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@deno/shim-deno"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@deno/shim-deno", github_repo: "denoland/node_deno_shims"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/denoland/node_shims#readme"
   repository: "https://github.com/denoland/node_deno_shims"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.19.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.19.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2021-12-23"}]}
 fit:
   use_when:
@@ -46,22 +46,22 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @deno/shim-deno version 0.19.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@deno%2fshim-deno", "source_tier": "tier2_registry_advisory", "version_scope": "0.19.2", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official denoland/node_shims packages/shim-deno/package.json lists @deno/shim-deno version 0.19.2 under the MIT license.", source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json", source_tier: "tier1_official_primary", version_scope: "0.19.2", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 706,497 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deno%2Fshim-deno", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: The repository provides shims for the Deno namespace that are useful for running Deno-first programs on Node.", "source_url": "https://github.com/denoland/node_deno_shims", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @deno/shim-deno module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40deno%2Fshim-deno","source_tier":"tier2_registry_advisory","version_scope":"0.19.2","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:deno-shim-deno: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40deno%2Fshim-deno).'
-    source_url: https://registry.npmjs.org/%40deno%2Fshim-deno
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official denoland/node_shims packages/shim-deno/package.json defines the CJS entry point for @deno/shim-deno through its main ./dist/index.cjs field.", source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json", source_tier: "tier1_official_primary", version_scope: "0.19.2", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official denoland/node_shims repository contains the @deno/shim-deno source and documentation."
+    source_url: "https://github.com/denoland/node_shims"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:which for tech:deno-shim-deno: npm registry dependencies of @deno/shim-deno@0.19.2: ^4.0.0 (source: https://registry.npmjs.org/%40deno%2Fshim-deno).'
-    source_url: https://registry.npmjs.org/%40deno%2Fshim-deno
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official denoland/node_shims packages/shim-deno/package.json lists which ^4.0.0 as a dependency of @deno/shim-deno."
+    source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/denoland/node_deno_shims). README: ''Deno shims for Node.js'' and Packages list ''- [@deno/shim-deno](packages/shim-deno) - Deno namespace shim.'''
     source_url: https://github.com/denoland/node_deno_shims

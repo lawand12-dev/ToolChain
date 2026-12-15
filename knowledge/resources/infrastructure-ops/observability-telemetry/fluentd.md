@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fluentd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Fluentd"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream under the Fluentd project (CNCF ecosystem); Fluentd releases track Ruby/plugin support independently of Fluent Bit."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Open-source log-routing alternative to Cribl for teams preferring Fluentd's plugin/config model over Cribl's vendor platform/tier pricing."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fluentd Kubernetes deployment documentation describes DaemonSet deployment on Kubernetes."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms fluent/fluentd latest stable version 1.20.1 (accessed 2026-12-12)."
-    source_url: https://github.com/fluent/fluentd/releases/tag/v1.20.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official fluent/fluentd release v1.20.1 confirms version 1.20.1 exists as a published GitHub release."
+    source_url: "https://github.com/fluent/fluentd/releases/tag/v1.20.1"
+    source_tier: "tier1_official_primary"
     version_scope: "1.20.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fluentd: versions.tracked_majors (source: https://github.com/fluent/fluentd/releases).'
-    source_url: https://github.com/fluent/fluentd/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official fluent/fluentd releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/fluent/fluentd/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Fluentd Kubernetes deployment documentation describes running Fluentd on Kubernetes, including a DaemonSet form that ensures nodes run a copy of the pod."
+    source_url: "https://docs.fluentd.org/container-deployment/kubernetes"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Fluentd release, Ruby support window, and individual plugin maintenance status are not pinned here; check fluent/fluentd releases and pin plugin versions per deployment."
 spec:

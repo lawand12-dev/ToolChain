@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vector"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Vector"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "MPL-2.0 upstream from the Vector project (Datadog); Vector releases track source/sink support independently of destination stores."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Open-source observability-pipeline alternative to Cribl for teams preferring Vector's Rust agent/VRL model over Cribl's vendor platform."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vector can be installed on Kubernetes per official Vector documentation."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms vectordotdev/vector latest stable version 0.63.0 (accessed 2026-12-12)."
-    source_url: https://github.com/vectordotdev/vector/releases/tag/v0.63.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official vectordotdev/vector release tag v0.63.0 confirms latest stable version 0.63.0."
+    source_url: "https://github.com/vectordotdev/vector/releases/tag/v0.63.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.63.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vector: versions.tracked_majors (source: https://github.com/vectordotdev/vector/releases).'
-    source_url: https://github.com/vectordotdev/vector/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official vectordotdev/vector releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/vectordotdev/vector/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Vector documentation provides an Install Vector on Kubernetes page."
+    source_url: "https://vector.dev/docs/setup/installation/platforms/kubernetes/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Vector release and per-source/sink support status are not pinned here; check vectordotdev/vector releases/docs and pin Vector versions per fleet."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ag2
-record_revision: 1
+record_revision: 2
 kind: framework
 name: AG2
 aliases: []
@@ -40,7 +40,7 @@ software_status:
   note: "Python multi-agent conversational framework (AG2, formerly AutoGen fork line); exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -69,6 +69,20 @@ relationships:
   conditions: Both build conversational multi-agent systems in Python; AG2 is the community fork line, AutoGen is Microsoft's framework.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:pip"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "AG2 Quick Start installs the framework with pip install ag2 extras."
+  status: "verified"
+  evidence_ids: ["ev-005"]
+- target_id: "tech:python"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "AG2 agents are built with Python functions and the @tool decorator per the official Quick Start."
+  status: "verified"
+  evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -88,18 +102,30 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms ag2 latest stable version 1.4.1 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/ag2/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official ag2ai/ag2 release v1.4.1 confirms latest stable version 1.4.1."
+  source_url: "https://github.com/ag2ai/ag2/releases/tag/v1.4.1"
+  source_tier: "tier1_official_primary"
   version_scope: "1.4.1"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/ag2/json
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official ag2ai/ag2 releases page publishes the 1.x release history used for tracked majors."
+  source_url: "https://github.com/ag2ai/ag2/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "1.x"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official AG2 Quick Start installs AG2 with pip, for example pip install ag2[openai]."
+  source_url: "https://docs.ag2.ai/docs/user-guide/quick-start"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-006"
+  claim: "Official AG2 Quick Start builds agents by decorating a plain Python function with @tool and passing it to the agent."
+  source_url: "https://docs.ag2.ai/docs/user-guide/quick-start"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

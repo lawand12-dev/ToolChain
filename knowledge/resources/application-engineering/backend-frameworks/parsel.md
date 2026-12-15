@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parsel"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "parsel"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "parsel", github_repo: "scrapy/parsel"}
 links:
   official_site: "https://parsel.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://parsel.readthedocs.io/en/latest/"
   repository: "https://github.com/scrapy/parsel"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.12.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.12.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-07-30"}, {major: "1", status: "current", released_at: "2015-08-23"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists parsel version 1.12.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/parsel/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.12.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,209,967 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/parsel", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms parsel module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/parsel/json","source_tier":"tier2_registry_advisory","version_scope":"1.12.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:parsel: versions.tracked_majors (source: https://pypi.org/pypi/parsel/json).'
-    source_url: https://pypi.org/pypi/parsel/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official scrapy/parsel pyproject.toml at tag v1.12.1 lists license BSD-3-Clause.", source_url: "https://raw.githubusercontent.com/scrapy/parsel/v1.12.1/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.12.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official scrapy/parsel repository contains the parsel source code.", source_url: "https://github.com/scrapy/parsel", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official scrapy/parsel release v1.12.1 confirms version 1.12.1.", source_url: "https://github.com/scrapy/parsel/releases/tag/v1.12.1", source_tier: "tier1_official_primary", version_scope: "1.12.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official scrapy/parsel releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/scrapy/parsel/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:parsel: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/scrapy/parsel).'
-    source_url: https://github.com/scrapy/parsel
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official scrapy/parsel repository is the source repository for parsel."
+    source_url: "https://github.com/scrapy/parsel"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:jmespath for tech:parsel: PyPI requires_dist of parsel@1.12.1: jmespath>=1.0.0 (source: https://pypi.org/pypi/parsel/json).'
-    source_url: https://pypi.org/pypi/parsel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:parsel: PyPI requires_dist of parsel@1.12.1: lxml>=5.1.0 (source: https://pypi.org/pypi/parsel/json).'
-    source_url: https://pypi.org/pypi/parsel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:w3lib for tech:parsel: PyPI requires_dist of parsel@1.12.1: w3lib>=1.19.0 (source: https://pypi.org/pypi/parsel/json).'
-    source_url: https://pypi.org/pypi/parsel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official scrapy/parsel pyproject.toml at tag v1.12.1 lists jmespath>=1.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/scrapy/parsel/v1.12.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scrapy/parsel pyproject.toml at tag v1.12.1 lists lxml>=5.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/scrapy/parsel/v1.12.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scrapy/parsel pyproject.toml at tag v1.12.1 lists w3lib>=1.19.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/scrapy/parsel/v1.12.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.12.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

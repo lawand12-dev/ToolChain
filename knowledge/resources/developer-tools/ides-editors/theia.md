@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:theia"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Eclipse Theia"
 aliases: ["Theia IDE", "Eclipse Theia platform"]
@@ -34,7 +34,7 @@ software_status:
   note: "Eclipse Foundation platform behind Theia IDE and vendor cloud IDEs; actively developed with a VS Code extension compatibility layer."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both offer VS Code-style editing; Theia is an embeddable open-source platform, VS Code is Microsoft's finished editor product.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:eclipse", relation: "alternative_to", conditions: "Both are Eclipse Foundation IDE technologies; Theia is a modern web-native platform, Eclipse IDE is the classic desktop workbench.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Theia backend processes run on Node.js per its official architecture documentation."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -65,13 +72,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official eclipse-theia/theia repository publishes Theia under the Eclipse Public License 2.0, with some components under additional licences listed in NOTICE files.", source_url: "https://github.com/eclipse-theia/theia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Theia documentation documents Eclipse Theia's official product/documentation surface.", source_url: "https://theia-ide.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms eclipse-theia/theia latest stable version 1.78.0 (accessed 2026-12-12).","source_url":"https://github.com/eclipse-theia/theia/releases/tag/v1.78.0","source_tier":"tier2_registry_advisory","version_scope":"1.78.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:theia: versions.tracked_majors (source: https://github.com/eclipse-theia/theia/releases).'
-    source_url: https://github.com/eclipse-theia/theia/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official eclipse-theia/theia GitHub release v1.78.0 confirms latest stable version 1.78.0.", source_url: "https://github.com/eclipse-theia/theia/releases/tag/v1.78.0", source_tier: "tier1_official_primary", version_scope: "1.78.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official eclipse-theia/theia GitHub releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/eclipse-theia/theia/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Theia architecture documentation states that the backend process runs on Node.js."
+    source_url: "https://theia-ide.org/docs/architecture/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check theia-ide.org before citing one."
   - "Theia mixes EPL-2.0 with GPL-2.0-classpath and MIT components; check NOTICE files before redistributing a custom build."

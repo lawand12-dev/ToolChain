@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:solidstart"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "SolidStart"
 aliases: ["SolidStart v2"]
@@ -32,7 +32,7 @@ software_status:
   note: "SolidStart v2 docs are the current getting-started path and state Node.js 24+; verify template choice during the v1-to-v2 transition."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", conditions: "SolidStart v2 configuration and routes are written in TypeScript inside vite.config.ts and route files.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", conditions: "SolidStart v2 getting-started docs state Node.js 24 or newer is required.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SolidStart v2 app configuration is defined in vite.config.ts with the solidStart() Vite plugin."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -73,18 +80,24 @@ evidence:
     source_url: "https://v1.solidjs.com/solid-start/v2/getting-started"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "Latest stable version 2.2.5 confirmed via npm registry dist-tag latest for @solidjs/start = 2.2.5 (GitHub @solidjs/start@2.2.5 agrees). (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/%40solidjs%2Fstart/latest
-    source_tier: tier1_official_primary
+  - id: "ev-003"
+    claim: "Official solidjs/solid-start release @solidjs/start@2.2.5 corresponds to recorded latest stable version 2.2.5 for @solidjs/start."
+    source_url: "https://github.com/solidjs/solid-start/releases/tag/@solidjs%2Fstart%402.2.5"
+    source_tier: "tier1_official_primary"
     version_scope: "2.2.5"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:solidstart: versions.tracked_majors (source: https://github.com/solidjs/solid-start/releases).'
-    source_url: https://github.com/solidjs/solid-start/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official solidjs/solid-start releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/solidjs/solid-start/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SolidStart v2 getting-started documentation states configuration lives in vite.config.ts starting with the solidStart() plugin and shows import defineConfig from vite with the solidStart plugin."
+    source_url: "https://v1.solidjs.com/solid-start/v2/getting-started"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "fullstack_web"

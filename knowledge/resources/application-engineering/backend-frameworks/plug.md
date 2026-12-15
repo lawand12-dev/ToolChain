@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:plug"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Plug (Elixir)"
 aliases: ["Elixir Plug", "Plug"]
@@ -29,7 +29,7 @@ software_status:
   note: "Plug is a specification/library: a web server adapter maps it to servers such as Bandit or Cowboy in Phoenix or custom deployments."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:elixir", relation: "requires", status: "verified", conditions: "Plug is an Elixir/Hex library used in Mix projects on the Erlang VM.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:phoenix", relation: "works_with", status: "conditional", conditions: "Phoenix applications are built on Plug; Phoenix adds routing, controllers, channels, and generators above it.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cowboy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plug can serve applications through the Cowboy HTTP server adapter."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Hex"
@@ -63,12 +70,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "Plug is distributed under the Apache-2.0 License in the elixir-plug/plug repository on GitHub.", source_url: "https://github.com/elixir-plug/plug", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Plug documentation on HexDocs covers Plug.Conn, adapters, parsers, sessions, and writing custom plugs.", source_url: "https://hexdocs.pm/plug/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:plug: versions.tracked_majors, versions.latest_stable (source: https://hex.pm/api/packages/plug).'
-    source_url: https://hex.pm/api/packages/plug
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official elixir-plug/plug release v1.20.6 confirms latest stable version 1.20.6."
+    source_url: "https://github.com/elixir-plug/plug/releases/tag/v1.20.6"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.20.6"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Nine Nines site describes Cowboy as a small, fast, modern HTTP server for Erlang."
+    source_url: "https://ninenines.eu/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Plug version was not verified in this revision; check the official Plug releases on Hex/GitHub."
   - "Exact recommended web-server adapter pairing (Bandit/Cowboy) for the adopted Plug release was not pinned in this revision."

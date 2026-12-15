@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opentelemetry-auto-instrumentations-node"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@opentelemetry/auto-instrumentations-node"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.84.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.84.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2021-04-05"}]}
 fit:
   use_when:
@@ -50,34 +50,34 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @opentelemetry/auto-instrumentations-node version 0.84.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@opentelemetry%2fauto-instrumentations-node", "source_tier": "tier2_registry_advisory", "version_scope": "0.84.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 14,572,056 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@opentelemetry%2Fauto-instrumentations-node", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official open-telemetry/opentelemetry-js-contrib LICENSE at tag auto-instrumentations-node-v0.84.1 states @opentelemetry/auto-instrumentations-node is distributed under the Apache License 2.0 terms.", source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib/blob/auto-instrumentations-node-v0.84.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.84.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official open-telemetry/opentelemetry-js-contrib repository contains the @opentelemetry/auto-instrumentations-node source under packages/auto-instrumentations-node and its release history.", source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:opentelemetry documented: The module auto-instruments Node applications to capture OpenTelemetry telemetry from popular libraries and frameworks without code changes.", "source_url": "https://www.npmjs.com/package/@opentelemetry/auto-instrumentations-node", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @opentelemetry/auto-instrumentations-node module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40opentelemetry%2Fauto-instrumentations-node","source_tier":"tier2_registry_advisory","version_scope":"0.84.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:opentelemetry-auto-instrumentations-node: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40opentelemetry%2Fauto-instrumentations-node).'
-    source_url: https://registry.npmjs.org/%40opentelemetry%2Fauto-instrumentations-node
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official packages/auto-instrumentations-node/package.json in open-telemetry/opentelemetry-js-contrib at tag auto-instrumentations-node-v0.84.1 declares main entry point ./dist/index.cjs for @opentelemetry/auto-instrumentations-node.", source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib/blob/auto-instrumentations-node-v0.84.1/packages/auto-instrumentations-node/package.json", source_tier: "tier1_official_primary", version_scope: "0.84.1", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official open-telemetry/opentelemetry-js-contrib repository is the OpenTelemetry home of the @opentelemetry/auto-instrumentations-node package."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:opentelemetry-auto-instrumentations-node: links.repository (source: https://github.com/open-telemetry/opentelemetry-js-contrib).'
-    source_url: https://github.com/open-telemetry/opentelemetry-js-contrib
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official open-telemetry/opentelemetry-js-contrib repository contains the @opentelemetry/auto-instrumentations-node package under packages/auto-instrumentations-node/."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-instrumentation-express for tech:opentelemetry-auto-instrumentations-node: npm registry dependencies of @opentelemetry/auto-instrumentations-node@0.84.1: ^0.74.1 (source:…'
-    source_url: https://registry.npmjs.org/%40opentelemetry%2Fauto-instrumentations-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-instrumentation-http for tech:opentelemetry-auto-instrumentations-node: npm registry dependencies of @opentelemetry/auto-instrumentations-node@0.84.1: ^0.302.0 (source:…'
-    source_url: https://registry.npmjs.org/%40opentelemetry%2Fauto-instrumentations-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official packages/auto-instrumentations-node/package.json in open-telemetry/opentelemetry-js-contrib at tag auto-instrumentations-node-v0.84.1 lists @opentelemetry/instrumentation-express ^0.74.1 as a dependency of @opentelemetry/auto-instrumentations-node."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib/blob/auto-instrumentations-node-v0.84.1/packages/auto-instrumentations-node/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.84.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official packages/auto-instrumentations-node/package.json in open-telemetry/opentelemetry-js-contrib at tag auto-instrumentations-node-v0.84.1 lists @opentelemetry/instrumentation-http ^0.302.0 as a dependency of @opentelemetry/auto-instrumentations-node."
+    source_url: "https://github.com/open-telemetry/opentelemetry-js-contrib/blob/auto-instrumentations-node-v0.84.1/packages/auto-instrumentations-node/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.84.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

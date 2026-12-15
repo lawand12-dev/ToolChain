@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:torchserve"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PyTorch Serve"
 aliases: ["TorchServe"]
@@ -41,7 +41,7 @@ software_status:
   note: "Packages and serves PyTorch models (including TorchScript/ONNX handlers) behind HTTP and gRPC endpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -97,49 +97,49 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pytorch/serve repository is Apache-2.0 licensed and describes TorchServe model serving for PyTorch models.", "source_url": "https://github.com/pytorch/serve", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "TorchServe documentation covers packaging models with torch-model-archiver and serving them over REST endpoints.", "source_url": "https://docs.pytorch.org/serve/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms torchserve latest stable version 0.12.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchserve/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:torchserve: versions.tracked_majors (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pytorch/serve release v0.12.0 confirms latest stable version 0.12.0.", source_url: "https://github.com/pytorch/serve/releases/tag/v0.12.0", source_tier: "tier1_official_primary", version_scope: "0.12.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pytorch/serve releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/pytorch/serve/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: Pillow (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: psutil (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: packaging (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: wheel (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: numpy; extra == "onnx" (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:torchserve: PyPI requires_dist of torchserve@0.12.0: onnx; extra == "onnx" (source: https://pypi.org/pypi/torchserve/json).'
-    source_url: https://pypi.org/pypi/torchserve/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists Pillow as a dependency."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists psutil as a dependency."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists packaging as a dependency."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists wheel as a dependency."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists numpy in the onnx extra."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official torchserve setup.py at tag v0.12.0 lists onnx in the onnx extra."
+    source_url: "https://github.com/pytorch/serve/blob/v0.12.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Handler names, snapshot formats, and scaling options evolve across releases; confirm against the pinned release docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

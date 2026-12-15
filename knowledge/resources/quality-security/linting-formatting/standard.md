@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:standard"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "standard"
 aliases: ["javascript-standard-style", "standardjs"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "standard/standard"
 links:
   official_site: "https://standardjs.com"
-  documentation: null
+  documentation: "https://standardjs.com/"
   repository: "https://github.com/standard/standard"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Zero-config by design: no .eslintrc, no rule options, no plugins; the style is the product, enforced by the standard CLI and --fix."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -153,43 +153,43 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "standard is released on GitHub under the MIT license.", "source_url": "https://github.com/standard/standard", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official standard (StandardJS) site describes the zero-configuration style, CLI usage, and editor integration.", "source_url": "https://standardjs.com", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms standard/standard latest stable version 17.1.2 (accessed 2026-12-12).","source_url":"https://github.com/standard/standard/releases/tag/v17.1.2","source_tier":"tier2_registry_advisory","version_scope":"17.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:standard: versions.tracked_majors (source: https://registry.npmjs.org/standard).'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official standard/standard release v17.1.2 confirms standard version 17.1.2.", source_url: "https://github.com/standard/standard/releases/tag/v17.1.2", source_tier: "tier1_official_primary", version_scope: "17.1.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official standard/standard releases page publishes the StandardJS release history used for tracked majors."
+    source_url: "https://github.com/standard/standard/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-import for tech:standard: npm registry dependencies of standard@17.1.2: ^2.27.5 (source: https://registry.npmjs.org/standard).'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official standard package.json lists eslint-plugin-import ^2.27.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/standard/standard/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official standard package.json lists eslint-plugin-n ^15.7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/standard/standard/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official standard package.json lists eslint-plugin-promise ^6.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/standard/standard/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official standard package.json lists eslint-plugin-react ^7.36.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/standard/standard/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official standard/standard releases page publishes the StandardJS release history used for tracked majors."
+    source_url: "https://github.com/standard/standard/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-n for tech:standard: npm registry dependencies of standard@17.1.2: ^15.7.0 (source: https://registry.npmjs.org/standard).'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-promise for tech:standard: npm registry dependencies of standard@17.1.2: ^6.1.1 (source: https://registry.npmjs.org/standard).'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:eslint-plugin-react for tech:standard: npm registry dependencies of standard@17.1.2: ^7.36.1 (source: https://registry.npmjs.org/standard).'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/standard). npm time: major 1 last published 2015-01-28; major 6 first published 2016-02-06; zero publishes since || npm time: major 2 last publis…'
-    source_url: https://registry.npmjs.org/standard
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable standard version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "TypeScript support relies on optional parsers/settings in the pinned version; verify coverage for your TS files."

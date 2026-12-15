@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:avalonia"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Avalonia"
 aliases: ["Avalonia UI"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter renders Dart UIs with its own engine; Avalonia renders .NET XAML UIs with Skia.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:qt", relation: "alternative_to", status: "conditional", conditions: "Qt is a C++ GUI framework with native widgets/QML; Avalonia is a .NET XAML framework rendered by Skia.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:dotnet-runtime"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Avalonia is a .NET UI framework; applications built with Avalonia run on the .NET runtime."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,13 +74,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Avalonia is distributed under the MIT License in the AvaloniaUI/Avalonia repository on GitHub.", source_url: "https://github.com/AvaloniaUI/Avalonia/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Avalonia documentation describes XAML views, Skia rendering, MVVM patterns, and cross-platform targets.", source_url: "https://docs.avaloniaui.net", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms AvaloniaUI/Avalonia latest stable version 12.2.1 (accessed 2026-12-12).","source_url":"https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.1","source_tier":"tier2_registry_advisory","version_scope":"12.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:avalonia: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/avalonia/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/avalonia/index.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official AvaloniaUI/Avalonia release 12.2.1 confirms latest stable version 12.2.1.", source_url: "https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.1", source_tier: "tier1_official_primary", version_scope: "12.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official AvaloniaUI/Avalonia releases page publishes the 12.x release history used for tracked majors."
+    source_url: "https://github.com/AvaloniaUI/Avalonia/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Avalonia documentation describes Avalonia as an open-source cross-platform UI framework for building applications with .NET."
+    source_url: "https://docs.avaloniaui.net/docs/welcome"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Avalonia releases."
   - "Which advanced controls belong to commercial Avalonia Pro/Xceed offerings was not pinned in this revision."

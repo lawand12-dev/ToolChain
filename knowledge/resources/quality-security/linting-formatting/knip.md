@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:knip"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "knip"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "knip", github_repo: "webpro-nl/knip"}
 links:
   official_site: "https://knip.dev"
-  documentation: null
+  documentation: "https://knip.dev/"
   repository: "https://github.com/webpro-nl/knip"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.55.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "6.55.0", lts: null, tracked_majors: [{major: "5", status: "current", released_at: "2024-05-06"}]}
 fit:
   use_when:
@@ -52,38 +52,38 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists knip version 6.55.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/knip", "source_tier": "tier2_registry_advisory", "version_scope": "6.55.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 37,198,894 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/knip", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:knip: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpro-nl/knip).'
-    source_url: https://github.com/webpro-nl/knip
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Knip LICENSE file states ISC terms.", source_url: "https://raw.githubusercontent.com/webpro-nl/knip/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Knip root package.json describes Knip as finding unused dependencies, exports and files in TypeScript and JavaScript projects.", source_url: "https://raw.githubusercontent.com/webpro-nl/knip/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpro-nl/knip repository is the project repository for Knip."
+    source_url: "https://github.com/webpro-nl/knip"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:knip: npm registry dependencies of knip@6.56.0: picomatch ^4.0.7 (source: https://registry.npmjs.org/knip).'
-    source_url: https://registry.npmjs.org/knip
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Knip packages/knip/package.json lists picomatch ^4.0.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/webpro-nl/knip/HEAD/packages/knip/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:knip: npm registry dependencies of knip@6.56.0: smol-toml ^1.9.1 (source: https://registry.npmjs.org/knip).'
-    source_url: https://registry.npmjs.org/knip
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Knip packages/knip/package.json lists smol-toml ^1.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/webpro-nl/knip/HEAD/packages/knip/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:knip: npm registry dependencies of knip@6.56.0: yaml ^2.9.1 (source: https://registry.npmjs.org/knip).'
-    source_url: https://registry.npmjs.org/knip
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Knip packages/knip/package.json lists yaml ^2.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/webpro-nl/knip/HEAD/packages/knip/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:knip: versions.tracked_majors (source: https://github.com/webpro-nl/knip/releases).'
-    source_url: https://github.com/webpro-nl/knip/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official webpro-nl/knip releases page publishes the Knip release history used for tracked majors."
+    source_url: "https://github.com/webpro-nl/knip/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpro-nl/knip). README for webpro-nl/knip describes “Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects.” (heading: Ge…'
     source_url: https://github.com/webpro-nl/knip
@@ -142,7 +142,7 @@ See the upstream documentation at https://knip.dev; this record intentionally do
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | npm registry lists knip version 6.55.0 under license ISC (accessed 2026-12-12). | registry.npmjs.org/knip | 2026-12-12 |
-| `ev-002` | Demand evidence: 37,198,894 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/knip | 2026-12-12 |
+| `ev-001` | Official Knip LICENSE file states ISC terms. | https://raw.githubusercontent.com/webpro-nl/knip/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official Knip root package.json describes Knip as finding unused dependencies, exports and files in TypeScript and JavaScript projects. | https://raw.githubusercontent.com/webpro-nl/knip/HEAD/package.json | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:typesense
-record_revision: 2
+record_revision: 3
 kind: database_engine
 name: Typesense
 aliases:
@@ -59,7 +59,7 @@ software_status:
   note: Actively maintained with Raft high-availability clustering and hybrid vector/lexical search.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: major_minor
@@ -137,12 +137,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: '30.2'
     observed_at: '2026-12-02'
-  - id: ev-002
-    claim: Typesense server repository is licensed under GPL-3.0-only.
-    source_url: https://github.com/typesense/typesense/blob/master/LICENSE
-    source_tier: tier1_official_primary
-    version_scope: all
-    observed_at: '2026-12-02'
+  - id: "ev-002"
+    claim: "The typesense/typesense repository LICENSE.txt contains the GNU General Public License version 3 text for the Typesense server."
+    source_url: "https://github.com/typesense/typesense/blob/master/LICENSE.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "all"
+    observed_at: "2026-12-15"
   - id: ev-003
     claim: Official changelog or releases page for Typesense lists versioned releases and changes.
     source_url: https://github.com/typesense/typesense/releases
@@ -155,18 +155,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 30.x
     observed_at: '2026-12-11'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:typesense: versions.tracked_majors (source: https://github.com/typesense/typesense/releases).'
-    source_url: https://github.com/typesense/typesense/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official typesense/typesense releases page publishes the Typesense release history used for tracked majors."
+    source_url: "https://github.com/typesense/typesense/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "30.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Typesense pricing calculator presents Typesense Cloud pricing options."
+    source_url: "https://cloud.typesense.org/pricing/calculator"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: context draft applied to tech:typesense: pricing.tiers (source: https://cloud.typesense.org/pricing/calculator).'
-    source_url: https://cloud.typesense.org/pricing/calculator
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact memory multiplier depends heavily on field faceting, infix indexing, and vector embedding dimensions and must be benchmarked on real documents.
 spec:

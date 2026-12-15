@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sphinx"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sphinx"
 aliases: ["Sphinx docs"]
@@ -35,7 +35,7 @@ software_status:
   note: "Reference Python documentation builder, actively maintained and standard for Python project docs and autodoc API references."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -130,61 +130,61 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sphinx-doc/sphinx repository publishes Sphinx under the BSD 3-Clause licence terms.", source_url: "https://github.com/sphinx-doc/sphinx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Sphinx's official documentation covers building projects, extensions, autodoc, and HTML/PDF output from reStructuredText sources.", source_url: "https://www.sphinx-doc.org/en/master/usage/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms Sphinx latest stable version 9.2.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/Sphinx/json","source_tier":"tier2_registry_advisory","version_scope":"9.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sphinx: versions.tracked_majors (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: Jinja2>=3.1 (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: Pygments>=2.19 (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: docutils<0.24,>=0.21 (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: requests>=2.32.5 (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: packaging>=25.0 (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: colorama>=0.4.6; sys_platform == "win32" (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:sphinx: PyPI requires_dist of Sphinx@9.2.0: defusedxml>=0.7.1; extra == "test" (source: https://pypi.org/pypi/Sphinx/json).'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/Sphinx/json). pypi releases: major 0 last published 2010-06-05; major 2 first published 2019-02-17; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/Sphinx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official sphinx-doc/sphinx release v9.2.0 confirms latest stable version 9.2.0.", source_url: "https://github.com/sphinx-doc/sphinx/releases/tag/v9.2.0", source_tier: "tier1_official_primary", version_scope: "9.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sphinx-doc/sphinx releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/sphinx-doc/sphinx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency jinja2."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency pygments."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency docutils."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency requests."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency packaging."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency colorama."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official sphinx-doc/sphinx pyproject.toml at tag v9.2.0 lists dependency defusedxml."
+    source_url: "https://github.com/sphinx-doc/sphinx/blob/v9.2.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official sphinx-doc/sphinx releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/sphinx-doc/sphinx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sphinx-doc.org before citing one."
   - "Third-party extension quality and maintenance vary widely; pin extensions in your docs requirements file."

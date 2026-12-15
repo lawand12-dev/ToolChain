@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:autogpt"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "AutoGPT"
 aliases: ["Auto-GPT", "agpt"]
@@ -46,7 +46,7 @@ software_status:
   note: "Hosted Experts platform (Otto) plus open-source repo with classic agent and platform code under different licenses."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,20 @@ relationships:
     conditions: "Both are early autonomous-agent projects; AutoGPT now also ships a hosted Experts/platform product, BabyAGI is a minimal task-list agent."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AutoGPT manual self-hosting setup lists Python 3 among prerequisites."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AutoGPT README describes running the self-hosted image with Docker and Docker Compose for multiple services."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -103,24 +117,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "platform-beta-v0.12.3"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: versions.tracked_majors (source: https://github.com/Significant-Gravitas/AutoGPT/releases).'
-    source_url: https://github.com/Significant-Gravitas/AutoGPT/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Significant-Gravitas/AutoGPT releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/Significant-Gravitas/AutoGPT/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official AutoGPT LICENSE file in the Significant-Gravitas/AutoGPT repository states the repository license terms."
+    source_url: "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: license.spdx (source: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Significant-Gravitas/AutoGPT latest-release page points to the newest AutoGPT release."
+    source_url: "https://github.com/Significant-Gravitas/AutoGPT/releases/latest"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:autogpt: versions.latest_stable (source: https://github.com/Significant-Gravitas/AutoGPT/releases/latest).'
-    source_url: https://github.com/Significant-Gravitas/AutoGPT/releases/latest
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official AutoGPT self-hosting guide states manual setup needs Git, Docker with Docker Compose, make, and Python 3."
+    source_url: "https://agpt.co/docs/platform/self-hosting/getting-started"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official AutoGPT README describes self-hosting with a single-container Docker image and docker run, with Docker Compose for multiple services."
+    source_url: "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier is recorded: MIT covers non-platform code while autogpt_platform/ is Polyform Shield 1.0.0 with a noncompete clause."
   - "Latest_stable is null: releases/latest is a platform beta tag (v0.12.3 beta series), not a clean repo-wide stable semver."

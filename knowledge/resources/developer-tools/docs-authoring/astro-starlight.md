@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:astro-starlight"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Astro Starlight"
 aliases: ["@astrojs/starlight", "starlight"]
@@ -41,7 +41,7 @@ software_status:
   note: "Pre-1.0 SemVer with frequent releases and wide open-source docs adoption."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -133,48 +133,48 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.43.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:hast-util-to-html for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: hast-util-to-html ^9.0.5 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:i18next for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: i18next ^27.0.1 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: magic-string ^1.2.3 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:unified for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: unified ^11.0.5 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:astro-starlight: npm registry dependencies of @astrojs/starlight@0.43.3: yaml ^2.9.1 (source: https://registry.npmjs.org/%40astrojs%2Fstarlight).'
-    source_url: https://registry.npmjs.org/%40astrojs%2Fstarlight
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official withastro/starlight releases page publishes the 0.x release history used for tracked majors of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official withastro/starlight releases page lists versioned @astrojs/starlight releases with publication dates."
+    source_url: "https://github.com/withastro/starlight/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official packages/starlight/package.json in withastro/starlight at tag @astrojs/starlight@0.43.2 lists hast-util-to-html ^9.0.5 as a dependency of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/blob/@astrojs/starlight@0.43.2/packages/starlight/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official packages/starlight/package.json in withastro/starlight at tag @astrojs/starlight@0.43.2 lists i18next ^27.0.1 as a dependency of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/blob/@astrojs/starlight@0.43.2/packages/starlight/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official packages/starlight/package.json in withastro/starlight at tag @astrojs/starlight@0.43.2 lists magic-string ^1.2.3 as a dependency of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/blob/@astrojs/starlight@0.43.2/packages/starlight/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official packages/starlight/package.json in withastro/starlight at tag @astrojs/starlight@0.43.2 lists unified ^11.0.5 as a dependency of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/blob/@astrojs/starlight@0.43.2/packages/starlight/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official packages/starlight/package.json in withastro/starlight at tag @astrojs/starlight@0.43.2 lists yaml ^2.9.1 as a dependency of @astrojs/starlight."
+    source_url: "https://github.com/withastro/starlight/blob/@astrojs/starlight@0.43.2/packages/starlight/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.43.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact 1.0.0 stable release timeline is not pinned."
 spec:

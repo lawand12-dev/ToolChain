@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openframeworks"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "openFrameworks"
 aliases: ["openFrameworks (oF)"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:processing", relation: "alternative_to", status: "conditional", conditions: "Processing targets accessible sketches in a Java-based language and IDE; openFrameworks targets C++ applications and installations.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:threejs", relation: "alternative_to", status: "conditional", conditions: "Three.js builds browser 3D in JavaScript; openFrameworks builds native C++ creative applications with OpenGL.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cpp"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "openFrameworks is a C++ toolkit, so applications are written in C++."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,18 +67,24 @@ security:
 evidence:
   - {id: "ev-001", claim: "openFrameworks core is distributed under the MIT License in the openframeworks/openFrameworks repository on GitHub.", source_url: "https://github.com/openframeworks/openFrameworks/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official openFrameworks documentation covers setup, the ofApp lifecycle, graphics, addons, platforms, and the project generator.", source_url: "https://openframeworks.cc/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:openframeworks: versions.tracked_majors (source: https://github.com/openframeworks/openFrameworks/releases).'
-    source_url: https://github.com/openframeworks/openFrameworks/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official openframeworks/openFrameworks releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/openframeworks/openFrameworks/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openframeworks/openFrameworks release 0.12.1 confirms latest stable version 0.12.1."
+    source_url: "https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.12.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openFrameworks site describes openFrameworks as an open source C++ toolkit for creative coding."
+    source_url: "https://openframeworks.cc/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openframeworks: versions.latest_stable (source: https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1).'
-    source_url: https://github.com/openframeworks/openFrameworks/releases/tag/0.12.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official openFrameworks releases."
   - "Per-platform addon compatibility in the current release line was not pinned here."

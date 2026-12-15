@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paradedb"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "ParadeDB"
 aliases: ["pg_search"]
@@ -49,7 +49,7 @@ software_status:
   note: "Community single-node deployments have no index replication; Enterprise/Cloud add physical replication for HA and read replicas."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -88,6 +88,13 @@ relationships:
     conditions: "Both serve full-text search; ParadeDB keeps search in Postgres with SQL/joins instead of a separate search cluster."
     status: "conditional"
     evidence_ids: ["ev-001", "ev-003"]
+  - target_id: "tech:opensearch"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ParadeDB provides text and vector search inside Postgres while OpenSearch is a standalone distributed search and vector database; both are alternatives for full-text and vector search workloads."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -119,18 +126,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.28.0"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:paradedb: versions.tracked_majors (source: https://github.com/paradedb/paradedb/releases).'
-    source_url: https://github.com/paradedb/paradedb/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official paradedb/paradedb releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/paradedb/paradedb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:paradedb: pricing.tiers (source: https://www.paradedb.com/pricing).'
     source_url: https://www.paradedb.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-007"
+    claim: "Official OpenSearch site presents OpenSearch Vector Engine for machine learning and generative AI applications."
+    source_url: "https://opensearch.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Cloud/Enterprise prices (private preview/on approval), supported Postgres version matrix, and backup/PITR specifics were not pinned here."
 spec:

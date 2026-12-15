@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:duktape"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Duktape"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Mature 2.x line targeting ECMAScript E5/E5.1 with partial newer features; development is slow."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.7.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-10-17"},{"major":"1","status":"unknown","released_at":"2014-10-26"},{"major":"2","status":"current","released_at":"2017-01-02"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:v8", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "V8 is the full-speed browser/server engine; Duktape trades speed for embeddability and size.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:quickjs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "QuickJS is another small embeddable engine with broader modern ECMAScript support.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are embeddable engines embedded in host applications; Duktape is an ECMAScript engine while Lua is a general embeddable scripting language."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "The svaarala/duktape repository LICENSE.txt states Duktape is distributed under the MIT license.", "source_url": "https://github.com/svaarala/duktape/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Duktape repository describes Duktape as embeddable, portable, and compact, ECMAScript E5/E5.1 compliant with partial ES2015+ support.", "source_url": "https://github.com/svaarala/duktape", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms svaarala/duktape latest stable version 2.7.0 (accessed 2026-12-12).","source_url":"https://github.com/svaarala/duktape/releases/tag/v2.7.0","source_tier":"tier2_registry_advisory","version_scope":"2.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:duktape: versions.tracked_majors (source: https://github.com/svaarala/duktape/releases).'
-    source_url: https://github.com/svaarala/duktape/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official svaarala/duktape release v2.7.0 confirms latest stable version 2.7.0.", source_url: "https://github.com/svaarala/duktape/releases/tag/v2.7.0", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official svaarala/duktape releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/svaarala/duktape/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official svaarala/duktape releases page lists versioned Duktape releases used for tracked majors."
+    source_url: "https://github.com/svaarala/duktape/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Lua site describes Lua as a powerful, efficient, lightweight, embeddable scripting language."
+    source_url: "https://www.lua.org/about.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/svaarala/duktape/releases?per_page=100&page=1). github releases svaarala/duktape: major 0 last tag v0.12.0 published 2014-10-17; major 2 first…'
-    source_url: https://api.github.com/repos/svaarala/duktape/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Duktape 2.x minor was not recorded; check duktape.org before pinning."
   - "Which modern ECMAScript features your workload needs beyond E5/E5.1 was not recorded."

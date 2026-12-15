@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ava"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "AVA"
 aliases: ["avajs"]
@@ -40,7 +40,7 @@ software_status:
   note: "Concurrent-by-default runner; tests in a file run concurrently and each file gets a fresh worker."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -139,90 +139,90 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms ava latest stable version 8.6.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official avajs/ava release v8.6.0 confirms latest stable version 8.6.0."
+    source_url: "https://github.com/avajs/ava/releases/tag/v8.6.0"
+    source_tier: "tier1_official_primary"
     version_scope: "8.6.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official avajs/ava releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/avajs/ava/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official avajs/ava package.json at v8.6.0 declares acorn as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:ava: npm registry dependencies of ava@8.6.0: ^8.19.0 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official avajs/ava package.json at v8.6.0 declares acorn-walk as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:acorn-walk for tech:ava: npm registry dependencies of ava@8.6.0: ^8.3.5 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official avajs/ava package.json at v8.6.0 declares ansi-styles as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:ansi-styles for tech:ava: npm registry dependencies of ava@8.6.0: ^7.0.0 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official avajs/ava package.json at v8.6.0 declares chalk as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:ava: npm registry dependencies of ava@8.6.0: ^6.0.1 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official avajs/ava package.json at v8.6.0 declares debug as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:ava: npm registry dependencies of ava@8.6.0: ^4.4.3 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official avajs/ava package.json at v8.6.0 declares emittery as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:emittery for tech:ava: npm registry dependencies of ava@8.6.0: ^2.2.0 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official avajs/ava package.json at v8.6.0 declares figures as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:figures for tech:ava: npm registry dependencies of ava@8.6.0: ^6.1.0 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official avajs/ava package.json at v8.6.0 declares globby as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:globby for tech:ava: npm registry dependencies of ava@8.6.0: ^16.2.4 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official avajs/ava package.json at v8.6.0 declares p-map as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:p-map for tech:ava: npm registry dependencies of ava@8.6.0: ^7.1.1 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official avajs/ava package.json at v8.6.0 declares picomatch as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:ava: npm registry dependencies of ava@8.6.0: ^4.0.7 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official avajs/ava package.json at v8.6.0 declares write-file-atomic as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:write-file-atomic for tech:ava: npm registry dependencies of ava@8.6.0: ^7.0.1 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official avajs/ava package.json at v8.6.0 declares yargs as a dependency of ava@8.6.0."
+    source_url: "https://github.com/avajs/ava/blob/v8.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:ava: npm registry dependencies of ava@8.6.0: ^18.2.0 (source: https://registry.npmjs.org/ava).'
-    source_url: https://registry.npmjs.org/ava
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable AVA version was not pinned in this entry; check avajs.dev releases before pinning."
   - "Long-term feature parity expectations versus Jest/Vitest ecosystems need per-project evaluation."

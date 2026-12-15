@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webiny"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Webiny"
 aliases: ["Webiny CMS"]
@@ -29,7 +29,7 @@ software_status:
   note: "Webiny evolves its serverless deployment model across majors; pin platform, Node, and cloud-infrastructure versions per project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "conditional", conditions: "Webiny projects are TypeScript/Node.js applications deployed as serverless functions and services.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:strapi", relation: "alternative_to", status: "conditional", conditions: "Strapi is a Node headless CMS commonly self-hosted on a server; Webiny targets serverless cloud deployment with a React admin app.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:keystone"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Node.js headless CMS platforms with generated APIs and an admin UI; Webiny targets serverless cloud deployment while Keystone is a schema-first GraphQL CMS with Prisma migrations."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -60,14 +67,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Webiny presents itself at webiny.com as an open-source, self-hosted headless CMS platform for enterprise scale; exact edition licence terms were not pinned here.", source_url: "https://www.webiny.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Webiny documentation covers project creation, headless CMS APIs, admin app extension, deployment, and multi-tenancy.", source_url: "https://www.webiny.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms webiny/webiny latest stable version 1.1.0 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/webiny/webiny/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official webiny/webiny release v1.1.0 confirms latest stable version 1.1.0.", source_url: "https://github.com/webiny/webiny/releases/tag/v1.1.0", source_tier: "tier1_official_primary", version_scope: "1.1.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site presents Webiny as open source self-hosted or managed with full codebase visibility and no vendor lock-in; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://www.webiny.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:webiny: versions.tracked_majors (source: https://github.com/webiny/webiny/releases).'
-    source_url: https://github.com/webiny/webiny/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official webiny/webiny releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/webiny/webiny/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Keystone site describes Keystone as a Node.js headless CMS that generates a powerful GraphQL API and management UI from a described schema."
+    source_url: "https://keystonejs.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current Webiny edition licence terms were not pinned in this revision; check the webiny/webiny repository licence for your version."
   - "Exact latest stable Webiny version and deployment topology costs were not verified in this revision."

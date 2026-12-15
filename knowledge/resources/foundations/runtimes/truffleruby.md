@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:truffleruby"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "TruffleRuby"
 aliases: ["TruffleRuby Ruby implementation"]
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "TruffleRuby is an actively developed Ruby implementation produced by the GraalVM project at Oracle."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "40.1.1", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "40.1.1", "lts": null, "tracked_majors": [{"major": "40", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You run long-lived Ruby server workloads where GraalVM ahead-of-time compilation and fast peak performance outweigh startup cost."
@@ -48,12 +48,12 @@ evidence:
   - {"id": "ev-002", "claim": "GraalVM language documentation presents Ruby support via TruffleRuby for running and compiling Ruby applications on GraalVM.", "source_url": "https://www.graalvm.org/languages/ruby/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 40.1.1 confirmed via Official TruffleRuby GitHub releases: 'TruffleRuby 40.1.1' marked Latest (tag graal-40.1.1). (accessed 2026-12-12).", "source_url": "https://github.com/oracle/truffleruby/releases", "source_tier": "tier1_official_primary", "version_scope": "40.1.1", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Licence section: made available under EPL version 2.0, or GPL version 2, or LGPL version 2.1; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/truffleruby/truffleruby", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:truffleruby: license.spdx (source: https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md).'
-    source_url: https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official TruffleRuby LICENCE.md states TruffleRuby is available under Eclipse Public License version 2.0, or GNU General Public License version 2, or GNU Lesser General Public License version 2.1."
+    source_url: "https://raw.githubusercontent.com/oracle/truffleruby/HEAD/LICENCE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded in this record; confirm the licence terms of your pinned TruffleRuby release in the repository."
   - "Which C extensions and gems your application needs were not recorded; verify compatibility against the pinned release."

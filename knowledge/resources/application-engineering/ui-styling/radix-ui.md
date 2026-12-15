@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:radix-ui"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Radix UI"
 aliases: ["radix-ui/primitives", "@radix-ui/react-*"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained; packages are independently versioned on npm and the GitHub repo publishes no GitHub releases, so latest_stable is null and each package is pinned separately."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -115,24 +115,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "npm registry confirms @radix-ui/react-dialog latest stable version 1.3.4 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/@radix-ui%2freact-dialog
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official radix-ui/primitives @radix-ui/react-dialog package manifest declares version 1.3.4."
+    source_url: "https://github.com/radix-ui/primitives/blob/main/packages/react/dialog/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: "1.3.4"
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40radix-ui%2Freact-dialog
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official radix-ui/primitives react-dialog package directory contains the @radix-ui/react-dialog package source for tracked major 1."
+    source_url: "https://github.com/radix-ui/primitives/tree/main/packages/react/dialog"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40radix-ui%2Freact-dialog
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official radix-ui/primitives @radix-ui/react-dialog package manifest declares the tracked 1.x package line at version 1.3.4."
+    source_url: "https://github.com/radix-ui/primitives/blob/main/packages/react/dialog/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
 unknowns:
   - "There is no single Radix release version; always record the exact @radix-ui/react-* package versions your lockfile resolved."
 spec:

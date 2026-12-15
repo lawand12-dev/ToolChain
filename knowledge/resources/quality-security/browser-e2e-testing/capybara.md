@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:capybara"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Capybara"
 aliases: ["capybara-ruby"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "teamcapybara/capybara"
 links:
   official_site: "https://teamcapybara.github.io/capybara/"
-  documentation: null
+  documentation: "https://teamcapybara.github.io/capybara/"
   repository: "https://github.com/teamcapybara/capybara"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Driver-based: Rack::Test for fast in-process app tests, Selenium/Capybara drivers for real-browser JavaScript flows, integrated with RSpec and Cucumber."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,19 +73,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Capybara is released on GitHub under the MIT license.", "source_url": "https://github.com/teamcapybara/capybara", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Capybara documentation describes drivers, DSL methods, and RSpec/Cucumber integration.", "source_url": "https://teamcapybara.github.io/capybara/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 3.40.0 confirmed via RubyGems capybara gem: latest version 3.40.0. (accessed 2026-12-12).", "source_url": "https://rubygems.org/gems/capybara", "source_tier": "tier1_official_primary", "version_scope": "3.40.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:capybara: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/capybara.json).'
-    source_url: https://rubygems.org/api/v1/versions/capybara.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/capybara.json). rubygems versions: major 0 last published 2011-02-10; major 2 first published 2012-11-14; zero publishes since || rubyg…'
-    source_url: https://rubygems.org/api/v1/versions/capybara.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official teamcapybara/capybara release 3.40.0 publishes Capybara version 3.40.0.", source_url: "https://github.com/teamcapybara/capybara/releases/tag/3.40.0", source_tier: "tier1_official_primary", version_scope: "3.40.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official teamcapybara/capybara releases page publishes the Capybara release history used for tracked majors."
+    source_url: "https://github.com/teamcapybara/capybara/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official teamcapybara/capybara tags page lists version tags for Capybara releases."
+    source_url: "https://github.com/teamcapybara/capybara/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Capybara version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Driver compatibility (Selenium, Cuprite, Rack::Test) varies by version; verify the pinned driver against your Ruby/Rails versions."

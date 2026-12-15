@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adonisjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "AdonisJS"
 aliases: ["AdonisJS v6"]
@@ -33,7 +33,7 @@ software_status:
   note: "AdonisJS v6 is the TypeScript-first major line documented at adonisjs.com."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,30 +78,30 @@ evidence:
     source_url: "https://adonisjs.com/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms @adonisjs/core latest stable version 7.7.2 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/@adonisjs%2fcore
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official adonisjs/core release v7.7.2 confirms latest stable version 7.7.2."
+    source_url: "https://github.com/adonisjs/core/releases/tag/v7.7.2"
+    source_tier: "tier1_official_primary"
     version_scope: "7.7.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40adonisjs%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official adonisjs/core releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/adonisjs/core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @adonisjs/core package manifest at v7.7.2 declares dependency he ^2.0.0."
+    source_url: "https://raw.githubusercontent.com/adonisjs/core/v7.7.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:he for tech:adonisjs: npm registry dependencies of @adonisjs/core@7.7.2: he ^2.0.0 (source: https://registry.npmjs.org/%40adonisjs%2Fcore).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @adonisjs/core package manifest at v7.7.2 declares dependency string-width ^9.0.0."
+    source_url: "https://raw.githubusercontent.com/adonisjs/core/v7.7.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:string-width for tech:adonisjs: npm registry dependencies of @adonisjs/core@7.7.2: string-width ^9.0.0 (source: https://registry.npmjs.org/%40adonisjs%2Fcore).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable patch version was not verified in this revision; check the official AdonisJS releases."]
 spec:
   domain: "http_web_backend"

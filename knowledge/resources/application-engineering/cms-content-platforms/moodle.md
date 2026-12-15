@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moodle"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Moodle"
 aliases: ["Moodle LMS"]
@@ -29,13 +29,13 @@ software_status:
   note: "Moodle plugin and theme compatibility varies by Moodle major; pin PHP and database versions to the release you run."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.3.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-12-04"}]
 fit:
   use_when:
     - {statement: "You deliver courses with enrolment, quizzes, assignments, and grade tracking on a self-hosted LMS.", evidence_ids: ["ev-002"]}

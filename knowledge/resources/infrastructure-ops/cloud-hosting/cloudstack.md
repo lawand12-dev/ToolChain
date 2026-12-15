@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudstack"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Apache CloudStack"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream underpinning public/private clouds; CloudStack releases version independently of the hypervisors and templates it manages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "The CloudStack Kubernetes Service / Cluster API provider integrates Kubernetes clusters with CloudStack compute and networking."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:aws"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CloudStack provides an API compatible with AWS EC2 and S3 for organizations wishing to deploy hybrid clouds."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms apache/cloudstack latest stable version 4.23.0.0 (accessed 2026-12-12)."
-    source_url: https://github.com/apache/cloudstack/releases/tag/4.23.0.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apache/cloudstack release 4.23.0.0 publishes CloudStack version 4.23.0.0."
+    source_url: "https://github.com/apache/cloudstack/releases/tag/4.23.0.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.23.0.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudstack: versions.tracked_majors (source: https://github.com/apache/cloudstack/releases).'
-    source_url: https://github.com/apache/cloudstack/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apache/cloudstack releases page publishes the CloudStack release history used for tracked majors."
+    source_url: "https://github.com/apache/cloudstack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Apache CloudStack site states CloudStack provides an API compatible with AWS EC2 and S3 for hybrid clouds."
+    source_url: "https://cloudstack.apache.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable CloudStack release and supported hypervisor/version matrix are not pinned here; check apache/cloudstack releases and official docs before building a cloud on it."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:istio"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Istio"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Istio deploys Envoy sidecar proxies per workload (ambient mode changes this model); the mesh requires a Kubernetes cluster."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Istio's data plane is the Envoy proxy, configured by the Istiod control plane via xDS APIs."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Istio components expose metrics endpoints that Prometheus scrapes to collect mesh metrics."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms istio/istio latest stable version 1.32.1 (accessed 2026-12-12)."
-    source_url: https://github.com/istio/istio/releases/tag/1.32.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official istio/istio release 1.32.1 confirms latest stable version 1.32.1."
+    source_url: "https://github.com/istio/istio/releases/tag/1.32.1"
+    source_tier: "tier1_official_primary"
     version_scope: "1.32.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:istio: versions.tracked_majors (source: https://github.com/istio/istio/releases).'
-    source_url: https://github.com/istio/istio/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official istio/istio releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/istio/istio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Istio Prometheus integration guide states each Istio component exposes an endpoint that emits metrics for Prometheus to scrape."
+    source_url: "https://istio.io/latest/docs/ops/integrations/prometheus/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Istio release number is not pinned in this entry; check istio/istio releases and upgrade-path docs before pinning."
 spec:

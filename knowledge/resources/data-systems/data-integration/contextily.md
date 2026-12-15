@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:contextily"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "contextily"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.7.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-18"}, {major: "1", status: "current", released_at: "2020-04-08"}]}
 fit:
   use_when:
@@ -60,51 +60,51 @@ relationships:
     evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists contextily version 1.7.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/contextily/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.7.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 635,961 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/contextily", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms contextily module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/contextily/json","source_tier":"tier2_registry_advisory","version_scope":"1.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:contextily: maintainer.name, maintainer.type (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.txt file in the geopandas/contextily repository at tag v1.7.1 states BSD-3-Clause terms for contextily.", source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official geopandas/contextily repository hosts the contextily project source and release history.", source_url: "https://github.com/geopandas/contextily", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official geopandas/contextily package manifest at tag v1.7.1 defines the contextily package configuration.", source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.7.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official geopandas/contextily repository is maintained under its geopandas owner on GitHub."
+    source_url: "https://github.com/geopandas/contextily"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:contextily: links.documentation (source: https://github.com/geopandas/contextily).'
-    source_url: https://github.com/geopandas/contextily
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official geopandas/contextily repository provides the contextily project documentation and README."
+    source_url: "https://github.com/geopandas/contextily"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:contextily: PyPI requires_dist of contextily@1.7.1: matplotlib (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:contextily: PyPI requires_dist of contextily@1.7.1: pillow (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:rasterio for tech:contextily: PyPI requires_dist of contextily@1.7.1: rasterio (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:contextily: PyPI requires_dist of contextily@1.7.1: requests (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:contextily: PyPI requires_dist of contextily@1.7.1: joblib (source: https://pypi.org/pypi/contextily/json).'
-    source_url: https://pypi.org/pypi/contextily/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official geopandas/contextily pyproject.toml at tag v1.7.1 lists dependency matplotlib."
+    source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official geopandas/contextily pyproject.toml at tag v1.7.1 lists dependency pillow."
+    source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official geopandas/contextily pyproject.toml at tag v1.7.1 lists dependency rasterio."
+    source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official geopandas/contextily pyproject.toml at tag v1.7.1 lists dependency requests."
+    source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official geopandas/contextily pyproject.toml at tag v1.7.1 lists dependency joblib."
+    source_url: "https://github.com/geopandas/contextily/blob/v1.7.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.7.1"
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/geopandas/contextily). README: ''contextily is a small Python 3 (3.10 and above) package to retrieve tile maps from the internet. It can add those tiles as basemap to mat…'
     source_url: https://github.com/geopandas/contextily

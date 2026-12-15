@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sherpa-onnx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "sherpa-onnx"
 aliases: ["sherpa-onnx"]
@@ -41,7 +41,7 @@ software_status:
   note: "Offline/streaming speech recognition, synthesis, diarisation, and audio tagging built on ONNX Runtime, APIs in many languages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,13 @@ fit:
 relationships:
   - {"target_id": "tech:onnx-runtime", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "sherpa-onnx runs its speech models on ONNX Runtime execution providers.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Multi-model ONNX speech toolkit versus OpenAI's Python Whisper reference package and checkpoints.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The sherpa-onnx Python package installs with pip and is imported from Python 3."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,19 +82,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The k2-fsa/sherpa-onnx repository is Apache-2.0 licensed and presents sherpa-onnx as an ONNX Runtime speech toolkit installable via PyPI.", "source_url": "https://github.com/k2-fsa/sherpa-onnx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "sherpa-onnx documentation covers pip installation and offline/streaming ASR and TTS usage with ONNX models.", "source_url": "https://k2-fsa.github.io/sherpa/onnx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms sherpa-onnx latest stable version 2.0.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sherpa-onnx/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sherpa-onnx: versions.tracked_majors (source: https://pypi.org/pypi/sherpa-onnx/json).'
-    source_url: https://pypi.org/pypi/sherpa-onnx/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official k2-fsa/sherpa-onnx release v2.0.4 confirms latest stable version 2.0.4 (accessed 2026-12-12).", source_url: "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4", source_tier: "tier1_official_primary", version_scope: "2.0.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official k2-fsa/sherpa-onnx releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/k2-fsa/sherpa-onnx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official k2-fsa/sherpa-onnx repository presents sherpa-onnx as an ONNX Runtime-based speech toolkit."
+    source_url: "https://github.com/k2-fsa/sherpa-onnx"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sherpa-onnx: links.documentation (source: https://github.com/k2-fsa/sherpa-onnx).'
-    source_url: https://github.com/k2-fsa/sherpa-onnx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sherpa-onnx Python installation documentation instructs pip install sherpa-onnx and verifying the install with python3."
+    source_url: "https://k2-fsa.github.io/sherpa/onnx/python/install.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported model families, export formats, and per-language APIs vary by release; pin sherpa-onnx with the exact ONNX model exports you benchmark."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

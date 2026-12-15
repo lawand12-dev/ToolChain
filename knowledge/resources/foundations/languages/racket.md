@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:racket"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Racket"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "DrRacket IDE and raco/package manager included; Typed Racket adds optional static types."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "9.3", "lts": null, "tracked_majors": [{major: "8", status: "unknown", released_at: "2021-04-07"}, {major: "9", status: "current", released_at: "2025-11-23"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:lua", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lua is a small embeddable scripting language; Racket instead targets full language-oriented programming with macros and Typed Racket.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the mainstream scripting choice; Racket trades its ecosystem for hygienic macros and DSL construction tools.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:clojure"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Racket and Clojure are both Lisp-family languages; Racket is a language-oriented platform with hygienic macros while Clojure targets the JVM with persistent data structures."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Racket packages (`raco pkg install`) run install-time code; review packages and pin versions in CI."}
 evidence:
   - {"id": "ev-001", "claim": "The racket/racket repository LICENSE states Racket is distributed under the MIT License.", "source_url": "https://github.com/racket/racket/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Racket documentation describes Racket as a language-oriented programming platform based on Lisp/Scheme with macro systems.", "source_url": "https://docs.racket-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 9.3 confirmed via Official Racket download page: 'Version 9.3 (August 2026)' with racket-9.3 installers. (accessed 2026-12-12).", "source_url": "https://download.racket-lang.org/", "source_tier": "tier1_official_primary", "version_scope": "9.3", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:racket: versions.tracked_majors (source: https://github.com/racket/racket/releases).'
-    source_url: https://github.com/racket/racket/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official racket/racket releases page publishes the Racket release history used for tracked majors."
+    source_url: "https://github.com/racket/racket/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Clojure site describes Clojure as a dynamic functional Lisp dialect on the JVM."
+    source_url: "https://clojure.org/about/rationale"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Racket minor release was not recorded; check download.racket-lang.org before pinning a toolchain."
 spec:

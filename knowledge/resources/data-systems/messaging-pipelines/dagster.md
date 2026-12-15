@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:dagster
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Dagster"
 summary: "Python orchestration platform for data pipelines built around software-defined assets with lineage, testing, and observability."
@@ -45,7 +45,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -69,6 +69,13 @@ fit:
 relationships:
   - {target_id: tech:airflow, relation: alternative_to, status: conditional, conditions: "Both orchestrate data pipelines in Python; Dagster centers on software-defined assets while Airflow centers on DAG tasks.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dbt, relation: works_with, status: conditional, conditions: "Dagster assets commonly wrap dbt models to add orchestration, lineage, and scheduling around transformations.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:duckdb"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dagster assets can use DuckDB storage via the dagster-duckdb I/O manager integration."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -81,19 +88,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Dagster GitHub repository publishes Dagster under the Apache License 2.0.", source_url: "https://github.com/dagster-io/dagster", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Dagster documentation describes software-defined assets, jobs, schedules, and the Dagster UI.", source_url: "https://docs.dagster.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dagster-io/dagster latest stable version 1.13.33 (accessed 2026-12-12).","source_url":"https://github.com/dagster-io/dagster/releases/tag/1.13.33","source_tier":"tier2_registry_advisory","version_scope":"1.13.33","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dagster: versions.tracked_majors (source: https://github.com/dagster-io/dagster/releases).'
-    source_url: https://github.com/dagster-io/dagster/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dagster-io/dagster release 1.13.33 confirms latest stable version 1.13.33.", source_url: "https://github.com/dagster-io/dagster/releases/tag/1.13.33", source_tier: "tier1_official_primary", version_scope: "1.13.33", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dagster-io/dagster releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/dagster-io/dagster/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:dagster: pricing.tiers (source: https://dagster.io/pricing).'
     source_url: https://dagster.io/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Dagster integration documentation provides a Dagster and DuckDB integration (dagster-duckdb) with an out-of-the-box I/O manager making DuckDB a storage choice."
+    source_url: "https://docs.dagster.io/docs/integrations/libraries/motherduck"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Dagster+ cloud pricing and feature limits were not verified in this record."

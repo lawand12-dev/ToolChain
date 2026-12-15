@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:playcanvas"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PlayCanvas"
 aliases: ["PlayCanvas Engine", "PlayCanvas Editor"]
@@ -39,7 +39,7 @@ software_status:
   note: "The engine and hosted editor follow separate terms and release trains; confirm editor plan terms for commercial publishing."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: "tech:babylonjs", relation: "alternative_to", status: "conditional", conditions: "Babylon.js is a code-first WebGL engine from Microsoft; PlayCanvas centers a browser editor with an open-source runtime.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:threejs", relation: "alternative_to", status: "conditional", conditions: "Three.js is a low-level renderer library; PlayCanvas adds entities, components, editor, and asset pipeline.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:unity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are game engines for interactive 3D content; PlayCanvas is browser-native and open source while Unity is a commercial editor."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -73,13 +80,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The playcanvas/engine repository distributes the PlayCanvas engine runtime under the MIT License.", source_url: "https://github.com/playcanvas/engine", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PlayCanvas developer documentation covers the engine, editor, entities and components, scripting, and publishing web builds.", source_url: "https://developer.playcanvas.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms playcanvas latest stable version 2.24.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/playcanvas","source_tier":"tier2_registry_advisory","version_scope":"2.24.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:playcanvas: versions.tracked_majors (source: https://github.com/playcanvas/engine/releases).'
-    source_url: https://github.com/playcanvas/engine/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official playcanvas/engine release v2.24.4 confirms latest stable version 2.24.4.", source_url: "https://github.com/playcanvas/engine/releases/tag/v2.24.4", source_tier: "tier1_official_primary", version_scope: "2.24.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official playcanvas/engine releases page publishes the PlayCanvas engine release history used for tracked majors."
+    source_url: "https://github.com/playcanvas/engine/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Unity site describes Unity as a real-time 3D engine for games and interactive experiences."
+    source_url: "https://unity.com/products/unity-engine"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:playcanvas: pricing.tiers (source: https://playcanvas.com/plans).'
     source_url: https://playcanvas.com/plans

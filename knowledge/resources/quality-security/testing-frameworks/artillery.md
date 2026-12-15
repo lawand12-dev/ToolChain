@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:artillery"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "artillery"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.0.34 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.0.34", lts: null, tracked_majors: [{"major": "2", "status": "current", "released_at": "2023-11-27"}]}
 fit:
   use_when:
@@ -120,135 +120,135 @@ relationships:
     evidence_ids: ["ev-024"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists artillery version 2.0.34 under license MPL-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/artillery", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.34", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official artilleryio/artillery LICENSE.txt is the Mozilla Public License Version 2.0 text.", source_url: "https://raw.githubusercontent.com/artilleryio/artillery/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "2.0.34", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 473,874 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/artillery", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/artillery", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:artillery: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/artilleryio/artillery).'
-    source_url: https://github.com/artilleryio/artillery
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official artilleryio/artillery releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/artilleryio/artillery/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official artilleryio/artillery repository is maintained by artilleryio."
+    source_url: "https://github.com/artilleryio/artillery"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aws-sdk-client-s3 for tech:artillery: npm registry dependencies of artillery@2.0.34: @aws-sdk/client-s3 ^3.1101.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aws-sdk-credential-providers for tech:artillery: npm registry dependencies of artillery@2.0.34: @aws-sdk/credential-providers ^3.1101.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:azure-identity for tech:artillery: npm registry dependencies of artillery@2.0.34: @azure/identity ^4.13.1 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:azure-storage-blob for tech:artillery: npm registry dependencies of artillery@2.0.34: @azure/storage-blob ^12.30.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:faker-js-faker for tech:artillery: npm registry dependencies of artillery@2.0.34: @faker-js/faker 10.5.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for tech:artillery: npm registry dependencies of artillery@2.0.34: @opentelemetry/api ^1.9.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:playwright for tech:artillery: npm registry dependencies of artillery@2.0.34: @playwright/test 1.62.1 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:upstash-redis for tech:artillery: npm registry dependencies of artillery@2.0.34: @upstash/redis ^1.36.1 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:artillery: npm registry dependencies of artillery@2.0.34: chalk ^4.1.2 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:artillery: npm registry dependencies of artillery@2.0.34: cheerio ^1.2.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:artillery: npm registry dependencies of artillery@2.0.34: chokidar ^3.6.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:cookie-parser for tech:artillery: npm registry dependencies of artillery@2.0.34: cookie-parser ^1.4.7 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:artillery: npm registry dependencies of artillery@2.0.34: cross-spawn ^7.0.6 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:artillery: npm registry dependencies of artillery@2.0.34: csv-parse ^4.16.3 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:artillery: npm registry dependencies of artillery@2.0.34: debug ^4.4.3 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:artillery: npm registry dependencies of artillery@2.0.34: dotenv ^16.6.1 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:espree for tech:artillery: npm registry dependencies of artillery@2.0.34: espree ^10.3.0 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:esprima for tech:artillery: npm registry dependencies of artillery@2.0.34: esprima ^4.0.1 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:artillery: npm registry dependencies of artillery@2.0.34: eventemitter3 ^5.0.4 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:artillery: npm registry dependencies of artillery@2.0.34: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/artillery).'
-    source_url: https://registry.npmjs.org/artillery
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official artillery package manifest lists @aws-sdk/client-s3 ^3.1101.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official artillery package manifest lists @aws-sdk/credential-providers ^3.1101.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official artillery package manifest lists @azure/identity ^4.13.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official artillery package manifest lists @azure/storage-blob ^12.30.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official artillery package manifest lists @faker-js/faker 10.5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official artillery package manifest lists @opentelemetry/api ^1.9.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official artillery package manifest lists @playwright/test 1.62.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official artillery package manifest lists @upstash/redis ^1.36.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official artillery package manifest lists chalk ^4.1.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official artillery package manifest lists cheerio ^1.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official artillery package manifest lists chokidar ^3.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official artillery package manifest lists cookie-parser ^1.4.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official artillery package manifest lists cross-spawn ^7.0.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official artillery package manifest lists csv-parse ^4.16.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official artillery package manifest lists debug ^4.4.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official artillery package manifest lists dotenv ^16.6.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official artillery package manifest lists espree ^10.3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official artillery package manifest lists esprima ^4.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official artillery package manifest lists eventemitter3 ^5.0.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official artillery package manifest lists fast-deep-equal ^3.1.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/artilleryio/artillery/artillery-2.0.34/packages/artillery/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.34"
+    observed_at: "2026-12-15"
   - id: ev-025
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/artilleryio/artillery). README for artilleryio/artillery describes “Cloud-scale load testing.” (heading: Features); install tokens seen: npm.'
     source_url: https://github.com/artilleryio/artillery

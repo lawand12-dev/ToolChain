@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cdk8s"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CDK8s"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream from the CDK8s/AWS team; CDK8s releases track Kubernetes API versions independently of cluster releases."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Programmatic manifest-authoring alternative to Helm charts for teams preferring typed constructs and tests over Go-templated YAML."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CDK8s applications can be defined in TypeScript per the official site language support list."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "Latest stable version 2.70.131 confirmed via npm registry 'cdk8s' package latest dist-tag: 2.70.131 (the cdk8s-team/cdk8s GitHub latest release is a 'redirect' placeholder tag, so npm is the version channel). (accessed 2026-12-12)."
-    source_url: https://www.npmjs.com/package/cdk8s
-    source_tier: tier1_official_primary
-    version_scope: "2.70.131"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cdk8s: versions.tracked_majors (source: https://github.com/cdk8s-team/cdk8s/releases).'
-    source_url: https://github.com/cdk8s-team/cdk8s/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official cdk8s-team/cdk8s releases page publishes the CDK8s GitHub release history."
+    source_url: "https://github.com/cdk8s-team/cdk8s/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official cdk8s-team/cdk8s releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/cdk8s-team/cdk8s/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CDK8s site states cdk8s lets you define applications using TypeScript, JavaScript, Python, Java, and Go."
+    source_url: "https://cdk8s.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable CDK8s release and supported Kubernetes API versions are not pinned here; check cdk8s-team/cdk8s releases and pin construct/library versions per repo."
 spec:

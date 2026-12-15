@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:konva"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Konva"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "konva", github_repo: "konvajs/konva"}
 links:
   official_site: "https://konvajs.org/"
-  documentation: null
+  documentation: "https://konvajs.org/docs/index.html"
   repository: "https://github.com/konvajs/konva"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"10.14.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-28"},{"major":"1","status":"eol","released_at":"2016-07-05","snapshot_path":"knowledge/versions/tech-konva/1.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"2","status":"eol","released_at":"2018-03-15","snapshot_path":"knowledge/versions/tech-konva/2.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"3","status":"eol","released_at":"2019-02-25","snapshot_path":"knowledge/versions/tech-konva/3.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"4","status":"eol","released_at":"2019-08-05","snapshot_path":"knowledge/versions/tech-konva/4.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"5","status":"eol","released_at":"2020-04-21","snapshot_path":"knowledge/versions/tech-konva/5.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"6","status":"eol","released_at":"2020-05-08","snapshot_path":"knowledge/versions/tech-konva/6.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"7","status":"eol","released_at":"2020-06-23","snapshot_path":"knowledge/versions/tech-konva/7.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"8","status":"eol","released_at":"2021-05-21","snapshot_path":"knowledge/versions/tech-konva/8.md","migration_url":"https://registry.npmjs.org/konva"},{"major":"9","status":"unknown","released_at":"2023-04-14"},{"major":"10","status":"current","released_at":"2025-09-05"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists konva version 10.14.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/konva", "source_tier": "tier2_registry_advisory", "version_scope": "10.14.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,898,158 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/konva", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms konva module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/konva","source_tier":"tier2_registry_advisory","version_scope":"10.14.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:konva: maintainer.name, maintainer.type (source: https://registry.npmjs.org/konva).'
-    source_url: https://registry.npmjs.org/konva
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official konvajs/konva LICENSE at 10.14.0 states MIT license terms.", source_url: "https://github.com/konvajs/konva/blob/10.14.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "10.14.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official konvajs/konva releases page publishes versioned releases and release activity for Konva.", source_url: "https://github.com/konvajs/konva/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official konvajs/konva release 10.14.0 confirms latest stable version 10.14.0.", source_url: "https://github.com/konvajs/konva/releases/tag/10.14.0", source_tier: "tier1_official_primary", version_scope: "10.14.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official konvajs/konva repository contains the Konva source code and project documentation."
+    source_url: "https://github.com/konvajs/konva"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:react for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt; the first attempt''s capture was contaminated and discarded unread): ''Framework integrations - Use Konva with…'
-    source_url: https://konvajs.org/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
+    source_url: "https://konvajs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:vue for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt): ''Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.'' Vue maps to exactly one…'
-    source_url: https://konvajs.org/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
+    source_url: "https://konvajs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:svelte for tech:konva: Official Konva homepage (clean Craft rendered capture, retry attempt): ''Framework integrations - Use Konva with JavaScript, React, Vue, Svelte, or Angular.'' Svelte maps to…'
-    source_url: https://konvajs.org/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Konva homepage states: Use Konva with JavaScript, React, Vue, Svelte, or Angular."
+    source_url: "https://konvajs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/konva). npm time: major 0 last published 2016-06-18; major 2 first published 2018-03-15; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/konva
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official konvajs/konva releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/konvajs/konva/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

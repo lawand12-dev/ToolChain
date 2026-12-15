@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:numpy"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NumPy"
 aliases: ["numpy"]
@@ -42,7 +42,7 @@ software_status:
   note: "The array substrate for pandas, SciPy, scikit-learn, and PyTorch interoperability in Python services."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,9 +71,9 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The numpy/numpy repository is BSD-3-Clause licensed and presents NumPy as the fundamental array library for Python.", "source_url": "https://github.com/numpy/numpy", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NumPy documentation covers ndarray operations, broadcasting, linear algebra, and random number generation.", "source_url": "https://numpy.org/doc/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms numpy latest stable version 2.5.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/numpy/json","source_tier":"tier2_registry_advisory","version_scope":"2.5.5","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/numpy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/numpy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official numpy/numpy release v2.5.5 confirms latest stable version 2.5.5.", source_url: "https://github.com/numpy/numpy/releases/tag/v2.5.5", source_tier: "tier1_official_primary", version_scope: "2.5.5", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official numpy/numpy releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/numpy/numpy/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official numpy/numpy releases page lists NumPy releases with their publication dates.", source_url: "https://github.com/numpy/numpy/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Numpy 2.x migration details (removed aliases, dtype behaviour) vary by dependent library; pin versions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

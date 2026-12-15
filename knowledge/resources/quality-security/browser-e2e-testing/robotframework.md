@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:robotframework"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Robot Framework"
 aliases: ["robot-framework"]
@@ -39,7 +39,7 @@ software_status:
   note: "Libraries (SeleniumLibrary, Browser, requests) provide keywords; suites are .robot files run with the robot command."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -95,6 +95,13 @@ relationships:
     conditions: "Compare keyword-driven Robot Framework suites with code-driven Playwright tests."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Robot Framework test libraries can be written in Python, and the framework's Python package is installed for running suites."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -114,24 +121,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms robotframework/robotframework latest stable version 7.5.1 (accessed 2026-12-12)."
-    source_url: https://github.com/robotframework/robotframework/releases/tag/v7.5.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official robotframework/robotframework release v7.5.1 confirms version 7.5.1 in this record."
+    source_url: "https://github.com/robotframework/robotframework/releases/tag/v7.5.1"
+    source_tier: "tier1_official_primary"
     version_scope: "7.5.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:robotframework: versions.tracked_majors (source: https://pypi.org/pypi/robotframework/json).'
-    source_url: https://pypi.org/pypi/robotframework/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official robotframework/robotframework releases page publishes the Robot Framework release history used for tracked majors."
+    source_url: "https://github.com/robotframework/robotframework/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/robotframework/json). pypi releases: major 2 last published 2015-10-09; major 4 first published 2020-10-19; zero publishes since || pypi releases: maj…'
-    source_url: https://pypi.org/pypi/robotframework/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official robotframework/robotframework releases page lists versioned Robot Framework releases with publication dates."
+    source_url: "https://github.com/robotframework/robotframework/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Robot Framework site describes Robot Framework libraries written in Python, Java, and other languages."
+    source_url: "https://robotframework.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Robot Framework version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Individual library (SeleniumLibrary/Browser) versions are separate projects; pin them per suite."

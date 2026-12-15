@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:nebulagraph
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "NebulaGraph"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -66,6 +66,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both are property graph databases; NebulaGraph is distributed-first with nGQL while Neo4j centers on single-server Cypher ecosystems.", evidence_ids: ["ev-002"]}
   - {target_id: tech:janusgraph, relation: alternative_to, status: conditional, conditions: "Both are distributed property graph databases; NebulaGraph ships its own storage engine while JanusGraph runs on pluggable backends.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Deploy NebulaGraph with Docker per the official quick-start workflow."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -78,19 +85,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "NebulaGraph GitHub repository publishes NebulaGraph under the Apache License 2.0.", source_url: "https://github.com/vesoft-inc/nebula", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official NebulaGraph documentation covers spaces, tags and edge types, nGQL, and cluster deployment.", source_url: "https://docs.nebulagraph.io/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vesoft-inc/nebula latest stable version 3.8.0 (accessed 2026-12-12).","source_url":"https://github.com/vesoft-inc/nebula/releases/tag/v3.8.0","source_tier":"tier2_registry_advisory","version_scope":"3.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nebulagraph: versions.tracked_majors (source: https://github.com/vesoft-inc/nebula/releases).'
-    source_url: https://github.com/vesoft-inc/nebula/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official vesoft-inc/nebula release v3.8.0 confirms latest stable version 3.8.0.", source_url: "https://github.com/vesoft-inc/nebula/releases/tag/v3.8.0", source_tier: "tier1_official_primary", version_scope: "3.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vesoft-inc/nebula releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/vesoft-inc/nebula/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/vesoft-inc/nebula/releases?per_page=100&page=1). github releases vesoft-inc/nebula: major 0 last tag v0.1.0 published 2019-05-14; major 1 first…'
-    source_url: https://api.github.com/repos/vesoft-inc/nebula/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vesoft-inc/nebula releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/vesoft-inc/nebula/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NebulaGraph manual provides a Deploy NebulaGraph using Docker quick-start workflow."
+    source_url: "https://docs.nebula-graph.io/3.8.0/2.quick-start/1.quick-start-workflow/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "NebulaGraph enterprise and managed service feature boundaries were not verified in this record."

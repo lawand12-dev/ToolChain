@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:gel
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Gel (EdgeDB)"
 aliases: ["EdgeDB", "Gel"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -81,6 +81,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Gel builds on PostgreSQL storage and transactions, so Gel instances use PostgreSQL as their persistence substrate.", evidence_ids: ["ev-002"]}
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both navigate connected data; Gel models typed objects with links over PostgreSQL storage while Neo4j is a property graph queried with Cypher.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:graphql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Gel documentation describes its GraphQL endpoint alongside the EdgeQL HTTP endpoint."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -93,19 +100,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Gel GitHub repository, formerly EdgeDB, publishes the Gel server under the Apache License 2.0.", source_url: https://github.com/geldata/gel, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Gel documentation covers EdgeQL, schema definition, links, computed properties, and the PostgreSQL substrate.", source_url: https://docs.geldata.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms geldata/gel latest stable version 7.0 (accessed 2026-12-12).","source_url":"https://github.com/geldata/gel/releases/tag/v7.0","source_tier":"tier2_registry_advisory","version_scope":"7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gel: versions.tracked_majors (source: https://github.com/geldata/gel/releases).'
-    source_url: https://github.com/geldata/gel/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official geldata/gel release v7.0 confirms version 7.0 exists as a published GitHub release.", source_url: "https://github.com/geldata/gel/releases/tag/v7.0", source_tier: "tier1_official_primary", version_scope: "7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official geldata/gel releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/geldata/gel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official geldata/gel releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/geldata/gel/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/geldata/gel/releases?per_page=100&page=1). github releases geldata/gel: major 1 last tag v1.4 published 2022-05-16; major 3 first tag v3.0 publ…'
-    source_url: https://api.github.com/repos/geldata/gel/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Gel documentation describes a GraphQL endpoint whose authentication is identical to that for the EdgeQL HTTP endpoint."
+    source_url: "https://docs.geldata.com/reference/using/graphql"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Gel Cloud pricing, instance limits, and EdgeQL compatibility with older EdgeDB releases were not verified in this record."

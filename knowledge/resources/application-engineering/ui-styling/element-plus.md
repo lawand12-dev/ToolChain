@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:element-plus"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Element Plus"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,31 +75,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The element-plus/element-plus repository distributes Element Plus under the MIT License.", source_url: "https://github.com/element-plus/element-plus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Element Plus site documents Vue 3 components, theming, installation, and quickstart usage.", source_url: "https://element-plus.org/en-US/guide/quickstart", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms element-plus latest stable version 2.14.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/element-plus","source_tier":"tier2_registry_advisory","version_scope":"2.14.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:element-plus: versions.tracked_majors (source: https://registry.npmjs.org/element-plus).'
-    source_url: https://registry.npmjs.org/element-plus
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official element-plus/element-plus release 2.14.9 confirms latest stable version 2.14.9.", source_url: "https://github.com/element-plus/element-plus/releases/tag/2.14.9", source_tier: "tier1_official_primary", version_scope: "2.14.9", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official element-plus/element-plus releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/element-plus/element-plus/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official element-plus package manifest at 2.14.9 declares dependency dayjs ^1.11.20."
+    source_url: "https://raw.githubusercontent.com/element-plus/element-plus/2.14.9/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:element-plus: npm registry dependencies of element-plus@2.14.9: ^1.11.20 (source: https://registry.npmjs.org/element-plus).'
-    source_url: https://registry.npmjs.org/element-plus
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official element-plus package manifest at 2.14.9 declares dependency lodash ^4.18.1."
+    source_url: "https://raw.githubusercontent.com/element-plus/element-plus/2.14.9/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:element-plus: npm registry dependencies of element-plus@2.14.9: ^4.18.1 (source: https://registry.npmjs.org/element-plus).'
-    source_url: https://registry.npmjs.org/element-plus
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official element-plus package manifest at 2.14.9 declares dependency memoize-one ^6.0.0."
+    source_url: "https://raw.githubusercontent.com/element-plus/element-plus/2.14.9/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:memoize-one for tech:element-plus: npm registry dependencies of element-plus@2.14.9: ^6.0.0 (source: https://registry.npmjs.org/element-plus).'
-    source_url: https://registry.npmjs.org/element-plus
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable element-plus version was not verified in this revision; check official Element Plus releases."
   - "Exact on-demand import resolver versions for current bundlers were not pinned in this revision."

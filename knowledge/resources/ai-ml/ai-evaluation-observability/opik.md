@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:opik"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Opik"
 aliases: ["Opik by Comet"]
@@ -58,7 +58,7 @@ software_status:
   note: "Comet LLM-applications platform (traces, datasets, evals, dashboards); hosted cloud or Docker self-host."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ fit:
 relationships:
   - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "LLM tracing/evaluation platform alternative with hosted and self-hosted modes.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:langsmith", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted LLM observability/evaluation alternative to LangSmith's platform.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:langchain"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Opik quickstart documentation states it works with LangChain."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -92,19 +99,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The comet-ml/opik repository presents Opik as an open-source LLM evaluation and observability platform.", "source_url": "https://github.com/comet-ml/opik", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Opik documentation covers tracing LLM applications, datasets, and evaluation workflows.", "source_url": "https://www.comet.com/docs/opik/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms comet-ml/opik latest stable version 2.4.18 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/comet-ml/opik/releases/tag/2.4.18","source_tier":"tier2_registry_advisory","version_scope":"2.4.18","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:opik: versions.tracked_majors (source: https://github.com/comet-ml/opik/releases).'
-    source_url: https://github.com/comet-ml/opik/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official comet-ml/opik release 2.4.18 confirms latest stable version 2.4.18.", source_url: "https://github.com/comet-ml/opik/releases/tag/2.4.18", source_tier: "tier1_official_primary", version_scope: "2.4.18", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official comet-ml/opik releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/comet-ml/opik/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:opik: pricing.tiers (source: https://www.comet.com/site/pricing/).'
     source_url: https://www.comet.com/site/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Opik documentation states Opik works with LangChain among the providers and frameworks in its quickstart."
+    source_url: "https://www.comet.com/docs/opik/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted tiers, retention, and self-host topology requirements change over time; verify current terms at deployment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

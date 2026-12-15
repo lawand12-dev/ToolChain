@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lazygit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "lazygit"
 aliases: ["lazygit tui"]
@@ -35,7 +35,7 @@ software_status:
   note: "Keyboard-driven Git TUI; underlying operations still execute the real `git` binary in your repository."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "lazygit drives the installed git binary and shows its status, branches, stash, and reflog.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "lazygit commonly runs in a tmux pane beside editor and test panes in persistent sessions.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:gitui"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "lazygit README explicitly lists GitUI as an alternative that may be a better fit."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "git_subprocesses"]
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official jesseduffield/lazygit repository publishes lazygit under the MIT licence.", source_url: "https://github.com/jesseduffield/lazygit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official lazygit README documents installation, keybindings, custom commands, and configuration file locations.", source_url: "https://github.com/jesseduffield/lazygit/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms jesseduffield/lazygit latest stable version 0.67.0 (accessed 2026-12-12).","source_url":"https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0","source_tier":"tier2_registry_advisory","version_scope":"0.67.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lazygit: versions.tracked_majors (source: https://github.com/jesseduffield/lazygit/releases).'
-    source_url: https://github.com/jesseduffield/lazygit/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official jesseduffield/lazygit release v0.67.0 confirms latest stable version 0.67.0.", source_url: "https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0", source_tier: "tier1_official_primary", version_scope: "0.67.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jesseduffield/lazygit releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/jesseduffield/lazygit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lazygit README lists GitUI among alternatives that may be a better fit if lazygit does not quite satisfy requirements."
+    source_url: "https://github.com/jesseduffield/lazygit/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

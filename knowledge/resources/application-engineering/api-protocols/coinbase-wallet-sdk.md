@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:coinbase-wallet-sdk"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Coinbase Wallet SDK"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@coinbase/wallet-sdk", github_repo: "coinbase/coinbase-wallet-sdk"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.cdp.coinbase.com/coinbase-wallet/overview"
   repository: "https://github.com/coinbase/coinbase-wallet-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.4.0", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2022-03-01"}, {major: "4", status: "current", released_at: "2024-05-13"}]}
 fit:
   use_when:
@@ -56,39 +56,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @coinbase/wallet-sdk version 4.4.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@coinbase%2fwallet-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,306,378 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@coinbase/wallet-sdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @coinbase/wallet-sdk module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40coinbase%2Fwallet-sdk","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:coinbase-wallet-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk).'
-    source_url: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/LICENSE at HEAD states Apache-2.0 license terms.", source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official coinbase/coinbase-wallet-sdk releases page publishes versioned releases and release activity for Coinbase Wallet SDK.", source_url: "https://github.com/coinbase/coinbase-wallet-sdk/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/package.json declares \"type\": \"module\" for @coinbase/wallet-sdk.", source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official coinbase/coinbase-wallet-sdk repository contains the Coinbase Wallet SDK source code and project documentation."
+    source_url: "https://github.com/coinbase/coinbase-wallet-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:coinbase-wallet-sdk: npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^1.2.1 (source: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk).'
-    source_url: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/package.json at HEAD declares clsx as a dependency of @coinbase/wallet-sdk."
+    source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:coinbase-wallet-sdk: npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^5.0.1 (source: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk).'
-    source_url: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/package.json at HEAD declares eventemitter3 as a dependency of @coinbase/wallet-sdk."
+    source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:preact for tech:coinbase-wallet-sdk: npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^10.24.2 (source: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk).'
-    source_url: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/package.json at HEAD declares preact as a dependency of @coinbase/wallet-sdk."
+    source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:viem for tech:coinbase-wallet-sdk: npm registry dependencies of @coinbase/wallet-sdk@4.4.0: ^2.27.2 (source: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk).'
-    source_url: https://registry.npmjs.org/%40coinbase%2Fwallet-sdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official coinbase/coinbase-wallet-sdk packages/wallet-sdk/package.json at HEAD declares viem as a dependency of @coinbase/wallet-sdk."
+    source_url: "https://github.com/coinbase/coinbase-wallet-sdk/blob/HEAD/packages/wallet-sdk/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

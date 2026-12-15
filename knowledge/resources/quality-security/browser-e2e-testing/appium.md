@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:appium"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Appium"
 aliases: ["appium-server"]
@@ -40,7 +40,7 @@ software_status:
   note: "Appium 2 uses drivers (UiAutomator2/XCUITest) installed via the appium CLI; clients speak WebDriver."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -154,78 +154,78 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "4.1.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:appium: versions.tracked_majors (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official appium/appium releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/appium/appium/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares ajv as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:appium: npm registry dependencies of appium@4.1.0: 8.20.0 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares ajv-formats as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ajv-formats for tech:appium: npm registry dependencies of appium@4.1.0: 3.0.1 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares axios as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:appium: npm registry dependencies of appium@4.1.0: 1.22.0 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares lilconfig as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:lilconfig for tech:appium: npm registry dependencies of appium@4.1.0: 3.1.5 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares lru-cache as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:appium: npm registry dependencies of appium@4.1.0: 11.5.4 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares normalize-package-data as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:normalize-package-data for tech:appium: npm registry dependencies of appium@4.1.0: 9.0.0 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares semver as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:appium: npm registry dependencies of appium@4.1.0: 7.8.6 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares winston as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:winston for tech:appium: npm registry dependencies of appium@4.1.0: 3.19.0 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares ws as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:appium: npm registry dependencies of appium@4.1.0: 8.23.1 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official appium/appium packages/appium/package.json at appium@4.1.0 declares yaml as a dependency of appium@4.1.0."
+    source_url: "https://github.com/appium/appium/blob/appium@4.1.0/packages/appium/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:appium: npm registry dependencies of appium@4.1.0: 2.9.1 (source: https://registry.npmjs.org/appium).'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/appium). npm time: major 0 last published 2019-06-27; major 2 first published 2020-06-29; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/appium
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official appium/appium releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/appium/appium/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Appium version was not pinned in this entry; check GitHub releases before pinning."
   - "Driver versions (UiAutomator2/XCUITest) and device OS versions constrain compatibility; verify per project."

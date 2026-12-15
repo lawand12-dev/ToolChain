@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:skeleton"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Skeleton"
 aliases: ["Skeleton UI", "SkeletonLabs"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,19 +78,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Skeleton is distributed under the MIT License in the skeletonlabs/skeleton repository on GitHub.", source_url: "https://github.com/skeletonlabs/skeleton/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Skeleton documentation covers installation for Svelte, Tailwind integration, themes, components, and utilities.", source_url: "https://www.skeleton.dev/docs/svelte/get-started/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @skeletonlabs/skeleton latest stable version 5.0.7 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@skeletonlabs%2fskeleton","source_tier":"tier2_registry_advisory","version_scope":"5.0.7","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:skeleton: versions.tracked_majors (source: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton).'
-    source_url: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official skeletonlabs/skeleton release @skeletonlabs/skeleton@5.0.7 publishes @skeletonlabs/skeleton version 5.0.7.", source_url: "https://github.com/skeletonlabs/skeleton/releases/tag/@skeletonlabs%2Fskeleton@5.0.7", source_tier: "tier1_official_primary", version_scope: "5.0.7", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official skeletonlabs/skeleton releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/skeletonlabs/skeleton/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton). npm time: major 0 last published 2023-02-21; major 3 first published 2024-05-20; zero publishes since || npm time: m…'
-    source_url: https://registry.npmjs.org/%40skeletonlabs%2Fskeleton
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official skeletonlabs/skeleton releases page lists versioned releases used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/skeletonlabs/skeleton/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Skeleton releases."
   - "Skeleton major-version migration specifics between Svelte package variants were not pinned here."

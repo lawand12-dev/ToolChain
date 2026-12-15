@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:strapi"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Strapi"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Strapi runs on Node.js and is scaffolded and started with npm/npx.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", status: "verified", conditions: "Strapi supports PostgreSQL as a production database alongside MySQL and SQLite.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Use MySQL 8.0+ (8.4 recommended) as the Strapi database when choosing MySQL."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -74,25 +81,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Strapi's open-source core is distributed under the MIT License in the strapi/strapi repository on GitHub.", source_url: "https://github.com/strapi/strapi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Strapi documentation covers creating a project, content-type builder, REST and GraphQL APIs, users and permissions, and deployment.", source_url: "https://docs.strapi.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms strapi/strapi latest stable version 5.66.0 (accessed 2026-12-12).","source_url":"https://github.com/strapi/strapi/releases/tag/v5.66.0","source_tier":"tier2_registry_advisory","version_scope":"5.66.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:strapi: versions.tracked_majors (source: https://github.com/strapi/strapi/releases).'
-    source_url: https://github.com/strapi/strapi/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official strapi/strapi release v5.66.0 corresponds to recorded latest stable version 5.66.0.", source_url: "https://github.com/strapi/strapi/releases/tag/v5.66.0", source_tier: "tier1_official_primary", version_scope: "5.66.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official strapi/strapi releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/strapi/strapi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:strapi: pricing.tiers (source: https://strapi.io/pricing-cloud).'
     source_url: https://strapi.io/pricing-cloud
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/strapi/releases/4). endoflife.date product ''strapi'' (https://endoflife.date/api/v1/products/strapi), latest cycle ''5'', observed 2026-…'
-    source_url: https://endoflife.date/api/v1/products/strapi/releases/4
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official strapi/strapi releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/strapi/strapi/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Strapi database configuration documentation states Strapi supports SQLite, MySQL, MariaDB, and PostgreSQL, listing MySQL minimum 8.0 and recommended 8.4."
+    source_url: "https://docs.strapi.io/cms/configurations/database"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version and v5 migration specifics were not verified in this revision; check the official Strapi releases."
   - "Strapi Cloud and Enterprise plan pricing and feature boundaries were not verified in this revision."

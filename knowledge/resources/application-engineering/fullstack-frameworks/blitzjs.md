@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:blitzjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Blitz.js"
 aliases: ["Blitz"]
@@ -29,7 +29,7 @@ software_status:
   note: "Blitz.js is in maintenance mode; evaluate actively developed full-stack React frameworks for new projects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -147,139 +147,139 @@ security:
 evidence:
   - {id: "ev-001", claim: "Blitz.js is distributed under the MIT License in the blitz-js/blitz repository on GitHub.", source_url: "https://github.com/blitz-js/blitz/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Blitz.js documentation describes full-stack React pages, routing, authentication, and the data layer.", source_url: "https://blitzjs.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms blitz latest stable version 3.0.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/blitz","source_tier":"tier2_registry_advisory","version_scope":"3.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:arg for tech:blitzjs: npm registry dependencies of blitz@3.0.2: arg 5.0.1 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official blitz-js/blitz release v3.0.2 confirms version 3.0.2.", source_url: "https://github.com/blitz-js/blitz/releases/tag/v3.0.2", source_tier: "tier1_official_primary", version_scope: "3.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official blitz package manifest lists arg 5.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official blitz package manifest lists boxen 7.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official blitz package manifest lists chalk ^4.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official blitz package manifest lists chokidar 3.5.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official blitz package manifest lists cross-spawn 7.0.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official blitz package manifest lists debug 4.3.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official blitz package manifest lists dotenv 16.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official blitz package manifest lists dotenv-expand 8.0.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official blitz package manifest lists esbuild 0.14.34 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official blitz package manifest lists fs-extra 10.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official blitz package manifest lists globby 13.1.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official blitz package manifest lists got ^11.8.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official blitz package manifest lists node-fetch 3.2.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official blitz package manifest lists ora 5.3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official blitz package manifest lists prompts 2.4.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official blitz package manifest lists recast 0.20.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official blitz package manifest lists rimraf 3.0.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official blitz package manifest lists semver 7.3.8 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official blitz package manifest lists supports-color 8.1.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official blitz package manifest lists ts-node 10.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/blitz-js/blitz/v3.0.2/packages/blitz/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.2"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official blitz-js/blitz releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/blitz-js/blitz/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official blitz-js/blitz releases page lists Blitz.js releases with their publication dates."
+    source_url: "https://github.com/blitz-js/blitz/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:boxen for tech:blitzjs: npm registry dependencies of blitz@3.0.2: boxen 7.0.0 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:blitzjs: npm registry dependencies of blitz@3.0.2: chalk ^4.1.0 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:blitzjs: npm registry dependencies of blitz@3.0.2: chokidar 3.5.3 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:blitzjs: npm registry dependencies of blitz@3.0.2: cross-spawn 7.0.3 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:blitzjs: npm registry dependencies of blitz@3.0.2: debug 4.3.3 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:dotenv for tech:blitzjs: npm registry dependencies of blitz@3.0.2: dotenv 16.0.0 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:dotenv-expand for tech:blitzjs: npm registry dependencies of blitz@3.0.2: dotenv-expand 8.0.3 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:esbuild for tech:blitzjs: npm registry dependencies of blitz@3.0.2: esbuild 0.14.34 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:blitzjs: npm registry dependencies of blitz@3.0.2: fs-extra 10.0.1 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:globby for tech:blitzjs: npm registry dependencies of blitz@3.0.2: globby 13.1.2 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:got for tech:blitzjs: npm registry dependencies of blitz@3.0.2: got ^11.8.1 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:node-fetch for tech:blitzjs: npm registry dependencies of blitz@3.0.2: node-fetch 3.2.3 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:blitzjs: npm registry dependencies of blitz@3.0.2: ora 5.3.0 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:blitzjs: npm registry dependencies of blitz@3.0.2: prompts 2.4.2 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:recast for tech:blitzjs: npm registry dependencies of blitz@3.0.2: recast 0.20.5 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:rimraf for tech:blitzjs: npm registry dependencies of blitz@3.0.2: rimraf 3.0.2 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:blitzjs: npm registry dependencies of blitz@3.0.2: semver 7.3.8 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:blitzjs: npm registry dependencies of blitz@3.0.2: supports-color 8.1.1 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:ts-node for tech:blitzjs: npm registry dependencies of blitz@3.0.2: ts-node 10.9.1 (source: https://registry.npmjs.org/blitz).'
-    source_url: https://registry.npmjs.org/blitz
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: registry draft applied to tech:blitzjs: versions.tracked_majors (source: https://github.com/blitz-js/blitz/releases).'
-    source_url: https://github.com/blitz-js/blitz/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/blitz-js/blitz/releases?per_page=100&page=1). github releases blitz-js/blitz: major 0 last tag v0.45.5 published 2022-07-15; major 2 first tag…'
-    source_url: https://api.github.com/repos/blitz-js/blitz/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Blitz.js releases."
   - "The maintenance support horizon and migration path from Blitz.js were not pinned in this revision."

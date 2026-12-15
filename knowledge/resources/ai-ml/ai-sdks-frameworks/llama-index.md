@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llama-index"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LlamaIndex"
 aliases: ["llama_index", "LlamaIndex framework"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained monorepo (llama-index-core tracks the umbrella version); v0.14.26 verified on 2026-12-11 via GitHub releases and PyPI."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -125,12 +125,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.14.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:llama-index: PyPI requires_dist of llama-index@0.14.26: nltk>=3.9.3 (source: https://pypi.org/pypi/llama-index/json).'
-    source_url: https://pypi.org/pypi/llama-index/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official llama-index-core pyproject.toml lists nltk>=3.9.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/run-llama/llama_index/main/llama-index-core/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Integration packages (llama-index-*) version independently of the core 0.14.26 release; pin each integration package you install."
 spec:

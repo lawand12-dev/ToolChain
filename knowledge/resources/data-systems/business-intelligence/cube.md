@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cube"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Cube"
 aliases: ["cube-js", "Cube Core"]
@@ -42,7 +42,7 @@ software_status:
   note: "Cube Core is the maintained open-source semantic layer; Cube Cloud is the hosted commercial deployment of the same core."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,20 @@ relationships:
     conditions: Cube semantic models can feed Lightdash dashboards; Cube governs metrics, Lightdash renders dbt-based analytics.
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:snowflake"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cube Core works with Snowflake as a cloud data warehouse data source."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cube Core works with Postgres as an application database data source."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -107,12 +121,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "master"
     observed_at: "2026-12-12"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:cube: versions.tracked_majors (source: https://github.com/cube-js/cube/releases).'
-    source_url: https://github.com/cube-js/cube/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official cube-js/cube releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/cube-js/cube/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Cube README states Cube Core works with cloud data warehouses including Snowflake."
+    source_url: "https://github.com/cube-js/cube/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Cube README states Cube Core works with application databases including Postgres."
+    source_url: "https://github.com/cube-js/cube/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Paid Cube Cloud seat/infrastructure combinations were not pinned to one monthly price because pricing mixes hourly infrastructure and per-seat charges."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lightdash"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Lightdash"
 aliases: []
@@ -45,7 +45,7 @@ software_status:
   note: "MIT-licensed core outside the ee/ directory, which carries its own license; Cloud Pro/Enterprise are separate commercial tiers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,6 +73,20 @@ relationships:
     conditions: "dbt-native governed-metrics BI (Lightdash) versus GUI-question BI (Metabase) for warehouse analytics."
     status: "conditional"
     evidence_ids: ["ev-002", "ev-003"]
+  - target_id: "tech:dbt"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lightdash connects dbt projects, keeps them in sync, and uses metrics defined in dbt."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lightdash supports Postgres as a connectable warehouse."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -104,12 +118,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.553.9"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lightdash: versions.tracked_majors (source: https://github.com/lightdash/lightdash/releases).'
-    source_url: https://github.com/lightdash/lightdash/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official lightdash/lightdash releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/lightdash/lightdash/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Lightdash dbt documentation says to connect a dbt project to Lightdash, keep it in sync, and use metrics defined in dbt."
+    source_url: "https://docs.lightdash.com/integrations/dbt"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Lightdash connect-your-project documentation states Lightdash supports Postgres as a warehouse alongside BigQuery, Snowflake, and others."
+    source_url: "https://docs.lightdash.com/integrations/connect-project"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The ee/ directory license terms and Enterprise custom pricing were not pinned here."
 spec:

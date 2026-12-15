@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qunit"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "QUnit"
 aliases: ["qunitjs"]
@@ -39,7 +39,7 @@ software_status:
   note: "Maintenance-oriented: still shipped with jQuery-era stacks, while new JS suites usually adopt Jest/Vitest; verify release cadence before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -108,30 +108,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms qunitjs/qunit latest stable version 3.0.0 (accessed 2026-12-12)."
-    source_url: https://github.com/qunitjs/qunit/releases/tag/3.0.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official qunitjs/qunit release 3.0.0 publishes QUnit version 3.0.0."
+    source_url: "https://github.com/qunitjs/qunit/releases/tag/3.0.0"
+    source_tier: "tier1_official_primary"
     version_scope: "3.0.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:qunit: versions.tracked_majors (source: https://registry.npmjs.org/qunit).'
-    source_url: https://registry.npmjs.org/qunit
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official qunitjs/qunit releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/qunitjs/qunit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official qunitjs/qunit package.json at 3.0.0 lists commander 12.1.0 as a dependency of qunit."
+    source_url: "https://github.com/qunitjs/qunit/blob/3.0.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:qunit: npm registry dependencies of qunit@3.0.0: 12.1.0 (source: https://registry.npmjs.org/qunit).'
-    source_url: https://registry.npmjs.org/qunit
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official qunitjs/qunit releases page publishes the 3.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/qunitjs/qunit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/qunit). npm time: major 0 last published 2017-03-10; major 3 first published 2024-07-12; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/qunit
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable QUnit version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Current maintenance cadence and Node/browser runner support were not pinned here; verify the pinned major."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "HTTPX"
 aliases: ["HTTPX", "httpx", "python-httpx"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,61 +91,61 @@ security:
 evidence:
   - {id: "ev-001", claim: "HTTPX is distributed under the BSD 3-Clause License in the encode/httpx repository on GitHub.", source_url: "https://github.com/encode/httpx/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HTTPX documentation describes a fully featured Python HTTP client with sync and async APIs and HTTP/1.1 and HTTP/2 support.", source_url: "https://www.python-httpx.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms httpx latest stable version 0.29.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httpx/json","source_tier":"tier2_registry_advisory","version_scope":"0.29.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:httpx: versions.tracked_majors (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:httpx: PyPI requires_dist of httpx@0.29.0: anyio (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:httpcore for tech:httpx: PyPI requires_dist of httpx@0.29.0: httpcore==1.* (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:httpx: PyPI requires_dist of httpx@0.29.0: brotli; platform_python_implementation == "CPython" and extra == "brotli" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:httpx: PyPI requires_dist of httpx@0.29.0: click==8.*; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:httpx: PyPI requires_dist of httpx@0.29.0: pygments==2.*; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:httpx: PyPI requires_dist of httpx@0.29.0: rich<15,>=10; extra == "cli" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:h2 for tech:httpx: PyPI requires_dist of httpx@0.29.0: h2<5,>=3; extra == "http2" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:zstandard for tech:httpx: PyPI requires_dist of httpx@0.29.0: zstandard>=0.18.0; extra == "zstd" (source: https://pypi.org/pypi/httpx/json).'
-    source_url: https://pypi.org/pypi/httpx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official encode/httpx release 0.29.0 confirms latest stable version 0.29.0.", source_url: "https://github.com/encode/httpx/releases/tag/0.29.0", source_tier: "tier1_official_primary", version_scope: "0.29.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official encode/httpx releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/encode/httpx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency anyio."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency httpcore."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency brotli."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency click."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency pygments."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency rich."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency h2."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official encode/httpx pyproject.toml at tag 0.29.0 lists dependency zstandard."
+    source_url: "https://github.com/encode/httpx/blob/0.29.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.29.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Distinct from tech:httpx-toolkit (the ProjectDiscovery Go httpx probing CLI at projectdiscovery/httpx); this record is the Python HTTPX client library (encode/httpx) and must not be conflated with that pentest tool."
   - "Exact latest stable patch version was not verified in this revision; check the official HTTPX releases."

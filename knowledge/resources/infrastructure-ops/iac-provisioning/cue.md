@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cue"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CUE"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream; CUE language/module versions should be pinned per project as the 0.x line evolves."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "CUE definitions can emit JSON configuration consumed by Terraform and other IaC tools as their input/config layer."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:yaml"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CUE reads, writes, and validates YAML, so exported CUE configuration can be consumed as YAML by other tooling."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms cue-lang/cue latest stable version 0.18.0 (accessed 2026-12-12)."
-    source_url: https://github.com/cue-lang/cue/releases/tag/v0.18.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official cue-lang/cue release v0.18.0 confirms latest stable version 0.18.0."
+    source_url: "https://github.com/cue-lang/cue/releases/tag/v0.18.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.18.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cue: versions.tracked_majors (source: https://github.com/cue-lang/cue/releases).'
-    source_url: https://github.com/cue-lang/cue/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official cue-lang/cue releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/cue-lang/cue/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CUE integration documentation states CUE reads, writes, and validates YAML data mirroring its JSON support."
+    source_url: "https://cuelang.org/docs/integration/"
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable CUE release/module ecosystem state is not pinned here; check cue-lang/cue releases and pin CUE/module versions per project."
 spec:

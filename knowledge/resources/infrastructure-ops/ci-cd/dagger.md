@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dagger"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Dagger"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Dagger pipelines are defined in Go/Python/TypeScript SDKs and executed by the Dagger engine in containers."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,20 @@ relationships:
     conditions: "The Dagger engine executes/builds OCI container workloads and typically runs through Docker or a compatible container runtime."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:go"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dagger provides a native Go SDK for calling Dagger functions and modules."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:github-actions"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dagger positions itself as third-generation CI after Jenkins and GitHub Actions; pipelines can be authored as Dagger modules instead of GitHub Actions YAML, or run inside Actions."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -86,18 +100,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms dagger/dagger latest stable version 0.21.12 (accessed 2026-12-12)."
-    source_url: https://github.com/dagger/dagger/releases/tag/v0.21.12
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official dagger/dagger release v0.21.12 confirms latest stable version 0.21.12."
+    source_url: "https://github.com/dagger/dagger/releases/tag/v0.21.12"
+    source_tier: "tier1_official_primary"
     version_scope: "0.21.12"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dagger: versions.tracked_majors (source: https://github.com/dagger/dagger/releases).'
-    source_url: https://github.com/dagger/dagger/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official dagger/dagger releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/dagger/dagger/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Dagger 0.21 documentation lists native SDKs for Go, Python, TypeScript, PHP, Java, .NET, Elixir and Rust."
+    source_url: "https://docs.dagger.io/0.21/"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.21"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Dagger documentation describes Dagger as third-generation CI, after Jenkins and GitHub Actions."
+    source_url: "https://docs.dagger.io"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Dagger release number is not pinned in this entry; check dagger/dagger releases before pinning."
 spec:

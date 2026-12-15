@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:emscripten"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: Emscripten
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: LLVM-based; output targets browsers, Node, and WASI runtimes.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "7.0.5", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2026-06-04"}, {major: "7", status: "current", released_at: "2026-11-06"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {target_id: 'tech:wasmtime', relation: works_with, source_version_range: null, target_version_range: null, conditions: Emscripten emits WebAssembly that runtimes such as Wasmtime can execute., status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:clang', relation: works_with, source_version_range: null, target_version_range: null, conditions: Emscripten is built on the LLVM/Clang toolchain and links its wasm backend., status: verified, evidence_ids: [ev-002]}
+  - target_id: "tech:llvm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Emscripten compiles C and C++ to WebAssembly using LLVM."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: 'emcc runs local builds; exported JS glue executes in the browser, so audit MODULARIZE exports.'}
 evidence:
   - {id: ev-001, claim: The emscripten-core/emscripten repository LICENSE states Emscripten is distributed under the MIT License., source_url: 'https://github.com/emscripten-core/emscripten/blob/main/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official Emscripten documentation describes compiling C/C++ to WebAssembly and JavaScript using LLVM, runnable in browsers and other runtimes.', source_url: 'https://emscripten.org/docs/getting_started/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"GitHub latest release confirms emscripten-core/emscripten latest stable version 7.0.5 (accessed 2026-12-12).","source_url":"https://github.com/emscripten-core/emscripten/releases/tag/7.0.5","source_tier":"tier2_registry_advisory","version_scope":"7.0.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:emscripten: versions.tracked_majors (source: https://github.com/emscripten-core/emscripten/releases).'
-    source_url: https://github.com/emscripten-core/emscripten/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official emscripten-core/emscripten release 7.0.5 confirms latest stable version 7.0.5.", source_url: "https://github.com/emscripten-core/emscripten/releases/tag/7.0.5", source_tier: "tier1_official_primary", version_scope: "7.0.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official emscripten-core/emscripten releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/emscripten-core/emscripten/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Emscripten repository README states Emscripten compiles C and C++ to WebAssembly using LLVM and Binaryen."
+    source_url: "https://github.com/emscripten-core/emscripten"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable Emscripten minor was not recorded; pin an emsdk version explicitly before CI builds.
 spec:

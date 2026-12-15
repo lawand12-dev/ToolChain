@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mlx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MLX (Apple)"
 aliases: ["Apple MLX"]
@@ -41,7 +41,7 @@ software_status:
   note: "Apple-silicon array/ML framework (lazy evaluation, unified memory) with MLX examples and LLM tooling around it."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,43 +92,43 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ml-explore/mlx repository is MIT licensed and presents MLX as an array framework for Apple silicon.", "source_url": "https://github.com/ml-explore/mlx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MLX documentation covers arrays, operations, and neural-network modules on Apple silicon.", "source_url": "https://ml-explore.github.io/mlx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mlx latest stable version 0.32.5 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mlx/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mlx: versions.tracked_majors (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mlx: PyPI requires_dist of mlx@0.32.5: numpy>=2; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mlx: PyPI requires_dist of mlx@0.32.5: pytest; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:mlx: PyPI requires_dist of mlx@0.32.5: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:mlx: PyPI requires_dist of mlx@0.32.5: torch>=2.9; extra == "dev" (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:mlx: PyPI requires_dist of mlx@0.32.5: sphinx; extra == "docs" (source: https://pypi.org/pypi/mlx/json).'
-    source_url: https://pypi.org/pypi/mlx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official ml-explore/mlx release v0.32.5 confirms latest stable version 0.32.5 of mlx.", source_url: "https://github.com/ml-explore/mlx/releases/tag/v0.32.5", source_tier: "tier1_official_primary", version_scope: "0.32.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ml-explore/mlx releases page publishes the 0.x release history used for tracked majors of mlx."
+    source_url: "https://github.com/ml-explore/mlx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official setup.py in ml-explore/mlx at tag v0.32.5 lists numpy>=2 under the dev extra of mlx."
+    source_url: "https://github.com/ml-explore/mlx/blob/v0.32.5/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.32.5"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official setup.py in ml-explore/mlx at tag v0.32.5 lists pytest under the dev extra of mlx."
+    source_url: "https://github.com/ml-explore/mlx/blob/v0.32.5/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.32.5"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official setup.py in ml-explore/mlx at tag v0.32.5 lists pytest-xdist under the dev extra of mlx."
+    source_url: "https://github.com/ml-explore/mlx/blob/v0.32.5/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.32.5"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official setup.py in ml-explore/mlx at tag v0.32.5 lists torch>=2.9 under the dev extra of mlx."
+    source_url: "https://github.com/ml-explore/mlx/blob/v0.32.5/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.32.5"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official setup.py in ml-explore/mlx at tag v0.32.5 lists sphinx under the docs extra of mlx."
+    source_url: "https://github.com/ml-explore/mlx/blob/v0.32.5/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.32.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "MLX-LM and converter tooling are adjacent projects with separate releases; pin mlx with the exact converter/checkpoint."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

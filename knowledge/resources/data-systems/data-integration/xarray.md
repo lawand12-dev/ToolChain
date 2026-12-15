@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xarray"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "xarray"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.12.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2026.12.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-01-22"},{"major":"2022","status":"eol","released_at":"2022-03-02","snapshot_path":"knowledge/versions/tech-xarray/2022.md","migration_url":"https://pypi.org/pypi/xarray/json"},{"major":"2023","status":"eol","released_at":"2023-01-18","snapshot_path":"knowledge/versions/tech-xarray/2023.md","migration_url":"https://pypi.org/pypi/xarray/json"},{"major":"2024","status":"unknown","released_at":"2024-01-17"},{"major":"2025","status":"unknown","released_at":"2025-01-03"},{"major":"2026","status":"current","released_at":"2026-01-28"}]}
 fit:
   use_when:
@@ -84,93 +84,93 @@ relationships:
     evidence_ids: ["ev-016"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists xarray version 2026.12.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/xarray/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.12.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official pydata/xarray LICENSE at tag v2026.12.0 states xarray is distributed under Apache-2.0 terms.", source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "2026.12.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 13,050,740 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/xarray", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms xarray module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/xarray/json","source_tier":"tier2_registry_advisory","version_scope":"2026.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xarray: versions.tracked_majors (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pydata/xarray release v2026.12.0 confirms latest stable version 2026.12.0.", source_url: "https://github.com/pydata/xarray/releases/tag/v2026.12.0", source_tier: "tier1_official_primary", version_scope: "2026.12.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pydata/xarray releases page publishes the xarray release history used for tracked majors, including the 2026.x line."
+    source_url: "https://github.com/pydata/xarray/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pydata/xarray repository contains the xarray source code."
+    source_url: "https://github.com/pydata/xarray"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:xarray: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pydata/xarray).'
-    source_url: https://github.com/pydata/xarray
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:xarray: PyPI requires_dist of xarray@2026.12.0: numpy>=2.2 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:xarray: PyPI requires_dist of xarray@2026.12.0: packaging>=25.0 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:xarray: PyPI requires_dist of xarray@2026.12.0: pandas>=2.3 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:scipy for tech:xarray: PyPI extra "accel" of xarray@2026.12.0 optionally pulls in scipy>=1.16 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship integrates_with tech:numba for tech:xarray: PyPI extra "accel" of xarray@2026.12.0 optionally pulls in numba>=0.62 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship integrates_with tech:zarr for tech:xarray: PyPI extra "io" of xarray@2026.12.0 optionally pulls in zarr>=3.1 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship integrates_with tech:fsspec for tech:xarray: PyPI extra "io" of xarray@2026.12.0 optionally pulls in fsspec (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship integrates_with tech:arrow for tech:xarray: PyPI extra "arrow" of xarray@2026.12.0 optionally pulls in pyarrow (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship integrates_with tech:dask for tech:xarray: PyPI extra "parallel" of xarray@2026.12.0 optionally pulls in dask[complete] (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship integrates_with tech:cartopy for tech:xarray: PyPI extra "viz" of xarray@2026.12.0 optionally pulls in cartopy>=0.25 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship integrates_with tech:matplotlib for tech:xarray: PyPI extra "viz" of xarray@2026.12.0 optionally pulls in matplotlib>=3.10 (source: https://pypi.org/pypi/xarray/json).'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-017
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/xarray/json). pypi releases: major 0 last published 2022-02-01; major 2024 first published 2024-01-17; zero publishes since || pypi releases: major 20…'
-    source_url: https://pypi.org/pypi/xarray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares numpy>=2.2 as a core dependency."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares packaging>=25.0 as a core dependency."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares pandas>=2.3 as a core dependency."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares scipy>=1.16 under extra \"accel\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares numba>=0.62 under extra \"accel\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares zarr>=3.1 under extra \"io\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares fsspec under extra \"io\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares pyarrow under extra \"arrow\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares dask[complete] under extra \"parallel\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares cartopy>=0.25 under extra \"viz\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pydata/xarray pyproject.toml at tag v2026.12.0 declares matplotlib>=3.10 under extra \"viz\"."
+    source_url: "https://github.com/pydata/xarray/blob/v2026.12.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pydata/xarray releases page lists xarray releases with their publication dates."
+    source_url: "https://github.com/pydata/xarray/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

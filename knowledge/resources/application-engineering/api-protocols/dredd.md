@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dredd"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Dredd"
 aliases: ["Apiary Dredd"]
@@ -29,7 +29,7 @@ software_status:
   note: "Original Apiary repository was archived on 2024-11-08; a Stackly fork continues development independently. Verify the fork and version before new adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -104,79 +104,79 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dredd originated under the MIT License in apiaryio/dredd, and the Stackly fork keeps the original MIT notice while continuing independently.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Fork documentation states the original Apiary repository was archived on 2024-11-08 and that the fork supports OpenAPI 3.0, 3.1, and 3.2 only, with API Blueprint and OpenAPI 2 no longer supported.", source_url: "https://stacklych.github.io/dredd/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms dredd latest stable version 14.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dredd","source_tier":"tier2_registry_advisory","version_scope":"14.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:chai for tech:dredd: npm registry dependencies of dredd@14.1.0: chai 4.2.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apiaryio/dredd release dredd@14.1.0 confirms latest stable version 14.1.0.", source_url: "https://github.com/apiaryio/dredd/releases/tag/dredd@14.1.0", source_tier: "tier1_official_primary", version_scope: "14.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares chai as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:dredd: npm registry dependencies of dredd@14.1.0: cross-spawn 7.0.3 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares cross-spawn as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:dredd: npm registry dependencies of dredd@14.1.0: glob 7.1.6 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares glob as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:inquirer for tech:dredd: npm registry dependencies of dredd@14.1.0: inquirer 7.1.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares inquirer as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:dredd: npm registry dependencies of dredd@14.1.0: js-yaml 3.14.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares js-yaml as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:make-dir for tech:dredd: npm registry dependencies of dredd@14.1.0: make-dir 3.1.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares make-dir as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it for tech:dredd: npm registry dependencies of dredd@14.1.0: markdown-it 10.0.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares markdown-it as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ramda for tech:dredd: npm registry dependencies of dredd@14.1.0: ramda 0.27.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares ramda as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:uuid for tech:dredd: npm registry dependencies of dredd@14.1.0: uuid 7.0.3 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares uuid as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:which for tech:dredd: npm registry dependencies of dredd@14.1.0: which 2.0.2 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares which as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:winston for tech:dredd: npm registry dependencies of dredd@14.1.0: winston 2.4.0 (source: https://registry.npmjs.org/dredd).'
-    source_url: https://registry.npmjs.org/dredd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official apiaryio/dredd packages/dredd/package.json at dredd@14.1.0 declares winston as a dependency of dredd@14.1.0."
+    source_url: "https://github.com/apiaryio/dredd/blob/dredd@14.1.0/packages/dredd/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: registry draft applied to tech:dredd: versions.tracked_majors (source: https://github.com/stacklych/dredd/releases).'
-    source_url: https://github.com/stacklych/dredd/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official apiaryio/dredd releases page publishes the 14.x release history used for tracked majors."
+    source_url: "https://github.com/apiaryio/dredd/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable dredd and fork package versions were not verified in this revision; check the maintained fork releases."
   - "Whether the Stackly fork remains the long-term maintained line was not verified beyond its published documentation."

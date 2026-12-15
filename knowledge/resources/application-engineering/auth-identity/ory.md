@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ory"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "ORY Stack"
 aliases: ["Ory", "ORY Hydra ecosystem"]
@@ -48,7 +48,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,26 +94,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ory Hydra is Apache-2.0 in ory/hydra, but the ORY Stack spans multiple components with differing terms, so no single SPDX identifier is claimed for the stack here.", source_url: "https://github.com/ory/hydra/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ORY Hydra repository and ORY documentation describe Hydra as an OpenID Certified OAuth2/OIDC server within the ORY identity stack.", source_url: "https://www.ory.sh/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ory/hydra latest stable version 26.2.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ory/hydra/releases/tag/v26.2.0","source_tier":"tier2_registry_advisory","version_scope":"26.2.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official ory/hydra release v26.2.0 confirms latest stable version 26.2.0.", source_url: "https://github.com/ory/hydra/releases/tag/v26.2.0", source_tier: "tier1_official_primary", version_scope: "26.2.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Spectrum from free OSS self-hosted Ory, to Ory Enterprise License for self-hosted production and Ory Network managed SaaS (a SaaS plan shown at $770/year), per official Ory pricing page. (accessed 2026-12-12).", "source_url": "https://www.ory.sh/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ory: versions.tracked_majors (source: https://github.com/ory/hydra/releases).'
-    source_url: https://github.com/ory/hydra/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official ory/hydra releases page publishes the 26.x release history used for tracked majors."
+    source_url: "https://github.com/ory/hydra/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:ory: pricing.tiers (source: https://www.ory.com/pricing).'
     source_url: https://www.ory.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ory/hydra/releases?per_page=100&page=1). github releases ory/hydra: major 0 last tag v0.11.14 published 2018-07-09; major 2 first tag v2.0.1 pu…'
-    source_url: https://api.github.com/repos/ory/hydra/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official ory/hydra releases page lists Hydra releases with their publication dates."
+    source_url: "https://github.com/ory/hydra/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable versions per ORY component (Hydra/Kratos/Keto/Oathkeeper) were not verified in this revision."
   - "Stack-wide licensing per component and ORY Enterprise/Cloud pricing were not pinned in this revision; only Hydra Apache-2.0 is evidenced (ev-001)."

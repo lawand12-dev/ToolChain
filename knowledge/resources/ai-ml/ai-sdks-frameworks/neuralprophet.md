@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:neuralprophet"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NeuralProphet"
 aliases: ["neuralprophet"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/neuralprophet"
 links:
   official_site: "https://neuralprophet.com"
-  documentation: null
+  documentation: "https://neuralprophet.com"
   repository: "https://github.com/ourownstory/neural_prophet"
   changelog: "https://github.com/ourownstory/neural_prophet/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Explainable forecasting at scale: Prophet-inspired trend/seasonality/events plus AR-Net autoregression on PyTorch."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -89,37 +89,37 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ourownstory/neural_prophet repository is MIT licensed and presents NeuralProphet as an interpretable PyTorch forecasting package.", "source_url": "https://github.com/ourownstory/neural_prophet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The NeuralProphet site presents explainable forecasting at scale, pip installation, and a fit/predict pandas example.", "source_url": "https://neuralprophet.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms neuralprophet latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/neuralprophet/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:neuralprophet: versions.tracked_majors (source: https://pypi.org/pypi/neuralprophet/json).'
-    source_url: https://pypi.org/pypi/neuralprophet/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ourownstory/neural_prophet release 0.9.0 publishes NeuralProphet version 0.9.0.", source_url: "https://github.com/ourownstory/neural_prophet/releases/tag/0.9.0", source_tier: "tier1_official_primary", version_scope: "0.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ourownstory/neural_prophet releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/ourownstory/neural_prophet/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ourownstory/neural_prophet pyproject.toml lists numpy >=1.25.0,<2.0.0 as a dependency of neuralprophet."
+    source_url: "https://github.com/ourownstory/neural_prophet/blob/0.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: numpy<2.0.0,>=1.25.0 (source: https://pypi.org/pypi/neuralprophet/json).'
-    source_url: https://pypi.org/pypi/neuralprophet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ourownstory/neural_prophet pyproject.toml lists pandas >=2.0.0 as a dependency of neuralprophet."
+    source_url: "https://github.com/ourownstory/neural_prophet/blob/0.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: pandas>=2.0.0 (source: https://pypi.org/pypi/neuralprophet/json).'
-    source_url: https://pypi.org/pypi/neuralprophet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ourownstory/neural_prophet pyproject.toml lists matplotlib >=3.5.3 as a dependency of neuralprophet."
+    source_url: "https://github.com/ourownstory/neural_prophet/blob/0.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: matplotlib>=3.5.3 (source: https://pypi.org/pypi/neuralprophet/json).'
-    source_url: https://pypi.org/pypi/neuralprophet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ourownstory/neural_prophet pyproject.toml lists plotly >=5.13.1 as a dependency of neuralprophet."
+    source_url: "https://github.com/ourownstory/neural_prophet/blob/0.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:plotly for tech:neuralprophet: PyPI requires_dist of neuralprophet@0.9.0: plotly>=5.13.1 (source: https://pypi.org/pypi/neuralprophet/json).'
-    source_url: https://pypi.org/pypi/neuralprophet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The project notes a beta phase and evolving docs; verify component, regressor, and global-modelling APIs in the pinned release."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

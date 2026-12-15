@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:premake"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Premake"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "prem5 generation target; generates native project files rather than compiling itself."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme": "major_minor", "latest_stable": "5.0.0", "lts": null, "tracked_majors": [{major: "5", status: "current", released_at: "2026-10-05"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:cmake", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "CMake is the dominant cross-platform generator with find_package; Premake offers a lighter Lua-first alternative.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:meson", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Meson is a modern generator with built-in dependency handling; Premake focuses on generating IDE projects from Lua.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Premake configuration scripts such as premake5.lua are written in Lua."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "premake5.lua is executable Lua run at configure time; review scripts and downloaded modules before generating in CI."}
 evidence:
   - {"id": "ev-001", "claim": "The premake/premake-core repository LICENSE states Premake is distributed under the BSD 3-clause license.", "source_url": "https://github.com/premake/premake-core/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Premake documentation describes generating IDE/workspaces and makefiles from Lua configuration scripts (premake5.lua).", "source_url": "https://premake.github.io/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.0.0 confirmed via GitHub releases/latest redirects to tag v5.0.0 in official premake/premake-core repo. (accessed 2026-12-12).", "source_url": "https://github.com/premake/premake-core/releases/tag/v5.0.0", "source_tier": "tier1_official_primary", "version_scope": "5.0.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:premake: versions.tracked_majors (source: https://github.com/premake/premake-core/releases).'
-    source_url: https://github.com/premake/premake-core/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official premake/premake-core releases page publishes the Premake release history used for tracked majors."
+    source_url: "https://github.com/premake/premake-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lua site describes Lua as an embeddable scripting language."
+    source_url: "https://www.lua.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Premake minor (5.x) was not recorded; check premake.github.io/download before pinning a generator version."
 spec:

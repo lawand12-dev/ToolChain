@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buildbot"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Buildbot"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "GPL-2.0 upstream; master and worker components are pip-installed and should be version-pinned together."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,13 @@ relationships:
     conditions: "Workers can run steps/builds inside Docker (including Docker latent workers) for isolated, reproducible build environments."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Buildbot is a self-hosted continuous integration framework while GitHub Actions is GitHub hosted CI/CD; both automate build and test pipelines, with Buildbot running on your own masters and workers."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -109,24 +116,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms buildbot/buildbot latest stable version 4.3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/buildbot/buildbot/releases/tag/v4.3.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official buildbot/buildbot release v4.3.0 publishes Buildbot version 4.3.0."
+    source_url: "https://github.com/buildbot/buildbot/releases/tag/v4.3.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.3.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:buildbot: versions.tracked_majors (source: https://github.com/buildbot/buildbot/releases).'
-    source_url: https://github.com/buildbot/buildbot/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official buildbot/buildbot releases page publishes the Buildbot release history used for tracked majors."
+    source_url: "https://github.com/buildbot/buildbot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official buildbot/buildbot releases page lists Buildbot releases with their publication dates."
+    source_url: "https://github.com/buildbot/buildbot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official GitHub documentation describes GitHub Actions as a continuous integration and continuous delivery platform to automate build, test, and deployment pipelines."
+    source_url: "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1). github releases buildbot/buildbot: major 0 last tag v0.9.15 published 2018-01-02; major 2 firs…'
-    source_url: https://api.github.com/repos/buildbot/buildbot/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Buildbot release numbers are not pinned here; check buildbot/buildbot releases and pin master/worker versions together."
 spec:

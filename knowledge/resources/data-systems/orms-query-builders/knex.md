@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:knex
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Knex.js"
 summary: "Flexible SQL query builder for Node.js with schema builder, migrations, and transactions across major relational databases."
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -83,33 +83,33 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Knex.js GitHub repository publishes the query builder under the MIT License.", source_url: "https://github.com/knex/knex", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Knex.js guide describes the query builder, schema builder, migrations, and dialect support.", source_url: "https://knexjs.org/guide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms knex latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/knex","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knex", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knex", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:colorette for tech:knex: npm registry dependencies of knex@3.3.0: 2.0.19 (source: https://registry.npmjs.org/knex).'
-    source_url: https://registry.npmjs.org/knex
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:knex: npm registry dependencies of knex@3.3.0: ^10.0.0 (source: https://registry.npmjs.org/knex).'
-    source_url: https://registry.npmjs.org/knex
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:knex: npm registry dependencies of knex@3.3.0: 4.3.4 (source: https://registry.npmjs.org/knex).'
-    source_url: https://registry.npmjs.org/knex
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:knex: npm registry dependencies of knex@3.3.0: ^4.18.1 (source: https://registry.npmjs.org/knex).'
-    source_url: https://registry.npmjs.org/knex
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official knex/knex release 3.3.0 confirms latest stable version 3.3.0 of knex.", source_url: "https://github.com/knex/knex/releases/tag/3.3.0", source_tier: "tier1_official_primary", version_scope: "3.3.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official knex/knex releases page publishes the 3.x release history used for tracked majors of knex.", source_url: "https://github.com/knex/knex/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official knex/knex releases page lists versioned knex releases with publication dates.", source_url: "https://github.com/knex/knex/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official package.json in knex/knex at tag 3.3.0 lists colorette 2.0.19 as a dependency of knex."
+    source_url: "https://github.com/knex/knex/blob/3.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in knex/knex at tag 3.3.0 lists commander ^10.0.0 as a dependency of knex."
+    source_url: "https://github.com/knex/knex/blob/3.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json in knex/knex at tag 3.3.0 lists debug 4.3.4 as a dependency of knex."
+    source_url: "https://github.com/knex/knex/blob/3.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official package.json in knex/knex at tag 3.3.0 lists lodash ^4.18.1 as a dependency of knex."
+    source_url: "https://github.com/knex/knex/blob/3.3.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Knex ESM support status and dialect edge cases were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:meson"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Meson"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Pure-Python tool that generates Ninja (default), Visual Studio, or Xcode backends."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.12.1", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2014-06-15"}, {major: "1", status: "current", released_at: "2022-12-23"}]}
 fit:
   use_when:
@@ -44,15 +44,15 @@ relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Meson natively builds Rust targets alongside C/C++ in mixed-language native projects.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "meson.build logic and wrap downloads execute at configure time; review wraps/subprojects of untrusted projects before configuring."}
 evidence:
-  - {"id": "ev-001", "claim": "The mesonbuild/meson repository COPYING file states Meson is distributed under the Apache License 2.0.", "source_url": "https://github.com/mesonbuild/meson/blob/main/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Official Meson getting-started documentation describes Meson as a build system designed to be both fast and user-friendly using Ninja as backend.", "source_url": "https://mesonbuild.com/Getting-started.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {id: "ev-001", claim: "The mesonbuild/meson repository COPYING file states Meson is distributed under the Apache License 2.0.", source_url: "https://github.com/mesonbuild/meson/blob/master/COPYING", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Meson quick guide outlines installation and standard use of Meson, with Ninja needed only for the Ninja backend.", source_url: "https://mesonbuild.com/Quick-guide.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "Latest stable version 1.12.1 confirmed via Official Meson GitHub releases: '1.12.1 Latest' with meson-1.12.1.tar.gz. (accessed 2026-12-12).", "source_url": "https://github.com/mesonbuild/meson/releases", "source_tier": "tier1_official_primary", "version_scope": "1.12.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:meson: versions.tracked_majors (source: https://github.com/mesonbuild/meson/releases).'
-    source_url: https://github.com/mesonbuild/meson/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official mesonbuild/meson releases page publishes the Meson release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/mesonbuild/meson/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Meson release minor was not recorded; check mesonbuild.com/Release-notes before pinning a minimum version."
 spec:

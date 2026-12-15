@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:azure-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Azure MCP Server
 aliases: [azmcp]
@@ -39,7 +39,7 @@ software_status:
   note: "Official local Azure MCP Server run over stdio via package managers such as npx @azure/mcp; exact latest version and full tool list were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -90,12 +90,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-004
-  claim: "npm registry confirms @azure/mcp latest stable version 3.0.3 and license MIT (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@azure%2fmcp
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official microsoft/mcp release Azure.Mcp.Server-3.0.3 confirms Azure MCP Server version 3.0.3."
+  source_url: "https://github.com/microsoft/mcp/releases/tag/Azure.Mcp.Server-3.0.3"
+  source_tier: "tier1_official_primary"
   version_scope: "3.0.3"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: "Official pricing page states: MIT-licensed Azure MCP server code per official repository; repository was archived 2026-02-06 in scraped page, so successor location needs checking before adoption. (accessed 2026-12-12)."
   source_url: https://github.com/Azure/azure-mcp
@@ -108,12 +108,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-007
-  claim: "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://registry.npmjs.org/%40azure%2Fmcp
-  source_tier: tier2_registry_advisory
+- id: "ev-007"
+  claim: "Official microsoft/mcp releases page publishes Azure.Mcp.Server releases with publication dates, supporting tracked major 3."
+  source_url: "https://github.com/microsoft/mcp/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-008
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md

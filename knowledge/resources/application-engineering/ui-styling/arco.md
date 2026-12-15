@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:arco"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Arco Design"
 aliases: ["Arco Design React", "@arco-design/web-react"]
@@ -29,7 +29,7 @@ software_status:
   note: "The React and Vue variants are separate packages with separate versions; pin the variant you use."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,20 +65,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The arco-design/arco-design repository distributes Arco Design React under the MIT License.", source_url: "https://github.com/arco-design/arco-design", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Arco Design site documents enterprise React components, tokens, and installation of @arco-design/web-react.", source_url: "https://arco.design/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @arco-design/web-react latest stable version 2.66.19 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@arco-design%2fweb-react","source_tier":"tier2_registry_advisory","version_scope":"2.66.19","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40arco-design%2Fweb-react", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:arco: npm registry dependencies of @arco-design/web-react@2.66.19: ^1.10.5 (source: https://registry.npmjs.org/%40arco-design%2Fweb-react).'
-    source_url: https://registry.npmjs.org/%40arco-design%2Fweb-react
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official arco-design/arco-design release 2.66.19 confirms latest stable version 2.66.19.", source_url: "https://github.com/arco-design/arco-design/releases/tag/2.66.19", source_tier: "tier1_official_primary", version_scope: "2.66.19", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official arco-design/arco-design releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/arco-design/arco-design/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official @arco-design/web-react package manifest at 2.66.19 declares dependency dayjs ^1.10.5."
+    source_url: "https://raw.githubusercontent.com/arco-design/arco-design/2.66.19/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:arco: npm registry dependencies of @arco-design/web-react@2.66.19: ^4.17.21 (source: https://registry.npmjs.org/%40arco-design%2Fweb-react).'
-    source_url: https://registry.npmjs.org/%40arco-design%2Fweb-react
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @arco-design/web-react package manifest at 2.66.19 declares dependency lodash ^4.17.21."
+    source_url: "https://raw.githubusercontent.com/arco-design/arco-design/2.66.19/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable @arco-design/web-react version was not verified in this revision; check official Arco releases."
   - "Vue variant versioning and feature parity were not pinned in this revision; this record covers the React package."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mmdetection"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MMDetection"
 aliases: ["MMDet"]
@@ -41,7 +41,7 @@ software_status:
   note: "Modular OpenMMLab detection framework (MMDet 3.x APIs) on PyTorch/mmcv; pin the mmdet/mmcv/torch combination."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -138,109 +138,109 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The open-mmlab/mmdetection repository is Apache-2.0 licensed and presents MMDetection as an object-detection toolbox.", "source_url": "https://github.com/open-mmlab/mmdetection", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MMDetection documentation covers its 3.x APIs, model zoo, and inference with init_detector.", "source_url": "https://mmdetection.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mmdet latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mmdet/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mmdetection: versions.tracked_majors (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: matplotlib (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: numpy (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: scipy (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:shapely for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: shapely (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: tqdm (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: cython ; extra == ''all'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: scikit-learn ; extra == ''all'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: nltk ; extra == ''multimodal'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: transformers ; extra == ''multimodal'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: onnx ==1.7.0 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:onnx-runtime for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: onnxruntime >=1.8.0 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:prettytable for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: prettytable ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: protobuf <=3.20.1 ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: psutil ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mmdetection: PyPI requires_dist of mmdet@3.3.0: pytest ; extra == ''tests'' (source: https://pypi.org/pypi/mmdet/json).'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mmdet/json). pypi releases: major 0 last published 2019-11-12; major 3 first published 2022-09-01; zero publishes since'
-    source_url: https://pypi.org/pypi/mmdet/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official open-mmlab/mmdetection release v3.3.0 confirms latest stable version 3.3.0.", source_url: "https://github.com/open-mmlab/mmdetection/releases/tag/v3.3.0", source_tier: "tier1_official_primary", version_scope: "3.3.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official open-mmlab/mmdetection releases page publishes the MMDetection release history used for tracked majors, including the 3.x line."
+    source_url: "https://github.com/open-mmlab/mmdetection/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official open-mmlab/mmdetection requirements/runtime.txt at tag v3.3.0 declares matplotlib as a core dependency."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/runtime.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official open-mmlab/mmdetection requirements/runtime.txt at tag v3.3.0 declares numpy as a core dependency."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/runtime.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official open-mmlab/mmdetection requirements/runtime.txt at tag v3.3.0 declares scipy as a core dependency."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/runtime.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official open-mmlab/mmdetection requirements/runtime.txt at tag v3.3.0 declares shapely as a core dependency."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/runtime.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official open-mmlab/mmdetection requirements/runtime.txt at tag v3.3.0 declares tqdm as a core dependency."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/runtime.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official open-mmlab/mmdetection requirements/build.txt at tag v3.3.0 declares cython."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/build.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official open-mmlab/mmdetection requirements/optional.txt at tag v3.3.0 declares scikit-learn."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/optional.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official open-mmlab/mmdetection requirements/multimodal.txt at tag v3.3.0 declares nltk."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/multimodal.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official open-mmlab/mmdetection requirements/multimodal.txt at tag v3.3.0 declares transformers."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/multimodal.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares onnx==1.7.0."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares onnxruntime>=1.8.0."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares prettytable."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares protobuf<=3.20.1."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares psutil."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official open-mmlab/mmdetection requirements/tests.txt at tag v3.3.0 declares pytest."
+    source_url: "https://github.com/open-mmlab/mmdetection/blob/v3.3.0/requirements/tests.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official open-mmlab/mmdetection releases page lists MMDetection releases with their publication dates."
+    source_url: "https://github.com/open-mmlab/mmdetection/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "The mmdet/mmcv/torch compatibility triangle is strict; pin all three (plus CUDA) from one tested combination per release."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

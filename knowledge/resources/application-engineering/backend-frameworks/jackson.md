@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jackson"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Jackson (Java JSON)"
 aliases: ["jackson", "jackson-databind"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "java", "cross-platform"]
 maintainer: {name: "FasterXML (Jackson project)", type: "community", url: "https://github.com/FasterXML/jackson-databind"}
 external_ids: {context7_id: "/FasterXML/jackson-databind", github_repo: "FasterXML/jackson-databind", purl: "pkg:maven/com.fasterxml.jackson.core/jackson-databind"}
-links: {official_site: null, documentation: null, repository: "https://github.com/FasterXML/jackson-databind", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/FasterXML/jackson-databind/wiki", repository: "https://github.com/FasterXML/jackson-databind", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Jackson databind is distributed under the Apache License 2.0 in the FasterXML/jackson-databind repository LICENSE file on GitHub.", source_url: "https://github.com/FasterXML/jackson-databind/blob/2.x/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official jackson-databind README describes data binding of JSON to Java objects via ObjectMapper on top of the Jackson core parser and generator.", source_url: "https://github.com/FasterXML/jackson-databind#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:jackson: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:com.fasterxml.jackson.core+AND+a:jackson-databind&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official FasterXML/jackson-databind release jackson-databind-2.19.0 publishes Jackson Databind version 2.19.0."
+    source_url: "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.19.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.19.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Jackson releases on Maven Central."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

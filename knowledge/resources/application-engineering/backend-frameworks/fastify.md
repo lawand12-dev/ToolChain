@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fastify"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Fastify"
 aliases:
@@ -57,7 +57,7 @@ software_status:
   note: "5.12.x is the current stable line; v6 had reached alpha tags by Dec 2026, so pin 5.x for production."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -159,24 +159,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pino for tech:fastify: npm registry dependencies of fastify@5.12.9: pino ^9.14.0 || ^10.1.0 (source: https://registry.npmjs.org/fastify).'
-    source_url: https://registry.npmjs.org/fastify
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:rfdc for tech:fastify: npm registry dependencies of fastify@5.12.9: rfdc ^1.3.1 (source: https://registry.npmjs.org/fastify).'
-    source_url: https://registry.npmjs.org/fastify
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:fastify: npm registry dependencies of fastify@5.12.9: semver ^7.6.0 (source: https://registry.npmjs.org/fastify).'
-    source_url: https://registry.npmjs.org/fastify
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official fastify package.json at tag v5.12.8 lists pino ^9.14.0 || ^10.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fastify package.json at tag v5.12.8 lists rfdc ^1.3.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.12.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official fastify package.json at tag v5.12.8 lists semver ^7.6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/fastify/fastify/v5.12.8/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.12.8"
+    observed_at: "2026-12-15"
 unknowns:
   - "v6 alpha tags exist (Dec 2026); do not adopt v6 until it leaves alpha and publishes migration notes."
 spec:

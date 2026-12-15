@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:logstash"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Logstash"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Mixed upstream: core outside x-pack is Apache-2.0 while x-pack/distribution parts are Elastic-licensed; verify exactly which artifacts you deploy."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,13 @@ relationships:
     conditions: "Self-hosted pipeline alternative to Cribl for Elastic-stack teams preferring Logstash plugins/config over Cribl's vendor routing platform."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kafka"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Logstash Kafka output plugin writes pipeline events to Kafka topics."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -106,24 +113,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms elastic/logstash latest stable version 9.6.0 (accessed 2026-12-12)."
-    source_url: https://github.com/elastic/logstash/releases/tag/v9.6.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official elastic/logstash release v9.6.0 confirms latest stable version 9.6.0."
+    source_url: "https://github.com/elastic/logstash/releases/tag/v9.6.0"
+    source_tier: "tier1_official_primary"
     version_scope: "9.6.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:logstash: versions.tracked_majors (source: https://github.com/elastic/logstash/releases).'
-    source_url: https://github.com/elastic/logstash/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/logstash/releases/6). endoflife.date product ''logstash'' (https://endoflife.date/api/v1/products/logstash), latest cycle ''9.6'', observ…'
-    source_url: https://endoflife.date/api/v1/products/logstash/releases/6
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official elastic/logstash releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/elastic/logstash/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official elastic/logstash releases page lists 9.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/elastic/logstash/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Elastic Logstash Kafka output plugin writes events to a Kafka topic using the Kafka client."
+    source_url: "https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-kafka"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact Apache-2.0 vs Elastic-License boundary per artifact/x-pack feature, latest stable Logstash release, and plugin compatibility are not pinned here; check official Elastic licensing/docs."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:oxc
-record_revision: 1
+record_revision: 2
 kind: runtime_toolchain
 name: Oxc
 aliases:
@@ -62,7 +62,7 @@ software_status:
   note: Powers Rolldown inside Vite and ships standalone oxlint and Rust parser crates.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -142,12 +142,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 1.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/oxlint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official oxc-project/oxc release oxlint_v1.96.0 confirms oxlint latest stable version 1.96.0."
+    source_url: "https://github.com/oxc-project/oxc/releases/tag/oxlint_v1.96.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.96.0"
+    observed_at: "2026-12-15"
 unknowns:
   - Full formatter stabilization timelines across CSS and Markdown are still evolving upstream.
 spec:

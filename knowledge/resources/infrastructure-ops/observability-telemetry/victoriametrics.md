@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:victoriametrics"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "VictoriaMetrics"
 aliases: ["VM"]
@@ -52,7 +52,7 @@ software_status:
   note: "License boundary between the Apache-2.0 single-server lineage and BSL/commercial cluster/enterprise components is recorded as unknown here; verify the exact component LICENSE before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,13 @@ relationships:
     conditions: "Grafana queries VictoriaMetrics via its Prometheus-compatible Datasource/HTTP API alongside other observability sources."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:thanos"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both extend Prometheus-class metrics handling for long-term retention; VictoriaMetrics provides its own Prometheus-compatible TSDB and MetricsQL, while Thanos provides highly available long-term Prometheus storage."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -106,24 +113,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms VictoriaMetrics/VictoriaMetrics latest stable version 1.158.0 and license Apache-2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official VictoriaMetrics/VictoriaMetrics release tag v1.158.0 confirms latest stable version 1.158.0."
+    source_url: "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.158.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:victoriametrics: versions.tracked_majors (source: https://github.com/VictoriaMetrics/VictoriaMetrics/releases).'
-    source_url: https://github.com/VictoriaMetrics/VictoriaMetrics/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official VictoriaMetrics/VictoriaMetrics releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/VictoriaMetrics/VictoriaMetrics/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:victoriametrics: pricing.tiers (source: https://victoriametrics.com/plans-features/).'
     source_url: https://victoriametrics.com/plans-features/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Thanos site describes Thanos as a highly available Prometheus setup with long term storage capabilities."
+    source_url: "https://thanos.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact per-component licensing (single-server vs cluster/enterprise) and current commercial pricing are not pinned here; check official LICENSE/pricing before redistribution or budgeting."
 spec:

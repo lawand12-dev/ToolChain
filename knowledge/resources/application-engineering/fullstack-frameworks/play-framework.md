@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:play-framework"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Play Framework"
 aliases: ["Play"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Play Framework is distributed under the Apache License 2.0 in the playframework/playframework repository on GitHub.", source_url: "https://github.com/playframework/playframework/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Play documentation describes Play as a high-productivity Java and Scala framework with a lightweight, stateless, reactive architecture based on Pekko.", source_url: "https://www.playframework.com/documentation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms playframework/playframework latest stable version 3.0.12 (accessed 2026-12-12).","source_url":"https://github.com/playframework/playframework/releases/tag/3.0.12","source_tier":"tier2_registry_advisory","version_scope":"3.0.12","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:play-framework: versions.tracked_majors (source: https://github.com/playframework/playframework/releases).'
-    source_url: https://github.com/playframework/playframework/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official playframework/playframework release 3.0.12 confirms latest stable version 3.0.12.", source_url: "https://github.com/playframework/playframework/releases/tag/3.0.12", source_tier: "tier1_official_primary", version_scope: "3.0.12", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official playframework/playframework releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/playframework/playframework/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Play releases."
   - "Play 2.9 versus 3.0 (Akka to Pekko) migration specifics per app were not pinned in this revision."

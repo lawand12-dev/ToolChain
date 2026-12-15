@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wordpress"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "WordPress"
 aliases: []
@@ -29,13 +29,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "7.2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: current
+      released_at: null
 fit:
   use_when:
     - {statement: "You need a mature CMS for blogs, marketing sites, WooCommerce stores, or membership sites with themes and plugins.", evidence_ids: ["ev-002"]}
@@ -48,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "WordPress core is written in PHP and runs on a PHP web server.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mysql", relation: "requires", status: "verified", conditions: "WordPress stores content in a MySQL-compatible database (MySQL or MariaDB).", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:woocommerce", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "WooCommerce is distributed as a plugin in the WordPress.org plugin directory for WordPress sites.", status: "verified", evidence_ids: ["ev-004"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "Packagist"
@@ -58,6 +62,7 @@ evidence:
   - {id: "ev-001", claim: "WordPress is distributed under the GNU General Public License v2 or later in the WordPress/WordPress repository on GitHub.", source_url: "https://github.com/WordPress/WordPress/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WordPress developer documentation covers themes, plugins, the REST API, hooks, and site development.", source_url: "https://developer.wordpress.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 7.2 confirmed via Official WordPress download page: 'Download WordPress 7.2'. (accessed 2026-12-12).", "source_url": "https://wordpress.org/download/", "source_tier": "tier1_official_primary", "version_scope": "7.2", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official WordPress.org plugin directory lists WooCommerce as a WordPress plugin.", source_url: "https://wordpress.org/plugins/woocommerce/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official WordPress releases."
   - "Hosted WordPress.com plan terms differ from self-hosted wordpress.org software and were not verified here."

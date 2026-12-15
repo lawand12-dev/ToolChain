@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:web2py"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "web2py"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Upstream does not recommend web2py for new projects and points to py4web; existing web2py apps remain maintainable."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "web2py applications are written in Python 3.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:django", relation: "alternative_to", status: "conditional", conditions: "Django is the mainstream Python full-stack framework; web2py bundles its own DAL and admin model.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:flask"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Python web frameworks; web2py is batteries-included with its own DAL and admin model while Flask is a lightweight WSGI microframework."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The web2py/web2py repository distributes web2py under LGPL-3.0-only terms and notes support for Python 3.9+.", source_url: "https://github.com/web2py/web2py", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official web2py site and book present web2py as a full-stack framework for secure database-driven Python web applications.", source_url: "https://www.web2py.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms web2py/web2py latest stable version 3.1.1 (accessed 2026-12-12).","source_url":"https://github.com/web2py/web2py/releases/tag/v3.1.1","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:web2py: versions.tracked_majors (source: https://github.com/web2py/web2py/releases).'
-    source_url: https://github.com/web2py/web2py/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official web2py/web2py release v3.1.1 confirms latest stable version 3.1.1.", source_url: "https://github.com/web2py/web2py/releases/tag/v3.1.1", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official web2py/web2py releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/web2py/web2py/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Flask documentation describes Flask as a lightweight WSGI web application framework."
+    source_url: "https://flask.palletsprojects.com/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable web2py version was not pinned in this revision; check official web2py releases."
   - "Exact PyDAL release paired with a given web2py version was not pinned; check the bundled submodule."

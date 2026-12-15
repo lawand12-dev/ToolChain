@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:supabase-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Supabase MCP Server
 aliases:
@@ -70,7 +70,7 @@ software_status:
   note: Official hosted remote at mcp.supabase.com/mcp plus local stdio package and local-dev CLI endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -155,12 +155,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 0.x
   observed_at: '2026-12-11'
-- id: ev-004
-  claim: npm registry lists @supabase/mcp-server-supabase latest dist-tag 0.21.0.
-  source_url: https://www.npmjs.com/package/%40supabase%2Fmcp-server-supabase
-  source_tier: tier2_registry_advisory
-  version_scope: 0.21.0
-  observed_at: '2026-12-11'
+- id: "ev-004"
+  claim: "Official supabase/mcp GitHub release mcp-server-supabase-v0.21.0 confirms version 0.21.0 (accessed 2026-12-15)."
+  source_url: "https://github.com/supabase/mcp/releases/tag/mcp-server-supabase-v0.21.0"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.21.0"
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: Official Supabase pricing page lists Free at $0/month, Pro from $25/month, Team from $599/month, and Enterprise custom pricing.
   source_url: https://supabase.com/pricing

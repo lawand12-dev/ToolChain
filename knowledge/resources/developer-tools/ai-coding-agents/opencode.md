@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:opencode
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: OpenCode
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Open-source coding agent (formerly sst/opencode, now anomalyco/opencode); v1/v2 packaging changed across releases.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -118,12 +118,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms anomalyco/opencode latest stable version 2.5.1 (accessed 2026-12-12)."
-  source_url: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official anomalyco/opencode release v2.5.1 confirms latest stable version 2.5.1."
+  source_url: "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+  source_tier: "tier1_official_primary"
   version_scope: "2.5.1"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable OpenCode version was not pinned during this verification; v1 to v2 packaging/install paths changed between releases, so pin deliberately.
 - Which exact npm/brew package is current for a given release line should be re-checked at install time.

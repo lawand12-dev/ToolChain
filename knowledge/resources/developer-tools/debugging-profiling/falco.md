@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:falco"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Falco"
 aliases: ["Falco runtime security", "falcosecurity falco"]
@@ -34,7 +34,7 @@ software_status:
   note: "CNCF runtime-security project: kernel/container event streams evaluated against detection rules with alert outputs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:kubernetes", relation: "works_with", conditions: "Falco commonly deploys as a Kubernetes DaemonSet, watching every node's containers and forwarding alerts.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sysdig", relation: "alternative_to", conditions: "Both consume kernel event streams; Falco evaluates detection rules and alerts defensively, Sysdig is the interactive inspection CLI.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Falco README demo environment runs through docker-compose on a Docker host."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +69,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official falcosecurity/falco repository publishes Falco under the Apache-2.0 licence as a runtime security tool for containers and hosts.", source_url: "https://github.com/falcosecurity/falco", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Falco documentation documents Falco's official product/documentation surface.", source_url: "https://falco.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms falcosecurity/falco latest stable version 0.45.2 (accessed 2026-12-12).","source_url":"https://github.com/falcosecurity/falco/releases/tag/0.45.2","source_tier":"tier2_registry_advisory","version_scope":"0.45.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:falco: versions.tracked_majors (source: https://github.com/falcosecurity/falco/releases).'
-    source_url: https://github.com/falcosecurity/falco/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official falcosecurity/falco release 0.45.2 confirms version 0.45.2 exists as a published GitHub release.", source_url: "https://github.com/falcosecurity/falco/releases/tag/0.45.2", source_tier: "tier1_official_primary", version_scope: "0.45.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official falcosecurity/falco releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/falcosecurity/falco/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Falco README describes a demo environment provided via a docker-compose file that can be started on a Docker host."
+    source_url: "https://raw.githubusercontent.com/falcosecurity/falco/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check falco.org or GitHub releases before citing one."
   - "Driver vs modern eBPF probe support varies by kernel; verify your kernel support path before fleet rollout."

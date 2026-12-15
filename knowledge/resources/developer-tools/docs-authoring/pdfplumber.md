@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pdfplumber"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pdfplumber"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pdfplumber", github_repo: "jsvine/pdfplumber"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/jsvine/pdfplumber/blob/stable/README.md"
   repository: "https://github.com/jsvine/pdfplumber"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.11.11 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.11.11", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2015-08-24"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pdfplumber version 0.11.11 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pdfplumber/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.11.11", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 74,844,264 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pdfplumber", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pdfplumber module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pdfplumber/json","source_tier":"tier2_registry_advisory","version_scope":"0.11.11","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pdfplumber: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pdfplumber/json).'
-    source_url: https://pypi.org/pypi/pdfplumber/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pdfminer-six for tech:pdfplumber: PyPI requires_dist of pdfplumber@0.11.11: pdfminer.six==20260107 (source: https://pypi.org/pypi/pdfplumber/json).'
-    source_url: https://pypi.org/pypi/pdfplumber/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:pdfplumber: PyPI requires_dist of pdfplumber@0.11.11: Pillow>=13.0.0 (source: https://pypi.org/pypi/pdfplumber/json).'
-    source_url: https://pypi.org/pypi/pdfplumber/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pypdfium2 for tech:pdfplumber: PyPI requires_dist of pdfplumber@0.11.11: pypdfium2>=5.15.2 (source: https://pypi.org/pypi/pdfplumber/json).'
-    source_url: https://pypi.org/pypi/pdfplumber/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-001", claim: "Official pdfplumber LICENSE.txt file states MIT terms.", source_url: "https://raw.githubusercontent.com/jsvine/pdfplumber/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jsvine/pdfplumber repository presents pdfplumber as a tool to plumb a PDF for detailed information about each text character, rectangle, and line, plus table extraction.", source_url: "https://github.com/jsvine/pdfplumber", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jsvine/pdfplumber release v0.11.11 confirms pdfplumber version 0.11.11.", source_url: "https://github.com/jsvine/pdfplumber/releases/tag/v0.11.11", source_tier: "tier1_official_primary", version_scope: "0.11.11", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jsvine/pdfplumber releases page publishes the pdfplumber release history used for tracked majors."
+    source_url: "https://github.com/jsvine/pdfplumber/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pdfplumber requirements.txt at v0.11.11 lists pdfminer.six==20260107."
+    source_url: "https://raw.githubusercontent.com/jsvine/pdfplumber/v0.11.11/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.11.11"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pdfplumber requirements.txt at v0.11.11 lists Pillow>=13.0.0."
+    source_url: "https://raw.githubusercontent.com/jsvine/pdfplumber/v0.11.11/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.11.11"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pdfplumber requirements.txt at v0.11.11 lists pypdfium2>=5.15.2."
+    source_url: "https://raw.githubusercontent.com/jsvine/pdfplumber/v0.11.11/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.11.11"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -124,7 +124,7 @@ See the upstream documentation; this record intentionally does not reproduce ups
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | PyPI registry lists pdfplumber version 0.11.11 under license MIT (accessed 2026-12-12). | pypi.org/pypi/pdfplumber/json | 2026-12-12 |
-| `ev-002` | Demand evidence: 74,844,264 PyPI downloads last month (pypistats.org, fetched 2026-12-12). | pypistats.org/packages/pdfplumber | 2026-12-12 |
+| `ev-001` | Official pdfplumber LICENSE.txt file states MIT terms. | https://raw.githubusercontent.com/jsvine/pdfplumber/HEAD/LICENSE.txt | 2026-12-15 |
+| `ev-002` | Official jsvine/pdfplumber repository presents pdfplumber as a tool to plumb a PDF for detailed information about each text character, rectangle, and line, plus table extraction. | https://github.com/jsvine/pdfplumber | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

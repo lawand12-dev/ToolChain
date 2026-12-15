@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "plugin:cline"
-record_revision: 1
+record_revision: 2
 kind: "plugin_extension"
 name: "Cline"
 aliases: ["Cline VS Code Extension", "claude-dev"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained VS Code agent extension; v4.1.28 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -200,126 +200,126 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-ai-sdk for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @anthropic-ai/sdk ^0.37.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aws-sdk-client-bedrock-runtime for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @aws-sdk/client-bedrock-runtime ^3.758.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:google-cloud-vertexai for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @google-cloud/vertexai ^1.9.3 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:mistralai-mistralai for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @mistralai/mistralai ^1.5.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @modelcontextprotocol/sdk ^1.7.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry-api for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @opentelemetry/api ^1.4.1 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:opentelemetry for plugin:cline: npm registry dependencies of claude-dev@3.10.10: @opentelemetry/sdk-node ^0.39.1 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:axios for plugin:cline: npm registry dependencies of claude-dev@3.10.10: axios ^1.8.2 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:cheerio for plugin:cline: npm registry dependencies of claude-dev@3.10.10: cheerio ^1.0.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for plugin:cline: npm registry dependencies of claude-dev@3.10.10: chokidar ^4.0.1 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:clone-deep for plugin:cline: npm registry dependencies of claude-dev@3.10.10: clone-deep ^4.0.1 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:execa for plugin:cline: npm registry dependencies of claude-dev@3.10.10: execa ^9.5.2 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for plugin:cline: npm registry dependencies of claude-dev@3.10.10: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:globby for plugin:cline: npm registry dependencies of claude-dev@3.10.10: globby ^14.0.2 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:ignore for plugin:cline: npm registry dependencies of claude-dev@3.10.10: ignore ^7.0.3 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:p-timeout for plugin:cline: npm registry dependencies of claude-dev@3.10.10: p-timeout ^6.1.4 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:posthog-node for plugin:cline: npm registry dependencies of claude-dev@3.10.10: posthog-node ^4.8.1 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:simple-git for plugin:cline: npm registry dependencies of claude-dev@3.10.10: simple-git ^3.27.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:strip-ansi for plugin:cline: npm registry dependencies of claude-dev@3.10.10: strip-ansi ^7.1.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:turndown for plugin:cline: npm registry dependencies of claude-dev@3.10.10: turndown ^7.2.0 (source: https://registry.npmjs.org/claude-dev).'
-    source_url: https://registry.npmjs.org/claude-dev
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@anthropic-ai/sdk\": \"^0.37.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@aws-sdk/client-bedrock-runtime\": \"^3.758.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@google-cloud/vertexai\": \"^1.9.3\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@mistralai/mistralai\": \"^1.5.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@modelcontextprotocol/sdk\": \"^1.7.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@opentelemetry/api\": \"^1.4.1\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"@opentelemetry/sdk-node\": \"^0.39.1\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"axios\": \"^1.8.2\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"cheerio\": \"^1.0.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"chokidar\": \"^4.0.1\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"clone-deep\": \"^4.0.1\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"execa\": \"^9.5.2\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"fast-deep-equal\": \"^3.1.3\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"globby\": \"^14.0.2\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"ignore\": \"^7.0.3\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"p-timeout\": \"^6.1.4\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"posthog-node\": \"^4.8.1\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"simple-git\": \"^3.27.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"strip-ansi\": \"^7.1.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official cline/cline package.json at tag v3.10.1 declares \"turndown\": \"^7.2.0\" in dependencies."
+    source_url: "https://github.com/cline/cline/blob/v3.10.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact VS Code Marketplace listing identifier and per-version .vsix asset names should be taken from the v4.1.28 GitHub release page when scripting pinned installs."
 spec:

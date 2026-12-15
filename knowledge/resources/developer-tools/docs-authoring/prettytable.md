@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prettytable"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "prettytable"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.19.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.19.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2009-04-28"},{"major":"1","status":"eol","released_at":"2020-10-04","snapshot_path":"knowledge/versions/tech-prettytable/1.md","migration_url":"https://pypi.org/pypi/prettytable/json"},{"major":"2","status":"unknown","released_at":"2020-11-14"},{"major":"3","status":"current","released_at":"2022-01-06"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists prettytable version 3.19.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/prettytable/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.19.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 52,464,249 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/prettytable", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms prettytable module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/prettytable/json","source_tier":"tier2_registry_advisory","version_scope":"3.19.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prettytable: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/prettytable/json).'
-    source_url: https://pypi.org/pypi/prettytable/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official prettytable LICENSE at tag 3.19.0 states BSD license terms for prettytable 3.19.0.", source_url: "https://github.com/prettytable/prettytable/blob/3.19.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.19.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official prettytable/prettytable GitHub repository page shows 1,804 stars, demand evidence for prettytable.", source_url: "https://github.com/prettytable/prettytable", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official prettytable pyproject.toml at tag 3.19.0 is the package manifest for prettytable 3.19.0.", source_url: "https://github.com/prettytable/prettytable/blob/3.19.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "3.19.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official prettytable/prettytable releases page publishes the release history used for tracked majors and the project maintainer."
+    source_url: "https://github.com/prettytable/prettytable/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:prettytable: links.documentation (source: https://github.com/prettytable/prettytable).'
-    source_url: https://github.com/prettytable/prettytable
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official prettytable/prettytable repository contains the PrettyTable source and documentation."
+    source_url: "https://github.com/prettytable/prettytable"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:wcwidth for tech:prettytable: PyPI requires_dist of prettytable@3.19.0: wcwidth>=0.3.5 (source: https://pypi.org/pypi/prettytable/json).'
-    source_url: https://pypi.org/pypi/prettytable/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official prettytable pyproject.toml at tag 3.19.0 lists wcwidth>=0.3.5 as a dependency."
+    source_url: "https://github.com/prettytable/prettytable/blob/3.19.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.19.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official prettytable pyproject.toml at tag 3.19.0 lists pytest-cov in the tests extra."
+    source_url: "https://github.com/prettytable/prettytable/blob/3.19.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.19.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official prettytable pyproject.toml at tag 3.19.0 lists pytest>=9 in the tests extra."
+    source_url: "https://github.com/prettytable/prettytable/blob/3.19.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.19.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official prettytable/prettytable releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/prettytable/prettytable/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:prettytable: PyPI requires_dist of prettytable@3.19.0: pytest-cov; extra == "tests" (source: https://pypi.org/pypi/prettytable/json).'
-    source_url: https://pypi.org/pypi/prettytable/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:prettytable: PyPI requires_dist of prettytable@3.19.0: pytest>=9; extra == "tests" (source: https://pypi.org/pypi/prettytable/json).'
-    source_url: https://pypi.org/pypi/prettytable/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/prettytable/json). pypi releases: major 0 last published 2013-04-07; major 1 first published 2020-10-04; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/prettytable/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

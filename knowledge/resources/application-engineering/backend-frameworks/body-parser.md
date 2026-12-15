@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:body-parser"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "body-parser"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "body-parser", github_repo: "expressjs/body-parser"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/expressjs/body-parser#readme"
   repository: "https://github.com/expressjs/body-parser"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2014-01-06"}, {major: "2", status: "current", released_at: "2024-09-10"}]}
 fit:
   use_when:
@@ -50,29 +50,29 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists body-parser version 2.4.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/body-parser", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official expressjs/body-parser package.json lists body-parser version 2.4.0 under the MIT license.", source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 227,550,274 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/body-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.", "source_url": "https://github.com/expressjs/body-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:express documented: Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.", "source_url": "https://github.com/expressjs/expressjs.com/blob/main/src/content/pages/en/resources/middleware/body-parser.mdx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms body-parser module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/body-parser","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:body-parser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/body-parser).'
-    source_url: https://registry.npmjs.org/body-parser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official expressjs/body-parser package.json defines CJS entry points for body-parser through its type commonjs setting and exports field.", source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official expressjs/body-parser repository contains the body-parser source and documentation."
+    source_url: "https://github.com/expressjs/body-parser"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:body-parser: npm registry dependencies of body-parser@2.4.0: ^4.4.3 (source: https://registry.npmjs.org/body-parser).'
-    source_url: https://registry.npmjs.org/body-parser
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official expressjs/body-parser package.json lists debug ^4.4.3 as a dependency of body-parser."
+    source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:qs for tech:body-parser: npm registry dependencies of body-parser@2.4.0: ^6.16.1 (source: https://registry.npmjs.org/body-parser).'
-    source_url: https://registry.npmjs.org/body-parser
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official expressjs/body-parser package.json lists qs ^6.16.1 as a dependency of body-parser."
+    source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/expressjs/body-parser). README: ''Node.js body parsing middleware.'' and ''Parse incoming request bodies in a middleware before your handlers, available under the req.body…'
     source_url: https://github.com/expressjs/body-parser

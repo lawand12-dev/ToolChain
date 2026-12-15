@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:tantivy
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Tantivy"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Both provide full-text search with BM25; Tantivy is an embedded Rust library while Elasticsearch is a distributed search server.", evidence_ids: ["ev-002"]}
   - {target_id: tech:solr, relation: alternative_to, status: conditional, conditions: "Both index documents for search; Tantivy embeds in Rust processes while Solr is a standalone Lucene-based server.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Tantivy is a Rust library, so consuming applications are Rust programs that depend on the tantivy crate."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,13 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Tantivy GitHub repository publishes the Rust search library under the MIT License.", source_url: "https://github.com/quickwit-oss/tantivy", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Tantivy crate documentation describes schemas, index writers, queries, and search execution.", source_url: "https://docs.rs/crate/tantivy/latest", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms quickwit-oss/tantivy latest stable version 0.26.1 (accessed 2026-12-12).","source_url":"https://github.com/quickwit-oss/tantivy/releases/tag/0.26.1","source_tier":"tier2_registry_advisory","version_scope":"0.26.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tantivy: versions.tracked_majors (source: https://crates.io/api/v1/crates/tantivy/versions).'
-    source_url: https://crates.io/api/v1/crates/tantivy/versions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official quickwit-oss/tantivy GitHub release 0.26.1 confirms latest stable version 0.26.1.", source_url: "https://github.com/quickwit-oss/tantivy/releases/tag/0.26.1", source_tier: "tier1_official_primary", version_scope: "0.26.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official quickwit-oss/tantivy GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/quickwit-oss/tantivy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Tantivy repository describes Tantivy as a fast full-text search engine library written in Rust."
+    source_url: "https://github.com/quickwit-oss/tantivy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Tantivy clustering, segmentation, and managed offerings beyond the embedded library were not verified in this record."

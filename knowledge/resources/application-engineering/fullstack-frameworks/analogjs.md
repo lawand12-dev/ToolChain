@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:analogjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "AnalogJS"
 aliases: ["Analog"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,26 +70,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "AnalogJS is distributed under the MIT License in the analogjs/analog repository on GitHub.", source_url: "https://github.com/analogjs/analog/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official AnalogJS documentation covers creating an app, file-based routing, data loading, API routes, SSR/SSG, and deployment targets.", source_url: "https://analogjs.org/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @analogjs/platform latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@analogjs%2fplatform","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40analogjs%2Fplatform", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: magic-string ^0.30.21 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
-    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official analogjs/analog release v3.1.0 confirms latest stable version 3.1.0.", source_url: "https://github.com/analogjs/analog/releases/tag/v3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official analogjs/analog releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/analogjs/analog/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official @analogjs/platform package manifest at v3.1.0 declares a dependency on magic-string."
+    source_url: "https://raw.githubusercontent.com/analogjs/analog/v3.1.0/packages/platform/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:ofetch for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: ofetch ^1.5.1 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
-    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @analogjs/platform package manifest at v3.1.0 declares a dependency on ofetch."
+    source_url: "https://raw.githubusercontent.com/analogjs/analog/v3.1.0/packages/platform/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:srvx for tech:analogjs: npm registry dependencies of @analogjs/platform@3.1.0: srvx ^1.0.8 (source: https://registry.npmjs.org/%40analogjs%2Fplatform).'
-    source_url: https://registry.npmjs.org/%40analogjs%2Fplatform
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @analogjs/platform package manifest at v3.1.0 declares a dependency on srvx."
+    source_url: "https://raw.githubusercontent.com/analogjs/analog/v3.1.0/packages/platform/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official AnalogJS releases."
   - "Supported Angular major alignment per Analog release was not pinned here."

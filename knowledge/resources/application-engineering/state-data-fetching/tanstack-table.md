@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tanstack-table"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TanStack Table"
 aliases:
@@ -26,7 +26,7 @@ pricing:
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Headless counterpart to rendered grids: TanStack/table is distinct from TanStack/query; you own markup and styling."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"9.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2022-01-19"},{"major":"8","status":"unknown","released_at":"2022-06-27"},{"major":"9","status":"current","released_at":"2026-08-04"}]}
 fit:
   use_when:
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Consumed via @tanstack/react-table hooks such as useReactTable in React applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tanstack-query", relation: "works_with", status: "conditional", conditions: "TanStack Query fetches server data paged/filtered for tables whose state TanStack Table manages client-side.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TanStack Table provides official framework adapters including Vue per its overview documentation."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -49,19 +56,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The TanStack/table repository is the MIT-licensed headless UI library for building powerful datagrids with full markup control.", source_url: "https://github.com/TanStack/table", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "TanStack Table official docs describe the headless core, framework adapters, sorting/filtering/grouping, and server-side usage.", source_url: "https://tanstack.com/table/latest/docs/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-table latest stable version 9.3.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tanstack%2freact-table","source_tier":"tier2_registry_advisory","version_scope":"9.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tanstack-table: versions.tracked_majors (source: https://registry.npmjs.org/%40tanstack%2Freact-table).'
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-table
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official TanStack/table GitHub release @tanstack/react-table@9.3.1 confirms @tanstack/react-table latest stable version 9.3.1.", source_url: "https://github.com/TanStack/table/releases/tag/%40tanstack%2Freact-table%409.3.1", source_tier: "tier1_official_primary", version_scope: "9.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TanStack/table GitHub releases page publishes TanStack Table package releases, including scoped @tanstack/react-table releases."
+    source_url: "https://github.com/TanStack/table/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40tanstack%2Freact-table). npm time: major 0 last published 2022-01-24; major 9 first published 2024-05-21; zero publishes since'
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-table
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TanStack/table GitHub tags page lists released TanStack Table version tags."
+    source_url: "https://github.com/TanStack/table/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TanStack Table overview states official adapters are provided for React, Vue, Solid, Svelte and other frameworks."
+    source_url: "https://tanstack.com/table/latest/docs/overview"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Optimal virtualization approach per framework adapter was not pinned in this revision."
   - "Exact latest stable patch version was not pinned; check TanStack/table releases."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:typedoc"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TypeDoc"
 aliases: ["typedoc"]
@@ -35,7 +35,7 @@ software_status:
   note: "Reference generator for TypeScript libraries; output is static HTML (or Markdown via plugins) for docs sites."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,37 +80,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TypeStrong/typedoc repository publishes TypeDoc under the Apache-2.0 licence.", source_url: "https://github.com/TypeStrong/typedoc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TypeDoc documentation covers entry points, options, themes, comment conventions, and plugin usage.", source_url: "https://typedoc.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TypeStrong/typedoc latest stable version 0.28.20 (accessed 2026-12-12).","source_url":"https://github.com/TypeStrong/typedoc/releases/tag/v0.28.20","source_tier":"tier2_registry_advisory","version_scope":"0.28.20","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:typedoc: versions.tracked_majors (source: https://registry.npmjs.org/typedoc).'
-    source_url: https://registry.npmjs.org/typedoc
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official TypeStrong/typedoc release v0.28.20 publishes TypeDoc version 0.28.20.", source_url: "https://github.com/TypeStrong/typedoc/releases/tag/v0.28.20", source_tier: "tier1_official_primary", version_scope: "0.28.20", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TypeStrong/typedoc releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/TypeStrong/typedoc/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TypeStrong/typedoc package.json at v0.28.20 lists lunr ^2.3.9 as a dependency of typedoc."
+    source_url: "https://github.com/TypeStrong/typedoc/blob/v0.28.20/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lunr for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^2.3.9 (source: https://registry.npmjs.org/typedoc).'
-    source_url: https://registry.npmjs.org/typedoc
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TypeStrong/typedoc package.json at v0.28.20 lists markdown-it ^14.3.0 as a dependency of typedoc."
+    source_url: "https://github.com/TypeStrong/typedoc/blob/v0.28.20/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^14.3.0 (source: https://registry.npmjs.org/typedoc).'
-    source_url: https://registry.npmjs.org/typedoc
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official TypeStrong/typedoc package.json at v0.28.20 lists minimatch ^10.2.5 as a dependency of typedoc."
+    source_url: "https://github.com/TypeStrong/typedoc/blob/v0.28.20/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^10.2.5 (source: https://registry.npmjs.org/typedoc).'
-    source_url: https://registry.npmjs.org/typedoc
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official TypeStrong/typedoc package.json at v0.28.20 lists yaml ^2.9.0 as a dependency of typedoc."
+    source_url: "https://github.com/TypeStrong/typedoc/blob/v0.28.20/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:yaml for tech:typedoc: npm registry dependencies of typedoc@0.28.20: ^2.9.0 (source: https://registry.npmjs.org/typedoc).'
-    source_url: https://registry.npmjs.org/typedoc
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

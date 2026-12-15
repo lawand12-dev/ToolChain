@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:riot-os"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "RIOT OS"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Module-based OS (no kernel config like Zephyr Kconfig); builds with Make-based RIOT build system."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"2026.10","lts":null,"tracked_majors":[{"major":"2013","status":"eol","released_at":"2014-05-24"},{"major":"2014","status":"eol","released_at":"2014-01-21","snapshot_path":"knowledge/versions/tech-riot-os/2014.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2015","status":"eol","released_at":"2015-10-05","snapshot_path":"knowledge/versions/tech-riot-os/2015.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2016","status":"eol","released_at":"2016-04-22","snapshot_path":"knowledge/versions/tech-riot-os/2016.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2017","status":"eol","released_at":"2017-02-01","snapshot_path":"knowledge/versions/tech-riot-os/2017.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2018","status":"eol","released_at":"2018-01-31","snapshot_path":"knowledge/versions/tech-riot-os/2018.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2019","status":"eol","released_at":"2019-02-15","snapshot_path":"knowledge/versions/tech-riot-os/2019.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2020","status":"eol","released_at":"2020-02-03","snapshot_path":"knowledge/versions/tech-riot-os/2020.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2021","status":"eol","released_at":"2021-02-04","snapshot_path":"knowledge/versions/tech-riot-os/2021.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2022","status":"eol","released_at":"2022-02-01","snapshot_path":"knowledge/versions/tech-riot-os/2022.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2023","status":"eol","released_at":"2023-01-31","snapshot_path":"knowledge/versions/tech-riot-os/2023.md","migration_url":"https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1"},{"major":"2024","status":"unknown","released_at":"2024-02-08"},{"major":"2025","status":"unknown","released_at":"2025-02-04"},{"major":"2026","status":"current","released_at":"2026-02-10"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr is the Linux Foundation RTOS with devicetree/Kconfig breadth; RIOT offers a lighter module system and GNRC IoT focus.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a minimal kernel library; RIOT provides a fuller OS with networking, drivers, and shell tooling included.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:contiki-ng"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RIOT and Contiki-NG are both Internet of Things operating systems for constrained devices; RIOT emphasizes modular GNRC networking while Contiki-NG emphasizes low-power IPv6 stacks."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Firmware runs privileged on-device; audit RIOT modules/pkgs (third-party code fetched at build) and enable supported hardening options."}
 evidence:
   - {"id": "ev-001", "claim": "The RIOT-OS/RIOT repository LICENSE states RIOT is distributed under the LGPLv2.1 license.", "source_url": "https://github.com/RIOT-OS/RIOT/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official RIOT documentation describes RIOT as an open-source microcontroller OS for IoT with modules, GNRC networking, and many boards.", "source_url": "https://doc.riot-os.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2026.10 confirmed via GitHub releases/latest redirects to tag 2026.10 in official RIOT-OS/RIOT repo. (accessed 2026-12-12).", "source_url": "https://github.com/RIOT-OS/RIOT/releases/tag/2026.10", "source_tier": "tier1_official_primary", "version_scope": "2026.10", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:riot-os: versions.tracked_majors (source: https://github.com/RIOT-OS/RIOT/releases).'
-    source_url: https://github.com/RIOT-OS/RIOT/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official RIOT-OS/RIOT releases page publishes the RIOT release history used for tracked majors."
+    source_url: "https://github.com/RIOT-OS/RIOT/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1). github releases RIOT-OS/RIOT: major 2013 last tag 2013.08 published 2014-05-24; major 2015 first ta…'
-    source_url: https://api.github.com/repos/RIOT-OS/RIOT/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official RIOT-OS/RIOT releases page lists versioned RIOT releases with publication dates."
+    source_url: "https://github.com/RIOT-OS/RIOT/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Contiki-NG site describes Contiki-NG as an open-source operating system for the Internet of Things."
+    source_url: "https://www.contiki-ng.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable RIOT release minor was not recorded; check doc.riot-os.org/releases before pinning an LTS-style branch."
 spec:

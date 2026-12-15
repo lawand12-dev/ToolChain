@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:framework7"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Framework7"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Framework7 React, Vue, and Svelte wrappers are separate packages; pin core and wrapper versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,25 +106,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The framework7io/framework7 repository distributes Framework7 under the MIT License.", source_url: "https://github.com/framework7io/framework7", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Framework7 documentation covers building iOS and Android apps with HTML, CSS, and JavaScript components.", source_url: "https://framework7.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms framework7 latest stable version 9.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/framework7","source_tier":"tier2_registry_advisory","version_scope":"9.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:framework7: versions.tracked_majors (source: https://registry.npmjs.org/framework7).'
-    source_url: https://registry.npmjs.org/framework7
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official framework7io/framework7 release v9.4.0 confirms latest stable version 9.4.0.", source_url: "https://github.com/framework7io/framework7/releases/tag/v9.4.0", source_tier: "tier1_official_primary", version_scope: "9.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official framework7io/framework7 releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/framework7io/framework7/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official framework7 package manifest at v9.4.0 declares dependency path-to-regexp ^6.3.0."
+    source_url: "https://raw.githubusercontent.com/framework7io/framework7/v9.4.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:framework7: npm registry dependencies of framework7@9.4.0: ^6.3.0 (source: https://registry.npmjs.org/framework7).'
-    source_url: https://registry.npmjs.org/framework7
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official framework7io/framework7 releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/framework7io/framework7/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/framework7). npm time: major 0 last published 2014-12-10; major 2 first published 2017-08-21; zero publishes since || npm time: major 1 last publ…'
-    source_url: https://registry.npmjs.org/framework7
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable framework7 version was not pinned in this revision; check official Framework7 releases."
   - "Exact wrapper package versions for React, Vue, or Svelte were not pinned in this revision."

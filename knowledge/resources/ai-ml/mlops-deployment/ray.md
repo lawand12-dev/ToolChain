@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ray"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ray"
 aliases: ["ray-project", "Ray Core"]
@@ -42,7 +42,7 @@ software_status:
   note: "Unified task/actor runtime with Data, Train, Tune, and Serve libraries for distributed ML."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -171,158 +171,158 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ray-project/ray repository is Apache-2.0 licensed and describes Ray as a unified framework for scaling AI and Python applications.", "source_url": "https://github.com/ray-project/ray", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Ray documentation covers core tasks/actors plus Data, Train, Tune, and Serve libraries.", "source_url": "https://docs.ray.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ray latest stable version 2.61.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ray/json","source_tier":"tier2_registry_advisory","version_scope":"2.61.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/ray/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:ray: PyPI requires_dist of ray@2.61.0: click>=7.0 (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ray-project/ray release ray-2.61.0 confirms version 2.61.0.", source_url: "https://github.com/ray-project/ray/releases/tag/ray-2.61.0", source_tier: "tier1_official_primary", version_scope: "2.61.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ray-project/ray releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/ray-project/ray/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares click for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:ray: PyPI requires_dist of ray@2.61.0: filelock (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares filelock for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:ray: PyPI requires_dist of ray@2.61.0: jsonschema (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares jsonschema for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:ray: PyPI requires_dist of ray@2.61.0: msgpack<2.0.0,>=1.0.0 (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares msgpack for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:ray: PyPI requires_dist of ray@2.61.0: packaging>=24.2 (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares packaging for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:ray: PyPI requires_dist of ray@2.61.0: protobuf>=3.20.3 (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares protobuf for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:ray: PyPI requires_dist of ray@2.61.0: pyyaml (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares pyyaml for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:ray: PyPI requires_dist of ray@2.61.0: requests (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares requests for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:ray: PyPI requires_dist of ray@2.61.0: grpcio!=1.56.0; sys_platform == "darwin" and extra == "client" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares grpcio for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ray: PyPI requires_dist of ray@2.61.0: numpy>=1.20; extra == "data" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares numpy for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:ray: PyPI requires_dist of ray@2.61.0: pandas>=2.2.3; extra == "data" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares pandas for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:ray: PyPI requires_dist of ray@2.61.0: pyarrow>=23.0.0; extra == "data" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares pyarrow for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:ray: PyPI requires_dist of ray@2.61.0: fsspec; extra == "data" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares fsspec for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:ray: PyPI requires_dist of ray@2.61.0: aiohttp>=3.14.4; extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares aiohttp for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:py-spy for tech:ray: PyPI requires_dist of ray@2.61.0: py-spy>=0.2.0; python_version < "3.12" and extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares py-spy for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:ray: PyPI requires_dist of ray@2.61.0: pydantic<3,>=2.5.0; python_version < "3.14" and extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares pydantic for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:ray: PyPI requires_dist of ray@2.61.0: prometheus_client>=0.7.1; extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares prometheus_client for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:smart-open for tech:ray: PyPI requires_dist of ray@2.61.0: smart_open; extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares smart_open for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:ray: PyPI requires_dist of ray@2.61.0: virtualenv!=20.21.1,>=20.0.24; extra == "default" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares virtualenv for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:memray for tech:ray: PyPI requires_dist of ray@2.61.0: memray; sys_platform != "win32" and extra == "observability" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares memray for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:ray: PyPI requires_dist of ray@2.61.0: jinja2; extra == "serve" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares jinja2 for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:ray: PyPI requires_dist of ray@2.61.0: fastapi>=0.133.0; extra == "serve" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares fastapi for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:ray: PyPI requires_dist of ray@2.61.0: uvicorn[standard]>=0.26.0; extra == "serve" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares uvicorn[standard] for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:mmh3 for tech:ray: PyPI requires_dist of ray@2.61.0: mmh3; extra == "serve" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares mmh3 for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:watchfiles for tech:ray: PyPI requires_dist of ray@2.61.0: watchfiles; extra == "serve" (source: https://pypi.org/pypi/ray/json).'
-    source_url: https://pypi.org/pypi/ray/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official ray-project/ray python/setup.py at ray-2.61.0 declares watchfiles for ray@2.61.0."
+    source_url: "https://github.com/ray-project/ray/blob/ray-2.61.0/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Library APIs (Train/Serve/Data) and the ray[default] extras evolve per release; pin ray extras with your ML stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

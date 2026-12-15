@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dlt"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dlt"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.33.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.33.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-01-22"}, {major: "1", status: "current", released_at: "2024-09-16"}]}
 fit:
   use_when:
@@ -176,225 +176,225 @@ relationships:
     evidence_ids: ["ev-039"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists dlt version 1.33.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dlt/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.33.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official dlt-hub/dlt LICENSE.txt at 1.33.0 states Apache-2.0 terms.", source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.33.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 6,828,888 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/dlt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms dlt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dlt/json","source_tier":"tier2_registry_advisory","version_scope":"1.33.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dlt: versions.tracked_majors (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dlt-hub/dlt release 1.33.0 confirms version 1.33.0.", source_url: "https://github.com/dlt-hub/dlt/releases/tag/1.33.0", source_tier: "tier1_official_primary", version_scope: "1.33.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dlt-hub/dlt releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/dlt-hub/dlt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dlt-hub/dlt repository is the dlt project repository."
+    source_url: "https://github.com/dlt-hub/dlt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dlt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dlt-hub/dlt).'
-    source_url: https://github.com/dlt-hub/dlt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares click for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:dlt: PyPI requires_dist of dlt@1.33.0: click>=7.1 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares croniter for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:dlt: PyPI requires_dist of dlt@1.33.0: croniter>=6.0.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares fsspec for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:dlt: PyPI requires_dist of dlt@1.33.0: fsspec>=2022.4.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares gitpython for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:dlt: PyPI requires_dist of dlt@1.33.0: gitpython>=3.1.42 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares jsonpath-ng for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:dlt: PyPI requires_dist of dlt@1.33.0: jsonpath-ng>=1.8.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares markdown-it-py for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it-py for tech:dlt: PyPI requires_dist of dlt@1.33.0: markdown-it-py>=2.2.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares orjson for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:dlt: PyPI requires_dist of dlt: orjson!=3.10.1,!=3.9.11,!=3.9.12,!=3.9.13,!=3.9.14,<4,>=3.6.7 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares packaging for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:dlt: PyPI requires_dist of dlt@1.33.0: packaging>=21.1 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares pendulum for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pendulum for tech:dlt: PyPI requires_dist of dlt@1.33.0: pendulum>=3.0.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares pytz for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:dlt: PyPI requires_dist of dlt@1.33.0: pytz>=2022.6 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares pyyaml for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:dlt: PyPI requires_dist of dlt@1.33.0: pyyaml>=5.4.1 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares requests for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:dlt: PyPI requires_dist of dlt@1.33.0: requests>=2.26.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares setuptools for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:dlt: PyPI requires_dist of dlt@1.33.0: setuptools>=65.6.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares sqlglot for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:sqlglot for tech:dlt: PyPI requires_dist of dlt@1.33.0: sqlglot>=26.32.0 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares tenacity for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:dlt: PyPI requires_dist of dlt@1.33.0: tenacity>=8.0.2 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares tomlkit for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:dlt: PyPI requires_dist of dlt@1.33.0: tomlkit>=0.11.3 (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares pyarrow for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:dlt: PyPI requires_dist of dlt@1.33.0: pyarrow>=16.0.0; extra == "athena" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares s3fs for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:dlt: PyPI requires_dist of dlt@1.33.0: s3fs>=2022.4.0; extra == "athena" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares grpcio for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:dlt: PyPI requires_dist of dlt@1.33.0: grpcio>=1.50.0; extra == "bigquery" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares clickhouse-connect for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:clickhouse-connect for tech:dlt: PyPI requires_dist of dlt@1.33.0: clickhouse-connect>=0.7.7; extra == "clickhouse" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares clickhouse-driver for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:clickhouse-driver for tech:dlt: PyPI requires_dist of dlt@1.33.0: clickhouse-driver>=0.2.7; extra == "clickhouse" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares databricks-sdk for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:databricks-sdk for tech:dlt: PyPI requires_dist of dlt@1.33.0: databricks-sdk>=0.38.0; extra == "databricks" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares deltalake for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:deltalake for tech:dlt: PyPI requires_dist of dlt@1.33.0: deltalake>=0.25.1; extra == "deltalake" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares duckdb for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:dlt: PyPI requires_dist of dlt@1.33.0: duckdb>=0.9; extra == "duckdb" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares huggingface-hub for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:dlt: PyPI requires_dist of dlt@1.33.0: huggingface-hub>=1.4.1; extra == "hf" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares aiohttp for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:dlt: PyPI requires_dist of dlt@1.33.0: aiohttp>3.9.0; extra == "http" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-032"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares oracledb for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-032
-    claim: 'Staging draft evidence: relationship requires tech:oracledb for tech:dlt: PyPI requires_dist of dlt@1.33.0: oracledb>=3.4.1; extra == "oracle" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-033"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares polars for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-033
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:dlt: PyPI requires_dist of dlt@1.33.0: polars>=1.0.0; extra == "polars" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-034"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares psycopg2-binary for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-034
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:dlt: PyPI requires_dist of dlt@1.33.0: psycopg2-binary>=2.9.1; extra == "postgis" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-035"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares pyiceberg for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-035
-    claim: 'Staging draft evidence: relationship requires tech:pyiceberg for tech:dlt: PyPI requires_dist of dlt@1.33.0: pyiceberg>=0.9.1; extra == "pyiceberg" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-036"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares sqlalchemy for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-036
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:dlt: PyPI requires_dist of dlt@1.33.0: sqlalchemy>=1.4; extra == "pyiceberg" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-037"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares paramiko for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-037
-    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:dlt: PyPI requires_dist of dlt@1.33.0: paramiko<5,>=3.3.0; extra == "sftp" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-038"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares snowflake-connector-python for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-038
-    claim: 'Staging draft evidence: relationship requires tech:snowflake-connector-python for tech:dlt: PyPI requires_dist of dlt@1.33.0: snowflake-connector-python>=3.7.0; extra == "snowflake" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-039"
+    claim: "Official dlt-hub/dlt pyproject.toml at 1.33.0 declares alembic for dlt@1.33.0."
+    source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-039
-    claim: 'Staging draft evidence: relationship requires tech:alembic for tech:dlt: PyPI requires_dist of dlt@1.33.0: alembic>1.10.0; extra == "sqlalchemy" (source: https://pypi.org/pypi/dlt/json).'
-    source_url: https://pypi.org/pypi/dlt/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dayjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Day.js"
 aliases: ["dayjs"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -53,6 +53,20 @@ fit:
     - {statement: "Day.js trades Moment's breadth for a tiny core plus plugins, so advanced locales and timezone behaviour depend on the plugins you enable.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Day.js ships with TypeScript types used by TypeScript date-handling code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:moment"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Day.js README positions Day.js as a 2kB alternative to Moment.js with a largely Moment-compatible API."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:date-fns"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Day.js (chainable Moment-compatible object) and date-fns (pure modular functions) are alternative date libraries with different API styles."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Day.js is distributed under the MIT License in the iamkun/dayjs repository on GitHub.", source_url: "https://github.com/iamkun/dayjs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Day.js documentation describes a fast, lightweight date library with a Moment-compatible API, plugins, and installation guides.", source_url: "https://day.js.org/docs/en/installation", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms dayjs latest stable version 1.11.23 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dayjs","source_tier":"tier2_registry_advisory","version_scope":"1.11.23","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dayjs: versions.tracked_majors (source: https://registry.npmjs.org/dayjs).'
-    source_url: https://registry.npmjs.org/dayjs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official iamkun/dayjs release v1.11.23 confirms latest stable version 1.11.23.", source_url: "https://github.com/iamkun/dayjs/releases/tag/v1.11.23", source_tier: "tier1_official_primary", version_scope: "1.11.23", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official iamkun/dayjs releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/iamkun/dayjs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Day.js README describes Day.js as a fast 2kB alternative to Moment.js with the same modern API and a largely Moment.js-compatible API."
+    source_url: "https://github.com/iamkun/dayjs/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official date-fns README describes date-fns as a modular, immutable date utility toolset (like Lodash for dates)."
+    source_url: "https://github.com/date-fns/date-fns/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Day.js releases."
   - "Individual plugin maturity and version alignment were not pinned in this revision."

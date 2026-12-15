@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pr-agent"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PR-Agent"
 aliases: ["pr-agent", "The PR Agent"]
@@ -41,7 +41,7 @@ software_status:
   note: "Community-maintained since Qodo handed the project over; v0.51.0 verified on 2026-12-11. Canonical repo is The-PR-Agent/pr-agent."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -202,156 +202,156 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: aiohttp<4,>=3.14.3 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: anthropic>=0.69.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: fastapi<1,>=0.141.1 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: GitPython<4,>=3.1.62 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: Jinja2==3.1.6 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:litellm for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: litellm==1.110.1 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: filelock<5,>=4.2.1 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:loguru for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: loguru==0.8.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: openai>=1.55.3 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: PyJWT<3,>=2.15.1 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: PyYAML==6.0.3 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: tiktoken==0.14.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ujson for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: ujson<7,>=5.13.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: urllib3<3,>=2.8.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: uvicorn<1,>=0.36.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: tenacity==8.2.3 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:langfuse for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: langfuse==4.18.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: gunicorn==26.2.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: pydantic==2.14.3 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: pydantic-settings==2.16.2 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: prometheus-client==0.26.0 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: regex==2026.11.7 (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:msrest for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: msrest==0.7.1; extra == "azure" (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: boto3==1.43.126; extra == "codecommit" (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:google-cloud-aiplatform for tech:pr-agent: PyPI requires_dist of pr-agent@0.51.0: google-cloud-aiplatform==2.7.0; extra == "google" (source: https://pypi.org/pypi/pr-agent/json).'
-    source_url: https://pypi.org/pypi/pr-agent/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official pr-agent package manifest lists aiohttp>=3.14.3,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pr-agent package manifest lists anthropic>=0.69.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pr-agent package manifest lists fastapi>=0.141.1,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pr-agent package manifest lists GitPython>=3.1.62,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pr-agent package manifest lists Jinja2==3.1.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pr-agent package manifest lists litellm==1.110.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pr-agent package manifest lists filelock>=4.2.1,<5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pr-agent package manifest lists loguru==0.8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pr-agent package manifest lists openai>=1.55.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pr-agent package manifest lists PyJWT>=2.15.1,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pr-agent package manifest lists PyYAML==6.0.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official pr-agent package manifest lists tiktoken==0.14.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official pr-agent package manifest lists ujson>=5.13.0,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official pr-agent package manifest lists urllib3>=2.8.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official pr-agent package manifest lists uvicorn>=0.36.0,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official pr-agent package manifest lists tenacity==8.2.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official pr-agent package manifest lists langfuse==4.18.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official pr-agent package manifest lists gunicorn==26.2.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official pr-agent package manifest lists pydantic==2.14.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official pr-agent package manifest lists pydantic-settings==2.16.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official pr-agent package manifest lists prometheus-client==0.26.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official pr-agent package manifest lists regex==2026.11.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official pr-agent package manifest lists msrest==0.7.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official pr-agent package manifest lists boto3==1.43.126 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official pr-agent package manifest lists google-cloud-aiplatform==2.7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/The-PR-Agent/pr-agent/v0.51.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.51.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Token cost per PR depends on model, diff size, and enabled tools; measure on your own repos before enabling auto-review on every PR."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:rethinkdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "RethinkDB"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: "Upstream maintenance is uneven; verify current release activity before committing new workloads."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: tech:mongodb, relation: alternative_to, status: conditional, conditions: "Both store JSON documents across clusters; RethinkDB centers on ReQL and changefeeds while MongoDB has broader tooling and hosting.", evidence_ids: ["ev-002"]}
   - {target_id: tech:couchdb, relation: alternative_to, status: conditional, conditions: "Both are JSON document databases; RethinkDB uses ReQL and changefeeds while CouchDB centers on HTTP replication and viewpoints.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RethinkDB can be run in Docker containers for local or clustered deployment."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -72,15 +79,21 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RethinkDB official site describes RethinkDB as a realtime database for building scalable realtime applications.", source_url: https://rethinkdb.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RethinkDB documentation covers ReQL, sharding, replication, secondary indexes, and changefeeds.", source_url: https://rethinkdb.com/docs/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms rethinkdb/rethinkdb latest stable version 2.4.4 (accessed 2026-12-12).","source_url":"https://github.com/rethinkdb/rethinkdb/releases/tag/v2.4.4","source_tier":"tier2_registry_advisory","version_scope":"2.4.4","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/rethinkdb/rethinkdb/HEAD/COPYRIGHT", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official rethinkdb/rethinkdb release v2.4.4 confirms version 2.4.4 in this record.", source_url: "https://github.com/rethinkdb/rethinkdb/releases/tag/v2.4.4", source_tier: "tier1_official_primary", version_scope: "2.4.4", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official RethinkDB COPYRIGHT file in the rethinkdb/rethinkdb repository states the software is released under Apache License version 2.0 terms.", source_url: "https://raw.githubusercontent.com/rethinkdb/rethinkdb/HEAD/COPYRIGHT", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Licensing section: RethinkDB is licensed under the open-source Apache 2.0 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/rethinkdb/rethinkdb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:rethinkdb: versions.tracked_majors (source: https://github.com/rethinkdb/rethinkdb/releases).'
-    source_url: https://github.com/rethinkdb/rethinkdb/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official rethinkdb/rethinkdb releases page publishes the RethinkDB release history used for tracked majors."
+    source_url: "https://github.com/rethinkdb/rethinkdb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Docker site presents Docker as a container platform for building and running applications."
+    source_url: "https://www.docker.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."

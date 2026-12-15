@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:signoz"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "SigNoz"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: "Core (frontend/backend/query-service) is MIT; some enterprise features are separately licensed. Self-hosting runs the full stack including ClickHouse/Zookeeper."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -84,6 +84,13 @@ relationships:
     conditions: "SigNoz ingests OpenTelemetry signals natively via its OTLP endpoint/gateway."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:clickhouse"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SigNoz's architecture is built on ClickHouse for storing telemetry in self-hosted deployments."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -103,24 +110,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms SigNoz/signoz latest stable version 0.154.0 (accessed 2026-12-12)."
-    source_url: https://github.com/SigNoz/signoz/releases/tag/v0.154.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official SigNoz/signoz release v0.154.0 confirms latest stable version 0.154.0 (accessed 2026-12-12)."
+    source_url: "https://github.com/SigNoz/signoz/releases/tag/v0.154.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.154.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:signoz: versions.tracked_majors (source: https://github.com/SigNoz/signoz/releases).'
-    source_url: https://github.com/SigNoz/signoz/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official SigNoz/signoz releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/SigNoz/signoz/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SigNoz pricing page describes SigNoz Cloud and Enterprise pricing tiers."
+    source_url: "https://signoz.io/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:signoz: pricing.tiers (source: https://signoz.io/pricing/).'
-    source_url: https://signoz.io/pricing/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SigNoz architecture documentation states SigNoz leverages OpenTelemetry and ClickHouse to deliver its observability platform."
+    source_url: "https://signoz.io/docs/architecture/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current SigNoz Cloud pricing and which features are enterprise-only change over time; check official SigNoz pricing/docs."
   - "Latest stable SigNoz release number is not pinned in this partially verified entry."

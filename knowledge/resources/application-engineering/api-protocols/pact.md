@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pact"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Pact (contract testing)"
 aliases: ["Pact"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -139,67 +139,67 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pact JS is distributed under the MIT License in the pact-foundation/pact-js repository.", source_url: "https://github.com/pact-foundation/pact-js", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pact documentation describes consumer-driven contract testing with pacts between consumers and providers, verification, and broker workflows.", source_url: "https://docs.pact.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @pact-foundation/pact latest stable version 17.1.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@pact-foundation%2fpact","source_tier":"tier2_registry_advisory","version_scope":"17.1.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pact: versions.tracked_majors (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^1.12.2 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:body-parser for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^2.2.0 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: 4.1.2 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:express for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^5.1.0 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:graphql-tag for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^2.12.6 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:http-proxy for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^1.18.1 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^4.17.21 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ramda for tech:pact: npm registry dependencies of @pact-foundation/pact@17.1.4: ^0.32.0 (source: https://registry.npmjs.org/%40pact-foundation%2Fpact).'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40pact-foundation%2Fpact). npm time: major 5 last published 2018-05-10; major 9 first published 2019-07-16; zero publishes since || npm time: ma…'
-    source_url: https://registry.npmjs.org/%40pact-foundation%2Fpact
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official pact-foundation/pact-js release v17.1.4 confirms latest stable version 17.1.4.", source_url: "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.4", source_tier: "tier1_official_primary", version_scope: "17.1.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pact-foundation/pact-js releases page publishes the 17.x release history used for tracked majors."
+    source_url: "https://github.com/pact-foundation/pact-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency axios."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency body-parser."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency chalk."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency express."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency graphql-tag."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency http-proxy."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency lodash."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pact-foundation/pact-js package.json at tag v17.1.4 lists dependency ramda."
+    source_url: "https://github.com/pact-foundation/pact-js/blob/v17.1.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.1.4"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official pact-foundation/pact-js releases page publishes the 17.x release history used for tracked majors."
+    source_url: "https://github.com/pact-foundation/pact-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pact JS releases."
   - "Language-specific Pact implementations carry separate licences and release lines not pinned here."

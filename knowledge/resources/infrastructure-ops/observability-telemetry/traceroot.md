@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:traceroot"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "traceroot"
 aliases: ["TraceRoot", "traceroot-ai"]
@@ -52,7 +52,7 @@ software_status:
   note: "Open-core platform: Apache-2.0 outside ee/ directories (Enterprise License); hosted cloud rolls separately from repo releases."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,20 @@ relationships:
     conditions: "traceroot traces AI agent runs and detects production failures with observability and evals, while Relvy investigates production incidents from existing observability stacks."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:opentelemetry"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TraceRoot SDKs and auto-instrumentation are built over OpenTelemetry per the official site."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The full TraceRoot stack can be self-hosted with Docker per the official site."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -118,12 +132,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.3.16"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:traceroot: versions.tracked_majors (source: https://github.com/traceroot-ai/traceroot/releases).'
-    source_url: https://github.com/traceroot-ai/traceroot/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official traceroot-ai/traceroot releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/traceroot-ai/traceroot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TraceRoot site states its Python and TypeScript SDKs and auto-instrumentation work all over OpenTelemetry."
+    source_url: "https://traceroot.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official TraceRoot site states the full stack can be self-hosted with Docker."
+    source_url: "https://traceroot.ai"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Which detectors, alerts, and RCA features sit under ee/ Enterprise licensing, and current self-host upgrade paths, were not pinned here."
 spec:

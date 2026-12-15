@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parseable"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Parseable"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted upstream rolls independently of collectors; exact licence terms and latest release are not pinned here — check official Parseable docs/repo before redistribution."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ relationships:
     conditions: "Object-storage log analytics alternative to Grafana Loki for teams preferring Parseable SQL/columnar storage and ops model."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:grafana"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Parseable data can be queried from Grafana through its Grafana Data Source integration."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -102,18 +109,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms parseablehq/parseable latest stable version 3.2.9 and license AGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/parseablehq/parseable/releases/tag/v3.2.9
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official parseablehq/parseable release v3.2.9 confirms latest stable version 3.2.9."
+    source_url: "https://github.com/parseablehq/parseable/releases/tag/v3.2.9"
+    source_tier: "tier1_official_primary"
     version_scope: "3.2.9"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:parseable: versions.tracked_majors (source: https://github.com/parseablehq/parseable/releases).'
-    source_url: https://github.com/parseablehq/parseable/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official parseablehq/parseable releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/parseablehq/parseable/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Parseable documentation provides a Grafana Data Source integration for querying Parseable from Grafana."
+    source_url: "https://www.parseable.com/docs/integrations/visualization/grafana"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX licence expression, latest stable Parseable release, and HA/scaling limits are not pinned here; check official Parseable docs/repository licence before redistribution or large deployments."
 spec:

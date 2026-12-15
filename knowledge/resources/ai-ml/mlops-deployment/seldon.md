@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:seldon"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Seldon Core"
 aliases: ["Seldon"]
@@ -39,7 +39,7 @@ software_status:
   note: "Kubernetes ML deployment platform (operator + predictor runtimes); major-version APIs differ, pin one major line."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,13 @@ fit:
 relationships:
   - {"target_id": "tech:kserve", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Kubernetes model-serving alternative with a different operator/CRD model.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:kubernetes", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Seldon Core runs as Kubernetes operators and workloads in your cluster.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Seldon Core installs on Kubernetes via its Helm chart (helm install seldon-core seldon-core-operator)."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -75,20 +82,26 @@ security:
   trust_notes: "Restrict CRD/operator install rights to platform admins, authenticate model endpoints, and pin predictor images by digest."
 evidence:
   - {"id": "ev-001", "claim": "The SeldonIO/seldon-core repository is Apache-2.0 licensed and presents Seldon Core for Kubernetes ML deployment.", "source_url": "https://github.com/SeldonIO/seldon-core", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-002", "claim": "Seldon documentation covers installing the operator and deploying models on Kubernetes.", "source_url": "https://docs.seldon.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms SeldonIO/seldon-core latest stable version 2.10.2 (accessed 2026-12-12).","source_url":"https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2","source_tier":"tier2_registry_advisory","version_scope":"2.10.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:seldon: versions.tracked_majors (source: https://github.com/SeldonIO/seldon-core/releases).'
-    source_url: https://github.com/SeldonIO/seldon-core/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2). GitHub GET /repos/SeldonIO/seldon-core/releases/latest tag_name=v2.10.2 prerelease=false; tag stripped of lea…'
-    source_url: https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-002", "claim": "Official Seldon Core README describes Seldon Core as a platform to deploy machine learning models on Kubernetes and documents installation options.", "source_url": "https://github.com/SeldonIO/seldon-core/blob/master/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {id: "ev-003", claim: "Official SeldonIO/seldon-core release v2.10.2 confirms latest stable version 2.10.2 (accessed 2026-12-12).", source_url: "https://github.com/SeldonIO/seldon-core/releases/tag/v2.10.2", source_tier: "tier1_official_primary", version_scope: "2.10.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official SeldonIO/seldon-core releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/SeldonIO/seldon-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SeldonIO/seldon-core releases page lists 2.x releases with their publication dates."
+    source_url: "https://github.com/SeldonIO/seldon-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Seldon Core README documents quick install using Helm 3 with helm install seldon-core seldon-core-operator."
+    source_url: "https://github.com/SeldonIO/seldon-core/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Major-version APIs (v1 vs v2 custom resources) differ substantially; pin one major line and follow its upgrade path."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

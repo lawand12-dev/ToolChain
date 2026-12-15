@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hyper"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Hyper"
 aliases: ["Hyper terminal"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "vercel/hyper"
 links:
   official_site: "https://hyper.is/"
-  documentation: null
+  documentation: "https://github.com/vercel/hyper#readme"
   repository: "https://github.com/vercel/hyper"
   changelog: "https://github.com/vercel/hyper/releases"
 license:
@@ -37,7 +37,7 @@ software_status:
   note: "Terminal built on web technologies, distributed as a desktop app for macOS, Windows, and Linux."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,19 +75,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Hyper site presents Hyper as a beautiful and extensible terminal built on open web standards, documents .hyper.js configuration and npm plugins and themes, and lists an MIT licence.", source_url: "https://hyper.is/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official vercel/hyper repository describes Hyper as a terminal built on web technologies.", source_url: "https://github.com/vercel/hyper", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vercel/hyper latest stable version 3.4.1 (accessed 2026-12-12).","source_url":"https://github.com/vercel/hyper/releases/tag/v3.4.1","source_tier":"tier2_registry_advisory","version_scope":"3.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hyper: versions.tracked_majors (source: https://github.com/vercel/hyper/releases).'
-    source_url: https://github.com/vercel/hyper/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/vercel/hyper). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/vercel/hyper
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official vercel/hyper release v3.4.1 publishes Hyper version 3.4.1.", source_url: "https://github.com/vercel/hyper/releases/tag/v3.4.1", source_tier: "tier1_official_primary", version_scope: "3.4.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vercel/hyper releases page publishes the Hyper release history used for tracked majors."
+    source_url: "https://github.com/vercel/hyper/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vercel/hyper tags page lists version tags for Hyper releases."
+    source_url: "https://github.com/vercel/hyper/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check hyper.is downloads or GitHub releases before citing one."
   - "Individual Hyper plugins and themes are third-party npm packages; their maintenance and trust must be checked per plugin before installation."

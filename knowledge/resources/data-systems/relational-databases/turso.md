@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:turso
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Turso (libSQL)"
 aliases: ["libSQL", "Turso Database"]
@@ -52,7 +52,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -73,6 +73,13 @@ fit:
 relationships:
   - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "libSQL extends SQLite with replication and server modes while keeping SQLite compatibility.", evidence_ids: ["ev-002"]}
   - {target_id: tech:drizzle-orm, relation: works_with, status: conditional, conditions: "Drizzle supports libSQL/Turso as a SQLite dialect target.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:prisma"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prisma runs on @libsql/client per official Turso SDK documentation, so Prisma can target Turso and libSQL."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -86,18 +93,24 @@ evidence:
   - {id: ev-001, claim: "libSQL LICENSE.md on GitHub contains the short permissive MIT license text for the libSQL codebase.", source_url: "https://github.com/tursodatabase/libsql/blob/main/LICENSE.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Turso documentation describes libSQL embedded databases, replication, and Turso Cloud features.", source_url: "https://docs.turso.tech", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.24.32 confirmed via Official libSQL GitHub releases: 'libsql-server-v0.24.32' marked Latest, the newest entry in the repo's release train. (accessed 2026-12-12).", "source_url": "https://github.com/tursodatabase/libsql/releases", "source_tier": "tier1_official_primary", "version_scope": "0.24.32", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:turso: versions.tracked_majors (source: https://github.com/tursodatabase/libsql/releases).'
-    source_url: https://github.com/tursodatabase/libsql/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official tursodatabase/libsql releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/tursodatabase/libsql/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:turso: pricing.tiers (source: https://turso.tech/pricing).'
     source_url: https://turso.tech/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Turso SDK documentation states Prisma runs on @libsql/client with production-ready support."
+    source_url: "https://docs.turso.tech/sdk/introduction"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Turso Cloud pricing and replication guarantees were not verified in this record."

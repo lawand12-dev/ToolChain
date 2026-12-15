@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:psutil"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "psutil"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.2.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.2.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-02-06"},{"major":"1","status":"eol","released_at":"2013-09-28","snapshot_path":"knowledge/versions/tech-psutil/1.md","migration_url":"https://pypi.org/pypi/psutil/json"},{"major":"2","status":"eol","released_at":"2014-03-10","snapshot_path":"knowledge/versions/tech-psutil/2.md","migration_url":"https://pypi.org/pypi/psutil/json"},{"major":"3","status":"eol","released_at":"2015-06-13","snapshot_path":"knowledge/versions/tech-psutil/3.md","migration_url":"https://pypi.org/pypi/psutil/json"},{"major":"4","status":"eol","released_at":"2016-02-17","snapshot_path":"knowledge/versions/tech-psutil/4.md","migration_url":"https://pypi.org/pypi/psutil/json"},{"major":"5","status":"unknown","released_at":"2016-11-06"},{"major":"6","status":"unknown","released_at":"2024-06-18"},{"major":"7","status":"current","released_at":"2025-02-13"}]}
 fit:
   use_when:
@@ -94,101 +94,101 @@ relationships:
     evidence_ids: ["ev-019"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists psutil version 7.2.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/psutil/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.2", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official giampaolo/psutil release v7.2.2 confirms latest stable version 7.2.2.", source_url: "https://github.com/giampaolo/psutil/releases/tag/v7.2.2", source_tier: "tier1_official_primary", version_scope: "7.2.2", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 423,581,468 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/psutil", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/giampaolo/psutil/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official giampaolo/psutil LICENSE file states BSD-3-Clause terms for psutil.", source_url: "https://raw.githubusercontent.com/giampaolo/psutil/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states BSD-3-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/giampaolo/psutil", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms psutil module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psutil/json","source_tier":"tier2_registry_advisory","version_scope":"7.2.2","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:psutil: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official giampaolo/psutil release v7.2.2 confirms latest stable version 7.2.2.", source_url: "https://github.com/giampaolo/psutil/releases/tag/v7.2.2", source_tier: "tier1_official_primary", version_scope: "7.2.2", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official giampaolo/psutil releases page publishes the psutil release history used for tracked majors, including the 7.x line."
+    source_url: "https://github.com/giampaolo/psutil/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official giampaolo/psutil GitHub repository hosts the psutil source code and README documentation."
+    source_url: "https://github.com/giampaolo/psutil"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:psutil: links.documentation (source: https://github.com/giampaolo/psutil).'
-    source_url: https://github.com/giampaolo/psutil
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest-xdist; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:psutil: PyPI requires_dist of psutil@7.2.2: setuptools; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:psutil: PyPI requires_dist of psutil@7.2.2: wheel; (os_name == "nt" and implementation_name != "pypy") and extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:psutil: PyPI requires_dist of psutil@7.2.2: coverage; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:psutil: PyPI requires_dist of psutil@7.2.2: packaging; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:psutil: PyPI requires_dist of psutil@7.2.2: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:psutil: PyPI requires_dist of psutil@7.2.2: requests; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:psutil: PyPI requires_dist of psutil@7.2.2: ruff; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:psutil: PyPI requires_dist of psutil@7.2.2: sphinx; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:psutil: PyPI requires_dist of psutil@7.2.2: virtualenv; extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:psutil: PyPI requires_dist of psutil@7.2.2: colorama; os_name == "nt" and extra == "dev" (source: https://pypi.org/pypi/psutil/json).'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/psutil/json). pypi releases: major 0 last published 2014-02-06; major 3 first published 2015-06-13; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/psutil/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares pytest under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares pytest-xdist under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official giampaolo/psutil pyproject.toml at tag v7.2.2 declares setuptools>=43."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares wheel under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares coverage under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares packaging under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares pytest-cov under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares requests under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares ruff under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares sphinx under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares virtualenv under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official giampaolo/psutil setup.py at tag v7.2.2 declares colorama under extra \"dev\"."
+    source_url: "https://github.com/giampaolo/psutil/blob/v7.2.2/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.2"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official giampaolo/psutil releases page lists psutil releases with their publication dates."
+    source_url: "https://github.com/giampaolo/psutil/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

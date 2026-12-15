@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:headless-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Headless UI"
 aliases: ["@headlessui/react", "@headlessui/vue"]
@@ -29,7 +29,7 @@ software_status:
   note: "React and Vue packages are separate installs from one repository; pin the framework package you use."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,15 +62,15 @@ security:
 evidence:
   - {id: "ev-001", claim: "The tailwindlabs/headlessui repository distributes Headless UI under the MIT License.", source_url: "https://github.com/tailwindlabs/headlessui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Headless UI site documents unstyled accessible components for React and Vue, including dialogs and menus.", source_url: "https://headlessui.com/react/dialog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @headlessui/react latest stable version 2.2.10 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@headlessui%2freact","source_tier":"tier2_registry_advisory","version_scope":"2.2.10","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40headlessui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tanstack-react-virtual for tech:headless-ui: npm registry dependencies of @headlessui/react@2.2.10: ^3.13.9 (source: https://registry.npmjs.org/%40headlessui%2Freact).'
-    source_url: https://registry.npmjs.org/%40headlessui%2Freact
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tailwindlabs/headlessui release @headlessui/react@v2.2.10 confirms latest stable version 2.2.10.", source_url: "https://github.com/tailwindlabs/headlessui/releases/tag/%40headlessui%2Freact%40v2.2.10", source_tier: "tier1_official_primary", version_scope: "2.2.10", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official tailwindlabs/headlessui releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/tailwindlabs/headlessui/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official tailwindlabs/headlessui releases page lists versioned Headless UI releases with publication dates.", source_url: "https://github.com/tailwindlabs/headlessui/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official @headlessui/react package manifest at @headlessui/react@v2.2.10 declares dependency @tanstack/react-virtual ^3.13.9."
+    source_url: "https://raw.githubusercontent.com/tailwindlabs/headlessui/@headlessui/react@v2.2.10/packages/@headlessui-react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable @headlessui/react and @headlessui/vue versions were not pinned in this revision; check official releases."
   - "Exact behaviour parity between the React and Vue packages per release was not verified in this revision."

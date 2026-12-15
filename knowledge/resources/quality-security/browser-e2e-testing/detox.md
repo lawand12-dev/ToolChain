@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:detox"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Detox"
 aliases: ["wix-detox"]
@@ -39,7 +39,7 @@ software_status:
   note: "Grey-box synchronisation waits for app idle/network before asserting; iOS simulator tests need macOS."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -241,12 +241,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "20.51.3"
     observed_at: '2026-12-13'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:detox: versions.tracked_majors (source: https://registry.npmjs.org/detox).'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official wix/Detox releases page lists versioned releases with publication dates, supporting the tracked-major release dates (20.x)."
+    source_url: "https://github.com/wix/Detox/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "Official wix/Detox detox/package.json at tag 20.51.3 declares \"ajv\": \"^8.6.3\" in dependencies."
     source_url: https://github.com/wix/Detox/blob/20.51.3/detox/package.json
@@ -325,12 +325,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/detox). npm time: major 1 last published 2015-03-11; major 2 first published 2016-06-19; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/detox
-    source_tier: tier2_registry_advisory
+  - id: "ev-018"
+    claim: "Official wix/Detox releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/wix/Detox/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Detox version was not pinned in this entry; check GitHub releases before pinning."
   - "React Native, Xcode, and Android SDK versions constrain which Detox releases you can run; verify per project."

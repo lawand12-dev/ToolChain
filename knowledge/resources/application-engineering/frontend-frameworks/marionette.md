@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:marionette"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Marionette.js"
 aliases: ["Backbone.Marionette"]
@@ -29,7 +29,7 @@ software_status:
   note: "Marionette is maintained for existing Backbone applications; new builds should check current upstream activity."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {target_id: "tech:backbone", relation: "works_with", status: "conditional", conditions: "Marionette v4 applications build on Backbone Models, Collections, Views, and events.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue provides reactive components and templates; Marionette composes Backbone views through Regions and LayoutViews.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:underscore"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Marionette 4.1.3 peerDependencies require underscore ^1.8.3 (and backbone ^1.3.3) per its package.json."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -71,19 +78,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Marionette.js is distributed under the MIT License in the marionettejs/backbone.marionette repository.", source_url: "https://github.com/marionettejs/backbone.marionette/blob/master/license.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Marionette.js documentation describes Application, Regions, LayoutViews, CompositeViews, Behaviors, and view lifecycles on Backbone.", source_url: "https://marionettejs.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms backbone.marionette latest stable version 4.1.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/backbone.marionette","source_tier":"tier2_registry_advisory","version_scope":"4.1.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:marionette: versions.tracked_majors (source: https://registry.npmjs.org/backbone.marionette).'
-    source_url: https://registry.npmjs.org/backbone.marionette
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/backbone.marionette). npm time: major 2 last published 2016-05-31; major 4 first published 2018-06-08; zero publishes since'
-    source_url: https://registry.npmjs.org/backbone.marionette
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official marionettejs/marionette release v4.1.3 confirms latest stable version 4.1.3 (canonical repo; backbone.marionette redirects here).", source_url: "https://github.com/marionettejs/marionette/releases/tag/v4.1.3", source_tier: "tier1_official_primary", version_scope: "4.1.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official marionettejs/marionette releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/marionettejs/marionette/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official marionettejs/marionette releases page lists 4.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/marionettejs/marionette/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official backbone.marionette 4.1.3 package.json lists underscore ^1.8.3 under peerDependencies."
+    source_url: "https://raw.githubusercontent.com/marionettejs/marionette/v4.1.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.1.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the installed backbone.marionette package and official releases."
   - "Current upstream release cadence for backbone.marionette was not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:azure-functions"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@azure/functions"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.17.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.17.1", lts: null, tracked_majors: [{"major": "4", "status": "current", "released_at": "2023-09-26"}]}
 fit:
   use_when:
@@ -46,29 +46,29 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @azure/functions version 4.17.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@azure%2ffunctions", "source_tier": "tier2_registry_advisory", "version_scope": "4.17.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,656,161 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@azure%2Ffunctions", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40azure%2Ffunctions", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official Azure/azure-functions-nodejs-library LICENSE at tag v4.17.1 states @azure/functions is distributed under the MIT License terms.", source_url: "https://github.com/Azure/azure-functions-nodejs-library/blob/v4.17.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.17.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Azure/azure-functions-nodejs-library repository contains the @azure/functions source code and release history.", source_url: "https://github.com/Azure/azure-functions-nodejs-library", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Azure/azure-functions-nodejs-library releases page publishes the 4.x release history used for tracked majors of @azure/functions.", source_url: "https://github.com/Azure/azure-functions-nodejs-library/releases", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:azure documented: The repository describes the Node.js programming model for the Azure Functions runtime on Microsoft Azure.", "source_url": "https://github.com/Azure/azure-functions-nodejs-library", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @azure/functions module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40azure%2Ffunctions","source_tier":"tier2_registry_advisory","version_scope":"4.17.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-functions: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40azure%2Ffunctions).'
-    source_url: https://registry.npmjs.org/%40azure%2Ffunctions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official package.json in Azure/azure-functions-nodejs-library at tag v4.17.1 declares main entry point ./dist/azure-functions.js for @azure/functions.", source_url: "https://github.com/Azure/azure-functions-nodejs-library/blob/v4.17.1/package.json", source_tier: "tier1_official_primary", version_scope: "4.17.1", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official Azure/azure-functions-nodejs-library repository is the Microsoft Azure home of the @azure/functions package."
+    source_url: "https://github.com/Azure/azure-functions-nodejs-library"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:azure-functions: npm registry dependencies of @azure/functions@4.17.1: ^0.7.0 (source: https://registry.npmjs.org/%40azure%2Ffunctions).'
-    source_url: https://registry.npmjs.org/%40azure%2Ffunctions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in Azure/azure-functions-nodejs-library at tag v4.17.1 lists cookie ^0.7.0 as a dependency of @azure/functions."
+    source_url: "https://github.com/Azure/azure-functions-nodejs-library/blob/v4.17.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.17.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Azure/azure-functions-nodejs-library repository documents the @azure/functions library for Azure Functions."
+    source_url: "https://github.com/Azure/azure-functions-nodejs-library"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:azure-functions: links.documentation (source: https://github.com/Azure/azure-functions-nodejs-library).'
-    source_url: https://github.com/Azure/azure-functions-nodejs-library
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

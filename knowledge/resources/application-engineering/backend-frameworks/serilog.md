@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:serilog"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Serilog"
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   purl: "pkg:nuget/Serilog"
 links:
   official_site: "https://serilog.net/"
-  documentation: null
+  documentation: "https://github.com/serilog/serilog/wiki/Getting-Started"
   repository: "https://github.com/serilog/serilog"
   changelog: null
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -86,13 +86,13 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "The serilog/serilog repository publishes Serilog under the Apache License 2.0.", source_url: "https://github.com/serilog/serilog", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Serilog site and repository describe structured logging, enrichment, and sink packages via NuGet.", source_url: "https://serilog.net/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 4.4.2 confirmed via NuGet Serilog package versions: highest stable (non-prerelease) version is 4.4.2; the only later entries are 4.4.3-dev-* prerelease builds (flat-container index). (accessed 2026-12-12).", "source_url": "https://www.nuget.org/packages/Serilog", "source_tier": "tier1_official_primary", "version_scope": "4.4.2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:serilog: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/serilog/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/serilog/index.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official serilog/serilog release Serilog/v4.4.2 publishes Serilog version 4.4.2.", source_url: "https://github.com/serilog/serilog/releases/tag/Serilog%2Fv4.4.2", source_tier: "tier1_official_primary", version_scope: "4.4.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official serilog/serilog releases page publishes the Serilog release history used for tracked majors."
+    source_url: "https://github.com/serilog/serilog/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Serilog version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Individual sink package maintenance and versions were not verified in this record; vet each sink before production use."

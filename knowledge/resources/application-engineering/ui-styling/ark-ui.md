@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ark-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ark UI"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,8 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ark UI is distributed under the MIT License in the chakra-ui/ark repository on GitHub.", source_url: "https://github.com/chakra-ui/ark/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ark UI documentation covers installation per framework, headless components, state machines, styling parts, and accessibility guides.", source_url: "https://ark-ui.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @ark-ui/react latest stable version 5.40.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@ark-ui%2freact","source_tier":"tier2_registry_advisory","version_scope":"5.40.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40ark-ui%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official chakra-ui/ark release @ark-ui/react@5.40.3 confirms @ark-ui/react version 5.40.3.", source_url: "https://github.com/chakra-ui/ark/releases/tag/%40ark-ui%2Freact%405.40.3", source_tier: "tier1_official_primary", version_scope: "5.40.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official chakra-ui/ark releases page lists versioned releases with publication dates, supporting the tracked-major release dates (5.x).", source_url: "https://github.com/chakra-ui/ark/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Ark UI releases."
   - "Ark UI framework-package version alignment across React, Solid, Vue, and Svelte was not pinned here."

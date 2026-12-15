@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hatchling"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "hatchling"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "hatchling", github_repo: "pypa/hatch"}
 links:
   official_site: "https://hatch.pypa.io/latest/"
-  documentation: null
+  documentation: "https://hatch.pypa.io/"
   repository: "https://github.com/pypa/hatch"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.33.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.33.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-01-09"}, {major: "1", status: "current", released_at: "2022-05-18"}]}
 fit:
   use_when:
@@ -57,44 +57,44 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists hatchling version 1.33.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/hatchling/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.33.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 430,153,364 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/hatchling", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hatchling: versions.tracked_majors (source: https://pypi.org/pypi/hatchling/json).'
-    source_url: https://pypi.org/pypi/hatchling/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pypa/hatch LICENSE.txt at hatchling-v1.33.0 states MIT license terms.", source_url: "https://github.com/pypa/hatch/blob/hatchling-v1.33.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.33.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pypa/hatch releases page publishes versioned releases and release activity for hatchling.", source_url: "https://github.com/pypa/hatch/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pypa/hatch releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/pypa/hatch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pypa/hatch repository contains the hatchling source code and project documentation."
+    source_url: "https://github.com/pypa/hatch"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hatchling: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pypa/hatch).'
-    source_url: https://github.com/pypa/hatch
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pypa/hatch backend/pyproject.toml at hatchling-v1.33.0 declares packaging as a dependency of hatchling@1.33.0."
+    source_url: "https://github.com/pypa/hatch/blob/hatchling-v1.33.0/backend/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: packaging>=24.2 (source: https://pypi.org/pypi/hatchling/json).'
-    source_url: https://pypi.org/pypi/hatchling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pypa/hatch backend/pyproject.toml at hatchling-v1.33.0 declares pathspec as a dependency of hatchling@1.33.0."
+    source_url: "https://github.com/pypa/hatch/blob/hatchling-v1.33.0/backend/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: pathspec>=0.10.1 (source: https://pypi.org/pypi/hatchling/json).'
-    source_url: https://pypi.org/pypi/hatchling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pypa/hatch backend/pyproject.toml at hatchling-v1.33.0 declares tomli as a dependency of hatchling@1.33.0."
+    source_url: "https://github.com/pypa/hatch/blob/hatchling-v1.33.0/backend/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: tomli>=1.2.2; python_version < "3.11" (source: https://pypi.org/pypi/hatchling/json).'
-    source_url: https://pypi.org/pypi/hatchling/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pypa/hatch backend/pyproject.toml at hatchling-v1.33.0 declares tomlkit as a dependency of hatchling@1.33.0."
+    source_url: "https://github.com/pypa/hatch/blob/hatchling-v1.33.0/backend/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:hatchling: PyPI requires_dist of hatchling@1.33.0: tomlkit>=0.11.1 (source: https://pypi.org/pypi/hatchling/json).'
-    source_url: https://pypi.org/pypi/hatchling/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pypa/hatch). README for pypa/hatch describes “Modern, extensible Python build backend.” (heading: Hatch); install tokens seen: pip.'
     source_url: https://github.com/pypa/hatch

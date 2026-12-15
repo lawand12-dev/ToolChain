@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:astropy"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "astropy"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 8.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "8.0.3", lts: null, tracked_majors: [{"major": "8", "status": "current", "released_at": "2026-06-16"}]}
 fit:
   use_when:
@@ -140,166 +140,166 @@ relationships:
     evidence_ids: ["ev-030"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists astropy version 8.0.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/astropy/json", "source_tier": "tier2_registry_advisory", "version_scope": "8.0.3", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official astropy/astropy LICENSE.rst at v8.0.3 states the three-clause BSD terms recorded for Astropy.", source_url: "https://github.com/astropy/astropy/blob/v8.0.3/LICENSE.rst", source_tier: "tier1_official_primary", version_scope: "8.0.3", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 4,673,013 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/astropy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/astropy/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms astropy module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/astropy/json","source_tier":"tier2_registry_advisory","version_scope":"8.0.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:astropy: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/astropy/astropy).'
-    source_url: https://github.com/astropy/astropy
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official astropy/astropy releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/astropy/astropy/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official astropy/astropy release v8.0.3 confirms version 8.0.3.", source_url: "https://github.com/astropy/astropy/releases/tag/v8.0.3", source_tier: "tier1_official_primary", version_scope: "8.0.3", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official astropy/astropy repository is the Astropy project repository."
+    source_url: "https://github.com/astropy/astropy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:astropy: PyPI requires_dist of astropy@8.0.3: numpy>=2.0 (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares numpy for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:astropy: PyPI requires_dist of astropy@8.0.3: packaging>=25.0 (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares packaging for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:astropy: PyPI requires_dist of astropy@8.0.3: PyYAML>=6.0.0 (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares PyYAML for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:astropy: PyPI requires_dist of astropy@8.0.3: scipy>=1.13; extra == "recommended" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares scipy for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:astropy: PyPI requires_dist of astropy@8.0.3: matplotlib>=3.8.4; extra == "recommended" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares matplotlib for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:astropy: PyPI requires_dist of astropy@8.0.3: narwhals>=1.42.0; extra == "recommended" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares narwhals for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:astropy: PyPI requires_dist of astropy@8.0.3: ipython>=8.0.0; extra == "ipython" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares ipython for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:astropy: PyPI requires_dist of astropy@8.0.3: pandas>=2.2.2; extra == "jupyter" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pandas for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:astropy: PyPI requires_dist of astropy@8.0.3: dask[dataframe]>=2024.8.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares dask[dataframe] for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:astropy: PyPI requires_dist of astropy@8.0.3: h5py>=3.11.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares h5py for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:astropy: PyPI requires_dist of astropy@8.0.3: pyarrow>=16.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pyarrow for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:astropy: PyPI requires_dist of astropy@8.0.3: beautifulsoup4>=4.11.2; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares beautifulsoup4 for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:bleach for tech:astropy: PyPI requires_dist of astropy@8.0.3: bleach>=3.2.1; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares bleach for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:sortedcontainers for tech:astropy: PyPI requires_dist of astropy@8.0.3: sortedcontainers>=2.1.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares sortedcontainers for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:astropy: PyPI requires_dist of astropy@8.0.3: pytz>=2016.10; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pytz for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:astropy: PyPI requires_dist of astropy@8.0.3: fsspec[http,s3]>=2023.4.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares fsspec[http,s3] for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:astropy: PyPI requires_dist of astropy@8.0.3: s3fs>=2023.4.0; extra == "all" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares s3fs for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:astropy: PyPI requires_dist of astropy@8.0.3: coverage>=7.2.0; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares coverage for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:hypothesis for tech:astropy: PyPI requires_dist of astropy@8.0.3: hypothesis>=6.84.0; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares hypothesis for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:astropy: PyPI requires_dist of astropy@8.0.3: pytest>=8.0.1; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pytest for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:astropy: PyPI requires_dist of astropy@8.0.3: pytest-cov>=2.3.1; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pytest-cov for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:astropy: PyPI requires_dist of astropy@8.0.3: pytest-xdist>=3.6.0; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares pytest-xdist for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:threadpoolctl for tech:astropy: PyPI requires_dist of astropy@8.0.3: threadpoolctl>=3.0.0; extra == "test" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares threadpoolctl for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:astropy: PyPI requires_dist of astropy@8.0.3: sphinx<9,>=8.2.0; extra == "docs" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares sphinx for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:astropy: PyPI requires_dist of astropy@8.0.3: Jinja2>=3.1.3; extra == "docs" (source: https://pypi.org/pypi/astropy/json).'
-    source_url: https://pypi.org/pypi/astropy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official astropy/astropy pyproject.toml at v8.0.3 declares Jinja2 for astropy@8.0.3."
+    source_url: "https://github.com/astropy/astropy/blob/v8.0.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cdktf"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CDKTF"
 aliases: ["Terraform CDK"]
@@ -39,7 +39,7 @@ software_status:
   note: "MPL-2.0 upstream; versions pin together with the Terraform binary/provider versions in synthesised projects."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Multi-cloud Terraform-backend alternative to the AWS-only CDK: constructs in code, but deployed via Terraform providers/state."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pulumi"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CDKTF defines Terraform constructs in code and deploys via Terraform state, while Pulumi defines cloud resources directly in programming languages through its own engine."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms hashicorp/terraform-cdk latest stable version 0.21.0 (accessed 2026-12-12)."
-    source_url: https://github.com/hashicorp/terraform-cdk/releases/tag/v0.21.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official hashicorp/terraform-cdk release v0.21.0 publishes CDKTF version 0.21.0."
+    source_url: "https://github.com/hashicorp/terraform-cdk/releases/tag/v0.21.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.21.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cdktf: versions.tracked_majors (source: https://github.com/hashicorp/terraform-cdk/releases).'
-    source_url: https://github.com/hashicorp/terraform-cdk/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official hashicorp/terraform-cdk releases page publishes the CDKTF release history used for tracked majors."
+    source_url: "https://github.com/hashicorp/terraform-cdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Pulumi site describes Pulumi infrastructure as code in any language, writing infrastructure in TypeScript, Python, Go, C#, Java, or YAML."
+    source_url: "https://www.pulumi.com/product/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable CDKTF/Terraform version pairing is not pinned here; check hashicorp/terraform-cdk releases and pin exact versions in projects."
 spec:

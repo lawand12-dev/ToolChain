@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:flipt"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Flipt"
 aliases: []
@@ -45,7 +45,7 @@ software_status:
   note: "GPL-3.0 server with MIT-licensed client SDKs per the repository README; hosted Pro is a separate commercial tier."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -79,6 +79,20 @@ relationships:
     conditions: "Git-native open-source flag service alternative to LaunchDarkly SaaS, with flat-price hosted Pro."
     status: "conditional"
     evidence_ids: ["ev-002", "ev-003"]
+  - target_id: "tech:openfeature"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flipt documentation provides an OpenFeature integration overview for Flipt."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flipt v2 storage documentation states Flipt v2 stores all of its resources in git repositories."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -110,18 +124,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "2.14.2"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:flipt: versions.tracked_majors (source: https://github.com/flipt-io/flipt/releases).'
-    source_url: https://github.com/flipt-io/flipt/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official flipt-io/flipt releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/flipt-io/flipt/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official flipt-io/flipt releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/flipt-io/flipt/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/flipt-io/flipt/releases?per_page=100&page=1). github releases flipt-io/flipt: major 0 last tag v0.18.1 published 2020-09-30; major 2 first tag…'
-    source_url: https://api.github.com/repos/flipt-io/flipt/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Flipt documentation provides an overview of OpenFeature and Flipt OpenFeature integrations."
+    source_url: "https://docs.flipt.io/v2/integration/openfeature"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Flipt storage documentation states Flipt v2 stores all of its resources in git repositories."
+    source_url: "https://docs.flipt.io/v2/configuration/storage.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted Pro plan limits beyond the pricing-page summary were not pinned here."
   - "Only-vs-or-later GPL grant wording beyond the GPLv3 LICENSE text was not pinned here."

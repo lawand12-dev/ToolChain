@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:asterisk"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Asterisk"
 aliases: ["Asterisk PBX", "Asterisk Project"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ fit:
 relationships:
   - {target_id: "tech:webrtc", relation: "works_with", status: "conditional", conditions: "Asterisk bridges WebRTC endpoints to SIP/PSTN channels through its channel drivers when configured.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "LiveKit serves browser WebRTC SFU media; Asterisk serves PBX/telephony channels and applications.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:openssl"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Building Asterisk from source lists openssl-devel among its install dependencies."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -84,18 +91,24 @@ evidence:
   - {id: "ev-001", claim: "Asterisk is distributed under GPL version 2 per the LICENSE file in asterisk/asterisk, with alternative licenses available from Sangoma.", source_url: "https://github.com/asterisk/asterisk/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Asterisk site and documentation describe Asterisk as a free and open-source framework for building communications applications, sponsored by Sangoma.", source_url: "https://docs.asterisk.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 24.0.0 confirmed via Official Asterisk downloads server: 'Change Log for Release asterisk-24.0.0' with tarball asterisk-24.0.0.tar.gz (newest mainline); LTS line is at 22.12.0 and the 21/20 lines at 21.12.3/20.22.0 in the same index.…", "source_url": "https://downloads.asterisk.org/pub/telephony/asterisk/ChangeLog-24-current.md", "source_tier": "tier1_official_primary", "version_scope": "24.0.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:asterisk: versions.tracked_majors (source: https://github.com/asterisk/asterisk/releases).'
-    source_url: https://github.com/asterisk/asterisk/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official asterisk/asterisk releases page publishes the 24.x release history used for tracked majors."
+    source_url: "https://github.com/asterisk/asterisk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official asterisk/asterisk releases page lists versioned Asterisk releases."
+    source_url: "https://github.com/asterisk/asterisk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Asterisk README lists openssl-devel among the dependencies installed by package managers for building Asterisk from source."
+    source_url: "https://raw.githubusercontent.com/asterisk/asterisk/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/asterisk/asterisk/releases?per_page=100&page=1). github releases asterisk/asterisk: major 16 last tag 16.30.1 published 2023-07-07; major 22 fi…'
-    source_url: https://api.github.com/repos/asterisk/asterisk/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Asterisk releases."
   - "Certified Asterisk versus community Asterisk support boundaries were not pinned in this revision."

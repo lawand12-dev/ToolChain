@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langchain-openai"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@langchain/openai"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.8.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.8.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-11-23"}, {major: "1", status: "current", released_at: "2025-10-17"}]}
 fit:
   use_when:
@@ -46,28 +46,28 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @langchain/openai version 1.8.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@langchain%2fopenai", "source_tier": "tier2_registry_advisory", "version_scope": "1.8.8", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official langchain-ai/langchainjs libs/providers/langchain-openai/package.json at @langchain/openai@1.8.8 lists @langchain/openai version 1.8.8 under the MIT license.", source_url: "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json", source_tier: "tier1_official_primary", version_scope: "1.8.8", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 5,867,061 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@langchain%2Fopenai", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:openai-api documented: The package contains LangChain.js integrations for OpenAI through their SDK, including ChatOpenAI for interfacing with OpenAI models.", "source_url": "https://www.npmjs.com/package/@langchain/openai", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @langchain/openai module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40langchain%2Fopenai","source_tier":"tier2_registry_advisory","version_scope":"1.8.8","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:langchain-openai: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40langchain%2Fopenai).'
-    source_url: https://registry.npmjs.org/%40langchain%2Fopenai
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official langchain-ai/langchainjs libs/providers/langchain-openai/package.json at @langchain/openai@1.8.8 defines ESM and CJS entry points for @langchain/openai through its module/import and main/require fields.", source_url: "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json", source_tier: "tier1_official_primary", version_scope: "1.8.8", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official langchain-ai/langchainjs directory at libs/providers/langchain-openai is the @langchain/openai package documentation and source directory linked from the package."
+    source_url: "https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-openai/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:langchain-openai: links.repository (source: https://github.com/langchain-ai/langchainjs).'
-    source_url: https://github.com/langchain-ai/langchainjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official langchain-ai/langchainjs repository hosts the @langchain/openai package source under libs/providers/langchain-openai."
+    source_url: "https://github.com/langchain-ai/langchainjs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:langchain-openai: npm registry dependencies of @langchain/openai@1.8.8: ^4.6.6 (source: https://registry.npmjs.org/%40langchain%2Fopenai).'
-    source_url: https://registry.npmjs.org/%40langchain%2Fopenai
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official langchain-ai/langchainjs libs/providers/langchain-openai/package.json at @langchain/openai@1.8.8 lists zod ^4.6.6 as a dependency of @langchain/openai."
+    source_url: "https://github.com/langchain-ai/langchainjs/blob/%40langchain/openai@1.8.8/libs/providers/langchain-openai/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/langchain-ai/langchainjs). README at libs/providers/langchain-openai/README.md: ''This package contains the LangChain.js integrations for OpenAI through their SDK.'' and ''…'
     source_url: https://github.com/langchain-ai/langchainjs

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tokio"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Tokio"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Dominant Rust async runtime; most async Rust networking crates target Tokio first."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.54.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "1.54.2", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build async Rust network services, clients, or servers and want the ecosystem-default runtime with scheduler, IO driver, and timers."
@@ -41,11 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Tokio is a runtime library for Rust async/await programs, selected via Cargo features.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:axum", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Axum is built on Tokio and Tower for async HTTP services.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:cargo", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "The Tokio tutorial creates the project with cargo new and adds tokio as a Cargo dependency.", status: "verified", evidence_ids: ["ev-004"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": ["network_outbound", "filesystem_read_write"], "trust_notes": "Tokio tasks run in-process with full process privileges; bound blocking work with spawn_blocking and keep tokio and its IO crates patched via Cargo.lock."}
 evidence:
   - {"id": "ev-001", "claim": "The tokio-rs/tokio repository LICENSE states Tokio is distributed under the MIT License.", "source_url": "https://github.com/tokio-rs/tokio/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Tokio documentation describes Tokio as an async runtime with a multi-threaded scheduler, asynchronous IO, timers, and synchronisation primitives.", "source_url": "https://tokio.rs/tokio/tutorial", "source_tier": "tier1_official_primary", "version_scope": "1.x", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.54.2 confirmed via crates.io tokio crate page: Install section tokio = \"1.54.2\"; supported-Rust table lists 1.54 to now. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/tokio", "source_tier": "tier1_official_primary", "version_scope": "1.54.2", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official Tokio Hello Tokio tutorial starts by generating a new crate with cargo new and adding tokio as a Cargo dependency.", source_url: "https://tokio.rs/tokio/tutorial/hello-tokio", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest stable Tokio 1.x minor was not recorded; pin the tokio crate version and features in Cargo.lock before production."
 spec:

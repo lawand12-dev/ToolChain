@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:astro"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Astro"
 aliases:
@@ -61,7 +61,7 @@ software_status:
   note: "Actively maintained; supports Content Layer collections, Server Islands, Actions, and official Starlight docs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -199,84 +199,84 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "current"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official withastro/astro releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/withastro/astro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official withastro/astro releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/withastro/astro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares cookie as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares devalue as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:astro: npm registry dependencies of astro@7.5.1: cookie ^2.0.2 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares es-module-lexer as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:devalue for tech:astro: npm registry dependencies of astro@7.5.1: devalue ^6.0.4 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares magic-string as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:es-module-lexer for tech:astro: npm registry dependencies of astro@7.5.1: es-module-lexer ^3.0.5 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares p-limit as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:astro: npm registry dependencies of astro@7.5.1: magic-string ^1.4.5 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares p-queue as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:p-limit for tech:astro: npm registry dependencies of astro@7.5.1: p-limit ^7.3.3 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares picomatch as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:p-queue for tech:astro: npm registry dependencies of astro@7.5.1: p-queue ^10.0.0 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares rolldown as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:astro: npm registry dependencies of astro@7.5.1: picomatch ^4.0.7 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares shiki as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:rolldown for tech:astro: npm registry dependencies of astro@7.5.1: rolldown ~1.4.0 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares smol-toml as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:shiki for tech:astro: npm registry dependencies of astro@7.5.1: shiki ^4.6.1 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official withastro/astro packages/astro/package.json at astro@7.5.1 declares zod as a dependency of astro@7.5.1."
+    source_url: "https://github.com/withastro/astro/blob/astro@7.5.1/packages/astro/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:smol-toml for tech:astro: npm registry dependencies of astro@7.5.1: smol-toml ^1.9.1 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:astro: npm registry dependencies of astro@7.5.1: zod ^4.6.7 (source: https://registry.npmjs.org/astro).'
-    source_url: https://registry.npmjs.org/astro
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Adapter-specific edge runtime feature parity (such as streaming Server Islands) varies slightly across Cloudflare, Vercel, Netlify, and Node adapters."
 spec:

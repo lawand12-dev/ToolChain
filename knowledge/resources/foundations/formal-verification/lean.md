@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lean"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Lean"
 aliases: ["Lean 4", "Lean theorem prover"]
@@ -35,7 +35,7 @@ software_status:
   note: "Lean 4 is the current language line; releases are frequent and tracked on the official GitHub releases page."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:haskell", relation: "alternative_to", conditions: "Haskell offers strong static functional typing but not Lean's dependent-type theorem proving for executable code.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ocaml", relation: "alternative_to", conditions: "OCaml is a mainstream ML-family functional language without Lean's built-in interactive theorem prover.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vscode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The official Lean 4 VS Code extension provides VS Code support for Lean 4."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -66,13 +73,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official leanprover/lean4 repository describes Lean 4 as a programming language and theorem prover under the Apache-2.0 licence.", source_url: "https://github.com/leanprover/lean4", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Lean site describes Lean as a functional language compiling to native code whose dependent type system states and proves specifications.", source_url: "https://lean-lang.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms leanprover/lean4 latest stable version 4.36.0 (accessed 2026-12-12).","source_url":"https://github.com/leanprover/lean4/releases/tag/v4.36.0","source_tier":"tier2_registry_advisory","version_scope":"4.36.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lean: versions.tracked_majors (source: https://github.com/leanprover/lean4/releases).'
-    source_url: https://github.com/leanprover/lean4/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official leanprover/lean4 release v4.36.0 confirms latest stable version 4.36.0.", source_url: "https://github.com/leanprover/lean4/releases/tag/v4.36.0", source_tier: "tier1_official_primary", version_scope: "4.36.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official leanprover/lean4 releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/leanprover/lean4/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lean 4 VS Code extension repository states the extension provides VS Code support for the Lean 4 theorem prover and programming language."
+    source_url: "https://github.com/leanprover/vscode-lean4"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Lean 4 minor release was not pinned in this record; check the official releases page before pinning a toolchain version."
   - "Library coverage and long-term maintenance vary across the community Lean ecosystem; verify each package you depend on."

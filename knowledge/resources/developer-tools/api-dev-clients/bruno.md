@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bruno"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Bruno"
 aliases: ["usebruno", "bru-cli", "@usebruno/cli"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained local-first Postman alternative with headless @usebruno/cli runner; v4.4.0 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -170,78 +170,78 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:apidevtools-json-schema-ref-parser for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: @apidevtools/json-schema-ref-parser 14.2.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official usebruno/bruno packages/bruno-electron/package.json at v4.4.0 declares @apidevtools/json-schema-ref-parser as a dependency of the bruno Electron workspace package."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-electron/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aws-sdk-credential-providers for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: @aws-sdk/credential-providers 3.1019.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares @aws-sdk/credential-providers as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: axios 1.21.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares axios as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:chai for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: chai ^4.3.7 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares chai as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: chalk ^3.0.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares chalk as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: csv-parse ^5.5.6 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
     source_url: https://registry.npmjs.org/%40usebruno%2Fcli
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: debug ^4.4.3 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-011"
+    claim: "Official usebruno/bruno packages/bruno-requests/package.json at v4.4.0 declares debug as a dependency of @usebruno/requests."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-requests/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: fs-extra ^10.1.0 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares fs-extra as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: js-yaml 4.3.2 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares js-yaml as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: lodash 4.18.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares lodash as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:qs for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: qs 6.16.1 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares qs as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: yargs ^17.6.2 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares yargs as a dependency of @usebruno/cli."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact feature boundary between the open-source MIT build and commercial Golden/Pro/Enterprise tiers can shift across major releases and should be checked on usebruno.com."
 spec:

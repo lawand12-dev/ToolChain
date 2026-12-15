@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kedro"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Kedro"
 aliases: ["kedro"]
@@ -41,7 +41,7 @@ software_status:
   note: "Project scaffolding plus pipeline execution: nodes, a data catalog, and sessions separate logic from I/O configuration."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -175,163 +175,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The kedro-org/kedro repository is Apache-2.0 licensed and presents Kedro as a framework for data science pipelines.", "source_url": "https://github.com/kedro-org/kedro", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Kedro documentation covers projects, pipelines and nodes, the data catalog, and running pipelines with sessions.", "source_url": "https://docs.kedro.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms kedro latest stable version 1.9.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kedro/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kedro: versions.tracked_majors (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official kedro-org/kedro release 1.9.0 confirms version 1.9.0.", source_url: "https://github.com/kedro-org/kedro/releases/tag/1.9.0", source_tier: "tier1_official_primary", version_scope: "1.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official kedro-org/kedro releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/kedro-org/kedro/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares attrs for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:kedro: PyPI requires_dist of kedro@1.9.0: attrs>=21.3 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares build for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:kedro: PyPI requires_dist of kedro@1.9.0: build>=0.7.0 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares click for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:kedro: PyPI requires_dist of kedro@1.9.0: click>=8.2 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares fsspec for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:kedro: PyPI requires_dist of kedro@1.9.0: fsspec>=2021.4 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares gitpython for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for tech:kedro: PyPI requires_dist of kedro@1.9.0: gitpython>=3.0 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares more_itertools for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:more-itertools for tech:kedro: PyPI requires_dist of kedro@1.9.0: more_itertools>=8.14.0 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares omegaconf for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:kedro: PyPI requires_dist of kedro@1.9.0: omegaconf>=2.1.1 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares PyYAML for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:kedro: PyPI requires_dist of kedro@1.9.0: PyYAML<7.0,>=4.2 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares rich for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:kedro: PyPI requires_dist of kedro@1.9.0: rich<16.0,>=12.0 (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares tomli-w for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:kedro: PyPI requires_dist of kedro@1.9.0: tomli-w (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares beautifulsoup4 for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for tech:kedro: PyPI requires_dist of kedro@1.9.0: beautifulsoup4>=4.13.0; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares behave for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:behave for tech:kedro: PyPI requires_dist of kedro@1.9.0: behave<2.0,>=1.2.6; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares coverage[toml] for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:kedro: PyPI requires_dist of kedro@1.9.0: coverage[toml]; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares fastapi for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:kedro: PyPI requires_dist of kedro@1.9.0: fastapi>=0.100.0; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares ipython for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:kedro: PyPI requires_dist of kedro@1.9.0: ipython<10.0,>=8.10; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares markdownify for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:markdownify for tech:kedro: PyPI requires_dist of kedro@1.9.0: markdownify>=1.2.0; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares mypy for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:kedro: PyPI requires_dist of kedro@1.9.0: mypy<3,>=1; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pandas for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:kedro: PyPI requires_dist of kedro@1.9.0: pandas<4.0,>=2.0; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pydantic for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:kedro: PyPI requires_dist of kedro@1.9.0: pydantic; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pytest-cov for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:kedro: PyPI requires_dist of kedro@1.9.0: pytest-cov<8,>=3; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pytest-mock for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:kedro: PyPI requires_dist of kedro@1.9.0: pytest-mock<4.0,>=1.7.1; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pytest-xdist[psutil] for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:kedro: PyPI requires_dist of kedro@1.9.0: pytest-xdist[psutil]<4.0,>=2.2.1; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares pytest for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:kedro: PyPI requires_dist of kedro@1.9.0: pytest<10.0,>=7.2; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares s3fs for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:kedro: PyPI requires_dist of kedro@1.9.0: s3fs<2026.10,>=2021.4; extra == "test" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official kedro-org/kedro pyproject.toml at 1.9.0 declares uvicorn for kedro@1.9.0."
+    source_url: "https://github.com/kedro-org/kedro/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:kedro: PyPI requires_dist of kedro@1.9.0: uvicorn>=0.20.0; extra == "server" (source: https://pypi.org/pypi/kedro/json).'
-    source_url: https://pypi.org/pypi/kedro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Catalog/dataset integrations and session APIs evolve across majors; pin kedro with the dataset plugins your project uses."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

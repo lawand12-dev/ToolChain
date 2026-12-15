@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:aider-polyglot-benchmark"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Aider Polyglot Benchmark"
 aliases: ["aider polyglot", "polyglot benchmark"]
@@ -35,7 +35,7 @@ software_status:
   note: "Polyglot Exercism-derived benchmark (225 exercises in recent descriptions) measuring LLM edit-and-test ability across languages."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "Aider and its benchmark harness are Python, and Python is one of the benchmark's exercise languages.", status: "verified", evidence_ids: ["ev-001"]}
   - {target_id: "resource:swe-bench", relation: "works_with", conditions: "Polyglot benchmark scores complement SWE-bench: editing exercises versus real-repository issue repair.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The polyglot benchmark includes Go exercises among its language tracks."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "network_access"]
@@ -63,19 +70,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Aider-AI/aider repository publishes Aider and its polyglot benchmark under the Apache-2.0 licence.", source_url: "https://github.com/Aider-AI/aider", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Aider leaderboards documentation describes the polyglot benchmark, scoring, and model results across languages.", source_url: "https://aider.chat/docs/leaderboards/", source_tier: "tier1_official_primary", version_scope: "current docs", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms Aider-AI/aider latest stable version 0.86.0 (accessed 2026-12-12).","source_url":"https://github.com/Aider-AI/aider/releases/tag/v0.86.0","source_tier":"tier2_registry_advisory","version_scope":"0.86.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:aider-polyglot-benchmark: links.repository (source: https://github.com/Aider-AI/aider).'
-    source_url: https://github.com/Aider-AI/aider
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Aider-AI/aider release v0.86.0 confirms latest Aider release 0.86.0 for this benchmark record.", source_url: "https://github.com/Aider-AI/aider/releases/tag/v0.86.0", source_tier: "tier1_official_primary", version_scope: "0.86.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Aider-AI/aider repository publishes Aider and its polyglot benchmark harness."
+    source_url: "https://github.com/Aider-AI/aider"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:aider-polyglot-benchmark: versions.tracked_majors (source: https://github.com/Aider-AI/aider/releases).'
-    source_url: https://github.com/Aider-AI/aider/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Aider-AI/aider releases page publishes versioned Aider releases."
+    source_url: "https://github.com/Aider-AI/aider/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Aider leaderboards page states the polyglot benchmark tests LLMs on Exercism exercises across C++, Go, Java, JavaScript, Python, and Rust."
+    source_url: "https://aider.chat/docs/leaderboards/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable release, exercise count, and exact benchmark runner commands were not pinned for this record on 2026-12-11; cite the harness version you ran."
 spec:

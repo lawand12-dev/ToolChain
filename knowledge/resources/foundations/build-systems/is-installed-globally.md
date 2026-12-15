@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:is-installed-globally"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "is-installed-globally"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "is-installed-globally", github_repo: "sindresorhus/is-installed-globally"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/is-installed-globally"
   repository: "https://github.com/sindresorhus/is-installed-globally"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-25"},{"major":"1","status":"current","released_at":"2023-11-06"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists is-installed-globally version 1.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/is-installed-globally", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,609,788 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/is-installed-globally", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms is-installed-globally module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/is-installed-globally","source_tier":"tier2_registry_advisory","version_scope":"1.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:is-installed-globally: maintainer.name, maintainer.type (source: https://registry.npmjs.org/is-installed-globally).'
-    source_url: https://registry.npmjs.org/is-installed-globally
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sindresorhus/is-installed-globally license at v1.0.1 states MIT license terms.", source_url: "https://github.com/sindresorhus/is-installed-globally/blob/v1.0.1/license", source_tier: "tier1_official_primary", version_scope: "1.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/is-installed-globally releases page publishes versioned releases and release activity for is-installed-globally.", source_url: "https://github.com/sindresorhus/is-installed-globally/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official sindresorhus/is-installed-globally release v1.0.1 confirms latest stable version 1.0.1.", source_url: "https://github.com/sindresorhus/is-installed-globally/releases/tag/v1.0.1", source_tier: "tier1_official_primary", version_scope: "1.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/is-installed-globally repository contains the is-installed-globally source code and project documentation."
+    source_url: "https://github.com/sindresorhus/is-installed-globally"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/is-installed-globally). npm time: major 0 last published 2021-01-17; major 1 first published 2023-11-06; zero publishes since'
-    source_url: https://registry.npmjs.org/is-installed-globally
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sindresorhus/is-installed-globally releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/sindresorhus/is-installed-globally/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cucumber/cucumber-js package.json at v13.3.0 declares is-installed-globally as a dependency of @cucumber/cucumber@13.3.0."
+    source_url: "https://github.com/cucumber/cucumber-js/blob/v13.3.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cucumber for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:cucumber -requires(unknown)-> tech:is-installed-globally (ev-008 on tech:cucumber); re-fetched evidence_url…'
-    source_url: https://registry.npmjs.org/%40cucumber%2Fcucumber
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official cypress-io/cypress cli/package.json at HEAD declares is-installed-globally as a dependency of cypress."
+    source_url: "https://github.com/cypress-io/cypress/blob/HEAD/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:cypress for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:cypress -requires(unknown)-> tech:is-installed-globally (ev-012 on tech:cypress); re-fetched evidence_url…'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sverweij/dependency-cruiser package.json at v18.9.1 declares is-installed-globally as a dependency of dependency-cruiser@18.9.1."
+    source_url: "https://github.com/sverweij/dependency-cruiser/blob/v18.9.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:dependency-cruiser for tech:is-installed-globally: Reciprocity draft: reverse of original catalog edge tech:dependency-cruiser -requires(unknown)-> tech:is-installed-globally (ev-009 on…'
-    source_url: https://registry.npmjs.org/dependency-cruiser
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

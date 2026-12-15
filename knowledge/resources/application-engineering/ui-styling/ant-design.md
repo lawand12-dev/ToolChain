@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ant-design"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ant Design"
 aliases: ["antd", "Ant Design React"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,21 +78,21 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ant Design is distributed under the MIT License in the ant-design/ant-design repository on GitHub.", source_url: "https://github.com/ant-design/ant-design/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Ant Design describes its purpose, installation, and core APIs at the official site.", source_url: "https://ant.design/docs/react/getting-started/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms antd latest stable version 6.7.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/antd","source_tier":"tier2_registry_advisory","version_scope":"6.7.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/antd", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/antd", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:ant-design: npm registry dependencies of antd@6.7.3: ^2.1.1 (source: https://registry.npmjs.org/antd).'
-    source_url: https://registry.npmjs.org/antd
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ant-design/ant-design release 6.7.3 confirms latest stable version 6.7.3.", source_url: "https://github.com/ant-design/ant-design/releases/tag/6.7.3", source_tier: "tier1_official_primary", version_scope: "6.7.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ant-design/ant-design releases page publishes the 6.x release history used for tracked majors.", source_url: "https://github.com/ant-design/ant-design/releases", source_tier: "tier1_official_primary", version_scope: "6.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official ant-design/ant-design releases page lists versioned antd releases with publication dates.", source_url: "https://github.com/ant-design/ant-design/releases", source_tier: "tier1_official_primary", version_scope: "6.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official antd package manifest at 6.7.3 declares dependency clsx ^2.1.1."
+    source_url: "https://raw.githubusercontent.com/ant-design/ant-design/6.7.3/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:ant-design: npm registry dependencies of antd@6.7.3: ^1.11.11 (source: https://registry.npmjs.org/antd).'
-    source_url: https://registry.npmjs.org/antd
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official antd package manifest at 6.7.3 declares dependency dayjs ^1.11.11."
+    source_url: "https://raw.githubusercontent.com/ant-design/ant-design/6.7.3/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

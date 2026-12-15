@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:changesets"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Changesets"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Changesets targets npm workspaces (and compatible JS monorepos); versioning logic is driven by committed .changeset/*.md files."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -115,36 +115,36 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "3.2.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:changesets: versions.tracked_majors (source: https://registry.npmjs.org/%40changesets%2Fcli).'
-    source_url: https://registry.npmjs.org/%40changesets%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official changesets/changesets releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/changesets/changesets/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency cac ^7.0.0."
+    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cac for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^7.0.0 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
-    source_url: https://registry.npmjs.org/%40changesets%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency import-meta-resolve ^4.2.0."
+    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:import-meta-resolve for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^4.2.0 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
-    source_url: https://registry.npmjs.org/%40changesets%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @changesets/cli package manifest at @changesets/cli@3.2.0 declares dependency semver ^7.8.1."
+    source_url: "https://raw.githubusercontent.com/changesets/changesets/@changesets/cli@3.2.0/packages/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:changesets: npm registry dependencies of @changesets/cli@3.2.0: ^7.8.1 (source: https://registry.npmjs.org/%40changesets%2Fcli).'
-    source_url: https://registry.npmjs.org/%40changesets%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official changesets/changesets releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/changesets/changesets/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40changesets%2Fcli). npm time: major 1 last published 2019-09-10; major 3 first published 2025-04-21; zero publishes since'
-    source_url: https://registry.npmjs.org/%40changesets%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable @changesets/cli release number is not pinned in this entry; check the npm registry or GitHub releases before pinning."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:firebase-admin"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Firebase Admin SDK"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "firebase-admin", github_repo: "firebase/firebase-admin-node"}
 links:
   official_site: "https://firebase.google.com/"
-  documentation: null
+  documentation: "https://firebase.google.com/docs/admin/setup/"
   repository: "https://github.com/firebase/firebase-admin-node"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 14.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"14.6.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-07-16"},{"major":"2","status":"eol","released_at":"2014-09-17","snapshot_path":"knowledge/versions/tech-firebase-admin/2.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"3","status":"eol","released_at":"2016-02-22","snapshot_path":"knowledge/versions/tech-firebase-admin/3.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"4","status":"eol","released_at":"2016-11-07","snapshot_path":"knowledge/versions/tech-firebase-admin/4.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"5","status":"eol","released_at":"2017-05-17","snapshot_path":"knowledge/versions/tech-firebase-admin/5.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"6","status":"eol","released_at":"2018-08-09","snapshot_path":"knowledge/versions/tech-firebase-admin/6.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"7","status":"eol","released_at":"2019-01-31","snapshot_path":"knowledge/versions/tech-firebase-admin/7.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"8","status":"eol","released_at":"2019-05-23","snapshot_path":"knowledge/versions/tech-firebase-admin/8.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"9","status":"eol","released_at":"2020-07-14","snapshot_path":"knowledge/versions/tech-firebase-admin/9.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"10","status":"eol","released_at":"2021-10-14","snapshot_path":"knowledge/versions/tech-firebase-admin/10.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"11","status":"eol","released_at":"2022-06-16","snapshot_path":"knowledge/versions/tech-firebase-admin/11.md","migration_url":"https://registry.npmjs.org/firebase-admin"},{"major":"12","status":"unknown","released_at":"2023-12-07"},{"major":"13","status":"unknown","released_at":"2024-11-12"},{"major":"14","status":"current","released_at":"2026-06-08"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists firebase-admin version 14.6.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/firebase-admin", "source_tier": "tier2_registry_advisory", "version_scope": "14.6.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 16,397,974 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/firebase-admin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms firebase-admin module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/firebase-admin","source_tier":"tier2_registry_advisory","version_scope":"14.6.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:firebase-admin: maintainer.name, maintainer.type (source: https://registry.npmjs.org/firebase-admin).'
-    source_url: https://registry.npmjs.org/firebase-admin
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official firebase/firebase-admin-node LICENSE at v14.6.0 states Apache-2.0 license terms.", source_url: "https://github.com/firebase/firebase-admin-node/blob/v14.6.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "14.6.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official firebase/firebase-admin-node releases page publishes versioned releases and release activity for Firebase Admin SDK.", source_url: "https://github.com/firebase/firebase-admin-node/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official firebase/firebase-admin-node release v14.6.0 confirms latest stable version 14.6.0.", source_url: "https://github.com/firebase/firebase-admin-node/releases/tag/v14.6.0", source_tier: "tier1_official_primary", version_scope: "14.6.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official firebase/firebase-admin-node repository contains the Firebase Admin SDK source code and project documentation."
+    source_url: "https://github.com/firebase/firebase-admin-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:firebase-admin: npm registry dependencies of firebase-admin@14.6.0: ^3.1.1 (source: https://registry.npmjs.org/firebase-admin).'
-    source_url: https://registry.npmjs.org/firebase-admin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official firebase/firebase-admin-node package.json at v14.6.0 declares fast-deep-equal as a dependency of firebase-admin@14.6.0."
+    source_url: "https://github.com/firebase/firebase-admin-node/blob/v14.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:google-auth-library for tech:firebase-admin: npm registry dependencies of firebase-admin@14.6.0: ^11.1.0 (source: https://registry.npmjs.org/firebase-admin).'
-    source_url: https://registry.npmjs.org/firebase-admin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official firebase/firebase-admin-node package.json at v14.6.0 declares google-auth-library as a dependency of firebase-admin@14.6.0."
+    source_url: "https://github.com/firebase/firebase-admin-node/blob/v14.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonwebtoken for tech:firebase-admin: npm registry dependencies of firebase-admin@14.6.0: ^9.0.0 (source: https://registry.npmjs.org/firebase-admin).'
-    source_url: https://registry.npmjs.org/firebase-admin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official firebase/firebase-admin-node package.json at v14.6.0 declares jsonwebtoken as a dependency of firebase-admin@14.6.0."
+    source_url: "https://github.com/firebase/firebase-admin-node/blob/v14.6.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/firebase-admin). npm time: major 1 last published 2014-09-10; major 3 first published 2016-02-22; zero publishes since || npm time: major 2 last…'
-    source_url: https://registry.npmjs.org/firebase-admin
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official firebase/firebase-admin-node releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/firebase/firebase-admin-node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.x"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/firebase/firebase-admin-node). README: ''The Firebase Admin Node.js SDK enables access to Firebase services from privileged environments'''
     source_url: https://github.com/firebase/firebase-admin-node

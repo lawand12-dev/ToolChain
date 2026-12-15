@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:exchange-calendars"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "exchange_calendars"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.13.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.13.4", lts: null, tracked_majors: [{major: "3", status: "unknown", released_at: "2021-02-02"}, {major: "4", status: "current", released_at: "2022-06-22"}]}
 fit:
   use_when:
@@ -56,39 +56,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists exchange_calendars version 4.13.4 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/exchange_calendars/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.13.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 7,099,521 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/exchange-calendars", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms exchange_calendars module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/exchange_calendars/json","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:exchange-calendars: links.documentation, maintainer.name, maintainer.type (source: https://pypi.org/pypi/exchange_calendars/json).'
-    source_url: https://pypi.org/pypi/exchange_calendars/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official gerrymanoim/exchange_calendars LICENSE at tag 4.13.4 states exchange_calendars is distributed under the Apache License 2.0 terms.", source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.13.4", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official gerrymanoim/exchange_calendars repository contains the exchange_calendars source code and release history.", source_url: "https://github.com/gerrymanoim/exchange_calendars", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml in gerrymanoim/exchange_calendars at tag 4.13.4 declares the setuptools build backend and project metadata for the exchange_calendars distribution.", source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "4.13.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official gerrymanoim/exchange_calendars repository is the home of the exchange_calendars package."
+    source_url: "https://github.com/gerrymanoim/exchange_calendars"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: numpy>=1.26.4 (source: https://pypi.org/pypi/exchange_calendars/json).'
-    source_url: https://pypi.org/pypi/exchange_calendars/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: pandas>=1.5.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
-    source_url: https://pypi.org/pypi/exchange_calendars/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: python-dateutil>=2.9.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
-    source_url: https://pypi.org/pypi/exchange_calendars/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:exchange-calendars: PyPI requires_dist of exchange_calendars@4.13.4: toolz>=1.0.0 (source: https://pypi.org/pypi/exchange_calendars/json).'
-    source_url: https://pypi.org/pypi/exchange_calendars/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml in gerrymanoim/exchange_calendars at tag 4.13.4 lists numpy>=1.26.4 as a dependency of exchange_calendars."
+    source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.13.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in gerrymanoim/exchange_calendars at tag 4.13.4 lists pandas>=1.5.0 as a dependency of exchange_calendars."
+    source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.13.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml in gerrymanoim/exchange_calendars at tag 4.13.4 lists python-dateutil>=2.9.0 as a dependency of exchange_calendars."
+    source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.13.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml in gerrymanoim/exchange_calendars at tag 4.13.4 lists toolz>=1.0.0 as a dependency of exchange_calendars."
+    source_url: "https://github.com/gerrymanoim/exchange_calendars/blob/4.13.4/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.13.4"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/gerrymanoim/exchange_calendars). README: ''A Python library for defining and querying calendars for security exchanges.'' and ''Calendars for more than 50 exchanges availab…'
     source_url: https://github.com/gerrymanoim/exchange_calendars

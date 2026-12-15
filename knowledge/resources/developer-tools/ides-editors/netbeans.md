@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:netbeans"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Apache NetBeans"
 aliases: ["NetBeans"]
@@ -34,7 +34,7 @@ software_status:
   note: "Free Apache-2.0 IDE with no proprietary edition split; output of the Apache NetBeans project."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -146,6 +146,13 @@ fit:
 relationships:
   - {target_id: "tech:intellij-idea", relation: "alternative_to", conditions: "Both are GUI IDEs strong on Java; NetBeans is Apache-2.0 open source, IntelliJ IDEA uses JetBrains proprietary editions.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI editors for Java work; NetBeans is a full JDK-centric IDE, VS Code is an extension-host editor.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:java"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "NetBeans requires JDK 21 or above to build and run, per its README requirements."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "terminal_shell", "extension_subprocesses"]
@@ -154,18 +161,24 @@ evidence:
   - {id: "ev-001", claim: "The official apache/netbeans repository publishes Apache NetBeans under the Apache License 2.0 terms.", source_url: "https://github.com/apache/netbeans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Apache NetBeans documentation covers getting started, projects, debugging, and IDE configuration.", source_url: "https://netbeans.apache.org/front/main/help/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 32 confirmed via Official Apache NetBeans downloads page: 'Latest release Apache NetBeans 32 ... released on November 16, 2026'. (accessed 2026-12-12).", "source_url": "https://netbeans.apache.org/download/index.html", "source_tier": "tier1_official_primary", "version_scope": "32", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:netbeans: versions.tracked_majors (source: https://github.com/apache/netbeans/releases).'
-    source_url: https://github.com/apache/netbeans/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official apache/netbeans releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/apache/netbeans/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1). github releases apache/netbeans: major 9 last tag 9.0 published 2022-06-16; major 19 first tag 1…'
-    source_url: https://api.github.com/repos/apache/netbeans/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/netbeans releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/apache/netbeans/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Apache NetBeans README lists JDK 21 or above as a requirement to build and run NetBeans."
+    source_url: "https://raw.githubusercontent.com/apache/netbeans/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check netbeans.apache.org downloads before citing one."
   - "Bundled third-party components keep their own licences; confirm component terms before redistributing a custom bundle."

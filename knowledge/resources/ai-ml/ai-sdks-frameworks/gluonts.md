@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gluonts"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "GluonTS"
 aliases: ["gluonts"]
@@ -41,7 +41,7 @@ software_status:
   note: "Maintenance-mode library: the original MXNet backend is legacy; verify supported estimator backends per release before new adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -173,163 +173,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The awslabs/gluon-ts repository is Apache-2.0 licensed and presents GluonTS as a probabilistic time-series modelling library.", "source_url": "https://github.com/awslabs/gluon-ts", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "GluonTS documentation covers datasets, estimators/predictors, and forecasting model usage.", "source_url": "https://gluon-ts.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms gluonts latest stable version 0.17.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gluonts/json","source_tier":"tier2_registry_advisory","version_scope":"0.17.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gluonts: versions.tracked_majors (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: numpy<3,>=1.16; python_version < "3.12" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pandas<3,>=1.4 (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pydantic<3,>=1.7 (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:toolz for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: toolz~=0.10 (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: tqdm~=4.23 (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pyarrow; extra == "arrow" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: click; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: docutils~=0.19.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: flask~=3.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: ipython; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: lxml~=5.1.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: matplotlib~=3.6; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: orjson; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-cov<5.0,>4.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-timeout<3.0,>2.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest-xdist<4.0,>3.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: pytest>7.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: requests; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:s3fs for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: s3fs~=0.6; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: setuptools<71; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: sphinx~=5.0; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:ujson for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: ujson; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:waitress for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: waitress~=3.0.1; extra == "dev" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:statsmodels for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: statsmodels~=0.11; extra == "m-competitions" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:prophet for tech:gluonts: PyPI requires_dist of gluonts@0.17.0: prophet~=1.0; extra == "prophet" (source: https://pypi.org/pypi/gluonts/json).'
-    source_url: https://pypi.org/pypi/gluonts/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official awslabs/gluon-ts release v0.17.0 confirms version 0.17.0.", source_url: "https://github.com/awslabs/gluon-ts/releases/tag/v0.17.0", source_tier: "tier1_official_primary", version_scope: "0.17.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official awslabs/gluon-ts releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/awslabs/gluon-ts/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official gluonts package manifest lists numpy>=1.24,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official gluonts package manifest lists pandas>=1.4,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official gluonts package manifest lists pydantic>=1.7,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official gluonts package manifest lists toolz~=0.10 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official gluonts package manifest lists tqdm~=4.23 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official gluonts package manifest lists pyarrow as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official gluonts package manifest lists click as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official gluonts package manifest lists docutils~=0.19.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official gluonts package manifest lists flask~=3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official gluonts package manifest lists ipython as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official gluonts package manifest lists lxml~=5.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official gluonts package manifest lists matplotlib~=3.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official gluonts package manifest lists orjson as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official gluonts package manifest lists pytest-cov>4.0,<5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official gluonts package manifest lists pytest-timeout>2.0,<3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official gluonts package manifest lists pytest-xdist>3.0,<4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official gluonts package manifest lists pytest>7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official gluonts package manifest lists requests as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official gluonts package manifest lists s3fs~=0.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official gluonts package manifest lists setuptools<71 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official gluonts package manifest lists sphinx~=5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official gluonts package manifest lists ujson as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official gluonts package manifest lists waitress~=3.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official gluonts package manifest lists statsmodels~=0.11 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official gluonts package manifest lists prophet~=1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/awslabs/gluon-ts/v0.17.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Estimator backends (PyTorch-first, MXNet legacy) and extras vary by release; verify supported backends and maintenance status at install."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

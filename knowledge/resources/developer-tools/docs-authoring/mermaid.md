@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mermaid"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Mermaid"
 aliases: ["mermaid-js"]
@@ -36,7 +36,7 @@ software_status:
   note: "Text-to-diagram library embedded in GitHub, GitLab, Obsidian, Docusaurus, and MkDocs workflows."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -121,54 +121,54 @@ evidence:
   - {id: "ev-001", claim: "The official mermaid-js/mermaid repository publishes Mermaid under the MIT licence.", source_url: "https://github.com/mermaid-js/mermaid", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Mermaid documentation covers diagram syntax (flowchart, sequence, class, ER, state), configuration, and embedding.", source_url: "https://mermaid.js.org/intro/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 12.4.1 confirmed via npm registry dist-tag latest for mermaid = 12.4.1 (GitHub monorepo tag @mermaid-js/tiny@12.4.1 agrees). (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/mermaid/latest", "source_tier": "tier1_official_primary", "version_scope": "12.4.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mermaid: versions.tracked_majors (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official mermaid-js/mermaid releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/mermaid-js/mermaid/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cytoscape for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^3.34.0 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists cytoscape ^3.34.0 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists d3 ^7.9.0 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists dayjs ^1.11.21 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists dompurify ^3.4.17 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists katex ^0.18.0 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official mermaid package.json at tag mermaid@12.4.1 lists marked ^16.3.0 as a dependency."
+    source_url: "https://github.com/mermaid-js/mermaid/blob/mermaid@12.4.1/packages/mermaid/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official mermaid-js/mermaid releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/mermaid-js/mermaid/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:d3 for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^7.9.0 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^1.11.21 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dompurify for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^3.4.17 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:katex for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^0.18.0 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:marked for tech:mermaid: npm registry dependencies of mermaid@12.4.1: ^16.3.0 (source: https://registry.npmjs.org/mermaid).'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mermaid). npm time: major 0 last published 2016-01-27; major 7 first published 2017-01-29; zero publishes since || npm time: major 6 last publish…'
-    source_url: https://registry.npmjs.org/mermaid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

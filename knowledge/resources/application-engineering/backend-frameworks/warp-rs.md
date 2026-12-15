@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:warp-rs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Warp (Rust)"
 aliases: ["warp-rs"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:axum", relation: "alternative_to", status: "conditional", conditions: "Axum uses Tower services and extractors with explicit handlers; Warp composes routes from filters.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:actix-web", relation: "alternative_to", status: "conditional", conditions: "Actix Web uses its own actor-based server runtime; Warp runs on Hyper and Tokio with filter composition.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:tokio"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Warp runs on the Tokio runtime; the Tokio repository lists warp as a related project."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -58,15 +65,21 @@ security:
   permissions_required: ["network_socket"]
   trust_notes: "Validate filter-extracted inputs, set body-size and timeout limits on public routes, and keep warp and its Tokio/Hyper dependencies patched."
 evidence:
-  - {id: "ev-001", claim: "Warp is distributed under MIT OR Apache-2.0 terms in the hyperium/warp repository on GitHub.", source_url: "https://github.com/hyperium/warp/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-001", claim: "Warp is distributed under MIT OR Apache-2.0 terms in the seanmonstar/warp repository on GitHub (canonical home after the move from hyperium/warp).", source_url: "https://github.com/seanmonstar/warp/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Warp documentation describes composable filters, routing, extraction, replies, websockets, and serving over Hyper.", source_url: "https://docs.rs/warp/latest/warp/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 0.4.4 confirmed via crates.io warp crate: max_stable_version / default_version 0.4.4 (crates.io API for crates/warp). (accessed 2026-12-12).", "source_url": "https://crates.io/crates/warp", "source_tier": "tier1_official_primary", "version_scope": "0.4.4", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:warp-rs: versions.tracked_majors (source: https://crates.io/api/v1/crates/warp/versions).'
-    source_url: https://crates.io/api/v1/crates/warp/versions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official seanmonstar/warp release v0.4.4 confirms latest stable version 0.4.4 (canonical repository after the move from hyperium/warp).", source_url: "https://github.com/seanmonstar/warp/releases/tag/v0.4.4", source_tier: "tier1_official_primary", version_scope: "0.4.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official seanmonstar/warp repository (canonical home after the move from hyperium/warp) publishes the Warp web server framework source code."
+    source_url: "https://github.com/seanmonstar/warp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Tokio repository lists warp among the related Tokio projects and describes warp as a super-easy, composable, web server framework."
+    source_url: "https://github.com/tokio-rs/tokio"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Warp releases."
   - "Current Warp release cadence was not pinned in this revision."
@@ -132,7 +145,7 @@ async fn main() {
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 |:---|:---|:---|:---|
-| `ev-001` | Warp is distributed under MIT OR Apache-2.0 terms in the hyperium/warp repository on GitHub. | https://github.com/hyperium/warp/blob/HEAD/LICENSE | 2026-12-11 |
+| `ev-001` | Warp is distributed under MIT OR Apache-2.0 terms in the seanmonstar/warp repository on GitHub (canonical home after the move from hyperium/warp). | https://github.com/seanmonstar/warp/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Warp documentation describes composable filters, routing, extraction, replies, websockets, and serving over Hyper. | https://docs.rs/warp/latest/warp/ | 2026-12-11 |
 
 **Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Warp releases. Current Warp release cadence was not pinned in this revision.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:laravel"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Laravel"
 aliases: ["Laravel PHP"]
@@ -33,7 +33,7 @@ software_status:
   note: "Laravel ships major releases annually with bug-fix and security support windows per release policy."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -86,24 +86,24 @@ evidence:
     source_url: "https://laravel.com/docs"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms laravel/framework latest stable version 13.46.0 (accessed 2026-12-12)."
-    source_url: https://github.com/laravel/framework/releases/tag/v13.46.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official laravel/framework release v13.46.0 confirms latest stable version 13.46.0."
+    source_url: "https://github.com/laravel/framework/releases/tag/v13.46.0"
+    source_tier: "tier1_official_primary"
     version_scope: "13.46.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:laravel: versions.tracked_majors (source: https://github.com/laravel/framework/releases).'
-    source_url: https://github.com/laravel/framework/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official laravel/framework releases page publishes the 13.x release history used for tracked majors."
+    source_url: "https://github.com/laravel/framework/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official laravel/framework releases page lists Laravel releases with their publication dates."
+    source_url: "https://github.com/laravel/framework/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/laravel/releases/10). endoflife.date product ''laravel'' (https://endoflife.date/api/v1/products/laravel), latest cycle ''13'', observed…'
-    source_url: https://endoflife.date/api/v1/products/laravel/releases/10
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "fullstack_web"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cadvisor"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "cAdvisor"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream from Google; cAdvisor releases track supported container runtimes/cgroups and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Prometheus scrapes cAdvisor's `/metrics` endpoint for container CPU/memory/network series and alerting."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cAdvisor runs in a Docker container to monitor host containers, with native Docker container support."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms google/cadvisor latest stable version 0.61.1 (accessed 2026-12-12)."
-    source_url: https://github.com/google/cadvisor/releases/tag/v0.61.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official google/cadvisor release v0.61.1 publishes cAdvisor version 0.61.1."
+    source_url: "https://github.com/google/cadvisor/releases/tag/v0.61.1"
+    source_tier: "tier1_official_primary"
     version_scope: "0.61.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cadvisor: versions.tracked_majors (source: https://github.com/google/cadvisor/releases).'
-    source_url: https://github.com/google/cadvisor/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official google/cadvisor releases page publishes the cAdvisor release history used for tracked majors."
+    source_url: "https://github.com/google/cadvisor/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cAdvisor README states cAdvisor has native support for Docker containers and gives a Quick Start for running cAdvisor in a Docker container."
+    source_url: "https://github.com/google/cadvisor/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable cAdvisor release and runtime/cgroup-v2 support matrix are not pinned here; check google/cadvisor releases and docs for your node OS/kernel."
 spec:

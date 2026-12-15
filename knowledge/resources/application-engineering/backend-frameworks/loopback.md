@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:loopback"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "LoopBack"
 aliases: ["LoopBack 4", "@loopback/core"]
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "8.0.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "8", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a typed Node.js API from relational models and want OpenAPI specs generated from controllers.", evidence_ids: ["ev-002"]}
@@ -65,19 +65,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "LoopBack 4 is distributed under the MIT License in the loopbackio/loopback-next repository on GitHub.", source_url: "https://github.com/loopbackio/loopback-next/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LoopBack 4 documentation covers creating applications, models, controllers, datasources, and OpenAPI output.", source_url: "https://loopback.io/doc/en/lb4/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @loopback/core latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@loopback%2fcore","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:loopback: npm registry dependencies of @loopback/core@8.0.1: debug ^4.4.3 (source: https://registry.npmjs.org/%40loopback%2Fcore).'
-    source_url: https://registry.npmjs.org/%40loopback%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:loopback: npm registry dependencies of @loopback/core@8.0.1: tslib ^2.9.1 (source: https://registry.npmjs.org/%40loopback%2Fcore).'
-    source_url: https://registry.npmjs.org/%40loopback%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official loopbackio/loopback-next release @loopback/core@8.0.1 confirms version 8.0.1.", source_url: "https://github.com/loopbackio/loopback-next/releases/tag/@loopback%2Fcore%408.0.1", source_tier: "tier1_official_primary", version_scope: "8.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official @loopback/core package manifest lists debug ^4.4.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/loopbackio/loopback-next/master/packages/core/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @loopback/core package manifest lists tslib ^2.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/loopbackio/loopback-next/master/packages/core/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.0.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official LoopBack releases."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scons"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: SCons
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Python-driven successor in spirit to Make; popular in embedded and game tooling circles.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "4.11.1", lts: null, tracked_majors: [{major: "4", status: "current", released_at: "2021-01-19"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {target_id: 'tech:cmake', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'SCons and CMake both describe native builds; SCons is Python-native, CMake generates other build files.', status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:meson', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'SCons and Meson both build native code; Meson favours a restricted DSL, SCons full Python.', status: verified, evidence_ids: [ev-002]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SCons is written in Python and reads Python SConstruct configuration files."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: SConstruct files are Python code executed locally; review third-party build scripts before running scons.}
 evidence:
-  - {id: ev-001, claim: The scons/scons repository LICENSE.txt states SCons is distributed under the MIT License., source_url: 'https://github.com/scons/scons/blob/master/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
+  - {id: ev-001, claim: The scons/scons repository LICENSE states SCons is distributed under the MIT License., source_url: 'https://github.com/scons/scons/blob/master/LICENSE', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: 'Official SCons documentation describes SCons as a software construction tool based on Python, reading SConstruct files to build targets.', source_url: 'https://scons.org/documentation.html', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"GitHub latest release confirms scons/scons latest stable version 4.11.1 (accessed 2026-12-12).","source_url":"https://github.com/scons/scons/releases/tag/4.11.1","source_tier":"tier2_registry_advisory","version_scope":"4.11.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:scons: versions.tracked_majors (source: https://github.com/scons/scons/releases).'
-    source_url: https://github.com/scons/scons/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official scons/scons release 4.11.1 confirms latest stable version 4.11.1 (accessed 2026-12-12).", source_url: "https://github.com/scons/scons/releases/tag/4.11.1", source_tier: "tier1_official_primary", version_scope: "4.11.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official scons/scons releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/scons/scons/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SCons README lists SCons features including that it is written in Python and its configuration files are Python scripts."
+    source_url: "https://github.com/scons/scons/blob/master/README.rst"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable SCons minor was not recorded; check scons.org/download before pinning.
 spec:

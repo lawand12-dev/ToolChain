@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:requests"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Requests (Python)"
 aliases: ["Requests", "requests", "python-requests"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,25 +73,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Requests is distributed under the Apache License 2.0 in the psf/requests repository on GitHub.", source_url: "https://github.com/psf/requests/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Requests documentation describes Requests as an elegant, simple HTTP library for Python with sessions, pooling, streaming, and auth support.", source_url: "https://requests.readthedocs.io/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms requests latest stable version 2.34.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/requests/json","source_tier":"tier2_registry_advisory","version_scope":"2.34.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:requests: links.documentation (source: https://pypi.org/pypi/requests/json).'
-    source_url: https://pypi.org/pypi/requests/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official psf/requests release v2.34.2 publishes Requests version 2.34.2.", source_url: "https://github.com/psf/requests/releases/tag/v2.34.2", source_tier: "tier1_official_primary", version_scope: "2.34.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Requests documentation site at requests.readthedocs.io is the documentation linked from the requests package."
+    source_url: "https://requests.readthedocs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:requests: PyPI requires_dist of requests@2.34.2: urllib3<3,>=1.26 (source: https://pypi.org/pypi/requests/json).'
-    source_url: https://pypi.org/pypi/requests/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official psf/requests pyproject.toml at v2.34.2 lists urllib3>=1.26,<3 as a dependency of requests."
+    source_url: "https://github.com/psf/requests/blob/v2.34.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:requests: PyPI requires_dist of requests@2.34.2: chardet<8,>=3.0.2; extra == "use-chardet-on-py3" (source: https://pypi.org/pypi/requests/json).'
-    source_url: https://pypi.org/pypi/requests/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official psf/requests pyproject.toml at v2.34.2 lists chardet>=3.0.2,<8 under the use-chardet-on-py3 extra of requests."
+    source_url: "https://github.com/psf/requests/blob/v2.34.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Requests releases."
   - "Minimum supported Python versions per Requests release were not pinned in this revision."

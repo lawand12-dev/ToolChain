@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:praisonai
-record_revision: 1
+record_revision: 2
 kind: framework
 name: PraisonAI
 aliases: []
@@ -50,7 +50,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -108,6 +108,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:langchain"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "PraisonAI and LangChain both build LLM applications with tool-aware workflows; PraisonAI focuses on multi-agent setups."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -128,18 +135,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms praisonai latest stable version 4.9.0 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/praisonai/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official mervinpraison/PraisonAI release v4.9.0 confirms latest stable version 4.9.0."
+  source_url: "https://github.com/mervinpraison/PraisonAI/releases/tag/v4.9.0"
+  source_tier: "tier1_official_primary"
   version_scope: "4.9.0"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: 'Staging draft evidence: dead repository link replaced with registry-evidenced successor (source: https://pypi.org/pypi/praisonai/json). (c) PyPI GET https://pypi.org/pypi/praisonai/json: info.project_urls[''Repository'']=''https://github.com/mervinpraison/Prai…'
-  source_url: https://pypi.org/pypi/praisonai/json
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official mervinpraison/PraisonAI releases page publishes the PraisonAI release history used for tracked majors."
+  source_url: "https://github.com/mervinpraison/PraisonAI/releases"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official LangChain site presents LangChain as a platform for building LLM-powered applications and agents."
+  source_url: "https://www.langchain.com/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted/enterprise PraisonAI pricing was not pinned here.
 spec:

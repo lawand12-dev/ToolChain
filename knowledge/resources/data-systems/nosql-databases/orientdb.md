@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:orientdb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "OrientDB"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: "Community development proceeds at maintenance pace with patch releases; verify the roadmap before new adoption."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -63,6 +63,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both traverse connected data; OrientDB is multi-model document plus graph while Neo4j is a property graph database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mongodb, relation: alternative_to, status: conditional, conditions: "Both store documents; OrientDB adds first-class graph edges and traversal that MongoDB models only with application joins.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:java"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OrientDB is written in Java, so its server requires a Java runtime."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -75,19 +82,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "OrientDB GitHub repository publishes OrientDB under the Apache License 2.0 and continues patch releases on the 3.2.x line.", source_url: "https://github.com/orientechnologies/orientdb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official OrientDB documentation covers the multi-model engine, SQL dialect, and Gremlin support.", source_url: "https://orientdb.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms orientechnologies/orientdb latest stable version 3.2.58 (accessed 2026-12-12).","source_url":"https://github.com/orientechnologies/orientdb/releases/tag/3.2.58","source_tier":"tier2_registry_advisory","version_scope":"3.2.58","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orientdb: versions.tracked_majors (source: https://github.com/orientechnologies/orientdb/releases).'
-    source_url: https://github.com/orientechnologies/orientdb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official orientechnologies/orientdb release 3.2.58 confirms latest stable version 3.2.58.", source_url: "https://github.com/orientechnologies/orientdb/releases/tag/3.2.58", source_tier: "tier1_official_primary", version_scope: "3.2.58", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official orientechnologies/orientdb releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/orientechnologies/orientdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official orientechnologies/orientdb releases page lists versioned OrientDB releases."
+    source_url: "https://github.com/orientechnologies/orientdb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OrientDB repository README states OrientDB is written in Java."
+    source_url: "https://raw.githubusercontent.com/orientechnologies/orientdb/develop/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/orientechnologies/orientdb/releases?per_page=100&page=1). github releases orientechnologies/orientdb: major 1 last tag 1.7.7 published 2014-07-…'
-    source_url: https://api.github.com/repos/orientechnologies/orientdb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "OrientDB maintenance cadence, enterprise edition terms, and long-term roadmap were not verified in this record."

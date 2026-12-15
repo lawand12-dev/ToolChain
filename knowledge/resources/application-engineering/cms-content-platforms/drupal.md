@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:drupal"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Drupal"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "12.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "12", "status": "current", "released_at": "2026-12-11"}]
 fit:
   use_when:
     - {statement: "You need structured content types, complex editorial permissions, and multilingual publishing at scale.", evidence_ids: ["ev-002"]}

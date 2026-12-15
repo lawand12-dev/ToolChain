@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cattrs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cattrs"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 26.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"26.2.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-12-11"},{"major":"1","status":"eol","released_at":"2020-01-03","snapshot_path":"knowledge/versions/tech-cattrs/1.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"22","status":"eol","released_at":"2022-04-03","snapshot_path":"knowledge/versions/tech-cattrs/22.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"23","status":"eol","released_at":"2023-05-30","snapshot_path":"knowledge/versions/tech-cattrs/23.md","migration_url":"https://pypi.org/pypi/cattrs/json"},{"major":"24","status":"unknown","released_at":"2024-08-28"},{"major":"25","status":"unknown","released_at":"2025-05-31"},{"major":"26","status":"current","released_at":"2026-02-18"}]}
 fit:
   use_when:
@@ -80,87 +80,87 @@ relationships:
     evidence_ids: ["ev-015"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cattrs version 26.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cattrs/json", "source_tier": "tier2_registry_advisory", "version_scope": "26.2.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official python-attrs/cattrs LICENSE at tag v26.2.1 states cattrs is distributed under MIT terms.", source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "26.2.1", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 35,460,058 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/cattrs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cattrs module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cattrs/json","source_tier":"tier2_registry_advisory","version_scope":"26.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cattrs: versions.tracked_majors (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official python-attrs/cattrs release v26.2.1 confirms latest stable version 26.2.1.", source_url: "https://github.com/python-attrs/cattrs/releases/tag/v26.2.1", source_tier: "tier1_official_primary", version_scope: "26.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official python-attrs/cattrs releases page publishes the cattrs release history used for tracked majors, including the 26.x line."
+    source_url: "https://github.com/python-attrs/cattrs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official python-attrs/cattrs repository contains the cattrs source code."
+    source_url: "https://github.com/python-attrs/cattrs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cattrs: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-attrs/cattrs).'
-    source_url: https://github.com/python-attrs/cattrs
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: attrs>=25.4.0 (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: pymongo>=4.4.0; extra == "bson" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cbor2 for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: cbor2>=5.4.6; extra == "cbor2" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: msgpack>=1.0.5; extra == "msgpack" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: orjson>=3.11.3; implementation_name == "cpython" and extra == "orjson" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: pyyaml>=6.0; extra == "pyyaml" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: tomlkit>=0.11.8; extra == "tomlkit" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: tomli-w>=1.1.0; extra == "tomllib" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: tomli>=1.1.0; python_version < "3.11" and extra == "tomllib" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ujson for tech:cattrs: PyPI requires_dist of cattrs@26.2.1: ujson>=5.10.0; extra == "ujson" (source: https://pypi.org/pypi/cattrs/json).'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cattrs/json). pypi releases: major 0 last published 2020-04-20; major 22 first published 2022-04-03; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/cattrs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares attrs>=25.4.0 as a core dependency."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares pymongo>=4.4.0 under extra \"bson\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares cbor2>=5.4.6 under extra \"cbor2\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares msgpack>=1.0.5 under extra \"msgpack\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares orjson>=3.11.3; implementation_name == \"cpython\" under extra \"orjson\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares PyYAML>=6.0 under extra \"pyyaml\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares tomlkit>=0.11.8 under extra \"tomlkit\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares tomli-w>=1.1.0 under extra \"tomllib\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares tomli>=1.1.0; python_version < '3.11' under extra \"tomllib\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official python-attrs/cattrs pyproject.toml at tag v26.2.1 declares ujson>=5.10.0 under extra \"ujson\"."
+    source_url: "https://github.com/python-attrs/cattrs/blob/v26.2.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.2.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official python-attrs/cattrs releases page lists cattrs releases with their publication dates."
+    source_url: "https://github.com/python-attrs/cattrs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

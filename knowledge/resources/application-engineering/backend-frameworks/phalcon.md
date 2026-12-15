@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:phalcon"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Phalcon"
 aliases: ["Phalcon PHP Framework"]
@@ -29,7 +29,7 @@ software_status:
   note: "Phalcon is a C extension loaded into PHP; host PHP-ABI compatibility must be checked before adoption."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,19 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Phalcon is distributed under the BSD 3-Clause License in the phalcon/cphalcon repository on GitHub.", source_url: "https://github.com/phalcon/cphalcon", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Phalcon documentation covers installation as a PHP extension, MVC, routing, ORM, Volt templates, and caching.", source_url: "https://docs.phalcon.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms phalcon/cphalcon latest stable version 5.24.2 (accessed 2026-12-12).","source_url":"https://github.com/phalcon/cphalcon/releases/tag/v5.24.2","source_tier":"tier2_registry_advisory","version_scope":"5.24.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:phalcon: versions.tracked_majors (source: https://github.com/phalcon/cphalcon/releases).'
-    source_url: https://github.com/phalcon/cphalcon/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official phalcon/cphalcon release v5.24.2 confirms latest stable version 5.24.2.", source_url: "https://github.com/phalcon/cphalcon/releases/tag/v5.24.2", source_tier: "tier1_official_primary", version_scope: "5.24.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official phalcon/cphalcon releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/phalcon/cphalcon/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official phalcon/cphalcon releases page lists Phalcon releases with their publication dates."
+    source_url: "https://github.com/phalcon/cphalcon/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/phalcon/cphalcon/releases?per_page=100&page=1). github releases phalcon/cphalcon: major 3 last tag v3.4.5 published 2019-10-30; major 5 first t…'
-    source_url: https://api.github.com/repos/phalcon/cphalcon/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Phalcon version and supported PHP versions were not verified in this revision; check the official Phalcon installation docs."
   - "Exact Phalcon 5 versus newer release-line adoption guidance was not pinned in this revision."

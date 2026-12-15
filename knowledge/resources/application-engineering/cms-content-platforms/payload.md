@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:payload"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Payload CMS"
 aliases: ["Payload"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:nextjs", relation: "requires", status: "verified", conditions: "Payload CMS v3 runs inside a Next.js application and uses its server components and routes.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", status: "conditional", conditions: "Payload can use the Postgres database adapter (@payloadcms/db-postgres) when configured.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mongodb"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Payload officially supports MongoDB through its Mongoose database adapter when MongoDB is configured."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Payload CMS is distributed under the MIT License in the payloadcms/payload repository on GitHub.", source_url: "https://github.com/payloadcms/payload/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Payload documentation covers installation into Next.js, configuration, collections, the Local API, REST and GraphQL APIs, and database adapters.", source_url: "https://payloadcms.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms payloadcms/payload latest stable version 3.96.0 (accessed 2026-12-12).","source_url":"https://github.com/payloadcms/payload/releases/tag/v3.96.0","source_tier":"tier2_registry_advisory","version_scope":"3.96.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:payload: versions.tracked_majors (source: https://github.com/payloadcms/payload/releases).'
-    source_url: https://github.com/payloadcms/payload/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official payloadcms/payload release v3.96.0 confirms latest stable version 3.96.0.", source_url: "https://github.com/payloadcms/payload/releases/tag/v3.96.0", source_tier: "tier1_official_primary", version_scope: "3.96.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official payloadcms/payload releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/payloadcms/payload/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Payload database documentation lists MongoDB with Mongoose among the officially supported database adapters."
+    source_url: "https://payloadcms.com/docs/database/overview"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Payload releases."
   - "Database adapter maturity per adapter (Postgres, MongoDB, SQLite) was not pinned in this revision."

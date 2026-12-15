@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bookshelf
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Bookshelf.js"
 aliases: ["Bookshelf"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: bookshelf/bookshelf
 links:
   official_site: "https://bookshelfjs.org/"
-  documentation: null
+  documentation: "https://bookshelfjs.org/"
   repository: "https://github.com/bookshelf/bookshelf"
 license:
   spdx: "MIT"
@@ -36,7 +36,7 @@ software_status:
   note: "Bookshelf.js is in maintenance mode with slow releases; new projects should evaluate actively developed alternatives before adopting."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -76,19 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Bookshelf.js GitHub repository publishes the ORM under the MIT License.", source_url: "https://github.com/bookshelf/bookshelf", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Bookshelf.js documentation describes models, relations, and configuration on top of Knex.", source_url: "https://bookshelfjs.org/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bookshelf/bookshelf latest stable version 1.2.0 (accessed 2026-12-12).","source_url":"https://github.com/bookshelf/bookshelf/releases/tag/1.2.0","source_tier":"tier2_registry_advisory","version_scope":"1.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bookshelf: versions.tracked_majors (source: https://registry.npmjs.org/bookshelf).'
-    source_url: https://registry.npmjs.org/bookshelf
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:bookshelf: npm registry dependencies of bookshelf@1.2.0: ^4.17.15 (source: https://registry.npmjs.org/bookshelf).'
-    source_url: https://registry.npmjs.org/bookshelf
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official bookshelf/bookshelf release 1.2.0 publishes Bookshelf version 1.2.0.", source_url: "https://github.com/bookshelf/bookshelf/releases/tag/1.2.0", source_tier: "tier1_official_primary", version_scope: "1.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bookshelf/bookshelf releases page publishes the Bookshelf release history used for tracked majors."
+    source_url: "https://github.com/bookshelf/bookshelf/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bookshelf/bookshelf package.json lists lodash ^4.17.15 in dependencies for version 1.2.0."
+    source_url: "https://github.com/bookshelf/bookshelf/blob/master/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Bookshelf maintenance cadence and supported Node.js versions were not verified in this record."

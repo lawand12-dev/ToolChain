@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hydra"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Hydra"
 aliases: ["thc-hydra"]
@@ -39,7 +39,7 @@ software_status:
   note: "Supports many protocols (ssh, ftp, http-post-form, smb, redis, etc.) with per-protocol modules, threading, and stop-on-success options."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Pair Nmap service discovery with Hydra protocol-specific credential tests in scope."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:openssh"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hydra lists SSH (v1 and v2) among its supported attack protocols; this applies to SSH services such as OpenSSH when in scope."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,24 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms vanhauser-thc/thc-hydra latest stable version 9.9 and license AGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/vanhauser-thc/thc-hydra/releases/tag/v9.9
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official vanhauser-thc/thc-hydra release v9.9 confirms latest stable version 9.9."
+    source_url: "https://github.com/vanhauser-thc/thc-hydra/releases/tag/v9.9"
+    source_tier: "tier1_official_primary"
     version_scope: "9.9"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hydra: versions.tracked_majors (source: https://github.com/vanhauser-thc/thc-hydra/releases).'
-    source_url: https://github.com/vanhauser-thc/thc-hydra/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official vanhauser-thc/thc-hydra releases page publishes the 9.x release history used for tracked majors."
+    source_url: "https://github.com/vanhauser-thc/thc-hydra/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official vanhauser-thc/thc-hydra tags page lists tagged releases used for tracked-major lifecycle classification."
+    source_url: "https://github.com/vanhauser-thc/thc-hydra/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/vanhauser-thc/thc-hydra). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/vanhauser-thc/thc-hydra
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official THC-Hydra README lists SSH (v1 and v2) among the protocols currently supported for attacks."
+    source_url: "https://github.com/vanhauser-thc/thc-hydra/blob/master/README"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Hydra release and licence terms were not pinned here; check the GitHub repository before pinning/distributing."
   - "Per-protocol module support/options vary by build; verify the pinned build's module list."

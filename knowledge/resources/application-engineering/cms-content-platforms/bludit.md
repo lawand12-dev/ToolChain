@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bludit"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Bludit"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -72,19 +72,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bludit is distributed under the MIT License in the bludit/bludit repository on GitHub.", source_url: "https://github.com/bludit/bludit/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bludit documentation covers installation, themes, plugins, content management, and configuration.", source_url: "https://docs.bludit.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bludit/bludit latest stable version 3.22.0 (accessed 2026-12-12).","source_url":"https://github.com/bludit/bludit/releases/tag/3.22.0","source_tier":"tier2_registry_advisory","version_scope":"3.22.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bludit: versions.tracked_majors (source: https://github.com/bludit/bludit/releases).'
-    source_url: https://github.com/bludit/bludit/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bludit/bludit release 3.22.0 confirms Bludit version 3.22.0.", source_url: "https://github.com/bludit/bludit/releases/tag/3.22.0", source_tier: "tier1_official_primary", version_scope: "3.22.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bludit/bludit releases page lists versioned releases with publication dates, supporting the tracked-major release dates (3.x)."
+    source_url: "https://github.com/bludit/bludit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/bludit/bludit/releases?per_page=100&page=1). github releases bludit/bludit: major 0 last tag 0.7.2 published 2015-12-10; major 2 first tag 2.0…'
-    source_url: https://api.github.com/repos/bludit/bludit/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bludit/bludit releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/bludit/bludit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Bludit releases."
   - "Bludit plugin ecosystem maintenance per plugin was not pinned here."

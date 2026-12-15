@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-i18next"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React I18next"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 18.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"18.0.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-12-12"},{"major":"1","status":"eol","released_at":"2016-02-23","snapshot_path":"knowledge/versions/tech-react-i18next/1.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"2","status":"eol","released_at":"2017-01-09","snapshot_path":"knowledge/versions/tech-react-i18next/2.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"3","status":"eol","released_at":"2017-04-10","snapshot_path":"knowledge/versions/tech-react-i18next/3.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"4","status":"eol","released_at":"2017-05-11","snapshot_path":"knowledge/versions/tech-react-i18next/4.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"5","status":"eol","released_at":"2017-08-18","snapshot_path":"knowledge/versions/tech-react-i18next/5.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"6","status":"eol","released_at":"2017-09-26","snapshot_path":"knowledge/versions/tech-react-i18next/6.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"7","status":"eol","released_at":"2017-11-23","snapshot_path":"knowledge/versions/tech-react-i18next/7.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"8","status":"eol","released_at":"2018-09-30","snapshot_path":"knowledge/versions/tech-react-i18next/8.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"9","status":"eol","released_at":"2018-12-31","snapshot_path":"knowledge/versions/tech-react-i18next/9.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"10","status":"eol","released_at":"2019-02-06","snapshot_path":"knowledge/versions/tech-react-i18next/10.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"11","status":"eol","released_at":"2019-10-24","snapshot_path":"knowledge/versions/tech-react-i18next/11.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"12","status":"eol","released_at":"2022-10-20","snapshot_path":"knowledge/versions/tech-react-i18next/12.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"13","status":"eol","released_at":"2023-06-15","snapshot_path":"knowledge/versions/tech-react-i18next/13.md","migration_url":"https://registry.npmjs.org/react-i18next"},{"major":"14","status":"unknown","released_at":"2023-12-21"},{"major":"15","status":"unknown","released_at":"2024-07-17"},{"major":"16","status":"unknown","released_at":"2025-09-26"},{"major":"17","status":"unknown","released_at":"2026-03-27"},{"major":"18","status":"current","released_at":"2026-11-07"}]}
 fit:
   use_when:
@@ -56,51 +56,51 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-i18next version 18.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-i18next", "source_tier": "tier2_registry_advisory", "version_scope": "18.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 29,749,026 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-i18next", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-i18next module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-i18next","source_tier":"tier2_registry_advisory","version_scope":"18.0.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-i18next: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-i18next).'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the i18next/react-i18next repository at tag v18.0.3 states MIT terms for React I18next.", source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official i18next/react-i18next repository hosts the React I18next project source and release history.", source_url: "https://github.com/i18next/react-i18next", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official i18next/react-i18next package manifest at tag v18.0.3 defines the React I18next package configuration.", source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/package.json", source_tier: "tier1_official_primary", version_scope: "18.0.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official i18next/react-i18next repository is maintained under its i18next owner on GitHub."
+    source_url: "https://github.com/i18next/react-i18next"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:react-i18next: links.documentation (source: https://github.com/i18next/react-i18next).'
-    source_url: https://github.com/i18next/react-i18next
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official i18next/react-i18next repository provides the React I18next project documentation and README."
+    source_url: "https://github.com/i18next/react-i18next"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-i18next: npm registry peerDependencies of react-i18next@18.0.3: react@>= 18.0.0 (source: https://registry.npmjs.org/react-i18next).'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:i18next for tech:react-i18next: npm registry peerDependencies of react-i18next@18.0.3: i18next@>= 27.0.1 (source: https://registry.npmjs.org/react-i18next).'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship integrates_with tech:typescript for tech:react-i18next: npm registry marks optional peerDependency typescript@^5 || ^6 || ^7 for react-i18next@18.0.3 (explicitly supported framework integration) (source:…'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:react-i18next: npm registry marks optional peerDependency @types/react@* for react-i18next@18.0.3 (explicitly supported framework integration) (source:…'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-i18next). npm time: major 0 last published 2016-01-22; major 3 first published 2017-04-10; zero publishes since || npm time: major 1 last p…'
-    source_url: https://registry.npmjs.org/react-i18next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official i18next/react-i18next package.json at tag v18.0.3 lists dependency react."
+    source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official i18next/react-i18next package.json at tag v18.0.3 lists dependency i18next."
+    source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official i18next/react-i18next package.json at tag v18.0.3 lists dependency typescript."
+    source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official i18next/react-i18next package.json at tag v18.0.3 lists dependency @types/react."
+    source_url: "https://github.com/i18next/react-i18next/blob/v18.0.3/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official i18next/react-i18next releases page publishes the 18.x release history used for tracked majors."
+    source_url: "https://github.com/i18next/react-i18next/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

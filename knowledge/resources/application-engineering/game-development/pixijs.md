@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pixijs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PixiJS"
 aliases: ["Pixi.js"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,21 +65,21 @@ security:
 evidence:
   - {id: "ev-001", claim: "PixiJS is distributed under the MIT License in the pixijs/pixijs repository on GitHub.", source_url: "https://github.com/pixijs/pixijs/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PixiJS guides cover the Application, renderer, display objects, assets, and WebGL/WebGPU rendering for 2D scenes.", source_url: "https://pixijs.com/8.x/guides", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms pixi.js latest stable version 8.23.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pixi.js","source_tier":"tier2_registry_advisory","version_scope":"8.23.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/pixi.js", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/pixi.js", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:colord for tech:pixijs: npm registry dependencies of pixi.js@8.23.0: ^2.11.0 (source: https://registry.npmjs.org/pixi.js).'
-    source_url: https://registry.npmjs.org/pixi.js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pixijs/pixijs release v8.23.0 publishes PixiJS version 8.23.0.", source_url: "https://github.com/pixijs/pixijs/releases/tag/v8.23.0", source_tier: "tier1_official_primary", version_scope: "8.23.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pixijs/pixijs releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/pixijs/pixijs/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official pixijs/pixijs releases page lists versioned PixiJS releases.", source_url: "https://github.com/pixijs/pixijs/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pixijs/pixijs package.json at v8.23.0 lists colord ^2.11.0 as a dependency of pixi.js."
+    source_url: "https://github.com/pixijs/pixijs/blob/v8.23.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:pixijs: npm registry dependencies of pixi.js@8.23.0: ^5.0.1 (source: https://registry.npmjs.org/pixi.js).'
-    source_url: https://registry.npmjs.org/pixi.js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pixijs/pixijs package.json at v8.23.0 lists eventemitter3 ^5.0.1 as a dependency of pixi.js."
+    source_url: "https://github.com/pixijs/pixijs/blob/v8.23.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official PixiJS releases."
   - "WebGPU support maturity per major version was not pinned in this revision."

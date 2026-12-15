@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:unsloth
-record_revision: 3
+record_revision: 4
 kind: library
 name: Unsloth
 aliases:
@@ -62,7 +62,7 @@ software_status:
   note: Widely used for fast single-GPU LoRA/QLoRA SFT and RL fine-tuning with direct GGUF and vLLM export.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: calver
@@ -242,168 +242,168 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2026.11.13
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (2026) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (2026) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official unslothai/unsloth releases page publishes the 2026.x release history used for tracked majors."
+    source_url: "https://github.com/unslothai/unsloth/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official unslothai/unsloth releases page publishes the 2026.x release history used for tracked majors."
+    source_url: "https://github.com/unslothai/unsloth/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: "Official Y Combinator directory page lists this company in the Summer 2024 batch (Active)."
     source_url: https://www.ycombinator.com/companies/unsloth-ai
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: wheel>=0.42.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official unsloth package manifest lists wheel>=0.42.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: packaging (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official unsloth package manifest lists packaging==26.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: torch<2.15.0,>=2.4.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official unsloth package manifest lists torch==2.10.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: numpy (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official unsloth package manifest lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: tqdm (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official unsloth package manifest lists tqdm as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: psutil (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official unsloth package manifest lists psutil as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: protobuf (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official unsloth package manifest lists protobuf as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: datasets!=4.0.*,!=4.1.0,!=4.4.*,!=4.5.0,<5.0.0,>=3.4.1 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official unsloth package manifest lists datasets==4.3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: accelerate>=0.34.1 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official unsloth package manifest lists accelerate>=0.34.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: peft!=0.11.0,>=0.18.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official unsloth package manifest lists peft>=0.18.0,!=0.11.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: huggingface_hub>=0.34.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official unsloth package manifest lists huggingface-hub>=0.34.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: diffusers (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official unsloth package manifest lists diffusers>=0.39.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:trl for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: trl!=0.19.0,<=1.19.0,>=0.18.2 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official unsloth package manifest lists trl>=0.18.2,!=0.19.0,<=1.20.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: typer<0.29,>=0.19.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official unsloth package manifest lists typer>=0.19.0,<0.29 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: rich (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official unsloth package manifest lists rich as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: pydantic (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official unsloth package manifest lists pydantic as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: pyyaml (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official unsloth package manifest lists pyyaml as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: nest-asyncio (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official unsloth package manifest lists nest-asyncio as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:structlog for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: structlog>=24.1.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official unsloth package manifest lists structlog>=24.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: click>=8.0 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official unsloth package manifest lists click>=8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: fastapi==0.141.1; python_version >= "3.10" and extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official unsloth package manifest lists fastapi==0.141.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: uvicorn==0.52.1; python_version >= "3.10" and extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official unsloth package manifest lists uvicorn==0.52.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:unsloth: PyPI requires_dist of unsloth@2026.12.8: matplotlib==3.10.9; extra == "studio" (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official unsloth package manifest lists matplotlib==3.10.9 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:unsloth: PyPI requires_dist of unsloth: pandas==2.3.3 (source: https://pypi.org/pypi/unsloth/json).'
-    source_url: https://pypi.org/pypi/unsloth/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official unsloth package manifest lists pandas==2.3.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-032
     claim: 'Staging draft evidence: context draft applied to tech:unsloth: pricing.tiers (source: https://unsloth.ai/docs).'
     source_url: https://unsloth.ai/docs

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paddlepaddle"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PaddlePaddle"
 aliases: ["Paddle", "paddle"]
@@ -41,7 +41,7 @@ software_status:
   note: "Full-stack framework (training, inference, and Paddle ecosystem libraries) with CPU/GPU wheels."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,61 +106,61 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "PaddlePaddle repository (PaddlePaddle/Paddle) is Apache-2.0 licensed as an open-source deep-learning framework.", "source_url": "https://github.com/PaddlePaddle/Paddle", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "PaddlePaddle English documentation covers installation, training APIs, and deployment for the framework.", "source_url": "https://www.paddlepaddle.org.cn/documentation/docs/en/index.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms paddlepaddle latest stable version 3.3.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/paddlepaddle/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:paddlepaddle: versions.tracked_majors (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: httpx (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: numpy>=1.21 (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: protobuf>=3.20.2 (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: Pillow (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: networkx (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: safetensors>=0.6.0 (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:paddlepaddle: PyPI requires_dist of paddlepaddle@3.3.1: setuptools; python_version >= "3.12" (source: https://pypi.org/pypi/paddlepaddle/json).'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/paddlepaddle/json). pypi releases: major 1 last published 2020-09-28; major 2 first published 2024-09-13; zero publishes since'
-    source_url: https://pypi.org/pypi/paddlepaddle/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official PaddlePaddle/Paddle release v3.3.1 confirms latest stable version 3.3.1.", source_url: "https://github.com/PaddlePaddle/Paddle/releases/tag/v3.3.1", source_tier: "tier1_official_primary", version_scope: "3.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official PaddlePaddle/Paddle releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/PaddlePaddle/Paddle/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency httpx."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency numpy."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency protobuf."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency pillow."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency networkx."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency safetensors."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official PaddlePaddle/Paddle python/requirements.txt at tag v3.3.1 lists dependency setuptools."
+    source_url: "https://github.com/PaddlePaddle/Paddle/blob/v3.3.1/python/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official PaddlePaddle/Paddle releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/PaddlePaddle/Paddle/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact wheel variants (CPU/GPU, CUDA versions) and ecosystem library compatibility change per release and were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

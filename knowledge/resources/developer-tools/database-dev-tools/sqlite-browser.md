@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sqlite-browser"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "DB Browser for SQLite"
 aliases: ["db browser sqlite gui", "sqlitebrowser"]
@@ -34,7 +34,7 @@ software_status:
   note: "Long-running community GUI for SQLite files (formerly SQLite Database Browser), actively released on GitHub."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:sqlite", relation: "works_with", conditions: "DB Browser for SQLite opens, creates, and edits SQLite database files directly, using the SQLite library for all operations.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are database GUIs; DB Browser is a focused free SQLite-file editor, DBeaver is a universal JDBC client for server databases.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:qt"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Qt5 or Qt6 is required when building DB Browser for SQLite from source; prebuilt binaries bundle their dependencies."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,15 +69,21 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sqlitebrowser/sqlitebrowser repository publishes DB Browser for SQLite as a free visual tool for SQLite database files.", source_url: "https://github.com/sqlitebrowser/sqlitebrowser", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The DB Browser wiki documents creating and browsing databases, editing tables and schema, executing SQL, and import/export.", source_url: "https://github.com/sqlitebrowser/sqlitebrowser/wiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sqlitebrowser/sqlitebrowser latest stable version 3.13.1 (accessed 2026-12-12).","source_url":"https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1","source_tier":"tier2_registry_advisory","version_scope":"3.13.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies GPL-3.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official sqlitebrowser/sqlitebrowser release v3.13.1 corresponds to recorded latest stable version 3.13.1.", source_url: "https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1", source_tier: "tier1_official_primary", version_scope: "3.13.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official LICENSE file in the sqlitebrowser/sqlitebrowser repository states DB Browser for SQLite is bi-licensed under the Mozilla Public License Version 2 and the GNU General Public License Version 3 or later.", source_url: "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: README calls DB Browser for SQLite a visual open source tool; repo lists LICENSE-GPL-3.0, LICENSE-MIT and LICENSE-MPL-2.0 files; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/sqlitebrowser/sqlitebrowser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlite-browser: versions.tracked_majors (source: https://github.com/sqlitebrowser/sqlitebrowser/releases).'
-    source_url: https://github.com/sqlitebrowser/sqlitebrowser/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official sqlitebrowser/sqlitebrowser releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/sqlitebrowser/sqlitebrowser/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sqlitebrowser CMakeLists.txt requires Qt5 or Qt6 via find_package REQUIRED COMPONENTS Concurrent Gui LinguistTools Network PrintSupport Test Widgets Xml and errors on unknown Qt version."
+    source_url: "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/master/CMakeLists.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check sqlitebrowser.org before citing one."
   - "Licence terms are dual MPL/GPL family for this project; no single SPDX identifier is recorded here."

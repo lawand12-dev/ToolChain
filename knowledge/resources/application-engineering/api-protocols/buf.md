@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buf"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Buf"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "Buf CLI is Apache-2.0 open source; the hosted Buf Schema Registry is a separate paid service."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,19 +77,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The bufbuild/buf repository distributes the Buf CLI under the Apache-2.0 License.", source_url: "https://github.com/bufbuild/buf", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Buf documentation covers buf.yaml modules, lint rules, breaking-change checks, and code generation.", source_url: "https://buf.build/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bufbuild/buf latest stable version 1.76.0 (accessed 2026-12-12).","source_url":"https://github.com/bufbuild/buf/releases/tag/v1.76.0","source_tier":"tier2_registry_advisory","version_scope":"1.76.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:buf: versions.tracked_majors (source: https://github.com/bufbuild/buf/releases).'
-    source_url: https://github.com/bufbuild/buf/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bufbuild/buf release v1.76.0 confirms Buf version 1.76.0.", source_url: "https://github.com/bufbuild/buf/releases/tag/v1.76.0", source_tier: "tier1_official_primary", version_scope: "1.76.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bufbuild/buf releases page lists versioned releases with publication dates, supporting the tracked-major release dates (1.x)."
+    source_url: "https://github.com/bufbuild/buf/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:buf: pricing.tiers (source: https://buf.build/pricing).'
-    source_url: https://buf.build/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Buf pricing page describes Buf Schema Registry pricing tiers and plans."
+    source_url: "https://buf.build/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Buf version was not verified in this revision; check official Buf releases."
   - "Exact Buf Schema Registry pricing and plan limits were not verified in this revision; check buf.build pricing."

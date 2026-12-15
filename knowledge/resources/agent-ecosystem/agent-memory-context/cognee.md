@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cognee"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Cognee"
 aliases: ["cognee-ai"]
@@ -41,7 +41,7 @@ software_status:
   note: "Memory/knowledge-graph layer (add, cognify, search) over your choice of graph/vector stores and LLM providers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -176,12 +176,12 @@ evidence:
   - {"id": "ev-001", "claim": "Cognee repository is Apache-2.0 licensed and describes an open-source AI memory layer building knowledge graphs from data.", "source_url": "https://github.com/topoteretes/cognee", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cognee documentation describes adding data, cognifying into a knowledge graph, and searching the resulting memory.", "source_url": "https://docs.cognee.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": "Official topoteretes/cognee GitHub releases page lists v1.6.12 first with Release Date 2026-12-04 (v1.6.11 to v1.6.12), confirming version 1.6.12.","source_url": "https://github.com/topoteretes/cognee/releases","source_tier":"tier1_official_primary","version_scope":"1.6.12","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cognee: versions.tracked_majors (source: https://pypi.org/pypi/cognee/json).'
-    source_url: https://pypi.org/pypi/cognee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official topoteretes/cognee GitHub release v1.6.12 confirms latest stable version 1.6.12 (accessed 2026-12-15)."
+    source_url: "https://github.com/topoteretes/cognee/releases/tag/v1.6.12"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.12"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "Official topoteretes/cognee pyproject.toml at tag v1.6.12 declares aiofiles>=23.2.1 as a core dependency."
     source_url: https://github.com/topoteretes/cognee/blob/v1.6.12/pyproject.toml

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webdriverio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "WebdriverIO"
 aliases: ["wdio"]
@@ -40,7 +40,7 @@ software_status:
   note: "Scaffold with `npm init wdio@latest`; the `webdriverio` package exposes the remote/browser APIs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -134,36 +134,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms webdriverio/webdriverio latest stable version 10.2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/webdriverio/webdriverio/releases/tag/v10.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official webdriverio/webdriverio release v10.2.0 publishes WebdriverIO version 10.2.0."
+    source_url: "https://github.com/webdriverio/webdriverio/releases/tag/v10.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "10.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:webdriverio: versions.tracked_majors (source: https://registry.npmjs.org/webdriverio).'
-    source_url: https://registry.npmjs.org/webdriverio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webdriverio/webdriverio releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/webdriverio/webdriverio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official webdriverio/webdriverio packages/webdriverio/package.json at v10.2.0 lists @types/node ^22.20.4 as a dependency of webdriverio."
+    source_url: "https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:types-node for tech:webdriverio: npm registry dependencies of webdriverio@10.2.0: ^22.20.4 (source: https://registry.npmjs.org/webdriverio).'
-    source_url: https://registry.npmjs.org/webdriverio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webdriverio/webdriverio packages/webdriverio/package.json at v10.2.0 lists cheerio ^1.0.0-rc.12 as a dependency of webdriverio."
+    source_url: "https://github.com/webdriverio/webdriverio/blob/v10.2.0/packages/webdriverio/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cheerio for tech:webdriverio: npm registry dependencies of webdriverio@10.2.0: ^1.0.0-rc.12 (source: https://registry.npmjs.org/webdriverio).'
-    source_url: https://registry.npmjs.org/webdriverio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official webdriverio/webdriverio releases page publishes the 10.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/webdriverio/webdriverio/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/webdriverio). npm time: major 2 last published 2015-01-30; major 4 first published 2016-02-03; zero publishes since || npm time: major 3 last pub…'
-    source_url: https://registry.npmjs.org/webdriverio
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable WebdriverIO major was not pinned in this entry; check releases before pinning (v8/v9 APIs differ)."
   - "Whether to run browsers locally, via Selenium Grid, or a cloud provider needs per-environment verification."

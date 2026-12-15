@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:nsq
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "NSQ"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Both move messages between systems; NSQ is a realtime topic and channel broker while Kafka is a durable replayable log.", evidence_ids: ["ev-002"]}
   - {target_id: tech:nats, relation: alternative_to, status: conditional, conditions: "Both are lightweight messaging systems; NSQ persists queued messages per channel while NATS centers on subject-based pub/sub.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Deploy NSQ via its official Docker image or published binaries."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -72,19 +79,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "NSQ GitHub repository publishes NSQ under the Mozilla Public License 2.0.", source_url: "https://github.com/nsqio/nsq", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official NSQ documentation covers nsqd, lookupd, topics, channels, and the binary protocol.", source_url: "https://nsq.io/overview/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms nsqio/nsq latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://github.com/nsqio/nsq/releases/tag/v1.3.0","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nsq: versions.tracked_majors (source: https://github.com/nsqio/nsq/releases).'
-    source_url: https://github.com/nsqio/nsq/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official nsqio/nsq release v1.3.0 confirms latest stable version 1.3.0.", source_url: "https://github.com/nsqio/nsq/releases/tag/v1.3.0", source_tier: "tier1_official_primary", version_scope: "1.3.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official nsqio/nsq releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/nsqio/nsq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/nsqio/nsq/releases?per_page=100&page=1). github releases nsqio/nsq: major 0 last tag v0.3.8 published 2016-05-26; major 1 first tag v1.1.0 publ…'
-    source_url: https://api.github.com/repos/nsqio/nsq/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official nsqio/nsq releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/nsqio/nsq/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NSQ README states NSQ publishes binary releases for Linux, Darwin, FreeBSD and Windows, as well as an official Docker image."
+    source_url: "https://raw.githubusercontent.com/nsqio/nsq/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "NSQ managed hosting offerings and current client library support were not verified in this record."

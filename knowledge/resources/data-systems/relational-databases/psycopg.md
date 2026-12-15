@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:psycopg"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "psycopg"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.3.10", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: null}, {major: "3", status: "current", released_at: "2021-10-12"}]}
 fit:
   use_when:
@@ -68,63 +68,63 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists psycopg version 3.3.10 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/psycopg/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 247,373,357 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/psycopg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms psycopg module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/psycopg/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:psycopg: versions.tracked_majors (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official psycopg/psycopg LICENSE.txt at 3.3.10 states LGPL-3.0 license terms.", source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "3.3.10", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official psycopg/psycopg releases page publishes versioned releases and release activity for Psycopg.", source_url: "https://github.com/psycopg/psycopg/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares the psycopg package.", source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "3.3.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official psycopg/psycopg releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/psycopg/psycopg/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official psycopg/psycopg repository contains the Psycopg source code and project documentation."
+    source_url: "https://github.com/psycopg/psycopg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:psycopg: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/psycopg/psycopg).'
-    source_url: https://github.com/psycopg/psycopg
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares anyio as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: anyio>=4.0; extra == "test" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares mypy as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: mypy>=2.1.0; implementation_name != "pypy" and extra == "test" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares pytest as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: pytest>=6.2.5; extra == "test" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares pytest-cov as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: pytest-cov>=3.0; extra == "test" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares dnspython as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: dnspython>=2.1; extra == "dev" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares wheel as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: wheel>=0.37; extra == "dev" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official psycopg/psycopg psycopg/pyproject.toml at 3.3.10 declares Sphinx as a dependency of psycopg@3.3.10."
+    source_url: "https://github.com/psycopg/psycopg/blob/3.3.10/psycopg/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:psycopg: PyPI requires_dist of psycopg@3.3.10: Sphinx>=9.1; extra == "docs" (source: https://pypi.org/pypi/psycopg/json).'
-    source_url: https://pypi.org/pypi/psycopg/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

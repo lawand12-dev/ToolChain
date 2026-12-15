@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "mcp:notion"
-record_revision: 1
+record_revision: 2
 kind: "mcp_server"
 name: "Notion MCP Server"
 aliases:
@@ -68,7 +68,7 @@ software_status:
   note: "Local repo is no longer actively maintained per its README; Notion directs users to the hosted Remote Notion MCP."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -193,48 +193,48 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-sdk for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: @modelcontextprotocol/sdk ^1.32.2 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:axios for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: axios ^1.21.0 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:express for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: express ^4.22.3 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:node-fetch for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: node-fetch ^3.3.2 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:which for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: which ^5.0.0 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:yargs for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: yargs ^17.7.3 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:zod for mcp:notion: npm registry dependencies of @notionhq/notion-mcp-server@2.6.2: zod ^4.6.7 (source: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server).'
-    source_url: https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists @modelcontextprotocol/sdk ^1.32.2 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists axios ^1.21.0 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists express ^4.22.3 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists node-fetch ^3.3.2 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists which ^5.0.0 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists yargs ^17.7.3 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official package.json in makenotion/notion-mcp-server on main (package version 2.6.2) lists zod ^4.6.7 as a dependency of @notionhq/notion-mcp-server."
+    source_url: "https://github.com/makenotion/notion-mcp-server/blob/main/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.6.2"
+    observed_at: "2026-12-15"
   - id: ev-013
     claim: 'Staging draft evidence: context draft applied to mcp:notion: pricing.tiers (source: https://www.notion.com/pricing).'
     source_url: https://www.notion.com/pricing

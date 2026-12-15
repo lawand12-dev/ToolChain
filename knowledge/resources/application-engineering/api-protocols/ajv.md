@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ajv"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ajv"
 aliases: ["ajv"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,20 +66,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ajv is distributed under the MIT License in the ajv-validator/ajv repository LICENSE file on GitHub.", source_url: "https://github.com/ajv-validator/ajv/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ajv site describes compiling JSON Schemas into validation functions and documents supported JSON Schema drafts and options.", source_url: "https://ajv.js.org/json-schema.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ajv latest stable version 8.20.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ajv","source_tier":"tier2_registry_advisory","version_scope":"8.20.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ajv", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:ajv: npm registry dependencies of ajv@8.20.0: ^3.1.3 (source: https://registry.npmjs.org/ajv).'
-    source_url: https://registry.npmjs.org/ajv
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ajv-validator/ajv release v8.20.0 confirms latest stable version 8.20.0.", source_url: "https://github.com/ajv-validator/ajv/releases/tag/v8.20.0", source_tier: "tier1_official_primary", version_scope: "8.20.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ajv-validator/ajv releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/ajv-validator/ajv/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official ajv package manifest at v8.20.0 declares dependency fast-deep-equal ^3.1.3."
+    source_url: "https://raw.githubusercontent.com/ajv-validator/ajv/v8.20.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:json-schema-traverse for tech:ajv: npm registry dependencies of ajv@8.20.0: ^1.0.0 (source: https://registry.npmjs.org/ajv).'
-    source_url: https://registry.npmjs.org/ajv
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ajv package manifest at v8.20.0 declares dependency json-schema-traverse ^1.0.0."
+    source_url: "https://raw.githubusercontent.com/ajv-validator/ajv/v8.20.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ajv releases."
   - "The adopted JSON Schema draft (6, 7, 2019-09, or 2020-12) and its entry point (ajv, ajv/dist/2019, ajv/dist/2020) must be pinned per project."

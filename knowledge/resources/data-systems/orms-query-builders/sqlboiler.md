@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sqlboiler
-record_revision: 1
+record_revision: 2
 kind: library
 name: "sqlboiler"
 aliases: ["SQLBoiler"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "sqlboiler commonly generates Go models by introspecting a live PostgreSQL database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mysql, relation: works_with, status: conditional, conditions: "sqlboiler supports MySQL drivers when generating models from a live MySQL schema.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sqlite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Generate Go models from a SQLite schema using the sqlite3 driver."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,13 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "sqlboiler GitHub repository publishes the Go code generator under the MIT License.", source_url: "https://github.com/volatiletech/sqlboiler", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official sqlboiler documentation describes schema-driven model generation for PostgreSQL, MySQL, and SQLite.", source_url: "https://github.com/volatiletech/sqlboiler/blob/master/README.md", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms volatiletech/sqlboiler latest stable version 4.19.5 (accessed 2026-12-12).","source_url":"https://github.com/volatiletech/sqlboiler/releases/tag/v4.19.5","source_tier":"tier2_registry_advisory","version_scope":"4.19.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlboiler: versions.tracked_majors (source: https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list).'
-    source_url: https://proxy.golang.org/github.com/volatiletech/sqlboiler/v4/@v/list
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official aarondl/sqlboiler release v4.19.5 (repository renamed from volatiletech/sqlboiler) corresponds to recorded latest stable version 4.19.5.", source_url: "https://github.com/aarondl/sqlboiler/releases/tag/v4.19.5", source_tier: "tier1_official_primary", version_scope: "4.19.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official aarondl/sqlboiler releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/aarondl/sqlboiler/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sqlboiler README driver table lists the SQLite3 driver (sqlboiler-sqlite3) alongside PostgreSQL, MySQL, and MSSQL drivers."
+    source_url: "https://raw.githubusercontent.com/aarondl/sqlboiler/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Supported driver versions and template customization points were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:click-plugins"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "click-plugins"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "click-plugins", github_repo: "click-contrib/click-plugins"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/click-contrib/click-plugins"
   repository: "https://github.com/click-contrib/click-plugins"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.1.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.1.1.2", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2015-07-21"}]}
 fit:
   use_when:
@@ -56,39 +56,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists click-plugins version 1.1.1.2 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/click-plugins/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.1.1.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 60,636,260 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/click-plugins", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms click-plugins module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/click-plugins/json","source_tier":"tier2_registry_advisory","version_scope":"1.1.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:click-plugins: maintainer.name, maintainer.type (source: https://pypi.org/pypi/click-plugins/json).'
-    source_url: https://pypi.org/pypi/click-plugins/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official click-contrib/click-plugins LICENSE.txt at 1.1.1.2 states BSD license terms.", source_url: "https://github.com/click-contrib/click-plugins/blob/1.1.1.2/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.1.1.2", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official click-contrib/click-plugins releases page publishes versioned releases and release activity for click-plugins.", source_url: "https://github.com/click-contrib/click-plugins/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official click-contrib/click-plugins release 1.1.1.2 confirms latest stable version 1.1.1.2.", source_url: "https://github.com/click-contrib/click-plugins/releases/tag/1.1.1.2", source_tier: "tier1_official_primary", version_scope: "1.1.1.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official click-contrib/click-plugins repository contains the click-plugins source code and project documentation."
+    source_url: "https://github.com/click-contrib/click-plugins"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:click-plugins: PyPI requires_dist of click-plugins@1.1.1.2: click>=4.0 (source: https://pypi.org/pypi/click-plugins/json).'
-    source_url: https://pypi.org/pypi/click-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official click-contrib/click-plugins setup.py at 1.1.1.2 declares click as a dependency of click-plugins@1.1.1.2."
+    source_url: "https://github.com/click-contrib/click-plugins/blob/1.1.1.2/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:click-plugins: PyPI requires_dist of click-plugins@1.1.1.2: pytest>=3.6; extra == "dev" (source: https://pypi.org/pypi/click-plugins/json).'
-    source_url: https://pypi.org/pypi/click-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official click-contrib/click-plugins setup.py at 1.1.1.2 declares pytest as a dependency of click-plugins@1.1.1.2."
+    source_url: "https://github.com/click-contrib/click-plugins/blob/1.1.1.2/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:click-plugins: PyPI requires_dist of click-plugins@1.1.1.2: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/click-plugins/json).'
-    source_url: https://pypi.org/pypi/click-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official click-contrib/click-plugins setup.py at 1.1.1.2 declares pytest-cov as a dependency of click-plugins@1.1.1.2."
+    source_url: "https://github.com/click-contrib/click-plugins/blob/1.1.1.2/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:click-plugins: PyPI requires_dist of click-plugins@1.1.1.2: wheel; extra == "dev" (source: https://pypi.org/pypi/click-plugins/json).'
-    source_url: https://pypi.org/pypi/click-plugins/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official click-contrib/click-plugins setup.py at 1.1.1.2 declares wheel as a dependency of click-plugins@1.1.1.2."
+    source_url: "https://github.com/click-contrib/click-plugins/blob/1.1.1.2/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

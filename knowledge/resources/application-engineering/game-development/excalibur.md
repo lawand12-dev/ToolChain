@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:excalibur"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Excalibur.js"
 aliases: ["Excalibur"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Excalibur is distributed under the BSD 2-Clause License in the excaliburjs/Excalibur repository on GitHub.", source_url: "https://github.com/excaliburjs/Excalibur/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Excalibur documentation describes the free open-source 2D TypeScript game engine, its design philosophy, and getting started.", source_url: "https://excaliburjs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms excalibur latest stable version 1.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/excalibur","source_tier":"tier2_registry_advisory","version_scope":"1.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:excalibur: versions.tracked_majors (source: https://registry.npmjs.org/excalibur).'
-    source_url: https://registry.npmjs.org/excalibur
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official excaliburjs/Excalibur release v1.0.1 confirms latest stable version 1.0.1.", source_url: "https://github.com/excaliburjs/Excalibur/releases/tag/v1.0.1", source_tier: "tier1_official_primary", version_scope: "1.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official excaliburjs/Excalibur releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/excaliburjs/Excalibur/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Excalibur releases."
   - "Mobile packaging recommendations per release were not pinned in this revision."

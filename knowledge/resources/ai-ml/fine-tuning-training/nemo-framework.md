@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nemo-framework"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "NeMo Framework (NVIDIA)"
 aliases: ["NVIDIA NeMo"]
@@ -41,7 +41,7 @@ software_status:
   note: "NVIDIA's large-scale training framework (Megatron-core based collections) for LLM/multimodal pretraining and fine-tuning."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -181,169 +181,169 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The NVIDIA/NeMo repository is Apache-2.0 licensed and presents NeMo for large-scale model training.", "source_url": "https://github.com/NVIDIA/NeMo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "NVIDIA NeMo Framework documentation covers its training collections and deployment workflows.", "source_url": "https://docs.nvidia.com/nemo-framework/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms nemo_toolkit latest stable version 3.0.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/nemo_toolkit/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nemo-framework: versions.tracked_majors (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official NVIDIA/NeMo release v3.0.0 confirms version 3.0.0.", source_url: "https://github.com/NVIDIA/NeMo/releases/tag/v3.0.0", source_tier: "tier1_official_primary", version_scope: "3.0.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official NVIDIA/NeMo releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/NVIDIA/NeMo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares fsspec for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: fsspec>=2024.12.0 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares huggingface_hub for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: huggingface_hub>=0.24 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares numba for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numba for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: numba; platform_system == "Darwin" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares numpy for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: numpy>=1.22 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares onnx for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:onnx for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: onnx>=1.7.0 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares scikit-learn for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: scikit-learn (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares setuptools for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: setuptools>=70.0.0 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares smart-open for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:smart-open for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: smart-open (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares text-unidecode for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:text-unidecode for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: text-unidecode (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares torch for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: torch>=2.6.0 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares tqdm for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: tqdm>=4.41.0 (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares hydra-core for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:hydra-core for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: hydra-core<=1.3.2,>1.3; extra == "core" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares lightning for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:lightning for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: lightning<=2.4.0,>2.2.1; extra == "core" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares omegaconf for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: omegaconf<=2.3; extra == "core" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares transformers for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: transformers; extra == "core" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares datasets for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: datasets>=3.2.0; extra == "common-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares pandas for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: pandas; extra == "common-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares librosa for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:librosa for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: librosa>=0.10.1; extra == "asr-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares packaging for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: packaging; extra == "asr-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares scipy for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: scipy>=0.14; extra == "asr-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares matplotlib for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: matplotlib; extra == "tts" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares nltk for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:nltk for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: nltk; extra == "tts" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares peft for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: peft<=0.18.0; extra == "speechlm2-only" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares mamba-ssm for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:mamba for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: mamba-ssm==2.3.2.post1; extra == "compiled" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official NVIDIA/NeMo pyproject.toml at v3.0.0 declares flash-attn for nemo_toolkit@3.0.0."
+    source_url: "https://github.com/NVIDIA/NeMo/blob/v3.0.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:flash-attention for tech:nemo-framework: PyPI requires_dist of nemo_toolkit@3.0.0: flash-attn==2.8.3; extra == "compiled" (source: https://pypi.org/pypi/nemo_toolkit/json).'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official NVIDIA/NeMo releases page publishes the release history used to classify tracked-major lifecycle status."
+    source_url: "https://github.com/NVIDIA/NeMo/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/nemo_toolkit/json). pypi releases: major 0 last published 2020-07-10; major 2 first published 2024-06-06; zero publishes since'
-    source_url: https://pypi.org/pypi/nemo_toolkit/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Collection APIs (LLM, ASR, vision) and container pins move across releases; pin nemo_toolkit with its NVIDIA container version."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

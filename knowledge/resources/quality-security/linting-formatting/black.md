@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:black"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Black"
 aliases: ["black-formatter", "psf-black"]
@@ -29,7 +29,7 @@ software_status:
   note: "Opinionated formatter with minimal options (line length, target versions, excludes); CI check mode fails diffs, local mode rewrites files in place."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {"target_id": "tech:ruff", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Black's single-style formatter with Ruff's formatter and linter for Python style gates.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Black formats Python source for interpreters/versions declared via target-version configuration.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:pre-commit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Black documentation provides a pre-commit integration for running Black as a pre-commit hook."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -73,19 +80,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Black is released on GitHub under the MIT license.", "source_url": "https://github.com/psf/black", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Black documentation describes formatting options, pyproject.toml configuration, and CI check mode.", "source_url": "https://black.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms psf/black latest stable version 26.12.0 (accessed 2026-12-12).","source_url":"https://github.com/psf/black/releases/tag/26.12.0","source_tier":"tier2_registry_advisory","version_scope":"26.12.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:black: versions.tracked_majors (source: https://github.com/psf/black/releases).'
-    source_url: https://github.com/psf/black/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official psf/black release 26.12.0 confirms latest stable version 26.12.0.", source_url: "https://github.com/psf/black/releases/tag/26.12.0", source_tier: "tier1_official_primary", version_scope: "26.12.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official psf/black releases page publishes the 26.x release history used for tracked majors."
+    source_url: "https://github.com/psf/black/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official psf/black releases page lists versioned Black releases."
+    source_url: "https://github.com/psf/black/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Black documentation provides a pre-commit integration page for running Black as a pre-commit hook."
+    source_url: "https://black.readthedocs.io/en/stable/integrations/pre-commit.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/psf/black/releases?per_page=100&page=1). github releases psf/black: major 22 last tag 22.12.0 published 2022-12-09; major 24 first tag 24.1.0 p…'
-    source_url: https://api.github.com/repos/psf/black/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Black version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Preview-style changes between releases can reformat code; pin versions and run a full-format commit on upgrade."

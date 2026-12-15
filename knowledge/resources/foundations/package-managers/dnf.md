@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dnf"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "DNF"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Successor to Yum; libdnf5 backs DNF5 on Fedora/RHEL-family systems."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "major_minor", "latest_stable": "5.4.9.0", "lts": null, "tracked_majors": [{major: "3", status: "unknown", released_at: "2018-07-12"}, {major: "4", status: "current", released_at: "2018-12-17"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:apt", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apt is Debian's system package manager; DNF covers the Fedora/RHEL RPM ecosystem instead.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew manages user-space packages on macOS/Linux without root; DNF manages signed system RPMs as root.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:rpm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "DNF5 supports RPM packages when installing, upgrading, configuring, and removing programs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "DNF installs run as root from signed repos; add third-party repositories only with verified GPG keys and pin versions in images."}
 evidence:
   - {"id": "ev-001", "claim": "The rpm-software-management/dnf repository LICENSE states DNF is distributed under the GNU General Public License version 2.", "source_url": "https://github.com/rpm-software-management/dnf/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official DNF5 documentation describes DNF as the RPM-package-based package manager for Fedora-family distributions.", "source_url": "https://dnf5.readthedocs.io/en/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.4.9.0 confirmed via Official DNF5 GitHub releases: '5.4.9.0 Latest' (released 03 Dec). (accessed 2026-12-12).", "source_url": "https://github.com/rpm-software-management/dnf5/releases", "source_tier": "tier1_official_primary", "version_scope": "5.4.9.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dnf: versions.tracked_majors (source: https://github.com/rpm-software-management/dnf/releases).'
-    source_url: https://github.com/rpm-software-management/dnf/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official rpm-software-management/dnf releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/rpm-software-management/dnf/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official DNF5 repository README describes DNF5 as a command-line package manager and states it supports RPM packages."
+    source_url: "https://github.com/rpm-software-management/dnf5"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable DNF/libdnf minor was not recorded; check dnf5.readthedocs.io releases before scripting output formats."
 spec:

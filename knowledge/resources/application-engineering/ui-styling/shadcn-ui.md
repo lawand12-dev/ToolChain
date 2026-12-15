@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shadcn-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "shadcn/ui"
 aliases: ["shadcn", "@shadcn/ui"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively released CLI/component line; shadcn@4.24.1 verified on 2026-12-11 (GitHub release tag shadcn@4.24.1, npm shadcn latest matches)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -193,114 +193,114 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "4.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:babel for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.28.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:modelcontextprotocol-server for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^2.3.1 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^14.0.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dedent for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^1.6.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:deepmerge for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.3.1 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:execa for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^9.6.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fast-glob for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^3.3.3 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^11.3.1 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.1.5 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:open for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^11.0.4 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ora for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^8.2.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:postcss for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^8.5.23 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^2.4.2 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:recast for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^0.23.11 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:stringify-object for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^5.0.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:undici for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.30.1 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:validate-npm-package-name for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^7.0.1 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:shadcn-ui: npm registry dependencies of shadcn@4.24.1: ^4.2.0 (source: https://registry.npmjs.org/shadcn).'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"@babel/core\": \"^7.28.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"@modelcontextprotocol/server\": \"^2.3.1\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"commander\": \"^14.0.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"dedent\": \"^1.6.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"deepmerge\": \"^4.3.1\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"execa\": \"^9.6.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"fast-glob\": \"^3.3.3\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"fs-extra\": \"^11.3.1\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"kleur\": \"^4.1.5\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"open\": \"^11.0.4\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"ora\": \"^8.2.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"postcss\": \"^8.5.23\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"prompts\": \"^2.4.2\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"recast\": \"^0.23.11\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"stringify-object\": \"^5.0.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"undici\": \"^7.30.1\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"validate-npm-package-name\": \"^7.0.1\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at tag shadcn@4.24.1 declares \"zod\": \"^4.2.0\" in dependencies."
+    source_url: "https://github.com/shadcn-ui/ui/blob/shadcn@4.24.1/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.24.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-component upstream changes between CLI releases are delivered as new copied source; diffing strategy is up to the consuming team."
 spec:

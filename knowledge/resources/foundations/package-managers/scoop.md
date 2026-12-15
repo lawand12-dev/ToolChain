@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scoop"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Scoop"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "User-scope installs without elevation; manifests live in Git buckets."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: semver, latest_stable: "0.6.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-03-08"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew and Scoop are both per-user developer-tool installers, on macOS/Linux and Windows respectively.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:git", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Scoop buckets and manifests are Git repositories, so git is both a dependency and a managed app.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:powershell"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Scoop is installed and run from PowerShell on Windows."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Scoop runs PowerShell install scripts per user; audit bucket manifests and scripts before first use."}
 evidence:
   - {"id": "ev-001", "claim": "The ScoopInstaller/Scoop repository LICENSE states Scoop is distributed under the MIT License.", "source_url": "https://github.com/ScoopInstaller/Scoop", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Scoop homepage presents Scoop as a command-line installer for Windows that installs developer tools into the user directory without admin rights.", "source_url": "https://scoop.sh/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ScoopInstaller/Scoop latest stable version 0.6.0 (accessed 2026-12-12).","source_url":"https://github.com/ScoopInstaller/Scoop/releases/tag/v0.6.0","source_tier":"tier2_registry_advisory","version_scope":"0.6.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:scoop: versions.tracked_majors (source: https://github.com/ScoopInstaller/Scoop/releases).'
-    source_url: https://github.com/ScoopInstaller/Scoop/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official ScoopInstaller/Scoop release v0.6.0 confirms latest stable version 0.6.0 (accessed 2026-12-12).", source_url: "https://github.com/ScoopInstaller/Scoop/releases/tag/v0.6.0", source_tier: "tier1_official_primary", version_scope: "0.6.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ScoopInstaller/Scoop releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/ScoopInstaller/Scoop/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Scoop README installation instructions run the installer commands from a PowerShell terminal."
+    source_url: "https://github.com/ScoopInstaller/Scoop/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Scoop release was not recorded; check the repository before scripting output."
   - "Trust policy for third-party buckets was not recorded."

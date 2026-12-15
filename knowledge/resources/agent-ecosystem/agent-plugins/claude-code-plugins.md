@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: plugin:claude-code-plugins
-record_revision: 1
+record_revision: 2
 kind: plugin_extension
 name: Claude Code Plugin Architecture
 aliases:
@@ -80,13 +80,16 @@ software_status:
   note: Distributes reusable teams workflows via .claude-plugin/plugin.json and marketplace catalogs.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: unversioned
   latest_stable: "1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: An engineering team wants to distribute curated MCP servers, slash commands, lifecycle hooks, and skills as one versioned installable bundle for Claude Code.

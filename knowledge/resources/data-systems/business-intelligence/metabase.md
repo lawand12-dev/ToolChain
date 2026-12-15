@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:metabase"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Metabase"
 aliases: []
@@ -48,7 +48,7 @@ software_status:
   note: "AGPL source outside enterprise/ and Metabase Commercial License inside it; hosted Starter/Pro are separate commercial plans."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "major_minor"
@@ -79,6 +79,20 @@ relationships:
     conditions: "GUI-question BI (Metabase) versus dbt-native governed-metrics BI (Lightdash) for warehouse analytics."
     status: "conditional"
     evidence_ids: ["ev-002", "ev-003"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Metabase connects to PostgreSQL as a supported database per official docs."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Metabase connects to MySQL as a supported database per official docs."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -110,12 +124,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.65.9"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:metabase: versions.tracked_majors (source: https://github.com/metabase/metabase/releases).'
-    source_url: https://github.com/metabase/metabase/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official metabase/metabase releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/metabase/metabase/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Metabase documentation lists PostgreSQL among the supported databases Metabase can connect to."
+    source_url: "https://www.metabase.com/docs/latest/databases/connecting"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Metabase documentation lists MySQL among the supported databases Metabase can connect to."
+    source_url: "https://www.metabase.com/docs/latest/databases/connecting"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Docs already reference v66 while the GitHub latest release seen was v0.65.9; confirm the current release before pinning a self-hosted version."
 spec:

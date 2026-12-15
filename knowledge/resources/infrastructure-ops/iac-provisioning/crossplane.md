@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crossplane"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Crossplane"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; operationally Crossplane is a self-hosted in-cluster control plane, not a vendor-hosted SaaS."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "Control-plane IaC alternative to Terraform's imperative/state-file model: Crossplane reconciles continuously instead of applying on demand."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Crossplane is published as a Helm chart package on Artifact Hub for installation into Kubernetes clusters."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -99,24 +106,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms crossplane/crossplane latest stable version 2.5.0 (accessed 2026-12-12)."
-    source_url: https://github.com/crossplane/crossplane/releases/tag/v2.5.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official crossplane/crossplane release v2.5.0 confirms latest stable version 2.5.0."
+    source_url: "https://github.com/crossplane/crossplane/releases/tag/v2.5.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.5.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:crossplane: versions.tracked_majors (source: https://github.com/crossplane/crossplane/releases).'
-    source_url: https://github.com/crossplane/crossplane/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official crossplane/crossplane releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/crossplane/crossplane/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/crossplane/crossplane/releases?per_page=100&page=1). github releases crossplane/crossplane: major 0 last tag v0.14.0 published 2020-11-06; majo…'
-    source_url: https://api.github.com/repos/crossplane/crossplane/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official crossplane/crossplane releases page lists published Crossplane releases used for tracked majors."
+    source_url: "https://github.com/crossplane/crossplane/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Crossplane README links the Artifact Hub Helm package for Crossplane (artifacthub.io/packages/helm/crossplane/crossplane)."
+    source_url: "https://github.com/crossplane/crossplane/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Crossplane release number is not pinned in this entry; check crossplane/crossplane releases before pinning."
 spec:

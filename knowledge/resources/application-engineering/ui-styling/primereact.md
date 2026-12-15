@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:primereact"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PrimeReact"
 aliases: ["PrimeReact (PrimeFaces)"]
@@ -29,7 +29,7 @@ software_status:
   note: "Core library and commercial add-on terms differ; confirm which edition applies to the version you install."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,16 +58,16 @@ security:
 evidence:
   - {id: "ev-001", claim: "The primefaces/primereact repository is the source for PrimeReact; exact core and add-on licence terms were not pinned in this revision.", source_url: "https://github.com/primefaces/primereact", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official PrimeReact site at primereact.org describes a broad React UI component library and installation via the primereact npm package.", source_url: "https://primereact.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms primereact latest stable version 11.2.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/primereact","source_tier":"tier2_registry_advisory","version_scope":"11.2.4","observed_at":"2026-12-12"}
-  - {"id":"ev-004","claim":"GitHub latest release confirms primefaces/primereact license MIT (accessed 2026-12-12).","source_url":"https://github.com/primefaces/primereact/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official PrimeReact site at primereact.dev shows primereact@11.2.4.", source_url: "https://primereact.dev/", source_tier: "tier1_official_primary", version_scope: "11.2.4", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official primefaces/primereact README states that existing MIT versions of PrimeReact remain MIT.", source_url: "https://github.com/primefaces/primereact/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Existing MIT-licensed PrimeReact releases remain MIT forever per official repository README, and repository resources show MIT license; version-specific terms should be checked for newer releases. (accessed 2026-12-12).", "source_url": "https://github.com/primefaces/primereact", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-006", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/primereact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:primereact: links.documentation (source: https://registry.npmjs.org/primereact).'
-    source_url: https://registry.npmjs.org/primereact
-    source_tier: tier2_registry_advisory
+  - {id: "ev-006", claim: "Official primefaces/primereact releases page publishes the PrimeReact GitHub release history.", source_url: "https://github.com/primefaces/primereact/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-007"
+    claim: "Official PrimeReact documentation site at primereact.dev is the PrimeReact documentation linked from the primereact package."
+    source_url: "https://primereact.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence terms applicable to a given PrimeReact major, theme, or commercial add-on were not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check official PrimeReact releases."

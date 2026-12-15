@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mobx"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "MobX"
 aliases: ["MobX State Management"]
@@ -41,7 +41,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -89,6 +89,20 @@ fit:
     - {statement: "Mutable observable models contrast with Redux-style immutability, changing debugging conventions.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "MobX integrates with React via mobx-react-lite observer components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Use TypeScript 5.0 or higher without experimentalDecorators enabled for MobX modern decorator support."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:vite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Documented Vite setup uses the React plugin with proposal-decorators enabled for MobX decorator classes."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -98,19 +112,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "MobX is distributed under the MIT License in the mobxjs/mobx repository on GitHub.", source_url: "https://github.com/mobxjs/mobx/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for MobX describes its purpose, installation, and core APIs at the official site.", source_url: "https://mobx.js.org/getting-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms mobx latest stable version 7.1.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mobx","source_tier":"tier2_registry_advisory","version_scope":"7.1.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mobx: versions.tracked_majors (source: https://registry.npmjs.org/mobx).'
-    source_url: https://registry.npmjs.org/mobx
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mobxjs/mobx release mobx@7.1.8 confirms latest stable version 7.1.8.", source_url: "https://github.com/mobxjs/mobx/releases/tag/mobx%407.1.8", source_tier: "tier1_official_primary", version_scope: "7.1.8", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mobxjs/mobx releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/mobxjs/mobx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mobx). npm time: major 0 last published 2016-02-19; major 4 first published 2018-02-27; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/mobx
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mobxjs/mobx releases page lists versioned MobX releases used for tracked majors."
+    source_url: "https://github.com/mobxjs/mobx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official MobX decorator documentation states 2022.3 decorators are supported in TypeScript 5.0 and higher, with the experimentalDecorators flag NOT enabled."
+    source_url: "https://raw.githubusercontent.com/mobxjs/mobx/main/docs/enabling-decorators.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official MobX decorator documentation gives a Vite configuration example enabling the Babel proposal-decorators plugin for MobX decorators."
+    source_url: "https://mobx.js.org/enabling-decorators.html"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

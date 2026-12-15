@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:alembic"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Alembic"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "alembic", github_repo: "sqlalchemy/alembic"}
 links:
   official_site: "https://alembic.sqlalchemy.org/en/latest/"
-  documentation: null
+  documentation: "https://alembic.sqlalchemy.org/en/latest/"
   repository: "https://github.com/sqlalchemy/alembic"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.20.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.20.1", lts: null, tracked_majors: [{"major": "1", "status": "current", "released_at": "2018-07-13"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists alembic version 1.20.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/alembic/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.20.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official sqlalchemy/alembic pyproject.toml lists alembic under the MIT license.", source_url: "https://github.com/sqlalchemy/alembic/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 253,231,104 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/alembic", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/alembic/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:alembic: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/sqlalchemy/alembic).'
-    source_url: https://github.com/sqlalchemy/alembic
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official sqlalchemy/alembic releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/sqlalchemy/alembic/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sqlalchemy/alembic repository contains the alembic source and documentation."
+    source_url: "https://github.com/sqlalchemy/alembic"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:alembic: PyPI requires_dist of alembic@1.20.1: SQLAlchemy>=2.0 (source: https://pypi.org/pypi/alembic/json).'
-    source_url: https://pypi.org/pypi/alembic/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sqlalchemy/alembic pyproject.toml lists SQLAlchemy>=2.0 as a dependency of alembic."
+    source_url: "https://github.com/sqlalchemy/alembic/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:mako for tech:alembic: PyPI requires_dist of alembic@1.20.1: Mako (source: https://pypi.org/pypi/alembic/json).'
-    source_url: https://pypi.org/pypi/alembic/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sqlalchemy/alembic pyproject.toml lists Mako as a dependency of alembic."
+    source_url: "https://github.com/sqlalchemy/alembic/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:alembic: PyPI requires_dist of alembic@1.20.1: tomli; python_version < "3.11" (source: https://pypi.org/pypi/alembic/json).'
-    source_url: https://pypi.org/pypi/alembic/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sqlalchemy/alembic pyproject.toml lists tomli;python_version<'3.11' as a dependency of alembic."
+    source_url: "https://github.com/sqlalchemy/alembic/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sqlalchemy/alembic). README for sqlalchemy/alembic describes “Lightweight database migration tool for SQLAlchemy applications.”; install tokens seen: pip; config f…'
     source_url: https://github.com/sqlalchemy/alembic

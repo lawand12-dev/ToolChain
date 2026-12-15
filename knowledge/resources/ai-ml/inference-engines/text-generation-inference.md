@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:text-generation-inference"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Text Generation Inference (TGI)"
 aliases: ["TGI", "text-generation-inference"]
@@ -39,7 +39,7 @@ software_status:
   note: "Docker-first deployment (GPU images) with continuous batching and OpenAI-compatible endpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,19 +80,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "TGI repository is Apache-2.0 licensed and distributes production inference as Docker images for GPU serving.", "source_url": "https://github.com/huggingface/text-generation-inference", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face TGI documentation describes continuous batching, quantization, and OpenAI-compatible serving endpoints.", "source_url": "https://huggingface.co/docs/text-generation-inference/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms huggingface/text-generation-inference latest stable version 3.3.7 (accessed 2026-12-12).","source_url":"https://github.com/huggingface/text-generation-inference/releases/tag/v3.3.7","source_tier":"tier2_registry_advisory","version_scope":"3.3.7","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:text-generation-inference: versions.tracked_majors (source: https://github.com/huggingface/text-generation-inference/releases).'
-    source_url: https://github.com/huggingface/text-generation-inference/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official huggingface/text-generation-inference release v3.3.7 confirms latest stable version 3.3.7.", source_url: "https://github.com/huggingface/text-generation-inference/releases/tag/v3.3.7", source_tier: "tier1_official_primary", version_scope: "3.3.7", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official huggingface/text-generation-inference releases page publishes the TGI release history used for tracked majors, including the 3.x line."
+    source_url: "https://github.com/huggingface/text-generation-inference/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official huggingface/text-generation-inference repository page states the repository was archived by the owner on Mar 21, 2026 and is now read-only."
+    source_url: "https://github.com/huggingface/text-generation-inference"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/huggingface/text-generation-inference). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/huggingface/text-generation-inference
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported models, quantisation formats, and hardware backends change per release; check the release notes for your model."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

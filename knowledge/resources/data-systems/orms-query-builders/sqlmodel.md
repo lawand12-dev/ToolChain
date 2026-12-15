@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sqlmodel
-record_revision: 1
+record_revision: 2
 kind: library
 name: "SQLModel"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -78,25 +78,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SQLModel GitHub repository publishes SQLModel under the MIT License.", source_url: https://github.com/fastapi/sqlmodel, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SQLModel documentation covers table models, sessions, queries, and FastAPI integration.", source_url: https://sqlmodel.tiangolo.com/tutorial/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms fastapi/sqlmodel latest stable version 0.0.50 (accessed 2026-12-12).","source_url":"https://github.com/fastapi/sqlmodel/releases/tag/0.0.50","source_tier":"tier2_registry_advisory","version_scope":"0.0.50","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlmodel: versions.tracked_majors (source: https://pypi.org/pypi/sqlmodel/json).'
-    source_url: https://pypi.org/pypi/sqlmodel/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official fastapi/sqlmodel release 0.0.50 publishes SQLModel version 0.0.50.", source_url: "https://github.com/fastapi/sqlmodel/releases/tag/0.0.50", source_tier: "tier1_official_primary", version_scope: "0.0.50", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fastapi/sqlmodel releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/fastapi/sqlmodel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fastapi/sqlmodel pyproject.toml at 0.0.50 lists SQLAlchemy >=2.0.14,<2.2.0 as a dependency of sqlmodel."
+    source_url: "https://github.com/fastapi/sqlmodel/blob/0.0.50/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:sqlmodel: PyPI requires_dist of sqlmodel@0.0.50: SQLAlchemy<2.2.0,>=2.0.14 (source: https://pypi.org/pypi/sqlmodel/json).'
-    source_url: https://pypi.org/pypi/sqlmodel/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fastapi/sqlmodel pyproject.toml at 0.0.50 lists pydantic>=2.11.0 as a dependency of sqlmodel."
+    source_url: "https://github.com/fastapi/sqlmodel/blob/0.0.50/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:sqlmodel: PyPI requires_dist of sqlmodel@0.0.50: pydantic>=2.11.0 (source: https://pypi.org/pypi/sqlmodel/json).'
-    source_url: https://pypi.org/pypi/sqlmodel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SQLModel version compatibility with SQLAlchemy and Pydantic releases was not verified in this record."

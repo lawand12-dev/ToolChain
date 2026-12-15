@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yazi"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Yazi"
 aliases: ["yazi file manager"]
@@ -35,7 +35,7 @@ software_status:
   note: "Async Rust file manager with preview panes, archive extraction, and a Lua plugin ecosystem for terminal browsing."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -79,31 +79,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sxyazi/yazi repository publishes Yazi under the MIT licence.", source_url: "https://github.com/sxyazi/yazi", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Yazi documentation covers installation, keybindings, configuration, plugins, and previews.", source_url: "https://yazi-rs.github.io/docs/quick-start/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sxyazi/yazi latest stable version 26.9.1 (accessed 2026-12-12).","source_url":"https://github.com/sxyazi/yazi/releases/tag/v26.9.1","source_tier":"tier2_registry_advisory","version_scope":"26.9.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:yazi: versions.tracked_majors (source: https://github.com/sxyazi/yazi/releases).'
-    source_url: https://github.com/sxyazi/yazi/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official sxyazi/yazi release v26.9.1 confirms latest stable version 26.9.1.", source_url: "https://github.com/sxyazi/yazi/releases/tag/v26.9.1", source_tier: "tier1_official_primary", version_scope: "26.9.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sxyazi/yazi releases page publishes the Yazi release history used for tracked majors, including the 26.x line."
+    source_url: "https://github.com/sxyazi/yazi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
+    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:fzf for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
+    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:ripgrep for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sxyazi/yazi README lists integration with ripgrep, fd, fzf, zoxide, and Rclone."
+    source_url: "https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:zoxide for tech:yazi: README features: "Integration with ripgrep, fd, fzf, zoxide, Rclone" (source: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/sxyazi/yazi/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

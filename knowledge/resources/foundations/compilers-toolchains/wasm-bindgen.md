@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wasm-bindgen"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "wasm-bindgen"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "wasm-bindgen is the standard Rust-to-JavaScript WebAssembly binding generator."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.2.130", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-03-06"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "wasm-bindgen is a Rust library that generates bindings for Rust-compiled WebAssembly modules.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:emscripten", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Emscripten is an alternative C/C++-to-WebAssembly toolchain with its own JavaScript glue.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "wasm-bindgen JavaScript glue and .wasm modules are commonly bundled for browser delivery with webpack; exact loader and plugin setup is project-specific."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Generated JavaScript loads WebAssembly in the browser; audit generated glue and Rust dependencies as web code."}
 evidence:
   - {"id": "ev-001", "claim": "The wasm-bindgen/wasm-bindgen repository LICENSE-APACHE file states the project is also distributed under the MIT licence in LICENSE-MIT, dual-licensed.", "source_url": "https://github.com/wasm-bindgen/wasm-bindgen/blob/main/LICENSE-APACHE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "wasm-bindgen documentation describes generating JavaScript bindings for Rust WebAssembly modules.", "source_url": "https://rustwasm.github.io/wasm-bindgen/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wasm-bindgen/wasm-bindgen latest stable version 0.2.130 (accessed 2026-12-12).","source_url":"https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.130","source_tier":"tier2_registry_advisory","version_scope":"0.2.130","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wasm-bindgen: links.documentation (source: https://crates.io/api/v1/crates/wasm-bindgen).'
-    source_url: https://crates.io/api/v1/crates/wasm-bindgen
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official wasm-bindgen/wasm-bindgen release 0.2.130 confirms latest stable version 0.2.130.", source_url: "https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.130", source_tier: "tier1_official_primary", version_scope: "0.2.130", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official wasm-bindgen/wasm-bindgen repository publishes the wasm-bindgen source and links to its documentation."
+    source_url: "https://github.com/wasm-bindgen/wasm-bindgen"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:wasm-bindgen: versions.tracked_majors (source: https://crates.io/api/v1/crates/wasm-bindgen/versions).'
-    source_url: https://crates.io/api/v1/crates/wasm-bindgen/versions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official wasm-bindgen/wasm-bindgen releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/wasm-bindgen/wasm-bindgen/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack site describes webpack as a module bundler that bundles JavaScript application assets for delivery."
+    source_url: "https://webpack.js.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable wasm-bindgen 0.2.x minor was not recorded; check the crate page before pinning a version."
   - "Whether your bundler targets browser, Node, or Deno WebAssembly hosts was not recorded."

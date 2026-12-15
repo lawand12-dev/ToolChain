@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onnx-runtime"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ONNX Runtime"
 aliases: ["onnxruntime", "ORT"]
@@ -42,7 +42,7 @@ software_status:
   note: "Execution-provider model (CPU, CUDA, TensorRT, CoreML, DirectML, WebGPU) selects hardware acceleration at runtime."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -88,39 +88,39 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "ONNX Runtime is Microsoft's MIT-licensed cross-platform ML inferencing and training accelerator on GitHub.", "source_url": "https://github.com/microsoft/onnxruntime", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ONNX Runtime docs cover inference sessions, execution providers, quantization, and deployment targets.", "source_url": "https://onnxruntime.ai/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms onnxruntime latest stable version 1.32.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/onnxruntime/json","source_tier":"tier2_registry_advisory","version_scope":"1.32.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/onnxruntime/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/onnxruntime/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: flatbuffers (source: https://pypi.org/pypi/onnxruntime/json).'
-    source_url: https://pypi.org/pypi/onnxruntime/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: numpy>=1.21.6 (source: https://pypi.org/pypi/onnxruntime/json).'
-    source_url: https://pypi.org/pypi/onnxruntime/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: packaging (source: https://pypi.org/pypi/onnxruntime/json).'
-    source_url: https://pypi.org/pypi/onnxruntime/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: protobuf>=4.25.8 (source: https://pypi.org/pypi/onnxruntime/json).'
-    source_url: https://pypi.org/pypi/onnxruntime/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:onnx-runtime: PyPI requires_dist of onnxruntime@1.32.0: sympy; extra == "symbolic" (source: https://pypi.org/pypi/onnxruntime/json).'
-    source_url: https://pypi.org/pypi/onnxruntime/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official microsoft/onnxruntime release v1.32.0 confirms latest stable version 1.32.0.", source_url: "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0", source_tier: "tier1_official_primary", version_scope: "1.32.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official microsoft/onnxruntime releases page publishes the release history used for tracked majors.", source_url: "https://github.com/microsoft/onnxruntime/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official microsoft/onnxruntime releases page publishes the release dates used for tracked majors.", source_url: "https://github.com/microsoft/onnxruntime/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official onnxruntime requirements.txt at tag v1.32.0 lists flatbuffers as a dependency."
+    source_url: "https://github.com/microsoft/onnxruntime/blob/v1.32.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.32.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official onnxruntime requirements.txt at tag v1.32.0 lists numpy>=1.21.6 as a dependency."
+    source_url: "https://github.com/microsoft/onnxruntime/blob/v1.32.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.32.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official onnxruntime requirements.txt at tag v1.32.0 lists packaging as a dependency."
+    source_url: "https://github.com/microsoft/onnxruntime/blob/v1.32.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.32.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official onnxruntime requirements.txt at tag v1.32.0 lists protobuf>=4.25.8 as a dependency."
+    source_url: "https://github.com/microsoft/onnxruntime/blob/v1.32.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.32.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official onnxruntime setup.py at tag v1.32.0 lists sympy in the symbolic extra."
+    source_url: "https://github.com/microsoft/onnxruntime/blob/v1.32.0/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.32.0"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin the onnxruntime/onnxruntime-gpu build matched to your CUDA stack.", "Per-operator coverage and numeric parity vary by model export path and execution provider."]
 spec:
   package_ecosystem: "PyPI"

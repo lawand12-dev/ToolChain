@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:renpy"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Ren'Py"
 aliases: ["RenPy"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "conditional", conditions: "Ren'Py is built on Python and its scripts can call Python code for custom logic.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is a general-purpose game engine; Ren'Py specializes in visual novels and narrative scripting.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:unity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ren'Py specializes in visual novels with narrative scripting while Unity is a general-purpose game engine; both create games."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ren'Py is distributed under the GNU Lesser General Public License in the renpy/renpy repository on GitHub.", source_url: "https://github.com/renpy/renpy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ren'Py documentation covers the scripting language, scenes and images, dialogue and menus, screens, saves, and building distributions.", source_url: "https://www.renpy.org/doc/html/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms renpy/renpy latest stable version 8.6.2.26112614 (accessed 2026-12-12).","source_url":"https://github.com/renpy/renpy/releases/tag/8.6.2.26112614","source_tier":"tier2_registry_advisory","version_scope":"8.6.2.26112614","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:renpy: versions.tracked_majors (source: https://github.com/renpy/renpy/releases).'
-    source_url: https://github.com/renpy/renpy/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official renpy/renpy release 8.6.2.26112614 confirms version 8.6.2.26112614 in this record.", source_url: "https://github.com/renpy/renpy/releases/tag/8.6.2.26112614", source_tier: "tier1_official_primary", version_scope: "8.6.2.26112614", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official renpy/renpy releases page publishes the Ren'Py release history used for tracked majors."
+    source_url: "https://github.com/renpy/renpy/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Unity site describes Unity as a real-time 3D engine for games and interactive experiences."
+    source_url: "https://unity.com/products/unity-engine"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Ren'Py version was not verified in this revision; check the official Ren'Py releases."
   - "Web export support and limitations per release were not pinned in this revision."

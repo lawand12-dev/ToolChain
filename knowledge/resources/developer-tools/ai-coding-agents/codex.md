@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:codex
-record_revision: 3
+record_revision: 4
 kind: developer_tool
 name: Muse
 aliases:
@@ -28,7 +28,7 @@ external_ids:
   pypi_package: openai-codex
 links:
   official_site: null
-  documentation: null
+  documentation: https://developers.openai.com/codex
   repository: https://github.com/openai/codex
   changelog: https://github.com/openai/codex/releases
   security_advisories: https://github.com/openai/codex/security/advisories
@@ -57,7 +57,7 @@ software_status:
   note: Open-source terminal coding agent from OpenAI; Rust core distributed via npm (@openai/codex) and GitHub releases.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -132,12 +132,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 0.177.1
   observed_at: '2026-12-11'
-- id: ev-002
-  claim: npm registry lists @openai/codex latest dist-tag 0.177.1, matching the GitHub rust-v0.177.1 release train.
-  source_url: https://www.npmjs.com/package/%40openai%2Fcodex
-  source_tier: tier2_registry_advisory
-  version_scope: 0.177.1
-  observed_at: '2026-12-11'
+- id: "ev-002"
+  claim: "Official openai/codex releases page publishes the Codex release history, including the rust-v0.177.1 release train used for version 0.177.1."
+  source_url: "https://github.com/openai/codex/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.177.1"
+  observed_at: "2026-12-15"
 - id: ev-003
   claim: Official README describes Codex as a lightweight terminal coding agent with sandbox/approval modes, MCP support, and headless execution.
   source_url: https://github.com/openai/codex/blob/main/README.md

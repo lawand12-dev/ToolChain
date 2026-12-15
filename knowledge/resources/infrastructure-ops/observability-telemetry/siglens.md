@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:siglens"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SigLens"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream; SigLens releases independently of the log shippers/OTel collectors feeding it."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Self-hosted log-storage alternative to Grafana Loki for teams preferring SigLens search/query ergonomics and single-binary operations."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:clickhouse"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both store and query large volumes of operational data; SigLens is a purpose-built single-binary observability store while ClickHouse is a general OLAP database."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -96,24 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms siglens/siglens latest stable version 1.0.57 (accessed 2026-12-12)."
-    source_url: https://github.com/siglens/siglens/releases/tag/1.0.57
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official siglens/siglens release 1.0.57 confirms latest stable version 1.0.57 (accessed 2026-12-12)."
+    source_url: "https://github.com/siglens/siglens/releases/tag/1.0.57"
+    source_tier: "tier1_official_primary"
     version_scope: "1.0.57"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:siglens: versions.tracked_majors (source: https://github.com/siglens/siglens/releases).'
-    source_url: https://github.com/siglens/siglens/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official siglens/siglens releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/siglens/siglens/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official siglens/siglens repository is the primary source for the SigLens observability software."
+    source_url: "https://github.com/siglens/siglens"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/siglens/siglens). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/siglens/siglens
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ClickHouse documentation describes ClickHouse as a column-oriented SQL database management system for online analytical processing (OLAP)."
+    source_url: "https://clickhouse.com/docs/get-started/about/intro"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable SigLens release and clustering/retention limits for your volume are not pinned here; check siglens/siglens releases/docs and load-test ingestion/query before replacing a log stack."
 spec:

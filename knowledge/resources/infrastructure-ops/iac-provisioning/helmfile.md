@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:helmfile"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Helmfile"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "MIT upstream; Helmfile releases track compatible Helm 3 versions and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Helmfile releases deploy into the kubeconfig-selected Kubernetes cluster/namespace per environment."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Building Helmfile from source requires Go (go install); prebuilt binaries and containers do not."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms helmfile/helmfile latest stable version 1.9.0 (accessed 2026-12-12)."
-    source_url: https://github.com/helmfile/helmfile/releases/tag/v1.9.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official helmfile/helmfile release v1.9.0 publishes version 1.9.0."
+    source_url: "https://github.com/helmfile/helmfile/releases/tag/v1.9.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.9.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:helmfile: versions.tracked_majors (source: https://github.com/helmfile/helmfile/releases).'
-    source_url: https://github.com/helmfile/helmfile/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official helmfile/helmfile releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/helmfile/helmfile/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Helmfile README states building from source requires Go and gives go install github.com/helmfile/helmfile@latest."
+    source_url: "https://github.com/helmfile/helmfile/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Helmfile release and supported Helm versions are not pinned here; check helmfile/helmfile releases and pin Helmfile plus Helm/chart versions per repo."
 spec:

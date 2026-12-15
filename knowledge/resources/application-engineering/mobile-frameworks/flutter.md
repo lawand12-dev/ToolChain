@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:flutter
-record_revision: 2
+record_revision: 3
 kind: framework
 name: Flutter
 aliases:
@@ -55,13 +55,16 @@ software_status:
   note: Actively maintained by Google and community with Impeller rendering across iOS and Android.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 3.x
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '3'
+      status: current
+      released_at: '2022-05-09'
 fit:
   use_when:
     - statement: You want high-frame-rate custom UI rendering that looks and behaves consistently across iOS, Android, and desktop from one Dart codebase.

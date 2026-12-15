@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:google-cloud-storage"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@google-cloud/storage"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 9.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"9.0.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-08-11"},{"major":"1","status":"eol","released_at":"2017-03-31","snapshot_path":"knowledge/versions/tech-google-cloud-storage/1.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"2","status":"eol","released_at":"2018-09-04","snapshot_path":"knowledge/versions/tech-google-cloud-storage/2.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"3","status":"eol","released_at":"2019-06-14","snapshot_path":"knowledge/versions/tech-google-cloud-storage/3.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"4","status":"eol","released_at":"2019-10-17","snapshot_path":"knowledge/versions/tech-google-cloud-storage/4.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"5","status":"eol","released_at":"2020-05-13","snapshot_path":"knowledge/versions/tech-google-cloud-storage/5.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"6","status":"eol","released_at":"2022-05-24","snapshot_path":"knowledge/versions/tech-google-cloud-storage/6.md","migration_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage"},{"major":"7","status":"unknown","released_at":"2023-08-03"},{"major":"8","status":"unknown","released_at":"2026-08-13"},{"major":"9","status":"current","released_at":"2026-11-12"}]}
 fit:
   use_when:
@@ -54,46 +54,46 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @google-cloud/storage version 9.0.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@google-cloud%2fstorage", "source_tier": "tier2_registry_advisory", "version_scope": "9.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 31,624,796 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@google-cloud/storage", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official google-cloud-node LICENSE at tag storage-v9.0.0 states Apache-2.0 license terms for @google-cloud/storage 9.0.0.", source_url: "https://github.com/googleapis/google-cloud-node/blob/storage-v9.0.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "9.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official googleapis/google-cloud-node GitHub repository page shows 3,217 stars, demand evidence for the Google Cloud Node.js clients including @google-cloud/storage.", source_url: "https://github.com/googleapis/google-cloud-node", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:gcs documented: The quickstart uses the Google Cloud client library to create a GCS bucket with the Storage client.", "source_url": "https://github.com/googleapis/nodejs-storage", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @google-cloud/storage module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40google-cloud%2Fstorage","source_tier":"tier2_registry_advisory","version_scope":"9.0.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:google-cloud-storage: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40google-cloud%2Fstorage).'
-    source_url: https://registry.npmjs.org/%40google-cloud%2Fstorage
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official @google-cloud/storage package.json at tag storage-v9.0.0 is the package manifest for @google-cloud/storage 9.0.0.", source_url: "https://github.com/googleapis/google-cloud-node/blob/storage-v9.0.0/handwritten/storage/package.json", source_tier: "tier1_official_primary", version_scope: "9.0.0", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official googleapis/google-cloud-node repository contains the @google-cloud/storage client in handwritten/storage."
+    source_url: "https://github.com/googleapis/google-cloud-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:google-cloud-storage: links.repository (source: https://github.com/googleapis/google-cloud-node).'
-    source_url: https://github.com/googleapis/google-cloud-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official googleapis/google-cloud-node repository is the repository for the Google Cloud Storage client."
+    source_url: "https://github.com/googleapis/google-cloud-node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:fast-xml-parser for tech:google-cloud-storage: npm registry dependencies of @google-cloud/storage@9.0.0: ^5.3.4 (source: https://registry.npmjs.org/%40google-cloud%2Fstorage).'
-    source_url: https://registry.npmjs.org/%40google-cloud%2Fstorage
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @google-cloud/storage package.json at tag storage-v9.0.0 lists fast-xml-parser ^5.3.4 as a dependency."
+    source_url: "https://github.com/googleapis/google-cloud-node/blob/storage-v9.0.0/handwritten/storage/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @google-cloud/storage package.json at tag storage-v9.0.0 lists google-auth-library ^11.3.1 as a dependency."
+    source_url: "https://github.com/googleapis/google-cloud-node/blob/storage-v9.0.0/handwritten/storage/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official @google-cloud/storage package.json at tag storage-v9.0.0 lists p-limit ^3.0.1 as a dependency."
+    source_url: "https://github.com/googleapis/google-cloud-node/blob/storage-v9.0.0/handwritten/storage/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official googleapis/google-cloud-node releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/googleapis/google-cloud-node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:google-auth-library for tech:google-cloud-storage: npm registry dependencies of @google-cloud/storage@9.0.0: ^11.3.1 (source: https://registry.npmjs.org/%40google-cloud%2Fstorage).'
-    source_url: https://registry.npmjs.org/%40google-cloud%2Fstorage
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:p-limit for tech:google-cloud-storage: npm registry dependencies of @google-cloud/storage@9.0.0: ^3.0.1 (source: https://registry.npmjs.org/%40google-cloud%2Fstorage).'
-    source_url: https://registry.npmjs.org/%40google-cloud%2Fstorage
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40google-cloud%2Fstorage). npm time: major 0 last published 2017-03-14; major 2 first published 2018-09-04; zero publishes since || npm time: ma…'
-    source_url: https://registry.npmjs.org/%40google-cloud%2Fstorage
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

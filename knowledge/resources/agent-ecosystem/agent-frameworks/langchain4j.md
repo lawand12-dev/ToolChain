@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:langchain4j
-record_revision: 1
+record_revision: 2
 kind: library
 name: LangChain4j
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: Mature JVM library ecosystem; provider/vector-store integrations are separate modules with their own versions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -95,6 +95,13 @@ relationships:
   conditions: LangGraph offers explicit stateful graph orchestration in Python/TypeScript; LangChain4j is a JVM LLM-application library.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:java"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "LangChain4j needs Java 17 or newer."
+  status: "verified"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: local_code
   osv_ecosystem: Maven
@@ -114,12 +121,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms langchain4j/langchain4j latest stable version 1.25.0 (accessed 2026-12-12)."
-  source_url: https://github.com/langchain4j/langchain4j/releases/tag/1.25.0
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official langchain4j/langchain4j release 1.25.0 confirms latest stable version 1.25.0."
+  source_url: "https://github.com/langchain4j/langchain4j/releases/tag/1.25.0"
+  source_tier: "tier1_official_primary"
   version_scope: "1.25.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official LangChain4j README states LangChain4j needs Java 17 or newer and shows adding its dependencies for Java 17 or newer projects."
+  source_url: "https://github.com/langchain4j/langchain4j"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable LangChain4j version was not pinned during this verification; align the dev.langchain4j modules from Maven Central before release.
 - Individual provider/vector-store module versions and licenses can differ from the core artifact.

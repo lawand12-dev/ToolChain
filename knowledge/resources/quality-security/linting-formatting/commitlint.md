@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:commitlint"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "commitlint"
 aliases: ["commitlint-js"]
@@ -39,7 +39,7 @@ software_status:
   note: "@commitlint/cli lints messages (stdin/edit file/--from..--to ranges); @commitlint/config-conventional supplies the standard Conventional Commits ruleset."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -185,24 +185,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "21.3.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:commitlint: versions.tracked_majors (source: https://registry.npmjs.org/%40commitlint%2Fcli).'
-    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official conventional-changelog/commitlint releases page lists versioned releases with publication dates, supporting the tracked-major release dates (21.x)."
+    source_url: "https://github.com/conventional-changelog/commitlint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:commitlint: npm registry dependencies of @commitlint/cli@21.3.0: ^18.0.0 (source: https://registry.npmjs.org/%40commitlint%2Fcli).'
-    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @commitlint/cli package.json in conventional-changelog/commitlint lists yargs ^18.0.0 in dependencies."
+    source_url: "https://raw.githubusercontent.com/conventional-changelog/commitlint/master/@commitlint/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40commitlint%2Fcli). npm time: major 3 last published 2017-09-05; major 8 first published 2019-05-24; zero publishes since || npm time: major 4…'
-    source_url: https://registry.npmjs.org/%40commitlint%2Fcli
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official conventional-changelog/commitlint releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/conventional-changelog/commitlint/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable commitlint version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hook runners (husky, lefthook, simple-git-hooks) are separate tools; verify the pinned integration per repo."

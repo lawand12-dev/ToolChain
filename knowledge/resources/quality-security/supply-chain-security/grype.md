@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grype"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Grype"
 aliases: ["anchore-grype"]
@@ -39,7 +39,7 @@ software_status:
   note: "Scans registry/local images, directories, and SBOM inputs using Syft-generated package inventories matched to Grype vulnerability DBs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Grype consumes Syft-style package inventories/SBOMs to match advisories."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grype scans Docker container images (and OCI/Singularity formats) for vulnerabilities."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms anchore/grype latest stable version 0.122.1 (accessed 2026-12-12)."
-    source_url: https://github.com/anchore/grype/releases/tag/v0.122.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official anchore/grype release v0.122.1 publishes version 0.122.1."
+    source_url: "https://github.com/anchore/grype/releases/tag/v0.122.1"
+    source_tier: "tier1_official_primary"
     version_scope: "0.122.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grype: versions.tracked_majors (source: https://github.com/anchore/grype/releases).'
-    source_url: https://github.com/anchore/grype/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official anchore/grype releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/anchore/grype/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Grype README states Grype supports Docker, OCI, and Singularity image formats and scans container images."
+    source_url: "https://github.com/anchore/grype/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Grype version was not pinned in this entry; check GitHub releases before pinning."
   - "Vulnerability DB schema/coverage changes across releases; pin DB snapshots for reproducible CI gates."

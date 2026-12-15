@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grape"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Grape"
 aliases: ["Grape Ruby", "Ruby Grape", "Grape API"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "api-first", "routing", "extensible"]
 maintainer: {name: "Grape Contributors", type: "community", url: "https://www.ruby-grape.org"}
 external_ids: {github_repo: "ruby-grape/grape"}
-links: {official_site: "https://www.ruby-grape.org", documentation: null, repository: "https://github.com/ruby-grape/grape", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.ruby-grape.org", documentation: "https://www.ruby-grape.org/", repository: "https://github.com/ruby-grape/grape", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Grape builds Rack applications and can be mounted alongside Rails or other Rack frameworks; it is not a full-stack framework."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,18 +75,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "Grape is distributed under the MIT License in the ruby-grape/grape repository.", source_url: "https://github.com/ruby-grape/grape", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ruby Grape site presents Grape as a REST-like API framework for Ruby building Rack applications, with routing, parameter validation, versioning, and content negotiation.", source_url: "https://www.ruby-grape.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:grape: versions.tracked_majors, versions.latest_stable (source: https://rubygems.org/api/v1/versions/grape.json).'
-    source_url: https://rubygems.org/api/v1/versions/grape.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/grape.json). rubygems versions: major 0 last published 2017-04-12; major 2 first published 2023-11-11; zero publishes since || rubygems…'
-    source_url: https://rubygems.org/api/v1/versions/grape.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-003"
+    claim: "Official ruby-grape/grape release v4.1.0 publishes Grape version 4.1.0."
+    source_url: "https://github.com/ruby-grape/grape/releases/tag/v4.1.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official ruby-grape/grape releases page publishes the Grape release history used for tracked majors."
+    source_url: "https://github.com/ruby-grape/grape/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Grape version for a new application was not pinned in this revision; check the official Grape releases and minimum Ruby."
   - "Exact compatible Rack and host-framework (for example Rails) versions for the adopted Grape line were not pinned in this revision."

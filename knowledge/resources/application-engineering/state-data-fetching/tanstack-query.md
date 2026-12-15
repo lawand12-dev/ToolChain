@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tanstack-query"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TanStack Query"
 aliases:
@@ -56,7 +56,7 @@ software_status:
   note: "v5 is the active major release with unified object-argument APIs, queryOptions(), and first-class Suspense hooks."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -142,18 +142,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "5.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-query
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official TanStack/query releases page publishes the release history used for tracked major 5."
+    source_url: "https://github.com/TanStack/query/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-query
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TanStack/query releases page lists 5.x releases used for tracked major 5."
+    source_url: "https://github.com/TanStack/query/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
 unknowns:
   - "Optimal staleTime and gcTime defaults depend on each endpoint's volatility and freshness requirements."
 spec:

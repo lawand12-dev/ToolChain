@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kokoro"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Kokoro TTS"
 aliases: ["Kokoro"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/kokoro"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/hexgrad/kokoro/blob/main/README.md"
   repository: "https://github.com/hexgrad/kokoro"
   changelog: "https://github.com/hexgrad/kokoro/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Compact 82M-class TTS model (kokoro package + phonemizer) with many preset voices; pin voice/model revision."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -89,38 +89,38 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The hexgrad/kokoro repository is Apache-2.0 licensed and presents Kokoro as a small open text-to-speech model.", "source_url": "https://github.com/hexgrad/kokoro", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Kokoro README documents installing kokoro and generating speech with preset voices.", "source_url": "https://github.com/hexgrad/kokoro#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms kokoro latest stable version 0.9.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kokoro/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.4","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/kokoro/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:kokoro: PyPI requires_dist of kokoro@0.9.4: huggingface-hub (source: https://pypi.org/pypi/kokoro/json).'
-    source_url: https://pypi.org/pypi/kokoro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:loguru for tech:kokoro: PyPI requires_dist of kokoro@0.9.4: loguru (source: https://pypi.org/pypi/kokoro/json).'
-    source_url: https://pypi.org/pypi/kokoro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:kokoro: PyPI requires_dist of kokoro@0.9.4: numpy (source: https://pypi.org/pypi/kokoro/json).'
-    source_url: https://pypi.org/pypi/kokoro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:kokoro: PyPI requires_dist of kokoro@0.9.4: torch (source: https://pypi.org/pypi/kokoro/json).'
-    source_url: https://pypi.org/pypi/kokoro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:kokoro: PyPI requires_dist of kokoro@0.9.4: transformers (source: https://pypi.org/pypi/kokoro/json).'
-    source_url: https://pypi.org/pypi/kokoro/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official kokoro pyproject.toml declares version 0.9.4 for the kokoro package.", source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.9.4", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official hexgrad/kokoro repository publishes the Kokoro text-to-speech library.", source_url: "https://github.com/hexgrad/kokoro", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official kokoro pyproject.toml lists huggingface_hub as a dependency."
+    source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kokoro pyproject.toml lists loguru as a dependency."
+    source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official kokoro pyproject.toml lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official kokoro pyproject.toml lists torch as a dependency."
+    source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official kokoro pyproject.toml lists transformers as a dependency."
+    source_url: "https://raw.githubusercontent.com/hexgrad/kokoro/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Voice catalogue, languages, and phonemizer dependencies vary by release; pin kokoro with voice packs and test pronunciation."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

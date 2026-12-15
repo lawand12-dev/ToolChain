@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:prefect
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Prefect"
 summary: "Python workflow orchestration framework for building, scheduling, and observing data pipelines as flows and tasks with workers."
@@ -48,7 +48,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {target_id: tech:airflow, relation: alternative_to, status: conditional, conditions: "Both orchestrate Python pipelines; Prefect uses flow/task decorators while Airflow uses DAG operators.", evidence_ids: ["ev-002"]}
   - {target_id: tech:dbt, relation: works_with, status: conditional, conditions: "Prefect flows commonly invoke dbt runs as pipeline steps.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prefect flows and tasks are Python code executed with the Prefect Python SDK."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -84,13 +91,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Prefect GitHub repository publishes Prefect under the Apache License 2.0.", source_url: "https://github.com/PrefectHQ/prefect", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Prefect documentation describes flows, tasks, deployments, workers, and the UI.", source_url: "https://docs.prefect.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms PrefectHQ/prefect latest stable version 3.9.8 (accessed 2026-12-12).","source_url":"https://github.com/PrefectHQ/prefect/releases/tag/3.9.8","source_tier":"tier2_registry_advisory","version_scope":"3.9.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prefect: versions.tracked_majors (source: https://github.com/PrefectHQ/prefect/releases).'
-    source_url: https://github.com/PrefectHQ/prefect/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official PrefectHQ/prefect release 3.9.8 confirms latest stable version 3.9.8.", source_url: "https://github.com/PrefectHQ/prefect/releases/tag/3.9.8", source_tier: "tier1_official_primary", version_scope: "3.9.8", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official PrefectHQ/prefect releases page publishes the Prefect release history used for tracked majors."
+    source_url: "https://github.com/PrefectHQ/prefect/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Python site describes Python as a programming language that lets you work quickly and integrate systems effectively."
+    source_url: "https://www.python.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:prefect: pricing.tiers (source: https://www.prefect.io/pricing).'
     source_url: https://www.prefect.io/pricing

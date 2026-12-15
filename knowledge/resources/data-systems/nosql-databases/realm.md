@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:realm
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Realm"
 aliases: ["Realm Database"]
@@ -52,7 +52,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -79,6 +79,13 @@ fit:
 relationships:
   - {target_id: tech:mongodb, relation: works_with, status: conditional, conditions: "MongoDB stewards Realm and offers Atlas Device Sync for Realm-based local databases; sync behaviour depends on current MongoDB Realm product terms.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "Both embed storage in applications; Realm provides an object database with change notifications and sync options while SQLite provides relational SQL files.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:swift"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Realm provides an official Swift SDK, so Swift applications can use Realm as their local object database where that SDK is used."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -91,19 +98,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Realm Core GitHub repository publishes the Realm Core database under the Apache License 2.0.", source_url: https://github.com/realm/realm-core, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Realm documentation, now under MongoDB, covers local Realm databases, object schemas, migrations, and Atlas Device Sync.", source_url: https://www.mongodb.com/docs/realm/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms realm/realm-core latest stable version 14.14.0 (accessed 2026-12-12).","source_url":"https://github.com/realm/realm-core/releases/tag/v14.14.0","source_tier":"tier2_registry_advisory","version_scope":"14.14.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:realm: versions.tracked_majors (source: https://github.com/realm/realm-core/releases).'
-    source_url: https://github.com/realm/realm-core/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official realm/realm-core release v14.14.0 confirms Realm Core version 14.14.0 in this record.", source_url: "https://github.com/realm/realm-core/releases/tag/v14.14.0", source_tier: "tier1_official_primary", version_scope: "14.14.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official realm/realm-core releases page publishes the Realm Core release history used for tracked majors."
+    source_url: "https://github.com/realm/realm-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:realm: pricing.tiers (source: https://www.mongodb.com/pricing).'
     source_url: https://www.mongodb.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official realm/realm-swift repository publishes the Realm database SDK for Swift and Objective-C applications."
+    source_url: "https://github.com/realm/realm-swift"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MongoDB stewardship terms for Realm: which SDKs and Atlas Device Sync features remain supported was not verified in this record."

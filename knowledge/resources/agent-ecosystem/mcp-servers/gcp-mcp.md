@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:gcp-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Google Cloud MCP Servers
 aliases: [gcloud-mcp]
@@ -18,7 +18,7 @@ external_ids:
   npm_package: "@google-cloud/gcloud-mcp"
 links:
   official_site: https://cloud.google.com
-  documentation: null
+  documentation: https://github.com/googleapis/gcloud-mcp#readme
   repository: https://github.com/googleapis/gcloud-mcp
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Official googleapis/gcloud-mcp repository hosting the gcloud server plus observability, storage, and backupdr servers; exact latest versions and full tool lists were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -84,12 +84,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @google-cloud/gcloud-mcp latest stable version 0.5.3 and license Apache-2.0 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@google-cloud%2fgcloud-mcp
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official googleapis/gcloud-mcp release gcloud-mcp-v0.5.3 publishes gcloud MCP version 0.5.3."
+  source_url: "https://github.com/googleapis/gcloud-mcp/releases/tag/gcloud-mcp-v0.5.3"
+  source_tier: "tier1_official_primary"
   version_scope: "0.5.3"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Official pricing page states: Apache-2.0 licensed gcloud MCP server repository (preview; repo notes it is not an officially supported Google product), per official repository. (accessed 2026-12-12)."
   source_url: https://github.com/googleapis/gcloud-mcp
@@ -102,18 +102,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-006
-  claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://registry.npmjs.org/%40google-cloud%2Fgcloud-mcp
-  source_tier: tier2_registry_advisory
+- id: "ev-006"
+  claim: "Official googleapis/gcloud-mcp releases page publishes the 0.x release history used for tracked majors."
+  source_url: "https://github.com/googleapis/gcloud-mcp/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.x"
+  observed_at: "2026-12-15"
+- id: "ev-007"
+  claim: "Official gcloud MCP package documentation in the googleapis/gcloud-mcp repository shows @google-cloud/gcloud-mcp configuration."
+  source_url: "https://github.com/googleapis/gcloud-mcp/tree/main/packages/gcloud-mcp"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
-- id: ev-007
-  claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
-  source_url: https://www.npmjs.com/package/@google-cloud/gcloud-mcp
-  source_tier: tier1_official_primary
-  version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - The full tool list, denied-command list, and per-tool mutation behaviour were not pinned beyond official documentation references.
 spec:

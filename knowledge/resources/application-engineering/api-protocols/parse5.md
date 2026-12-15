@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:parse5"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "parse5"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "parse5", github_repo: "inikulin/parse5"}
 links:
   official_site: "https://parse5.js.org"
-  documentation: null
+  documentation: "https://parse5.js.org"
   repository: "https://github.com/inikulin/parse5"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-07-03"},{"major":"1","status":"eol","released_at":"2014-07-07","snapshot_path":"knowledge/versions/tech-parse5/1.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"2","status":"eol","released_at":"2015-12-07","snapshot_path":"knowledge/versions/tech-parse5/2.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"3","status":"eol","released_at":"2016-12-05","snapshot_path":"knowledge/versions/tech-parse5/3.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"4","status":"eol","released_at":"2018-01-13","snapshot_path":"knowledge/versions/tech-parse5/4.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"5","status":"eol","released_at":"2018-05-23","snapshot_path":"knowledge/versions/tech-parse5/5.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"6","status":"eol","released_at":"2020-04-15","snapshot_path":"knowledge/versions/tech-parse5/6.md","migration_url":"https://registry.npmjs.org/parse5"},{"major":"7","status":"unknown","released_at":"2022-04-20"},{"major":"8","status":"current","released_at":"2025-07-09"}]}
 fit:
   use_when:
@@ -46,28 +46,28 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists parse5 version 8.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/parse5", "source_tier": "tier2_registry_advisory", "version_scope": "8.1.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official inikulin/parse5 packages/parse5/package.json lists parse5 version 8.1.1 under the MIT license.", source_url: "https://github.com/inikulin/parse5/blob/HEAD/packages/parse5/package.json", source_tier: "tier1_official_primary", version_scope: "8.1.1", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 272,768,064 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/parse5", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Parse5 is an HTML parsing and serialization toolset for Node.js compliant with the WHATWG HTML Living Standard.", "source_url": "https://github.com/inikulin/parse5", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms parse5 module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/parse5","source_tier":"tier2_registry_advisory","version_scope":"8.1.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:parse5: maintainer.name, maintainer.type (source: https://registry.npmjs.org/parse5).'
-    source_url: https://registry.npmjs.org/parse5
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official inikulin/parse5 packages/parse5/package.json defines ESM entry points for parse5 through its type module setting and main and module dist/index.js fields.", source_url: "https://github.com/inikulin/parse5/blob/HEAD/packages/parse5/package.json", source_tier: "tier1_official_primary", version_scope: "8.1.1", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official inikulin/parse5 repository contains the parse5 source and documentation."
+    source_url: "https://github.com/inikulin/parse5"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:entities for tech:parse5: npm registry dependencies of parse5@8.1.1: ^9.0.0 (source: https://registry.npmjs.org/parse5).'
-    source_url: https://registry.npmjs.org/parse5
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official inikulin/parse5 packages/parse5/package.json lists entities ^9.0.0 as a dependency of parse5."
+    source_url: "https://github.com/inikulin/parse5/blob/HEAD/packages/parse5/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/parse5). npm time: major 0 last published 2014-03-03; major 2 first published 2015-12-07; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/parse5
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official inikulin/parse5 releases page publishes the 8.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/inikulin/parse5/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://parse5.js.org). Official site: ''HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.'' and ''It''s the fastest spec-compliant HTML parser…'
     source_url: https://parse5.js.org

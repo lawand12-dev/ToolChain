@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-native"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "React Native"
 aliases: ["react-native", "RN"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained New Architecture line; v0.89.0 verified on 2026-12-11. Canonical repo is react/react-native."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -125,30 +125,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.89.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:memoize-one for tech:react-native: npm registry dependencies of react-native@0.89.0: memoize-one ^6.0.0 (source: https://registry.npmjs.org/react-native).'
-    source_url: https://registry.npmjs.org/react-native
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official react/react-native packages/react-native/package.json at v0.89.0 lists memoize-one ^6.0.0 as a dependency of react-native."
+    source_url: "https://github.com/react/react-native/blob/v0.89.0/packages/react-native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:react-native: npm registry dependencies of react-native@0.89.0: semver ^7.1.3 (source: https://registry.npmjs.org/react-native).'
-    source_url: https://registry.npmjs.org/react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official react/react-native packages/react-native/package.json at v0.89.0 lists semver ^7.1.3 as a dependency of react-native."
+    source_url: "https://github.com/react/react-native/blob/v0.89.0/packages/react-native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:react-native: npm registry dependencies of react-native@0.89.0: ws ^7.5.10 (source: https://registry.npmjs.org/react-native).'
-    source_url: https://registry.npmjs.org/react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official react/react-native packages/react-native/package.json at v0.89.0 lists ws ^7.5.10 as a dependency of react-native."
+    source_url: "https://github.com/react/react-native/blob/v0.89.0/packages/react-native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:react-native: npm registry dependencies of react-native@0.89.0: yargs ^17.6.2 (source: https://registry.npmjs.org/react-native).'
-    source_url: https://registry.npmjs.org/react-native
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official react/react-native packages/react-native/package.json at v0.89.0 lists yargs ^17.6.2 as a dependency of react-native."
+    source_url: "https://github.com/react/react-native/blob/v0.89.0/packages/react-native/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact React version paired with each React Native 0.x release is specified per release; confirm it in the 0.89.0 release notes before pinning dependencies."
 spec:

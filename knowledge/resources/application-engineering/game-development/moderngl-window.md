@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moderngl-window"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "moderngl-window"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2019-08-03"},{"major":"2","status":"unknown","released_at":"2019-11-10"},{"major":"3","status":"current","released_at":"2024-11-30"}]}
 fit:
   use_when:
@@ -100,117 +100,117 @@ relationships:
     evidence_ids: ["ev-020"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists moderngl-window version 3.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/moderngl-window/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official moderngl/moderngl-window LICENSE file states the MIT License.", source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 409,884 PyPI downloads last month (pypistats.org); game-dev territory surfaced via Context.dev web-search (pyglet/moderngl PyPI pages).", "source_url": "https://pypistats.org/packages/moderngl-window", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms moderngl-window module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/moderngl-window/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:moderngl-window: links.repository (source: https://github.com/moderngl/moderngl).'
-    source_url: https://github.com/moderngl/moderngl
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official moderngl/moderngl-window release 3.1.1 confirms version 3.1.1.", source_url: "https://github.com/moderngl/moderngl-window/releases/tag/3.1.1", source_tier: "tier1_official_primary", version_scope: "3.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official moderngl/moderngl-window repository contains the moderngl-window package source code."
+    source_url: "https://github.com/moderngl/moderngl-window"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official moderngl/moderngl-window releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/moderngl/moderngl-window/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official moderngl-window package manifest lists moderngl<6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official moderngl-window package manifest lists pyglet>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official moderngl-window package manifest lists numpy as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official moderngl-window package manifest lists Pillow>=10.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official moderngl-window package manifest lists pytest as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official moderngl-window package manifest lists mypy as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official moderngl-window package manifest lists coverage as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official moderngl-window package manifest lists scipy as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official moderngl-window package manifest lists build as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official moderngl-window package manifest lists ruff as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official moderngl-window package manifest lists Sphinx~=8.1.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official moderngl-window package manifest lists pygame>=2.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official moderngl-window package manifest lists pygame-ce>=2.0.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official moderngl-window package manifest lists ReportLab>=1.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official moderngl-window package manifest lists av as a dependency."
+    source_url: "https://raw.githubusercontent.com/moderngl/moderngl-window/3.1.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official moderngl/moderngl-window releases page lists moderngl-window releases with their publication dates."
+    source_url: "https://github.com/moderngl/moderngl-window/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:moderngl-window: versions.tracked_majors (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:moderngl for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: moderngl<6 (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pyglet for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pyglet>=2.0.0 (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: numpy (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: Pillow>=10.0.1 (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pytest; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: mypy; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: coverage; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: scipy; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: build; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: ruff; extra == "dev" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: Sphinx~=8.1.3; extra == "docs" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pygame for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pygame>=2.0.1; extra == "pygame" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pygame-ce for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: pygame-ce>=2.0.1; extra == "pygame-ce" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:reportlab for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: ReportLab>=1.2; extra == "pdf" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:av for tech:moderngl-window: PyPI requires_dist of moderngl-window@3.1.1: av; extra == "av" (source: https://pypi.org/pypi/moderngl-window/json).'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/moderngl-window/json). pypi releases: major 1 last published 2019-10-18; major 3 first published 2024-11-30; zero publishes since'
-    source_url: https://pypi.org/pypi/moderngl-window/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

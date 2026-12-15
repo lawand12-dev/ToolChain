@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zitadel"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "ZITADEL"
 aliases: ["Zitadel IAM"]
@@ -44,7 +44,7 @@ software_status:
   note: "ZITADEL states cloud and self-hosted run the same codebase; some enterprise features/licence exceptions are documented in LICENSING.md."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -89,24 +89,24 @@ evidence:
     source_url: "https://help.zitadel.com/self-hosting"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms zitadel/zitadel latest stable version 4.22.0 (accessed 2026-12-12)."
-    source_url: https://github.com/zitadel/zitadel/releases/tag/v4.22.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official zitadel/zitadel release v4.22.0 confirms latest stable version 4.22.0."
+    source_url: "https://github.com/zitadel/zitadel/releases/tag/v4.22.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.22.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zitadel: pricing.tiers (source: https://zitadel.com/pricing).'
-    source_url: https://zitadel.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official ZITADEL pricing page presents ZITADEL plans and pricing tiers."
+    source_url: "https://zitadel.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:zitadel: versions.tracked_majors (source: https://github.com/zitadel/zitadel/releases).'
-    source_url: https://github.com/zitadel/zitadel/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official zitadel/zitadel releases page publishes the ZITADEL release history used for tracked majors, including the 4.x line."
+    source_url: "https://github.com/zitadel/zitadel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   service_model: "saas_api"

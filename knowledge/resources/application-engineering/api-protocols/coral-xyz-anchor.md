@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:coral-xyz-anchor"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Anchor Solana"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@coral-xyz/anchor", github_repo: "coral-xyz/anchor"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://www.anchor-lang.com/docs"
   repository: "https://github.com/coral-xyz/anchor"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.32.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.32.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-12-16"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @coral-xyz/anchor version 0.32.1 under license (MIT OR Apache-2.0) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@coral-xyz%2fanchor", "source_tier": "tier2_registry_advisory", "version_scope": "0.32.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official otter-sec/anchor ts/packages/anchor/package.json lists @coral-xyz/anchor version 0.32.1 under the (MIT OR Apache-2.0) license.", source_url: "https://github.com/otter-sec/anchor/blob/v0.32.1/ts/packages/anchor/package.json", source_tier: "tier1_official_primary", version_scope: "0.32.1", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 967,868 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@coral-xyz/anchor", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @coral-xyz/anchor module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40coral-xyz%2Fanchor","source_tier":"tier2_registry_advisory","version_scope":"0.32.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:coral-xyz-anchor: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40coral-xyz%2Fanchor).'
-    source_url: https://registry.npmjs.org/%40coral-xyz%2Fanchor
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official otter-sec/anchor ts/packages/anchor/package.json at v0.32.1 defines CJS and ESM entry points for @coral-xyz/anchor through its main ./dist/cjs/index.js and module ./dist/esm/index.js fields.", source_url: "https://github.com/otter-sec/anchor/blob/v0.32.1/ts/packages/anchor/package.json", source_tier: "tier1_official_primary", version_scope: "0.32.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official otter-sec/anchor repository contains the @coral-xyz/anchor source and documentation."
+    source_url: "https://github.com/otter-sec/anchor"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:solana-web3-js for tech:coral-xyz-anchor: npm registry dependencies of @coral-xyz/anchor@0.32.1: ^1.69.0 (source: https://registry.npmjs.org/%40coral-xyz%2Fanchor).'
-    source_url: https://registry.npmjs.org/%40coral-xyz%2Fanchor
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official otter-sec/anchor ts/packages/anchor/package.json lists @solana/web3.js ^1.69.0 as a dependency of @coral-xyz/anchor."
+    source_url: "https://github.com/otter-sec/anchor/blob/v0.32.1/ts/packages/anchor/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:coral-xyz-anchor: npm registry dependencies of @coral-xyz/anchor@0.32.1: ^4.0.7 (source: https://registry.npmjs.org/%40coral-xyz%2Fanchor).'
-    source_url: https://registry.npmjs.org/%40coral-xyz%2Fanchor
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official otter-sec/anchor ts/packages/anchor/package.json lists eventemitter3 ^4.0.7 as a dependency of @coral-xyz/anchor."
+    source_url: "https://github.com/otter-sec/anchor/blob/v0.32.1/ts/packages/anchor/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:superstruct for tech:coral-xyz-anchor: npm registry dependencies of @coral-xyz/anchor@0.32.1: ^0.15.4 (source: https://registry.npmjs.org/%40coral-xyz%2Fanchor).'
-    source_url: https://registry.npmjs.org/%40coral-xyz%2Fanchor
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official otter-sec/anchor ts/packages/anchor/package.json lists superstruct ^0.15.4 as a dependency of @coral-xyz/anchor."
+    source_url: "https://github.com/otter-sec/anchor/blob/v0.32.1/ts/packages/anchor/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

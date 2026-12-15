@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:manticoresearch
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Manticore Search"
 aliases: ["Manticore"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -90,6 +90,13 @@ fit:
 relationships:
   - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Both provide full-text search; Manticore uses a SQL interface and GPL licensing instead of a JSON DSL ecosystem.", evidence_ids: ["ev-002"]}
   - {target_id: tech:opensearch, relation: alternative_to, status: conditional, conditions: "Both are self-hostable search engines; Manticore emphasizes SQL and lightweight operations.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Clients can connect to Manticore over the MySQL wire protocol documented in the manual; this is protocol compatibility, not MySQL server replication."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -103,18 +110,24 @@ evidence:
   - {id: ev-001, claim: "Manticore Search GitHub LICENSE publishes the search database under GPL version 3.", source_url: "https://github.com/manticoresoftware/manticoresearch/blob/main/LICENSE", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Manticore manual describes SQL-created indexes, full-text and vector search, and real-time indexing.", source_url: "https://manual.manticoresearch.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 32.1.3 confirmed via Official GitHub manticoresoftware/manticoresearch release 'Manticore Search 32.1.3' (2026-11-20). (accessed 2026-12-12).", "source_url": "https://github.com/manticoresoftware/manticoresearch/releases/tag/release-32.1.3", "source_tier": "tier1_official_primary", "version_scope": "32.1.3", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:manticoresearch: versions.tracked_majors (source: https://github.com/manticoresoftware/manticoresearch/releases).'
-    source_url: https://github.com/manticoresoftware/manticoresearch/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1). github releases manticoresoftware/manticoresearch: major 2 last tag 2.8.2 publ…'
-    source_url: https://api.github.com/repos/manticoresoftware/manticoresearch/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-004"
+    claim: "Official manticoresoftware/manticoresearch releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/manticoresoftware/manticoresearch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "32.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official manticoresoftware/manticoresearch releases page lists releases with publication dates used for tracked majors."
+    source_url: "https://github.com/manticoresoftware/manticoresearch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "32.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Manticore manual documents a MySQL protocol option for connecting to the server."
+    source_url: "https://manual.manticoresearch.com/Connecting_to_the_server/MySQL_protocol"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact GPL obligations for a specific distribution model were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moleculer"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Moleculer"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,37 +76,37 @@ security:
 evidence:
   - {id: "ev-001", claim: "Moleculer is distributed under the MIT License in the moleculerjs/moleculer repository on GitHub.", source_url: "https://github.com/moleculerjs/moleculer/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Moleculer documentation covers the service broker, services, actions, events, transporters, balancing, and fault-tolerance patterns.", source_url: "https://moleculer.services/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms moleculer latest stable version 0.15.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/moleculer","source_tier":"tier2_registry_advisory","version_scope":"0.15.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:glob for tech:moleculer: npm registry dependencies of moleculer@0.15.2: glob ^13.0.6 (source: https://registry.npmjs.org/moleculer).'
-    source_url: https://registry.npmjs.org/moleculer
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official moleculerjs/moleculer release v0.15.2 publishes Moleculer version 0.15.2.", source_url: "https://github.com/moleculerjs/moleculer/releases/tag/v0.15.2", source_tier: "tier1_official_primary", version_scope: "0.15.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official moleculerjs/moleculer package.json at v0.15.2 lists glob ^13.0.6 as a dependency of moleculer."
+    source_url: "https://github.com/moleculerjs/moleculer/blob/v0.15.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:moleculer: npm registry dependencies of moleculer@0.15.2: kleur ^4.1.5 (source: https://registry.npmjs.org/moleculer).'
-    source_url: https://registry.npmjs.org/moleculer
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official moleculerjs/moleculer package.json at v0.15.2 lists kleur ^4.1.5 as a dependency of moleculer."
+    source_url: "https://github.com/moleculerjs/moleculer/blob/v0.15.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:moleculer: npm registry dependencies of moleculer@0.15.2: lodash ^4.18.1 (source: https://registry.npmjs.org/moleculer).'
-    source_url: https://registry.npmjs.org/moleculer
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official moleculerjs/moleculer package.json at v0.15.2 lists lodash ^4.18.1 as a dependency of moleculer."
+    source_url: "https://github.com/moleculerjs/moleculer/blob/v0.15.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:moleculer: npm registry dependencies of moleculer@0.15.2: lru-cache ^11.5.2 (source: https://registry.npmjs.org/moleculer).'
-    source_url: https://registry.npmjs.org/moleculer
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official moleculerjs/moleculer package.json at v0.15.2 lists lru-cache ^11.5.2 as a dependency of moleculer."
+    source_url: "https://github.com/moleculerjs/moleculer/blob/v0.15.2/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:moleculer: versions.tracked_majors (source: https://github.com/moleculerjs/moleculer/releases).'
-    source_url: https://github.com/moleculerjs/moleculer/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official moleculerjs/moleculer releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/moleculerjs/moleculer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Moleculer releases."
   - "Moleculer transporter and version-alignment specifics per deployment were not pinned here."

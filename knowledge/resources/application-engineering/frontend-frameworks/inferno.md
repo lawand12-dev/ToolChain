@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:inferno"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Inferno"
 aliases: ["Inferno.js"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -94,6 +94,20 @@ fit:
     - {statement: "Inferno optimizes the render path at the cost of a smaller ecosystem and fewer battle-tested integrations than React.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "alternative_to", status: "conditional", conditions: "Inferno offers a React-like component model with its own faster runtime; React has the larger ecosystem.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:preact"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Inferno README describes Inferno as a React-like library and contrasts it with Preact; both build browser user interfaces with different component models."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Inferno documents TypeScript support via ts-plugin-inferno for compiling TSX."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -103,19 +117,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Inferno is distributed under the MIT License in the infernojs/inferno repository on GitHub.", source_url: "https://github.com/infernojs/inferno/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Inferno documentation describes getting started, JSX, components, and rendering APIs.", source_url: "https://infernojs.org/docs/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms inferno latest stable version 10.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/inferno","source_tier":"tier2_registry_advisory","version_scope":"10.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:inferno: versions.tracked_majors (source: https://registry.npmjs.org/inferno).'
-    source_url: https://registry.npmjs.org/inferno
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official infernojs/inferno release v10.0.1 confirms latest stable version 10.0.1.", source_url: "https://github.com/infernojs/inferno/releases/tag/v10.0.1", source_tier: "tier1_official_primary", version_scope: "10.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official infernojs/inferno releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/infernojs/inferno/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official infernojs/inferno tags page lists tagged releases used for tracked-major lifecycle classification."
+    source_url: "https://github.com/infernojs/inferno/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/inferno). npm time: major 0 last published 2016-09-08; major 5 first published 2018-03-14; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/inferno
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Inferno README describes Inferno as a React-like library and contrasts it with Preact."
+    source_url: "https://github.com/infernojs/inferno/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Inferno README describes TypeScript support for Inferno including a ts-plugin-inferno TypeScript compiler plugin."
+    source_url: "https://github.com/infernojs/inferno/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Inferno releases."
   - "Long-term maintainer capacity and release cadence were not pinned in this revision."

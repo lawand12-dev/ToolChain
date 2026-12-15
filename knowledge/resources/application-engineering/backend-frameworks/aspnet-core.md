@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aspnet-core"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "ASP.NET Core"
 aliases: ["ASP.NET", "ASP.NET Core"]
@@ -33,7 +33,7 @@ software_status:
   note: ".NET releases annually; ASP.NET Core ships with the .NET SDK."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
@@ -83,6 +83,20 @@ fit:
     - {statement: "ASP.NET Core integrates deeply with the .NET SDK and hosting model, which speeds Microsoft-stack work but couples deployment to that toolchain.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "ASP.NET Core backends commonly use Entity Framework Core with PostgreSQL or another relational provider.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:dotnet-runtime"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ASP.NET Core apps run on the .NET runtime."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ASP.NET Core apps can be containerized and run in Docker containers with .NET Docker images."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -100,24 +114,36 @@ evidence:
     source_url: "https://learn.microsoft.com/en-us/aspnet/core/web-api/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms dotnet/aspnetcore latest stable version 10.0.16 (accessed 2026-12-12)."
-    source_url: https://github.com/dotnet/aspnetcore/releases/tag/v10.0.16
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official dotnet/aspnetcore release v10.0.16 confirms latest stable version 10.0.16."
+    source_url: "https://github.com/dotnet/aspnetcore/releases/tag/v10.0.16"
+    source_tier: "tier1_official_primary"
     version_scope: "10.0.16"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:aspnet-core: versions.tracked_majors (source: https://github.com/dotnet/aspnetcore/releases).'
-    source_url: https://github.com/dotnet/aspnetcore/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official dotnet/aspnetcore releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/dotnet/aspnetcore/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dotnet/aspnetcore releases page lists versioned ASP.NET Core releases."
+    source_url: "https://github.com/dotnet/aspnetcore/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Microsoft Learn overview describes ASP.NET Core as a cross-platform framework for building web apps and services on .NET."
+    source_url: "https://learn.microsoft.com/en-us/aspnet/core/introduction-to-aspnet-core"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1). github releases dotnet/aspnetcore: major 1 last tag 1.1.5 published 2017-11-15; major 3 first…'
-    source_url: https://api.github.com/repos/dotnet/aspnetcore/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Microsoft Learn documents running an ASP.NET Core app in Docker containers by building .NET Docker images."
+    source_url: "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/docker/building-net-docker-images"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "http_web_backend"

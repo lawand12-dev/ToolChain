@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:riot"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Riot.js"
 aliases: ["Riot"]
@@ -29,7 +29,7 @@ software_status:
   note: "Upstream release cadence and ecosystem activity are slower than major frameworks. Pin the exact major, check recent releases, and budget for maintenance if adopting Riot for a new long-lived app."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,13 @@ fit:
 relationships:
   - {target_id: "tech:preact", relation: "alternative_to", status: "conditional", conditions: "Preact is a React-compatible micro-library with a larger ecosystem; Riot uses its own .riot component syntax and compiler.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue is a mainstream progressive framework with a large ecosystem; Riot is a smaller component library with custom-element components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:angular"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Riot and Angular both build component-based web UIs; Riot is a small component library with custom elements while Angular is a full TypeScript framework."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -96,19 +103,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The riot/riot repository distributes Riot.js under the MIT License.", source_url: "https://github.com/riot/riot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Riot.js site describes Riot as a simple, elegant component-based UI library built around custom elements.", source_url: "https://riot.js.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms riot latest stable version 10.1.7 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/riot","source_tier":"tier2_registry_advisory","version_scope":"10.1.7","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:riot: versions.tracked_majors (source: https://registry.npmjs.org/riot).'
-    source_url: https://registry.npmjs.org/riot
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official riot/riot release v10.1.7 confirms version 10.1.7 in this record.", source_url: "https://github.com/riot/riot/releases/tag/v10.1.7", source_tier: "tier1_official_primary", version_scope: "10.1.7", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official riot/riot releases page publishes the Riot release history used for tracked majors."
+    source_url: "https://github.com/riot/riot/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/riot). npm time: major 0 last published 2014-06-04; major 3 first published 2016-01-31; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/riot
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official riot/riot releases page lists versioned Riot releases with publication dates."
+    source_url: "https://github.com/riot/riot/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Angular site describes Angular as a framework for building web applications with TypeScript."
+    source_url: "https://angular.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Riot version was not verified in this revision; check the official Riot releases before pinning."
   - "Recent upstream release cadence was not pinned in this revision; maintenance state is recorded conservatively from the slower release history."

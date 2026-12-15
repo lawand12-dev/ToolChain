@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nomad"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "HashiCorp Nomad"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Nomad is a cluster scheduler (not a Kubernetes distribution); since the 1.6 era its license is BUSL-1.1, not MPL-2.0."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -84,6 +84,13 @@ relationships:
     conditions: "Nomad templates and job secrets integrate with Vault for dynamic credentials and certificates."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:consul"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Integrate Nomad with Consul for service discovery, alongside Vault and Terraform in the HashiCorp ecosystem."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -103,24 +110,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms hashicorp/nomad latest stable version 2.1.1 (accessed 2026-12-12)."
-    source_url: https://github.com/hashicorp/nomad/releases/tag/v2.1.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official hashicorp/nomad release v2.1.1 confirms latest stable version 2.1.1."
+    source_url: "https://github.com/hashicorp/nomad/releases/tag/v2.1.1"
+    source_tier: "tier1_official_primary"
     version_scope: "2.1.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nomad: versions.tracked_majors (source: https://github.com/hashicorp/nomad/releases).'
-    source_url: https://github.com/hashicorp/nomad/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official hashicorp/nomad releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/hashicorp/nomad/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/nomad/releases/0.12). endoflife.date product ''nomad'' (https://endoflife.date/api/v1/products/nomad), latest cycle ''2.1'', observed 202…'
-    source_url: https://endoflife.date/api/v1/products/nomad/releases/0.12
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hashicorp/nomad releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/hashicorp/nomad/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Nomad README states Nomad integrates seamlessly with Terraform, Consul, Vault for provisioning, service discovery, and secrets management."
+    source_url: "https://raw.githubusercontent.com/hashicorp/nomad/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Whether a specific embedded/hosted use falls outside the BUSL Additional Use Grant requires legal review of the exact LICENSE text."
   - "Latest stable Nomad release number is not pinned in this entry; check hashicorp/nomad releases."

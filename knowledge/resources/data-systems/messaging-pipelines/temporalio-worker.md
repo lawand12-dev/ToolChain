@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:temporalio-worker"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@temporalio/worker"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.28.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.28.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-03-02"}, {major: "1", status: "current", released_at: "2022-07-26"}]}
 fit:
   use_when:
@@ -64,57 +64,57 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @temporalio/worker version 1.28.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@temporalio%2fworker", "source_tier": "tier2_registry_advisory", "version_scope": "1.28.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,733,109 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@temporalio%2Fworker", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @temporalio/worker module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40temporalio%2Fworker","source_tier":"tier2_registry_advisory","version_scope":"1.28.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:temporalio-worker: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the temporalio/sdk-typescript repository at tag v1.28.0 states MIT terms for @temporalio/worker.", source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official temporalio/sdk-typescript repository hosts the @temporalio/worker project source and release history.", source_url: "https://github.com/temporalio/sdk-typescript", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official temporalio/sdk-typescript package manifest at tag v1.28.0 defines the @temporalio/worker package configuration.", source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json", source_tier: "tier1_official_primary", version_scope: "1.28.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official temporalio/sdk-typescript repository is maintained under its temporalio owner on GitHub."
+    source_url: "https://github.com/temporalio/sdk-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:temporalio-worker: links.repository (source: https://github.com/temporalio/sdk-typescript).'
-    source_url: https://github.com/temporalio/sdk-typescript
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official temporalio/sdk-typescript repository hosts the @temporalio/worker source code."
+    source_url: "https://github.com/temporalio/sdk-typescript"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:grpc-grpc-js for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: ^1.13.6 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:swc for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: ^1.3.102 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:temporalio-client for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: 1.28.0 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:rxjs for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: ^7.8.1 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: ^8.1.1 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:webpack for tech:temporalio-worker: npm registry dependencies of @temporalio/worker@1.28.0: ^5.108.4 (source: https://registry.npmjs.org/%40temporalio%2Fworker).'
-    source_url: https://registry.npmjs.org/%40temporalio%2Fworker
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency @grpc/grpc-js."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency @swc/core."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency @temporalio/client."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency rxjs."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency supports-color."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official temporalio/sdk-typescript packages/worker/package.json at tag v1.28.0 lists dependency webpack."
+    source_url: "https://github.com/temporalio/sdk-typescript/blob/v1.28.0/packages/worker/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
   - id: ev-012
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/temporalio/sdk-typescript). README: ''Temporal TypeScript SDK is the framework for authoring workflows and activities using either the TypeScript or JavaScript programmin…'
     source_url: https://github.com/temporalio/sdk-typescript

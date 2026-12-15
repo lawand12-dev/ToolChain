@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:mybatis
-record_revision: 1
+record_revision: 2
 kind: library
 name: "MyBatis"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -74,12 +74,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "MyBatis GitHub repository publishes MyBatis under the Apache License 2.0.", source_url: https://github.com/mybatis/mybatis-3, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official MyBatis documentation covers mapper XML, annotations, dynamic SQL, and result mapping.", source_url: https://mybatis.org/mybatis-3/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mybatis: versions.tracked_majors, versions.latest_stable (source: https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:org.mybatis+AND+a:mybatis&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official mybatis/mybatis-3 release mybatis-3.5.19 confirms latest stable version 3.5.19."
+    source_url: "https://github.com/mybatis/mybatis-3/releases/tag/mybatis-3.5.19"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.5.19"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MyBatis Spring integration and generator behaviour per major version were not verified in this record."

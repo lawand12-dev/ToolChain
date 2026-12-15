@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kubeflow"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Kubeflow"
 aliases: ["Kubeflow Pipelines"]
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted ML platform on Kubernetes; component scope (Pipelines vs full platform) depends on the chosen install profile."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,12 +75,12 @@ evidence:
   - {"id": "ev-001", "claim": "The kubeflow/kubeflow repository is Apache-2.0 licensed and describes Kubeflow as a Kubernetes-native ML platform.", "source_url": "https://github.com/kubeflow/kubeflow", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Kubeflow documentation covers Pipelines, Notebooks, and platform installation on Kubernetes.", "source_url": "https://www.kubeflow.org/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 26.10.0 confirmed via Kubeflow manifests releases redirect to kubeflow/community-distribution releases: 'Kubeflow Community Distribution 26.10.0 Latest'. (accessed 2026-12-12).", "source_url": "https://github.com/kubeflow/community-distribution/releases", "source_tier": "tier1_official_primary", "version_scope": "26.10.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kubeflow: versions.tracked_majors (source: https://github.com/kubeflow/kubeflow/releases).'
-    source_url: https://github.com/kubeflow/kubeflow/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official kubeflow/kubeflow releases page publishes the Kubeflow release history used for tracked majors."
+    source_url: "https://github.com/kubeflow/kubeflow/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Component versions and install profiles differ per Kubeflow release; pin the full manifest set for one release together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

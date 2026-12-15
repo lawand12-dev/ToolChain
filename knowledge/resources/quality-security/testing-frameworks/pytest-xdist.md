@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytest-xdist"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pytest-xdist"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.9.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":"2022-10-25"},{"major":"1","status":"eol","released_at":"2010-01-18","snapshot_path":"knowledge/versions/tech-pytest-xdist/1.md","migration_url":"https://pypi.org/pypi/pytest-xdist/json"},{"major":"2","status":"unknown","released_at":"2020-08-14"},{"major":"3","status":"current","released_at":"2022-10-25"}]}
 fit:
   use_when:
@@ -52,50 +52,50 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytest-xdist version 3.9.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytest-xdist/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 242,060,362 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytest-xdist", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-xdist: versions.tracked_majors (source: https://pypi.org/pypi/pytest-xdist/json).'
-    source_url: https://pypi.org/pypi/pytest-xdist/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pytest-xdist LICENSE at tag v3.9.0 states MIT license terms for pytest-xdist 3.9.0.", source_url: "https://github.com/pytest-dev/pytest-xdist/blob/v3.9.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pytest-dev/pytest-xdist GitHub repository page shows 1,945 stars, demand evidence for pytest-xdist.", source_url: "https://github.com/pytest-dev/pytest-xdist", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pytest-dev/pytest-xdist releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/pytest-dev/pytest-xdist/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-xdist: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pytest-dev/pytest-xdist).'
-    source_url: https://github.com/pytest-dev/pytest-xdist
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pytest-dev/pytest-xdist repository is the project repository maintained by pytest-dev."
+    source_url: "https://github.com/pytest-dev/pytest-xdist"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:execnet for tech:pytest-xdist: PyPI requires_dist of pytest-xdist@3.9.0: execnet>=2.1 (source: https://pypi.org/pypi/pytest-xdist/json).'
-    source_url: https://pypi.org/pypi/pytest-xdist/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pytest-xdist: PyPI requires_dist of pytest-xdist@3.9.0: pytest>=7.0.0 (source: https://pypi.org/pypi/pytest-xdist/json).'
-    source_url: https://pypi.org/pypi/pytest-xdist/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:psutil for tech:pytest-xdist: PyPI extra "psutil" of pytest-xdist@3.9.0 optionally pulls in psutil>=3.0 (source: https://pypi.org/pypi/pytest-xdist/json).'
-    source_url: https://pypi.org/pypi/pytest-xdist/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pytest-xdist pyproject.toml at tag v3.9.0 lists execnet>=2.1 as a dependency."
+    source_url: "https://github.com/pytest-dev/pytest-xdist/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pytest-xdist pyproject.toml at tag v3.9.0 lists pytest>=7.0.0 as a dependency."
+    source_url: "https://github.com/pytest-dev/pytest-xdist/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pytest-xdist pyproject.toml at tag v3.9.0 lists psutil>=3.0 in the psutil extra."
+    source_url: "https://github.com/pytest-dev/pytest-xdist/blob/v3.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.0"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-xdist). README for pytest-dev/pytest-xdist describes “pytest xdist plugin for distributed testing, most importantly across multiple CPUs.”; insta…'
     source_url: https://github.com/pytest-dev/pytest-xdist
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-xdist/json). pypi releases: major 1 last published 2020-07-27; major 3 first published 2022-10-25; zero publishes since'
-    source_url: https://pypi.org/pypi/pytest-xdist/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-009"
+    claim: "Official pytest-dev/pytest-xdist releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/pytest-dev/pytest-xdist/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

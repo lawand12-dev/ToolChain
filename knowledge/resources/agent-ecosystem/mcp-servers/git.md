@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:git
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Git MCP Server
 aliases:
@@ -51,7 +51,7 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; runs git inside a trusted repository.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -90,6 +90,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:git"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The server runs Git commands on configured repositories and exposes git status, diff, and log tools through MCP."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The README requires MCP Python SDK 2.x (mcp>=2.3,<3), so a Python runtime is required."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -116,6 +130,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "2026.12.11"
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official MCP git server README says the server sets options on every Git command it runs and provides tools to read, search, and manipulate Git repositories."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official MCP git server README states it requires MCP Python SDK 2.x (mcp>=2.3,<3) and each tool is a typed Python function."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/main/src/git/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Monorepo license transition means older contributions may remain MIT; per-file headers can differ.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hydra-core"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "hydra-core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "hydra-core", github_repo: "hydra-ecosystem/hydra"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://hydra.cc/docs/intro/"
   repository: "https://github.com/hydra-ecosystem/hydra"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.3.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.3.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-09-19"}, {major: "1", status: "current", released_at: "2020-09-03"}]}
 fit:
   use_when:
@@ -56,38 +56,38 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists hydra-core version 1.3.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/hydra-core/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.3.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 19,187,503 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/hydra-core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hydra-core: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/hydra-core/json).'
-    source_url: https://pypi.org/pypi/hydra-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: omegaconf<2.4,>=2.2 (source: https://pypi.org/pypi/hydra-core/json).'
-    source_url: https://pypi.org/pypi/hydra-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:antlr4-python3-runtime for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: antlr4-python3-runtime==4.9.* (source: https://pypi.org/pypi/hydra-core/json).'
-    source_url: https://pypi.org/pypi/hydra-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:importlib-resources for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: importlib-resources; python_version < "3.9" (source: https://pypi.org/pypi/hydra-core/json).'
-    source_url: https://pypi.org/pypi/hydra-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:hydra-core: PyPI requires_dist of hydra-core@1.3.8: packaging (source: https://pypi.org/pypi/hydra-core/json).'
-    source_url: https://pypi.org/pypi/hydra-core/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-001", claim: "Official Hydra LICENSE file states MIT terms.", source_url: "https://raw.githubusercontent.com/hydra-ecosystem/hydra/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official hydra-ecosystem/hydra repository presents Hydra as a framework for elegantly configuring complex applications.", source_url: "https://github.com/hydra-ecosystem/hydra", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official hydra-ecosystem/hydra releases page publishes the Hydra release history used for tracked majors."
+    source_url: "https://github.com/hydra-ecosystem/hydra/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Hydra requirements/requirements.txt at v1.3.8 lists omegaconf>=2.2,<2.4."
+    source_url: "https://raw.githubusercontent.com/hydra-ecosystem/hydra/v1.3.8/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3.8"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Hydra requirements/requirements.txt at v1.3.8 lists antlr4-python3-runtime==4.9.*."
+    source_url: "https://raw.githubusercontent.com/hydra-ecosystem/hydra/v1.3.8/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Hydra requirements/requirements.txt at v1.3.8 lists importlib-resources for python_version < 3.9."
+    source_url: "https://raw.githubusercontent.com/hydra-ecosystem/hydra/v1.3.8/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Hydra requirements/requirements.txt at v1.3.8 lists packaging."
+    source_url: "https://raw.githubusercontent.com/hydra-ecosystem/hydra/v1.3.8/requirements/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3.8"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/hydra-ecosystem/hydra). README for hydra-ecosystem/hydra describes “A framework for elegantly configuring complex applications.”; model/capabilities taken from REA…'
     source_url: https://github.com/hydra-ecosystem/hydra
@@ -147,7 +147,7 @@ See the upstream documentation; this record intentionally does not reproduce ups
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | PyPI registry lists hydra-core version 1.3.8 under license MIT (accessed 2026-12-12). | pypi.org/pypi/hydra-core/json | 2026-12-12 |
-| `ev-002` | Demand evidence: 19,187,503 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com). | pypistats.org/packages/hydra-core | 2026-12-12 |
+| `ev-001` | Official Hydra LICENSE file states MIT terms. | https://raw.githubusercontent.com/hydra-ecosystem/hydra/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official hydra-ecosystem/hydra repository presents Hydra as a framework for elegantly configuring complex applications. | https://github.com/hydra-ecosystem/hydra | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

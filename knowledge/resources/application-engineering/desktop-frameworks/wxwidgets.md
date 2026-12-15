@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wxwidgets"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "wxWidgets"
 aliases: ["wxWidgets C++"]
@@ -31,7 +31,7 @@ software_status:
   note: "wxWidgets 3.2 is the current stable series documented at docs.wxwidgets.org."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,20 @@ fit:
     - {statement: "wxWidgets gives native widgets and a linking-friendly licence, but C++ GUI development and per-platform build/signing remain hands-on work.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:tauri", relation: "alternative_to", conditions: "wxWidgets renders native C++ widgets; Tauri renders a web frontend in the OS WebView.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:qt"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cross-platform native GUI frameworks; wxWidgets uses native widgets per platform while Qt renders through its own widget and QML stack."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+  - target_id: "tech:gtk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cross-platform widget toolkits; wxWidgets mirrors native platform widgets while GTK provides its own widget set with a Linux and GNOME focus."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -71,18 +85,30 @@ evidence:
     source_url: "https://docs.wxwidgets.org/stable/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms wxWidgets/wxWidgets latest stable version 3.3.4 (accessed 2026-12-12)."
-    source_url: https://github.com/wxWidgets/wxWidgets/releases/tag/v3.3.4
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official wxWidgets/wxWidgets release v3.3.4 confirms latest stable version 3.3.4."
+    source_url: "https://github.com/wxWidgets/wxWidgets/releases/tag/v3.3.4"
+    source_tier: "tier1_official_primary"
     version_scope: "3.3.4"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wxwidgets: versions.tracked_majors (source: https://github.com/wxWidgets/wxWidgets/releases).'
-    source_url: https://github.com/wxWidgets/wxWidgets/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official wxWidgets/wxWidgets releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/wxWidgets/wxWidgets/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Qt documentation describes Qt as a full development framework with tools for the creation of applications and user interfaces for desktop, embedded and mobile platforms."
+    source_url: "https://doc.qt.io/qt-6/"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official GTK site describes GTK as a free and open-source cross-platform widget toolkit offering a complete set of UI elements."
+    source_url: "https://gtk.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "cross_platform_desktop"

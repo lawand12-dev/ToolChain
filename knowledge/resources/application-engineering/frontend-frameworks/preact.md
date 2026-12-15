@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:preact"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Preact"
 aliases: ["Preact.js"]
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,20 @@ fit:
     - {statement: "Compatibility aliases can hide subtle behavioural differences between Preact and React.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "alternative_to", status: "verified", conditions: "Drop-in sized alternative for teams wanting React-like components with a smaller runtime.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Preact and Vue are both component-based UI libraries; Preact mirrors the React API in a smaller runtime."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:svelte"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Preact and Svelte both build component-based web interfaces; Preact uses a virtual DOM runtime while Svelte compiles components at build time."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -70,9 +84,11 @@ security:
 evidence:
   - {id: "ev-001", claim: "Preact is distributed under the MIT License in the preactjs/preact repository on GitHub.", source_url: "https://github.com/preactjs/preact/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Preact describes its purpose, installation, and core APIs at the official site.", source_url: "https://preactjs.com/guide/v10/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms preact latest stable version 11.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/preact","source_tier":"tier2_registry_advisory","version_scope":"11.3.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/preact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (11) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/preact", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official preactjs/preact release 11.3.0 confirms latest stable version 11.3.0.", source_url: "https://github.com/preactjs/preact/releases/tag/11.3.0", source_tier: "tier1_official_primary", version_scope: "11.3.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official preactjs/preact releases page publishes the Preact release history used for tracked majors.", source_url: "https://github.com/preactjs/preact/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official preactjs/preact releases page lists versioned Preact releases.", source_url: "https://github.com/preactjs/preact/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Vue site presents Vue as a progressive JavaScript framework.", source_url: "https://vuejs.org/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-007", claim: "Official Svelte site presents Svelte as a framework for building web user interfaces.", source_url: "https://svelte.dev/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

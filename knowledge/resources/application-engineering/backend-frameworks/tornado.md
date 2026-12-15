@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tornado"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Tornado"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,6 +75,13 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "requires", status: "verified", conditions: "Tornado applications are Python asyncio programs using Tornado request handlers and its IOLoop.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flask", relation: "alternative_to", status: "conditional", conditions: "Flask is a synchronous WSGI microframework; Tornado is an async event-driven server framework for concurrent connections.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:aiohttp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Python async HTTP server frameworks; Tornado centers on its IOLoop request handlers, while aiohttp provides an asyncio client and server with pluggable routing."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: "PyPI"
@@ -84,19 +91,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Tornado is distributed under the Apache License 2.0 in the tornadoweb/tornado repository.", source_url: "https://github.com/tornadoweb/tornado", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tornado documentation covers the HTTP server, RequestHandler handlers, routing, templates, streaming, and WebSockets.", source_url: "https://www.tornadoweb.org/en/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tornado latest stable version 6.6.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tornado/json","source_tier":"tier2_registry_advisory","version_scope":"6.6.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tornado: versions.tracked_majors (source: https://pypi.org/pypi/tornado/json).'
-    source_url: https://pypi.org/pypi/tornado/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tornadoweb/tornado release tag v6.6.2 confirms latest stable version 6.6.2.", source_url: "https://github.com/tornadoweb/tornado/releases/tag/v6.6.2", source_tier: "tier1_official_primary", version_scope: "6.6.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tornadoweb/tornado releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/tornadoweb/tornado/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tornadoweb/tornado releases page lists versioned releases with their publication dates."
+    source_url: "https://github.com/tornadoweb/tornado/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tornado/json). pypi releases: major 0 last published 2010-05-18; major 2 first published 2012-06-01; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/tornado/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aiohttp documentation describes aiohttp as an asynchronous HTTP client and server for asyncio and Python."
+    source_url: "https://docs.aiohttp.org/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Tornado releases."
   - "Supported Python versions per Tornado release were not pinned in this revision."

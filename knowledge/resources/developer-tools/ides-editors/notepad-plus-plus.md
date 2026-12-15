@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:notepad-plus-plus"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Notepad++"
 aliases: ["Notepad Plus Plus"]
@@ -34,7 +34,7 @@ software_status:
   note: "Windows-only Scintilla editor; a Notepad replacement with macros, plug-ins, and multi-file replace."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,13 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are desktop code editors on Windows; Notepad++ is a lightweight GPL Scintilla editor, VS Code is an extension-host platform.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are fast source editors with macros and plug-ins; Notepad++ is a Windows GUI, Neovim is a terminal editor.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:sublime-text"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are desktop GUI text/code editors; Notepad++ is Windows GPL Scintilla-based, Sublime Text is a cross-platform commercial editor."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "plugin_subprocesses"]
@@ -72,19 +79,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official notepad-plus-plus/notepad-plus-plus repository publishes Notepad++ under GPLv3-or-later terms.", source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Notepad++ documentation covers editing features, plug-ins, macros, settings, and supported languages.", source_url: "https://notepad-plus-plus.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms notepad-plus-plus/notepad-plus-plus latest stable version 8.9.9.1 (accessed 2026-12-12).","source_url":"https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1","source_tier":"tier2_registry_advisory","version_scope":"8.9.9.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:notepad-plus-plus: versions.tracked_majors (source: https://github.com/notepad-plus-plus/notepad-plus-plus/releases).'
-    source_url: https://github.com/notepad-plus-plus/notepad-plus-plus/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official notepad-plus-plus/notepad-plus-plus release v8.9.9.1 confirms latest stable version 8.9.9.1.", source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/tag/v8.9.9.1", source_tier: "tier1_official_primary", version_scope: "8.9.9.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official notepad-plus-plus/notepad-plus-plus releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9). endoflife.date product ''notepad-plus-plus'' (https://endoflife.date/api/v1/products/notepad-plus-plus…'
-    source_url: https://endoflife.date/api/v1/products/notepad-plus-plus/releases/6.9
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official notepad-plus-plus/notepad-plus-plus releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Sublime Text site describes Sublime Text as the sophisticated text editor for code, markup and prose."
+    source_url: "https://www.sublimetext.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check notepad-plus-plus.org downloads before citing one."
   - "Plug-in licences and maintenance vary per plug-in; confirm terms for any plug-in you standardise on."

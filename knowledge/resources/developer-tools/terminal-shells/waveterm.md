@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:waveterm"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Wave Terminal"
 aliases: ["Wave"]
@@ -34,7 +34,7 @@ software_status:
   note: "Block-based terminal that embeds previews, editors, and web widgets next to ordinary shells."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:kitty", relation: "alternative_to", conditions: "Both are GPU/scriptable terminals; Wave Terminal is a block workspace with widgets, Kitty is a lean GPU emulator with kittens.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wezterm", relation: "alternative_to", conditions: "Both are cross-platform terminals; Wave emphasises embedded previews and widgets, WezTerm emphasises Lua config and multiplexing.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:alacritty"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cross-platform terminals; Wave Terminal is a block-based workspace with previews and connections while Alacritty is a lean GPU emulator without tabs or splits."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["terminal_shell", "filesystem_read", "filesystem_write", "outbound_network"]
@@ -62,13 +69,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wavetermdev/waveterm repository publishes Wave Terminal under the Apache License 2.0 terms.", source_url: "https://github.com/wavetermdev/waveterm", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wave Terminal documentation covers blocks, widgets, previews, connections, and the wsh helper.", source_url: "https://docs.waveterm.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wavetermdev/waveterm latest stable version 0.14.5 (accessed 2026-12-12).","source_url":"https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5","source_tier":"tier2_registry_advisory","version_scope":"0.14.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:waveterm: versions.tracked_majors (source: https://github.com/wavetermdev/waveterm/releases).'
-    source_url: https://github.com/wavetermdev/waveterm/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official wavetermdev/waveterm release v0.14.5 confirms latest stable version 0.14.5.", source_url: "https://github.com/wavetermdev/waveterm/releases/tag/v0.14.5", source_tier: "tier1_official_primary", version_scope: "0.14.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official wavetermdev/waveterm releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/wavetermdev/waveterm/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Alacritty repository describes Alacritty as a fast, cross-platform, OpenGL terminal emulator."
+    source_url: "https://github.com/alacritty/alacritty"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "AI-assistant features may require a configured model provider; confirm data handling for any enabled provider before use."

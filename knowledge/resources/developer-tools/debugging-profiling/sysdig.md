@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sysdig"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sysdig"
 aliases: ["sysdig cli", "Sysdig Open Source"]
@@ -34,7 +34,7 @@ software_status:
   note: "Sysdig's open-source kernel-event tracing CLI, sibling to the commercial Sysdig platform and historically the base for Falco rules."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:strace", relation: "alternative_to", conditions: "Both trace syscalls of processes; Sysdig adds container context, filters, and chisels, strace is a minimal per-process tracer.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:falco", relation: "works_with", conditions: "Falco grew out of Sysdig's event model and driver; Sysdig remains the interactive inspection tool beside Falco's alerting.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Sysdig can run inside a Docker container with the host docker socket mounted, per its README."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +69,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official draios/sysdig repository publishes Sysdig under the Apache-2.0 licence as a system-level visibility tool.", source_url: "https://github.com/draios/sysdig", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sysdig documentation documents Sysdig's official product/documentation surface.", source_url: "https://docs.sysdig.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms draios/sysdig latest stable version 0.41.4 (accessed 2026-12-12).","source_url":"https://github.com/draios/sysdig/releases/tag/0.41.4","source_tier":"tier2_registry_advisory","version_scope":"0.41.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sysdig: versions.tracked_majors (source: https://github.com/draios/sysdig/releases).'
-    source_url: https://github.com/draios/sysdig/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official draios/sysdig GitHub release 0.41.4 confirms latest stable version 0.41.4.", source_url: "https://github.com/draios/sysdig/releases/tag/0.41.4", source_tier: "tier1_official_primary", version_scope: "0.41.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official draios/sysdig GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/draios/sysdig/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official draios/sysdig README shows running Sysdig in a Docker container with the host Docker socket mounted for container visibility."
+    source_url: "https://github.com/draios/sysdig/blob/dev/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Kernel driver/probe compatibility varies by kernel version; verify support before rolling out widely."

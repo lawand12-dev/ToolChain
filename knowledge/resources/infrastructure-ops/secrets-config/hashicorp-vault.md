@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:hashicorp-vault
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: HashiCorp Vault
 aliases:
@@ -67,7 +67,7 @@ software_status:
   note: Widely deployed enterprise secrets and dynamic-credentials standard; OpenBao exists as a Linux Foundation MPL-2.0 community fork.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -158,18 +158,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:hashicorp-vault: versions.tracked_majors (source: https://github.com/hashicorp/vault/releases).'
-    source_url: https://github.com/hashicorp/vault/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official hashicorp/vault releases page publishes the Vault release history used for tracked majors."
+    source_url: "https://github.com/hashicorp/vault/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official hashicorp/vault releases page lists Vault releases with their publication dates."
+    source_url: "https://github.com/hashicorp/vault/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21). endoflife.date product ''hashicorp-vault'' (https://endoflife.date/api/v1/products/hashicorp-vault), la…'
-    source_url: https://endoflife.date/api/v1/products/hashicorp-vault/releases/1.21
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:hashicorp-vault: pricing.tiers (source: https://www.hashicorp.com/en/pricing?tab=vault).'
     source_url: https://www.hashicorp.com/en/pricing?tab=vault

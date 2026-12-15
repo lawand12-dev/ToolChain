@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mailgun"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Mailgun"
 aliases:
@@ -38,8 +38,8 @@ pricing:
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "Go", "Ruby"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API with inbound routing and validation primitives; the hosted sending infrastructure is not self-hostable."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: "14.1.1", lts: null, tracked_majors: []}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: "14.1.1", lts: null, tracked_majors: [{major: "14", status: "current", released_at: null}]}
 fit:
   use_when:
     - {statement: "Applications needing programmatic transactional sending plus inbound email routing/parsing in the same hosted account.", evidence_ids: ["ev-002"]}
@@ -65,19 +65,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mailgun official pricing and docs describe RESTful email APIs, SMTP relay, custom sending domains, tracking, analytics, and webhooks.", source_url: "https://www.mailgun.com/pricing/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Mailgun official documentation covers sending APIs, inbound routes, templates, validation, and webhook events for email delivery.", source_url: "https://documentation.mailgun.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms mailgun.js license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mailgun.js","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:mailgun: npm registry dependencies of mailgun.js@14.1.2: axios ^1.20.0 (source: https://registry.npmjs.org/mailgun.js).'
-    source_url: https://registry.npmjs.org/mailgun.js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mailgun.js package manifest states license MIT.", source_url: "https://raw.githubusercontent.com/mailgun/mailgun.js/master/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mailgun.js package manifest lists axios ^1.20.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/mailgun/mailgun.js/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mailgun: versions.latest_stable (source: https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1).'
-    source_url: https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mailgun/mailgun.js release v14.1.1 confirms version 14.1.1."
+    source_url: "https://github.com/mailgun/mailgun.js/releases/tag/v14.1.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.1.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact free/entry allowances, overage rates, and log-retention windows vary by plan; check the official pricing page."
   - "Dedicated IP minimum volume thresholds were not pinned in this revision."

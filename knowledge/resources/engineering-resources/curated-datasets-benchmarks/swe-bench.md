@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:swe-bench
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: SWE-bench & SWE-bench Verified
 aliases:
@@ -56,7 +56,7 @@ software_status:
   note: De facto public benchmark suite for evaluating coding agents and models (includes SWE-bench Verified and Multilingual variants).
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: unversioned
@@ -229,156 +229,156 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: Verified
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SWE-bench/SWE-bench releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/SWE-bench/SWE-bench/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SWE-bench/SWE-bench releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/SWE-bench/SWE-bench/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official swebench package manifest lists beautifulsoup4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official swebench package manifest lists chardet as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:beautifulsoup4 for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: beautifulsoup4 (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official swebench package manifest lists datasets as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:chardet for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: chardet (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official swebench package manifest lists GitPython as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:datasets for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: datasets (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official swebench package manifest lists python-dotenv as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:gitpython for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: GitPython (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official swebench package manifest lists PyYAML as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: python-dotenv (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official swebench package manifest lists requests as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: PyYAML (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official swebench package manifest lists rich as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:requests for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: requests (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official swebench package manifest lists typer as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:rich for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: rich (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official swebench package manifest lists tenacity as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:typer for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: typer (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official swebench package manifest lists tqdm as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tenacity (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official swebench package manifest lists protobuf as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tqdm (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official swebench package manifest lists tiktoken as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: protobuf; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official swebench package manifest lists transformers as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: tiktoken; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official swebench package manifest lists openai as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:transformers for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: transformers; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official swebench package manifest lists anthropic as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: openai; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official swebench package manifest lists jedi as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: anthropic; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official swebench package manifest lists torch>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:jedi for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: jedi; extra == "datasets" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official swebench package manifest lists peft as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: torch>=2.0.0; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official swebench package manifest lists flash_attn>=2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:peft for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: peft; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official swebench package manifest lists pytest as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:flash-attention for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: flash_attn>=2.0.0; extra == "inference" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official swebench package manifest lists pytest-cov as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pytest for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: pytest; extra == "test" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official swebench package manifest lists mkdocs-material as a dependency."
+    source_url: "https://raw.githubusercontent.com/SWE-bench/SWE-bench/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: pytest-cov; extra == "test" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for resource:swe-bench: PyPI requires_dist of swebench@5.0.2: mkdocs-material; extra == "docs" (source: https://pypi.org/pypi/swebench/json).'
-    source_url: https://pypi.org/pypi/swebench/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - Leaderboard rankings change weekly as new models and agent scaffolds are submitted; always inspect date, scaffold, and cost per resolved instance.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:redpanda
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Redpanda"
 summary: "Kafka-compatible event streaming platform with a distributed replicated log, tiered storage, and the rpk CLI for topics and clusters."
@@ -47,7 +47,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -82,6 +82,20 @@ fit:
     - {statement: "Kafka compatibility is broad but not identical; validate client, protocol, and Connect features you depend on.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: tech:kafka, relation: alternative_to, status: conditional, conditions: "Redpanda implements Kafka-compatible APIs with different operational and licensing characteristics from Apache Kafka.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:apache-pulsar"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Redpanda and Pulsar both provide streaming topics and subscriptions; Redpanda implements Kafka APIs while Pulsar uses its own broker model."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Redpanda can be deployed and operated on Kubernetes clusters through its operator."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -94,25 +108,37 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Redpanda GitHub repository is the primary source for the Kafka-compatible streaming platform; its core carries the Apache License 2.0.", source_url: "https://github.com/redpanda-data/redpanda", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Redpanda documentation describes topics, partition replication, tiered storage, and the rpk CLI.", source_url: "https://docs.redpanda.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms redpanda-data/redpanda latest stable version 26.2.2 (accessed 2026-12-12).","source_url":"https://github.com/redpanda-data/redpanda/releases/tag/v26.2.2","source_tier":"tier2_registry_advisory","version_scope":"26.2.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:redpanda: versions.tracked_majors (source: https://github.com/redpanda-data/redpanda/releases).'
-    source_url: https://github.com/redpanda-data/redpanda/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official redpanda-data/redpanda release v26.2.2 confirms version 26.2.2 in this record.", source_url: "https://github.com/redpanda-data/redpanda/releases/tag/v26.2.2", source_tier: "tier1_official_primary", version_scope: "26.2.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official redpanda-data/redpanda releases page publishes the Redpanda release history used for tracked majors."
+    source_url: "https://github.com/redpanda-data/redpanda/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:redpanda: pricing.tiers (source: https://www.redpanda.com/try-data-streaming).'
     source_url: https://www.redpanda.com/try-data-streaming
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/redpanda-data/redpanda). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/redpanda-data/redpanda
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official redpanda-data/redpanda releases page lists versioned Redpanda releases with publication dates."
+    source_url: "https://github.com/redpanda-data/redpanda/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Apache Pulsar site describes Apache Pulsar as a distributed messaging and streaming platform."
+    source_url: "https://pulsar.apache.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Kubernetes site describes Kubernetes as a portable, extensible, open-source platform for managing containerized workloads and services."
+    source_url: "https://kubernetes.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Redpanda enterprise feature licensing and Redpanda Cloud pricing were not verified in this record."

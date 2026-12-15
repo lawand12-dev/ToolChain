@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:adonisjs-lucid"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@adonisjs/lucid"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 22.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "22.5.1", lts: null, tracked_majors: [{"major": "22", "status": "current", "released_at": "2026-02-25"}]}
 fit:
   use_when:
@@ -63,53 +63,53 @@ relationships:
     evidence_ids: ["ev-011"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @adonisjs/lucid version 22.5.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@adonisjs%2flucid", "source_tier": "tier2_registry_advisory", "version_scope": "22.5.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 257,033 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@adonisjs%2Flucid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (22) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40adonisjs%2Flucid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE.md file in the adonisjs/lucid repository at tag v22.5.1 states MIT terms for @adonisjs/lucid.", source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official adonisjs/lucid repository hosts the @adonisjs/lucid project source and release history.", source_url: "https://github.com/adonisjs/lucid", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official adonisjs/lucid releases page publishes the 22.x release history used for tracked majors.", source_url: "https://github.com/adonisjs/lucid/releases", source_tier: "tier1_official_primary", version_scope: "22.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "works_with tie to tech:adonisjs documented: The repository describes Lucid as the AdonisJS SQL ORM.", "source_url": "https://github.com/adonisjs/lucid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @adonisjs/lucid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40adonisjs%2Flucid","source_tier":"tier2_registry_advisory","version_scope":"22.5.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-lucid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official adonisjs/lucid package manifest at tag v22.5.1 defines the @adonisjs/lucid package configuration.", source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json", source_tier: "tier1_official_primary", version_scope: "22.5.1", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official adonisjs/lucid repository is maintained under its adonisjs owner on GitHub."
+    source_url: "https://github.com/adonisjs/lucid"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:faker-js-faker for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^10.6.0 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official adonisjs/lucid package.json at tag v22.5.1 lists dependency @faker-js/faker."
+    source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official adonisjs/lucid package.json at tag v22.5.1 lists dependency deepmerge."
+    source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official adonisjs/lucid package.json at tag v22.5.1 lists dependency fast-deep-equal."
+    source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official adonisjs/lucid package.json at tag v22.5.1 lists dependency kleur."
+    source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official adonisjs/lucid package.json at tag v22.5.1 lists dependency knex."
+    source_url: "https://github.com/adonisjs/lucid/blob/v22.5.1/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "22.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official adonisjs/lucid repository provides the @adonisjs/lucid project documentation and README."
+    source_url: "https://github.com/adonisjs/lucid"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:deepmerge for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^4.3.1 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^3.1.3 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:kleur for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^4.1.5 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:knex for tech:adonisjs-lucid: npm registry dependencies of @adonisjs/lucid@22.5.1: ^3.3.0 (source: https://registry.npmjs.org/%40adonisjs%2Flucid).'
-    source_url: https://registry.npmjs.org/%40adonisjs%2Flucid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: registry draft applied to tech:adonisjs-lucid: links.documentation (source: https://github.com/adonisjs/lucid).'
-    source_url: https://github.com/adonisjs/lucid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

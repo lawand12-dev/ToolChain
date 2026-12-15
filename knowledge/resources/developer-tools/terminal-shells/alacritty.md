@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:alacritty"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Alacritty"
 aliases: ["alacritty terminal"]
@@ -35,7 +35,7 @@ software_status:
   note: "Minimal GPU terminal: rendering only, with multiplexing and tabs deliberately left to tools such as tmux."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:ghostty", relation: "alternative_to", conditions: "Both are GPU terminal emulators; Alacritty is deliberately minimal, Ghostty bundles more integrated features.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "Alacritty is commonly paired with tmux, which supplies the tabs, panes, and session persistence Alacritty omits.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Alacritty is built and installed with the Rust compiler and Cargo per the official INSTALL guide."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["terminal_shell", "filesystem_read"]
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official alacritty/alacritty repository publishes Alacritty under the Apache-2.0 licence.", source_url: "https://github.com/alacritty/alacritty", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Alacritty pages document the TOML configuration file, fonts, window, cursor, and keybinding options.", source_url: "https://alacritty.org/config-alacritty.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms alacritty/alacritty latest stable version 0.17.0 (accessed 2026-12-12).","source_url":"https://github.com/alacritty/alacritty/releases/tag/v0.17.0","source_tier":"tier2_registry_advisory","version_scope":"0.17.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:alacritty: versions.tracked_majors (source: https://github.com/alacritty/alacritty/releases).'
-    source_url: https://github.com/alacritty/alacritty/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official alacritty/alacritty release v0.17.0 confirms latest stable version 0.17.0.", source_url: "https://github.com/alacritty/alacritty/releases/tag/v0.17.0", source_tier: "tier1_official_primary", version_scope: "0.17.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official alacritty/alacritty releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/alacritty/alacritty/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Alacritty INSTALL guide installs Alacritty through Cargo (cargo install alacritty) after installing the Rust compiler with rustup."
+    source_url: "https://raw.githubusercontent.com/alacritty/alacritty/master/INSTALL.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

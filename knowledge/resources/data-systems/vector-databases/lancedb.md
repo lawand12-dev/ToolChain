@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:lancedb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "LanceDB"
 summary: "Embedded open-source database for storing, indexing, and querying vectors and multimodal data built on the Lance format."
@@ -35,7 +35,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both store vectors; LanceDB is embedded/file-based while Qdrant runs as a server.", evidence_ids: ["ev-002"]}
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB can query Lance datasets for analytics alongside vector search.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:polars"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LanceDB supports Polars; Lance and Polars both speak Arrow for passing data back and forth."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -68,13 +75,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "LanceDB GitHub repository publishes the embedded vector database under the Apache License 2.0.", source_url: "https://github.com/lancedb/lancedb", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official LanceDB documentation describes embedded vector tables, indexes, and Python, JavaScript, and Rust SDKs.", source_url: "https://lancedb.github.io/lancedb/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms lancedb/lancedb latest stable version 0.42.1 (accessed 2026-12-12).","source_url":"https://github.com/lancedb/lancedb/releases/tag/v0.42.1","source_tier":"tier2_registry_advisory","version_scope":"0.42.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lancedb: versions.tracked_majors (source: https://github.com/lancedb/lancedb/releases).'
-    source_url: https://github.com/lancedb/lancedb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official lancedb/lancedb release v0.42.1 confirms latest stable version 0.42.1.", source_url: "https://github.com/lancedb/lancedb/releases/tag/v0.42.1", source_tier: "tier1_official_primary", version_scope: "0.42.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lancedb/lancedb releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/lancedb/lancedb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LanceDB Polars integration documentation states LanceDB supports Polars and that Lance and Polars both speak Arrow for passing data back and forth."
+    source_url: "https://docs.lancedb.com/integrations/data/polars_arrow"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "LanceDB Cloud pricing and managed feature limits were not verified in this record."

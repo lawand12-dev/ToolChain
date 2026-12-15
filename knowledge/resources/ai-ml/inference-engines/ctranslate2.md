@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ctranslate2"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "CTranslate2"
 aliases: ["CTranslate2 (OpenNMT)"]
@@ -41,7 +41,7 @@ software_status:
   note: "OpenNMT inference runtime for converted Transformer models (int8/float16) on CPU/GPU; conversion pinned per model."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,31 +91,31 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The OpenNMT/CTranslate2 repository is MIT licensed and presents fast Transformer inference.", "source_url": "https://github.com/OpenNMT/CTranslate2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "CTranslate2 documentation covers converting and running models with the runtime.", "source_url": "https://opennmt.net/ctranslate2/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ctranslate2 latest stable version 4.9.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ctranslate2/json","source_tier":"tier2_registry_advisory","version_scope":"4.9.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ctranslate2: versions.tracked_majors (source: https://pypi.org/pypi/ctranslate2/json).'
-    source_url: https://pypi.org/pypi/ctranslate2/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official OpenNMT/CTranslate2 release v4.9.2 confirms latest stable version 4.9.2.", source_url: "https://github.com/OpenNMT/CTranslate2/releases/tag/v4.9.2", source_tier: "tier1_official_primary", version_scope: "4.9.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official OpenNMT/CTranslate2 releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/OpenNMT/CTranslate2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CTranslate2 python/setup.py at v4.9.2 declares dependency numpy."
+    source_url: "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.2/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:ctranslate2: PyPI requires_dist of ctranslate2@4.9.3: numpy (source: https://pypi.org/pypi/ctranslate2/json).'
-    source_url: https://pypi.org/pypi/ctranslate2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official CTranslate2 python/setup.py at v4.9.2 declares dependency pyyaml>=5.3,<7."
+    source_url: "https://raw.githubusercontent.com/OpenNMT/CTranslate2/v4.9.2/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:ctranslate2: PyPI requires_dist of ctranslate2@4.9.3: pyyaml<7,>=5.3 (source: https://pypi.org/pypi/ctranslate2/json).'
-    source_url: https://pypi.org/pypi/ctranslate2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official OpenNMT/CTranslate2 releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/OpenNMT/CTranslate2/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/ctranslate2/json). pypi releases: major 1 last published 2021-04-29; major 2 first published 2022-05-09; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/ctranslate2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported architectures, quantizations, and device backends vary by release; pin ctranslate2 with converted model and device build."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

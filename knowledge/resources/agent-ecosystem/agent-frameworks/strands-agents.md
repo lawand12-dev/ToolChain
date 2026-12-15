@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:strands-agents
-record_revision: 1
+record_revision: 2
 kind: framework
 name: AWS Strands Agents
 aliases:
@@ -52,7 +52,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -101,6 +101,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:amazon-bedrock"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Use Amazon Bedrock as a model provider (credentials and configuration required); other providers are also supported."
+  status: "conditional"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -122,12 +129,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms strands-agents latest stable version 1.69.0 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/strands-agents/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official strands-agents/sdk-python release python/v1.69.0 (repository now redirects to strands-agents/harness-sdk) corresponds to recorded latest stable version 1.69.0."
+  source_url: "https://github.com/strands-agents/sdk-python/releases/tag/python%2Fv1.69.0"
+  source_tier: "tier1_official_primary"
   version_scope: "1.69.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Strands Agents Python SDK README states model-agnostic design with first-class support for Amazon Bedrock, Anthropic, OpenAI, and Gemini model providers."
+  source_url: "https://raw.githubusercontent.com/strands-agents/sdk-python/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact TypeScript package coordinates were not pinned here; check official Strands docs for the current npm package.
 spec:

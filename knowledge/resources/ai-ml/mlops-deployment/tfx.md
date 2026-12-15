@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tfx"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "TensorFlow Extended (TFX)"
 aliases: ["TFX"]
@@ -41,7 +41,7 @@ software_status:
   note: "TFX is in maintenance; new Google-stack deployments should check current upstream guidance and managed alternatives first."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -151,127 +151,127 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The tensorflow/tfx repository is Apache-2.0 licensed and presents TensorFlow Extended (TFX) as a production ML pipelines platform.", "source_url": "https://github.com/tensorflow/tfx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "TFX documentation covers pipelines and components for data validation, training, model evaluation, and deployment orchestration.", "source_url": "https://www.tensorflow.org/tfx/guide", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tfx latest stable version 1.21.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tfx/json","source_tier":"tier2_registry_advisory","version_scope":"1.21.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tfx: versions.tracked_majors (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tfx: PyPI requires_dist of tfx@1.21.0: packaging>=22 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:tfx: PyPI requires_dist of tfx@1.21.0: protobuf<7.0.0,>=6.0.0 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:google-api-python-client for tech:tfx: PyPI requires_dist of tfx@1.21.0: google-api-python-client<2,>=1.8 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:tfx: PyPI requires_dist of tfx@1.21.0: jinja2<4,>=2.7.3 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:tfx: PyPI requires_dist of tfx@1.21.0: attrs<26,>=19.3.0 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:tfx: PyPI requires_dist of tfx@1.21.0: click<9,>=7 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:google-cloud-aiplatform for tech:tfx: PyPI requires_dist of tfx@1.21.0: google-cloud-aiplatform<2,>=1.6.2 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:tfx: PyPI requires_dist of tfx@1.21.0: grpcio<2,>=1.28.1 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tfx: PyPI requires_dist of tfx@1.21.0: numpy<3,>=1.16 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:tfx: PyPI requires_dist of tfx@1.21.0: orjson!=3.10.7 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:tfx: PyPI requires_dist of tfx@1.21.0: scipy<2 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:tfx: PyPI requires_dist of tfx@1.21.0: scikit-learn==1.5.2 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:tfx: PyPI requires_dist of tfx@1.21.0: pyyaml<7,>=6 (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:tfx: PyPI requires_dist of tfx@1.21.0: pyarrow<19,>=10; python_version < "3.13" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:tfx: PyPI requires_dist of tfx@1.21.0: pytest<=8,>=5; extra == "all" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:tfx: PyPI requires_dist of tfx@1.21.0: flatbuffers>=1.12; extra == "all" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:websocket-client for tech:tfx: PyPI requires_dist of tfx@1.21.0: websocket-client<1,>=0.57; extra == "all" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:jax for tech:tfx: PyPI requires_dist of tfx@1.21.0: jax<0.4.24; python_version < "3.13" and extra == "all" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:mkdocs-material for tech:tfx: PyPI requires_dist of tfx@1.21.0: mkdocs-material; extra == "docs" (source: https://pypi.org/pypi/tfx/json).'
-    source_url: https://pypi.org/pypi/tfx/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official tensorflow/tfx release v1.21.0 confirms version 1.21.0.", source_url: "https://github.com/tensorflow/tfx/releases/tag/v1.21.0", source_tier: "tier1_official_primary", version_scope: "1.21.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tensorflow/tfx releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/tensorflow/tfx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tfx package dependencies file lists packaging>=22 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tfx package dependencies file lists protobuf>=6.0.0,<7.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tfx package dependencies file lists google-api-python-client>=1.8,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tfx package dependencies file lists jinja2>=2.7.3,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tfx package dependencies file lists attrs>=19.3.0,<26 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official tfx package dependencies file lists click>=7,<9 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official tfx package dependencies file lists google-cloud-aiplatform>=1.6.2,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official tfx package dependencies file lists grpcio>=1.28.1,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official tfx package dependencies file lists numpy>=1.16,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official tfx package dependencies file lists orjson!=3.10.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official tfx package dependencies file lists scipy<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official tfx package dependencies file lists scikit-learn==1.5.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official tfx package dependencies file lists pyyaml>=6,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official tfx package dependencies file lists pyarrow>=10,<19 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official tfx package dependencies file lists pytest>=5,<=8 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official tfx package dependencies file lists flatbuffers>=1.12 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official tfx package dependencies file lists websocket-client>=0.57,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official tfx package dependencies file lists jax<0.4.24 as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/tfx/dependencies.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official tfx requirements file lists mkdocs-material as a dependency."
+    source_url: "https://raw.githubusercontent.com/tensorflow/tfx/v1.21.0/requirements-docs.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Orchestrators (local/Kubernetes/Vertex), component APIs, and TensorFlow version coupling evolve; pin tfx with TensorFlow and confirm upstream maintenance guidance."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

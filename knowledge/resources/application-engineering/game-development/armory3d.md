@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:armory3d"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Armory3D"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Armory3D is in maintenance: the legacy repository was split out and releases are infrequent, so check activity before committing a project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ fit:
 relationships:
   - {target_id: "tech:unity", relation: "alternative_to", status: "conditional", conditions: "Unity is a full commercial engine and editor; Armory3D builds games from Blender scenes.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot ships its own editor and node system; Armory3D reuses Blender as the editor.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:blender"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Armory3D builds games from Blender scenes per the official engine page."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -83,19 +90,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The armory3d/armory repository distributes Armory3D under the MIT License.", source_url: "https://github.com/armory3d/armory", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Armory3D site presents an open-source 3D engine focused on portability and Blender integration.", source_url: "https://armory3d.org/engine/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms armory3d/armory latest stable version 26.11 (accessed 2026-12-12).","source_url":"https://github.com/armory3d/armory/releases/tag/26.11","source_tier":"tier2_registry_advisory","version_scope":"26.11","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:armory3d: versions.tracked_majors (source: https://github.com/armory3d/armory/releases).'
-    source_url: https://github.com/armory3d/armory/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official armory3d/armory release 26.11 confirms latest stable version 26.11.", source_url: "https://github.com/armory3d/armory/releases/tag/26.11", source_tier: "tier1_official_primary", version_scope: "26.11", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official armory3d/armory releases page publishes versioned Armory releases used for tracked majors."
+    source_url: "https://github.com/armory3d/armory/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1). github releases armory3d/armory: major 18 last tag 18.11 published 2018-11-07; major 20 first ta…'
-    source_url: https://api.github.com/repos/armory3d/armory/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official armory3d/armory releases page lists versioned Armory releases."
+    source_url: "https://github.com/armory3d/armory/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Armory3D engine page presents Armory as an open-source 3D game engine to create games in Blender."
+    source_url: "https://armory3d.org/engine/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Armory3D version was not verified in this revision; check official Armory3D releases."
   - "Exact latest stable Armory3D SDK release was not verified in this revision; check armory3d.org downloads."

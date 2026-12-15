@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:garden"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Garden"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "MPL-2.0 upstream (garden-io/garden) with Garden Cloud services on top; exact latest stable release is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Alternative Kubernetes dev-loop automation: Garden declares Build/Deploy/Test kinds with caching and CI/preview parity, where Tilt focuses on local live-reload against a cluster."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Garden README example deploys a Helm chart through a Deploy action of type helm."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms garden-io/garden latest stable version 0.14.20 (accessed 2026-12-12)."
-    source_url: https://github.com/garden-io/garden/releases/tag/0.14.20
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official garden-io/garden release 0.14.20 confirms version 0.14.20 exists as a published GitHub release."
+    source_url: "https://github.com/garden-io/garden/releases/tag/0.14.20"
+    source_tier: "tier1_official_primary"
     version_scope: "0.14.20"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:garden: versions.tracked_majors (source: https://github.com/garden-io/garden/releases).'
-    source_url: https://github.com/garden-io/garden/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official garden-io/garden releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/garden-io/garden/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Garden README example configuration includes a Deploy action of type helm deploying a Bitnami PostgreSQL chart."
+    source_url: "https://raw.githubusercontent.com/garden-io/garden/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Garden release, plugin version compatibility, and Garden Cloud pricing/limits are not pinned here; check official Garden docs/releases."
 spec:

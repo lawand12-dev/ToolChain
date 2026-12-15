@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apache-superset"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Apache Superset"
 aliases: ["superset"]
@@ -40,7 +40,7 @@ software_status:
   note: "Apache Software Foundation project distributed via PyPI (apache-superset) and the official Docker image."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -214,173 +214,173 @@ evidence:
     version_scope: "6.1.0"
     observed_at: "2026-12-12"
   - id: "ev-004"
-    claim: "PyPI registry lists apache-superset latest version 6.1.0 (accessed 2026-12-12)."
-    source_url: "https://pypi.org/pypi/apache-superset/json"
-    source_tier: "tier2_registry_advisory"
+    claim: "Official apache/superset release 6.1.0 confirms version 6.1.0."
+    source_url: "https://github.com/apache/superset/releases/tag/6.1.0"
+    source_tier: "tier1_official_primary"
     version_scope: "6.1.0"
-    observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:apache-superset: versions.tracked_majors (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/superset releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/apache/superset/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares backoff for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:backoff for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: backoff>=1.8.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares celery for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:celery for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: celery<6.0.0,>=5.3.6 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares click for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: click>=8.0.3 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares colorama for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: colorama (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares croniter for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:croniter for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: croniter>=0.3.28 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares cryptography for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: cryptography<47.0.0,>=42.0.4 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares deprecation for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:deprecation for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: deprecation<2.2.0,>=2.1.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares flask for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: flask<4.0.0,>=2.2.5 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares greenlet for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: greenlet<=3.1.1,>=3.0.3 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares gunicorn for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: gunicorn>=22.0.0; sys_platform != "win32" (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares isodate for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:isodate for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: isodate (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares jsonpath-ng for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:jsonpath-ng for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: jsonpath-ng<2,>=1.6.1 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares Mako for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:mako for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: Mako>=1.2.2 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares markdown for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:markdown for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: markdown>=3.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares marshmallow for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:marshmallow for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: marshmallow<4,>=3.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares msgpack for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: msgpack<1.1,>=1.0.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares numpy for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: numpy<2.3,>1.23.5 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares packaging for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: packaging (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares pandas[excel] for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pandas[excel]<2.2,>=2.1.4 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares paramiko for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: paramiko>=3.4.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares Pillow for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: Pillow<13,>=11.0.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares pydantic for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pydantic>=2.8.0 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares pyparsing for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: pyparsing<4,>=3.0.6 (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares python-dateutil for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: python-dateutil (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official apache/superset pyproject.toml at 6.1.0 declares python-dotenv for apache-superset@6.1.0."
+    source_url: "https://github.com/apache/superset/blob/6.1.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:apache-superset: PyPI requires_dist of apache-superset@6.1.0: python-dotenv (source: https://pypi.org/pypi/apache-superset/json).'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official apache/superset releases page publishes the release history used to classify tracked-major lifecycle status."
+    source_url: "https://github.com/apache/superset/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/apache-superset/json). pypi releases: major 0 last published 2021-03-01; major 2 first published 2022-07-14; zero publishes since || pypi releases: ma…'
-    source_url: https://pypi.org/pypi/apache-superset/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Production sizing, HA deployment, and upgrade cadence guidance were not pinned here; follow official installation docs."
 spec:

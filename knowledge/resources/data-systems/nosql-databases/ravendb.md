@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ravendb
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "RavenDB"
 aliases: []
@@ -46,7 +46,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -86,14 +86,14 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "RavenDB official site presents RavenDB as a distributed NoSQL document database with ACID transactions.", source_url: https://ravendb.net/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official RavenDB documentation covers clusters, documents, indexes, RQL, replication, and licensing editions.", source_url: https://docs.ravendb.net/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ravendb/ravendb latest stable version 7.2.11 (accessed 2026-12-12).","source_url":"https://github.com/ravendb/ravendb/releases/tag/7.2.11","source_tier":"tier2_registry_advisory","version_scope":"7.2.11","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Registry metadata (NuGet) lists MIT for this package (accessed 2026-12-12).", "source_url": "https://api.nuget.org/v3-flatcontainer/ravendb.client/7.2.11/ravendb.client.nuspec", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ravendb: versions.tracked_majors (source: https://github.com/ravendb/ravendb/releases).'
-    source_url: https://github.com/ravendb/ravendb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ravendb/ravendb release 7.2.11 confirms latest stable version 7.2.11.", source_url: "https://github.com/ravendb/ravendb/releases/tag/7.2.11", source_tier: "tier1_official_primary", version_scope: "7.2.11", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ravendb/ravendb LICENSE.txt at release 7.2.11 states the RavenDB End User License Agreement terms.", source_url: "https://github.com/ravendb/ravendb/blob/7.2.11/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official ravendb/ravendb releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/ravendb/ravendb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:ravendb: pricing.tiers (source: https://docs.ravendb.net/cloud/cloud-pricing-payment-billing).'
     source_url: https://docs.ravendb.net/cloud/cloud-pricing-payment-billing

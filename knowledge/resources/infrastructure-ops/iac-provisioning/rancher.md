@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rancher"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Rancher"
 aliases: ["Rancher Manager"]
@@ -39,7 +39,7 @@ software_status:
   note: "Recorded as cloud_service per catalog brief; Rancher Manager is self-hosted software (single-node Docker is for evaluation, HA installs use Helm on a cluster)."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Rancher bundles Fleet for GitOps delivery; single-cluster GitOps-only teams may prefer Argo CD without cluster management."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Rancher Manager can be installed with Helm charts, and Helm manages Kubernetes application packages on Rancher-managed clusters."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rancher/rancher latest stable version 2.16.0 (accessed 2026-12-12)."
-    source_url: https://github.com/rancher/rancher/releases/tag/v2.16.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rancher/rancher release v2.16.0 confirms version 2.16.0 in this record."
+    source_url: "https://github.com/rancher/rancher/releases/tag/v2.16.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.16.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rancher: versions.tracked_majors (source: https://github.com/rancher/rancher/releases).'
-    source_url: https://github.com/rancher/rancher/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rancher/rancher releases page publishes the Rancher release history used for tracked majors."
+    source_url: "https://github.com/rancher/rancher/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Helm site describes Helm as the package manager for Kubernetes."
+    source_url: "https://helm.sh/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Rancher Manager release number is not pinned in this entry; check rancher/rancher releases and upgrade paths before pinning."
 spec:

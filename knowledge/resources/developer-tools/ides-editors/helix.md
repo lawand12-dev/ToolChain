@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:helix"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Helix"
 aliases: ["hx", "helix-editor"]
@@ -35,7 +35,7 @@ software_status:
   note: "Actively developed modal editor; binary is `hx`, configuration is TOML with no plugin system by design."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are modal terminal editors; Helix ships LSP and tree-sitter built in, Neovim is programmable via plugins.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tmux", relation: "works_with", conditions: "Helix commonly runs inside a tmux pane for persistent terminal editing sessions.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Helix is written in Rust (hx binaries) per the official README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "lsp_subprocesses"]
@@ -79,19 +86,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official helix-editor/helix repository publishes Helix under the MPL-2.0 licence, with binaries named `hx`.", source_url: "https://github.com/helix-editor/helix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Helix documentation covers keybindings, languages.toml, themes, and built-in language server configuration.", source_url: "https://docs.helix-editor.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms helix-editor/helix latest stable version 25.07.1 (accessed 2026-12-12).","source_url":"https://github.com/helix-editor/helix/releases/tag/25.07.1","source_tier":"tier2_registry_advisory","version_scope":"25.07.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:helix: versions.tracked_majors (source: https://github.com/helix-editor/helix/releases).'
-    source_url: https://github.com/helix-editor/helix/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official helix-editor/helix release 25.07.1 publishes version 25.07.1.", source_url: "https://github.com/helix-editor/helix/releases/tag/25.07.1", source_tier: "tier1_official_primary", version_scope: "25.07.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official helix-editor/helix releases page publishes the Helix release history used for tracked majors."
+    source_url: "https://github.com/helix-editor/helix/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1). github releases helix-editor/helix: major 0 last tag v0.6.0 published 2022-01-04; major 23 fi…'
-    source_url: https://api.github.com/repos/helix-editor/helix/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official helix-editor/helix releases page publishes the tracked Helix release history including older releases."
+    source_url: "https://github.com/helix-editor/helix/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Helix README describes Helix as a Kakoune/Neovim-inspired editor written in Rust."
+    source_url: "https://github.com/helix-editor/helix/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:defold"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Defold"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -50,6 +50,20 @@ fit:
     - {statement: "Defold keeps builds tiny and iteration fast, but its ecosystem and 3D tooling are smaller than Unity's or Godot's.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is a general MIT-licensed engine; Defold is a lightweight, source-available engine focused on 2D production.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:lua"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Defold homepage says users write game logic using Lua."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:vscode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Defold homepage lists VS Code among the tools Defold integrates with."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -59,19 +73,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Defold describes its engine and editor on the official Defold site under the Defold Licence; no single SPDX licence expression was verified for this record.", source_url: "https://defold.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Defold manuals cover the editor, collections and game objects, Lua scripting, properties, and building projects for target platforms.", source_url: "https://defold.com/manuals/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms defold/defold latest stable version 1.14.2 (accessed 2026-12-12).","source_url":"https://github.com/defold/defold/releases/tag/1.14.2","source_tier":"tier2_registry_advisory","version_scope":"1.14.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:defold: versions.tracked_majors (source: https://github.com/defold/defold/releases).'
-    source_url: https://github.com/defold/defold/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official defold/defold release 1.14.2 confirms latest stable version 1.14.2.", source_url: "https://github.com/defold/defold/releases/tag/1.14.2", source_tier: "tier1_official_primary", version_scope: "1.14.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official defold/defold releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/defold/defold/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LICENSE.txt in the Defold/defold repository states the Defold License Version 1.0 terms."
+    source_url: "https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:defold: license.spdx (source: https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt).'
-    source_url: https://raw.githubusercontent.com/Defold/defold/HEAD/LICENSE.txt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Defold homepage states users write game logic using Lua and lists Lua scripts with a built-in debugger."
+    source_url: "https://defold.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Defold homepage states Defold is integrated with VS Code among other tools."
+    source_url: "https://defold.com"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable editor version was not verified in this revision; check the official Defold download page."
   - "Exact licence terms for commercial and revenue cases were not verified in this revision."

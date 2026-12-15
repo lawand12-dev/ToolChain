@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:revel"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Revel (Go)"
 aliases: ["Revel"]
@@ -29,7 +29,7 @@ software_status:
   note: "Revel is in maintenance mode; check upstream release activity before starting new services."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Revel applications are Go programs built with Go modules and the Revel CLI.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:gin", relation: "alternative_to", status: "conditional", conditions: "Gin provides a minimal HTTP router and middleware; Revel provides a full-stack MVC framework with templating and sessions.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:echo"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Revel is a full-stack Go MVC framework while Echo is a lightweight Go HTTP framework and router."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -63,19 +70,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Revel is distributed under the MIT License in the revel/revel repository.", source_url: "https://github.com/revel/revel/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Revel site describes routing, parameter parsing, validation, sessions, templating, caching, jobs, testing, and filters as middleware.", source_url: "https://revel.github.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms revel/revel latest stable version 1.1.0 (accessed 2026-12-12).","source_url":"https://github.com/revel/revel/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:revel: versions.tracked_majors (source: https://github.com/revel/revel/releases).'
-    source_url: https://github.com/revel/revel/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official revel/revel release v1.1.0 confirms version 1.1.0 in this record.", source_url: "https://github.com/revel/revel/releases/tag/v1.1.0", source_tier: "tier1_official_primary", version_scope: "1.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official revel/revel releases page publishes the Revel release history used for tracked majors."
+    source_url: "https://github.com/revel/revel/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/revel/revel/releases?per_page=100&page=1). github releases revel/revel: major 0 last tag v0.21.0 published 2018-10-30; major 1 first tag v1.0.0…'
-    source_url: https://api.github.com/repos/revel/revel/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official revel/revel releases page lists versioned Revel releases with publication dates."
+    source_url: "https://github.com/revel/revel/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Echo site describes Echo as a high-performance, minimalist Go web framework."
+    source_url: "https://echo.labstack.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Revel releases."
   - "Current supported Go versions for Revel releases were not pinned in this revision."

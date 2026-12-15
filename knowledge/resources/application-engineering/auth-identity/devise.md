@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:devise"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Devise"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,19 +92,19 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "The heartcombo/devise repository publishes Devise under the MIT License.", source_url: "https://github.com/heartcombo/devise", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Devise documentation and README describe adding the gem, running the installers, and configuring authentication modules.", source_url: "https://github.com/heartcombo/devise", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms heartcombo/devise latest stable version 5.0.4 (accessed 2026-12-12).","source_url":"https://github.com/heartcombo/devise/releases/tag/v5.0.4","source_tier":"tier2_registry_advisory","version_scope":"5.0.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:devise: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/devise.json).'
-    source_url: https://rubygems.org/api/v1/versions/devise.json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official heartcombo/devise release v5.0.4 confirms Devise version 5.0.4.", source_url: "https://github.com/heartcombo/devise/releases/tag/v5.0.4", source_tier: "tier1_official_primary", version_scope: "5.0.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official heartcombo/devise releases page lists versioned releases with publication dates, supporting the tracked-major release dates (5.x)."
+    source_url: "https://github.com/heartcombo/devise/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/devise.json). rubygems versions: major 0 last published 2010-02-05; major 2 first published 2012-01-26; zero publishes since || rubygem…'
-    source_url: https://rubygems.org/api/v1/versions/devise.json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official heartcombo/devise releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/heartcombo/devise/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Devise version and current Ruby/Rails support matrix were not verified in this revision; versions.latest_stable is intentionally null."
   - "Per-deployment OmniAuth strategy maintenance and provider behaviour were not verified in this record."

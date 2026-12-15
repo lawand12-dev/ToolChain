@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tensorflow"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TensorFlow"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "TensorFlow 2.x line with Keras 3 multi-backend support; exact latest version not asserted here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,63 +103,63 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "TensorFlow is Apache-2.0 licensed on GitHub (tensorflow/tensorflow) as an end-to-end ML platform.", "source_url": "https://github.com/tensorflow/tensorflow/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official TensorFlow guides cover Keras model building, distribution strategies, and export/serving workflows.", "source_url": "https://www.tensorflow.org/guide", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tensorflow latest stable version 2.22.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tensorflow/json","source_tier":"tier2_registry_advisory","version_scope":"2.22.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/tensorflow/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/tensorflow/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:flatbuffers for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: flatbuffers>=25.9.23 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tensorflow/tensorflow release v2.22.0 confirms latest stable version 2.22.0.", source_url: "https://github.com/tensorflow/tensorflow/releases/tag/v2.22.0", source_tier: "tier1_official_primary", version_scope: "2.22.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official tensorflow/tensorflow releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/tensorflow/tensorflow/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official tensorflow/tensorflow releases page lists releases with publication dates used for lifecycle classification of tracked majors.", source_url: "https://github.com/tensorflow/tensorflow/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares flatbuffers in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: packaging (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares packaging in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: protobuf<8.0.0,>=6.31.1 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares protobuf in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: requests<3,>=2.21.0 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares requests in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:termcolor for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: termcolor>=1.1.0 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares termcolor in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: grpcio<2.0,>=1.24.3 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares grpcio in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:keras for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: keras>=3.12.0 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares keras in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: numpy>=1.26.0 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares numpy in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:tensorflow: PyPI requires_dist of tensorflow@2.22.0: h5py<3.15.0,>=3.11.0 (source: https://pypi.org/pypi/tensorflow/json).'
-    source_url: https://pypi.org/pypi/tensorflow/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official tensorflow/tensorflow tensorflow/tools/pip_package/setup.py.tpl at v2.22.0 declares h5py in REQUIRED_PACKAGES for tensorflow@2.22.0."
+    source_url: "https://github.com/tensorflow/tensorflow/blob/v2.22.0/tensorflow/tools/pip_package/setup.py.tpl"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin the tensorflow wheel matched to your Python/CUDA (or CPU) target.", "Keras 3's multi-backend behaviour can differ from legacy TF-core semantics; verify migration for existing models."]
 spec:
   package_ecosystem: "PyPI"

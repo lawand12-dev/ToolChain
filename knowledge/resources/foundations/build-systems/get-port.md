@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:get-port"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "get-port"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "get-port", github_repo: "sindresorhus/get-port"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/get-port"
   repository: "https://github.com/sindresorhus/get-port"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-04-06"},{"major":"1","status":"eol","released_at":"2014-08-13","snapshot_path":"knowledge/versions/tech-get-port/1.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"2","status":"eol","released_at":"2015-10-26","snapshot_path":"knowledge/versions/tech-get-port/2.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"3","status":"eol","released_at":"2017-03-11","snapshot_path":"knowledge/versions/tech-get-port/3.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"4","status":"eol","released_at":"2018-07-24","snapshot_path":"knowledge/versions/tech-get-port/4.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"5","status":"eol","released_at":"2019-04-05","snapshot_path":"knowledge/versions/tech-get-port/5.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"6","status":"eol","released_at":"2021-10-03","snapshot_path":"knowledge/versions/tech-get-port/6.md","migration_url":"https://registry.npmjs.org/get-port"},{"major":"7","status":"current","released_at":"2023-06-04"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists get-port version 7.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/get-port", "source_tier": "tier2_registry_advisory", "version_scope": "7.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 38,061,649 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/get-port", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms get-port module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/get-port","source_tier":"tier2_registry_advisory","version_scope":"7.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:get-port: maintainer.name, maintainer.type (source: https://registry.npmjs.org/get-port).'
-    source_url: https://registry.npmjs.org/get-port
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sindresorhus/get-port license at v7.2.0 states MIT license terms.", source_url: "https://github.com/sindresorhus/get-port/blob/v7.2.0/license", source_tier: "tier1_official_primary", version_scope: "7.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/get-port releases page publishes versioned releases and release activity for get-port.", source_url: "https://github.com/sindresorhus/get-port/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official sindresorhus/get-port release v7.2.0 confirms latest stable version 7.2.0.", source_url: "https://github.com/sindresorhus/get-port/releases/tag/v7.2.0", source_tier: "tier1_official_primary", version_scope: "7.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/get-port repository contains the get-port source code and project documentation."
+    source_url: "https://github.com/sindresorhus/get-port"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/get-port). npm time: major 0 last published 2014-04-06; major 2 first published 2015-10-26; zero publishes since || npm time: major 1 last publis…'
-    source_url: https://registry.npmjs.org/get-port
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sindresorhus/get-port releases page lists releases with publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/sindresorhus/get-port/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/get-port). README: ''Get an available TCP port.'' ''Returns a Promise for a port number.'' ''Use the portNumbers() helper in case you need a port in a certain ra…'
     source_url: https://github.com/sindresorhus/get-port
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:bull for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:bull -requires(unknown)-> tech:get-port (ev-006 on tech:bull); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
-    source_url: https://registry.npmjs.org/bull
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official OptimalBits/bull package.json at HEAD declares get-port as a dependency of bull."
+    source_url: "https://github.com/OptimalBits/bull/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:parcel for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:parcel -requires(unknown)-> tech:get-port (ev-012 on tech:parcel); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
-    source_url: https://registry.npmjs.org/parcel-bundler
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official parcel-bundler/parcel packages/core/parcel/package.json at v2.9.3 declares get-port as a dependency of parcel@2.9.3."
+    source_url: "https://github.com/parcel-bundler/parcel/blob/v2.9.3/packages/core/parcel/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship works_with tech:testcontainers for tech:get-port: Reciprocity draft: reverse of original catalog edge tech:testcontainers -requires(unknown)-> tech:get-port (ev-006 on tech:testcontainers); re-fetched evidence_url…'
-    source_url: https://registry.npmjs.org/testcontainers
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official testcontainers/testcontainers-node packages/testcontainers/package.json at HEAD declares get-port as a dependency of testcontainers."
+    source_url: "https://github.com/testcontainers/testcontainers-node/blob/HEAD/packages/testcontainers/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

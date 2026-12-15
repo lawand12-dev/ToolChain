@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:keras"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Keras"
 aliases: ["keras-io"]
@@ -42,7 +42,7 @@ software_status:
   note: "Keras 3 multi-backend release line runs the same API on TensorFlow, JAX, or PyTorch backends."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -100,43 +100,43 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Keras repository is Apache-2.0 licensed (keras-team/keras) as the multi-backend deep-learning API.", "source_url": "https://github.com/keras-team/keras", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Keras documentation describes building and training models across TensorFlow, JAX, and PyTorch backends.", "source_url": "https://keras.io/api/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms keras latest stable version 3.16.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/keras/json","source_tier":"tier2_registry_advisory","version_scope":"3.16.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:keras: versions.tracked_majors (source: https://pypi.org/pypi/keras/json).'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official keras-team/keras release v3.16.0 confirms latest stable version 3.16.0 of keras.", source_url: "https://github.com/keras-team/keras/releases/tag/v3.16.0", source_tier: "tier1_official_primary", version_scope: "3.16.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official keras-team/keras releases page publishes the 3.x release history used for tracked majors of keras."
+    source_url: "https://github.com/keras-team/keras/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml in keras-team/keras at tag v3.16.0 lists numpy as a dependency of keras."
+    source_url: "https://github.com/keras-team/keras/blob/v3.16.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in keras-team/keras at tag v3.16.0 lists rich as a dependency of keras."
+    source_url: "https://github.com/keras-team/keras/blob/v3.16.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml in keras-team/keras at tag v3.16.0 lists h5py as a dependency of keras."
+    source_url: "https://github.com/keras-team/keras/blob/v3.16.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml in keras-team/keras at tag v3.16.0 lists packaging as a dependency of keras."
+    source_url: "https://github.com/keras-team/keras/blob/v3.16.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official keras-team/keras releases page lists versioned keras releases with publication dates."
+    source_url: "https://github.com/keras-team/keras/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:keras: PyPI requires_dist of keras@3.16.0: numpy (source: https://pypi.org/pypi/keras/json).'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:keras: PyPI requires_dist of keras@3.16.0: rich (source: https://pypi.org/pypi/keras/json).'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:keras: PyPI requires_dist of keras@3.16.0: h5py (source: https://pypi.org/pypi/keras/json).'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:keras: PyPI requires_dist of keras@3.16.0: packaging (source: https://pypi.org/pypi/keras/json).'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/keras/json). pypi releases: major 0 last published 2017-07-07; major 3 first published 2023-11-28; zero publishes since || pypi releases: major 1 last…'
-    source_url: https://pypi.org/pypi/keras/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Backend/version compatibility matrices change per Keras release; pin keras with your chosen backend together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

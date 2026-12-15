@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:redux"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Redux"
 aliases: ["Redux.js"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:redux-toolkit", relation: "alternative_to", status: "conditional", conditions: "Redux Toolkit is the Redux team's recommended successor toolset for writing Redux logic.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Redux is framework-agnostic and commonly paired with React through bindings.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zustand"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Redux and Zustand both manage application state; Redux uses a central store with reducers and middleware while Zustand uses a minimal hook-based store."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,8 +64,9 @@ security:
 evidence:
   - {id: "ev-001", claim: "Redux is distributed under the MIT License in the reduxjs/redux repository on GitHub.", source_url: "https://github.com/reduxjs/redux/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Redux introduction explains stores, actions, reducers, and the three principles of predictable state.", source_url: "https://redux.js.org/introduction/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms redux latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/redux","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/redux", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official reduxjs/redux release v5.0.1 confirms version 5.0.1 in this record.", source_url: "https://github.com/reduxjs/redux/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official reduxjs/redux releases page publishes the Redux release history used for tracked majors.", source_url: "https://github.com/reduxjs/redux/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official pmndrs/zustand repository describes Zustand as a small, fast and scalable state-management solution.", source_url: "https://github.com/pmndrs/zustand", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Redux releases."
 spec:

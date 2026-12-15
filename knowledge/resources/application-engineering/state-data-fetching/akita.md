@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:akita"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Akita"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Akita is in maintenance with slow upstream activity; Angular teams should weigh newer state options for greenfield work."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:rxjs", relation: "works_with", status: "verified", conditions: "Akita is built on RxJS observable stores and query streams.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ngrx", relation: "alternative_to", status: "conditional", conditions: "NgRx is the actively developed Angular Redux-style option; Akita offers RxJS entity stores in maintenance.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:angular"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Akita README explicitly lists Angular among supported application frameworks."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,14 +64,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The datorama/akita repository distributes Akita under the MIT License.", source_url: "https://github.com/datorama/akita", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Akita documentation describes RxJS stores, entity management, and query helpers for Angular and TypeScript.", source_url: "https://datorama.github.io/akita/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @datorama/akita latest stable version 8.0.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@datorama%2fakita","source_tier":"tier2_registry_advisory","version_scope":"8.0.1","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40datorama%2Fakita", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:akita: links.documentation (source: https://github.com/salesforce/akita).'
-    source_url: https://github.com/salesforce/akita
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official datorama/akita releases page publishes versioned Akita releases.", source_url: "https://github.com/datorama/akita/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official datorama/akita releases page publishes the 8.x release history used for tracked majors.", source_url: "https://github.com/datorama/akita/releases", source_tier: "tier1_official_primary", version_scope: "8.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official datorama/akita repository publishes Akita, a state management pattern built on RxJS for Angular, React, Vue, and vanilla JS applications."
+    source_url: "https://github.com/datorama/akita"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Akita README states whether it is Angular, React, Vue, Web Components or plain vanilla JS, Akita can do the heavy lifting."
+    source_url: "https://raw.githubusercontent.com/datorama/akita/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Akita version was not verified in this revision; check official Akita releases."
   - "Exact latest stable @datorama/akita version was not verified in this revision; check npm and the Akita releases."

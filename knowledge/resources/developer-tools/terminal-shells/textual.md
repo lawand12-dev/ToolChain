@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:textual"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Textual"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "textual", github_repo: "Textualize/textual"}
 links:
   official_site: "https://textual.textualize.io/"
-  documentation: null
+  documentation: "https://textual.textualize.io/"
   repository: "https://github.com/Textualize/textual"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 8.2.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "8.2.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-06-03"}, {major: "1", status: "unknown", released_at: "2024-12-12"}, {major: "2", status: "unknown", released_at: "2025-02-16"}, {major: "3", status: "unknown", released_at: "2025-03-27"}, {major: "4", status: "unknown", released_at: "2025-07-12"}, {major: "5", status: "unknown", released_at: "2025-07-25"}, {major: "6", status: "unknown", released_at: "2025-08-31"}, {major: "7", status: "unknown", released_at: "2026-01-03"}, {major: "8", status: "current", released_at: "2026-02-16"}]}
 fit:
   use_when:
@@ -60,44 +60,44 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists textual version 8.2.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/textual/json", "source_tier": "tier2_registry_advisory", "version_scope": "8.2.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 59,357,772 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/textual", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:textual: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Textualize/textual LICENSE file states MIT license terms.", source_url: "https://raw.githubusercontent.com/Textualize/textual/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "8.2.8", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Textualize/textual repository contains the textual source code.", source_url: "https://github.com/Textualize/textual", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official Textualize/textual releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/Textualize/textual/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:markdown-it-py for tech:textual: PyPI requires_dist of textual@8.2.8: markdown-it-py[linkify]>=2.1.0 (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:mdit-py-plugins for tech:textual: PyPI requires_dist of textual@8.2.8: mdit-py-plugins (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:textual: PyPI requires_dist of textual@8.2.8: platformdirs<5,>=3.6.0 (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:textual: PyPI requires_dist of textual@8.2.8: pygments<3.0.0,>=2.19.2 (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:textual: PyPI requires_dist of textual@8.2.8: rich>=14.2.0 (source: https://pypi.org/pypi/textual/json).'
-    source_url: https://pypi.org/pypi/textual/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Textualize/textual pyproject.toml at tag v8.2.8 lists markdown-it-py>=2.1.0 with the linkify extra in [tool.poetry.dependencies]."
+    source_url: "https://raw.githubusercontent.com/Textualize/textual/v8.2.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.2.8"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Textualize/textual pyproject.toml at tag v8.2.8 lists mdit-py-plugins * in [tool.poetry.dependencies]."
+    source_url: "https://raw.githubusercontent.com/Textualize/textual/v8.2.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.2.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Textualize/textual pyproject.toml at tag v8.2.8 lists platformdirs>=3.6.0,<5 in [tool.poetry.dependencies]."
+    source_url: "https://raw.githubusercontent.com/Textualize/textual/v8.2.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.2.8"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Textualize/textual pyproject.toml at tag v8.2.8 lists pygments ^2.19.2 in [tool.poetry.dependencies]."
+    source_url: "https://raw.githubusercontent.com/Textualize/textual/v8.2.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.2.8"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Textualize/textual pyproject.toml at tag v8.2.8 lists rich>=14.2.0 in [tool.poetry.dependencies]."
+    source_url: "https://raw.githubusercontent.com/Textualize/textual/v8.2.8/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.2.8"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Textualize/textual). README for Textualize/textual describes “TUI framework for building rich terminal user interfaces in Python.”; model/capabilities taken from R…'
     source_url: https://github.com/Textualize/textual

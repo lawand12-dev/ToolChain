@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:oxigraph
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Oxigraph"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both query connected data; Oxigraph stores RDF triples with SPARQL while Neo4j is a property graph queried with Cypher.", evidence_ids: ["ev-002"]}
   - {target_id: tech:stardog, relation: alternative_to, status: conditional, conditions: "Both provide RDF and SPARQL knowledge-graph platforms; Oxigraph is an open-source embedded and server engine while Stardog adds enterprise tooling.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Oxigraph's core database is implemented as a Rust library."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,13 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Oxigraph GitHub repository publishes Oxigraph under Apache-2.0 and MIT license files.", source_url: "https://github.com/oxigraph/oxigraph", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Oxigraph documentation covers the SPARQL engine, triple stores, and Rust and Python bindings.", source_url: "https://oxigraph.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms oxigraph/oxigraph latest stable version 0.5.14 (accessed 2026-12-12).","source_url":"https://github.com/oxigraph/oxigraph/releases/tag/v0.5.14","source_tier":"tier2_registry_advisory","version_scope":"0.5.14","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:oxigraph: versions.tracked_majors (source: https://github.com/oxigraph/oxigraph/releases).'
-    source_url: https://github.com/oxigraph/oxigraph/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official oxigraph/oxigraph release v0.5.14 confirms latest stable version 0.5.14.", source_url: "https://github.com/oxigraph/oxigraph/releases/tag/v0.5.14", source_tier: "tier1_official_primary", version_scope: "0.5.14", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official oxigraph/oxigraph releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/oxigraph/oxigraph/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Oxigraph repository README describes the database as a Rust library within Oxigraph."
+    source_url: "https://raw.githubusercontent.com/oxigraph/oxigraph/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Oxigraph distributed clustering support was not verified in this record; deployments here are embedded and single-server."

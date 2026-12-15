@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hyperdx"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "HyperDX"
 aliases: []
@@ -49,13 +49,13 @@ software_status:
   note: "HyperDX became the UI component of ClickHouse's ClickStack; the hyperdxio/hyperdx repository remains open source."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 2.45.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want fast ClickHouse-backed log/trace search with session replay and OpenTelemetry ingestion, self-hosted or managed."
@@ -107,18 +107,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hyperdx: pricing.tiers (source: https://www.hyperdx.io/pricing).'
-    source_url: https://www.hyperdx.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official HyperDX pricing page describes HyperDX pricing tiers."
+    source_url: "https://www.hyperdx.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hyperdx: versions.latest_stable (source: https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md).'
-    source_url: https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official HyperDX CHANGELOG lists the v2.45.0 release."
+    source_url: "https://github.com/hyperdxio/hyperdx/blob/main/CHANGELOG.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.45.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact HyperDX Cloud plan prices and the final HyperDX-to-ClickStack product boundary are not pinned in this partially verified entry."
   - "Latest stable HyperDX release number is not pinned here; check hyperdxio/hyperdx releases before pinning."

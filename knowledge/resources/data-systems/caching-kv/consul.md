@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:consul
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "HashiCorp Consul"
 aliases: ["Consul"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -61,6 +61,13 @@ fit:
 relationships:
   - {target_id: tech:etcd, relation: alternative_to, status: conditional, conditions: "Both provide distributed coordination and KV storage; Consul centers on service discovery and health checks while etcd centers on consistent metadata watches.", evidence_ids: ["ev-002"]}
   - {target_id: tech:envoy, relation: works_with, status: conditional, conditions: "Consul Connect commonly runs Envoy sidecar proxies for service-to-service traffic in a Consul service mesh.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:kubernetes"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Consul deploys to Kubernetes, syncs services between Consul and Kubernetes, and runs Consul Service Mesh on Kubernetes."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -73,19 +80,25 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Consul GitHub repository publishes Consul source under the BUSL-1.1 license for the community edition.", source_url: "https://github.com/hashicorp/consul", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Consul documentation covers service registration, health checks, DNS discovery, Raft KV, and Connect.", source_url: "https://developer.hashicorp.com/consul/docs", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hashicorp/consul latest stable version 2.1.1 (accessed 2026-12-12).","source_url":"https://github.com/hashicorp/consul/releases/tag/v2.1.1","source_tier":"tier2_registry_advisory","version_scope":"2.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:consul: versions.tracked_majors (source: https://github.com/hashicorp/consul/releases).'
-    source_url: https://github.com/hashicorp/consul/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official hashicorp/consul release v2.1.1 confirms latest stable version 2.1.1.", source_url: "https://github.com/hashicorp/consul/releases/tag/v2.1.1", source_tier: "tier1_official_primary", version_scope: "2.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hashicorp/consul releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/hashicorp/consul/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/consul/releases/1.22). endoflife.date product ''consul'' (https://endoflife.date/api/v1/products/consul), latest cycle ''2.1'', observed…'
-    source_url: https://endoflife.date/api/v1/products/consul/releases/1.22
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hashicorp/consul releases page publishes Consul releases used for tracked majors."
+    source_url: "https://github.com/hashicorp/consul/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Consul documentation describes Consul on Kubernetes: deploying Consul to Kubernetes, service sync, and Consul Service Mesh integrations."
+    source_url: "https://developer.hashicorp.com/consul/docs/k8s"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Consul enterprise edition feature boundaries and pricing were not verified in this record."

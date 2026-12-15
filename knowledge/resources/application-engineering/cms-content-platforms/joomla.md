@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:joomla"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Joomla"
 aliases: ["Joomla CMS"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -64,6 +64,13 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "requires", status: "verified", conditions: "Joomla CMS is a PHP application run on a PHP web server with a database.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress centres on blogs and sites with a theme and plugin ecosystem; Joomla provides a broader application platform with ACL and components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Joomla requires a PHP server with a database; MySQL is one of the supported databases alongside MariaDB and PostgreSQL."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -73,19 +80,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Joomla CMS is distributed under the GNU General Public License v2.0 or later in the joomla/joomla-cms repository on GitHub.", source_url: "https://github.com/joomla/joomla-cms/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joomla documentation covers installation, administration, templates, extensions, users, and content workflows.", source_url: "https://docs.joomla.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms joomla/joomla-cms latest stable version 6.2.2 (accessed 2026-12-12).","source_url":"https://github.com/joomla/joomla-cms/releases/tag/6.2.2","source_tier":"tier2_registry_advisory","version_scope":"6.2.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:joomla: versions.tracked_majors (source: https://github.com/joomla/joomla-cms/releases).'
-    source_url: https://github.com/joomla/joomla-cms/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official joomla/joomla-cms release 6.2.2 confirms latest stable version 6.2.2.", source_url: "https://github.com/joomla/joomla-cms/releases/tag/6.2.2", source_tier: "tier1_official_primary", version_scope: "6.2.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official joomla/joomla-cms releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/joomla/joomla-cms/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official joomla/joomla-cms tags page lists tagged releases used for tracked-major lifecycle classification."
+    source_url: "https://github.com/joomla/joomla-cms/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/joomla/releases/3). endoflife.date product ''joomla'' (https://endoflife.date/api/v1/products/joomla), latest cycle ''6'', observed 2026-…'
-    source_url: https://endoflife.date/api/v1/products/joomla/releases/3
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Joomla CMS README states Joomla requires a server with PHP and either MySQL, MariaDB or PostgreSQL."
+    source_url: "https://github.com/joomla/joomla-cms/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Joomla releases."
   - "Joomla extension ecosystem maintenance per extension was not pinned here."

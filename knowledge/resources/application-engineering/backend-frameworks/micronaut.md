@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:micronaut"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Micronaut"
 aliases: ["Micronaut Framework"]
@@ -10,8 +10,8 @@ primary_category: "application-engineering"
 subcategory: "backend-frameworks"
 tags: ["open-source", "java", "http-framework", "api-first", "serverless", "performance"]
 maintainer: {name: "Micronaut Foundation", type: "foundation", url: "https://micronaut.io"}
-external_ids: {github_repo: "micronaut-core/micronaut-core"}
-links: {official_site: "https://micronaut.io", documentation: "https://docs.micronaut.io/latest/guide/", repository: "https://github.com/micronaut-core/micronaut-core", changelog: null, pricing: null, security_advisories: null}
+external_ids: {github_repo: "micronaut-projects/micronaut-core"}
+links: {official_site: "https://micronaut.io", documentation: "https://docs.micronaut.io/latest/guide/", repository: "https://github.com/micronaut-projects/micronaut-core", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": "2026-12-11"}]
 fit:
   use_when:
     - {statement: "You build JVM microservices/functions and want compile-time DI with fast startup and low memory.", evidence_ids: ["ev-002"]}
@@ -56,7 +56,7 @@ security:
   permissions_required: []
   trust_notes: "Validate controllers with Micronaut validation, protect sensitive endpoints, and keep platform dependencies patched."
 evidence:
-  - {id: "ev-001", claim: "Micronaut is distributed under the Apache-2.0 License in the micronaut-core/micronaut-core repository on GitHub.", source_url: "https://github.com/micronaut-core/micronaut-core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
+  - {id: "ev-001", claim: "Micronaut is distributed under the Apache-2.0 License in the micronaut-projects/micronaut-core repository on GitHub.", source_url: "https://github.com/micronaut-projects/micronaut-core/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Micronaut documentation covers the guide, HTTP server, DI, and configuration.", source_url: "https://docs.micronaut.io/latest/guide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.3.1 confirmed via Maven Central io.micronaut:micronaut-core-bom page: artifact version 5.3.1, POM sets micronaut.core.version 5.3.1. (accessed 2026-12-12).", "source_url": "https://central.sonatype.com/artifact/io.micronaut/micronaut-core-bom", "source_tier": "tier1_official_primary", "version_scope": "5.3.1", "observed_at": "2026-12-12"}
 unknowns:
@@ -125,7 +125,7 @@ public class HelloController {
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 |:---|:---|:---|:---|
-| `ev-001` | Micronaut is distributed under the Apache-2.0 License in the micronaut-core/micronaut-core repository on GitHub. | https://github.com/micronaut-core/micronaut-core/blob/HEAD/LICENSE | 2026-12-11 |
+| `ev-001` | Micronaut is distributed under the Apache-2.0 License in the micronaut-projects/micronaut-core repository on GitHub. | https://github.com/micronaut-projects/micronaut-core/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Micronaut documentation covers the guide, HTTP server, DI, and configuration. | https://docs.micronaut.io/latest/guide/ | 2026-12-11 |
 
 **Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Micronaut releases.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:detectron2"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Detectron2"
 aliases: []
@@ -41,7 +41,7 @@ software_status:
   note: "Maintenance-oriented maturity: upstream is stable rather than fast-moving; new projects often choose newer stacks. Pin carefully."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,13 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Detectron2 models are implemented and trained on PyTorch.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ultralytics", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Actively developed applied detection alternative to this research library.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Detectron2 installation requires Python 3.7 or higher."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,13 +79,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The facebookresearch/detectron2 repository is Apache-2.0 licensed and presents Detectron2 for detection/segmentation.", "source_url": "https://github.com/facebookresearch/detectron2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Detectron2 documentation covers its model zoo, configs, and DefaultPredictor inference API.", "source_url": "https://detectron2.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms facebookresearch/detectron2 latest stable version 0.6 (accessed 2026-12-12).","source_url":"https://github.com/facebookresearch/detectron2/releases/tag/v0.6","source_tier":"tier2_registry_advisory","version_scope":"0.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:detectron2: versions.tracked_majors (source: https://github.com/facebookresearch/detectron2/releases).'
-    source_url: https://github.com/facebookresearch/detectron2/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official facebookresearch/detectron2 release v0.6 confirms latest stable version 0.6.", source_url: "https://github.com/facebookresearch/detectron2/releases/tag/v0.6", source_tier: "tier1_official_primary", version_scope: "0.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official facebookresearch/detectron2 releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/facebookresearch/detectron2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Detectron2 INSTALL.md lists Python 3.7 or higher as a requirement on Linux or macOS."
+    source_url: "https://github.com/facebookresearch/detectron2/blob/main/INSTALL.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Maintenance honesty: upstream Detectron2 is in maintenance-oriented maturity (stable, not fast-moving); verify torch/CUDA compatibility per pinned version before adopting for new work."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

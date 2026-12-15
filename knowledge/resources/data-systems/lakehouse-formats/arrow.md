@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:arrow
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Apache Arrow"
 aliases: ["Arrow"]
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -162,6 +162,13 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB exchanges Arrow tables with host applications for zero-copy analytical results.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: alternative_to, status: conditional, conditions: "Both store structured data locally; Arrow is an in-memory columnar format while SQLite is a transactional row database.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:parquet"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Arrow libraries provide readers and writers for Parquet files, and Arrow Python docs cover reading and writing Parquet."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -174,18 +181,24 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Arrow GitHub repository publishes Arrow under the Apache License 2.0.", source_url: "https://github.com/apache/arrow", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Arrow documentation describes the columnar format, IPC, compute kernels, and language libraries.", source_url: "https://arrow.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:arrow: versions.latest_stable (source: https://pypi.org/pypi/pyarrow/json).'
-    source_url: https://pypi.org/pypi/pyarrow/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official apache/arrow release apache-arrow-26.0.1 confirms latest stable version 26.0.1."
+    source_url: "https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official apache/arrow releases page publishes the 26.x release history used for tracked majors."
+    source_url: "https://github.com/apache/arrow/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Arrow Python documentation covers reading and writing the Apache Parquet format."
+    source_url: "https://arrow.apache.org/docs/python/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyarrow/json). pypi releases: major 0 last published 2020-05-18; major 5 first published 2021-07-28; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/pyarrow/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Feature parity across Arrow language implementations was not verified in this record."

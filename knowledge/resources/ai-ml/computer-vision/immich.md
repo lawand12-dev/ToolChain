@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:immich"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Immich"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Self-hosted media server (Docker Compose) with mobile backup apps; back up the library and database deliberately."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,13 @@ fit:
 relationships:
   - {"target_id": "tech:postgresql", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Immich stores its metadata in PostgreSQL as part of the Compose stack.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:docker", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Immich is deployed with Docker Compose containers on the host.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Immich can be deployed on Kubernetes using the official Helm chart."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -76,13 +83,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The immich-app/immich repository is AGPL-3.0 licensed and presents Immich as a self-hosted photo backup server.", "source_url": "https://github.com/immich-app/immich", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Immich documentation covers installing the self-hosted server with Docker Compose and mobile apps.", "source_url": "https://immich.app/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms immich-app/immich latest stable version 3.4.2 (accessed 2026-12-12).","source_url":"https://github.com/immich-app/immich/releases/tag/v3.4.2","source_tier":"tier2_registry_advisory","version_scope":"3.4.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:immich: versions.tracked_majors (source: https://github.com/immich-app/immich/releases).'
-    source_url: https://github.com/immich-app/immich/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official immich-app/immich release v3.4.2 confirms latest stable version 3.4.2.", source_url: "https://github.com/immich-app/immich/releases/tag/v3.4.2", source_tier: "tier1_official_primary", version_scope: "3.4.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official immich-app/immich releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/immich-app/immich/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Immich documentation states Immich can be deployed on Kubernetes using the official Helm chart."
+    source_url: "https://docs.immich.app/install/kubernetes/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Release cadence is fast; pin a version, read upgrade notes (including database migrations), and test restores."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

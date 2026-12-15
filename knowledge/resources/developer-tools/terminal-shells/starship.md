@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:starship"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Starship"
 aliases: ["starship prompt"]
@@ -35,7 +35,7 @@ software_status:
   note: "One prompt configuration for bash, zsh, fish, Nushell, PowerShell, and more; rendered by a single Rust binary."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -59,6 +59,13 @@ fit:
 relationships:
   - {target_id: "tech:nushell", relation: "works_with", conditions: "Starship provides a Nushell prompt integration (`starship init nu`), alongside zsh, bash, and fish integrations.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ghostty", relation: "works_with", conditions: "Starship renders as the shell prompt inside terminal emulators such as Ghostty.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:bash"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Initialize Starship in Bash via the starship init bash snippet in ~/.bashrc."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["shell_startup", "filesystem_read"]
@@ -66,13 +73,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official starship/starship repository publishes Starship under the ISC licence.", source_url: "https://github.com/starship/starship", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Starship documentation covers init commands per shell and the TOML module configuration format.", source_url: "https://starship.rs/config/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms starship/starship latest stable version 1.28.0 (accessed 2026-12-12).","source_url":"https://github.com/starship/starship/releases/tag/v1.28.0","source_tier":"tier2_registry_advisory","version_scope":"1.28.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:starship: versions.tracked_majors (source: https://github.com/starship/starship/releases).'
-    source_url: https://github.com/starship/starship/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official starship/starship release v1.28.0 corresponds to recorded latest stable version 1.28.0.", source_url: "https://github.com/starship/starship/releases/tag/v1.28.0", source_tier: "tier1_official_primary", version_scope: "1.28.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official starship/starship releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/starship/starship/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Starship guide Bash section instructs adding eval \"$(starship init bash)\" to ~/.bashrc to initialize the Starship prompt in Bash."
+    source_url: "https://starship.rs/guide/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

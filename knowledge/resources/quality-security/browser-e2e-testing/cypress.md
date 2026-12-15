@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cypress"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Cypress"
 aliases: ["cypress-io", "Cypress Test Runner"]
@@ -55,7 +55,7 @@ software_status:
   note: "Actively maintained with frequent minor/patch releases; v16.5.1 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -189,24 +189,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:cypress: npm registry dependencies of cypress@16.5.1: chalk ^4.1.0 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official cypress CLI package manifest at v16.5.1 declares dependency chalk ^4.1.0."
+    source_url: "https://raw.githubusercontent.com/cypress-io/cypress/v16.5.1/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares commander 6.2.1 as a devDependency (published-package range not asserted)."
     source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dayjs for tech:cypress: npm registry dependencies of cypress@16.5.1: dayjs ^1.11.23 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official cypress CLI package manifest at v16.5.1 declares dependency dayjs ^1.11.23."
+    source_url: "https://raw.githubusercontent.com/cypress-io/cypress/v16.5.1/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares debug ^4.3.4 as a devDependency (published-package dependency not asserted)."
     source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
@@ -225,36 +225,36 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:is-installed-globally for tech:cypress: npm registry dependencies of cypress@16.5.1: is-installed-globally ~0.4.0 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+  - id: "ev-012"
+    claim: "Official cypress CLI package manifest at v16.5.1 declares dependency is-installed-globally ~0.4.0."
+    source_url: "https://raw.githubusercontent.com/cypress-io/cypress/v16.5.1/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-013
     claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares lodash ^4.17.21 as a devDependency (published-package range not asserted)."
     source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:log-symbols for tech:cypress: npm registry dependencies of cypress@16.5.1: log-symbols ^4.0.0 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+  - id: "ev-014"
+    claim: "Official cypress CLI package manifest at v16.5.1 declares dependency log-symbols ^4.0.0."
+    source_url: "https://raw.githubusercontent.com/cypress-io/cypress/v16.5.1/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-015
     claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares minimist 1.2.8 as a devDependency (published-package range not asserted)."
     source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:cypress: npm registry dependencies of cypress@16.5.1: supports-color ^8.1.1 (source: https://registry.npmjs.org/cypress).'
-    source_url: https://registry.npmjs.org/cypress
-    source_tier: tier2_registry_advisory
+  - id: "ev-016"
+    claim: "Official cypress CLI package manifest at v16.5.1 declares dependency supports-color ^8.1.1."
+    source_url: "https://raw.githubusercontent.com/cypress-io/cypress/v16.5.1/cli/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-017
     claim: "Official cypress-io/cypress root package.json at tag v16.5.1 declares tree-kill 1.2.2 as a devDependency (published-package dependency not asserted)."
     source_url: https://github.com/cypress-io/cypress/blob/v16.5.1/package.json

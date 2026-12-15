@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:frp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "FRP"
 aliases: ["Fast Reverse Proxy"]
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream maintained by fatedier and contributors; server (frps) and client (frpc) versions should match per deployment."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Per-service tunnel exposure through NAT/firewalls as an alternative to bringing a whole OpenVPN server to reach private hosts."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:openssh"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "FRP README documents accessing a LAN computer via SSH, exposing SSH services through frp proxies."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms fatedier/frp latest stable version 0.72.1 (accessed 2026-12-12)."
-    source_url: https://github.com/fatedier/frp/releases/tag/v0.72.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official fatedier/frp release v0.72.1 confirms version 0.72.1 exists as a published GitHub release."
+    source_url: "https://github.com/fatedier/frp/releases/tag/v0.72.1"
+    source_tier: "tier1_official_primary"
     version_scope: "0.72.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:frp: versions.tracked_majors (source: https://github.com/fatedier/frp/releases).'
-    source_url: https://github.com/fatedier/frp/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official fatedier/frp releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/fatedier/frp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official FRP README includes a section on accessing a computer in a LAN network via SSH by exposing the SSH service through frp."
+    source_url: "https://raw.githubusercontent.com/fatedier/frp/dev/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable FRP release number is not pinned here; check fatedier/frp releases before pinning frps/frpc binaries."
 spec:

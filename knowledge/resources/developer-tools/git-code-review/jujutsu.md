@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:jujutsu
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Jujutsu (jj)
 aliases:
@@ -141,12 +141,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 0.47.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:jujutsu: versions.tracked_majors (source: https://crates.io/api/v1/crates/jj-cli/versions).'
-    source_url: https://crates.io/api/v1/crates/jj-cli/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official jj-vcs/jj GitHub release v0.47.1 confirms latest stable version 0.47.1 (accessed 2026-12-15)."
+    source_url: "https://github.com/jj-vcs/jj/releases/tag/v0.47.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.47.1"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact timeline to 1.0 stability and full Git submodule/LFS feature parity remains under active development.
 spec:

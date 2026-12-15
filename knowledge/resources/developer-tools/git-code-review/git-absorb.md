@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:git-absorb"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-absorb"
 aliases: ["git absorb"]
@@ -35,7 +35,7 @@ software_status:
   note: "Rust CLI that maps staged hunks to the commits they belong to and emits fixup! commits for git rebase --autosquash."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,20 @@ fit:
     - {statement: "Automatic fixup generation saves manual commit archaeology, traded against trusting a commutation heuristic over a branch you may then rebase.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "git-absorb operates on the Git index of a local repository and writes fixup! commits that git rebase --autosquash folds into their target commits.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "git-absorb Cargo.toml declares rust-version 1.74.1."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "git-absorb README instructs cargo install git-absorb."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tummychow/git-absorb repository publishes git-absorb under the BSD 3-Clause License.", source_url: "https://github.com/tummychow/git-absorb", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official git-absorb documentation describes automatically identifying safe-to-modify commits, mapping staged hunks to them, and writing fixup! commits for autosquash.", source_url: "https://github.com/tummychow/git-absorb/blob/master/Documentation/git-absorb.adoc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tummychow/git-absorb latest stable version 0.9.0 (accessed 2026-12-12).","source_url":"https://github.com/tummychow/git-absorb/releases/tag/0.9.0","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:git-absorb: versions.tracked_majors (source: https://github.com/tummychow/git-absorb/releases).'
-    source_url: https://github.com/tummychow/git-absorb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tummychow/git-absorb release 0.9.0 confirms version 0.9.0 exists as a published GitHub release.", source_url: "https://github.com/tummychow/git-absorb/releases/tag/0.9.0", source_tier: "tier1_official_primary", version_scope: "0.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tummychow/git-absorb releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/tummychow/git-absorb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official git-absorb Cargo.toml declares rust-version 1.74.1 for the git-absorb package."
+    source_url: "https://raw.githubusercontent.com/tummychow/git-absorb/master/Cargo.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official git-absorb README instructs installing with cargo install git-absorb after installing Cargo."
+    source_url: "https://raw.githubusercontent.com/tummychow/git-absorb/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the repository releases before citing one."
   - "Prebuilt binary availability per platform was not pinned here; verify the download route for your operating system before standardising installs."

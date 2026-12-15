@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-sdk-client-bedrock-runtime"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@aws-sdk/client-bedrock-runtime"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.1189.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.1189.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-09-28"}]}
 fit:
   use_when:
@@ -46,23 +46,23 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @aws-sdk/client-bedrock-runtime version 3.1189.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@aws-sdk%2fclient-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": "3.1189.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 29,730,566 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@aws-sdk/client-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official aws/aws-sdk-js-v3 LICENSE file states Apache License 2.0 terms covering the @aws-sdk/client-bedrock-runtime package.", source_url: "https://github.com/aws/aws-sdk-js-v3/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.1189.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aws/aws-sdk-js-v3 repository contains the @aws-sdk/client-bedrock-runtime client source under clients/client-bedrock-runtime.", source_url: "https://github.com/aws/aws-sdk-js-v3", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aws/aws-sdk-js-v3 releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/aws/aws-sdk-js-v3/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to tech:amazon-bedrock documented: The client README states that it describes the API operations for running inference using Amazon Bedrock models.", "source_url": "https://github.com/aws/aws-sdk-js-v3/blob/main/clients/client-bedrock-runtime/README.md", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @aws-sdk/client-bedrock-runtime module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime","source_tier":"tier2_registry_advisory","version_scope":"3.1189.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:aws-sdk-client-bedrock-runtime: maintainer.name, maintainer.type, links.documentation (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime).'
-    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official @aws-sdk/client-bedrock-runtime package manifest at v3.1189.0 declares a CommonJS main entry and an ES module entry.", source_url: "https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1189.0/clients/client-bedrock-runtime/package.json", source_tier: "tier1_official_primary", version_scope: "3.1189.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official aws/aws-sdk-js-v3 repository documents the Bedrock Runtime client under clients/client-bedrock-runtime."
+    source_url: "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-bedrock-runtime"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:aws-sdk-client-bedrock-runtime: npm registry dependencies of @aws-sdk/client-bedrock-runtime@3.1189.0: ^2.6.2 (source: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime).'
-    source_url: https://registry.npmjs.org/%40aws-sdk%2Fclient-bedrock-runtime
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @aws-sdk/client-bedrock-runtime package manifest at v3.1189.0 declares dependency tslib ^2.6.2."
+    source_url: "https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1189.0/clients/client-bedrock-runtime/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

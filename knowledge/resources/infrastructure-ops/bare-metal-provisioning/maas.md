@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:maas"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "MAAS (Canonical)"
 aliases: ["Metal as a Service"]
@@ -39,13 +39,13 @@ software_status:
   note: "AGPL-3.0 upstream from Canonical; MAAS versions independently of the operating-system images it deploys to machines."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.8.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-12-14"}]
 fit:
   use_when:
     - statement: "You operate bare-metal servers and want automated discovery, commissioning, and OS deployment through APIs that match cloud provisioning workflows."

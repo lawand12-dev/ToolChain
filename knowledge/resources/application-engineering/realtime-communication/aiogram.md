@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiogram"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "aiogram"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.34.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.34.0", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2023-09-01"}]}
 fit:
   use_when:
@@ -80,75 +80,75 @@ relationships:
     evidence_ids: ["ev-014"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiogram version 3.34.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiogram/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.34.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,235,121 PyPI downloads last month (pypistats.org); bot-framework territory surfaced via Context.dev web-search (python-telegram-bot PyPI/docs).", "source_url": "https://pypistats.org/packages/aiogram", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiogram/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:aiogram: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/aiogram/aiogram).'
-    source_url: https://github.com/aiogram/aiogram
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official aiogram/aiogram LICENSE at v3.34.0 states MIT license terms.", source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "3.34.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aiogram/aiogram releases page publishes versioned releases and release activity for aiogram.", source_url: "https://github.com/aiogram/aiogram/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aiogram/aiogram releases page publishes the 3.x release history used for tracked majors.", source_url: "https://github.com/aiogram/aiogram/releases", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official aiogram/aiogram repository contains the aiogram source code and project documentation."
+    source_url: "https://github.com/aiogram/aiogram"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: aiofiles<26.0,>=23.2.1 (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares aiofiles as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: aiohttp<3.15,>=3.9.0 (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares aiohttp as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pydantic<2.15,>=2.8.0 (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares pydantic as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pygments<2.21,>=2.18; extra == "docs" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares pygments as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: sphinx~=8.0.2; extra == "docs" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares sphinx as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:uvloop for tech:aiogram: PyPI requires_dist of aiogram: uvloop>=0.17.0 (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares uvloop as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:motor for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: motor<3.8,>=3.6.0; extra == "mongo" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares motor as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pymongo for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pymongo<4.20,>=4.9; extra == "mongo" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares pymongo as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: cryptography>=46.0.0; extra == "signature" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares cryptography as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:aiogram: PyPI requires_dist of aiogram@3.34.0: pytest<10,>=8; extra == "test" (source: https://pypi.org/pypi/aiogram/json).'
-    source_url: https://pypi.org/pypi/aiogram/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official aiogram/aiogram pyproject.toml at v3.34.0 declares pytest as a dependency of aiogram@3.34.0."
+    source_url: "https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-015
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/aiogram/aiogram). README for aiogram/aiogram describes “Modern and fully asynchronous framework for Telegram Bot API.”; model/capabilities taken from README featur…'
     source_url: https://github.com/aiogram/aiogram

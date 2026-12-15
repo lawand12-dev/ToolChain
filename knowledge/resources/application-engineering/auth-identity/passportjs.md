@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:passportjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Passport.js"
 aliases: ["Passport"]
@@ -32,7 +32,7 @@ software_status:
   note: "Core releases are infrequent while the strategy ecosystem remains the main integration surface; audit individual strategies."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -50,6 +50,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", conditions: "Passport.js is Node.js middleware designed around Express-style req/res/next flow.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:better-auth", relation: "alternative_to", conditions: "Passport is strategy middleware for Express sessions; Better Auth is a framework-agnostic TS auth library with its own storage.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Passport.js is designed to drop into Express-based web applications as authentication middleware."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -67,18 +74,24 @@ evidence:
     source_url: "https://www.passportjs.org/docs/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms passport latest stable version 0.7.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/passport
-    source_tier: tier2_registry_advisory
-    version_scope: "0.7.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/passport
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Passport.js site describes Passport as authentication middleware for Node.js that can be dropped into any Express-based web application."
+    source_url: "https://www.passportjs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Passport.js documentation describes installing Passport, configuring strategies, and authenticating routes."
+    source_url: "https://www.passportjs.org/docs/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Passport.js site states Passport can be unobtrusively dropped in to any Express-based web application."
+    source_url: "https://www.passportjs.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest passport patch and per-strategy maintenance status were not verified in this revision; audit each strategy package."]
 spec:
   package_ecosystem: "npm"

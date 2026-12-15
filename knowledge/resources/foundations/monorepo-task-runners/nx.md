@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:nx
-record_revision: 2
+record_revision: 3
 kind: runtime_toolchain
 name: Nx
 aliases:
@@ -65,7 +65,7 @@ software_status:
   note: Actively maintained with Rust-accelerated project graph computation and polyglot plugins.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -229,30 +229,30 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-11'
-  - id: ev-006
-    claim: "Tracked majors (24) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official nrwl/nx releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/nrwl/nx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: "Tracked majors (24) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official nrwl/nx releases page publishes the release dates used for tracked majors."
+    source_url: "https://github.com/nrwl/nx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:ansi-styles for tech:nx: npm registry dependencies of nx@24.1.1: ansi-styles 4.3.0 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:nx: npm registry dependencies of nx@24.1.1: chalk 4.1.2 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins ansi-styles 4.3.0 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins chalk 4.1.2 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
   - id: ev-010
     claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares cli-spinners 2.6.1 as a core dependency."
     source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
@@ -283,12 +283,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:nx: npm registry dependencies of nx@24.1.1: escape-string-regexp 1.0.5 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-015"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins escape-string-regexp 1.0.5 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
   - id: ev-016
     claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares figures 3.2.0 as a core dependency."
     source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
@@ -301,24 +301,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:log-symbols for tech:nx: npm registry dependencies of nx@24.1.1: log-symbols 4.1.0 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-018"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins log-symbols 4.1.0 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
   - id: ev-019
     claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares minimatch as a \"catalog:\" core dependency (workspace range not asserted)."
     source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:nx: npm registry dependencies of nx@24.1.1: minimist 1.2.8 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-020"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins minimist 1.2.8 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
   - id: ev-021
     claim: "Official nrwl/nx packages/nx/package.json at tag 24.1.0 declares ora as a \"catalog:\" core dependency (workspace range not asserted)."
     source_url: https://github.com/nrwl/nx/blob/24.1.0/packages/nx/package.json
@@ -349,18 +349,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:strip-ansi for tech:nx: npm registry dependencies of nx@24.1.1: strip-ansi 6.0.1 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:supports-color for tech:nx: npm registry dependencies of nx@24.1.1: supports-color 7.2.0 (source: https://registry.npmjs.org/nx).'
-    source_url: https://registry.npmjs.org/nx
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-026"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins strip-ansi 6.0.1 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official Nx pnpm-lock.yaml at tag 24.1.0 pins supports-color 7.2.0 in the Nx dependency graph for nx 24.1.1."
+    source_url: "https://github.com/nrwl/nx/blob/24.1.0/pnpm-lock.yaml"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.1"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact self-hosted Nx Cloud enterprise licensing terms vary by contract and must be verified with the vendor.
 spec:

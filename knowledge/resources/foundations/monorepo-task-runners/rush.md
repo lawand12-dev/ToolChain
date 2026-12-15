@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rush"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Rush"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Manages pnpm under the hood with common/config/rush; `rush change` drives versioning/publishing."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "5.182.1", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "5.182.1", "lts": null, "tracked_majors": [{"major": "5", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You operate a large JS/TS monorepo with many publishable packages and want enforced workflows for install, build, change files, and releases."

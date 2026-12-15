@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cdxgen"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CDXGen"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Multi-ecosystem SBOM generation (source, containers, OS packages, binaries) emitting CycloneDX JSON/XML and SPDX, with OSV/dependency-track integrations per pinned version."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ fit:
 relationships:
   - {target_id: "tech:syft", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare CDXGen's multi-ecosystem SBOM generation with Syft's container/source inventory when choosing a generator for the pipeline.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:grype", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Feed CDXGen-generated CycloneDX SBOMs into Grype (or similar scanners) for vulnerability matching against advisories.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:trivy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CDXGen generates CycloneDX SBOMs across ecosystems while Trivy scans targets for SBOM, vulnerabilities, and misconfigurations; both fit SBOM inventory steps in a pipeline."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -89,19 +96,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "CDXGen is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/CycloneDX/cdxgen", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CDXGen documentation describes supported ecosystems, CLI usage, and SBOM output formats.", source_url: "https://cyclonedx.github.io/cdxgen/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms CycloneDX/cdxgen latest stable version 13.9.0 (accessed 2026-12-12).","source_url":"https://github.com/CycloneDX/cdxgen/releases/tag/v13.9.0","source_tier":"tier2_registry_advisory","version_scope":"13.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cdxgen: versions.tracked_majors (source: https://github.com/CycloneDX/cdxgen/releases).'
-    source_url: https://github.com/CycloneDX/cdxgen/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official CycloneDX/cdxgen release v13.9.0 publishes CDXGen version 13.9.0.", source_url: "https://github.com/CycloneDX/cdxgen/releases/tag/v13.9.0", source_tier: "tier1_official_primary", version_scope: "13.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official CycloneDX/cdxgen releases page publishes the CDXGen release history used for tracked majors."
+    source_url: "https://github.com/CycloneDX/cdxgen/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CycloneDX/cdxgen releases page lists CDXGen releases with their publication dates."
+    source_url: "https://github.com/CycloneDX/cdxgen/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Trivy README lists OS packages and software dependencies in use (SBOM) among the security issues its scanners look for."
+    source_url: "https://raw.githubusercontent.com/aquasecurity/trivy/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1). github releases CycloneDX/cdxgen: major 5 last tag v5.5.6 published 2022-12-20; major 10 first…'
-    source_url: https://api.github.com/repos/CycloneDX/cdxgen/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable CDXGen version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Ecosystem parsers and output details change between releases; verify flags/output schema for the pinned version."

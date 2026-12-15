@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docusaurus"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Docusaurus"
 aliases: ["@docusaurus/core"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained by Meta on the 3.x line; v3.10.2 verified on 2026-12-11. Repository moved from facebook/docusaurus to meta/docusaurus."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -193,114 +193,114 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:boxen for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: boxen ^6.2.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: chalk ^4.1.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: chokidar ^3.5.3 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: commander ^5.1.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: escape-html ^1.0.3 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:execa for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: execa ^5.1.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fs-extra for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: fs-extra ^11.1.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:html-webpack-plugin for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: html-webpack-plugin ^5.6.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: lodash ^4.17.21 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:open for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: open ^8.4.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:p-map for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: p-map ^4.0.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:prompts for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: prompts ^2.4.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:react-router for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: react-router ^5.3.4 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: semver ^7.5.4 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: tslib ^2.6.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:webpack for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack ^5.95.0 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:webpack-dev-server for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack-dev-server ^5.2.2 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:webpack-merge for tech:docusaurus: npm registry dependencies of @docusaurus/core@3.10.2: webpack-merge ^6.0.1 (source: https://registry.npmjs.org/%40docusaurus%2Fcore).'
-    source_url: https://registry.npmjs.org/%40docusaurus%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"boxen\": \"^6.2.1\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"chalk\": \"^4.1.2\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"chokidar\": \"^3.5.3\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"commander\": \"^5.1.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"escape-html\": \"^1.0.3\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"execa\": \"^5.1.1\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"fs-extra\": \"^11.1.1\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"html-webpack-plugin\": \"^5.6.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"lodash\": \"^4.17.21\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"open\": \"^8.4.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"p-map\": \"^4.0.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"prompts\": \"^2.4.2\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"react-router\": \"^5.3.4\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"semver\": \"^7.5.4\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"tslib\": \"^2.6.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"webpack\": \"^5.95.0\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"webpack-dev-server\": \"^5.2.2\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official meta/docusaurus packages/docusaurus/package.json at tag v3.10.2 declares \"webpack-merge\": \"^6.0.1\" in dependencies."
+    source_url: "https://github.com/meta/docusaurus/blob/v3.10.2/packages/docusaurus/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.10.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact timing of future major releases and Webpack-to-Rspack build changes should be checked in upgrade guides."
 spec:

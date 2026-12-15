@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:torchaudio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "torchaudio"
 aliases: ["TorchAudio"]
@@ -41,7 +41,7 @@ software_status:
   note: "PyTorch-native audio layer (torchaudio.load, transforms, functional resample) versioned in lockstep with PyTorch releases."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,13 @@ fit:
 relationships:
   - {"target_id": "tech:pytorch", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "torchaudio releases are version-matched to PyTorch and operate on torch tensors.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:whisper", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "torchaudio loading/resampling commonly prepares waveforms for Whisper-class ASR models.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:librosa"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Python audio libraries; torchaudio provides PyTorch-native tensor transforms and pipelines, while librosa provides general audio and music signal-processing algorithms for music information retrieval."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -75,13 +82,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The pytorch/audio repository is BSD-3-Clause licensed and presents torchaudio as the PyTorch audio library for I/O and transforms.", "source_url": "https://github.com/pytorch/audio", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "torchaudio documentation covers load/save, resampling, transforms (MelSpectrogram etc.), and pipelines for PyTorch audio workflows.", "source_url": "https://docs.pytorch.org/audio/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms torchaudio latest stable version 2.11.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchaudio/json","source_tier":"tier2_registry_advisory","version_scope":"2.11.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:torchaudio: versions.tracked_majors (source: https://pypi.org/pypi/torchaudio/json).'
-    source_url: https://pypi.org/pypi/torchaudio/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pytorch/audio release tag v2.11.1 confirms latest stable version 2.11.1.", source_url: "https://github.com/pytorch/audio/releases/tag/v2.11.1", source_tier: "tier1_official_primary", version_scope: "2.11.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pytorch/audio releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/pytorch/audio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official librosa documentation describes librosa as a Python library for audio and music signal processing."
+    source_url: "https://librosa.org/doc/latest/index.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Codec backends (sox/ffmpeg/soundfile availability) and transform defaults vary by build; pin torch+torchaudio together and test load paths in your image."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

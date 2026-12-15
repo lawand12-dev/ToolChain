@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:masstransit
-record_revision: 1
+record_revision: 2
 kind: library
 name: "MassTransit"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -93,12 +93,12 @@ evidence:
   - {id: ev-001, claim: "MassTransit GitHub repository publishes MassTransit under the Apache License 2.0.", source_url: https://github.com/MassTransit/MassTransit, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official MassTransit documentation covers buses, consumers, sagas, outbox, retries, and transports.", source_url: https://masstransit-project.com/documentation/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 9.3.0 confirmed via NuGet MassTransit package page: default/stable version 9.3.0 ('newer prerelease version available' noted separately). (accessed 2026-12-12).", "source_url": "https://www.nuget.org/packages/MassTransit", "source_tier": "tier1_official_primary", "version_scope": "9.3.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:masstransit: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/masstransit/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/masstransit/index.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official MassTransit/MassTransit releases page publishes the MassTransit release history used for tracked majors."
+    source_url: "https://github.com/MassTransit/MassTransit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "MassTransit transport feature parity and version upgrade guidance were not verified in this record."

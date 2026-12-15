@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:agentops
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: AgentOps
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: Open-source agent SDKs plus a hosted observability platform; hosted pricing and retention terms were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -88,6 +88,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:python"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "AgentOps Python SDK initializes with import agentops and agentops.init per official docs."
+  status: "verified"
+  evidence_ids: ["ev-006"]
+- target_id: "tech:langchain"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "AgentOps integrates with LangChain agents per its official LangChain integration documentation."
+  status: "verified"
+  evidence_ids: ["ev-007"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -110,24 +124,36 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms agentops latest stable version 0.4.21 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/agentops/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official AgentOps-AI/agentops release 0.4.21 confirms latest stable version 0.4.21."
+  source_url: "https://github.com/AgentOps-AI/agentops/releases/tag/0.4.21"
+  source_tier: "tier1_official_primary"
   version_scope: "0.4.21"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/agentops/json
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official AgentOps-AI/agentops releases page publishes the 0.x release history used for tracked majors."
+  source_url: "https://github.com/AgentOps-AI/agentops/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "0.x"
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: "Official pricing page states: AgentOps app/SDK is open source under the MIT license; repo states 'The AgentOps app is open source under the MIT license', per official repo page. (accessed 2026-12-12)."
   source_url: https://github.com/AgentOps-AI/agentops
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: "ev-006"
+  claim: "Official AgentOps documentation shows the Python SDK usage import agentops and agentops.init for tracing agents."
+  source_url: "https://docs.agentops.ai/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-007"
+  claim: "Official AgentOps documentation provides a LangChain integration page for instrumenting LangChain agents."
+  source_url: "https://docs.agentops.ai/v2/integrations/langchain"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted pricing, trace retention periods, and any self-hosting terms were not pinned here.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:starrocks
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "StarRocks"
 summary: "High-performance analytical database using a columnar MPP engine for real-time OLAP queries over large datasets with SQL."
@@ -39,7 +39,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -69,6 +69,13 @@ fit:
 relationships:
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both are columnar OLAP engines; StarRocks emphasizes SQL compatibility and materialized views.", evidence_ids: ["ev-002"]}
   - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "DuckDB is embedded single-node analytics, while StarRocks is a distributed cluster engine.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Connect MySQL-protocol clients and BI software to StarRocks using its MySQL protocol compatibility."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -81,25 +88,31 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "StarRocks GitHub repository publishes the analytical database under the Apache License 2.0.", source_url: "https://github.com/StarRocks/starrocks", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official StarRocks documentation describes the columnar MPP engine, materialized views, and SQL analytics.", source_url: "https://docs.starrocks.io/en/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms StarRocks/starrocks latest stable version 4.2.0 (accessed 2026-12-12).","source_url":"https://github.com/StarRocks/starrocks/releases/tag/4.2.0","source_tier":"tier2_registry_advisory","version_scope":"4.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:starrocks: versions.tracked_majors (source: https://github.com/StarRocks/starrocks/releases).'
-    source_url: https://github.com/StarRocks/starrocks/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official StarRocks/starrocks release 4.2.0 corresponds to recorded latest stable version 4.2.0.", source_url: "https://github.com/StarRocks/starrocks/releases/tag/4.2.0", source_tier: "tier1_official_primary", version_scope: "4.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official StarRocks/starrocks releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/StarRocks/starrocks/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:starrocks: pricing.tiers (source: https://www.starrocks.io/).'
     source_url: https://www.starrocks.io/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/StarRocks/starrocks/releases?per_page=100&page=1). github releases StarRocks/starrocks: major 1 last tag 1.19.5 published 2021-12-20; major 3 f…'
-    source_url: https://api.github.com/repos/StarRocks/starrocks/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official StarRocks/starrocks releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/StarRocks/starrocks/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official StarRocks README states StarRocks supports ANSI SQL syntax and is compatible with the MySQL protocol, so various clients and BI software can be used to access StarRocks."
+    source_url: "https://raw.githubusercontent.com/StarRocks/starrocks/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "StarRocks managed cloud pricing and feature limits were not verified in this record."

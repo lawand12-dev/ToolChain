@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clojure"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Clojure"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Runs on JVM (also .NET via ClojureCLR and JS via ClojureScript); deps.edn/tools.deps manage dependencies."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.12.8", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "1.12.8", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build data-oriented JVM services where immutable persistent collections, REPL-driven development, and Java interop help."
@@ -41,11 +41,13 @@ fit:
 relationships:
   - {"target_id": "tech:scala", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Scala is the statically typed functional language on the JVM; Clojure trades static types for Lisp homoiconicity and simpler concurrency.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:kotlin", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Kotlin is the mainstream statically typed JVM language; Clojure offers dynamic functional Lisp with persistent collections instead.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {target_id: "tech:java", relation: "requires", source_version_range: null, target_version_range: null, conditions: "The Clojure installation guide lists Java as a prerequisite for installation.", status: "verified", evidence_ids: ["ev-004"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Audit Maven/deps.edn dependencies as build-time code; pin versions in deps.edn for reproducible builds."}
 evidence:
-  - {"id": "ev-001", "claim": "The clojure/clojure repository LICENSE states Clojure is distributed under the Eclipse Public License 1.0.", "source_url": "https://github.com/clojure/clojure/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
+  - {id: "ev-001", claim: "The clojure/clojure repository epl-v10.html is the Eclipse Public License 1.0 text under which Clojure is distributed.", source_url: "https://github.com/clojure/clojure/blob/master/epl-v10.html", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Official Clojure guides describe Clojure as a dynamic, functional Lisp dialect running on the JVM focused on immutable data and concurrency.", "source_url": "https://clojure.org/guides/getting_started", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.12.8 confirmed via Official Clojure downloads page: 'Stable Release: 1.12.8 (Dec 2, 2026)'; 1.13.0-alpha12 is Development Release. (accessed 2026-12-12).", "source_url": "https://clojure.org/releases/downloads", "source_tier": "tier1_official_primary", "version_scope": "1.12.8", "observed_at": "2026-12-12"}
+  - {id: "ev-004", claim: "Official Clojure installation guide lists Prerequisites: Java for installing Clojure.", source_url: "https://clojure.org/guides/install_clojure", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The exact latest stable Clojure minor release was not recorded; check clojure.org/releases before pinning a runtime."
 spec:

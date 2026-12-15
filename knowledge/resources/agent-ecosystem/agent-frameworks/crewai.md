@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crewai"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "CrewAI"
 aliases: ["crewai", "CrewAI framework"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained with frequent patch releases; v1.15.51 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -202,156 +202,156 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:aiofiles for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiofiles~=24.1.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiosqlite~=0.21.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:crewai: PyPI requires_dist of crewai@1.15.52: click<9,>=8.1.7 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:crewai: PyPI requires_dist of crewai@1.15.52: httpx~=0.28.1 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:instructor for tech:crewai: PyPI requires_dist of crewai@1.15.52: instructor<1.16,>=1.3.3 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:jsonref for tech:crewai: PyPI requires_dist of crewai@1.15.52: jsonref~=1.1.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:crewai: PyPI requires_dist of crewai@1.15.52: mcp<2,>=1.30.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:oauthlib for tech:crewai: PyPI requires_dist of crewai@1.15.52: oauthlib<5,>=4.0.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:crewai: PyPI requires_dist of crewai@1.15.52: openai<3,>=2.30.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:openpyxl for tech:crewai: PyPI requires_dist of crewai@1.15.52: openpyxl~=3.1.5 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pdfplumber for tech:crewai: PyPI requires_dist of crewai@1.15.52: pdfplumber~=0.11.4 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:crewai: PyPI requires_dist of crewai@1.15.52: pydantic-settings<3,>=2.14.2 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:crewai: PyPI requires_dist of crewai@1.15.52: pydantic<2.13,>=2.11.9 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:crewai: PyPI requires_dist of crewai@1.15.52: pyjwt<3,>=2.15.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:crewai: PyPI requires_dist of crewai@1.15.52: python-dotenv<2,>=1.2.2 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:crewai: PyPI requires_dist of crewai@1.15.52: pyyaml~=6.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:crewai: PyPI requires_dist of crewai@1.15.52: regex~=2026.1.15 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:crewai: PyPI requires_dist of crewai@1.15.52: tokenizers<1,>=0.21 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:crewai: PyPI requires_dist of crewai@1.15.52: tomli-w~=1.1.0 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:crewai: PyPI requires_dist of crewai@1.15.52: tomli~=2.0.2 (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:aiocache for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiocache[memcached,redis]~=0.12.3; extra == "a2a" (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:httpx-sse for tech:crewai: PyPI requires_dist of crewai@1.15.52: httpx-sse~=0.4.0; extra == "a2a" (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:crewai: PyPI requires_dist of crewai@1.15.52: anthropic~=0.73.0; extra == "anthropic" (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:aiobotocore for tech:crewai: PyPI requires_dist of crewai@1.15.52: aiobotocore~=3.8.0; extra == "aws" (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:crewai: PyPI requires_dist of crewai@1.15.52: boto3~=1.43.46; extra == "aws" (source: https://pypi.org/pypi/crewai/json).'
-    source_url: https://pypi.org/pypi/crewai/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "Official crewai package manifest lists aiofiles~=24.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official crewai package manifest lists aiosqlite~=0.21.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official crewai package manifest lists click>=8.1.7,<9 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official crewai package manifest lists httpx~=0.28.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official crewai package manifest lists instructor>=1.3.3,<1.16 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official crewai package manifest lists jsonref~=1.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official crewai package manifest lists mcp>=1.30.0,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official crewai package manifest lists oauthlib>=4.0.0,<5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official crewai package manifest lists openai>=2.30.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official crewai package manifest lists openpyxl~=3.1.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official crewai package manifest lists pdfplumber~=0.11.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official crewai package manifest lists pydantic-settings>=2.14.2,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official crewai package manifest lists pydantic>=2.11.9,<2.13 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official crewai package manifest lists pyjwt>=2.15.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official crewai package manifest lists python-dotenv>=1.2.2,<2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official crewai package manifest lists pyyaml~=6.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official crewai package manifest lists regex~=2026.1.15 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official crewai package manifest lists tokenizers>=0.21,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official crewai package manifest lists tomli-w~=1.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official crewai package manifest lists tomli~=2.0.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official crewai package manifest lists aiocache[redis,memcached]~=0.12.3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official crewai package manifest lists httpx-sse~=0.4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official crewai package manifest lists anthropic~=0.73.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official crewai package manifest lists aiobotocore~=3.8.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official crewai package manifest lists boto3~=1.43.46 as a dependency."
+    source_url: "https://raw.githubusercontent.com/crewAIInc/crewAI/1.15.52/lib/crewai/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.15.52"
+    observed_at: "2026-12-15"
 unknowns:
   - "Enterprise platform pricing and hosted deployment limits are not captured here and change per vendor plan."
 spec:

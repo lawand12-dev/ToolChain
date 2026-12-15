@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:hangfire
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Hangfire"
 aliases: []
@@ -50,7 +50,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -84,13 +84,13 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Hangfire GitHub repository publishes Hangfire core under the GNU LGPL version 3.", source_url: https://github.com/hangfireio/hangfire, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Hangfire documentation covers job types, recurring jobs, dashboards, storage, and security.", source_url: https://docs.hangfire.io/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hangfireio/hangfire latest stable version 1.8.25 (accessed 2026-12-12).","source_url":"https://github.com/hangfireio/hangfire/releases/tag/v1.8.25","source_tier":"tier2_registry_advisory","version_scope":"1.8.25","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hangfire: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/hangfire.aspnetcore/index.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official hangfireio/hangfire release v1.8.25 confirms latest stable version 1.8.25.", source_url: "https://github.com/hangfireio/hangfire/releases/tag/v1.8.25", source_tier: "tier1_official_primary", version_scope: "1.8.25", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hangfireio/hangfire releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/hangfireio/hangfire/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:hangfire: pricing.tiers (source: https://www.hangfire.io/pricing).'
     source_url: https://www.hangfire.io/pricing

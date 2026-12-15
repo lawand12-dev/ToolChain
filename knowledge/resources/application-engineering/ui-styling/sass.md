@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sass"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sass"
 aliases: ["Dart Sass", "SCSS"]
@@ -41,7 +41,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,20 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:bootstrap"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bootstrap's customized builds compile its Sass sources with Sass."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:less"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are CSS preprocessors adding variables and mixins; Sass (SCSS) and Less differ in syntax and ecosystem."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -75,19 +89,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sass is distributed under the MIT License in the sass/dart-sass repository on GitHub.", source_url: "https://github.com/sass/dart-sass/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Sass describes its purpose, installation, and core APIs at the official site.", source_url: "https://sass-lang.com/install/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms sass latest stable version 1.109.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sass","source_tier":"tier2_registry_advisory","version_scope":"1.109.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:chokidar for tech:sass: npm registry dependencies of sass@1.109.0: chokidar ^5.0.0 (source: https://registry.npmjs.org/sass).'
-    source_url: https://registry.npmjs.org/sass
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official sass/dart-sass release 1.109.0 confirms latest stable version 1.109.0 (accessed 2026-12-12).", source_url: "https://github.com/sass/dart-sass/releases/tag/1.109.0", source_tier: "tier1_official_primary", version_scope: "1.109.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sass/dart-sass package.json manifest lists chokidar as a dependency of the Sass npm package."
+    source_url: "https://raw.githubusercontent.com/sass/dart-sass/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sass: versions.tracked_majors (source: https://github.com/sass/dart-sass/releases).'
-    source_url: https://github.com/sass/dart-sass/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sass/dart-sass releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/sass/dart-sass/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Bootstrap Sass documentation explains compiling custom Sass code to CSS with a Sass compiler for Bootstrap builds."
+    source_url: "https://getbootstrap.com/docs/5.3/customize/sass/"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Less site describes Less as extending CSS with dynamic behavior such as variables, mixins, operations and functions."
+    source_url: "https://lesscss.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest Dart Sass patch version at review time."
 spec:

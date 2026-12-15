@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:localai"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "LocalAI"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Drop-in local OpenAI-compatible server with pluggable backends (llama.cpp-class and others); pin image and model revisions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,6 +73,13 @@ fit:
 relationships:
   - {"target_id": "tech:ollama", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "CLI-first local model runner alternative to this OpenAI-compatible local server.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:llama-cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LocalAI commonly serves GGUF models through llama.cpp-class backends.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LocalAI documents Docker Compose installation and docker compose up deployment."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -82,19 +89,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mudler/LocalAI repository is MIT licensed and presents LocalAI as a local OpenAI-compatible AI server.", "source_url": "https://github.com/mudler/LocalAI", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LocalAI documentation covers running its local API server and loading models backends support.", "source_url": "https://localai.io/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mudler/LocalAI latest stable version 5.2.0 (accessed 2026-12-12).","source_url":"https://github.com/mudler/LocalAI/releases/tag/v5.2.0","source_tier":"tier2_registry_advisory","version_scope":"5.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:localai: versions.tracked_majors (source: https://github.com/mudler/LocalAI/releases).'
-    source_url: https://github.com/mudler/LocalAI/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official mudler/LocalAI release v5.2.0 confirms latest stable version 5.2.0.", source_url: "https://github.com/mudler/LocalAI/releases/tag/v5.2.0", source_tier: "tier1_official_primary", version_scope: "5.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mudler/LocalAI releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/mudler/LocalAI/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mudler/LocalAI/releases?per_page=100&page=1). github releases mudler/LocalAI: major 1 last tag v1.40.0 published 2023-10-30; major 3 first tag…'
-    source_url: https://api.github.com/repos/mudler/LocalAI/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mudler/LocalAI releases page lists versioned releases."
+    source_url: "https://github.com/mudler/LocalAI/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official LocalAI README shows installing with a Docker Compose file and running docker compose up -d, keeping models and settings in named volumes."
+    source_url: "https://github.com/mudler/LocalAI"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Backend support (chat, embeddings, speech, vision) varies by release and model; pin the image and model revisions together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

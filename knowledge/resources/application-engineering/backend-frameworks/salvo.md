@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:salvo"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Salvo (Rust)"
 aliases: ["Salvo"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:axum", relation: "alternative_to", status: "conditional", conditions: "Axum composes Tower services and extractors on Tokio; Salvo unifies handlers and middleware on Hyper with more built-ins.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:rocket", relation: "alternative_to", status: "conditional", conditions: "Rocket uses macro-declared routes and guards; Salvo uses handler pipeline routing with built-in OpenAPI and HTTP/3 support.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Salvo is added to Rust projects as a Cargo dependency with cargo add salvo."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Salvo is distributed under MIT OR Apache-2.0 terms in the salvo-rs/salvo repository on GitHub.", source_url: "https://github.com/salvo-rs/salvo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Salvo documentation describes routing, the handler and middleware model, OpenAPI, HTTP/2 and HTTP/3, and TLS features.", source_url: "https://salvo.rs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms salvo-rs/salvo latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://github.com/salvo-rs/salvo/releases/tag/v1.3.0","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:salvo: versions.tracked_majors (source: https://crates.io/api/v1/crates/salvo/versions).'
-    source_url: https://crates.io/api/v1/crates/salvo/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official salvo-rs/salvo release v1.3.0 confirms latest stable version 1.3.0 (accessed 2026-12-12).", source_url: "https://github.com/salvo-rs/salvo/releases/tag/v1.3.0", source_tier: "tier1_official_primary", version_scope: "1.3.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official salvo-rs/salvo releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/salvo-rs/salvo/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Salvo README quick start installs Salvo into a Cargo project with cargo add salvo."
+    source_url: "https://github.com/salvo-rs/salvo/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Salvo releases."
   - "Salvo feature-crate version alignment specifics were not pinned here."

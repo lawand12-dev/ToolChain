@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:minikube"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Minikube"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream under Kubernetes SIGs; minikube releases track Kubernetes versions frequently."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,18 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms kubernetes/minikube latest stable version 1.39.0 (accessed 2026-12-12)."
-    source_url: https://github.com/kubernetes/minikube/releases/tag/v1.39.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official kubernetes/minikube release v1.39.0 confirms latest stable version 1.39.0."
+    source_url: "https://github.com/kubernetes/minikube/releases/tag/v1.39.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.39.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:minikube: versions.tracked_majors (source: https://github.com/kubernetes/minikube/releases).'
-    source_url: https://github.com/kubernetes/minikube/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official kubernetes/minikube releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/kubernetes/minikube/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Minikube (and bundled Kubernetes) release number is not pinned here; check kubernetes/minikube releases before pinning in CI."
 spec:

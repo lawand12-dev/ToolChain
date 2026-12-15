@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:superagi
-record_revision: 1
+record_revision: 2
 kind: framework
 name: SuperAGI
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "Recorded as maintenance rather than active: ongoing release cadence was not pinned in this verification, so check the repository before committing to it."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -70,6 +70,20 @@ relationships:
   conditions: Both build autonomous tool-using agents; SuperAGI centres a Python platform with a management UI, ElizaOS centres persona-driven TypeScript agents.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:docker"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "SuperAGI local installation runs its services with Docker Compose per the README."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:postgresql"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The SuperAGI docker-compose stack includes a PostgreSQL 15 service that its backend services depend on."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -89,12 +103,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms TransformerOptimus/SuperAGI latest stable version 0.0.14 (accessed 2026-12-12)."
-  source_url: https://github.com/TransformerOptimus/SuperAGI/releases/tag/v0.0.14
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official TransformerOptimus/SuperAGI GitHub release v0.0.14 confirms latest stable version 0.0.14."
+  source_url: "https://github.com/TransformerOptimus/SuperAGI/releases/tag/v0.0.14"
+  source_tier: "tier1_official_primary"
   version_scope: "0.0.14"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official SuperAGI README installation steps state to ensure Docker is installed and run docker compose -f docker-compose.yaml up --build."
+  source_url: "https://github.com/TransformerOptimus/SuperAGI/blob/main/README.MD"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official SuperAGI docker-compose file defines a super__postgres service using the postgres:15 image, with backend services depending on super__postgres."
+  source_url: "https://github.com/TransformerOptimus/SuperAGI/blob/main/docker-compose.yaml"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Upstream maintenance cadence was not pinned; software_status records maintenance rather than claiming active development.
 spec:

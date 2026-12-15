@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hoppscotch"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Hoppscotch"
 aliases: ["Hoppscotch API client"]
@@ -51,7 +51,7 @@ software_status:
   note: "Actively maintained with calendar-versioned releases; 2026.11.1 verified on 2026-12-11 via GitHub releases and Docker Hub tag."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "calver"
@@ -169,54 +169,54 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:axios for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: axios 1.19.0 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: chalk 5.6.2 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: commander 14.0.3 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:papaparse for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: papaparse 5.6.0 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:qs for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: qs 6.15.3 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: semver 7.8.5 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tough-cookie for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: tough-cookie 6.0.2 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:hoppscotch: npm registry dependencies of @hoppscotch/cli@0.31.4: zod 3.25.32 (source: https://registry.npmjs.org/%40hoppscotch%2Fcli).'
-    source_url: https://registry.npmjs.org/%40hoppscotch%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists axios 1.19.0 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists chalk 5.6.2 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists commander 14.0.3 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists papaparse 5.6.0 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists qs 6.15.3 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists semver 7.8.5 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists tough-cookie 6.0.2 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official @hoppscotch/cli package.json at hoppscotch tag 2026.11.1 lists zod 3.25.32 as a dependency of @hoppscotch/cli 0.31.4."
+    source_url: "https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.31.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact Hoppscotch Cloud free/paid tier limits and enterprise SSO terms change over time; verify on hoppscotch.io/pricing before procurement."
 spec:

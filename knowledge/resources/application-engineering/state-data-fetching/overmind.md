@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:overmind"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Overmind"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Overmind is a mature, low-churn state library; check current release activity before standardizing new work on it."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -190,25 +190,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The overmindjs/overmind repository distributes Overmind under the MIT License.", source_url: "https://github.com/overmindjs/overmind", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Overmind site presents Overmind as a state management library for complex TypeScript applications.", source_url: "https://overmindjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms overmind latest stable version 28.2.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/overmind","source_tier":"tier2_registry_advisory","version_scope":"28.2.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:overmind: versions.tracked_majors (source: https://registry.npmjs.org/overmind).'
-    source_url: https://registry.npmjs.org/overmind
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official cerebral/overmind release tag v2025-12-05_1709 points to the commit published to npm as overmind version 28.2.1.", source_url: "https://github.com/cerebral/overmind/releases/tag/v2025-12-05_1709", source_tier: "tier1_official_primary", version_scope: "28.2.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cerebral/overmind releases page publishes the Overmind release history used for tracked majors."
+    source_url: "https://github.com/cerebral/overmind/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:overmind: npm registry dependencies of overmind@28.2.1: ^2.8.1 (source: https://registry.npmjs.org/overmind).'
-    source_url: https://registry.npmjs.org/overmind
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cerebral/overmind packages/overmind/package.json at v2025-12-05_1709 lists tslib ^2.8.1 as a dependency of overmind."
+    source_url: "https://github.com/cerebral/overmind/blob/v2025-12-05_1709/packages/overmind/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/overmind). npm time: major 0 last published 2013-08-08; major 1 first published 2018-07-17; zero publishes since || npm time: major 1 last publis…'
-    source_url: https://registry.npmjs.org/overmind
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cerebral/overmind releases page publishes the Overmind release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/cerebral/overmind/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable overmind version was not pinned in this revision; check official Overmind releases."
   - "Exact framework binding package versions were not pinned; check the binding you install."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uptrace"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Uptrace"
 aliases: []
@@ -43,7 +43,7 @@ software_status:
   note: "Self-hosted backend plus hosted/commercial tiers exist; license boundary between open core and commercial features is recorded as unknown here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -84,6 +84,13 @@ relationships:
     conditions: "Self-hosted OTLP observability alternative to SigNoz for teams preferring Uptrace's ClickHouse-based backend and deployment model."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:clickhouse"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Uptrace is built on ClickHouse per its official site."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -103,36 +110,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "main"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms uptrace/uptrace latest stable version 2.2.0 and license AGPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/uptrace/uptrace/releases/tag/v2.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official uptrace/uptrace release tag v2.2.0 confirms latest stable version 2.2.0."
+    source_url: "https://github.com/uptrace/uptrace/releases/tag/v2.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.2.0"
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: "Official pricing page states: Pricing highlights: Uptrace Cloud free up to 50 GB/month then from $0.075/GB (slider text; another section states rates start at $0.10/GB), and FAQ says self-host Community Edition free forever; amounts are as shown on the…"
     source_url: https://uptrace.dev/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:uptrace: versions.tracked_majors (source: https://github.com/uptrace/uptrace/releases).'
-    source_url: https://github.com/uptrace/uptrace/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official uptrace/uptrace releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/uptrace/uptrace/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:uptrace: pricing.tiers (source: https://uptrace.dev/pricing).'
     source_url: https://uptrace.dev/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/uptrace/uptrace/releases?per_page=100&page=1). github releases uptrace/uptrace: major 0 last tag v0.2.16 published 2022-06-08; major 2 first ta…'
-    source_url: https://api.github.com/repos/uptrace/uptrace/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official uptrace/uptrace releases page lists versioned releases with their publication dates."
+    source_url: "https://github.com/uptrace/uptrace/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Uptrace site states Uptrace is built on OpenTelemetry and ClickHouse."
+    source_url: "https://uptrace.dev/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX licensing for every Uptrace component/tier and current cloud pricing are not pinned here; verify on the official repository LICENSE and pricing pages before redistribution or budgeting."
 spec:

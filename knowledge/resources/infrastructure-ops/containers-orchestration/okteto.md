@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:okteto"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Okteto"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: "Apache-2.0 CLI upstream (okteto/okteto) plus a separate commercial platform; exact platform release cadence is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -87,6 +87,13 @@ relationships:
     conditions: "Alternative live-reload development loop: Okteto syncs code into an in-cluster Development Container, where Tilt instead builds/runs workloads locally against a cluster."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Define Okteto environments reusing existing Helm charts through the Okteto manifest."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -106,18 +113,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms okteto/okteto latest stable version 3.26.0 (accessed 2026-12-12)."
-    source_url: https://github.com/okteto/okteto/releases/tag/3.26.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official okteto/okteto release 3.26.0 confirms latest stable version 3.26.0."
+    source_url: "https://github.com/okteto/okteto/releases/tag/3.26.0"
+    source_tier: "tier1_official_primary"
     version_scope: "3.26.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:okteto: versions.tracked_majors (source: https://github.com/okteto/okteto/releases).'
-    source_url: https://github.com/okteto/okteto/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official okteto/okteto releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/okteto/okteto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Okteto README states the versioned Okteto manifest reuses existing Helm charts, Docker Compose files or Kubernetes manifests, and the Okteto Platform requires installation of the Okteto Helm Chart."
+    source_url: "https://raw.githubusercontent.com/okteto/okteto/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:okteto: pricing.tiers (source: https://www.okteto.com/pricing/).'
     source_url: https://www.okteto.com/pricing/

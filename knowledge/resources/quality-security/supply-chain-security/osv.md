@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:osv"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OSV.dev"
 aliases: ["open-source-vulnerabilities"]
@@ -28,7 +28,7 @@ software_status:
   note: "Distributed OSV-schema database with live REST API (query by version/package or commit, batch queries) plus downloadable ecosystem data."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {"target_id": "tech:grype", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Grype-style scanners match discovered packages against vulnerability sources such as OSV records for gating.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:dep-scan", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "dep-scan and similar local scanners complement OSV lookups when building SBOM vulnerability reports in CI.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:osv-scanner"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OSV-Scanner finds vulnerabilities in project dependencies against OSV records."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -60,14 +67,20 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "OSV.dev is published by Google as an open-source vulnerability database/service; no SPDX licence is pinned for it here.", "source_url": "https://github.com/google/osv.dev", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official OSV API documentation describes query endpoints by package version and commit in the OSV schema.", "source_url": "https://google.github.io/osv.dev/api/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms google/osv.dev latest stable version 0.1.3 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/google/osv.dev/releases/tag/v0.1.3","source_tier":"tier2_registry_advisory","version_scope":"0.1.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "GitHub repository license metadata lists Apache-2.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/google/osv.dev", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:osv: versions.tracked_majors (source: https://github.com/google/osv.dev/releases).'
-    source_url: https://github.com/google/osv.dev/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official google/osv.dev release v0.1.3 confirms latest stable version 0.1.3.", source_url: "https://github.com/google/osv.dev/releases/tag/v0.1.3", source_tier: "tier1_official_primary", version_scope: "0.1.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official google/osv.dev repository publishes the OSV.dev service under the Apache-2.0 license.", source_url: "https://github.com/google/osv.dev", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official google/osv.dev releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/google/osv.dev/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official OSV-Scanner site describes using OSV-Scanner to find existing vulnerabilities affecting a project's dependencies."
+    source_url: "https://google.github.io/osv-scanner/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact API rate limits and terms for production workloads were not pinned here; check official OSV API docs."
   - "Record coverage and import quality vary by ecosystem/source; verify critical ecosystems against the pinned data snapshot."

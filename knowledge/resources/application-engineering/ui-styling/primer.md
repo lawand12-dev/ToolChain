@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:primer"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Primer (GitHub)"
 aliases: ["Primer CSS", "Primer Design System"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -102,6 +102,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Primer React components are the React implementation of the Primer design system alongside this CSS package.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap is a general CSS framework; Primer CSS implements GitHub's specific design system.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mui"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Primer and MUI both provide React component libraries and design systems; Primer implements the GitHub design system."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -111,19 +118,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Primer CSS is distributed under the MIT License in the primer/css repository on GitHub.", source_url: "https://github.com/primer/css/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Primer site presents Primer as GitHub's design system with CSS and React component packages and design tokens.", source_url: "https://primer.style", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @primer/css latest stable version 22.3.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@primer%2fcss","source_tier":"tier2_registry_advisory","version_scope":"22.3.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:primer: versions.tracked_majors (source: https://registry.npmjs.org/%40primer%2Fcss).'
-    source_url: https://registry.npmjs.org/%40primer%2Fcss
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official primer/css release v22.3.4 confirms latest stable version 22.3.4 of Primer CSS.", source_url: "https://github.com/primer/css/releases/tag/v22.3.4", source_tier: "tier1_official_primary", version_scope: "22.3.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official primer/css releases page publishes the Primer CSS release history used for tracked majors."
+    source_url: "https://github.com/primer/css/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40primer%2Fcss). npm time: major 12 last published 2019-09-24; major 16 first published 2021-03-10; zero publishes since || npm time: major 13 l…'
-    source_url: https://registry.npmjs.org/%40primer%2Fcss
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official primer/css releases page lists versioned Primer CSS releases."
+    source_url: "https://github.com/primer/css/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official MUI site presents MUI as a React component library."
+    source_url: "https://mui.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Primer releases."
   - "Which Primer packages your stack needs (@primer/css vs @primer/react) was not pinned in this revision."

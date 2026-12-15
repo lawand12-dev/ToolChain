@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rubocop"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "RuboCop"
 aliases: ["rubocop-linter"]
@@ -39,7 +39,7 @@ software_status:
   note: "Cops cover Lint/Style/Layout/Metrics; department config lives in .rubocop.yml, autocorrect via rubocop -a."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,13 @@ relationships:
     conditions: "Compare RuboCop's Ruby cops with ESLint's JavaScript/TypeScript rule linter."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:rubygems"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RuboCop is distributed and installed as a RubyGem with gem install rubocop."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "RubyGems"
@@ -96,18 +103,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rubocop/rubocop latest stable version 1.93.0 (accessed 2026-12-12)."
-    source_url: https://github.com/rubocop/rubocop/releases/tag/v1.93.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rubocop/rubocop release v1.93.0 confirms version 1.93.0 in this record."
+    source_url: "https://github.com/rubocop/rubocop/releases/tag/v1.93.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.93.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rubocop: versions.tracked_majors (source: https://github.com/rubocop/rubocop/releases).'
-    source_url: https://github.com/rubocop/rubocop/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rubocop/rubocop releases page publishes the RuboCop release history used for tracked majors."
+    source_url: "https://github.com/rubocop/rubocop/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official RubyGems site describes RubyGems as a package manager for Ruby libraries and applications."
+    source_url: "https://rubygems.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable RuboCop version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Extension gems (rubocop-rails/-rspec) version independently; pin them with core."

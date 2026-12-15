@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:segment-analytics-next"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Analytics Next"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@segment/analytics-next", github_repo: "segmentio/analytics-next"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://www.twilio.com/docs/segment/connections/sources/catalog/libraries/website/javascript"
   repository: "https://github.com/segmentio/analytics-next"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.84.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.84.4", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2021-02-09"}]}
 fit:
   use_when:
@@ -52,33 +52,33 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @segment/analytics-next version 1.84.4 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@segment%2fanalytics-next", "source_tier": "tier2_registry_advisory", "version_scope": "1.84.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,990,475 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@segment/analytics-next", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @segment/analytics-next module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40segment%2Fanalytics-next","source_tier":"tier2_registry_advisory","version_scope":"1.84.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:segment-analytics-next: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40segment%2Fanalytics-next).'
-    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-next
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official @segment/analytics-next package.json declares the MIT license.", source_url: "https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json", source_tier: "tier1_official_primary", version_scope: "1.84.4", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official segmentio/analytics-next repository presents the monorepo for Segment JavaScript and TypeScript SDKs including @segment/analytics-next for web browsers.", source_url: "https://github.com/segmentio/analytics-next", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @segment/analytics-next package.json declares main ./dist/cjs/index.js and module ./dist/pkg/index.js.", source_url: "https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json", source_tier: "tier1_official_primary", version_scope: "1.84.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official segmentio/analytics-next repository is the project repository for @segment/analytics-next."
+    source_url: "https://github.com/segmentio/analytics-next"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:js-cookie for tech:segment-analytics-next: npm registry dependencies of @segment/analytics-next@1.84.4: ^3.0.7 (source: https://registry.npmjs.org/%40segment%2Fanalytics-next).'
-    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:node-fetch for tech:segment-analytics-next: npm registry dependencies of @segment/analytics-next@1.84.4: ^2.6.7 (source: https://registry.npmjs.org/%40segment%2Fanalytics-next).'
-    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:segment-analytics-next: npm registry dependencies of @segment/analytics-next@1.84.4: ^2.4.1 (source: https://registry.npmjs.org/%40segment%2Fanalytics-next).'
-    source_url: https://registry.npmjs.org/%40segment%2Fanalytics-next
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @segment/analytics-next packages/browser/package.json lists js-cookie ^3.0.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.84.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official @segment/analytics-next packages/browser/package.json lists node-fetch ^2.6.7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.84.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @segment/analytics-next packages/browser/package.json lists tslib ^2.4.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.84.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:
@@ -124,7 +124,7 @@ See the upstream documentation; this record intentionally does not reproduce ups
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | npm registry lists @segment/analytics-next version 1.84.4 under license MIT (accessed 2026-12-12). | registry.npmjs.org/@segment%2fanalytics-next | 2026-12-12 |
-| `ev-002` | Demand evidence: 2,990,475 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/@segment/analytics-next | 2026-12-12 |
+| `ev-001` | Official @segment/analytics-next package.json declares the MIT license. | https://raw.githubusercontent.com/segmentio/analytics-next/HEAD/packages/browser/package.json | 2026-12-15 |
+| `ev-002` | Official segmentio/analytics-next repository presents the monorepo for Segment JavaScript and TypeScript SDKs including @segment/analytics-next for web browsers. | https://github.com/segmentio/analytics-next | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

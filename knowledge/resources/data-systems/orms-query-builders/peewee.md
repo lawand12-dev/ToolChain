@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:peewee
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Peewee"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -113,61 +113,61 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Peewee GitHub repository publishes Peewee under the MIT License.", source_url: https://github.com/coleifer/peewee, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Peewee documentation covers models, queries, transactions, and schema migrations (playhouse).", source_url: https://peewee.readthedocs.io/en/latest/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms coleifer/peewee latest stable version 4.5.3 (accessed 2026-12-12).","source_url":"https://github.com/coleifer/peewee/releases/tag/4.5.3","source_tier":"tier2_registry_advisory","version_scope":"4.5.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:peewee: versions.tracked_majors (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pymysql for tech:peewee: PyPI requires_dist of peewee@4.5.3: pymysql; extra == "mysql" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:psycopg2-binary for tech:peewee: PyPI requires_dist of peewee@4.5.3: psycopg2-binary; extra == "postgres" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:peewee: PyPI requires_dist of peewee@4.5.3: psycopg[binary]; extra == "psycopg3" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:peewee: PyPI requires_dist of peewee@4.5.3: aiosqlite; extra == "aiosqlite" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:peewee: PyPI requires_dist of peewee@4.5.3: greenlet; extra == "aiosqlite" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:aiomysql for tech:peewee: PyPI requires_dist of peewee@4.5.3: aiomysql; extra == "aiomysql" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:asyncpg for tech:peewee: PyPI requires_dist of peewee@4.5.3: asyncpg; extra == "asyncpg" (source: https://pypi.org/pypi/peewee/json).'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/peewee/json). pypi releases: major 0 last published 2012-07-03; major 3 first published 2018-01-29; zero publishes since || pypi releases: major 1 las…'
-    source_url: https://pypi.org/pypi/peewee/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official coleifer/peewee release 4.5.3 confirms latest stable version 4.5.3.", source_url: "https://github.com/coleifer/peewee/releases/tag/4.5.3", source_tier: "tier1_official_primary", version_scope: "4.5.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official coleifer/peewee releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/coleifer/peewee/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency pymysql."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency psycopg2-binary."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency psycopg."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency aiosqlite."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency greenlet."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency aiomysql."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official coleifer/peewee pyproject.toml at tag 4.5.3 lists dependency asyncpg."
+    source_url: "https://github.com/coleifer/peewee/blob/4.5.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.5.3"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official coleifer/peewee releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/coleifer/peewee/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Peewee playhouse extension availability and version upgrade guidance were not verified in this record."

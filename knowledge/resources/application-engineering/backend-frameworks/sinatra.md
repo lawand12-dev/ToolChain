@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sinatra"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Sinatra"
 aliases: ["Sinatra Ruby", "Sinatra Framework"]
@@ -29,13 +29,13 @@ software_status:
   note: "Modern Sinatra runs on Rack; a Rack server such as Puma/Rackup is configured alongside it."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "4.2.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": "2026-11-17"}]
 fit:
   use_when:
     - {statement: "You need a small Ruby web app, internal tool, webhook, or API defined by concise route blocks on Rack.", evidence_ids: ["ev-002"]}

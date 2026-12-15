@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:spring-ai
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Spring AI
 aliases:
@@ -49,7 +49,7 @@ software_status:
   note: Java Spring AI framework from the Spring project; exact latest version and starter artefacts were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -90,6 +90,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:spring-boot"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Use the Spring Boot version mapped to the Spring AI branch in the official README compatibility table."
+  status: "verified"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:openai-api"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "When choosing the OpenAI model provider, add the OpenAI dependency and spring.ai.openai.api-key property."
+  status: "conditional"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -111,12 +125,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms spring-projects/spring-ai latest stable version 2.1.0 (accessed 2026-12-12)."
-  source_url: https://github.com/spring-projects/spring-ai/releases/tag/v2.1.0
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official spring-projects/spring-ai release v2.1.0 corresponds to recorded latest stable version 2.1.0."
+  source_url: "https://github.com/spring-projects/spring-ai/releases/tag/v2.1.0"
+  source_tier: "tier1_official_primary"
   version_scope: "2.1.0"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Spring AI README includes a Spring Boot version compatibility table mapping Spring AI branches to Spring Boot versions."
+  source_url: "https://raw.githubusercontent.com/spring-projects/spring-ai/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.1.x"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Spring AI README getting started instructs creating a project with the Spring Web and OpenAI dependencies, setting spring.ai.openai.api-key, and injecting the auto-configured ChatClient.Builder."
+  source_url: "https://raw.githubusercontent.com/spring-projects/spring-ai/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Which providers and vector stores your chosen artefacts support was not pinned here.
 spec:

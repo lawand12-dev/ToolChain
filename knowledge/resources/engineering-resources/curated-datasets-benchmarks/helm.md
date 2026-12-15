@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:helm"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Stanford HELM"
 aliases: ["HELM", "crfm-helm", "Holistic Evaluation of Language Models"]
@@ -20,7 +20,7 @@ external_ids:
   context7_id: "/stanford-crfm/helm"
 links:
   official_site: "https://crfm.stanford.edu/helm/"
-  documentation: null
+  documentation: "https://crfm-helm.readthedocs.io/"
   repository: "https://github.com/stanford-crfm/helm"
   changelog: "https://github.com/stanford-crfm/helm/releases"
   security_advisories: null
@@ -41,7 +41,7 @@ software_status:
   note: "Maintained by Stanford CRFM and contributors; v0.5.16 verified on 2026-12-11 via GitHub releases and PyPI crfm-helm 0.5.16."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: "semver"

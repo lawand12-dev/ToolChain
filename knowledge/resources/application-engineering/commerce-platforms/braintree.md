@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:braintree"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Braintree"
 aliases:
@@ -30,7 +30,7 @@ pricing:
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["JavaScript", "TypeScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server SDK for the Braintree gateway (a PayPal service); hosted processing terms govern transactions."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.41.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-05-01"},{"major":"1","status":"eol","released_at":"2012-02-10","snapshot_path":"knowledge/versions/tech-braintree/1.md","migration_url":"https://registry.npmjs.org/braintree"},{"major":"2","status":"unknown","released_at":"2017-02-09"},{"major":"3","status":"current","released_at":"2020-09-15"}]}
 fit:
   use_when:
@@ -57,31 +57,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "The braintree/braintree_node repository is the official Braintree Node.js library for server-side payment processing.", source_url: "https://github.com/braintree/braintree_node", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Braintree official developer docs describe Drop-in/Hosted Fields tokenization, transactions, webhooks, and sandbox testing.", source_url: "https://developer.paypal.com/braintree/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms braintree latest stable version 3.41.1 and license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/braintree","source_tier":"tier2_registry_advisory","version_scope":"3.41.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:braintree: versions.tracked_majors (source: https://registry.npmjs.org/braintree).'
-    source_url: https://registry.npmjs.org/braintree
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official braintree/braintree_node release 3.41.1 confirms latest stable version 3.41.1.", source_url: "https://github.com/braintree/braintree_node/releases/tag/3.41.1", source_tier: "tier1_official_primary", version_scope: "3.41.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official braintree/braintree_node releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/braintree/braintree_node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official braintree package manifest at 3.41.1 declares dependency xml2js 0.5.0."
+    source_url: "https://raw.githubusercontent.com/braintree/braintree_node/3.41.1/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:xml2js for tech:braintree: npm registry dependencies of braintree@3.41.1: 0.5.0 (source: https://registry.npmjs.org/braintree).'
-    source_url: https://registry.npmjs.org/braintree
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official braintree/braintree_node releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/braintree/braintree_node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/braintree). npm time: major 0 last published 2012-02-01; major 2 first published 2015-12-02; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/braintree
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official PayPal Braintree fees page describes Braintree pricing and fees."
+    source_url: "https://www.paypal.com/us/enterprise/paypal-braintree-fees"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: context draft applied to tech:braintree: pricing.tiers (source: https://www.paypal.com/us/enterprise/paypal-braintree-fees).'
-    source_url: https://www.paypal.com/us/enterprise/paypal-braintree-fees
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SDK licence text in the repository was not pinned in this revision; hosted Braintree terms govern processing."
   - "Current per-transaction and gateway fee schedules were not pinned; verify on the official Braintree site."

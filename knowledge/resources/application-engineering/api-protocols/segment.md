@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:segment"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Segment (Twilio Segment)"
 aliases:
@@ -33,8 +33,8 @@ pricing:
 platforms: ["cloud", "linux", "macos", "windows", "ios", "android"]
 languages: ["TypeScript", "JavaScript", "Python", "Java", "Swift", "Kotlin", "Ruby", "PHP"]
 software_status: {state: "active", replaced_by: null, note: "Hosted customer data infrastructure: collection sources and destination routing are vendor-operated; not self-hostable as a service."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: "6.2.0", lts: null, tracked_majors: []}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: "6.2.0", lts: null, tracked_majors: [{major: "6", status: "current", released_at: null}]}
 fit:
   use_when:
     - {statement: "Product apps that must send one consistent event taxonomy to many analytics, marketing, and warehouse destinations.", evidence_ids: ["ev-002"]}
@@ -64,7 +64,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Twilio Segment official documentation describes Sources collecting identify/track/page/screen calls and routing them to connected destinations.", source_url: "https://segment.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Segment official site describes its customer data platform for unifying event data and forwarding it to warehouses and downstream tools.", source_url: "https://segment.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @segment/analytics-node license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@segment%2fanalytics-node","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official analytics-node package manifest states license MIT and version 6.2.0.", source_url: "https://raw.githubusercontent.com/segmentio/analytics-node/master/package.json", source_tier: "tier1_official_primary", version_scope: "6.2.0", observed_at: "2026-12-15"}
   - id: ev-004
     claim: 'Staging draft evidence: relationship requires tech:jose for tech:segment: npm registry dependencies of @segment/analytics-node@3.1.0: jose ^5.1.0 (source: https://registry.npmjs.org/%40segment%2Fanalytics-node).'
     source_url: https://registry.npmjs.org/%40segment%2Fanalytics-node
@@ -77,12 +77,12 @@ evidence:
     source_tier: tier2_registry_advisory
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:segment: versions.latest_stable (source: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0).'
-    source_url: https://github.com/segmentio/analytics-node/releases/tag/v6.2.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official segmentio/analytics-node release v6.2.0 confirms version 6.2.0."
+    source_url: "https://github.com/segmentio/analytics-node/releases/tag/v6.2.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.2.0"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:segment: pricing.tiers (source: https://www.twilio.com/en-us/products/connections/pricing).'
     source_url: https://www.twilio.com/en-us/products/connections/pricing

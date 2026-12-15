@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:statamic"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Statamic"
 aliases: ["Statamic CMS"]
@@ -39,7 +39,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,32 +83,32 @@ security:
 evidence:
   - {id: "ev-001", claim: "Statamic CMS is distributed under its own LICENSE.md in statamic/cms, so no single SPDX identifier is claimed here.", source_url: "https://github.com/statamic/cms/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Statamic documentation covers installation, collections, entries, the control panel, Antlers templating, and headless/API delivery.", source_url: "https://statamic.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms statamic/cms latest stable version 6.44.3 (accessed 2026-12-12).","source_url":"https://github.com/statamic/cms/releases/tag/v6.44.3","source_tier":"tier2_registry_advisory","version_scope":"6.44.3","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official statamic/cms release v6.44.3 publishes Statamic version 6.44.3.", source_url: "https://github.com/statamic/cms/releases/tag/v6.44.3", source_tier: "tier1_official_primary", version_scope: "6.44.3", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Pro licence is $349 USD per site including one year of updates ($99 USD/year for updates after that); free to use while in development, per official Statamic pricing page. (accessed 2026-12-12).", "source_url": "https://statamic.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:statamic: versions.tracked_majors (source: https://github.com/statamic/cms/releases).'
-    source_url: https://github.com/statamic/cms/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official statamic/cms releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/statamic/cms/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official statamic/cms LICENSE.md sets out Statamic licence terms restricting each licensed copy to one production environment."
+    source_url: "https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:statamic: license.spdx (source: https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/statamic/cms/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:statamic: pricing.tiers (source: https://statamic.com/pricing).'
     source_url: https://statamic.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/statamic/releases/4). endoflife.date product ''statamic'' (https://endoflife.date/api/v1/products/statamic), latest cycle ''6'', observed…'
-    source_url: https://endoflife.date/api/v1/products/statamic/releases/4
-    source_tier: tier2_registry_advisory
+  - id: "ev-008"
+    claim: "Official statamic/cms releases page publishes the 6.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/statamic/cms/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Statamic releases."
   - "Current Statamic production licensing tiers were not verified in this revision."

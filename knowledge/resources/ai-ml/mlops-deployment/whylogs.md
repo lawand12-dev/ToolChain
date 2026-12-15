@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:whylogs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "WhyLogs"
 aliases: ["WhyLogs (WhyLabs)"]
@@ -41,7 +41,7 @@ software_status:
   note: "Lightweight statistical data profiles (sketches) for drift/quality tracking, local or streamed to WhyLabs."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -135,103 +135,103 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The whylabs/whylogs repository is Apache-2.0 licensed and presents WhyLogs data logging.", "source_url": "https://github.com/whylabs/whylogs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "WhyLogs documentation covers profiling datasets and tracking drift over time.", "source_url": "https://whylogs.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms whylogs latest stable version 1.6.4 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/whylogs/json","source_tier":"tier2_registry_advisory","version_scope":"1.6.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:whylogs: versions.tracked_majors (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:whylogs: PyPI requires_dist of whylogs: Pillow<11,>=10.1.0 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:backoff for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: backoff<3.0.0,>=2.2.1 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:boto3 for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: boto3<2.0.0,>=1.22.13; python_version >= "3.8" and (extra == "s3" or extra == "all") (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: importlib-metadata<4.3; python_version < "3.8" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: ipython; extra == "viz" or extra == "all" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:whylogs: PyPI requires_dist of whylogs: numpy>=1.23.2 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: orjson<4.0.0,>=3.8.10; extra == "proc" or extra == "proc-mp" or extra == "all" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: pandas; extra == "datasets" or extra == "proc" or extra == "proc-mp" or extra == "all" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:platformdirs for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: platformdirs<4.0.0,>=3.5.0 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: protobuf>=3.19.4 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: pyarrow<13,>=8.0.0; extra == "spark" or extra == "all" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: requests<3.0,>=2.27 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:whylogs: PyPI requires_dist of whylogs: scikit-learn<2.0.0,>=1.0.2 (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: scipy>=1.5; python_version < "3.11" and (extra == "viz" or extra == "all") (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:whylogs: PyPI requires_dist of whylogs@1.6.4: sphinx; extra == "docs" (source: https://pypi.org/pypi/whylogs/json).'
-    source_url: https://pypi.org/pypi/whylogs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official whylabs/whylogs release v1.6.4 confirms latest stable version 1.6.4.", source_url: "https://github.com/whylabs/whylogs/releases/tag/v1.6.4", source_tier: "tier1_official_primary", version_scope: "1.6.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official whylabs/whylogs releases page publishes the WhyLogs release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/whylabs/whylogs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares Pillow (>=10.1.0, <11)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares backoff (^2.2.1)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares boto3 (^1.22.13)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares importlib-metadata (<4.3)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares ipython (*)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares numpy (*)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares orjson (^3.8.10)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares pandas (*)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares platformdirs (^3.5.0)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares protobuf (>=3.19.4)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares pyarrow (>=8.0.0, <13)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares requests (^2.27)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares scikit-learn (^1.0.2)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares scipy (>=1.5)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official whylabs/whylogs python/pyproject.toml at tag v1.6.4 declares sphinx (*)."
+    source_url: "https://github.com/whylabs/whylogs/blob/v1.6.4/python/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Profiling APIs and profile formats evolve across majors; pin whylogs and snapshot expected profile schemas."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

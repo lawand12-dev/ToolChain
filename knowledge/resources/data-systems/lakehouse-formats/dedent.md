@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dedent"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dedent"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "dedent", github_repo: "dmnd/dedent"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/dmnd/dedent"
   repository: "https://github.com/dmnd/dedent"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.7.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.7.2", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-01-13"}, {major: "1", status: "current", released_at: "2023-07-02"}]}
 fit:
   use_when:
@@ -56,39 +56,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists dedent version 1.7.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/dedent", "source_tier": "tier2_registry_advisory", "version_scope": "1.7.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 100,341,596 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/dedent", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms dedent module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/dedent","source_tier":"tier2_registry_advisory","version_scope":"1.7.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dedent: maintainer.name, maintainer.type (source: https://registry.npmjs.org/dedent).'
-    source_url: https://registry.npmjs.org/dedent
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official dmnd/dedent LICENSE.md at v1.7.2 states MIT license terms.", source_url: "https://github.com/dmnd/dedent/blob/v1.7.2/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "1.7.2", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dmnd/dedent releases page publishes versioned releases and release activity for dedent.", source_url: "https://github.com/dmnd/dedent/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official dmnd/dedent release v1.7.2 confirms latest stable version 1.7.2.", source_url: "https://github.com/dmnd/dedent/releases/tag/v1.7.2", source_tier: "tier1_official_primary", version_scope: "1.7.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dmnd/dedent repository contains the dedent source code and project documentation."
+    source_url: "https://github.com/dmnd/dedent"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:commitizen for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:commitizen -requires(unknown)-> tech:dedent (ev-004 on tech:commitizen); re-fetched evidence_url 2026-12-14 (HTTP 200):…'
-    source_url: https://registry.npmjs.org/commitizen
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official commitizen/cz-cli package.json at v6.1.0 declares dedent as a dependency of commitizen."
+    source_url: "https://github.com/commitizen/cz-cli/blob/v6.1.0/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:promptfoo for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:promptfoo -requires(unknown)-> tech:dedent (ev-022 on tech:promptfoo); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
-    source_url: https://registry.npmjs.org/promptfoo
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official promptfoo/promptfoo package.json at HEAD declares dedent as a dependency of promptfoo."
+    source_url: "https://github.com/promptfoo/promptfoo/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:shadcn-ui for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:shadcn-ui -requires(unknown)-> tech:dedent (ev-008 on tech:shadcn-ui); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
-    source_url: https://registry.npmjs.org/shadcn
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official shadcn-ui/ui packages/shadcn/package.json at HEAD declares dedent as a dependency of shadcn."
+    source_url: "https://github.com/shadcn-ui/ui/blob/HEAD/packages/shadcn/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:typeorm for tech:dedent: Reciprocity draft: reverse of original catalog edge tech:typeorm -requires(unknown)-> tech:dedent (ev-007 on tech:typeorm); re-fetched evidence_url 2026-12-14 (HTTP 200): npm…'
-    source_url: https://registry.npmjs.org/typeorm
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official typeorm/typeorm packages/typeorm/package.json at HEAD declares dedent as a dependency of typeorm."
+    source_url: "https://github.com/typeorm/typeorm/blob/HEAD/packages/typeorm/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

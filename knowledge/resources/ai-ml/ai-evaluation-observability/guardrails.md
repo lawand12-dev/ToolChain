@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guardrails"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Guardrails AI"
 aliases: ["Guardrails", "guardrails-ai"]
@@ -41,7 +41,7 @@ software_status:
   note: "Runtime output-validation library (Guard with validators, re-ask/correct flows) for Python LLM applications."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -169,158 +169,158 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Guardrails AI repository is MIT-licensed and describes adding guardrails and validation to LLM outputs in Python.", "source_url": "https://github.com/guardrails-ai/guardrails", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Guardrails AI documentation describes Guards, validators, and correction/re-ask flows for LLM outputs.", "source_url": "https://www.guardrailsai.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms guardrails-ai latest stable version 0.11.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/guardrails-ai/json","source_tier":"tier2_registry_advisory","version_scope":"0.11.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/guardrails-ai/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:anthropic-api for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: anthropic<1.0.0,>=0.7.2; extra == "anthropic" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official guardrails-ai/guardrails release v0.11.0 confirms version 0.11.0.", source_url: "https://github.com/guardrails-ai/guardrails/releases/tag/v0.11.0", source_tier: "tier1_official_primary", version_scope: "0.11.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official guardrails-ai/guardrails releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/guardrails-ai/guardrails/releases", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares anthropic for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: click<9.0.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares click for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:faiss for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: faiss-cpu<2.0.0,>=1.7.4; extra == "vectordb" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares faiss-cpu for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:faker for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: faker<38.0.0,>=25.2.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares faker for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:jsonref for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: jsonref<2.0.0,>=1.0.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares jsonref for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: jsonschema[format-nongpl]<5.0.0,>=4.18.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares jsonschema[format-nongpl] for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:litellm for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: litellm<2.0.0,>=1.82.5 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares litellm for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:llama-index for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: llama-index<1.0.0,>=0.14.22; extra == "llama" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares llama-index for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: lxml<7.0.0,>=5.0.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares lxml for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:mlflow for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: mlflow<4.0.0,>=3.0.0; extra == "databricks" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares mlflow for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: numpy<3.0,>=1.25; extra == "vectordb" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares numpy for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: openai<3.0.0,>=2.0.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares openai for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pydantic<3.0,>=2.4.2 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pydantic for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pyjwt for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pyjwt<3.0.0,>=2.4.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pyjwt for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pypdfium2 for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pypdfium2>=4.23.1; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pypdfium2 for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pytest>=7.4.3; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pytest for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pytest-asyncio>=1.4.0; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pytest-asyncio for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pytest-cov>=7.1.0; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pytest-cov for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: pytest-mock>=3.12.0; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares pytest-mock for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: python-dateutil<3.0.0,>=2.8.2 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares python-dateutil for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: requests<3.0.0,>=2.31.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares requests for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: rich<15.0.0,>=13.6.0 (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares rich for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: ruff>=0.15.17; extra == "dev" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares ruff for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: sqlalchemy<3.0.0,>=2.0.0; extra == "sql" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares sqlalchemy for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:sqlglot for tech:guardrails: PyPI requires_dist of guardrails-ai@0.11.0: sqlglot<20.0.0,>=19.0.3; extra == "sql" (source: https://pypi.org/pypi/guardrails-ai/json).'
-    source_url: https://pypi.org/pypi/guardrails-ai/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official guardrails-ai/guardrails pyproject.toml at v0.11.0 declares sqlglot for guardrails-ai@0.11.0."
+    source_url: "https://github.com/guardrails-ai/guardrails/blob/v0.11.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Guard API and validator names changed across major versions; pin the release and confirm the current Guard construction API."
   - "Third-party Hub validators have their own licences and maintenance status and were not asserted here."

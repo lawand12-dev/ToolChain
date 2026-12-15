@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:huggingface-hub"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "huggingface-hub"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.7.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-12-23"}, {major: "1", status: "unknown", released_at: "2025-10-27"}, {major: "2", status: "current", released_at: "2026-09-24"}]}
 fit:
   use_when:
@@ -148,183 +148,183 @@ relationships:
     evidence_ids: ["ev-032"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists huggingface-hub version 2.7.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/huggingface-hub/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.7.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official huggingface/huggingface_hub LICENSE at v2.7.0 states Apache-2.0 terms.", source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 316,310,085 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/huggingface-hub", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms huggingface-hub module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/huggingface-hub/json","source_tier":"tier2_registry_advisory","version_scope":"2.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:huggingface-hub: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official huggingface/huggingface_hub release v2.7.0 confirms version 2.7.0.", source_url: "https://github.com/huggingface/huggingface_hub/releases/tag/v2.7.0", source_tier: "tier1_official_primary", version_scope: "2.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official huggingface/huggingface_hub releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/huggingface/huggingface_hub/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official huggingface/huggingface_hub repository is the Hugging Face Hub project repository."
+    source_url: "https://github.com/huggingface/huggingface_hub"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:huggingface-hub: links.documentation (source: https://github.com/huggingface/huggingface_hub).'
-    source_url: https://github.com/huggingface/huggingface_hub
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares click for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: click<9.0.0,>=8.4.2 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares filelock for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: filelock>=3.10.0 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares fsspec for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: fsspec>=2023.5.0 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares packaging for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: packaging>=20.9 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pyyaml for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pyyaml>=5.1 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares tomli for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares tqdm for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: tqdm>=4.42.1 (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares authlib for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: authlib>=1.8.0; extra == "oauth" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares fastapi for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: fastapi; extra == "oauth" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares itsdangerous for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: itsdangerous; extra == "oauth" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares torch for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: torch; extra == "torch" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares safetensors[torch] for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: safetensors[torch]; extra == "torch" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares mcp for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: mcp<2.0.0,>=1.9.4; extra == "mcp" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares jedi for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:jedi for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: jedi; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares Jinja2 for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: Jinja2; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pytest for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pytest>=8.4.2; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pytest-cov for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pytest-cov; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pytest-xdist for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pytest-xdist; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pytest-asyncio for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pytest-asyncio; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares pytest-mock for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: pytest-mock; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares Pillow for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: Pillow; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares numpy for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: numpy; extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares duckdb for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:duckdb for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: duckdb; python_version < "3.15" and extra == "testing" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares gradio for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:gradio for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: gradio>=5.0.0; extra == "gradio" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares requests for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: requests; extra == "gradio" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-031"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares ruff for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-031
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: ruff>=0.9.0; extra == "quality" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-032"
+    claim: "Official huggingface/huggingface_hub setup.py at v2.7.0 declares mypy for huggingface-hub@2.7.0."
+    source_url: "https://github.com/huggingface/huggingface_hub/blob/v2.7.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-032
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:huggingface-hub: PyPI requires_dist of huggingface-hub@2.7.0: mypy==1.15.0; extra == "quality" (source: https://pypi.org/pypi/huggingface-hub/json).'
-    source_url: https://pypi.org/pypi/huggingface-hub/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

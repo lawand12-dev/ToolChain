@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:feast"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Feast"
 aliases: ["Feast Feature Store"]
@@ -41,7 +41,7 @@ software_status:
   note: "Feature-store layer (repo definitions, offline store, online store) preventing train/serve skew; pin store backends."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -172,163 +172,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The feast-dev/feast repository is Apache-2.0 licensed and presents Feast as a feature store for ML.", "source_url": "https://github.com/feast-dev/feast", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Feast documentation covers feature definitions, materialization, and online/offline serving APIs.", "source_url": "https://docs.feast.dev", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms feast latest stable version 0.69.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/feast/json","source_tier":"tier2_registry_advisory","version_scope":"0.69.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:feast: versions.tracked_majors (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:feast: PyPI requires_dist of feast@0.69.0: attrs (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:feast: PyPI requires_dist of feast@0.69.0: click<9.0.0,>=7.0.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:feast: PyPI requires_dist of feast@0.69.0: colorama<1,>=0.3.9 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:dill for tech:feast: PyPI requires_dist of feast@0.69.0: dill<0.5,>=0.3.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:protobuf for tech:feast: PyPI requires_dist of feast@0.69.0: protobuf>=4.24.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:feast: PyPI requires_dist of feast@0.69.0: Jinja2<4,>=2 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:mmh3 for tech:feast: PyPI requires_dist of feast@0.69.0: mmh3 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:feast: PyPI requires_dist of feast@0.69.0: numpy<3,>=2.0.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:feast: PyPI requires_dist of feast@0.69.0: pandas<3,>=1.4.3 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:feast: PyPI requires_dist of feast@0.69.0: pyarrow>=16.1.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:feast: PyPI requires_dist of feast@0.69.0: pydantic>=2.10.6 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:feast: PyPI requires_dist of feast@0.69.0: pygments<3,>=2.12.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:feast: PyPI requires_dist of feast@0.69.0: PyYAML<7,>=5.4.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:feast: PyPI requires_dist of feast@0.69.0: requests (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:sqlalchemy for tech:feast: PyPI requires_dist of feast@0.69.0: SQLAlchemy[mypy]>1 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:feast: PyPI requires_dist of feast@0.69.0: tabulate<1,>=0.8.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:feast: PyPI requires_dist of feast@0.69.0: tenacity<9,>=7 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:toml for tech:feast: PyPI requires_dist of feast@0.69.0: toml<1,>=0.10.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:feast: PyPI requires_dist of feast@0.69.0: tqdm<5,>=4 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:typeguard for tech:feast: PyPI requires_dist of feast@0.69.0: typeguard>=4.0.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:feast: PyPI requires_dist of feast@0.69.0: fastapi>=0.68.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:feast: PyPI requires_dist of feast@0.69.0: uvicorn[standard]>=0.30.6 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:gunicorn for tech:feast: PyPI requires_dist of feast@0.69.0: gunicorn; platform_system != "Windows" (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:feast: PyPI requires_dist of feast@0.69.0: dask[dataframe]>=2024.2.1 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:feast: PyPI requires_dist of feast@0.69.0: prometheus_client<0.25.0,>=0.20.0 (source: https://pypi.org/pypi/feast/json).'
-    source_url: https://pypi.org/pypi/feast/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official feast-dev/feast release v0.69.0 confirms version 0.69.0.", source_url: "https://github.com/feast-dev/feast/releases/tag/v0.69.0", source_tier: "tier1_official_primary", version_scope: "0.69.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official feast-dev/feast releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/feast-dev/feast/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official feast package manifest lists attrs as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official feast package manifest lists click>=7.0.0,<9.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official feast package manifest lists colorama>=0.3.9,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official feast package manifest lists dill>=0.3.0,<0.5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official feast package manifest lists protobuf>=4.24.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official feast package manifest lists Jinja2>=2,<4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official feast package manifest lists mmh3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official feast package manifest lists numpy>=2.0.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official feast package manifest lists pandas>=1.4.3,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official feast package manifest lists pyarrow>=16.1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official feast package manifest lists pydantic>=2.10.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official feast package manifest lists pygments>=2.12.0,<3 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official feast package manifest lists PyYAML>=5.4.0,<7 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official feast package manifest lists requests as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official feast package manifest lists SQLAlchemy[mypy]>1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official feast package manifest lists tabulate>=0.8.0,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official feast package manifest lists tenacity>=7,<9 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official feast package manifest lists toml>=0.10.0,<1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official feast package manifest lists tqdm>=4,<5 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official feast package manifest lists typeguard>=4.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official feast package manifest lists fastapi>=0.68.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official feast package manifest lists uvicorn[standard]>=0.30.6 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official feast package manifest lists gunicorn as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official feast package manifest lists dask[dataframe]>=2024.2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official feast package manifest lists prometheus_client>=0.20.0,<0.25.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/feast-dev/feast/v0.69.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.69.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Offline/online store backend choices (file/warehouse/Redis-class) and materialization schedules vary by deployment; pin them per environment."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

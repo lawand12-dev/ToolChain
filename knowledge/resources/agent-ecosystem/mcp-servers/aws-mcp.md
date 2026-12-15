@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:aws-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: AWS MCP Servers (awslabs)
 aliases:
@@ -53,7 +53,7 @@ software_status:
   note: Suite of many servers (documentation, IaC, pricing, CloudWatch, etc.); README notes Agent Toolkit for AWS as successor informing migration over time.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -98,6 +98,13 @@ relationships:
   conditions: AWS MCP servers can be run from MCP clients in development/CI contexts with AWS credentials supplied by the environment.
   status: verified
   evidence_ids: ["ev-002"]
+- target_id: "tech:uv"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "AWS MCP servers are installed and run with uv/uvx per official installation docs."
+  status: "verified"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -117,12 +124,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms awslabs/mcp latest stable version 2026.12.20261209191324 (accessed 2026-12-12)."
-  source_url: https://github.com/awslabs/mcp/releases/tag/2026.12.20261209191324
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official awslabs/mcp release 2026.12.20261209191324 confirms latest stable version 2026.12.20261209191324."
+  source_url: "https://github.com/awslabs/mcp/releases/tag/2026.12.20261209191324"
+  source_tier: "tier1_official_primary"
   version_scope: "2026.12.20261209191324"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official AWS MCP installation docs instruct installing uv, installing Python 3.10 with uv python install, and running servers with uvx."
+  source_url: "https://awslabs.github.io/mcp/installation"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - This record covers the awslabs suite as a whole; each server under src/ has its own maturity, tools, and credentials — pin and audit the specific server you enable.
 - README announces Agent Toolkit for AWS as successor over time; check migration guidance before standardizing long-term.

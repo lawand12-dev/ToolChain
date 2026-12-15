@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:supertokens"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SuperTokens"
 aliases: ["SuperTokens Auth"]
@@ -32,7 +32,7 @@ software_status:
   note: "SuperTokens consists of a core service plus per-framework SDKs; verify the SDK/core pairing for your framework."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -196,60 +196,60 @@ evidence:
     source_url: "https://supertokens.com/docs"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "npm registry confirms supertokens-node latest stable version 24.1.0 (accessed 2026-12-12)."
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official supertokens/supertokens-node release v24.1.0 confirms latest stable version 24.1.0."
+    source_url: "https://github.com/supertokens/supertokens-node/releases/tag/v24.1.0"
+    source_tier: "tier1_official_primary"
     version_scope: "24.1.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:supertokens: versions.tracked_majors (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official supertokens/supertokens-node releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/supertokens/supertokens-node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^0.7.2 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists cookie ^0.7.2 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists debug ^4.3.3 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists jose ^4.13.1 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists libphonenumber-js ^1.9.44 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists nodemailer ^10.1.7 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official supertokens-node package.json at tag v24.1.0 lists set-cookie-parser ^2.7.1 as a dependency."
+    source_url: "https://github.com/supertokens/supertokens-node/blob/v24.1.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "24.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official supertokens/supertokens-node releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/supertokens/supertokens-node/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^4.3.3 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^4.13.1 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:libphonenumber-js for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^1.9.44 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:nodemailer for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^10.1.7 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:set-cookie-parser for tech:supertokens: npm registry dependencies of supertokens-node@24.1.0: ^2.7.1 (source: https://registry.npmjs.org/supertokens-node).'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/supertokens-node). npm time: major 0 last published 2020-02-08; major 4 first published 2021-02-18; zero publishes since || npm time: major 1 las…'
-    source_url: https://registry.npmjs.org/supertokens-node
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest core and supertokens-node versions were not verified in this revision; check the SDK docs for your framework pairing."]
 spec:
   package_ecosystem: "npm"

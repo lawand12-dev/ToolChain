@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bandit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Bandit"
 aliases: ["pycqa-bandit"]
@@ -39,7 +39,7 @@ software_status:
   note: "AST-based checks (Bxxx); Ruff ships compatible `S` rules, but standalone Bandit supports profiles and baselines."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Ruff's S rule set mirrors Bandit checks; standalone Bandit offers profiles and baselines."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pre-commit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bandit documentation describes running Bandit through pre-commit hooks."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms PyCQA/bandit latest stable version 1.9.4 (accessed 2026-12-12)."
-    source_url: https://github.com/PyCQA/bandit/releases/tag/1.9.4
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official PyCQA/bandit release 1.9.4 confirms latest stable version 1.9.4."
+    source_url: "https://github.com/PyCQA/bandit/releases/tag/1.9.4"
+    source_tier: "tier1_official_primary"
     version_scope: "1.9.4"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bandit: versions.tracked_majors (source: https://github.com/PyCQA/bandit/releases).'
-    source_url: https://github.com/PyCQA/bandit/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official PyCQA/bandit releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/PyCQA/bandit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Bandit configuration documentation explains using Bandit via pre-commit with a pre-commit configuration."
+    source_url: "https://bandit.readthedocs.io/en/latest/config.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Bandit version was not pinned in this entry; check PyPI releases before pinning."
   - "Overlap and parity with Ruff's S rules change per release and should be compared for your rule set."

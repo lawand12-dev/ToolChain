@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "ESLint"
 aliases: ["ESLint linter", "eslint"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained with frequent releases; v10.16.0 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -160,54 +160,54 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "10.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ajv for tech:eslint: npm registry dependencies of eslint@10.17.0: ajv ^6.14.0 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cross-spawn for tech:eslint: npm registry dependencies of eslint@10.17.0: cross-spawn ^7.0.6 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:eslint: npm registry dependencies of eslint@10.17.0: debug ^4.3.2 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:escape-string-regexp for tech:eslint: npm registry dependencies of eslint@10.17.0: escape-string-regexp ^4.0.0 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:espree for tech:eslint: npm registry dependencies of eslint@10.17.0: espree ^11.2.0 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:fast-deep-equal for tech:eslint: npm registry dependencies of eslint@10.17.0: fast-deep-equal ^3.1.3 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:eslint: npm registry dependencies of eslint@10.17.0: ignore ^5.2.0 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:eslint: npm registry dependencies of eslint@10.17.0: minimatch ^11.0.5 (source: https://registry.npmjs.org/eslint).'
-    source_url: https://registry.npmjs.org/eslint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists ajv ^6.14.0 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists cross-spawn ^7.0.6 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists debug ^4.3.2 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists escape-string-regexp ^4.0.0 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists espree ^11.2.0 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists fast-deep-equal ^3.1.3 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists ignore ^5.2.0 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official package.json in eslint/eslint at tag v10.16.0 lists minimatch ^11.0.5 as a dependency of eslint."
+    source_url: "https://github.com/eslint/eslint/blob/v10.16.0/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.16.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact migration steps from ESLint 9 flat config to v10 defaults for a given plugin set should be checked against the official v10 migration guide at upgrade time."
 spec:

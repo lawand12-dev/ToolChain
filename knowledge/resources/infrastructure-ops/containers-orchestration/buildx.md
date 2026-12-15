@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:buildx"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Docker Buildx"
 aliases: ["Buildx"]
@@ -39,7 +39,7 @@ software_status:
   note: "Buildx ships as the docker buildx CLI plugin and inside Docker Desktop; pin the plugin/BuildKit versions in CI for reproducible builds."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Buildx supports a Kubernetes driver builder, running BuildKit pods on a cluster for shared CI builds."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:buildah"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Buildx and Buildah both build OCI container images; Buildx is a Docker CLI plugin using BuildKit builders while Buildah is a daemonless standalone build tool."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms docker/buildx latest stable version 0.39.1 (accessed 2026-12-12)."
-    source_url: https://github.com/docker/buildx/releases/tag/v0.39.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official docker/buildx release v0.39.1 publishes Buildx version 0.39.1."
+    source_url: "https://github.com/docker/buildx/releases/tag/v0.39.1"
+    source_tier: "tier1_official_primary"
     version_scope: "0.39.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:buildx: versions.tracked_majors (source: https://github.com/docker/buildx/releases).'
-    source_url: https://github.com/docker/buildx/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official docker/buildx releases page publishes the Buildx release history used for tracked majors."
+    source_url: "https://github.com/docker/buildx/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Buildah site describes Buildah as a tool that facilitates building OCI container images."
+    source_url: "https://buildah.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Buildx and bundled BuildKit release numbers are not pinned here; check docker/buildx and Docker Desktop release notes before pinning."
 spec:

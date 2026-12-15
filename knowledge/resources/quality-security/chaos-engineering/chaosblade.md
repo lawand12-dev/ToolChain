@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chaosblade"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ChaosBlade"
 aliases: ["chaosblade-io"]
@@ -39,7 +39,7 @@ software_status:
   note: "CLI creates/destroys experiments (resource, network, disk, process, script faults) with host agents or Kubernetes operator/YAML support."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -109,12 +109,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "1.8.2"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chaosblade: versions.tracked_majors (source: https://github.com/chaosblade-io/chaosblade/releases).'
-    source_url: https://github.com/chaosblade-io/chaosblade/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official chaosblade-io/chaosblade GitHub releases page lists versioned releases including v1.8.2 (accessed 2026-12-15)."
+    source_url: "https://github.com/chaosblade-io/chaosblade/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable ChaosBlade version was not pinned in this entry; check GitHub releases before pinning."
   - "Supported Kubernetes versions and fault/operator capabilities vary by release; verify for the pinned version."

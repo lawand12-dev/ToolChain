@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mitmproxy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "mitmproxy"
 aliases: ["mitmproxy proxy"]
@@ -35,7 +35,7 @@ software_status:
   note: "Ships three front ends over one core: console mitmproxy, web mitmweb, and scriptable mitmdump."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -110,6 +110,13 @@ fit:
 relationships:
   - {target_id: "tech:wireshark", relation: "alternative_to", conditions: "Both inspect traffic; mitmproxy intercepts and rewrites HTTP flows through a proxy, Wireshark passively dissects packets.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:owasp-zap", relation: "works_with", conditions: "ZAP performs automated security scanning while mitmproxy is the manual interactive proxy for traffic inspection.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "mitmproxy scripting uses Python per the official documentation homepage."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   permissions_required: ["network_listen", "ca_generation", "proxy_ports"]
@@ -117,19 +124,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official mitmproxy/mitmproxy repository publishes mitmproxy under the MIT licence.", source_url: "https://github.com/mitmproxy/mitmproxy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mitmproxy documentation covers mitmproxy, mitmweb, and mitmdump modes, addons, and certificates.", source_url: "https://docs.mitmproxy.org/stable/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mitmproxy/mitmproxy latest stable version 12.3.1 (accessed 2026-12-12).","source_url":"https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1","source_tier":"tier2_registry_advisory","version_scope":"12.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mitmproxy: versions.tracked_majors (source: https://github.com/mitmproxy/mitmproxy/releases).'
-    source_url: https://github.com/mitmproxy/mitmproxy/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1). github releases mitmproxy/mitmproxy: major 0 last tag v0.18.2 published 2016-10-26; major 3…'
-    source_url: https://api.github.com/repos/mitmproxy/mitmproxy/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official mitmproxy/mitmproxy release v12.3.1 confirms latest stable version 12.3.1.", source_url: "https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1", source_tier: "tier1_official_primary", version_scope: "12.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mitmproxy/mitmproxy releases page publishes the 12.x release history used for tracked majors."
+    source_url: "https://github.com/mitmproxy/mitmproxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mitmproxy/mitmproxy releases page lists 12.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/mitmproxy/mitmproxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "12.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mitmproxy documentation says to make scripted changes to HTTP traffic using Python."
+    source_url: "https://docs.mitmproxy.org/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
 spec:

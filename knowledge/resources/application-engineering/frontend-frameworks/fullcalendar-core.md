@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fullcalendar-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "FullCalendar Core"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.1.5","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2019-03-18"},{"major":"5","status":"eol","released_at":"2020-06-22","snapshot_path":"knowledge/versions/tech-fullcalendar-core/5.md","migration_url":"https://registry.npmjs.org/%40fullcalendar%2Fcore"},{"major":"6","status":"unknown","released_at":"2022-12-14"},{"major":"7","status":"current","released_at":"2026-06-19"}]}
 fit:
   use_when:
@@ -52,45 +52,45 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @fullcalendar/core version 7.1.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@fullcalendar%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 4,357,191 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@fullcalendar/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @fullcalendar/core module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40fullcalendar%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"7.1.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fullcalendar-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40fullcalendar%2Fcore).'
-    source_url: https://registry.npmjs.org/%40fullcalendar%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official FullCalendar LICENSE.md at tag v7.1.5 states MIT license terms for @fullcalendar/core 7.1.5.", source_url: "https://github.com/fullcalendar/fullcalendar/blob/v7.1.5/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "7.1.5", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official fullcalendar/fullcalendar GitHub repository page shows 20,840 stars, demand evidence for FullCalendar Core.", source_url: "https://github.com/fullcalendar/fullcalendar", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official fullcalendar/fullcalendar release v7.1.5 marks FullCalendar 7.1.5.", source_url: "https://github.com/fullcalendar/fullcalendar/releases/tag/v7.1.5", source_tier: "tier1_official_primary", version_scope: "7.1.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fullcalendar/fullcalendar repository contains the FullCalendar Core source."
+    source_url: "https://github.com/fullcalendar/fullcalendar"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fullcalendar-core: links.documentation (source: https://fullcalendar.io/docs).'
-    source_url: https://fullcalendar.io/docs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official FullCalendar documentation covers the FullCalendar Core calendar engine."
+    source_url: "https://fullcalendar.io/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:angular for tech:fullcalendar-core: README lists framework connectors including Angular (fullcalendar.io/docs/angular). (source:…'
-    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official FullCalendar README lists an Angular connector for FullCalendar."
+    source_url: "https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:react for tech:fullcalendar-core: README lists framework connectors including React (fullcalendar.io/docs/react). (source: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md).'
-    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official FullCalendar README lists a React connector for FullCalendar."
+    source_url: "https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:fullcalendar-core: README lists framework connectors including Vue. (source: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md).'
-    source_url: https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official FullCalendar README lists a Vue connector for FullCalendar."
+    source_url: "https://raw.githubusercontent.com/fullcalendar/fullcalendar/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40fullcalendar%2Fcore). npm time: major 4 last published 2020-05-28; major 6 first published 2022-08-03; zero publishes since || npm time: major…'
-    source_url: https://registry.npmjs.org/%40fullcalendar%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official fullcalendar/fullcalendar releases page publishes the release history used for lifecycle status of tracked majors."
+    source_url: "https://github.com/fullcalendar/fullcalendar/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

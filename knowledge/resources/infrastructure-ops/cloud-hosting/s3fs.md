@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:s3fs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "s3fs"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "s3fs", github_repo: "fsspec/s3fs"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://s3fs.readthedocs.io/en/latest/"
   repository: "https://github.com/fsspec/s3fs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2026.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2026.9.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-22"},{"major":"2021","status":"eol","released_at":"2021-04-20","snapshot_path":"knowledge/versions/tech-s3fs/2021.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2022","status":"eol","released_at":"2022-01-11","snapshot_path":"knowledge/versions/tech-s3fs/2022.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2023","status":"eol","released_at":"2023-01-20","snapshot_path":"knowledge/versions/tech-s3fs/2023.md","migration_url":"https://pypi.org/pypi/s3fs/json"},{"major":"2024","status":"unknown","released_at":"2024-02-05"},{"major":"2025","status":"unknown","released_at":"2025-02-01"},{"major":"2026","status":"current","released_at":"2026-01-09"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists s3fs version 2026.9.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/s3fs/json", "source_tier": "tier2_registry_advisory", "version_scope": "2026.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 239,195,568 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/s3fs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms s3fs module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/s3fs/json","source_tier":"tier2_registry_advisory","version_scope":"2026.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:s3fs: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/s3fs/json).'
-    source_url: https://pypi.org/pypi/s3fs/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official fsspec/s3fs LICENSE.txt file states BSD license terms.", source_url: "https://raw.githubusercontent.com/fsspec/s3fs/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "2026.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official fsspec/s3fs repository contains the s3fs source code.", source_url: "https://github.com/fsspec/s3fs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official fsspec/s3fs release 2026.9.0 confirms version 2026.9.0.", source_url: "https://github.com/fsspec/s3fs/releases/tag/2026.9.0", source_tier: "tier1_official_primary", version_scope: "2026.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official fsspec/s3fs releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/fsspec/s3fs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:aiobotocore for tech:s3fs: PyPI requires_dist of s3fs@2026.9.0: aiobotocore<4.0.0,>=2.19.0 (source: https://pypi.org/pypi/s3fs/json).'
-    source_url: https://pypi.org/pypi/s3fs/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official fsspec/s3fs requirements.txt at tag 2026.9.0 lists aiobotocore>=2.19.0,<4.0.0."
+    source_url: "https://raw.githubusercontent.com/fsspec/s3fs/2026.9.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fsspec/s3fs requirements.txt at tag 2026.9.0 lists fsspec>=2026.9.0,<2026.9.1."
+    source_url: "https://raw.githubusercontent.com/fsspec/s3fs/2026.9.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official fsspec/s3fs requirements.txt at tag 2026.9.0 lists aiohttp!=4.0.0a0, !=4.0.0a1, >=3.9.0."
+    source_url: "https://raw.githubusercontent.com/fsspec/s3fs/2026.9.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official fsspec/s3fs releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/fsspec/s3fs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:s3fs: PyPI requires_dist of s3fs@2026.9.0: fsspec<2026.9.1,>=2026.9.0 (source: https://pypi.org/pypi/s3fs/json).'
-    source_url: https://pypi.org/pypi/s3fs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:s3fs: PyPI requires_dist of s3fs@2026.9.0: aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0 (source: https://pypi.org/pypi/s3fs/json).'
-    source_url: https://pypi.org/pypi/s3fs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/s3fs/json). pypi releases: major 0 last published 2021-04-05; major 2023 first published 2023-01-20; zero publishes since || pypi releases: major 2021…'
-    source_url: https://pypi.org/pypi/s3fs/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

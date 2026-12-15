@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:winston"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Winston"
 aliases: ["winston"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "javascript", "nodejs", "observability"]
 maintainer: {name: "Winston contributors (Charlie Robbins)", type: "community", url: "https://github.com/winstonjs/winston"}
 external_ids: {npm_package: "winston", purl: "pkg:npm/winston", github_repo: "winstonjs/winston"}
-links: {official_site: null, documentation: null, repository: "https://github.com/winstonjs/winston", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/winstonjs/winston#readme", repository: "https://github.com/winstonjs/winston", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,25 +75,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Winston is distributed under the MIT License in the winstonjs/winston repository LICENSE file on GitHub.", source_url: "https://github.com/winstonjs/winston/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official winston README describes Winston as a simple and universal logging library with support for multiple transports.", source_url: "https://github.com/winstonjs/winston#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms winston latest stable version 3.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/winston","source_tier":"tier2_registry_advisory","version_scope":"3.19.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:winston: versions.tracked_majors (source: https://registry.npmjs.org/winston).'
-    source_url: https://registry.npmjs.org/winston
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official winstonjs/winston release v3.19.0 publishes Winston version 3.19.0.", source_url: "https://github.com/winstonjs/winston/releases/tag/v3.19.0", source_tier: "tier1_official_primary", version_scope: "3.19.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official winstonjs/winston releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/winstonjs/winston/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official winstonjs/winston package.json lists safe-stable-stringify ^2.3.1 as a dependency of winston."
+    source_url: "https://github.com/winstonjs/winston/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:safe-stable-stringify for tech:winston: npm registry dependencies of winston@3.19.0: ^2.3.1 (source: https://registry.npmjs.org/winston).'
-    source_url: https://registry.npmjs.org/winston
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official winstonjs/winston releases page publishes the 3.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/winstonjs/winston/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/winston). npm time: major 0 last published 2015-02-03; major 3 first published 2017-10-02; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/winston
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Winston releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

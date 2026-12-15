@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bitwarden"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Bitwarden"
 aliases: []
@@ -55,7 +55,7 @@ software_status:
   note: "Hosted cloud rolls continuously while server/clients release independently; components carry open-source licenses (confirm per-component terms)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -107,6 +107,13 @@ relationships:
     conditions: "Secrets-management alternative to Infisical for organisations already standardising identities/vaults on Bitwarden cloud or self-hosted server."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bitwarden self-host installation guide instructs installing Docker and Docker Compose on the host."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -126,30 +133,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms bitwarden/server latest stable version 2026.11.3 (accessed 2026-12-12)."
-    source_url: https://github.com/bitwarden/server/releases/tag/v2026.11.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official bitwarden/server release v2026.11.3 confirms latest stable version 2026.11.3."
+    source_url: "https://github.com/bitwarden/server/releases/tag/v2026.11.3"
+    source_tier: "tier1_official_primary"
     version_scope: "2026.11.3"
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: Official Bitwarden pricing page lists Free, Premium, Families, Teams and Enterprise plans with monthly prices billed annually (accessed 2026-12-12).
     source_url: https://bitwarden.com/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:bitwarden: versions.tracked_majors (source: https://github.com/bitwarden/server/releases).'
-    source_url: https://github.com/bitwarden/server/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official bitwarden/server releases page publishes the 2026.x release history used for tracked majors."
+    source_url: "https://github.com/bitwarden/server/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bitwarden/server releases page lists versioned Bitwarden server releases."
+    source_url: "https://github.com/bitwarden/server/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Bitwarden help installation guide instructs installing Docker and Docker Compose on the host machine."
+    source_url: "https://bitwarden.com/help/install-on-premise-linux/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/bitwarden/server/releases?per_page=100&page=1). github releases bitwarden/server: major 1 last tag v1.48.1 published 2022-04-20; major 2024 fir…'
-    source_url: https://api.github.com/repos/bitwarden/server/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current plan pricing/limits per product (Passwords, Secrets Manager, enterprise) and latest server release are not pinned here; check official Bitwarden pricing/help and bitwarden/server releases."
 spec:

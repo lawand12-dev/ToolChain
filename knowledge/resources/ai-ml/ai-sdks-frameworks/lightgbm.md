@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lightgbm"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LightGBM"
 aliases: ["LightGBM (Microsoft)"]
@@ -42,7 +42,7 @@ software_status:
   note: "Leaf-wise gradient boosting for tabular data (native categorical handling, sklearn/LGBMRanker APIs)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -106,62 +106,62 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The microsoft/LightGBM repository is MIT licensed and presents the LightGBM boosting framework.", "source_url": "https://github.com/microsoft/LightGBM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LightGBM documentation covers training parameters, categorical features, and validation.", "source_url": "https://lightgbm.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms lightgbm latest stable version 4.7.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lightgbm/json","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/lightgbm/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:narwhals for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: narwhals>=1.15 (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: numpy>=1.21.3 (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: scipy (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:arrow for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: pyarrow>=16.0.0; extra == "arrow" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:dask for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: dask[array,dataframe,distributed]>=2.0.0; extra == "dask" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: pandas>=1.3.4; extra == "dask" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: matplotlib; extra == "plotting" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:polars for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: polars>=1.0.0; extra == "polars" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:lightgbm: PyPI requires_dist of lightgbm@4.7.0: scikit-learn>=1.0.2; extra == "scikit-learn" (source: https://pypi.org/pypi/lightgbm/json).'
-    source_url: https://pypi.org/pypi/lightgbm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official microsoft/LightGBM release v4.7.0 confirms latest stable version 4.7.0.", source_url: "https://github.com/microsoft/LightGBM/releases/tag/v4.7.0", source_tier: "tier1_official_primary", version_scope: "4.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official microsoft/LightGBM releases page publishes the 4.x release history used for tracked majors.", source_url: "https://github.com/microsoft/LightGBM/releases", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency narwhals."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency numpy."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency scipy."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency pyarrow."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency dask."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency pandas."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency matplotlib."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency polars."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official microsoft/LightGBM python-package/pyproject.toml at tag v4.7.0 lists dependency scikit-learn."
+    source_url: "https://github.com/microsoft/LightGBM/blob/v4.7.0/python-package/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "GPU/device builds and distributed training modes vary by wheel; pin lightgbm, driver, and data-loading settings together."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

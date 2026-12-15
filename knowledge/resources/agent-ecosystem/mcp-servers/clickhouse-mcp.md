@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:clickhouse-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: ClickHouse MCP Server
 aliases:
@@ -51,7 +51,7 @@ software_status:
   note: Official ClickHouse server; queries are read-only unless CLICKHOUSE_ALLOW_WRITE_ACCESS=true.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
@@ -92,6 +92,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:python"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "FastMCP 4.2 requires Python 3.11 or later for this server."
+  status: "verified"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: mixed
   osv_ecosystem: PyPI
@@ -119,6 +126,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: "0.10.0"
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official ClickHouse mcp-clickhouse README states FastMCP 4.2 requires Python 3.11 or later, and mcp-clickhouse on Python 3.11+ requires FastMCP 4.2.4 or later."
+  source_url: "https://github.com/ClickHouse/mcp-clickhouse/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact host/credential environment variable names beyond CLICKHOUSE_ALLOW_WRITE_ACCESS were not recorded; see the README configuration section.
 spec:

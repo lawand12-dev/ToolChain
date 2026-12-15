@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:microsandbox
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Microsandbox
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "Open-source local microVM runtime from Superrad Company; managed-cloud terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -70,6 +70,20 @@ relationships:
   conditions: Both provide microVM isolation; Microsandbox is a packaged local-first runtime/CLI/SDK, Firecracker is the underlying microVM monitor you integrate yourself.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:docker"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Microsandbox runs OCI container images from Docker Hub with Docker-like workflows per its README; its isolation is microVM-based rather than the Docker engine, hence conditional."
+  status: "conditional"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:python"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Microsandbox offers a Python SDK installed with uv per the official README."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -89,12 +103,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms superradcompany/microsandbox latest stable version 0.8.5 (accessed 2026-12-12)."
-  source_url: https://github.com/superradcompany/microsandbox/releases/tag/v0.8.5
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official superradcompany/microsandbox release v0.8.5 confirms latest stable version 0.8.5."
+  source_url: "https://github.com/superradcompany/microsandbox/releases/tag/v0.8.5"
+  source_tier: "tier1_official_primary"
   version_scope: "0.8.5"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Microsandbox README says it runs standard container images from Docker Hub, GHCR, or any OCI registry with Docker-like workflows."
+  source_url: "https://github.com/superradcompany/microsandbox/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: "current"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Microsandbox README SDK installation section shows the Python SDK installed with uv add microsandbox."
+  source_url: "https://github.com/superradcompany/microsandbox/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: "current"
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

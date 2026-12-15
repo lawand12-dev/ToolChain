@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docling"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Docling"
 aliases: ["IBM Docling", "docling-project"]
@@ -41,7 +41,7 @@ software_status:
   note: "Document-conversion toolkit producing DoclingDocument objects plus Markdown/HTML/JSON exports."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {"target_id": "tech:llama-index", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Docling's DoclingDocument/Markdown output feeds LlamaIndex ingestion pipelines.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:haystack", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Converted documents can enter Haystack RAG pipelines as structured documents.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Docling requires Python 3.10 or higher."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -67,8 +74,9 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Docling is an MIT-licensed open-source toolkit for document conversion from popular formats to LLM-ready structures.", "source_url": "https://github.com/docling-project/docling", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Docling documentation covers supported formats, conversion options, and export formats (Markdown/HTML/JSON/DocTags).", "source_url": "https://docling-project.github.io/docling/usage/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms docling latest stable version 2.158.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/docling/json","source_tier":"tier2_registry_advisory","version_scope":"2.158.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/docling/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official docling-project/docling release v2.158.0 confirms latest stable version 2.158.0.", source_url: "https://github.com/docling-project/docling/releases/tag/v2.158.0", source_tier: "tier1_official_primary", version_scope: "2.158.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official docling-project/docling releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/docling-project/docling/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Docling repository README states Python 3.9 support was dropped and to use Python 3.10 or higher.", source_url: "https://github.com/docling-project/docling", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns: ["No exact latest-stable version is asserted here; pin the docling wheel and record downloaded model artifacts/licences.", "Conversion fidelity and OCR behaviour vary by document type, language, and model versions; benchmark on your corpus."]
 spec:
   package_ecosystem: "PyPI"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:golangci-lint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "golangci-lint"
 aliases: ["golangci"]
@@ -39,7 +39,7 @@ software_status:
   note: "Caches results and runs enabled linters concurrently; linter set is configured in .golangci.yml."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,20 @@ relationships:
     conditions: "golangci-lint aggregates Go linters and runs through the Go toolchain ecosystem."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "golangci-lint runs in GitHub Actions via the official GitHub Action with caching and annotations."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "golangci-lint can run from its published Docker image (Docker Hub golangci/golangci-lint) as shown by the README Docker badge."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -89,18 +103,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms golangci/golangci-lint latest stable version 2.16.0 (accessed 2026-12-12)."
-    source_url: https://github.com/golangci/golangci-lint/releases/tag/v2.16.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official golangci/golangci-lint release v2.16.0 publishes version 2.16.0."
+    source_url: "https://github.com/golangci/golangci-lint/releases/tag/v2.16.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.16.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:golangci-lint: versions.tracked_majors (source: https://github.com/golangci/golangci-lint/releases).'
-    source_url: https://github.com/golangci/golangci-lint/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official golangci/golangci-lint releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/golangci/golangci-lint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official golangci-lint CI installation documentation recommends using its GitHub Action for running golangci-lint in CI for GitHub projects."
+    source_url: "https://golangci-lint.run/docs/welcome/install/ci/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official golangci-lint README shows a Docker badge linking the golangci/golangci-lint Docker Hub image."
+    source_url: "https://github.com/golangci/golangci-lint/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable golangci-lint version was not pinned in this entry; check releases and linter compatibility per Go version."
   - "New linters enabled by default in a major upgrade can surface large warning backlogs."

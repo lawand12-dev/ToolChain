@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xbps"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "XBPS"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "XBPS is the package system of Void Linux and continues to anchor its binary repositories."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme": "semver", "latest_stable": "0.60.7", "lts": null, "tracked_majors": [{major: "0", status: "current", released_at: "2025-06-14"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:homebrew", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Homebrew manages user-space packages on macOS/Linux; XBPS is the system package manager of Void Linux.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:gcc", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Void source templates built with xbps-src commonly compile C code with GCC or Clang.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:dnf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Linux system package managers; XBPS is the Void Linux manager for binary and source packages while DNF manages RPM packages on Fedora and RHEL-family systems."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Package installs and template builds run with system privileges locally; use signed Void repositories and review custom templates."}
 evidence:
   - {"id": "ev-001", "claim": "The void-linux/xbps repository LICENSE states XBPS is distributed under the BSD 2-Clause license.", "source_url": "https://github.com/void-linux/xbps", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Void Linux presents XBPS as its package management system for binary and source packages.", "source_url": "https://voidlinux.org/xbps/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.60.7 confirmed via Official XBPS GitHub releases: '0.60.7' marked Latest. (accessed 2026-12-12).", "source_url": "https://github.com/void-linux/xbps/releases", "source_tier": "tier1_official_primary", "version_scope": "0.60.7", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xbps: versions.tracked_majors (source: https://github.com/void-linux/xbps/releases).'
-    source_url: https://github.com/void-linux/xbps/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official void-linux/xbps releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/void-linux/xbps/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official DNF documentation describes DNF as the next-generation replacement for YUM, with command, configuration and API references."
+    source_url: "https://dnf.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable XBPS release was not recorded; check voidlinux.org before packaging for Void."
   - "Which Void architecture and libc variant (glibc or musl) your target uses was not recorded."

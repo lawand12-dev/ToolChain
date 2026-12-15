@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mxnet"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Apache MXNet"
 aliases: ["MXNet"]
@@ -41,7 +41,7 @@ software_status:
   note: "Upstream project is archived/retired (incubator); recorded honestly for legacy MXNet codebases, not new projects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,31 +83,31 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The apache/incubator-mxnet repository is Apache-2.0 licensed and reflects the archived MXNet project.", "source_url": "https://github.com/apache/incubator-mxnet", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Apache MXNet site presents MXNet as a deep-learning framework project.", "source_url": "https://mxnet.apache.org", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mxnet latest stable version 1.9.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mxnet/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mxnet: versions.tracked_majors (source: https://pypi.org/pypi/mxnet/json).'
-    source_url: https://pypi.org/pypi/mxnet/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/incubator-mxnet release 1.9.1 publishes Apache MXNet version 1.9.1.", source_url: "https://github.com/apache/incubator-mxnet/releases/tag/1.9.1", source_tier: "tier1_official_primary", version_scope: "1.9.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/incubator-mxnet releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/apache/incubator-mxnet/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official apache/incubator-mxnet python/setup.py at 1.9.1 lists numpy>1.16.0,<2.0.0 as a dependency of mxnet."
+    source_url: "https://github.com/apache/incubator-mxnet/blob/1.9.1/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:mxnet: PyPI requires_dist of mxnet@1.9.1: numpy (<2.0.0,>1.16.0) (source: https://pypi.org/pypi/mxnet/json).'
-    source_url: https://pypi.org/pypi/mxnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official apache/incubator-mxnet python/setup.py at 1.9.1 lists requests>=2.20.0,<3 as a dependency of mxnet."
+    source_url: "https://github.com/apache/incubator-mxnet/blob/1.9.1/python/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:mxnet: PyPI requires_dist of mxnet@1.9.1: requests (<3,>=2.20.0) (source: https://pypi.org/pypi/mxnet/json).'
-    source_url: https://pypi.org/pypi/mxnet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official apache/mxnet repository is archived, reflecting the retired MXNet upstream project."
+    source_url: "https://github.com/apache/mxnet"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/apache/mxnet). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/apache/mxnet
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Java/Scala and mobile bindings, wheel availability, and Python/CUDA compatibility are frozen at archival; verify before any reuse."
   - "Latest stable version is not asserted here; pin the final archived release/wheel from the official releases page if you must run it."

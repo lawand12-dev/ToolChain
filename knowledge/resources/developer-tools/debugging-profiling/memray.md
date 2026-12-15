@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:memray"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "memray"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.21.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.21.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2022-04-09"}]}
 fit:
   use_when:
@@ -88,92 +88,92 @@ relationships:
     evidence_ids: ["ev-016"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists memray version 1.21.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/memray/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.21.0", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official bloomberg/memray LICENSE at tag v1.21.0 states memray is distributed under Apache-2.0 terms.", source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.21.0", observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 8,722,590 PyPI downloads last month (pypistats.org); ORM/driver territory surfaced via Context.dev web-search (pythondataengineering.net ORM roundup).", "source_url": "https://pypistats.org/packages/memray", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:memray: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official bloomberg/memray releases page publishes the memray release history used for tracked majors, including the 1.x line."
+    source_url: "https://github.com/bloomberg/memray/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official bloomberg/memray GitHub repository hosts the memray source code and README documentation."
+    source_url: "https://github.com/bloomberg/memray"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:memray: links.documentation (source: https://github.com/bloomberg/memray).'
-    source_url: https://github.com/bloomberg/memray
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:memray: PyPI requires_dist of memray@1.21.0: jinja2>=2.9 (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:memray: PyPI requires_dist of memray@1.21.0: rich>=11.2.0 (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:textual for tech:memray: PyPI requires_dist of memray@1.21.0: textual>=0.41.0 (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:cython for tech:memray: PyPI requires_dist of memray@1.21.0: Cython; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:greenlet for tech:memray: PyPI requires_dist of memray@1.21.0: greenlet; python_version < "3.15" and extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:memray: PyPI requires_dist of memray@1.21.0: pytest; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:memray: PyPI requires_dist of memray@1.21.0: pytest-cov; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ipython for tech:memray: PyPI requires_dist of memray@1.21.0: ipython; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:memray: PyPI requires_dist of memray@1.21.0: setuptools; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:memray: PyPI requires_dist of memray@1.21.0: packaging; extra == "test" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:memray: PyPI requires_dist of memray@1.21.0: sphinx; extra == "docs" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:memray: PyPI requires_dist of memray@1.21.0: mypy; extra == "lint" (source: https://pypi.org/pypi/memray/json).'
-    source_url: https://pypi.org/pypi/memray/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares jinja2 >= 2.9 as a core dependency."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares rich >= 11.2.0 as a core dependency."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares textual >= 0.41.0 as a core dependency."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares Cython under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares greenlet; python_version < '3.15' under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares pytest under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares pytest-cov under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares ipython under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares setuptools under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares packaging under extra \"test\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares sphinx under extra \"docs\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official bloomberg/memray pyproject.toml at tag v1.21.0 declares mypy under extra \"lint\"."
+    source_url: "https://github.com/bloomberg/memray/blob/v1.21.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.21.0"
+    observed_at: "2026-12-15"
   - id: ev-017
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/bloomberg/memray). README for bloomberg/memray describes “A memory profiler for Python applications.” (heading: Help us improve Memray!); install tokens seen: pip,…'
     source_url: https://github.com/bloomberg/memray

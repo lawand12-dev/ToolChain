@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sandpack
-record_revision: 1
+record_revision: 2
 kind: library
 name: Sandpack
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Browser code-example library from CodeSandbox; exact latest version was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -94,6 +94,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:react"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The @codesandbox/sandpack-react package is Sandpack's React entry point and needs React in the host application."
+  status: "conditional"
+  evidence_ids: ["ev-004"]
+- target_id: "tech:stackblitz"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run code in the browser for examples and demos; Sandpack embeds runnable snippets in pages while StackBlitz is a full browser-based IDE environment."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -114,12 +128,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @codesandbox/sandpack-react latest stable version 2.20.0 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@codesandbox%2fsandpack-react
-  source_tier: tier2_registry_advisory
-  version_scope: "2.20.0"
-  observed_at: '2026-12-12'
+- id: "ev-003"
+  claim: "Official codesandbox/sandpack releases page publishes Sandpack package releases."
+  source_url: "https://github.com/codesandbox/sandpack/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.x"
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Sandpack getting-started documentation describes installing @codesandbox/sandpack-react with npm, with React quickstart material in the docs."
+  source_url: "https://sandpack.codesandbox.io/docs/getting-started"
+  source_tier: "tier1_official_primary"
+  version_scope: "current"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official StackBlitz site describes StackBlitz as a collaborative browser-based IDE for web developers."
+  source_url: "https://stackblitz.com/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Which templates and bundler behaviours each package version supports was not pinned here.
 spec:

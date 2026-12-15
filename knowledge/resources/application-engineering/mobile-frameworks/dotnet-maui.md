@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dotnet-maui"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: ".NET MAUI"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: ".NET MAUI is the supported successor to Xamarin.Forms; workloads pin to .NET LTS releases."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -68,6 +68,13 @@ fit:
 relationships:
   - {target_id: "tech:dotnet-runtime", relation: "requires", status: "verified", conditions: ".NET MAUI applications require the .NET SDK and platform workloads.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", status: "conditional", conditions: "Flutter targets mobile and desktop from Dart; .NET MAUI targets them from C# and XAML.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:react-native"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both build cross-platform mobile apps with native UI; .NET MAUI uses C# and XAML on .NET workloads while React Native uses the React paradigm on Android and iOS."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -77,19 +84,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The dotnet/maui repository distributes .NET MAUI under the MIT License.", source_url: "https://github.com/dotnet/maui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official .NET MAUI documentation covers single-project apps, XAML, Shell navigation, and iOS/Android/macOS/Windows targets.", source_url: "https://learn.microsoft.com/dotnet/maui/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/maui latest stable version 11.0.20 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/maui/releases/tag/11.0.20","source_tier":"tier2_registry_advisory","version_scope":"11.0.20","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dotnet-maui: versions.tracked_majors (source: https://github.com/dotnet/maui/releases).'
-    source_url: https://github.com/dotnet/maui/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dotnet/maui release 11.0.20 confirms latest stable version 11.0.20.", source_url: "https://github.com/dotnet/maui/releases/tag/11.0.20", source_tier: "tier1_official_primary", version_scope: "11.0.20", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotnet/maui releases page publishes the 11.x release history used for tracked majors."
+    source_url: "https://github.com/dotnet/maui/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dotnet/maui releases page lists versioned .NET MAUI releases used for tracked majors."
+    source_url: "https://github.com/dotnet/maui/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official React Native site describes React Native bringing the React programming paradigm to platforms like Android and iOS with native UI building blocks."
+    source_url: "https://reactnative.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/maui/releases?per_page=100&page=1). github releases dotnet/maui: major 6 last tag 6.0.553 published 2023-04-26; major 9 first tag 9.0.0…'
-    source_url: https://api.github.com/repos/dotnet/maui/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable .NET MAUI version was not verified in this revision; check official .NET MAUI releases."
   - "Exact workload versions per .NET release were not pinned; install workloads for the .NET SDK you use."

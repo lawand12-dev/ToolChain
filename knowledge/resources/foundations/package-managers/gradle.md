@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gradle"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Gradle"
 aliases: []
@@ -27,7 +27,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "The Gradle Wrapper (gradlew) pins the build-tool version per project."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"major_minor","latest_stable":"9.9.4","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2017-12-06","eol_at":"2018-11-26"},{"major":"5","status":"eol","released_at":"2018-11-26","eol_at":"2019-11-08","snapshot_path":"knowledge/versions/tech-gradle/5.md","migration_url":"https://endoflife.date/api/v1/products/gradle/releases/4"},{"major":"6","status":"eol","released_at":"2019-11-08","eol_at":"2023-02-10","snapshot_path":"knowledge/versions/tech-gradle/6.md","migration_url":"https://endoflife.date/api/v1/products/gradle/releases/4"},{"major":"7","status":"eol","released_at":"2021-04-09","eol_at":"2025-07-31","snapshot_path":"knowledge/versions/tech-gradle/7.md","migration_url":"https://endoflife.date/api/v1/products/gradle/releases/4"},{"major":"8","status":"current","released_at":"2023-02-13"},{"major":"9","status":"current","released_at":"2025-07-31"}]}
 fit:
   use_when:
@@ -41,28 +41,54 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:java", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Gradle builds Java/JVM projects and resolves dependencies from Maven Central and other repositories.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:kotlin"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Gradle builds Kotlin projects/libraries alongside Java projects."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Gradle builds run in GitHub Actions workflows, as listed in the README CI integration section."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": "Maven", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Build scripts and plugins are arbitrary code: pin plugin versions and wrapper checksums, and review settings/plugin repositories."}
 evidence:
   - {"id": "ev-001", "claim": "The gradle/gradle repository LICENSE states Gradle is distributed under the Apache License 2.0.", "source_url": "https://github.com/gradle/gradle/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Gradle user guide describes Gradle as a build automation tool with dependency management for JVM and multi-language builds.", "source_url": "https://docs.gradle.org/current/userguide/userguide.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gradle: versions.latest_stable (source: https://github.com/gradle/gradle/releases/tag/v9.9.4).'
-    source_url: https://github.com/gradle/gradle/releases/tag/v9.9.4
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official gradle/gradle release v9.9.4 publishes version 9.9.4."
+    source_url: "https://github.com/gradle/gradle/releases/tag/v9.9.4"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.9.4"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official gradle/gradle releases page publishes the Gradle release history used for tracked majors."
+    source_url: "https://github.com/gradle/gradle/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gradle: versions.tracked_majors (source: https://github.com/gradle/gradle/releases).'
-    source_url: https://github.com/gradle/gradle/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official gradle/gradle releases page publishes the tracked 4.x through 9.x release history."
+    source_url: "https://github.com/gradle/gradle/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/gradle/releases/4). endoflife.date product ''gradle'' (https://endoflife.date/api/v1/products/gradle), latest cycle ''9'', observed 2026-…'
-    source_url: https://endoflife.date/api/v1/products/gradle/releases/4
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Gradle README lists Kotlin among languages for which Gradle builds applications and links Kotlin library samples."
+    source_url: "https://github.com/gradle/gradle/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Gradle README states Gradle connects with popular CI tools including GitHub Actions."
+    source_url: "https://github.com/gradle/gradle/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Gradle minor release was not recorded; check gradle.org/releases before pinning a wrapper version."
 spec:

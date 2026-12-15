@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:elixir"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Elixir"
 aliases: []
@@ -27,7 +27,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Runs on the Erlang BEAM VM; Phoenix is its main web framework."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.20.5", "lts": null, "tracked_majors": [{major: "0", status: "unknown", released_at: "2013-07-15"}, {major: "1", status: "current", released_at: "2014-09-10"}]}
 fit:
   use_when:
@@ -44,18 +44,30 @@ evidence:
   - {"id": "ev-001", "claim": "The elixir-lang/elixir repository LICENSE states Elixir is distributed under the Apache License 2.0.", "source_url": "https://github.com/elixir-lang/elixir/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Elixir getting-started docs describe Elixir as a dynamic functional language built on the Erlang VM for scalable, fault-tolerant applications.", "source_url": "https://elixir-lang.org/getting-started/introduction.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.20.5 confirmed via Official Elixir install page lists current installers 'Elixir 1.20.5 on Erlang 29/28/27'. (accessed 2026-12-12).", "source_url": "https://elixir-lang.org/install/", "source_tier": "tier1_official_primary", "version_scope": "1.20.5", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:elixir: versions.tracked_majors (source: https://github.com/elixir-lang/elixir/releases).'
-    source_url: https://github.com/elixir-lang/elixir/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official elixir-lang/elixir releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/elixir-lang/elixir/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Elixir homepage describes the Phoenix web framework delivering rapid development and Ecto in its web development section."
+    source_url: "https://elixir-lang.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:phoenix for tech:elixir: Elixir homepage section "Use Elixir for Web development": "The Phoenix web framework delivers rapid development, LiveView adds real-time features..." (source:…'
-    source_url: https://elixir-lang.org/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Elixir getting-started documentation describes Elixir as a dynamic functional language built on the Erlang VM."
+    source_url: "https://elixir-lang.org/getting-started/introduction.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Hex site describes Hex as the package manager for the Erlang ecosystem and describes using Hex with Elixir through Mix dependencies."
+    source_url: "https://hex.pm/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Elixir minor release was not recorded; check elixir-lang.org changelog before pinning a version."
 spec:
@@ -72,6 +84,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:erlang"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Elixir is built on the Erlang VM for scalable, fault-tolerant applications."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:hex"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hex is the package manager for the Erlang ecosystem and is used with Elixir through Mix dependencies."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 ---
 
 # Elixir

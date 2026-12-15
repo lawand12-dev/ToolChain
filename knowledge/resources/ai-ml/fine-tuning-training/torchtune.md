@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:torchtune"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Torchtune"
 aliases: ["torchTune"]
@@ -41,7 +41,7 @@ software_status:
   note: "Recipe-driven fine-tuning (stable recipes for popular open LLMs) built on PyTorch components."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -133,103 +133,103 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Torchtune repository is BSD-3-Clause licensed and presents PyTorch-official fine-tuning recipes for LLMs.", "source_url": "https://github.com/meta-pytorch/torchtune", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Torchtune documentation describes recipes for full fine-tuning, LoRA, and related training workflows.", "source_url": "https://pytorch.org/torchtune/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms torchtune latest stable version 0.6.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/torchtune/json","source_tier":"tier2_registry_advisory","version_scope":"0.6.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:torchtune: versions.tracked_majors (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: datasets (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: huggingface_hub[hf_transfer] (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: safetensors (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tiktoken for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tiktoken (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:tokenizers for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tokenizers (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: numpy (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: tqdm (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: omegaconf (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: psutil (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: Pillow>=9.4.0 (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:mlflow for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: mlflow; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest==7.4.0; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:torchtune: PyPI requires_dist of torchtune@0.6.1: urllib3<2.0.0; extra == "dev" (source: https://pypi.org/pypi/torchtune/json).'
-    source_url: https://pypi.org/pypi/torchtune/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official meta-pytorch/torchtune release v0.6.1 confirms latest stable version 0.6.1.", source_url: "https://github.com/meta-pytorch/torchtune/releases/tag/v0.6.1", source_tier: "tier1_official_primary", version_scope: "0.6.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official meta-pytorch/torchtune releases page publishes the Torchtune release history used for tracked majors, including the 0.x line."
+    source_url: "https://github.com/meta-pytorch/torchtune/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares datasets as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares huggingface_hub[hf_transfer] as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares safetensors as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares tiktoken as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares tokenizers as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares numpy as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares tqdm as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares omegaconf as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares psutil as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares Pillow>=9.4.0 as a core dependency."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares mlflow under extra \"dev\"."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares pytest==7.4.0 under extra \"dev\"."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares pytest-cov under extra \"dev\"."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares pytest-mock under extra \"dev\"."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official meta-pytorch/torchtune pyproject.toml at tag v0.6.1 declares urllib3<2.0.0 under extra \"dev\"."
+    source_url: "https://github.com/meta-pytorch/torchtune/blob/v0.6.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.6.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Recipe names, config keys, and supported model lists change per release; pin torchtune, torch, and model artifacts as a tested set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

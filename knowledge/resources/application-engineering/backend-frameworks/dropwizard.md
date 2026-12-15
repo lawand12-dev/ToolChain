@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dropwizard"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Dropwizard"
 aliases: ["Dropwizard Java", "Dropwizard Framework"]
@@ -29,7 +29,7 @@ software_status:
   note: "Dropwizard is a Java application framework you build and run as a service on a JDK you operate; it bundles an embedded Jetty server."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -88,25 +88,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Dropwizard is distributed under the Apache License 2.0 in the dropwizard/dropwizard repository LICENSE file.", source_url: "https://github.com/dropwizard/dropwizard/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Dropwizard site presents Dropwizard as a Java framework for developing ops-friendly, high-performance, RESTful web services.", source_url: "https://www.dropwizard.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dropwizard/dropwizard latest stable version 5.0.2 (accessed 2026-12-12).","source_url":"https://github.com/dropwizard/dropwizard/releases/tag/v5.0.2","source_tier":"tier2_registry_advisory","version_scope":"5.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dropwizard: versions.tracked_majors (source: https://github.com/dropwizard/dropwizard/releases).'
-    source_url: https://github.com/dropwizard/dropwizard/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dropwizard/dropwizard release v5.0.2 confirms latest stable version 5.0.2.", source_url: "https://github.com/dropwizard/dropwizard/releases/tag/v5.0.2", source_tier: "tier1_official_primary", version_scope: "5.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dropwizard/dropwizard releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/dropwizard/dropwizard/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/dropwizard/releases/1.3). endoflife.date product ''dropwizard'' (https://endoflife.date/api/v1/products/dropwizard), latest cycle ''5.0''…'
-    source_url: https://endoflife.date/api/v1/products/dropwizard/releases/1.3
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dropwizard/dropwizard releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/dropwizard/dropwizard/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dropwizard/dropwizard/releases?per_page=100&page=1). github releases dropwizard/dropwizard: major 0 last tag v0.9.3 published 2016-06-22; major…'
-    source_url: https://api.github.com/repos/dropwizard/dropwizard/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dropwizard/dropwizard releases page lists versioned Dropwizard releases with publication dates."
+    source_url: "https://github.com/dropwizard/dropwizard/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Dropwizard version was not verified in this revision; check the official Dropwizard releases."
   - "Exact JDK version floor and Jetty pairing for the adopted Dropwizard line were not pinned in this revision."

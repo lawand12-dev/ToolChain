@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:locust"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Locust"
 aliases: ["locustio"]
@@ -40,7 +40,7 @@ software_status:
   note: "Users are Python classes; scale out with master/worker processes or containers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -134,84 +134,84 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "PyPI registry confirms locust latest stable version 2.48.0 (accessed 2026-12-12)."
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official locustio/locust release 2.48.0 confirms latest stable version 2.48.0."
+    source_url: "https://github.com/locustio/locust/releases/tag/2.48.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2.48.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:locust: versions.tracked_majors (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official locustio/locust releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/locustio/locust/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares flask as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:flask for tech:locust: PyPI requires_dist of locust@2.48.0: flask>=2.0.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares gevent as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:gevent for tech:locust: PyPI requires_dist of locust@2.48.0: gevent>=24.11.1 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares msgpack as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:locust: PyPI requires_dist of locust@2.48.0: msgpack>=1.0.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares psutil as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:locust: PyPI requires_dist of locust@2.48.0: psutil>=5.9.1 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares pytest as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:locust: PyPI requires_dist of locust@2.48.0: pytest<10,>=8.3.3 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares python-socketio as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:python-socketio for tech:locust: PyPI requires_dist of locust@2.48.0: python-socketio[client]>=5.13.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares pyzmq as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:locust: PyPI requires_dist of locust@2.48.0: pyzmq>=25.0.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares requests as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:locust: PyPI requires_dist of locust@2.48.0: requests>=2.33.1 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares urllib3 as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:urllib3 for tech:locust: PyPI requires_dist of locust@2.48.0: urllib3>=2.8.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares werkzeug as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:locust: PyPI requires_dist of locust@2.48.0: werkzeug>=2.0.0 (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official locustio/locust pyproject.toml at 2.48.0 declares dnspython as a dependency of locust@2.48.0."
+    source_url: "https://github.com/locustio/locust/blob/2.48.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:locust: PyPI requires_dist of locust@2.48.0: dnspython>=2.9.2; extra == "dns" (source: https://pypi.org/pypi/locust/json).'
-    source_url: https://pypi.org/pypi/locust/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Locust version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Maximum practical RPS per worker depends on scenario cost and hardware and needs local benchmarking."

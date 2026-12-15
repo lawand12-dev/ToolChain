@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fastjsonschema"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "fastjsonschema"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.22.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.22.3", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2016-10-05"}, {major: "2", status: "current", released_at: "2018-09-07"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists fastjsonschema version 2.22.3 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/fastjsonschema/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.22.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 131,660,700 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/fastjsonschema", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms fastjsonschema module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/fastjsonschema/json","source_tier":"tier2_registry_advisory","version_scope":"2.22.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fastjsonschema: maintainer.name, maintainer.type (source: https://pypi.org/pypi/fastjsonschema/json).'
-    source_url: https://pypi.org/pypi/fastjsonschema/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official horejsek/python-fastjsonschema LICENSE at tag v2.22.3 states fastjsonschema is distributed under the BSD license terms.", source_url: "https://github.com/horejsek/python-fastjsonschema/blob/v2.22.3/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.22.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official horejsek/python-fastjsonschema repository contains the fastjsonschema source code and release history.", source_url: "https://github.com/horejsek/python-fastjsonschema", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official setup.py in horejsek/python-fastjsonschema at tag v2.22.3 defines fastjsonschema package metadata for distribution.", source_url: "https://github.com/horejsek/python-fastjsonschema/blob/v2.22.3/setup.py", source_tier: "tier1_official_primary", version_scope: "2.22.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official horejsek/python-fastjsonschema repository is the home of the fastjsonschema package."
+    source_url: "https://github.com/horejsek/python-fastjsonschema"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fastjsonschema: links.documentation (source: https://github.com/horejsek/python-fastjsonschema).'
-    source_url: https://github.com/horejsek/python-fastjsonschema
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official horejsek/python-fastjsonschema repository documents the fastjsonschema package."
+    source_url: "https://github.com/horejsek/python-fastjsonschema"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:fastjsonschema: PyPI requires_dist of fastjsonschema@2.22.3: colorama; extra == "devel" (source: https://pypi.org/pypi/fastjsonschema/json).'
-    source_url: https://pypi.org/pypi/fastjsonschema/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:jsonschema for tech:fastjsonschema: PyPI requires_dist of fastjsonschema@2.22.3: jsonschema; extra == "devel" (source: https://pypi.org/pypi/fastjsonschema/json).'
-    source_url: https://pypi.org/pypi/fastjsonschema/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:fastjsonschema: PyPI requires_dist of fastjsonschema@2.22.3: pytest; extra == "devel" (source: https://pypi.org/pypi/fastjsonschema/json).'
-    source_url: https://pypi.org/pypi/fastjsonschema/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official setup.py in horejsek/python-fastjsonschema at tag v2.22.3 lists colorama under the devel extra of fastjsonschema."
+    source_url: "https://github.com/horejsek/python-fastjsonschema/blob/v2.22.3/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.22.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official setup.py in horejsek/python-fastjsonschema at tag v2.22.3 lists jsonschema under the devel extra of fastjsonschema."
+    source_url: "https://github.com/horejsek/python-fastjsonschema/blob/v2.22.3/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.22.3"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official setup.py in horejsek/python-fastjsonschema at tag v2.22.3 lists pytest under the devel extra of fastjsonschema."
+    source_url: "https://github.com/horejsek/python-fastjsonschema/blob/v2.22.3/setup.py"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.22.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:orc
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: "Apache ORC"
 aliases: ["ORC"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB can read ORC files through its ORC extension for analytical queries over stored files.", evidence_ids: ["ev-002"]}
   - {target_id: tech:iceberg, relation: works_with, status: conditional, conditions: "Iceberg tables can store data files in ORC format under Iceberg metadata and catalogs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spark"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Apache ORC documents using ORC with Spark."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -72,13 +79,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache ORC GitHub repository publishes ORC under the Apache License 2.0.", source_url: "https://github.com/apache/orc", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ORC documentation describes the optimized row columnar format, stripes, indexes, and encodings.", source_url: "https://orc.apache.org/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms apache/orc latest stable version 2.3.1 (accessed 2026-12-12).","source_url":"https://github.com/apache/orc/releases/tag/v2.3.1","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orc: versions.tracked_majors (source: https://github.com/apache/orc/releases).'
-    source_url: https://github.com/apache/orc/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official apache/orc release v2.3.1 confirms latest stable version 2.3.1.", source_url: "https://github.com/apache/orc/releases/tag/v2.3.1", source_tier: "tier1_official_primary", version_scope: "2.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official apache/orc releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/apache/orc/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Apache ORC site links a Using with Spark quickstart for ORC."
+    source_url: "https://orc.apache.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Reader and writer feature support for ORC encodings varies by engine and was not verified in this record."

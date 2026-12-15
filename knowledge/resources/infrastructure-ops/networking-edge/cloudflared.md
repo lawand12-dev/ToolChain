@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudflared"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Cloudflare Tunnel (cloudflared)"
 aliases: []
@@ -55,7 +55,7 @@ software_status:
   note: "Apache-2.0 connector released independently of the Cloudflare edge/Zero Trust services it connects to."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -114,6 +114,13 @@ relationships:
     conditions: "Outbound tunnel alternative to inbound Caddy reverse-proxy exposure when origin ports/IPs must stay closed and edge features are wanted."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:nginx"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "A Cloudflare Tunnel can front an HTTP web-server origin such as nginx, so nginx serves traffic through the tunnel without a public origin IP."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -133,30 +140,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms cloudflare/cloudflared latest stable version 2026.12.0 (accessed 2026-12-12)."
-    source_url: https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official cloudflare/cloudflared release 2026.12.0 publishes cloudflared version 2026.12.0."
+    source_url: "https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0"
+    source_tier: "tier1_official_primary"
     version_scope: "2026.12.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudflared: versions.tracked_majors (source: https://github.com/cloudflare/cloudflared/releases).'
-    source_url: https://github.com/cloudflare/cloudflared/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official cloudflare/cloudflared releases page publishes the cloudflared release history used for tracked majors."
+    source_url: "https://github.com/cloudflare/cloudflared/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Cloudflare plans page describes Cloudflare pricing plans."
+    source_url: "https://www.cloudflare.com/plans/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: context draft applied to tech:cloudflared: pricing.tiers (source: https://www.cloudflare.com/plans/).'
-    source_url: https://www.cloudflare.com/plans/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cloudflare/cloudflared releases page lists cloudflared releases with their publication dates."
+    source_url: "https://github.com/cloudflare/cloudflared/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Cloudflare Tunnel documentation states Tunnel can connect HTTP web servers to Cloudflare without a publicly routable IP address."
+    source_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1). github releases cloudflare/cloudflared: major 2020 last tag 2020.11.11 published 2020-11-…'
-    source_url: https://api.github.com/repos/cloudflare/cloudflared/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest cloudflared release and current Zero Trust/Tunnel plan limits are not pinned here; check cloudflare/cloudflared releases and official Cloudflare docs/pricing before production exposure."
 spec:

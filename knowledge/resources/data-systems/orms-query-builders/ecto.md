@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ecto
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Ecto"
 summary: "Elixir data-mapping and language-integrated query library providing schemas, changesets, composable queries, and repositories over SQL adapters."
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -82,19 +82,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ecto GitHub repository states Ecto is licensed under the Apache License, Version 2.0, and lists SQL database adapters.", source_url: "https://github.com/elixir-ecto/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ecto documentation describes schemas, changesets, queries, and repositories for Elixir data mapping.", source_url: "https://hexdocs.pm/ecto", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms elixir-ecto/ecto latest stable version 3.4.5 (accessed 2026-12-12).","source_url":"https://github.com/elixir-ecto/ecto/releases/tag/v3.4.5","source_tier":"tier2_registry_advisory","version_scope":"3.4.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ecto: versions.tracked_majors (source: https://hex.pm/api/packages/ecto).'
-    source_url: https://hex.pm/api/packages/ecto
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official elixir-ecto/ecto release v3.4.5 confirms Ecto version 3.4.5.", source_url: "https://github.com/elixir-ecto/ecto/releases/tag/v3.4.5", source_tier: "tier1_official_primary", version_scope: "3.4.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official elixir-ecto/ecto releases page lists versioned releases with publication dates, supporting the tracked-major release dates (3.x)."
+    source_url: "https://github.com/elixir-ecto/ecto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://hex.pm/api/packages/ecto). hex releases: major 0 last published 2015-08-15; major 3 first published 2018-10-15; zero publishes since || hex releases: major 1 last p…'
-    source_url: https://hex.pm/api/packages/ecto
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official elixir-ecto/ecto releases page lists versioned releases with publication dates, supporting the tracked-major dates used for lifecycle status."
+    source_url: "https://github.com/elixir-ecto/ecto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ecto_sql and per-database adapter version compatibility were not verified in this record."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bpftrace"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "bpftrace"
 aliases: ["bpftrace tracer"]
@@ -35,7 +35,7 @@ software_status:
   note: "AWK-inspired eBPF front end for tracing kernel tracepoints, kprobes, and USDT probes on production Linux systems."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,20 @@ fit:
     - {statement: "Programmable low-overhead production tracing, traded against kernel-version and privilege requirements.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:perf", relation: "works_with", conditions: "perf samples and profiles CPU behaviour while bpftrace traces discrete kernel and userspace events on demand.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:llvm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bpftrace uses LLVM as its compiler backend to compile tracing programs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:dtrace"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bpftrace is an eBPF-based tracing language in the DTrace and SystemTap predecessor tradition; DTrace traces via kernel probes while bpftrace compiles to eBPF on Linux."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["ebpf_program_load", "root_capabilities"]
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official bpftrace/bpftrace repository publishes bpftrace under the Apache-2.0 licence in its LICENSE file.", source_url: "https://github.com/bpftrace/bpftrace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official bpftrace README documents the tracing language, probes, one-liners, and installation requirements.", source_url: "https://github.com/bpftrace/bpftrace/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bpftrace/bpftrace latest stable version 0.27.1 (accessed 2026-12-12).","source_url":"https://github.com/bpftrace/bpftrace/releases/tag/v0.27.1","source_tier":"tier2_registry_advisory","version_scope":"0.27.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bpftrace: versions.tracked_majors (source: https://github.com/bpftrace/bpftrace/releases).'
-    source_url: https://github.com/bpftrace/bpftrace/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bpftrace/bpftrace release v0.27.1 publishes bpftrace version 0.27.1.", source_url: "https://github.com/bpftrace/bpftrace/releases/tag/v0.27.1", source_tier: "tier1_official_primary", version_scope: "0.27.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bpftrace/bpftrace releases page publishes the bpftrace release history used for tracked majors."
+    source_url: "https://github.com/bpftrace/bpftrace/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bpftrace README states bpftrace uses LLVM as a compiler backend."
+    source_url: "https://github.com/bpftrace/bpftrace/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official bpftrace README states the bpftrace language is inspired by awk, C, and predecessor tracers such as DTrace and SystemTap."
+    source_url: "https://github.com/bpftrace/bpftrace/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages lag upstream."
   - "Kernel BTF and eBPF feature availability varies by distro kernel; verify probe support on the target host."

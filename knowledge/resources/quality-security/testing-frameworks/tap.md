@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tap"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "node-tap"
 aliases: ["tapjs", "node-tap-runner"]
@@ -39,7 +39,7 @@ software_status:
   note: "tap v16+ is ESM-first with built-in coverage via c8-style instrumentation, tcompare matchers, and fixture/snapshot helpers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -164,6 +164,13 @@ relationships:
     conditions: "Compare tap TAP output and async subtests with Jest's ecosystem for Node suites."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "node-tap is a Node test runner (Node TAP); test suites using tap run on Node.js."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -189,18 +196,24 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "21.8.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tap: versions.tracked_majors (source: https://registry.npmjs.org/tap).'
-    source_url: https://registry.npmjs.org/tap
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official tap GitHub releases page at the canonical tapjs/tapjs repository (tapjs/node-tap redirects there) publishes node-tap releases."
+    source_url: "https://github.com/tapjs/tapjs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tap). npm time: major 0 last published 2015-02-27; major 6 first published 2016-07-01; zero publishes since || npm time: major 1 last published 2…'
-    source_url: https://registry.npmjs.org/tap
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tap GitHub tags page at the canonical tapjs/tapjs repository lists released tap version tags."
+    source_url: "https://github.com/tapjs/tapjs/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official node-tap homepage presents Node TAP and describes Node-Tap features for doing things in Node."
+    source_url: "https://node-tap.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable tap version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Coverage provider details (v8 vs babel/istanbul hooks) vary by major; verify the pinned major's docs."

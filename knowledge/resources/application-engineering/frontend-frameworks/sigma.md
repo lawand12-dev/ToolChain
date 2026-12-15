@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sigma"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Sigma.js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "sigma", github_repo: "jacomyal/sigma"}
 links:
   official_site: "https://www.sigmajs.org"
-  documentation: null
+  documentation: "https://www.sigmajs.org/docs"
   repository: "https://github.com/jacomyal/sigma"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.1.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-04-03"},{"major":"2","status":"eol","released_at":"2021-10-19","snapshot_path":"knowledge/versions/tech-sigma/2.md","migration_url":"https://registry.npmjs.org/sigma"},{"major":"3","status":"unknown","released_at":"2024-12-12"},{"major":"4","status":"current","released_at":"2026-10-08"}]}
 fit:
   use_when:
@@ -52,39 +52,39 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists sigma version 4.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/sigma", "source_tier": "tier2_registry_advisory", "version_scope": "4.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 786,032 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/sigma", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms sigma module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/sigma","source_tier":"tier2_registry_advisory","version_scope":"4.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sigma: maintainer.name, maintainer.type (source: https://registry.npmjs.org/sigma).'
-    source_url: https://registry.npmjs.org/sigma
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jacomyal/sigma.js packages/sigma/package.json at tag sigma@4.1.0 lists license MIT.", source_url: "https://raw.githubusercontent.com/jacomyal/sigma.js/sigma@4.1.0/packages/sigma/package.json", source_tier: "tier1_official_primary", version_scope: "4.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jacomyal/sigma.js repository contains the sigma package source under packages/sigma.", source_url: "https://github.com/jacomyal/sigma.js", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jacomyal/sigma.js packages/sigma/package.json at tag sigma@4.1.0 lists main dist/sigma.cjs.js and module dist/sigma.esm.js.", source_url: "https://raw.githubusercontent.com/jacomyal/sigma.js/sigma@4.1.0/packages/sigma/package.json", source_tier: "tier1_official_primary", version_scope: "4.1.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jacomyal/sigma.js repository is the source repository for sigma."
+    source_url: "https://github.com/jacomyal/sigma.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/sigma). npm time: major 1 last published 2023-01-11; major 4 first published 2026-04-08; zero publishes since || npm time: major 2 last published…'
-    source_url: https://registry.npmjs.org/sigma
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jacomyal/sigma.js releases page publishes the release history for tracked majors."
+    source_url: "https://github.com/jacomyal/sigma.js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:react for tech:sigma: Search-driven official framework-integration page: ''Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'' (source:…'
-    source_url: https://www.sigmajs.org/how-to/technical/framework-integration/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Sigma.js framework-integration page states Sigma.js has no dependency on any UI framework, so it works with React."
+    source_url: "https://www.sigmajs.org/how-to/technical/framework-integration/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:vue for tech:sigma: Search-driven official framework-integration page: ''Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'' (source:…'
-    source_url: https://www.sigmajs.org/how-to/technical/framework-integration/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Sigma.js framework-integration page states Sigma.js has no dependency on any UI framework, so it works with Vue."
+    source_url: "https://www.sigmajs.org/how-to/technical/framework-integration/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship works_with tech:angular for tech:sigma: Search-driven official framework-integration page: ''Sigma.js has no dependency on any UI framework, so it works with React, Vue, Angular, or any other component library.'' (source:…'
-    source_url: https://www.sigmajs.org/how-to/technical/framework-integration/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Sigma.js framework-integration page states Sigma.js has no dependency on any UI framework, so it works with Angular."
+    source_url: "https://www.sigmajs.org/how-to/technical/framework-integration/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

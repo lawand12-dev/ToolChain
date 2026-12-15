@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytorch"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PyTorch"
 aliases: ["torch"]
@@ -42,7 +42,7 @@ software_status:
   note: "PyTorch 2.x line with torch.compile and eager-mode execution; latest stable 2.15.0 per PyPI."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -99,48 +99,48 @@ evidence:
   - {"id": "ev-003", "claim": ", confirming latest stable version 2.15.0.", "source_url": "https://github.com/pytorch/pytorch/releases", "source_tier": "tier1_official_primary", "version_scope": "2.15.0", "observed_at": "2026-12-13"}
   - {"id": "ev-004", "claim": "Official pytorch/pytorch GitHub release v2.0.0 published 2023-03-15 confirms tracked major 2 released_at 2023-03-15.", "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
   - {"id": "ev-005", "claim": "Official pytorch/pytorch GitHub release v2.0.0 published 2023-03-15 confirms tracked major 2 released_at 2023-03-15.", "source_url": "https://github.com/pytorch/pytorch/releases/tag/v2.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:filelock for tech:pytorch: PyPI requires_dist of torch@2.15.0: filelock (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:pytorch: PyPI requires_dist of torch@2.15.0: setuptools>=77.0.3 (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:sympy for tech:pytorch: PyPI requires_dist of torch@2.15.0: sympy>=1.13.3 (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:networkx for tech:pytorch: PyPI requires_dist of torch@2.15.0: networkx>=2.5.1 (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:pytorch: PyPI requires_dist of torch@2.15.0: jinja2 (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:pytorch: PyPI requires_dist of torch@2.15.0: fsspec>=0.8.5 (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:pytorch: PyPI requires_dist of torch@2.15.0: pyyaml; extra == "pyyaml" (source: https://pypi.org/pypi/torch/json).'
-    source_url: https://pypi.org/pypi/torch/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists filelock as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists setuptools>=77.0.0,<82 as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists sympy>=1.13.3 as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists networkx>=2.5.1 as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists jinja2 as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists fsspec>=0.8.5 as a dependency of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official pyproject.toml in pytorch/pytorch at tag v2.15.0 lists pyyaml under the pyyaml optional-dependency extra of torch."
+    source_url: "https://github.com/pytorch/pytorch/blob/v2.15.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.15.0"
+    observed_at: "2026-12-15"
 unknowns: ["Pin the torch wheel (CPU/CUDA variant) from pytorch.org for your platform.", "Checkpoint (.pt/.pth pickle) loading executes arbitrary code; exact parity with safetensors depends on the saved architecture."]
 spec:
   package_ecosystem: "PyPI"

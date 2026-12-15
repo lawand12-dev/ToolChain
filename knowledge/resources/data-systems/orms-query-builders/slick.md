@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:slick
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Slick (Scala)"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:hibernate, relation: alternative_to, status: conditional, conditions: "Both target JVM database access; Slick is a Scala type-safe query library while Hibernate provides JPA object-relational mapping.", evidence_ids: ["ev-002"]}
   - {target_id: tech:jooq, relation: alternative_to, status: conditional, conditions: "Both offer type-safe SQL-centric JVM queries; Slick composes Scala for-comprehensions while jOOQ generates a Java DSL from schema.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Slick talks to PostgreSQL through tested JDBC drivers listed on the official site."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,14 +76,20 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Slick GitHub repository is the primary source for the Slick Scala database access library.", source_url: https://github.com/slick/slick, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Slick documentation covers table definitions, lifted embedding queries, profiles, and transactions.", source_url: https://scala-slick.org/doc/3.5.0/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms slick/slick latest stable version 3.6.1 and license BSD-2-Clause (accessed 2026-12-12).","source_url":"https://github.com/slick/slick/releases/tag/v3.6.1","source_tier":"tier2_registry_advisory","version_scope":"3.6.1","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official slick/slick release v3.6.1 confirms latest stable version 3.6.1 (accessed 2026-12-12).", source_url: "https://github.com/slick/slick/releases/tag/v3.6.1", source_tier: "tier1_official_primary", version_scope: "3.6.1", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states BSD-2-Clause license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/slick/slick", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:slick: versions.tracked_majors (source: https://github.com/slick/slick/releases).'
-    source_url: https://github.com/slick/slick/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official slick/slick releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/slick/slick/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Slick homepage lists PostgreSQL among databases with tested JDBC drivers and server versions."
+    source_url: "https://scala-slick.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Slick licence was not verified in this record; secondary reports conflict, so licences.spdx is intentionally null."

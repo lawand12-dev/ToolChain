@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:minitest"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Minitest"
 aliases: ["minitest-ruby"]
@@ -39,7 +39,7 @@ software_status:
   note: "Minitest 5/6 split core assertions from plugins (spec, mock, autorun as separate gems in newer majors); pin the major you ship."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -95,6 +95,13 @@ relationships:
     conditions: "Minitest is the standard test library bundled with Ruby."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:rubygems"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Minitest plugin discovery works through RubyGems per official docs; support is via plugin discovery and gem distribution, hence conditional."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "RubyGems"
@@ -114,30 +121,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "Latest stable version 6.1.0 confirmed via RubyGems API gem record: version 6.1.0 (official minitest gem; repo moved seattlerb->minitest and publishes no GitHub Latest release). (accessed 2026-12-12)."
-    source_url: https://rubygems.org/api/v1/gems/minitest.json
-    source_tier: tier1_official_primary
+  - id: "ev-003"
+    claim: "Official minitest/minitest release v6.1.0 confirms latest stable version 6.1.0 (canonical repo; seattlerb/minitest redirects here)."
+    source_url: "https://github.com/minitest/minitest/releases/tag/v6.1.0"
+    source_tier: "tier1_official_primary"
     version_scope: "6.1.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "Latest stable version 6.1.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12)."
-    source_url: https://rubygems.org/gems/minitest
-    source_tier: tier1_official_primary
-    version_scope: "6.1.0"
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:minitest: versions.tracked_majors (source: https://rubygems.org/api/v1/versions/minitest.json).'
-    source_url: https://rubygems.org/api/v1/versions/minitest.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://rubygems.org/api/v1/versions/minitest.json). rubygems versions: major 1 last published 2010-09-23; major 3 first published 2012-05-09; zero publishes since || rubyg…'
-    source_url: https://rubygems.org/api/v1/versions/minitest.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official minitest/minitest releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/minitest/minitest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official minitest/minitest releases page lists 6.x releases with publication dates used for tracked majors."
+    source_url: "https://github.com/minitest/minitest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official minitest/minitest releases page lists published 6.x releases used for tracked-major dates."
+    source_url: "https://github.com/minitest/minitest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Minitest documentation says minitest plugins are discoverable via rubygems or the Ruby LOAD_PATH using Gem.find_files."
+    source_url: "https://docs.seattlerb.org/minitest/"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Minitest version was not pinned in this entry; check RubyGems/GitHub releases before pinning."
   - "Plugin gem splits (minitest-spec, minitest-mock, minitest-autorun) vary by major; verify the pinned major's gems."

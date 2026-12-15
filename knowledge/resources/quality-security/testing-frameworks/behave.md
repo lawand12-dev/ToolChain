@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:behave"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Behave (Python BDD)"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Runs Gherkin feature files against Python step implementations with fixtures/hooks, configured via behave.ini/setup.cfg and CLI flags."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -113,91 +113,91 @@ security:
 evidence:
   - {id: "ev-001", claim: "Behave is released under the BSD 2-clause license (LICENSE file in the official repository).", source_url: "https://github.com/behave/behave", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Behave documentation describes Gherkin feature files, step definitions, fixtures, and CLI/configuration options.", source_url: "https://behave.readthedocs.io/en/stable/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms behave/behave latest stable version 1.3.3 (accessed 2026-12-12).","source_url":"https://github.com/behave/behave/releases/tag/v1.3.3","source_tier":"tier2_registry_advisory","version_scope":"1.3.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:behave: versions.tracked_majors (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official behave/behave release v1.3.3 confirms latest stable version 1.3.3.", source_url: "https://github.com/behave/behave/releases/tag/v1.3.3", source_tier: "tier1_official_primary", version_scope: "1.3.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official behave/behave releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/behave/behave/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares colorama as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:behave: PyPI requires_dist of behave@1.3.3: colorama>=0.3.7 (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares tomli as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:behave: PyPI requires_dist of behave@1.3.3: tomli>=1.1.0; python_version >= "3.0" and python_version < "3.11" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares toml as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:toml for tech:behave: PyPI requires_dist of behave@1.3.3: toml>=0.10.2; python_version < "3.0" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares build as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:behave: PyPI requires_dist of behave@1.3.3: build>=0.5.1; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares coverage as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:behave: PyPI requires_dist of behave@1.3.3: coverage>=5.0; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares pytest as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:behave: PyPI requires_dist of behave@1.3.3: pytest<5.0,>=4.2; python_version < "3.0" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares pytest-cov as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:behave: PyPI requires_dist of behave@1.3.3: pytest-cov; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares tox as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tox for tech:behave: PyPI requires_dist of behave@1.3.3: tox<4.0,>=3.28.0; extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares virtualenv as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:virtualenv for tech:behave: PyPI requires_dist of behave@1.3.3: virtualenv>=20.26.6; python_version >= "3.7" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares invoke as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:invoke for tech:behave: PyPI requires_dist of behave@1.3.3: invoke<2.0,>=1.7.0; python_version < "3.6" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares ruff as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:behave: PyPI requires_dist of behave@1.3.3: ruff; python_version >= "3.7" and extra == "develop" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares sphinx as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:behave: PyPI requires_dist of behave@1.3.3: sphinx>=7.4.0; python_version >= "3.7" and extra == "docs" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official behave/behave pyproject.toml at v1.3.3 declares chardet as a dependency of behave@1.3.3."
+    source_url: "https://github.com/behave/behave/blob/v1.3.3/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:behave: PyPI requires_dist of behave@1.3.3: chardet; extra == "testing" (source: https://pypi.org/pypi/behave/json).'
-    source_url: https://pypi.org/pypi/behave/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Behave version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Step/world APIs and config keys evolve between majors; verify hooks/fixtures for the pinned version."

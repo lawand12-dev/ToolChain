@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:subfinder"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "subfinder"
 aliases: ["subfinder-recon"]
@@ -29,7 +29,7 @@ software_status:
   note: "Passive-source aggregation (certificate transparency, search/DNS datasets, optional provider API keys) with output dedup for inventories."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {"target_id": "tech:nuclei", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Feed authorised subfinder inventories into scoped Nuclei template scans for owned estates.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nmap", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Use Nmap after subfinder enumeration to verify live hosts/ports within the authorised scope.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "subfinder requires Go to install with go install per its README, which states subfinder requires go1.26.10."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -69,19 +76,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "subfinder is released on GitHub under the MIT license.", "source_url": "https://github.com/projectdiscovery/subfinder", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official ProjectDiscovery documentation describes subfinder sources, provider keys, and usage.", "source_url": "https://docs.projectdiscovery.io/tools/subfinder", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms projectdiscovery/subfinder latest stable version 2.17.0 (accessed 2026-12-12).","source_url":"https://github.com/projectdiscovery/subfinder/releases/tag/v2.17.0","source_tier":"tier2_registry_advisory","version_scope":"2.17.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:subfinder: versions.tracked_majors (source: https://github.com/projectdiscovery/subfinder/releases).'
-    source_url: https://github.com/projectdiscovery/subfinder/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official projectdiscovery/subfinder GitHub release v2.17.0 confirms latest stable version 2.17.0.", source_url: "https://github.com/projectdiscovery/subfinder/releases/tag/v2.17.0", source_tier: "tier1_official_primary", version_scope: "2.17.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official projectdiscovery/subfinder GitHub releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/projectdiscovery/subfinder/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official projectdiscovery/subfinder GitHub tags page lists released subfinder version tags."
+    source_url: "https://github.com/projectdiscovery/subfinder/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1). github releases projectdiscovery/subfinder: major 0 last tag 0.2 published 2018-05-28…'
-    source_url: https://api.github.com/repos/projectdiscovery/subfinder/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official subfinder repository README states subfinder requires go1.26.10 to install successfully and gives the go install command."
+    source_url: "https://github.com/projectdiscovery/subfinder"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable subfinder version was not pinned in this entry; check GitHub releases before pinning."
   - "Passive sources and required API keys change; verify the pinned version's source list before promising coverage."

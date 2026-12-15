@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:toolchain-catalog-research
-record_revision: 2
+record_revision: 3
 kind: agent_skill
 name: ToolChain Catalog Research Skill
 aliases:
@@ -47,13 +47,16 @@ software_status:
   note: Conforms to agentskills.io progressive disclosure format.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 2.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: '2'
+      status: current
+      released_at: null
 fit:
   use_when:
     - statement: Your coding agent connects to the ToolChain MCP server and needs concise rules for progressive, evidence-first lookup.

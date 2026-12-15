@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:logrus"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Logrus"
 aliases: ["logrus", "github.com/sirupsen/logrus"]
@@ -29,7 +29,7 @@ software_status:
   note: "Upstream v1 line is in maintenance mode; prefer stdlib slog or Zap for new projects unless Logrus formatters/hooks are already in use."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -53,6 +53,20 @@ fit:
     - {statement: "Familiar API and rich formatter/hook ecosystem, traded against maintenance-mode upstream and slower hot-path performance.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Logrus is a Go module (github.com/sirupsen/logrus) and must be built with the Go toolchain.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zap-go"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Logrus README lists Zap as an alternative structured Go logger; Logrus is maintenance-mode and stdlib-compatible while Zap targets high performance."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:logstash"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Logrus JSONFormatter output is meant for easy parsing by Logstash per the official README example."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Logrus GitHub repository publishes the Go structured logger under the MIT License.", source_url: "https://github.com/sirupsen/logrus/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logrus repository describes a structured logger for Go with levels, JSON/text formatters, fields, and hooks.", source_url: "https://github.com/sirupsen/logrus", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sirupsen/logrus latest stable version 1.10.2 (accessed 2026-12-12).","source_url":"https://github.com/sirupsen/logrus/releases/tag/v1.10.2","source_tier":"tier2_registry_advisory","version_scope":"1.10.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:logrus: versions.tracked_majors (source: https://proxy.golang.org/github.com/sirupsen/logrus/@v/list).'
-    source_url: https://proxy.golang.org/github.com/sirupsen/logrus/@v/list
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official sirupsen/logrus release v1.10.2 confirms latest stable version 1.10.2.", source_url: "https://github.com/sirupsen/logrus/releases/tag/v1.10.2", source_tier: "tier1_official_primary", version_scope: "1.10.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sirupsen/logrus releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/sirupsen/logrus/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Logrus README names Zap among the fantastic alternatives built for structured logging in Go."
+    source_url: "https://raw.githubusercontent.com/sirupsen/logrus/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Logrus README shows JSONFormatter output for easy parsing by logstash."
+    source_url: "https://raw.githubusercontent.com/sirupsen/logrus/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Logrus v1 patch version was not pinned in this revision; check the sirupsen/logrus releases before upgrading."
   - "Exact current upstream maintenance/security-fix policy should be confirmed in the repository before adopting Logrus for a new service."

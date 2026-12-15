@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:doctest"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "doctest"
 aliases: ["doctest-cpp"]
@@ -40,7 +40,7 @@ software_status:
   note: "One header (doctest.h) with DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN in a single TU; SUBCASE/TEST_CASE macros mirror Catch2 style."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,13 @@ relationships:
     conditions: "Compare doctest macros with GoogleTest fixtures and gmock for C++ suites."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:cmake"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "doctest integrates with CMake via find_package(doctest) and CTest test discovery."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -97,18 +104,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms doctest/doctest latest stable version 2.5.3 (accessed 2026-12-12)."
-    source_url: https://github.com/doctest/doctest/releases/tag/v2.5.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official doctest/doctest release v2.5.3 confirms latest stable version 2.5.3."
+    source_url: "https://github.com/doctest/doctest/releases/tag/v2.5.3"
+    source_tier: "tier1_official_primary"
     version_scope: "2.5.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:doctest: versions.tracked_majors (source: https://github.com/doctest/doctest/releases).'
-    source_url: https://github.com/doctest/doctest/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official doctest/doctest releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/doctest/doctest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official doctest build-systems documentation describes CMake integration including find_package(doctest) and doctest_discover_tests for CTest."
+    source_url: "https://github.com/doctest/doctest/blob/master/doc/markdown/build-systems.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable doctest release was not pinned in this entry; check GitHub releases before pinning."
   - "Feature gaps versus Catch2 (generators, some reporters) vary by release; verify against the pinned header."

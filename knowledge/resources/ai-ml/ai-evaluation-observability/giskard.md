@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:giskard"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Giskard"
 aliases: []
@@ -41,7 +41,7 @@ software_status:
   note: "ML/LLM model-testing framework (scans and LLM evaluation suites); pin the major version, APIs changed across majors."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ fit:
 relationships:
   - {"target_id": "tech:promptfoo", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "LLM evaluation/red-teaming alternative with a CLI-first workflow.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Classic ML models under Giskard scans are often scikit-learn estimators.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Giskard README states Giskard requires Python 3.12+."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -83,19 +90,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The Giskard-AI/giskard repository is Apache-2.0 licensed and presents Giskard for ML/LLM testing.", "source_url": "https://github.com/Giskard-AI/giskard", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Giskard documentation covers scanning ML models and evaluating LLM systems with tests.", "source_url": "https://docs.giskard.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms giskard latest stable version 3.0.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/giskard/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:giskard: versions.tracked_majors (source: https://pypi.org/pypi/giskard/json).'
-    source_url: https://pypi.org/pypi/giskard/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official Giskard-AI/giskard-oss release v3.0.1 confirms version 3.0.1 exists as a published GitHub release; giskard-oss is the canonical repository reached from Giskard-AI/giskard.", source_url: "https://github.com/Giskard-AI/giskard-oss/releases/tag/v3.0.1", source_tier: "tier1_official_primary", version_scope: "3.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Giskard-AI/giskard-oss releases page publishes the 3.x release history used for tracked majors; giskard-oss is the canonical repository reached from Giskard-AI/giskard."
+    source_url: "https://github.com/Giskard-AI/giskard-oss/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Giskard-AI/giskard-oss releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/Giskard-AI/giskard-oss/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/giskard/json). pypi releases: major 0 last published 2022-04-11; major 2 first published 2023-06-05; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/giskard/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Giskard README install section states Giskard requires Python 3.12+."
+    source_url: "https://raw.githubusercontent.com/Giskard-AI/giskard/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Scan/evaluate APIs differ across major versions; pin the exact major and follow its docs rather than mixing versions."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

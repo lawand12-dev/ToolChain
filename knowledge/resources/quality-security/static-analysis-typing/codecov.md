@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codecov"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Codecov"
 aliases: ["codecov-io"]
@@ -52,7 +52,7 @@ software_status:
   note: "CI uploads via the Codecov CLI/uploader; PR comments show coverage diffs, flags/components split reports."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -96,6 +96,13 @@ relationships:
     conditions: "Codecov reports coverage while Semgrep scans code patterns; compare when scoping quality tooling."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The official Codecov GitHub Action uploads coverage reports from GitHub Actions workflows."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -115,24 +122,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms codecov/codecov-cli latest stable version 11.3.2 and license Apache-2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/codecov/codecov-cli/releases/tag/v11.3.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official codecov/codecov-cli release v11.3.2 confirms latest stable version 11.3.2."
+    source_url: "https://github.com/codecov/codecov-cli/releases/tag/v11.3.2"
+    source_tier: "tier1_official_primary"
     version_scope: "11.3.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:codecov: versions.tracked_majors (source: https://github.com/codecov/codecov-cli/releases).'
-    source_url: https://github.com/codecov/codecov-cli/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official codecov/codecov-cli releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/codecov/codecov-cli/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:codecov: pricing.tiers (source: https://about.codecov.io/pricing/).'
     source_url: https://about.codecov.io/pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official Codecov GitHub Action README describes uploading coverage reports to Codecov from GitHub Actions workflows."
+    source_url: "https://github.com/codecov/codecov-action/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Codecov CLI version was not pinned in this entry; check GitHub releases before pinning."
   - "Current free-tier limits and self-hosted availability were not pinned here; confirm on codecov.io pricing/docs."

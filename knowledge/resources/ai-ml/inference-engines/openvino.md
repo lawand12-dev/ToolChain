@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openvino"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenVINO"
 aliases: ["OpenVINO toolkit", "openvino"]
@@ -41,7 +41,7 @@ software_status:
   note: "Hardware-optimised inference runtime (IR conversion, OVMS serving, NNCF quantisation) centred on Intel CPU/GPU/NPU targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -92,25 +92,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The openvinotoolkit/openvino repository is Apache-2.0 licensed and presents OpenVINO as an inference toolkit for optimising deep-learning models.", "source_url": "https://github.com/openvinotoolkit/openvino", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "OpenVINO documentation covers model conversion to IR, inference on devices, quantisation, and deployment options.", "source_url": "https://docs.openvino.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms openvino latest stable version 2026.5.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/openvino/json","source_tier":"tier2_registry_advisory","version_scope":"2026.5.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openvino: versions.tracked_majors (source: https://pypi.org/pypi/openvino/json).'
-    source_url: https://pypi.org/pypi/openvino/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official openvinotoolkit/openvino release 2026.5.1 publishes OpenVINO version 2026.5.1.", source_url: "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1", source_tier: "tier1_official_primary", version_scope: "2026.5.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official openvinotoolkit/openvino releases page publishes the 2026.x release history used for tracked majors."
+    source_url: "https://github.com/openvinotoolkit/openvino/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openvinotoolkit/openvino pyproject.toml at 2026.5.1 lists numpy>=1.16.6,<2.6.0 as a dependency of openvino."
+    source_url: "https://github.com/openvinotoolkit/openvino/blob/2026.5.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:openvino: PyPI requires_dist of openvino@2026.5.1: numpy<2.6.0,>=1.16.6 (source: https://pypi.org/pypi/openvino/json).'
-    source_url: https://pypi.org/pypi/openvino/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official openvinotoolkit/openvino releases page publishes the 2026.x release history used to classify tracked major lifecycle status."
+    source_url: "https://github.com/openvinotoolkit/openvino/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/openvino/json). pypi releases: major 2021 last published 2021-11-17; major 2023 first published 2023-05-31; zero publishes since'
-    source_url: https://pypi.org/pypi/openvino/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported devices, operators, and conversion paths vary by OpenVINO release; pin runtime, converted IR, and device drivers as one tested set."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

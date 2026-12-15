@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hex"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Hex"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Installed as a Mix archive (`mix local.hex`); hex.pm is the public repository, with private mirrors supported."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": '2026-12-15', "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"2.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-01-16"},{"major":"1","status":"unknown","released_at":"2021-12-13"},{"major":"2","status":"current","released_at":"2022-10-30"}]}
 fit:
   use_when:
@@ -40,28 +40,54 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:elixir", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Hex installs as a Mix archive and supplies the dependencies Elixir projects declare in mix.exs.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:erlang"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hex is the package manager for the Erlang/Elixir ecosystem, integrated with Mix."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hex CI runs via the GitHub Actions workflow linked by the README CI badge."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Hex fetches signed packages from hex.pm/private mirrors; commit mix.lock and verify mirror TLS/API keys in CI."}
 evidence:
   - {"id": "ev-001", "claim": "The hexpm/hex repository LICENSE states Hex is distributed under the Apache License 2.0.", "source_url": "https://github.com/hexpm/hex/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Hex documentation describes Hex as a package manager for the Erlang ecosystem that integrates with Mix for fetching and publishing packages.", "source_url": "https://hexdocs.pm/hex/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:hex: versions.latest_stable (source: https://github.com/hexpm/hex/releases/tag/v2.8.0).'
-    source_url: https://github.com/hexpm/hex/releases/tag/v2.8.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official hexpm/hex release v2.8.0 publishes version 2.8.0."
+    source_url: "https://github.com/hexpm/hex/releases/tag/v2.8.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official hexpm/hex releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/hexpm/hex/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hexpm/hex releases page publishes the tracked Hex release history including older majors."
+    source_url: "https://github.com/hexpm/hex/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hex: versions.tracked_majors (source: https://github.com/hexpm/hex/releases).'
-    source_url: https://github.com/hexpm/hex/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Hex README describes Hex as a package manager for the Erlang ecosystem providing tasks that integrate with Mix."
+    source_url: "https://github.com/hexpm/hex/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hexpm/hex/releases?per_page=100&page=1). github releases hexpm/hex: major 0 last tag v0.21.3 published 2021-09-18; major 2 first tag v2.0.0 pub…'
-    source_url: https://api.github.com/repos/hexpm/hex/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Hex README shows a CI badge linking the hexpm/hex CI workflow on GitHub Actions."
+    source_url: "https://github.com/hexpm/hex/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Hex release minor was not recorded; check hexdocs.pm/hex changelog before pinning a Hex version."
 spec:

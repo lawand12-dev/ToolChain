@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ramda"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ramda"
 aliases: ["ramda"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -50,6 +50,20 @@ fit:
     - {statement: "Ramda's composable purity aids reasoning about transforms, at the cost of a learning curve and stack traces through composed functions.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "TypeScript projects consume Ramda types via the DefinitelyTyped ramda type definitions.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:lodash"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ramda and Lodash both provide JavaScript utility functions; Ramda emphasizes immutable auto-curried functional composition while Lodash emphasizes general-purpose helpers."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ramda npm packages run in Node.js applications as well as browsers."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -59,13 +73,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ramda is distributed under the MIT License in the ramda/ramda repository on GitHub.", source_url: "https://github.com/ramda/ramda/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ramda documentation describes a practical functional library emphasising immutability, composability, and auto-curried functions.", source_url: "https://ramdajs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ramda latest stable version 0.32.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ramda","source_tier":"tier2_registry_advisory","version_scope":"0.32.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ramda: versions.tracked_majors (source: https://registry.npmjs.org/ramda).'
-    source_url: https://registry.npmjs.org/ramda
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ramda/ramda release v0.32.0 confirms version 0.32.0 in this record.", source_url: "https://github.com/ramda/ramda/releases/tag/v0.32.0", source_tier: "tier1_official_primary", version_scope: "0.32.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ramda/ramda releases page publishes the Ramda release history used for tracked majors."
+    source_url: "https://github.com/ramda/ramda/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lodash site presents Lodash as a JavaScript utility library."
+    source_url: "https://lodash.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Node.js site describes Node.js as a JavaScript runtime built on the V8 JavaScript engine."
+    source_url: "https://nodejs.org/en"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ramda releases."
   - "The alternate fp-curried Ramda build and its version alignment were not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsonnet"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Jsonnet"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream (Google-originated); Jsonnet and any library/bundler versions should be pinned per project."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Generate-then-apply templating alternative to Helm charts for teams preferring a general language with imports/mixins over Go templates inside charts."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:go"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jsonnet can be evaluated with go-jsonnet, an implementation of Jsonnet in pure Go."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms google/jsonnet latest stable version 0.22.0 (accessed 2026-12-12)."
-    source_url: https://github.com/google/jsonnet/releases/tag/v0.22.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official google/jsonnet release v0.22.0 confirms latest stable version 0.22.0."
+    source_url: "https://github.com/google/jsonnet/releases/tag/v0.22.0"
+    source_tier: "tier1_official_primary"
     version_scope: "0.22.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jsonnet: versions.tracked_majors (source: https://github.com/google/jsonnet/releases).'
-    source_url: https://github.com/google/jsonnet/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official google/jsonnet releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/google/jsonnet/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official google/go-jsonnet README presents go-jsonnet as an implementation of Jsonnet in pure Go."
+    source_url: "https://github.com/google/go-jsonnet/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Jsonnet release and library ecosystem versions are not pinned here; check google/jsonnet releases and pin Jsonnet/library versions per project."
 spec:

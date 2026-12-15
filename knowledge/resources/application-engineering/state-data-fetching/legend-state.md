@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:legend-state"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Legend-State"
 aliases: ["Legend State"]
@@ -29,7 +29,7 @@ software_status:
   note: "Legend-State ships as @legendapp/state with separate framework integrations; pin the core package version you install."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,19 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Legend-State is distributed under the MIT License in the LegendApp/legend-state repository on GitHub.", source_url: "https://github.com/LegendApp/legend-state", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official LegendApp state documentation describes Legend-State as a fast observable state library for JavaScript and TypeScript with React and other integrations.", source_url: "https://legendapp.com/open-source/state/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @legendapp/state latest stable version 2.1.15 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@legendapp%2fstate","source_tier":"tier2_registry_advisory","version_scope":"2.1.15","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:legend-state: versions.tracked_majors (source: https://registry.npmjs.org/%40legendapp%2Fstate).'
-    source_url: https://registry.npmjs.org/%40legendapp%2Fstate
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official LegendApp/legend-state release v2.1.15 confirms latest stable version 2.1.15.", source_url: "https://github.com/LegendApp/legend-state/releases/tag/v2.1.15", source_tier: "tier1_official_primary", version_scope: "2.1.15", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official LegendApp/legend-state releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/LegendApp/legend-state/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official LegendApp/legend-state releases page lists releases with their publication dates."
+    source_url: "https://github.com/LegendApp/legend-state/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40legendapp%2Fstate). npm time: major 0 last published 2023-02-09; major 3 first published 2024-05-21; zero publishes since'
-    source_url: https://registry.npmjs.org/%40legendapp%2Fstate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable @legendapp/state patch version was not verified in this revision; check official Legend-State releases."
   - "Exact v3 migration specifics and per-framework integration versions were not pinned in this revision."

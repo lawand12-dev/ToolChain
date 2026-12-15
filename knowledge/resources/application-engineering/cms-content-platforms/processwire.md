@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:processwire"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "ProcessWire"
 aliases: []
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.0.261"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2026-11-26"}]
 fit:
   use_when:
     - {statement: "Building bespoke PHP websites where a page-tree API, custom fieldtypes, and developer-first templates fit better than a general-purpose CMS.", evidence_ids: ["ev-002"]}

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:trilium"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Trilium Notes"
 aliases: ["Trilium", "TriliumNext"]
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed by the TriliumNext community after the original Trilium; server + web UI with local data directory."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:obsidian", relation: "alternative_to", conditions: "Both organise linked knowledge; Trilium is open-source, self-hosted and database-backed, Obsidian is proprietary local-file based.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:logseq", relation: "alternative_to", conditions: "Both are open-source note apps; Trilium uses hierarchical note trees server-side, Logseq is a local-file outliner.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:joplin"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are note-taking apps for personal knowledge; Trilium is a self-hosted hierarchical note server, while Joplin is a cross-device notebook app with synchronisation."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,19 +69,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TriliumNext/Trilium repository publishes Trilium Notes under the GNU Affero General Public License v3.", source_url: "https://github.com/TriliumNext/Trilium", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The TriliumNext repository README documents installation, features, and the self-hosted note server.", source_url: "https://github.com/TriliumNext/Trilium#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TriliumNext/Trilium latest stable version 0.108.1 (accessed 2026-12-12).","source_url":"https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1","source_tier":"tier2_registry_advisory","version_scope":"0.108.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:trilium: links.documentation (source: https://github.com/TriliumNext/Trilium).'
-    source_url: https://github.com/TriliumNext/Trilium
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official TriliumNext/Trilium release tag v0.108.1 confirms latest stable version 0.108.1.", source_url: "https://github.com/TriliumNext/Trilium/releases/tag/v0.108.1", source_tier: "tier1_official_primary", version_scope: "0.108.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TriliumNext/Trilium repository publishes Trilium Notes and its self-hosted note server documentation."
+    source_url: "https://github.com/TriliumNext/Trilium"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:trilium: versions.tracked_majors (source: https://github.com/TriliumNext/Trilium/releases).'
-    source_url: https://github.com/TriliumNext/Trilium/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TriliumNext/Trilium releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/TriliumNext/Trilium/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Joplin site describes Joplin as an open source note-taking app for capturing thoughts and synchronising notes across devices."
+    source_url: "https://joplinapp.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Data lives in Trilium's own store (exportable); plan export/backup before committing a knowledge base to it."

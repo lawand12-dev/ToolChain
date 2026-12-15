@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wasmer"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Wasmer"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Offers Cranelift/JIT, LLVM, and singlepass engines plus Wasmer Edge/serverless hosting."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme":"semver","latest_stable":"7.6.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-11-23"},{"major":"1","status":"eol","released_at":"2021-01-05","snapshot_path":"knowledge/versions/tech-wasmer/1.md","migration_url":"https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1"},{"major":"2","status":"eol","released_at":"2021-06-16","snapshot_path":"knowledge/versions/tech-wasmer/2.md","migration_url":"https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2022-11-20","snapshot_path":"knowledge/versions/tech-wasmer/3.md","migration_url":"https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1"},{"major":"4","status":"unknown","released_at":"2023-06-22"},{"major":"5","status":"unknown","released_at":"2024-10-29"},{"major":"6","status":"unknown","released_at":"2025-04-24"},{"major":"7","status":"current","released_at":"2026-01-28"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {"target_id": "tech:wasmtime", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Wasmtime is the Bytecode Alliance reference Wasm runtime; Wasmer offers alternative engines and an edge hosting platform.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Wasmer is written in Rust and Rust compiles to WebAssembly modules that Wasmer can execute.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:wasmedge"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are WebAssembly runtimes; Wasmer emphasises WASIX packages and its edge platform while WasmEdge emphasises lightweight cloud and edge embedding."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Run guest modules with least-privilege WASI mounts/env; treat downloaded Wasm packages as untrusted code."}
 evidence:
   - {"id": "ev-001", "claim": "The wasmerio/wasmer repository LICENSE states Wasmer is distributed under the MIT License.", "source_url": "https://github.com/wasmerio/wasmer/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Wasmer documentation describes Wasmer as a universal WebAssembly runtime for cloud, edge, and embedded execution with WASI support.", "source_url": "https://docs.wasmer.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 7.6.0 confirmed via Official Wasmer GitHub releases: 'Release v7.6.0' marked Latest (tag v7.6.0). (accessed 2026-12-12).", "source_url": "https://github.com/wasmerio/wasmer/releases", "source_tier": "tier1_official_primary", "version_scope": "7.6.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wasmer: versions.tracked_majors (source: https://github.com/wasmerio/wasmer/releases).'
-    source_url: https://github.com/wasmerio/wasmer/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official wasmerio/wasmer releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/wasmerio/wasmer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official wasmerio/wasmer releases page lists versioned releases."
+    source_url: "https://github.com/wasmerio/wasmer/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1). github releases wasmerio/wasmer: major 0 last tag 0.17.1 published 2020-06-24; major 3 first tag…'
-    source_url: https://api.github.com/repos/wasmerio/wasmer/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official WasmEdge documentation describes running WebAssembly from the CLI, embedding it with C, Rust, Go or C++ SDKs, or using it with containers and Kubernetes."
+    source_url: "https://wasmedge.org/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Wasmer release minor was not recorded; check wasmer.io/docs or GitHub releases before pinning a runtime version."
 spec:

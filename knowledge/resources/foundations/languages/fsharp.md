@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fsharp"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: F#
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: Developed openly with the .NET ecosystem; runs cross-platform on .NET.
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"13.9.201","lts":null,"tracked_majors":[{"major":"11","status":"eol","released_at":"2020-04-03"},{"major":"12","status":"unknown","released_at":"2022-05-10"},{"major":"13","status":"current","released_at":"2025-02-11"}]}
 fit:
   use_when:
@@ -41,23 +41,36 @@ fit:
 relationships:
   - {target_id: 'tech:dotnet-runtime', relation: works_with, source_version_range: null, target_version_range: null, conditions: F# compiles to .NET and runs on the .NET runtime., status: verified, evidence_ids: [ev-002]}
   - {target_id: 'tech:scala', relation: alternative_to, source_version_range: null, target_version_range: null, conditions: 'Both are functional-first statically typed languages, on .NET and the JVM respectively.', status: verified, evidence_ids: [ev-002]}
+  - target_id: "tech:vscode"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Microsoft Learn provides an official Get Started with F# in Visual Studio Code guide."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security: {execution_model: local_code, osv_ecosystem: null, openssf_scorecard: null, permissions_required: [filesystem_read_write, network_outbound], trust_notes: Compiled .NET code runs locally; audit NuGet dependencies as with any .NET build.}
 evidence:
   - {id: ev-001, claim: The dotnet/fsharp repository LICENSE.txt states F# is distributed under the MIT License., source_url: 'https://github.com/dotnet/fsharp/blob/main/LICENSE.txt', source_tier: tier1_official_primary, version_scope: all, observed_at: '2026-12-11'}
   - {id: ev-002, claim: Microsoft's F# documentation describes F# as a functional-first language on .NET with type inference and familiar imperative/object-oriented constructs., source_url: 'https://learn.microsoft.com/en-us/dotnet/fsharp/', source_tier: tier1_official_primary, version_scope: current, observed_at: '2026-12-11'}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/fsharp latest stable version 13.9.201 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/fsharp/releases/tag/v13.9.201","source_tier":"tier2_registry_advisory","version_scope":"13.9.201","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fsharp: versions.tracked_majors (source: https://github.com/dotnet/fsharp/releases).'
-    source_url: https://github.com/dotnet/fsharp/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dotnet/fsharp release v13.9.201 confirms version 13.9.201 exists as a published GitHub release.", source_url: "https://github.com/dotnet/fsharp/releases/tag/v13.9.201", source_tier: "tier1_official_primary", version_scope: "13.9.201", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotnet/fsharp releases page publishes the 13.x release history used for tracked majors."
+    source_url: "https://github.com/dotnet/fsharp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dotnet/fsharp releases page lists versioned releases used to classify tracked majors."
+    source_url: "https://github.com/dotnet/fsharp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/fsharp/releases?per_page=100&page=1). github releases dotnet/fsharp: major 11 last tag v11.4.2 published 2021-07-13; major 13 first tag…'
-    source_url: https://api.github.com/repos/dotnet/fsharp/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Microsoft Learn provides a Get Started with F# in Visual Studio Code guide for F# development."
+    source_url: "https://learn.microsoft.com/en-us/dotnet/fsharp/get-started/get-started-vscode"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - The exact latest stable F# release bundled with a given .NET SDK was not recorded; check learn.microsoft.com/dotnet/fsharp before pinning.
 spec:

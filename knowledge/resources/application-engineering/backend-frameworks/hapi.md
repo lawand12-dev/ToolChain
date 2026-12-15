@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hapi"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Hapi (@hapi/hapi)"
 aliases: ["Hapi", "@hapi/hapi"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "@hapi/hapi is a Node.js web framework.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:express", relation: "alternative_to", status: "conditional", conditions: "Express composes behavior from middleware; Hapi configures routes/plugins with built-in validation and auth.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:npm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "hapi is installed via npm (@hapi/hapi) with no external runtime dependencies per the hapi home page."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,8 +64,9 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hapi is distributed under the BSD-3-Clause License in the hapijs/hapi repository on GitHub.", source_url: "https://github.com/hapijs/hapi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Hapi getting-started tutorial covers servers, routes, validation, and plugins.", source_url: "https://hapi.dev/tutorials/gettingstarted.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @hapi/hapi latest stable version 21.4.14 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@hapi%2fhapi","source_tier":"tier2_registry_advisory","version_scope":"21.4.14","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (21) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40hapi%2Fhapi", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official hapijs/hapi release v21.4.14 publishes version 21.4.14.", source_url: "https://github.com/hapijs/hapi/releases/tag/v21.4.14", source_tier: "tier1_official_primary", version_scope: "21.4.14", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official hapijs/hapi releases page publishes the 21.x release history used for tracked majors.", source_url: "https://github.com/hapijs/hapi/releases", source_tier: "tier1_official_primary", version_scope: "21.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official hapi home page states that users npm install @hapi/hapi and every installed line is verified.", source_url: "https://hapi.dev/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Hapi releases."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paypal"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "PayPal SDK"
 aliases:
@@ -30,7 +30,7 @@ pricing:
 platforms: ["linux", "macos", "windows", "cloud"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Official server-side SDK for PayPal Checkout; the payment service itself is hosted by PayPal."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.3", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2019-02-04"}]}
 fit:
   use_when:
@@ -44,6 +44,13 @@ fit:
 relationships:
   - {target_id: "tech:stripe-node", relation: "alternative_to", status: "conditional", conditions: "Both are payment server SDKs; Stripe is API-first cards/subscriptions, PayPal competes on PayPal wallet and branded checkout rails.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "The Checkout SDK runs in Node.js server applications that create and capture PayPal orders.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The PayPal TypeScript Server SDK provides TypeScript server applications access to PayPal REST APIs such as Orders."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -53,25 +60,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "PayPal official Checkout API documentation describes creating, approving, and capturing orders and verifying webhook events server-side.", source_url: "https://developer.paypal.com/docs/api/checkout/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "PayPal developer site provides the Checkout Node.js SDK repository and integration guides for server-side order capture.", source_url: "https://github.com/paypal/CheckoutNodeJs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @paypal/checkout-server-sdk latest stable version 1.0.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@paypal%2fcheckout-server-sdk","source_tier":"tier2_registry_advisory","version_scope":"1.0.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:paypal: versions.tracked_majors (source: https://registry.npmjs.org/%40paypal%2Fcheckout-server-sdk).'
-    source_url: https://registry.npmjs.org/%40paypal%2Fcheckout-server-sdk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official PayPal TypeScript Server SDK releases page publishes the PayPal TypeScript Server SDK releases.", source_url: "https://github.com/paypal/PayPal-TypeScript-Server-SDK/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official PayPal TypeScript Server SDK repository provides integration access to the PayPal REST APIs through Orders, Payments, and Vault controllers."
+    source_url: "https://github.com/paypal/PayPal-TypeScript-Server-SDK"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:paypal: license.spdx (source: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official PayPal TypeScript Server SDK LICENSE file states the license terms for the PayPal Server SDK."
+    source_url: "https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:paypal: pricing.tiers (source: https://www.paypal.com/us/business/paypal-business-fees).'
     source_url: https://www.paypal.com/us/business/paypal-business-fees
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-007"
+    claim: "Official PayPal TypeScript Server SDK README describes a TypeScript SDK providing integration access to the PayPal REST APIs, including the Orders API."
+    source_url: "https://raw.githubusercontent.com/paypal/PayPal-TypeScript-Server-SDK/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SDK repository licence text was not pinned in this revision; the hosted PayPal service terms govern processing."
   - "Country-specific merchant fee schedules were not pinned; verify on official PayPal business pricing."

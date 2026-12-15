@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mypy
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: mypy
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: Reference Python static type checker with v2.x releases and wide plugin ecosystem.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: semver
@@ -160,54 +160,54 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: 2.x
     observed_at: 2026-12-11
-  - id: ev-005
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official python/mypy releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/python/mypy/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python/mypy releases page publishes the release dates used for tracked majors."
+    source_url: "https://github.com/python/mypy/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:mypy: PyPI requires_dist of mypy@2.4.1: pathspec>=1.0.0 (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:mypy: PyPI requires_dist of mypy@2.4.1: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:mypy: PyPI requires_dist of mypy@2.4.1: psutil>=4.0; extra == "dmypy" (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:mypy: PyPI requires_dist of mypy@2.4.1: setuptools>=50; extra == "mypyc" (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:mypy: PyPI requires_dist of mypy@2.4.1: lxml; extra == "reports" (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:mypy: PyPI requires_dist of mypy@2.4.1: orjson; extra == "faster-cache" (source: https://pypi.org/pypi/mypy/json).'
-    source_url: https://pypi.org/pypi/mypy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists pathspec>=1.0.0 as a dependency."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists tomli>=1.1.0 for python_version<'3.11' as a dependency."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists psutil>=4.0 in the dmypy extra."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists setuptools>=50 in the mypyc extra."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists lxml in the reports extra."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official mypy pyproject.toml at tag v2.4.1 lists orjson in the faster-cache extra."
+    source_url: "https://github.com/python/mypy/blob/v2.4.1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.4.1"
+    observed_at: "2026-12-15"
 unknowns:
   - Long-term adoption balance between mypy, Pyright, and newer Rust-based Python type checkers (ty, Pyrefly) continues to evolve.
 spec:

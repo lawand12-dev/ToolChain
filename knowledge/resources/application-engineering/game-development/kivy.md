@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kivy"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Kivy"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -104,73 +104,73 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kivy is distributed under the MIT License in the kivy/kivy repository on GitHub.", source_url: "https://github.com/kivy/kivy/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kivy documentation describes installation, widgets, KV language, multitouch input, and packaging.", source_url: "https://kivy.org/doc/stable", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms kivy latest stable version 2.3.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/kivy/json","source_tier":"tier2_registry_advisory","version_scope":"2.3.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kivy: versions.tracked_majors (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official kivy/kivy release 2.3.2 confirms latest stable version 2.3.2.", source_url: "https://github.com/kivy/kivy/releases/tag/2.3.2", source_tier: "tier1_official_primary", version_scope: "2.3.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official kivy/kivy releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/kivy/kivy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares docutils as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:docutils for tech:kivy: PyPI requires_dist of kivy@2.3.2: docutils (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pygments as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:kivy: PyPI requires_dist of kivy@2.3.2: pygments (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares requests as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:kivy: PyPI requires_dist of kivy@2.3.2: requests (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pillow as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:kivy: PyPI requires_dist of kivy@2.3.2: pillow<11,>=9.5.0; python_version < "3.14" and extra == "base" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pytest as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest<9.2,>=3.6; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pytest-cov as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pytest_asyncio as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-asyncio!=0.11.0; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares pytest-timeout as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:pytest-timeout for tech:kivy: PyPI requires_dist of kivy@2.3.2: pytest-timeout; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares sphinx as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:kivy: PyPI requires_dist of kivy@2.3.2: sphinx~=6.2.1; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official kivy/kivy setup.cfg at 2.3.2 declares responses as a dependency of Kivy@2.3.2."
+    source_url: "https://github.com/kivy/kivy/blob/2.3.2/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:responses for tech:kivy: PyPI requires_dist of kivy@2.3.2: responses; extra == "dev" (source: https://pypi.org/pypi/kivy/json).'
-    source_url: https://pypi.org/pypi/kivy/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kivy releases."
   - "Android/iOS packaging toolchain versions (Buildozer and related) were not pinned in this revision."

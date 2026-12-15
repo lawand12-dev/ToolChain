@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bats"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Bats-core"
 aliases: ["bats", "bash-automated-testing-system"]
@@ -39,7 +39,7 @@ software_status:
   note: "Tests are .bats files run with the bats CLI; setup_file/setup and helpers (bats-support/assert/file) extend the core TAP runner."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Bats tests Bash functions and scripts under the system Bash."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Bats documentation describes running Bats in Docker from the official Docker Hub image."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms bats-core/bats-core latest stable version 1.14.0 (accessed 2026-12-12)."
-    source_url: https://github.com/bats-core/bats-core/releases/tag/v1.14.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official bats-core/bats-core release v1.14.0 confirms latest stable version 1.14.0."
+    source_url: "https://github.com/bats-core/bats-core/releases/tag/v1.14.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.14.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bats: versions.tracked_majors (source: https://github.com/bats-core/bats-core/releases).'
-    source_url: https://github.com/bats-core/bats-core/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official bats-core/bats-core releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/bats-core/bats-core/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Bats installation documentation describes running Bats in Docker using the official bats Docker Hub image."
+    source_url: "https://bats-core.readthedocs.io/en/latest/installation.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Bats version was not pinned in this entry; check GitHub releases before pinning."
   - "Helper libraries (bats-support, bats-assert, bats-file) are separate projects; verify their pinned versions."

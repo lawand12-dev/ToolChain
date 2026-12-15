@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tensorrt-llm"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TensorRT-LLM"
 aliases: ["NVIDIA TensorRT-LLM"]
@@ -41,7 +41,7 @@ software_status:
   note: "Primarily optimised for NVIDIA GPUs; building engines is a compile step separate from serving."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -174,163 +174,163 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "TensorRT-LLM is Apache-2.0 licensed on GitHub under NVIDIA/TensorRT-LLM.", "source_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official TensorRT-LLM documentation covers building TensorRT engines and serving LLMs with the Python API and trtllm-serve.", "source_url": "https://nvidia.github.io/TensorRT-LLM/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tensorrt-llm latest stable version 1.3.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tensorrt-llm/json","source_tier":"tier2_registry_advisory","version_scope":"1.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tensorrt-llm: versions.tracked_majors (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official NVIDIA/TensorRT-LLM release v1.3.0 confirms version 1.3.0.", source_url: "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0", source_tier: "tier1_official_primary", version_scope: "1.3.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official NVIDIA/TensorRT-LLM releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares accelerate for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:accelerate for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: accelerate>=1.15.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official NVIDIA/TensorRT-LLM setup.py at v1.3.0 declares build for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: build (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares diffusers for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:diffusers for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: diffusers<0.41,>=0.40.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares safetensors for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:safetensors for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: safetensors>=0.8.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares lark for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:lark for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: lark (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares numpy for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: numpy<2.4,>=2.0.0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares openai for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: openai (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares psutil for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: psutil (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares pandas for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pandas (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares h5py for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:h5py for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: h5py==3.12.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares torch for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: torch<=2.14.0,>=2.14.0a0 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares transformers for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: transformers==5.5.4 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares prometheus_client for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: prometheus_client (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares pydantic for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pydantic>=2.9.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares pydantic-settings[yaml] for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pydantic-settings[yaml] (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares omegaconf for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:omegaconf for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: omegaconf (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares pillow for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pillow (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares datasets for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:datasets for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: datasets (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares click for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: click>=8.4.2 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares pyzmq for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pyzmq for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: pyzmq (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares fastapi for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: fastapi>=0.136.3 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares uvicorn for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: uvicorn (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares setuptools for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: setuptools<80 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares packaging for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: packaging>=24.2 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official NVIDIA/TensorRT-LLM requirements.txt at v1.3.0 declares peft for tensorrt-llm@1.3.0."
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM/blob/v1.3.0/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:peft for tech:tensorrt-llm: PyPI requires_dist of tensorrt-llm@1.3.0: peft<0.19.0,>=0.18.1 (source: https://pypi.org/pypi/tensorrt-llm/json).'
-    source_url: https://pypi.org/pypi/tensorrt-llm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["No exact latest-stable version is asserted here; pin the pip/container version your driver and CUDA stack require.", "Throughput and quantization quality vary by GPU generation, model, and precision; benchmark on target hardware."]
 spec:
   package_ecosystem: "PyPI"

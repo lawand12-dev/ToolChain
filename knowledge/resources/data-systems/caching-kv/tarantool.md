@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:tarantool
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Tarantool"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -76,19 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Tarantool GitHub repository publishes Tarantool under the BSD 2-Clause license.", source_url: "https://github.com/tarantool/tarantool", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Tarantool documentation covers spaces, indexes, Lua APIs, SQL, replication, and clustering.", source_url: "https://www.tarantool.io/docs/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tarantool/tarantool latest stable version 3.9.0 (accessed 2026-12-12).","source_url":"https://github.com/tarantool/tarantool/releases/tag/3.9.0","source_tier":"tier2_registry_advisory","version_scope":"3.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tarantool: versions.tracked_majors (source: https://github.com/tarantool/tarantool/releases).'
-    source_url: https://github.com/tarantool/tarantool/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official tarantool/tarantool release 3.9.0 confirms latest stable version 3.9.0.", source_url: "https://github.com/tarantool/tarantool/releases/tag/3.9.0", source_tier: "tier1_official_primary", version_scope: "3.9.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tarantool/tarantool releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/tarantool/tarantool/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/tarantool/releases/3.9). endoflife.date product ''tarantool'' (https://endoflife.date/api/v1/products/tarantool), latest cycle ''3.9'', o…'
-    source_url: https://endoflife.date/api/v1/products/tarantool/releases/3.9
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tarantool/tarantool releases page lists 3.x releases including 3.9.0, used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/tarantool/tarantool/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Tarantool enterprise edition feature boundaries were not verified in this record."

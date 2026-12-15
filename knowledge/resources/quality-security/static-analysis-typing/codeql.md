@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codeql"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CodeQL"
 aliases: ["github-codeql", "codeql-cli"]
@@ -49,7 +49,7 @@ software_status:
   note: "Queries and extractors are versioned with the CLI bundle; GitHub-hosted scanning is the primary workflow."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,6 +77,20 @@ relationships:
     conditions: "Compare CodeQL's query-based dataflow analysis with Semgrep's pattern-based SAST rules."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The CodeQL Action runs CodeQL analysis in GitHub Actions workflows and uploads results to GitHub code scanning."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:sonarqube"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CodeQL (GitHub-hosted query-based SAST) and SonarQube (self-managed quality gates and SAST) both verify code in CI; choose by hosting model and rule ecosystem."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -96,30 +110,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms github/codeql-cli-binaries latest stable version 2.27.6 (accessed 2026-12-12)."
-    source_url: https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.6
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official github/codeql-cli-binaries release v2.27.6 confirms latest stable version 2.27.6."
+    source_url: "https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.6"
+    source_tier: "tier1_official_primary"
     version_scope: "2.27.6"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:codeql: versions.tracked_majors (source: https://github.com/github/codeql-cli-binaries/releases).'
-    source_url: https://github.com/github/codeql-cli-binaries/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official github/codeql-cli-binaries releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/github/codeql-cli-binaries/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:codeql: license.spdx (source: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official github/codeql-cli-binaries LICENSE.md states the CodeQL CLI bundle license terms."
+    source_url: "https://raw.githubusercontent.com/github/codeql-cli-binaries/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:codeql: pricing.tiers (source: https://blog.github.com/changelog/2026-06-16-github-code-quality-generally-available-july-20-2026/).'
     source_url: https://blog.github.com/changelog/2026-06-16-github-code-quality-generally-available-july-20-2026/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-007"
+    claim: "Official CodeQL Action README describes running CodeQL analysis in GitHub Actions workflows and uploading results to GitHub code scanning."
+    source_url: "https://github.com/github/codeql-action/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official SonarQube site presents SonarQube Server for self-managed code verification and governance in CI/CD workflows."
+    source_url: "https://www.sonarsource.com/products/sonarqube/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact license terms for the CodeQL CLI bundle and permitted private/commercial use were not pinned in this entry; check GitHub licensing before local private-repo use."
   - "Exact latest stable CodeQL CLI bundle version was not pinned in this entry; bundles are released frequently and tied to query pack versions."

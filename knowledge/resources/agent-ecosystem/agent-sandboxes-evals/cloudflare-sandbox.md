@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:cloudflare-sandbox
-record_revision: 1
+record_revision: 2
 kind: library
 name: Cloudflare Sandbox SDK
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Cloudflare sandbox SDK running on Workers/container infrastructure; exact service pricing and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -81,6 +81,13 @@ relationships:
   conditions: Sandbox SDK code runs in Cloudflare Workers sandboxes/containers on the same platform.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Cloudflare Sandbox SDK and Daytona both run AI-generated code in isolated sandboxes; the SDK runs Worker-based sandboxes on Cloudflare while Daytona is a standalone sandbox platform with its own SDKs."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -100,18 +107,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @cloudflare/sandbox latest stable version 1.0.3 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@cloudflare%2fsandbox
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official cloudflare/sandbox-sdk release @cloudflare/sandbox@1.0.3 publishes version 1.0.3 of the Cloudflare Sandbox SDK package."
+  source_url: "https://github.com/cloudflare/sandbox-sdk/releases/tag/@cloudflare/sandbox@1.0.3"
+  source_tier: "tier1_official_primary"
   version_scope: "1.0.3"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Official pricing page states: Cloudflare Sandbox SDK is Apache License 2.0 per official repository; running sandboxes on Cloudflare Workers/edge is billed Cloudflare usage separately. (accessed 2026-12-12)."
   source_url: https://github.com/cloudflare/sandbox-sdk
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: "ev-005"
+  claim: "Official Daytona site describes Daytona as secure infrastructure for running AI-generated code, with sandbox creation from code and isolated execution environments."
+  source_url: "https://www.daytona.io/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

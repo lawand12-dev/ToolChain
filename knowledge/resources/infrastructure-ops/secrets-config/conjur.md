@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:conjur"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "CyberArk Conjur"
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "Mixed licensing upstream (LGPLv3 server, Apache-2.0 clients) with commercial CyberArk tiers; exact SPDX expression is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -76,6 +76,13 @@ relationships:
     conditions: "Conjur Kubernetes authenticator issues workload identity tokens so pods fetch secrets without long-lived app credentials."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:postgresql"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Conjur server uses PostgreSQL as its backing data store, configured through DATABASE_URL."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -95,24 +102,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms cyberark/conjur latest stable version 1.27.0 (accessed 2026-12-12)."
-    source_url: https://github.com/cyberark/conjur/releases/tag/v1.27.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official cyberark/conjur release v1.27.0 confirms latest stable version 1.27.0."
+    source_url: "https://github.com/cyberark/conjur/releases/tag/v1.27.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.27.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: "LICENSE file text in the project repository identifies LGPL-3.0-only terms (accessed 2026-12-12)."
-    source_url: https://raw.githubusercontent.com/cyberark/conjur/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official cyberark/conjur LICENSE.md text identifies LGPL-3.0 terms for the Conjur server."
+    source_url: "https://raw.githubusercontent.com/cyberark/conjur/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:conjur: versions.tracked_majors (source: https://github.com/cyberark/conjur/releases).'
-    source_url: https://github.com/cyberark/conjur/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cyberark/conjur releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/cyberark/conjur/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Conjur README states Conjur runs using PostgreSQL as its backing data store (compatible with PostgreSQL 15)."
+    source_url: "https://github.com/cyberark/conjur/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX licence expressions per component, latest stable Conjur release, and OSS-vs-enterprise feature boundaries are not pinned here; check official CyberArk Conjur docs/repo before standardising."
 spec:

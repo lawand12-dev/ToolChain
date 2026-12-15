@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:memgraph
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: Memgraph
 aliases:
@@ -63,7 +63,7 @@ software_status:
   note: Actively developed C++ in-memory graph engine with native Kafka/Redpanda stream ingestion and MAGE graph algorithms.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -159,12 +159,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: 2026-12-11
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:memgraph: versions.tracked_majors (source: https://github.com/memgraph/memgraph/releases).'
-    source_url: https://github.com/memgraph/memgraph/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official memgraph/memgraph releases page publishes the Memgraph release history used for tracked majors, including the 3.x line."
+    source_url: "https://github.com/memgraph/memgraph/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - Exact memory-per-node ratios vary significantly depending on property cardinality and enabled indexes.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pydeseq2"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pydeseq2"
 aliases: []
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-12-21"}]}
 fit:
   use_when:
@@ -70,59 +70,59 @@ relationships:
     evidence_ids: ["ev-013"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pydeseq2 version 0.7.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/pydeseq2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 761,439 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/pydeseq2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/scverse/PyDESeq2/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official scverse/PyDESeq2 release v0.7.0 confirms version 0.7.0.", source_url: "https://github.com/scverse/PyDESeq2/releases/tag/v0.7.0", source_tier: "tier1_official_primary", version_scope: "0.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official scverse/PyDESeq2 releases page publishes versioned releases and release activity for PyDESeq2.", source_url: "https://github.com/scverse/PyDESeq2/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official LICENSE file in the scverse/PyDESeq2 repository states MIT license terms.", source_url: "https://raw.githubusercontent.com/scverse/PyDESeq2/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/scverse/PyDESeq2", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms pydeseq2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pydeseq2/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:pydeseq2: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares the pydeseq2 package.", source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.7.0", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official scverse/PyDESeq2 releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/scverse/PyDESeq2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official scverse/PyDESeq2 repository contains the PyDESeq2 source code and project documentation."
+    source_url: "https://github.com/scverse/PyDESeq2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:pydeseq2: links.documentation (source: https://github.com/scverse/PyDESeq2).'
-    source_url: https://github.com/scverse/PyDESeq2
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares anndata as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:anndata for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: anndata>=0.11 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares matplotlib as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: matplotlib>=3.10 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares numpy as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: numpy>=2.2 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares pandas as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: pandas>=2.3 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares scikit-learn as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:scikit-learn for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: scikit-learn>=1.6 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official scverse/PyDESeq2 pyproject.toml at v0.7.0 declares scipy as a dependency of pydeseq2@0.7.0."
+    source_url: "https://github.com/scverse/PyDESeq2/blob/v0.7.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:pydeseq2: PyPI requires_dist of pydeseq2@0.7.0: scipy>=1.15 (source: https://pypi.org/pypi/pydeseq2/json).'
-    source_url: https://pypi.org/pypi/pydeseq2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-014
     claim: 'Staging draft evidence: summary enriched from official page (source: https://pydeseq2.readthedocs.io/). Official docs: ''PyDESeq2 is a Python implementation of the DESeq2 method for differential expression analysis with bulk RNA-seq data, originally written…'
     source_url: https://pydeseq2.readthedocs.io/

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:druid
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Apache Druid"
 aliases: ["Druid"]
@@ -36,13 +36,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 39.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "39"
+      status: "current"
+      released_at: "2026-11-06"
 fit:
   use_when:
     - {statement: "Exploratory slice-and-dice analytics must run fast over large time-partitioned event datasets.", evidence_ids: ["ev-002"]}
@@ -67,12 +70,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache Druid GitHub repository publishes Druid under the Apache License 2.0.", source_url: "https://github.com/apache/druid", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Druid documentation describes a real-time analytics database for fast slice-and-dice OLAP queries on large datasets.", source_url: "https://druid.apache.org/docs/latest/design/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:druid: versions.latest_stable (source: https://github.com/apache/druid/releases/tag/druid-39.0.0).'
-    source_url: https://github.com/apache/druid/releases/tag/druid-39.0.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official apache/druid GitHub release druid-39.0.0 confirms latest stable version 39.0.0 published 2026-11-06 (accessed 2026-12-15)."
+    source_url: "https://github.com/apache/druid/releases/tag/druid-39.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "39.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Managed Druid offerings, cloud pricing, and ingestion connector version compatibility were not verified in this record."

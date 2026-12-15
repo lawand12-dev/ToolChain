@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lua"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Lua"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Reference implementation is a small C library (~200KB) embedded in games, proxies, and databases."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "major_minor", "latest_stable": "5.5.1", "lts": null, "tracked_majors": [{major: "5", status: "current", released_at: "2020-11-27"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:nginx", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Nginx embeds Lua via OpenResty/lua-nginx-module to run request-phase scripts inside the web server.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:redis", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Redis historically embeds Lua for server-side scripts and functions callable from clients.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:c"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lua embeds in host programs, typically C programs, through its C API; the manual describes the embeddable design and C API rather than naming C as the only host."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Embedded Lua only exposes what the host registers; never expose io/os libraries to untrusted scripts without sandboxing."}
 evidence:
   - {"id": "ev-001", "claim": "The official Lua license page states Lua is distributed under the MIT License.", "source_url": "https://www.lua.org/license.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Lua 5.4 manual describes Lua as a powerful, fast, light-weight embeddable scripting language.", "source_url": "https://www.lua.org/manual/5.4/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.5.1 confirmed via Official Lua download page: 'The current version is Lua 5.5 and its current release is Lua 5.5.1' (lua-5.5.1.tar.gz, 2026-07-24). (accessed 2026-12-12).", "source_url": "https://www.lua.org/download.html", "source_tier": "tier1_official_primary", "version_scope": "5.5.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lua: versions.tracked_majors (source: https://github.com/lua/lua/releases).'
-    source_url: https://github.com/lua/lua/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official lua/lua releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/lua/lua/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lua 5.4 manual describes Lua as an embeddable scripting language intended to be embedded in a host program through the C API."
+    source_url: "https://www.lua.org/manual/5.4/manual.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Lua micro release was not recorded; check lua.org/ftp before pinning a patch version."
 spec:

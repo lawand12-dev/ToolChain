@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:staticcheck"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "staticcheck"
 aliases: ["staticcheck-go"]
@@ -29,7 +29,7 @@ software_status:
   note: "U1000 unused-code, S/ST/QF style and simplification, SA bug checks with quickfixes; configurable per package via staticcheck.conf."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -89,6 +89,13 @@ fit:
 relationships:
   - {"target_id": "tech:golangci-lint", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "golangci-lint integrates staticcheck so Go projects get its analyzers inside the unified lint gate.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:gosec", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pair staticcheck's correctness/style analyzers with gosec for Go security-focused checks in CI.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "A Go toolchain is required to install and run Staticcheck on Go packages (go install path documented from Go 1.17)."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -98,19 +105,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "staticcheck (go-tools) is released on GitHub under the MIT license.", "source_url": "https://github.com/dominikh/go-tools", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official staticcheck documentation describes its checks, configuration (staticcheck.conf), and quickfixes.", "source_url": "https://staticcheck.io/docs/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dominikh/go-tools latest stable version 2026.2.2 (accessed 2026-12-12).","source_url":"https://github.com/dominikh/go-tools/releases/tag/2026.2.2","source_tier":"tier2_registry_advisory","version_scope":"2026.2.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:staticcheck: versions.tracked_majors (source: https://github.com/dominikh/go-tools/releases).'
-    source_url: https://github.com/dominikh/go-tools/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official dominikh/go-tools release 2026.2.2 corresponds to recorded latest stable version 2026.2.2.", source_url: "https://github.com/dominikh/go-tools/releases/tag/2026.2.2", source_tier: "tier1_official_primary", version_scope: "2026.2.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dominikh/go-tools releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/dominikh/go-tools/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1). github releases dominikh/go-tools: major 0 last tag v0.3.3 published 2022-07-29; major 2024 fi…'
-    source_url: https://api.github.com/repos/dominikh/go-tools/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dominikh/go-tools releases page lists versioned releases with publication dates."
+    source_url: "https://github.com/dominikh/go-tools/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Staticcheck getting-started documentation states beginning with Go 1.17 the simplest way of installing Staticcheck is go install honnef.co/go/tools/cmd/staticcheck@latest and that the command works like go build or go vet on the same package patterns."
+    source_url: "https://staticcheck.dev/docs/getting-started/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable staticcheck version was not pinned in this entry; check staticcheck.io/GitHub releases before pinning."
   - "Check categories and defaults change per release; verify the pinned version's checks against your Go version."

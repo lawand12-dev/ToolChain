@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testcafe"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "TestCafe"
 aliases: ["testcafe-e2e"]
@@ -40,7 +40,7 @@ software_status:
   note: "Maintenance mode: release cadence has slowed relative to Playwright/Cypress and new browser features land there first; verify recent releases before adopting for new suites."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,6 +75,13 @@ relationships:
     conditions: "Compare TestCafe fixtures/controller actions with Cypress's in-browser test runner."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:nodejs"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TestCafe requires Node.js 16 or higher per its README and is installed with npm."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -94,24 +101,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms DevExpress/testcafe latest stable version 3.7.9 (accessed 2026-12-12)."
-    source_url: https://github.com/DevExpress/testcafe/releases/tag/v3.7.9
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official DevExpress/testcafe GitHub release v3.7.9 confirms latest stable version 3.7.9."
+    source_url: "https://github.com/DevExpress/testcafe/releases/tag/v3.7.9"
+    source_tier: "tier1_official_primary"
     version_scope: "3.7.9"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:testcafe: versions.tracked_majors (source: https://registry.npmjs.org/%40testcafe%2Ftestcafe).'
-    source_url: https://registry.npmjs.org/%40testcafe%2Ftestcafe
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official DevExpress/testcafe GitHub releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/DevExpress/testcafe/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official DevExpress/testcafe GitHub tags page lists released TestCafe version tags."
+    source_url: "https://github.com/DevExpress/testcafe/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testcafe%2Ftestcafe). npm dist-tags.latest=1.0.0-alpha.1; first numeric component 1 equals max tracked major 1; RULE EXTENSION (leader-decisio…'
-    source_url: https://registry.npmjs.org/%40testcafe%2Ftestcafe
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official TestCafe repository README states to ensure Node.js version 16 or higher and installs TestCafe with npm install -g testcafe."
+    source_url: "https://github.com/DevExpress/testcafe"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable TestCafe version and current maintenance cadence were not pinned here; check GitHub releases before adopting."
   - "Browser/version support and cloud browser-provider terms change; verify for the pinned major."

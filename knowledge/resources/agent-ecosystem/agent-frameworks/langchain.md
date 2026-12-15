@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langchain"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "LangChain"
 aliases:
@@ -58,7 +58,7 @@ software_status:
   note: "1.x line current (create_agent, in-tree langchain.mcp); LangGraph provides the stateful runtime beneath agents."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -160,24 +160,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:langgraph for tech:langchain: PyPI requires_dist of langchain@1.6.0: langgraph<1.4.0,>=1.3.2 (source: https://pypi.org/pypi/langchain/json).'
-    source_url: https://pypi.org/pypi/langchain/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official langchain pyproject.toml lists langgraph>=1.3.2,<1.4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:langchain: PyPI requires_dist of langchain@1.6.0: pydantic>=2.7.4 (source: https://pypi.org/pypi/langchain/json).'
-    source_url: https://pypi.org/pypi/langchain/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official langchain pyproject.toml lists pydantic>=2.7.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:fastmcp for tech:langchain: PyPI requires_dist of langchain@1.6.0: fastmcp>=4.0.11; extra == "mcp" (source: https://pypi.org/pypi/langchain/json).'
-    source_url: https://pypi.org/pypi/langchain/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official langchain pyproject.toml lists fastmcp>=4.0.11 in the mcp optional extra."
+    source_url: "https://raw.githubusercontent.com/langchain-ai/langchain/master/libs/langchain_v1/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Integration packages version independently; pin partner packages (e.g. langchain-openai) alongside langchain core."
 spec:

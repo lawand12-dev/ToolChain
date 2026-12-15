@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:ent
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Ent (entgo)"
 aliases: ["Ent", "entgo"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Ent schemas target SQL databases such as PostgreSQL through generated clients.", evidence_ids: ["ev-002"]}
   - {target_id: tech:prisma, relation: alternative_to, status: conditional, conditions: "Both generate type-safe database clients from schemas; Ent targets Go while Prisma targets TypeScript.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:go"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ent README describes Ent as an entity framework for Go; Go is the implementation language."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -69,13 +76,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Ent GitHub repository publishes the entity framework under the Apache License 2.0.", source_url: "https://github.com/ent/ent", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Ent documentation describes schema-first entity definition, code generation, and type-safe clients.", source_url: "https://entgo.io/docs/getting-started", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ent/ent latest stable version 0.14.6 (accessed 2026-12-12).","source_url":"https://github.com/ent/ent/releases/tag/v0.14.6","source_tier":"tier2_registry_advisory","version_scope":"0.14.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ent: versions.tracked_majors (source: https://proxy.golang.org/entgo.io/ent/@v/list).'
-    source_url: https://proxy.golang.org/entgo.io/ent/@v/list
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official ent/ent release v0.14.6 confirms version 0.14.6 exists as a published GitHub release.", source_url: "https://github.com/ent/ent/releases/tag/v0.14.6", source_tier: "tier1_official_primary", version_scope: "0.14.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ent/ent releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/ent/ent/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Ent README describes Ent as an entity framework for Go."
+    source_url: "https://raw.githubusercontent.com/ent/ent/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Ent code-generation output for each version was not verified in this record."

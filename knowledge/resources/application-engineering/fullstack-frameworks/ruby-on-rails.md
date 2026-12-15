@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ruby-on-rails"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Ruby on Rails"
 aliases: ["Rails"]
@@ -33,7 +33,7 @@ software_status:
   note: "Rails releases feature versions periodically with LTS-style patch support per release policy."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -95,24 +95,24 @@ evidence:
     source_url: "https://guides.rubyonrails.org/getting_started.html"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rails/rails latest stable version 8.1.4.1 (accessed 2026-12-12)."
-    source_url: https://github.com/rails/rails/releases/tag/v8.1.4.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rails/rails release v8.1.4.1 confirms latest stable version 8.1.4.1."
+    source_url: "https://github.com/rails/rails/releases/tag/v8.1.4.1"
+    source_tier: "tier1_official_primary"
     version_scope: "8.1.4.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ruby-on-rails: versions.tracked_majors (source: https://github.com/rails/rails/releases).'
-    source_url: https://github.com/rails/rails/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rails/rails releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/rails/rails/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/rails/releases/4.2). endoflife.date product ''rails'' (https://endoflife.date/api/v1/products/rails), latest cycle ''8.1'', observed 2026…'
-    source_url: https://endoflife.date/api/v1/products/rails/releases/4.2
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official rails/rails releases page lists 8.x releases including v8.1.4.1, used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/rails/rails/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "fullstack_web"

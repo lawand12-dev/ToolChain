@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rancher-desktop"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Rancher Desktop"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream from Rancher/SUSE sandbox; bundled Kubernetes/containerd versions release with the app and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -103,18 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms rancher-sandbox/rancher-desktop latest stable version 1.25.0 (accessed 2026-12-12)."
-    source_url: https://github.com/rancher-sandbox/rancher-desktop/releases/tag/v1.25.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rancher-sandbox/rancher-desktop release v1.25.0 confirms latest stable version 1.25.0."
+    source_url: "https://github.com/rancher-sandbox/rancher-desktop/releases/tag/v1.25.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.25.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rancher-desktop: versions.tracked_majors (source: https://github.com/rancher-sandbox/rancher-desktop/releases).'
-    source_url: https://github.com/rancher-sandbox/rancher-desktop/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official rancher-sandbox/rancher-desktop releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/rancher-sandbox/rancher-desktop/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Rancher Desktop release and its bundled Kubernetes/containerd versions are not pinned here; check rancher-sandbox/rancher-desktop releases and docs before pinning team setups."
 spec:

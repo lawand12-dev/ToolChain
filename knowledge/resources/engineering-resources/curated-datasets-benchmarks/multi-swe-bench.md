@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:multi-swe-bench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Multi-SWE-bench"
 aliases: ["multi-swe-bench", "multiswebench"]
@@ -35,7 +35,7 @@ software_status:
   note: "Multilingual SWE-bench-style benchmark mined from real PRs/issues across several ecosystems, beyond Python-only SWE-bench."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "resource:swe-bench", relation: "works_with", conditions: "Multi-SWE-bench extends the SWE-bench instance/evaluation format to additional languages and repositories.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:docker", relation: "requires", conditions: "Instances run in per-repository/language Docker environments that install toolchains and execute tests.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The benchmark evaluation harness is run as a Python module per the official README."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["docker_daemon", "filesystem_write", "network_access"]
@@ -63,14 +70,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official multi-swe-bench/multi-swe-bench repository publishes the multilingual benchmark datasets and evaluation harness.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Multi-SWE-bench README documents multilingual issue instances, Docker environments, and running agents against the benchmark.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms multi-swe-bench/multi-swe-bench latest stable version 1.0.0 and license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/multi-swe-bench/multi-swe-bench/releases/tag/v1.0.0","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official multi-swe-bench/multi-swe-bench release v1.0.0 confirms latest stable version 1.0.0.", source_url: "https://github.com/multi-swe-bench/multi-swe-bench/releases/tag/v1.0.0", source_tier: "tier1_official_primary", version_scope: "1.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states data, code and container images are fully open source and the project is licensed under Apache License 2.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/multi-swe-bench/multi-swe-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:multi-swe-bench: versions.tracked_majors (source: https://github.com/multi-swe-bench/multi-swe-bench/releases).'
-    source_url: https://github.com/multi-swe-bench/multi-swe-bench/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official multi-swe-bench/multi-swe-bench releases page publishes versioned benchmark releases."
+    source_url: "https://github.com/multi-swe-bench/multi-swe-bench/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Multi-SWE-bench README runs evaluation through the Python harness (python -m multi_swe_bench.harness.run_evaluation)."
+    source_url: "https://raw.githubusercontent.com/multi-swe-bench/multi-swe-bench/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for benchmark code and per-language data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release, instance counts per language, and harness command surface were not pinned for this record; cite the version you ran."

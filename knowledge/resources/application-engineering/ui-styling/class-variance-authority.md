@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:class-variance-authority"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "class-variance-authority"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "class-variance-authority", github_repo: "joe-bell/cva"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://cva.style"
   repository: "https://github.com/joe-bell/cva"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-01-26"}]}
 fit:
   use_when:
@@ -46,22 +46,22 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists class-variance-authority version 0.7.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/class-variance-authority", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.1", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official joe-bell/cva LICENSE file sets out the Apache-2.0 license terms for CVA.", source_url: "https://raw.githubusercontent.com/joe-bell/cva/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 91,214,938 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/class-variance-authority", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:tailwindcss documented: The CVA installation guide includes a Tailwind CSS section for configuring Tailwind IntelliSense and handling style conflicts with variant classes.", "source_url": "https://cva.style/getting-started/installation/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms class-variance-authority module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/class-variance-authority","source_tier":"tier2_registry_advisory","version_scope":"0.7.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:class-variance-authority: maintainer.name, maintainer.type (source: https://registry.npmjs.org/class-variance-authority).'
-    source_url: https://registry.npmjs.org/class-variance-authority
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official joe-bell/cva packages/cva/package.json defines CJS and ESM entry points for cva through its main ./dist/index.cjs and module ./dist/index.mjs fields.", source_url: "https://github.com/joe-bell/cva/blob/HEAD/packages/cva/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official joe-bell/cva repository contains the class-variance-authority source and documentation."
+    source_url: "https://github.com/joe-bell/cva"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:class-variance-authority: npm registry dependencies of class-variance-authority@0.7.1: ^2.1.1 (source: https://registry.npmjs.org/class-variance-authority).'
-    source_url: https://registry.npmjs.org/class-variance-authority
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official joe-bell/cva packages/cva/package.json lists clsx ^2.1.1 as a dependency of cva."
+    source_url: "https://github.com/joe-bell/cva/blob/HEAD/packages/cva/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

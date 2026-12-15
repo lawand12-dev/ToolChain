@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:valtio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Valtio"
 aliases: ["Valtio"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,20 @@ fit:
     - {statement: "Proxy mutation feels simple and fast, but hides reactivity mechanics that teams must understand when debugging.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Valtio integrates with React through useSnapshot.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zustand"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both manage React state; Valtio tracks mutations on proxy state through useSnapshot, while Zustand provides a small hooks-first external store."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:jotai"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both manage React state; Valtio uses proxy objects, while Jotai builds global React state from atoms."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -65,19 +79,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "Valtio is distributed under the MIT License in the pmndrs/valtio repository on GitHub.", source_url: "https://github.com/pmndrs/valtio/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Valtio documentation describes proxy state, useSnapshot, and vanilla usage.", source_url: "https://valtio.pmnd.rs/docs/getting-started/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms valtio latest stable version 2.3.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/valtio","source_tier":"tier2_registry_advisory","version_scope":"2.3.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:valtio: versions.tracked_majors (source: https://registry.npmjs.org/valtio).'
-    source_url: https://registry.npmjs.org/valtio
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official pmndrs/valtio release tag v2.3.2 confirms latest stable version 2.3.2.", source_url: "https://github.com/pmndrs/valtio/releases/tag/v2.3.2", source_tier: "tier1_official_primary", version_scope: "2.3.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pmndrs/valtio releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/pmndrs/valtio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pmndrs/valtio releases page lists versioned releases with their publication dates."
+    source_url: "https://github.com/pmndrs/valtio/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/valtio). npm time: major 0 last published 2021-03-10; major 2 first published 2023-11-14; zero publishes since'
-    source_url: https://registry.npmjs.org/valtio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Zustand documentation describes Zustand as bear necessities for React state, a tiny predictable store with hooks-first ergonomics."
+    source_url: "https://zustand.docs.pmnd.rs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Jotai site describes Jotai as primitive and flexible state management for React, taking an atomic approach to global React state."
+    source_url: "https://jotai.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Valtio releases."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:emissary"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Emissary-ingress (Ambassador)"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream (Emissary-ingress, formerly Ambassador); gateway releases track Kubernetes/Envoy versions independently of cluster releases."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -90,6 +90,13 @@ relationships:
     conditions: "Emissary translates Kubernetes CRDs into Envoyproxy configuration (listeners, clusters, routes, filters) that Envoy enforces."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:prometheus"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Emissary-ingress provides metrics support using the Prometheus stack."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -109,24 +116,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms emissary-ingress/emissary latest stable version 4.2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/emissary-ingress/emissary/releases/tag/v4.2.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official emissary-ingress/emissary release v4.2.0 confirms latest stable version 4.2.0."
+    source_url: "https://github.com/emissary-ingress/emissary/releases/tag/v4.2.0"
+    source_tier: "tier1_official_primary"
     version_scope: "4.2.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:emissary: versions.tracked_majors (source: https://github.com/emissary-ingress/emissary/releases).'
-    source_url: https://github.com/emissary-ingress/emissary/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official emissary-ingress/emissary releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/emissary-ingress/emissary/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official emissary-ingress/emissary releases page lists versioned Emissary-ingress releases used for tracked majors."
+    source_url: "https://github.com/emissary-ingress/emissary/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Emissary-ingress repository README lists observability features including comprehensive metrics support using the Prometheus stack."
+    source_url: "https://github.com/emissary-ingress/emissary"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1). github releases emissary-ingress/emissary: major 0 last tag v0.86.0 published 2019-12-…'
-    source_url: https://api.github.com/repos/emissary-ingress/emissary/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Emissary-ingress release, supported Kubernetes/Envoy versions, and OSS-vs-Ambassador-commercial feature boundaries are not pinned here; check official docs/releases."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yup"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Yup"
 aliases: ["yup"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "typed"]
 maintainer: {name: "Jason Quense (jquense)", type: "individual", url: "https://github.com/jquense/yup"}
 external_ids: {npm_package: "yup", purl: "pkg:npm/yup", github_repo: "jquense/yup"}
-links: {official_site: null, documentation: null, repository: "https://github.com/jquense/yup", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/jquense/yup#readme", repository: "https://github.com/jquense/yup", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,19 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Yup is distributed under the MIT License in the jquense/yup repository LICENSE.md file on GitHub.", source_url: "https://github.com/jquense/yup/blob/master/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official jquense/yup README describes a schema builder for value parsing and validation supporting boolean, number, string, date, array, and object schemas.", source_url: "https://github.com/jquense/yup#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms yup latest stable version 1.7.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/yup","source_tier":"tier2_registry_advisory","version_scope":"1.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:yup: versions.tracked_majors (source: https://registry.npmjs.org/yup).'
-    source_url: https://registry.npmjs.org/yup
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official jquense/yup package.json lists yup version 1.7.1.", source_url: "https://github.com/jquense/yup/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "1.7.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jquense/yup releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/jquense/yup/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jquense/yup package.json lists type-fest ^2.19.0 as a dependency of yup."
+    source_url: "https://github.com/jquense/yup/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:type-fest for tech:yup: npm registry dependencies of yup@1.7.1: ^2.19.0 (source: https://registry.npmjs.org/yup).'
-    source_url: https://registry.npmjs.org/yup
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Yup releases."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

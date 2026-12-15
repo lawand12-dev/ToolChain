@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xunit"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "xUnit.net"
 aliases: ["xunit"]
@@ -40,7 +40,7 @@ software_status:
   note: "xUnit v2 packages remain common; v3 uses new package names, so check the major you scaffold."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,20 @@ relationships:
     conditions: "Compare .NET xUnit.net tests with JVM JUnit tests when choosing a stack-wide convention."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:nunit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are .NET unit-testing frameworks; xUnit.net creates a fresh test instance per test case while NUnit supports setup and teardown fixtures and a different extensibility model."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+  - target_id: "tech:mstest"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are .NET test frameworks distributed via NuGet; xUnit.net is community-driven while MSTest is Microsoft's framework integrated with Visual Studio Test Explorer."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -90,18 +104,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "Latest stable version 2.9.3 confirmed via NuGet xunit (v2) package page: version 2.9.3, 'only updated for security issues. All future feature work has moved onto v3.' See caveats. (accessed 2026-12-12)."
-    source_url: https://www.nuget.org/packages/xunit
-    source_tier: tier1_official_primary
-    version_scope: "2.9.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xunit: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/xunit/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/xunit/index.json
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official xunit/xunit tags page lists version tags for xUnit.net releases."
+    source_url: "https://github.com/xunit/xunit/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official xunit/xunit releases page lists versioned releases."
+    source_url: "https://github.com/xunit/xunit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official NUnit site describes NUnit as a unit-testing framework for all .NET languages."
+    source_url: "https://nunit.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Microsoft TestFx repository describes MSTest, Microsoft Test Framework, as a testing framework for .NET applications."
+    source_url: "https://github.com/microsoft/testfx"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable xUnit.net version was not pinned in this entry; check official releases before pinning in CI."
   - "Whether to adopt xUnit v2 packages or the v3 package line needs a per-project migration check."

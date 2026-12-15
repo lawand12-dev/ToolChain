@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:typedb
-record_revision: 1
+record_revision: 3
 kind: database_engine
 name: "TypeDB"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -50,7 +50,7 @@ versions:
       status: eol
       released_at: '2017-12-14'
       snapshot_path: "knowledge/versions/tech-typedb/1.md"
-      migration_url: "https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1"
+      migration_url: "https://github.com/typedb/typedb/releases"
     - major: '2'
       status: unknown
       released_at: '2021-04-01'
@@ -81,19 +81,19 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "TypeDB GitHub repository publishes TypeDB under the Apache License 2.0.", source_url: https://github.com/typedb/typedb, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TypeDB documentation covers TypeQL schemas, entities and relations, inference, and clustering.", source_url: https://typedb.com/docs, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms typedb/typedb latest stable version 3.16.0-rc1 (accessed 2026-12-12).","source_url":"https://github.com/typedb/typedb/releases/tag/3.16.0-rc1","source_tier":"tier2_registry_advisory","version_scope":"3.16.0-rc1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:typedb: versions.tracked_majors (source: https://github.com/typedb/typedb/releases).'
-    source_url: https://github.com/typedb/typedb/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official typedb/typedb release 3.16.0-rc1 confirms latest stable version 3.16.0-rc1.", source_url: "https://github.com/typedb/typedb/releases/tag/3.16.0-rc1", source_tier: "tier1_official_primary", version_scope: "3.16.0-rc1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official typedb/typedb releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/typedb/typedb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1). github releases typedb/typedb: major 0 last tag 0.18.0 published 2017-11-27; major 2 first tag 2.0…'
-    source_url: https://api.github.com/repos/typedb/typedb/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GitHub API for typedb/typedb releases lists release tags and publication dates used for lifecycle classification of tracked majors."
+    source_url: "https://github.com/typedb/typedb/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "TypeDB Cloud pricing, cluster limits, and TypeQL compatibility across major versions were not verified in this record."

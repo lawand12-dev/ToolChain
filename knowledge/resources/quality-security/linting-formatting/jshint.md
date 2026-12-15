@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jshint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "jshint"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "jshint", github_repo: "jshint/jshint"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://jshint.com/docs/"
   repository: "https://github.com/jshint/jshint"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.13.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.13.6", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2013-10-18"}]}
 fit:
   use_when:
@@ -52,38 +52,38 @@ relationships:
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists jshint version 2.13.6 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jshint", "source_tier": "tier2_registry_advisory", "version_scope": "2.13.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 892,211 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/jshint", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:jshint: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jshint/jshint).'
-    source_url: https://github.com/jshint/jshint
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official JSHint LICENSE file states MIT terms.", source_url: "https://raw.githubusercontent.com/jshint/jshint/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jshint/jshint repository presents JSHint as a static code analysis tool for JavaScript.", source_url: "https://github.com/jshint/jshint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official jshint/jshint repository is the project repository for JSHint."
+    source_url: "https://github.com/jshint/jshint"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:htmlparser2 for tech:jshint: npm registry dependencies of jshint@2.13.6: htmlparser2 3.8.x (source: https://registry.npmjs.org/jshint).'
-    source_url: https://registry.npmjs.org/jshint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:jshint: npm registry dependencies of jshint@2.13.6: lodash ~4.17.21 (source: https://registry.npmjs.org/jshint).'
-    source_url: https://registry.npmjs.org/jshint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:minimatch for tech:jshint: npm registry dependencies of jshint@2.13.6: minimatch ~3.0.2 (source: https://registry.npmjs.org/jshint).'
-    source_url: https://registry.npmjs.org/jshint
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:jshint: versions.tracked_majors (source: https://github.com/jshint/jshint/releases).'
-    source_url: https://github.com/jshint/jshint/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official JSHint package.json lists htmlparser2 3.8.x as a dependency."
+    source_url: "https://raw.githubusercontent.com/jshint/jshint/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.13.6"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official JSHint package.json lists lodash ~4.17.21 as a dependency."
+    source_url: "https://raw.githubusercontent.com/jshint/jshint/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.13.6"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official JSHint package.json lists minimatch ~3.0.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/jshint/jshint/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.13.6"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jshint/jshint releases page publishes the JSHint release history used for tracked majors."
+    source_url: "https://github.com/jshint/jshint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jshint/jshint). README for jshint/jshint describes “Static analysis tool for JavaScript.” (heading: JSHint, A Static Code Analysis Tool for JavaScript); install to…'
     source_url: https://github.com/jshint/jshint
@@ -148,7 +148,7 @@ See the upstream documentation; this record intentionally does not reproduce ups
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
-| `ev-001` | npm registry lists jshint version 2.13.6 under license MIT (accessed 2026-12-12). | registry.npmjs.org/jshint | 2026-12-12 |
-| `ev-002` | Demand evidence: 892,211 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org). | api.npmjs.org/downloads/point/last-week/jshint | 2026-12-12 |
+| `ev-001` | Official JSHint LICENSE file states MIT terms. | https://raw.githubusercontent.com/jshint/jshint/HEAD/LICENSE | 2026-12-15 |
+| `ev-002` | Official jshint/jshint repository presents JSHint as a static code analysis tool for JavaScript. | https://github.com/jshint/jshint | 2026-12-15 |
 
 **Unknowns:** Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited.

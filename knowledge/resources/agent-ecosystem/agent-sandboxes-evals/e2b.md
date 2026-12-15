@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:e2b"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "E2B"
 aliases:
@@ -74,7 +74,7 @@ software_status:
   note: "v1.0.0 stable Code Interpreter SDK and managed Firecracker microVM sandbox API."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -183,18 +183,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:e2b: PyPI requires_dist of e2b-code-interpreter@2.11.14: httpx<1.0.0,>=0.20.0 (source: https://pypi.org/pypi/e2b-code-interpreter/json).'
-    source_url: https://pypi.org/pypi/e2b-code-interpreter/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official e2b-code-interpreter pyproject.toml in e2b-dev/e2b lists httpx>=0.20.0,<1.0.0 in dependencies."
+    source_url: "https://raw.githubusercontent.com/e2b-dev/e2b/main/packages/code-interpreter-python/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:e2b: PyPI requires_dist of e2b-code-interpreter@2.11.14: attrs>=21.3.0 (source: https://pypi.org/pypi/e2b-code-interpreter/json).'
-    source_url: https://pypi.org/pypi/e2b-code-interpreter/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official e2b Python SDK pyproject.toml in e2b-dev/e2b lists attrs>=23.2.0 in dependencies."
+    source_url: "https://raw.githubusercontent.com/e2b-dev/e2b/main/packages/python-sdk/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact E2B Cloud per-second vCPU/RAM pricing, maximum session durations, and enterprise SOC 2 / BYOC terms should be verified on e2b.dev/pricing."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moment"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Moment.js"
 aliases: ["Moment", "moment"]
@@ -29,7 +29,7 @@ software_status:
   note: "Legacy maintenance mode; the Moment team recommends alternatives such as date-fns, Day.js, or native Intl/Date APIs for new code."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -47,6 +47,20 @@ fit:
     - {statement: "Moment is familiar and battle-tested in legacy apps, but its mutability, size, and maintenance status make it a poor default for new work.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "Moment ships TypeScript definitions consumed by TypeScript projects maintaining legacy date code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:luxon"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Moment team recommends Luxon as an alternative for new projects; Moment remains for legacy maintenance."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:dayjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Moment team states Day.js may be considered as an alternative; Day.js differs in API and bundle approach."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -56,8 +70,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Moment.js is distributed under the MIT License in the moment/moment repository on GitHub.", source_url: "https://github.com/moment/moment/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Moment.js documentation describes parsing, manipulating, and formatting dates, and the project documents its legacy maintenance status.", source_url: "https://momentjs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms moment latest stable version 2.31.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/moment","source_tier":"tier2_registry_advisory","version_scope":"2.31.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/moment", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official moment/moment release 2.31.0 confirms latest stable version 2.31.0.", source_url: "https://github.com/moment/moment/releases/tag/2.31.0", source_tier: "tier1_official_primary", version_scope: "2.31.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official moment/moment releases page publishes the versioned release history used for tracked majors.", source_url: "https://github.com/moment/moment/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official Moment project-status update names Luxon among libraries taking advantage of Intl and recommends alternatives to Moment for new projects.", source_url: "https://momentjs.com/news/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official Moment project-status update states Day.js reports IE8-and-higher compatibility and that users may wish to consider Day.js as an alternative.", source_url: "https://momentjs.com/news/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "The Moment team places Moment.js in legacy maintenance mode and recommends alternatives (such as date-fns, Day.js, or native Intl/Date APIs) for new projects; migration scope per codebase was not pinned in this revision."
   - "Exact latest stable patch version was not verified in this revision; check the official Moment.js releases."

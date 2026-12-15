@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:speechbrain"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "SpeechBrain"
 aliases: ["speechbrain"]
@@ -42,7 +42,7 @@ software_status:
   note: "Research toolkit with a pretrained-model zoo (ASR, speaker ID, emotion, enhancement) built on PyTorch."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -122,86 +122,86 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The speechbrain/speechbrain repository is Apache-2.0 licensed and describes a PyTorch speech toolkit with pretrained models.", "source_url": "https://github.com/speechbrain/speechbrain", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SpeechBrain documentation covers ASR, speaker recognition, and enhancement recipes and pretrained interfaces.", "source_url": "https://speechbrain.readthedocs.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms speechbrain latest stable version 1.1.2 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/speechbrain/json","source_tier":"tier2_registry_advisory","version_scope":"1.1.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/speechbrain/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:joblib for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: joblib>=0.14.1 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: numpy>=1.17.0 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: packaging (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: requests>=2.20.0 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:scipy for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: scipy>=1.4.1 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytorch for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: torch>=2.7.1 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:torchaudio for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: torchaudio>=2.7.1 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: tqdm>=4.42.0 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: huggingface_hub>=0.8.0 (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: ruff==0.12.4; extra == "dev" (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: pytest==7.4.0; extra == "dev" (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: pandas>=1.0.1; extra == "dev" (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:speechbrain: PyPI requires_dist of speechbrain@1.1.2: transformers>=4.30.0; extra == "dev" (source: https://pypi.org/pypi/speechbrain/json).'
-    source_url: https://pypi.org/pypi/speechbrain/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official speechbrain/speechbrain release v1.1.2 confirms latest stable version 1.1.2.", source_url: "https://github.com/speechbrain/speechbrain/releases/tag/v1.1.2", source_tier: "tier1_official_primary", version_scope: "1.1.2", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official speechbrain/speechbrain releases page publishes the SpeechBrain release history used for tracked majors, including the 1.x line.", source_url: "https://github.com/speechbrain/speechbrain/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares joblib>=0.14.1 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares numpy>=1.17.0 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares packaging as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares requests>=2.20.0 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares scipy>=1.4.1 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares torch>=2.7.1 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares torchaudio>=2.7.1 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares tqdm>=4.42.0 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares huggingface_hub>=0.8.0 as a core dependency."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares ruff==0.12.4 under extra \"dev\"."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares pytest==7.4.0 under extra \"dev\"."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares pandas>=1.0.1 under extra \"dev\"."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official speechbrain/speechbrain pyproject.toml at tag v1.1.2 declares transformers>=4.30.0 under extra \"dev\"."
+    source_url: "https://github.com/speechbrain/speechbrain/blob/v1.1.2/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.1.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Pretrained interface names and checkpoint licences differ per model in the zoo; verify the exact model card before use."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

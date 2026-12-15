@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tflint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "TFLint"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Core Terraform rules plus installable provider rulesets (AWS/Azure/GCP/community) declared in .tflint.hcl and fetched with tflint --init."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:terraform", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "TFLint lints Terraform HCL configurations and can inspect provider schemas for the targeted Terraform/provider versions.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:checkov", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare TFLint's Terraform lint rulesets with Checkov's IaC security scanning for policy and misconfiguration gates.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:aws"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TFLint can lint AWS Terraform code with the official AWS ruleset plugin for terraform-provider-aws."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -61,13 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "TFLint is released on GitHub under the Mozilla Public License 2.0 (LICENSE file in the official repository).", source_url: "https://github.com/terraform-linters/tflint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official TFLint documentation describes rulesets/plugins, .tflint.hcl configuration, and CLI/CI usage.", source_url: "https://terraform-linters.github.io/tflint/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms terraform-linters/tflint latest stable version 0.66.0 (accessed 2026-12-12).","source_url":"https://github.com/terraform-linters/tflint/releases/tag/v0.66.0","source_tier":"tier2_registry_advisory","version_scope":"0.66.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tflint: versions.tracked_majors (source: https://github.com/terraform-linters/tflint/releases).'
-    source_url: https://github.com/terraform-linters/tflint/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official terraform-linters/tflint GitHub release v0.66.0 confirms latest stable version 0.66.0.", source_url: "https://github.com/terraform-linters/tflint/releases/tag/v0.66.0", source_tier: "tier1_official_primary", version_scope: "0.66.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official terraform-linters/tflint GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/terraform-linters/tflint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official terraform-linters/tflint-ruleset-aws repository describes a TFLint ruleset plugin for the Terraform AWS Provider focused on AWS resources."
+    source_url: "https://github.com/terraform-linters/tflint-ruleset-aws"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable TFLint version was not pinned in this entry; check GitHub releases before pinning."
   - "Plugin rulesets are versioned separately from TFLint core; verify plugin compatibility for the pinned pair."

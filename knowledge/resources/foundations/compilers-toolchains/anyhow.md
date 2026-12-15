@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:anyhow"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "anyhow"
 aliases: []
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Application-level error handling crate; libraries that expose their own error types typically use a derive-based crate instead."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
 versions: {"scheme": "semver", "latest_stable": "1.0.105", "lts": null, "tracked_majors": [{major: "1", status: "current", released_at: "2019-10-07"}]}
 fit:
   use_when:
@@ -41,17 +41,30 @@ fit:
 relationships:
   - {"target_id": "tech:rust", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "anyhow builds on std::error::Error and the ? operator in Rust functions returning anyhow::Result.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:tokio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Async Rust applications such as Tokio services commonly return anyhow::Result from main and fallible helpers so errors from many crates propagate with ?.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "anyhow is consumed as a Cargo dependency per the official README dependency snippet."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {"execution_model": "local_code", "osv_ecosystem": "crates.io", "openssf_scorecard": null, "permissions_required": [], "trust_notes": "anyhow runs in-process and requires no credentials; error context can leak file paths and inputs, so redact context before sending errors to untrusted consumers and keep the crate patched via Cargo.lock."}
 evidence:
   - {"id": "ev-001", "claim": "The dtolnay/anyhow repository contains LICENSE-MIT and LICENSE-APACHE files and states anyhow is licensed under either the Apache License 2.0 or the MIT license at your option.", "source_url": "https://github.com/dtolnay/anyhow/blob/master/LICENSE-MIT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The dtolnay/anyhow README describes anyhow::Error as a trait-object error type for Rust applications, using anyhow::Result with ? propagation, Context for attaching context, and anyhow!/bail! macros for one-off errors.", "source_url": "https://github.com/dtolnay/anyhow", "source_tier": "tier1_official_primary", "version_scope": "1.x", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.0.105 confirmed via crates.io anyhow crate: max_stable_version 1.0.105; GitHub latest release tag 1.0.105 agrees. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/anyhow", "source_tier": "tier1_official_primary", "version_scope": "1.0.105", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:anyhow: versions.tracked_majors (source: https://crates.io/api/v1/crates/anyhow/versions).'
-    source_url: https://crates.io/api/v1/crates/anyhow/versions
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official dtolnay/anyhow release tag 1.0.105 confirms latest stable version 1.0.105."
+    source_url: "https://github.com/dtolnay/anyhow/releases/tag/1.0.105"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.0.105"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official anyhow README declares the crate as a Cargo dependency (dependencies anyhow = \"1.0\")."
+    source_url: "https://raw.githubusercontent.com/dtolnay/anyhow/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable anyhow 1.x minor was not recorded; pin the anyhow crate version in Cargo.lock before production."
   - "Whether a given codebase should expose typed library errors instead of anyhow types was not recorded; that choice depends on the crate boundary."

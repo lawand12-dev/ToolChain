@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:vercel-ai-chatbot"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Vercel AI Chatbot template"
 aliases: ["vercel chatbot", "ai chatbot template"]
@@ -35,12 +35,12 @@ software_status:
   note: "Full-featured Next.js AI chatbot template with the AI SDK, maintained by Vercel as vercel/chatbot."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.1.0"
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": "2025-07-03"}]
 fit:
   use_when:
     - {statement: "You build a Next.js chatbot and want auth, chat history, model providers, and streaming chat UI pre-wired.", evidence_ids: ["ev-002"]}

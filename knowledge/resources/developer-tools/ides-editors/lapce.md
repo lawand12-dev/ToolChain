@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lapce"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Lapce"
 aliases: ["lapce editor"]
@@ -35,7 +35,7 @@ software_status:
   note: "Native Rust editor with LSP-backed language features; release cadence and feature set have been irregular, so pin a build for team use."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,20 @@ fit:
     - {statement: "Native speed and an open Rust codebase, traded against a smaller extension ecosystem than VS Code.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI code editors with LSP support; Lapce is a native Rust editor, VS Code is the Electron extension-host incumbent.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lapce is written in pure Rust."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:vim"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lapce provides toggleable Vim-like modal editing as a first-class feature; this does not require an external Vim installation."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "lsp_server_subprocesses", "terminal_shell"]
@@ -62,13 +76,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official lapce/lapce repository publishes Lapce under the Apache-2.0 licence.", source_url: "https://github.com/lapce/lapce", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Lapce README documents the editor, installation, and features including LSP support and configuration.", source_url: "https://github.com/lapce/lapce/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms lapce/lapce latest stable version 0.4.6 (accessed 2026-12-12).","source_url":"https://github.com/lapce/lapce/releases/tag/v0.4.6","source_tier":"tier2_registry_advisory","version_scope":"0.4.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lapce: versions.tracked_majors (source: https://github.com/lapce/lapce/releases).'
-    source_url: https://github.com/lapce/lapce/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official lapce/lapce release v0.4.6 confirms latest stable version 0.4.6.", source_url: "https://github.com/lapce/lapce/releases/tag/v0.4.6", source_tier: "tier1_official_primary", version_scope: "0.4.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lapce/lapce releases page publishes the versioned release history used for tracked majors."
+    source_url: "https://github.com/lapce/lapce/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lapce README states Lapce is written in pure Rust, with a UI in Floem."
+    source_url: "https://github.com/lapce/lapce/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Lapce README lists modal editing support as a first class citizen (Vim-like, and toggleable) among Lapce features."
+    source_url: "https://github.com/lapce/lapce/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Plugin marketplace maturity differs from VS Code; verify required extensions exist before standardising."

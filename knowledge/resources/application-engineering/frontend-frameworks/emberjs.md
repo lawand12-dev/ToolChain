@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:emberjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ember.js"
 aliases: ["Ember"]
@@ -42,7 +42,7 @@ software_status:
   note: "Active framework with periodic LTS releases; not archived or deprecated, but releases follow a stability-first cadence."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,27 +82,27 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ember.js is distributed under the MIT License in the emberjs/ember.js repository on GitHub.", source_url: "https://github.com/emberjs/ember.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Ember.js describes its purpose, installation, and core APIs at the official site.", source_url: "https://guides.emberjs.com/release/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ember-source latest stable version 7.5.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ember-source","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ember-source", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (7) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ember-source", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:babel for tech:emberjs: npm registry dependencies of ember-source@7.5.0: ^7.24.4 (source: https://registry.npmjs.org/ember-source).'
-    source_url: https://registry.npmjs.org/ember-source
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official emberjs/ember.js release v7.5.0-ember-source publishes ember-source version 7.5.0, confirming latest stable version 7.5.0.", source_url: "https://github.com/emberjs/ember.js/releases/tag/v7.5.0-ember-source", source_tier: "tier1_official_primary", version_scope: "7.5.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official emberjs/ember.js releases page publishes the 7.x release history used for tracked majors.", source_url: "https://github.com/emberjs/ember.js/releases", source_tier: "tier1_official_primary", version_scope: "7.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official emberjs/ember.js releases page lists versioned Ember releases with publication dates.", source_url: "https://github.com/emberjs/ember.js/releases", source_tier: "tier1_official_primary", version_scope: "7.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official ember-source package manifest at v7.5.0-ember-source declares dependency @babel/core ^7.24.4."
+    source_url: "https://raw.githubusercontent.com/emberjs/ember.js/v7.5.0-ember-source/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chalk for tech:emberjs: npm registry dependencies of ember-source@7.5.0: ^4.0.0 (source: https://registry.npmjs.org/ember-source).'
-    source_url: https://registry.npmjs.org/ember-source
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ember-source package manifest at v7.5.0-ember-source declares dependency chalk ^4.0.0."
+    source_url: "https://raw.githubusercontent.com/emberjs/ember.js/v7.5.0-ember-source/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:semver for tech:emberjs: npm registry dependencies of ember-source@7.5.0: ^7.5.2 (source: https://registry.npmjs.org/ember-source).'
-    source_url: https://registry.npmjs.org/ember-source
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ember-source package manifest at v7.5.0-ember-source declares dependency semver ^7.5.2."
+    source_url: "https://raw.githubusercontent.com/emberjs/ember.js/v7.5.0-ember-source/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time; Ember remains actively released with LTS candidates rather than being archived."
 spec:

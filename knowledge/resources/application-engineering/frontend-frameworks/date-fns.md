@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:date-fns"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "date-fns"
 aliases: ["date-fns"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -69,6 +69,20 @@ fit:
     - {statement: "date-fns functions are pure and tree-shakeable, at the cost of importing many small helpers rather than one chainable object.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "date-fns ships with TypeScript types used by TypeScript date-handling code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:lodash"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "date-fns README calls it like Lodash for dates; both are utility libraries, but date-fns is scoped to immutable date functions while Lodash is general-purpose."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:dayjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "date-fns (pure functions) and Day.js (chainable Moment-compatible object) are alternative JavaScript date libraries; Day.js README positions it as a Moment.js alternative."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -78,19 +92,31 @@ security:
 evidence:
   - {id: "ev-001", claim: "date-fns is distributed under the MIT License in the date-fns/date-fns repository on GitHub.", source_url: "https://github.com/date-fns/date-fns/blob/main/pkgs/core/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official date-fns documentation describes a modern date utility library of small functions for formatting, adding, and comparing dates.", source_url: "https://date-fns.org/docs/Getting-Started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms date-fns latest stable version 4.4.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/date-fns","source_tier":"tier2_registry_advisory","version_scope":"4.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:date-fns: versions.tracked_majors (source: https://registry.npmjs.org/date-fns).'
-    source_url: https://registry.npmjs.org/date-fns
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official date-fns/date-fns release v4.4.0 confirms latest stable version 4.4.0.", source_url: "https://github.com/date-fns/date-fns/releases/tag/v4.4.0", source_tier: "tier1_official_primary", version_scope: "4.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official date-fns/date-fns releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/date-fns/date-fns/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/date-fns). npm time: major 0 last published 2015-09-29; major 2 first published 2017-06-20; zero publishes since || npm time: major 1 last publis…'
-    source_url: https://registry.npmjs.org/date-fns
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official date-fns/date-fns releases page lists versioned date-fns releases used for tracked majors."
+    source_url: "https://github.com/date-fns/date-fns/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official date-fns README describes date-fns as like Lodash for dates, 100% TypeScript, with modular tree-shakeable functions."
+    source_url: "https://github.com/date-fns/date-fns/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Day.js README describes Day.js as a fast 2kB alternative to Moment.js with a largely Moment.js-compatible API."
+    source_url: "https://github.com/iamkun/dayjs/blob/master/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official date-fns releases."
   - "Timezone-adjacent packages such as @date-fns/tz were not pinned in this revision."

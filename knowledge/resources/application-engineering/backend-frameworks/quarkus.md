@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quarkus"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Quarkus"
 aliases: ["Quarkus.io"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: "tech:spring-boot", relation: "alternative_to", status: "conditional", conditions: "Spring Boot optimizes developer simplicity on the JVM; Quarkus optimizes cloud-native startup/footprint.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "Quarkus applications are Java (JVM) applications using Quarkus extensions.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:graalvm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Quarkus native executables are produced with GraalVM native-image tooling."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
@@ -63,19 +70,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Quarkus is distributed under the Apache-2.0 License in the quarkusio/quarkus repository on GitHub.", source_url: "https://github.com/quarkusio/quarkus/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quarkus getting-started/tooling guides cover creating apps, extensions, dev mode, and native builds.", source_url: "https://quarkus.io/guides/getting-started-tooling", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms quarkusio/quarkus latest stable version 4.0.2 (accessed 2026-12-12).","source_url":"https://github.com/quarkusio/quarkus/releases/tag/4.0.2","source_tier":"tier2_registry_advisory","version_scope":"4.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:quarkus: versions.tracked_majors (source: https://github.com/quarkusio/quarkus/releases).'
-    source_url: https://github.com/quarkusio/quarkus/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official quarkusio/quarkus release 4.0.2 confirms latest stable version 4.0.2.", source_url: "https://github.com/quarkusio/quarkus/releases/tag/4.0.2", source_tier: "tier1_official_primary", version_scope: "4.0.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official quarkusio/quarkus releases page publishes the Quarkus release history used for tracked majors."
+    source_url: "https://github.com/quarkusio/quarkus/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40). endoflife.date product ''quarkus-framework'' (https://endoflife.date/api/v1/products/quarkus-framewor…'
-    source_url: https://endoflife.date/api/v1/products/quarkus-framework/releases/3.40
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official quarkusio/quarkus releases page lists versioned Quarkus releases."
+    source_url: "https://github.com/quarkusio/quarkus/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Quarkus guide describes producing native executables with GraalVM."
+    source_url: "https://quarkus.io/guides/building-native-image"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable platform version was not verified in this revision; check the official Quarkus releases."
   - "Exact LTS/support policy for the adopted platform release was not pinned in this revision."

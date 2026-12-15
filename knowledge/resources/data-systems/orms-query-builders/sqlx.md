@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sqlx
-record_revision: 1
+record_revision: 2
 kind: library
 name: "SQLx"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -71,18 +71,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SQLx GitHub repository publishes SQLx under Apache-2.0 and MIT license files.", source_url: "https://github.com/launchbadge/sqlx", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SQLx documentation covers compile-time checked queries, pools, transactions, and database drivers.", source_url: "https://docs.rs/sqlx/latest/sqlx/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlx: versions.latest_stable (source: https://crates.io/api/v1/crates/sqlx).'
-    source_url: https://crates.io/api/v1/crates/sqlx
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official transact-rs/sqlx release v0.9.1 publishes version 0.9.1."
+    source_url: "https://github.com/transact-rs/sqlx/releases/tag/v0.9.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.1"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official transact-rs/sqlx releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/transact-rs/sqlx/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sqlx: versions.tracked_majors (source: https://crates.io/api/v1/crates/sqlx/versions).'
-    source_url: https://crates.io/api/v1/crates/sqlx/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "SQLx offline-mode datasets and driver feature parity were not verified in this record."

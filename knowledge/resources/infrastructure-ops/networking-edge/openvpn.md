@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openvpn"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenVPN"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Upstream COPYING states OpenVPN is distributed under GPLv2 (observed GPL-2.0-only for the daemon code, with an OpenSSL linking exception)."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Self-operated, single-server VPN alternative to Tailscale's WireGuard mesh with hosted coordination."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:openssl"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenVPN builds use the OpenSSL library for encryption, with mbed TLS as the documented alternative."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms OpenVPN/openvpn latest stable version 2.7.10 (accessed 2026-12-12)."
-    source_url: https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official OpenVPN/openvpn release v2.7.10 confirms latest stable version 2.7.10."
+    source_url: "https://github.com/OpenVPN/openvpn/releases/tag/v2.7.10"
+    source_tier: "tier1_official_primary"
     version_scope: "2.7.10"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openvpn: versions.tracked_majors (source: https://github.com/OpenVPN/openvpn/releases).'
-    source_url: https://github.com/OpenVPN/openvpn/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official OpenVPN/openvpn releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/OpenVPN/openvpn/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official OpenVPN INSTALL file lists the OpenSSL library, version 1.1.1 or higher, as necessary for encryption when building OpenVPN."
+    source_url: "https://raw.githubusercontent.com/OpenVPN/openvpn/master/INSTALL"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable OpenVPN 2.x release number is not pinned here; check OpenVPN/openvpn releases before pinning server/client versions."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mamba"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Mamba"
 aliases: ["mamba-ssm"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/mamba-ssm"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/state-spaces/mamba/blob/main/README.md"
   repository: "https://github.com/state-spaces/mamba"
   changelog: "https://github.com/state-spaces/mamba/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Reference Mamba/Mamba-2 selective SSM blocks (mamba-ssm package) for PyTorch research and hybrid architectures."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,43 +91,43 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The state-spaces/mamba repository is Apache-2.0 licensed and presents the Mamba selective SSM implementation.", "source_url": "https://github.com/state-spaces/mamba", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Mamba README documents installing mamba-ssm and using its blocks in PyTorch models.", "source_url": "https://github.com/state-spaces/mamba#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mamba-ssm latest stable version 2.3.2.post1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mamba-ssm/json","source_tier":"tier2_registry_advisory","version_scope":"2.3.2.post1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mamba: versions.tracked_majors (source: https://pypi.org/pypi/mamba-ssm/json).'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:transformers for tech:mamba: PyPI requires_dist of mamba-ssm@2.3.2.post1: transformers (source: https://pypi.org/pypi/mamba-ssm/json).'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:mamba: PyPI requires_dist of mamba-ssm@2.3.2.post1: packaging (source: https://pypi.org/pypi/mamba-ssm/json).'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:mamba: PyPI requires_dist of mamba-ssm@2.3.2.post1: setuptools>=61.0.0 (source: https://pypi.org/pypi/mamba-ssm/json).'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:mamba: PyPI requires_dist of mamba-ssm@2.3.2.post1: pytest; extra == "dev" (source: https://pypi.org/pypi/mamba-ssm/json).'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/mamba-ssm/json). pypi info.version=2.3.2.post1; first numeric component 2 equals max tracked major 2; RULE EXTENSION (leader-decision, wave-latest-cur…'
-    source_url: https://pypi.org/pypi/mamba-ssm/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official state-spaces/mamba release v2.3.2.post1 confirms mamba-ssm version 2.3.2.post1.", source_url: "https://github.com/state-spaces/mamba/releases/tag/v2.3.2.post1", source_tier: "tier1_official_primary", version_scope: "2.3.2.post1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official state-spaces/mamba releases page publishes the Mamba release history used for tracked majors."
+    source_url: "https://github.com/state-spaces/mamba/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mamba-ssm pyproject.toml at v2.3.2.post1 lists transformers as a dependency."
+    source_url: "https://raw.githubusercontent.com/state-spaces/mamba/v2.3.2.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.3.2.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mamba-ssm pyproject.toml at v2.3.2.post1 lists packaging as a dependency."
+    source_url: "https://raw.githubusercontent.com/state-spaces/mamba/v2.3.2.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.3.2.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mamba-ssm pyproject.toml at v2.3.2.post1 lists setuptools>=61.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/state-spaces/mamba/v2.3.2.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.3.2.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official mamba-ssm pyproject.toml at v2.3.2.post1 lists pytest in the dev optional-dependencies."
+    source_url: "https://raw.githubusercontent.com/state-spaces/mamba/v2.3.2.post1/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.3.2.post1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official state-spaces/mamba releases page publishes the mamba-ssm 2.x release history used for tracked majors."
+    source_url: "https://github.com/state-spaces/mamba/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "CUDA/PyTorch pairing and Mamba vs Mamba-2 block support vary by release; pin mamba-ssm with the training stack."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

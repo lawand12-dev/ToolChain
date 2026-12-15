@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lucia"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Lucia"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Lucia was deprecated in March 2025; the maintainer points to a single-file auth_session replacement built with Oslo utilities."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: "tech:better-auth", relation: "alternative_to", status: "conditional", conditions: "Better Auth is an actively developed TypeScript auth framework; Lucia v3 is deprecated.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:authjs", relation: "alternative_to", status: "conditional", conditions: "Auth.js provides framework auth integrations; Lucia provided bare session primitives with your database adapter.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lucia session storage can use @lucia-auth/adapter-postgresql with PostgreSQL drivers per official v3 docs."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -69,13 +76,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The lucia-auth/lucia repository distributes Lucia under MIT terms and records its March 2025 deprecation.", source_url: "https://github.com/lucia-auth/lucia", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lucia documentation describes a TypeScript auth library abstracting server-side session handling with your database.", source_url: "https://v3.lucia-auth.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms lucia latest stable version 3.2.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lucia","source_tier":"tier2_registry_advisory","version_scope":"3.2.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lucia: versions.tracked_majors (source: https://registry.npmjs.org/lucia).'
-    source_url: https://registry.npmjs.org/lucia
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official lucia-auth/lucia tags page lists the repository published version tags.", source_url: "https://github.com/lucia-auth/lucia/tags", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lucia-auth/lucia tags page lists published version tags used for tracked majors."
+    source_url: "https://github.com/lucia-auth/lucia/tags"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Lucia v3 PostgreSQL page describes the @lucia-auth/adapter-postgresql package providing adapters for PostgreSQL drivers."
+    source_url: "https://v3.lucia-auth.com/database/postgresql"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact migration path from Lucia v3 to the single-file replacement was not pinned per framework here."
   - "Exact final lucia npm version was not pinned in this revision; check the repository."

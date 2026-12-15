@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:daisyui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "daisyUI"
 aliases: ["daisyUI"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -47,6 +47,20 @@ fit:
     - {statement: "daisyUI trades Tailwind purity for speed: semantic classes read well but layer a plugin theme system over utilities.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:tailwindcss", relation: "requires", status: "verified", conditions: "daisyUI is a Tailwind CSS plugin and needs Tailwind configured in the project.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postcss"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "daisyUI documents a PostCSS setup installing PostCSS, Tailwind CSS, and daisyUI and building CSS with postcss-cli."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "daisyUI documents a React project setup installing Tailwind CSS and daisyUI in a Vite React project."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -56,8 +70,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "daisyUI is distributed under the MIT License in the saadeghi/daisyui repository on GitHub.", source_url: "https://github.com/saadeghi/daisyui/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official daisyUI documentation covers installation as a Tailwind plugin, themes, and component classes.", source_url: "https://daisyui.com/docs/install/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms daisyui latest stable version 5.8.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/daisyui","source_tier":"tier2_registry_advisory","version_scope":"5.8.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/daisyui", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official saadeghi/daisyui release v5.8.3 confirms latest stable version 5.8.3.", source_url: "https://github.com/saadeghi/daisyui/releases/tag/v5.8.3", source_tier: "tier1_official_primary", version_scope: "5.8.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official saadeghi/daisyui releases page publishes daisyUI releases used for tracked majors.", source_url: "https://github.com/saadeghi/daisyui/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official daisyUI PostCSS install documentation describes installing and building Tailwind CSS and daisyUI with PostCSS (postcss-cli).", source_url: "https://daisyui.com/docs/install/postcss/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official daisyUI React install documentation describes installing Tailwind CSS and daisyUI in a React project.", source_url: "https://daisyui.com/docs/install/react/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official daisyUI releases."
   - "Compatibility pinning between daisyUI majors and Tailwind majors was not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swiftlint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SwiftLint"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Rule-based linter with included rules, opt-in rules, and custom regex rules configured in .swiftlint.yml; --strict promotes warnings to errors in CI."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:swift", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "SwiftLint lints Swift source for the Swift toolchain and Apple-platform targets it is configured over.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:swiftui", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "SwiftUI codebases lint SwiftUI view code with SwiftLint rules alongside compiler diagnostics in Xcode/CI.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:swiftformat"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SwiftLint enforces Swift style and convention rules while SwiftFormat primarily reformats Swift code; both operate on Swift source in lint/format pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,13 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "SwiftLint is released on GitHub under the MIT license.", source_url: "https://github.com/realm/SwiftLint", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SwiftLint documentation describes its rules, .swiftlint.yml configuration, and CI/editor usage.", source_url: "https://realm.github.io/SwiftLint/rules/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms realm/SwiftLint latest stable version 0.65.1 (accessed 2026-12-12).","source_url":"https://github.com/realm/SwiftLint/releases/tag/0.65.1","source_tier":"tier2_registry_advisory","version_scope":"0.65.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:swiftlint: versions.tracked_majors (source: https://github.com/realm/SwiftLint/releases).'
-    source_url: https://github.com/realm/SwiftLint/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official realm/SwiftLint GitHub release 0.65.1 confirms latest stable version 0.65.1.", source_url: "https://github.com/realm/SwiftLint/releases/tag/0.65.1", source_tier: "tier1_official_primary", version_scope: "0.65.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official realm/SwiftLint GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/realm/SwiftLint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SwiftFormat repository describes SwiftFormat as a code library and command-line tool for reformatting Swift code on macOS, Linux or Windows."
+    source_url: "https://github.com/nicklockwood/SwiftFormat"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable SwiftLint version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule set and severities change between releases; diff findings on upgrade and keep the config in review."

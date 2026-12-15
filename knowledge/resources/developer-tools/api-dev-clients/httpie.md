@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httpie"
-record_revision: 3
+record_revision: 4
 kind: "developer_tool"
 name: "HTTPie"
 aliases: ["HTTPie CLI", "http command"]
@@ -41,7 +41,7 @@ software_status:
   note: "CLI in maintenance cadence (last release 3.2.4 in Nov 2024, repo pushed Dec 2024); v3.2.4 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -204,108 +204,108 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:defusedxml for tech:httpie: PyPI requires_dist of httpie@3.2.4: defusedxml>=0.6.0 (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:httpie: PyPI requires_dist of httpie@3.2.4: requests[socks]>=2.22.0 (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pygments for tech:httpie: PyPI requires_dist of httpie@3.2.4: Pygments>=2.5.2 (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests-toolbelt for tech:httpie: PyPI requires_dist of httpie@3.2.4: requests-toolbelt>=0.9.1 (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:httpie: PyPI requires_dist of httpie@3.2.4: setuptools (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:httpie: PyPI requires_dist of httpie@3.2.4: rich>=9.10.0 (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:importlib-metadata for tech:httpie: PyPI requires_dist of httpie@3.2.4: importlib-metadata>=1.4.0; python_version < "3.8" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:colorama for tech:httpie: PyPI requires_dist of httpie@3.2.4: colorama>=0.2.4; sys_platform == "win32" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:responses for tech:httpie: PyPI requires_dist of httpie@3.2.4: responses; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:werkzeug for tech:httpie: PyPI requires_dist of httpie@3.2.4: werkzeug<2.1.0; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pyopenssl for tech:httpie: PyPI requires_dist of httpie@3.2.4: pyopenssl; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest-cov for tech:httpie: PyPI requires_dist of httpie@3.2.4: pytest-cov; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:httpie: PyPI requires_dist of httpie@3.2.4: pyyaml; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:wheel for tech:httpie: PyPI requires_dist of httpie@3.2.4: wheel; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:httpie: PyPI requires_dist of httpie@3.2.4: Jinja2; extra == "dev" (source: https://pypi.org/pypi/httpie/json).'
-    source_url: https://pypi.org/pypi/httpie/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares defusedxml>=0.6.0 as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares requests[socks] >=2.22.0 as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares Pygments>=2.5.2 as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares requests-toolbelt>=0.9.1 as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares setuptools as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares rich>=9.10.0 as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares importlib-metadata>=1.4.0; python_version<\"3.8\" as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares colorama>=0.2.4; sys_platform==\"win32\" as a core dependency."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares pytest under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares responses under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares pytest-mock under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares werkzeug<2.1.0 under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares pyopenssl under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares pytest-cov under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares pyyaml under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares wheel under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official httpie/cli setup.cfg at tag 3.2.4 declares Jinja2 under extra \"dev\"."
+    source_url: "https://github.com/httpie/cli/blob/3.2.4/setup.cfg"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.2.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "Whether the CLI resumes faster releases under the desktop-app-focused roadmap should be rechecked against the GitHub releases page at next review."
 spec:

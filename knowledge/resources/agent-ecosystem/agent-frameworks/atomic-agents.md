@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:atomic-agents
-record_revision: 1
+record_revision: 2
 kind: framework
 name: Atomic Agents
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -92,6 +92,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:pydantic"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Atomic Agents README states it is built on Instructor and Pydantic for structured outputs."
+  status: "verified"
+  evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -112,18 +119,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms atomic-agents latest stable version 2.16.2 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/atomic-agents/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official eigenwise/atomic-agents release v2.16.2 confirms latest stable version 2.16.2."
+  source_url: "https://github.com/eigenwise/atomic-agents/releases/tag/v2.16.2"
+  source_tier: "tier1_official_primary"
   version_scope: "2.16.2"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/atomic-agents/json
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official eigenwise/atomic-agents releases page publishes the 2.x release history used for tracked majors."
+  source_url: "https://github.com/eigenwise/atomic-agents/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.x"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Atomic Agents README states the framework is built on Instructor and Pydantic and is installed with pip."
+  source_url: "https://raw.githubusercontent.com/eigenwise/atomic-agents/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Exact upstream package name/versioning on PyPI was not pinned beyond the official repository at verification time.
 spec:

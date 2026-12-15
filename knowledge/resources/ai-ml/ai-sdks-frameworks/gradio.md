@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gradio"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Gradio"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "The standard Python ML-demo UI layer, also usable as a lightweight model API surface (Blocks/Interface)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -158,141 +158,141 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The gradio-app/gradio repository is Apache-2.0 licensed and presents Gradio for building ML web UIs.", "source_url": "https://github.com/gradio-app/gradio", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Gradio documentation covers building Interfaces with inputs, outputs, and launch options.", "source_url": "https://www.gradio.app/docs/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms gradio latest stable version 6.33.0 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/gradio/json","source_tier":"tier2_registry_advisory","version_scope":"6.33.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (6) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/gradio/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:gradio: PyPI requires_dist of gradio@6.33.0: anyio<5.0,>=3.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:brotli for tech:gradio: PyPI requires_dist of gradio@6.33.0: brotli>=1.2.1 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:fastapi for tech:gradio: PyPI requires_dist of gradio@6.33.0: fastapi<1.0,>=0.115.2 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:gradio: PyPI requires_dist of gradio@6.33.0: httpx<1.0,>=0.24.1 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:huggingface-hub for tech:gradio: PyPI requires_dist of gradio@6.33.0: huggingface-hub<3.0,>=1.16.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:gradio: PyPI requires_dist of gradio@6.33.0: jinja2<4.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:markupsafe for tech:gradio: PyPI requires_dist of gradio@6.33.0: markupsafe<4.0,>=2.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:gradio: PyPI requires_dist of gradio@6.33.0: numpy<3.0,>=1.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:orjson for tech:gradio: PyPI requires_dist of gradio@6.33.0: orjson~=3.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:gradio: PyPI requires_dist of gradio@6.33.0: packaging (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:gradio: PyPI requires_dist of gradio@6.33.0: pandas<4.0,>=1.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pillow for tech:gradio: PyPI requires_dist of gradio@6.33.0: pillow<14.0,>=8.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:gradio: PyPI requires_dist of gradio@6.33.0: pydantic<=3.0,>=2.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:gradio: PyPI requires_dist of gradio@6.33.0: python-multipart<1.0,>=0.0.18 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pytz for tech:gradio: PyPI requires_dist of gradio@6.33.0: pytz>=2017.2 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:gradio: PyPI requires_dist of gradio@6.33.0: pyyaml<7.0,>=5.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:tomlkit for tech:gradio: PyPI requires_dist of gradio@6.33.0: tomlkit<0.15.0,>=0.12.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:gradio: PyPI requires_dist of gradio@6.33.0: typer<1.0,>=0.12 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:gradio: PyPI requires_dist of gradio@6.33.0: uvicorn>=0.14.0 (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:mcp for tech:gradio: PyPI requires_dist of gradio@6.33.0: mcp<2.0.0,>=1.21.0; extra == "mcp" (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:authlib for tech:gradio: PyPI requires_dist of gradio@6.33.0: authlib; extra == "oauth" (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:itsdangerous for tech:gradio: PyPI requires_dist of gradio@6.33.0: itsdangerous; extra == "oauth" (source: https://pypi.org/pypi/gradio/json).'
-    source_url: https://pypi.org/pypi/gradio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official gradio-app/gradio release gradio@6.33.0 confirms version 6.33.0.", source_url: "https://github.com/gradio-app/gradio/releases/tag/gradio%406.33.0", source_tier: "tier1_official_primary", version_scope: "6.33.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official gradio-app/gradio releases page publishes the 6.x release history used for tracked majors.", source_url: "https://github.com/gradio-app/gradio/releases", source_tier: "tier1_official_primary", version_scope: "6.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official gradio-app/gradio releases page publishes the 6.x release history used for tracked majors.", source_url: "https://github.com/gradio-app/gradio/releases", source_tier: "tier1_official_primary", version_scope: "6.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official gradio requirements file lists anyio>=3.0,<5.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official gradio requirements file lists brotli>=1.2.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official gradio requirements file lists fastapi>=0.115.2,<1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official gradio requirements file lists httpx>=0.24.1,<1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official gradio requirements file lists huggingface_hub>=1.16.0,<3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official gradio requirements file lists Jinja2<4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official gradio requirements file lists markupsafe>=2.0,<4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official gradio requirements file lists numpy>=1.0,<3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official gradio requirements file lists orjson~=3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official gradio requirements file lists packaging as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official gradio requirements file lists pandas>=1.0,<4.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official gradio requirements file lists pillow>=8.0,<14.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official gradio requirements file lists pydantic>=2.0,<=3.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official gradio requirements file lists python-multipart>=0.0.18,<1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official gradio requirements file lists pytz>=2017.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official gradio requirements file lists pyyaml>=5.0,<7.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official gradio requirements file lists tomlkit>=0.12.0,<0.15.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official gradio requirements file lists typer>=0.12,<1.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official gradio requirements file lists uvicorn>=0.14.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official gradio requirements file lists mcp>=1.21.0,<2.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements-mcp.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official gradio requirements file lists authlib as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements-oauth.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official gradio requirements file lists itsdangerous as a dependency."
+    source_url: "https://raw.githubusercontent.com/gradio-app/gradio/gradio@6.33.0/requirements-oauth.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.33.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Component APIs (Interface vs Blocks) evolve across majors; pin gradio and rebuild demos against the pinned docs."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

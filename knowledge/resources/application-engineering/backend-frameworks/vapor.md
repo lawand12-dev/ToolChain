@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vapor"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Vapor (Swift)"
 aliases: ["Vapor"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:swift", relation: "requires", status: "verified", conditions: "Vapor applications are written in Swift and built with the Swift toolchain and SwiftPM.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postgresql", relation: "works_with", status: "conditional", conditions: "Fluent drivers connect Vapor applications to PostgreSQL when the Postgres driver is added; the database itself is separate.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:redis"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vapor integrates with Redis through its documented Redis library built on RediStack."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -60,13 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Vapor is distributed under the MIT License in the vapor/vapor repository on GitHub.", source_url: "https://github.com/vapor/vapor", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Vapor documentation describes Vapor as a Swift web framework for backends, web apps, APIs, and HTTP servers, with Fluent ecosystem packages.", source_url: "https://docs.vapor.codes/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vapor/vapor latest stable version 5.0.0-beta.6 (accessed 2026-12-12).","source_url":"https://github.com/vapor/vapor/releases/tag/5.0.0-beta.6","source_tier":"tier2_registry_advisory","version_scope":"5.0.0-beta.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vapor: versions.tracked_majors (source: https://github.com/vapor/vapor/releases).'
-    source_url: https://github.com/vapor/vapor/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official vapor/vapor release tag 5.0.0-beta.6 confirms version 5.0.0-beta.6 recorded in this record.", source_url: "https://github.com/vapor/vapor/releases/tag/5.0.0-beta.6", source_tier: "tier1_official_primary", version_scope: "5.0.0-beta.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vapor/vapor releases page publishes the Vapor release history used for tracked majors."
+    source_url: "https://github.com/vapor/vapor/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Vapor documentation describes its Redis library as an integration between Vapor and RediStack, the driver that communicates with Redis."
+    source_url: "https://docs.vapor.codes/valkey/redis/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Vapor releases."
   - "Supported Swift versions and Vapor platform matrix per release were not pinned in this revision."

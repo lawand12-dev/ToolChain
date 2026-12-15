@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepeval"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "DeepEval"
 aliases: []
@@ -42,7 +42,7 @@ software_status:
   note: "Pytest-style LLM/unit evaluation framework from the Confident AI team; optional hosted dashboard via Confident AI."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -170,159 +170,159 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The confident-ai/deepeval repository is Apache-2.0 licensed and presents DeepEval for LLM evaluation.", "source_url": "https://github.com/confident-ai/deepeval", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "DeepEval documentation covers LLMTestCase, metrics, and running evaluations with pytest.", "source_url": "https://deepeval.com/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deepeval latest stable version 4.3.7 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deepeval/json","source_tier":"tier2_registry_advisory","version_scope":"4.3.7","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepeval/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/deepeval/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: aiohttp (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official confident-ai/deepeval release python-v4.3.7 confirms version 4.3.7.", source_url: "https://github.com/confident-ai/deepeval/releases/tag/python-v4.3.7", source_tier: "tier1_official_primary", version_scope: "4.3.7", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official confident-ai/deepeval releases page publishes the 4.x release history used for tracked majors.", source_url: "https://github.com/confident-ai/deepeval/releases", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official confident-ai/deepeval releases page publishes the 4.x release history used for tracked majors.", source_url: "https://github.com/confident-ai/deepeval/releases", source_tier: "tier1_official_primary", version_scope: "4.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares aiohttp for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: click<8.4.0,>=8.0.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares click for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:grpc for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: grpcio<2.0.0,>=1.67.1 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares grpcio for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: jinja2 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares jinja2 for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:nest-asyncio for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: nest_asyncio (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares nest_asyncio for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:openai-api for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: openai (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares openai for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:codex for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: openai-codex; extra == "codex" or extra == "red-team-harnesses" (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares openai-codex for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pydantic<3.0.0,>=2.11.7 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pydantic for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:pydantic-settings for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pydantic-settings<3.0.0,>=2.10.1 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pydantic-settings for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:pyfiglet for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pyfiglet (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pyfiglet for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:pyperclip for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pyperclip<2.0,>=1.8; extra == "inspect" (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pyperclip for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pytest (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pytest for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:pytest-asyncio for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pytest-asyncio (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pytest-asyncio for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:pytest-xdist for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pytest-xdist (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pytest-xdist for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:python-dotenv for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: python-dotenv<2.0.0,>=1.1.1 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares python-dotenv for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: pyyaml>=6.0.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares pyyaml for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:questionary for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: questionary<3.0.0,>=2.0.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares questionary for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: requests<3.0.0,>=2.31.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares requests for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: rich<15.0.0,>=13.6.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares rich for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:setuptools for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: setuptools (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares setuptools for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:tabulate for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: tabulate<0.10.0,>=0.9.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares tabulate for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:tenacity for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: tenacity<=10.0.0,>=8.0.0 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares tenacity for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:textual for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: textual<2.0,>=0.80; extra == "inspect" (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares textual for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:tqdm for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: tqdm<5.0.0,>=4.66.1 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares tqdm for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:typer for tech:deepeval: PyPI requires_dist of deepeval@4.3.7: typer<1.0.0,>=0.9 (source: https://pypi.org/pypi/deepeval/json).'
-    source_url: https://pypi.org/pypi/deepeval/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official confident-ai/deepeval pyproject.toml at python-v4.3.7 declares typer for deepeval@4.3.7."
+    source_url: "https://github.com/confident-ai/deepeval/blob/python-v4.3.7/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Metric implementations and judge-model defaults change across releases; pin deepeval and re-baseline thresholds on upgrade."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

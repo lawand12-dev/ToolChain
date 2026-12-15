@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aframe"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "A-Frame"
 aliases: ["Aframe", "A-Frame VR"]
@@ -29,7 +29,7 @@ software_status:
   note: "A-Frame builds on Three.js internals; pin the A-Frame and Three.js versions your build resolves together."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,14 +61,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The aframevr/aframe repository distributes A-Frame under the MIT License.", source_url: "https://github.com/aframevr/aframe", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official A-Frame documentation covers entities, components, primitives, scenes, and WebXR built on Three.js.", source_url: "https://aframe.io/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms aframe latest stable version 1.8.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/aframe","source_tier":"tier2_registry_advisory","version_scope":"1.8.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/aframe", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:aframe: npm registry dependencies of aframe@1.8.0: ^4.3.4 (source: https://registry.npmjs.org/aframe).'
-    source_url: https://registry.npmjs.org/aframe
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official aframevr/aframe release v1.8.0 confirms A-Frame version 1.8.0.", source_url: "https://github.com/aframevr/aframe/releases/tag/v1.8.0", source_tier: "tier1_official_primary", version_scope: "1.8.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official aframevr/aframe releases page lists versioned releases with publication dates, supporting the tracked-major release dates (1.x).", source_url: "https://github.com/aframevr/aframe/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aframe package.json in aframevr/aframe lists debug ^4.3.4 in dependencies."
+    source_url: "https://raw.githubusercontent.com/aframevr/aframe/master/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable A-Frame version was not verified in this revision; check official A-Frame releases."
   - "Exact Three.js version bundled per A-Frame release was not pinned in this revision; check the release you install."

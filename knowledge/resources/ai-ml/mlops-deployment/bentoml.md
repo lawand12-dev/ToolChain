@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bentoml"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "BentoML"
 aliases: ["BentoML"]
@@ -42,7 +42,7 @@ software_status:
   note: "Model packaging (Bentos) plus serving runtime with adaptive batching and container/Kubernetes deployment targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -171,159 +171,159 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The bentoml/BentoML repository is Apache-2.0 licensed and describes BentoML for packaging and serving ML models.", "source_url": "https://github.com/bentoml/BentoML", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "BentoML documentation covers defining services, building Bentos, and deploying serving workloads.", "source_url": "https://docs.bentoml.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms bentoml latest stable version 1.4.40 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bentoml/json","source_tier":"tier2_registry_advisory","version_scope":"1.4.40","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/bentoml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/bentoml/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:aiohttp for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: aiohttp (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official bentoml/BentoML release v1.4.40 confirms version 1.4.40.", source_url: "https://github.com/bentoml/BentoML/releases/tag/v1.4.40", source_tier: "tier1_official_primary", version_scope: "1.4.40", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official bentoml/BentoML releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/bentoml/BentoML/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official bentoml/BentoML releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/bentoml/BentoML/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares aiohttp for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:aiosqlite for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: aiosqlite>=0.20.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares aiosqlite for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: attrs>=22.2.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares attrs for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:cattrs for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: cattrs<23.2.0,>=22.1.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares cattrs for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:click for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: click>=7.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares click for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:cloudpickle for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: cloudpickle>=2.0.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares cloudpickle for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:fsspec for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: fsspec>=2025.7.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares fsspec for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: 'Staging draft evidence: relationship requires tech:httpx for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: httpx (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares httpx for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: 'Staging draft evidence: relationship requires tech:jinja2 for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: jinja2>=3.0.1 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares jinja2 for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: numpy (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares numpy for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: packaging>=22.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares packaging for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-017
-    claim: 'Staging draft evidence: relationship requires tech:pathspec for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: pathspec (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-017"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares pathspec for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-018
-    claim: 'Staging draft evidence: relationship requires tech:prometheus-client for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: prometheus-client>=0.10.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-018"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares prometheus-client for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-019
-    claim: 'Staging draft evidence: relationship requires tech:psutil for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: psutil (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-019"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares psutil for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-020
-    claim: 'Staging draft evidence: relationship requires tech:pydantic for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: pydantic<3 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-020"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares pydantic for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-021
-    claim: 'Staging draft evidence: relationship requires tech:python-dateutil for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: python-dateutil (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-021"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares python-dateutil for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-022
-    claim: 'Staging draft evidence: relationship requires tech:python-json-logger for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: python-json-logger (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-022"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares python-json-logger for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-023
-    claim: 'Staging draft evidence: relationship requires tech:python-multipart for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: python-multipart (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-023"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares python-multipart for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-024
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: pyyaml>=5.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-024"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares pyyaml for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-025
-    claim: 'Staging draft evidence: relationship requires tech:rich for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: rich>=11.2.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-025"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares rich for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-026
-    claim: 'Staging draft evidence: relationship requires tech:schema for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: schema (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-026"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares schema for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-027
-    claim: 'Staging draft evidence: relationship requires tech:tomli-w for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: tomli-w (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-027"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares tomli-w for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-028
-    claim: 'Staging draft evidence: relationship requires tech:tomli for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: tomli>=1.1.0; python_version < "3.11" (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-028"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares tomli for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-029
-    claim: 'Staging draft evidence: relationship requires tech:uvicorn for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: uvicorn>=0.22.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-029"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares uvicorn for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-030
-    claim: 'Staging draft evidence: relationship requires tech:watchfiles for tech:bentoml: PyPI requires_dist of bentoml@1.4.40: watchfiles>=0.15.0 (source: https://pypi.org/pypi/bentoml/json).'
-    source_url: https://pypi.org/pypi/bentoml/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-030"
+    claim: "Official bentoml/BentoML pyproject.toml at v1.4.40 declares watchfiles for bentoml@1.4.40."
+    source_url: "https://github.com/bentoml/BentoML/blob/v1.4.40/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Service-definition APIs changed across BentoML majors (legacy Service vs bentoml.service); pin docs to your major."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

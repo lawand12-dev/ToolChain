@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:eliza
-record_revision: 1
+record_revision: 2
 kind: framework
 name: ElizaOS
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "TypeScript autonomous-agent framework from ElizaOS; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -68,6 +68,20 @@ relationships:
   conditions: Both build tool-using agents; ElizaOS centres persona-driven autonomous agents in TypeScript, the OpenAI Agents SDK centres a general agent loop.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:typescript"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "ElizaOS is a TypeScript framework for building AI agents."
+  status: "verified"
+  evidence_ids: ["ev-005"]
+- target_id: "tech:langgraph"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both build AI agents; ElizaOS is a TypeScript agent framework with characters and plugins while LangGraph orchestrates agents as graphs of shared state, nodes, and edges."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -87,18 +101,30 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @elizaos/core latest stable version 2.0.5 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@elizaos%2fcore
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official elizaOS/eliza release v2.0.5 confirms latest stable version 2.0.5."
+  source_url: "https://github.com/elizaOS/eliza/releases/tag/v2.0.5"
+  source_tier: "tier1_official_primary"
   version_scope: "2.0.5"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://registry.npmjs.org/%40elizaos%2Fcore
-  source_tier: tier2_registry_advisory
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official elizaOS/eliza releases page publishes the 2.x release history used for tracked majors."
+  source_url: "https://github.com/elizaOS/eliza/releases"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.x"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official ElizaOS documentation describes ElizaOS as the TypeScript framework for building AI agents."
+  source_url: "https://docs.elizaos.ai"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-006"
+  claim: "Official LangGraph documentation describes LangGraph as a low-level orchestration framework and runtime for long-running, stateful agents."
+  source_url: "https://docs.langchain.com/oss/python/langgraph/overview"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

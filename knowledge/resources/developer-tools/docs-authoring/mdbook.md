@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mdbook"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "mdBook"
 aliases: ["mdbook cli"]
@@ -35,7 +35,7 @@ software_status:
   note: "The builder behind much of the Rust book ecosystem; markdown chapters plus a SUMMARY.md become a static HTML book."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both build documentation sites; mdBook targets linear Markdown books, Docusaurus targets versioned product docs with React.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mkdocs-material", relation: "alternative_to", conditions: "Both render Markdown docs to static sites; mdBook is book-shaped with SUMMARY.md, MkDocs Material is site-shaped.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "mdBook installs and builds via Cargo (cargo install mdbook) per the official installation guide."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "static_build_pipeline"]
@@ -63,13 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official rust-lang/mdBook repository and its LICENSE publish mdBook under the Mozilla Public License 2.0 terms.", source_url: "https://github.com/rust-lang/mdBook", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mdBook documentation covers book structure, SUMMARY.md chapters, configuration, and preprocessors.", source_url: "https://rust-lang.github.io/mdBook/format/configuration/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms rust-lang/mdBook latest stable version 0.5.4 (accessed 2026-12-12).","source_url":"https://github.com/rust-lang/mdBook/releases/tag/v0.5.4","source_tier":"tier2_registry_advisory","version_scope":"0.5.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mdbook: versions.tracked_majors (source: https://github.com/rust-lang/mdBook/releases).'
-    source_url: https://github.com/rust-lang/mdBook/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official rust-lang/mdBook release v0.5.4 confirms latest stable version 0.5.4.", source_url: "https://github.com/rust-lang/mdBook/releases/tag/v0.5.4", source_tier: "tier1_official_primary", version_scope: "0.5.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official rust-lang/mdBook releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/rust-lang/mdBook/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mdBook installation guide builds and installs mdBook with cargo install mdbook after installing Rust and Cargo."
+    source_url: "https://rust-lang.github.io/mdBook/guide/installation.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "current"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "mdBook licence terms were recorded from the repository LICENSE and crate metadata; confirm MPL-2.0 terms before redistributing patched copies."

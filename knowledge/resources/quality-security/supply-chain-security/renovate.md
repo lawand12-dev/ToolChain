@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:renovate"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Renovate"
 aliases: ["renovatebot"]
@@ -39,7 +39,7 @@ software_status:
   note: "Self-host via CLI/Docker/GitHub App; renovate.json configures managers, schedules, grouping, automerge."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,13 @@ relationships:
     conditions: "Compare Renovate update automation with Socket CLI supply-chain scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Renovate can run in GitHub Actions workflows through the official renovatebot/github-action."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "mixed"
   osv_ecosystem: "npm"
@@ -97,24 +104,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms renovatebot/renovate latest stable version 45.30.3 (accessed 2026-12-12)."
-    source_url: https://github.com/renovatebot/renovate/releases/tag/45.30.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official renovatebot/renovate release 45.30.3 confirms version 45.30.3 in this record."
+    source_url: "https://github.com/renovatebot/renovate/releases/tag/45.30.3"
+    source_tier: "tier1_official_primary"
     version_scope: "45.30.3"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:renovate: versions.tracked_majors (source: https://github.com/renovatebot/renovate/releases).'
-    source_url: https://github.com/renovatebot/renovate/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official renovatebot/renovate releases page publishes the Renovate release history used for tracked majors."
+    source_url: "https://github.com/renovatebot/renovate/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/renovate/releases/44). endoflife.date product ''renovate'' (https://endoflife.date/api/v1/products/renovate), latest cycle ''45'', observ…'
-    source_url: https://endoflife.date/api/v1/products/renovate/releases/44
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official renovatebot/renovate releases page lists versioned Renovate releases with publication dates."
+    source_url: "https://github.com/renovatebot/renovate/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official renovatebot/github-action repository documents running Renovate as a GitHub Action."
+    source_url: "https://github.com/renovatebot/github-action"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Renovate version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Hosted Mend Renovate terms differ from the open-source self-hosted tool; confirm separately."

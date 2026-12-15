@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:omegaconf"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "omegaconf"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.4.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-09-03"}, {major: "2", status: "current", released_at: "2020-05-04"}]}
 fit:
   use_when:
@@ -68,63 +68,63 @@ relationships:
     evidence_ids: ["ev-012"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists omegaconf version 2.4.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/omegaconf/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 44,209,950 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/omegaconf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms omegaconf module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/omegaconf/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:omegaconf: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official hydra-ecosystem/omegaconf LICENSE at v2.4.0 states BSD 3-Clause license terms.", source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official hydra-ecosystem/omegaconf releases page publishes versioned releases and release activity for OmegaConf.", source_url: "https://github.com/hydra-ecosystem/omegaconf/releases", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official hydra-ecosystem/omegaconf setup.py at v2.4.0 declares the omegaconf package.", source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/setup.py", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hydra-ecosystem/omegaconf releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hydra-ecosystem/omegaconf repository contains the OmegaConf source code and project documentation."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:omegaconf: links.documentation (source: https://github.com/hydra-ecosystem/omegaconf).'
-    source_url: https://github.com/hydra-ecosystem/omegaconf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official hydra-ecosystem/omegaconf requirements/base.txt at v2.4.0 declares PyYAML as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/base.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pyyaml for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: PyYAML>=5.1.0 (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official hydra-ecosystem/omegaconf requirements/docs.txt at v2.4.0 declares sphinx as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/docs.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:sphinx for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: sphinx; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official hydra-ecosystem/omegaconf requirements/dev.txt at v2.4.0 declares attrs as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/dev.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:attrs for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: attrs; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official hydra-ecosystem/omegaconf requirements/dev.txt at v2.4.0 declares build as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/dev.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:build for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: build; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official hydra-ecosystem/omegaconf requirements/dev.txt at v2.4.0 declares pytest as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/dev.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: pytest; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "Official hydra-ecosystem/omegaconf requirements/dev.txt at v2.4.0 declares pytest-mock as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/dev.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: 'Staging draft evidence: relationship requires tech:pytest-mock for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: pytest-mock; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "Official hydra-ecosystem/omegaconf requirements/dev.txt at v2.4.0 declares ruff as a dependency of omegaconf@2.4.0."
+    source_url: "https://github.com/hydra-ecosystem/omegaconf/blob/v2.4.0/requirements/dev.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: 'Staging draft evidence: relationship requires tech:ruff for tech:omegaconf: PyPI requires_dist of omegaconf@2.4.0: ruff==0.15.22; extra == "dev" (source: https://pypi.org/pypi/omegaconf/json).'
-    source_url: https://pypi.org/pypi/omegaconf/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-013
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hydra-ecosystem/omegaconf). README: ''OmegaConf is a hierarchical configuration system, with support for merging configurations from multiple sources (YAML config files,…'
     source_url: https://github.com/hydra-ecosystem/omegaconf

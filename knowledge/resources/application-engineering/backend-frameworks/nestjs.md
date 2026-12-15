@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nestjs"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "NestJS"
 aliases: ["nest", "@nestjs/core"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained with regular minor and patch releases; v12.6.3 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -110,18 +110,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "12.x"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship requires tech:path-to-regexp for tech:nestjs: npm registry dependencies of @nestjs/core@12.6.3: path-to-regexp 8.4.2 (source: https://registry.npmjs.org/%40nestjs%2Fcore).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcore
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official @nestjs/core package.json lists path-to-regexp 8.4.2 as a dependency."
+    source_url: "https://raw.githubusercontent.com/nestjs/nest/master/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:nestjs: npm registry dependencies of @nestjs/core@12.6.3: tslib 2.9.1 (source: https://registry.npmjs.org/%40nestjs%2Fcore).'
-    source_url: https://registry.npmjs.org/%40nestjs%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official @nestjs/core package.json lists tslib 2.9.1 as a dependency."
+    source_url: "https://raw.githubusercontent.com/nestjs/nest/master/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Per-major Express/Fastify adapter default changes between NestJS majors should be checked in upgrade guides before crossing majors."
 spec:

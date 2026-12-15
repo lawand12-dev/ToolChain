@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aws-sam"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "AWS SAM"
 aliases: []
@@ -38,7 +38,7 @@ software_status:
   note: "Apache-2.0 upstream from AWS; SAM translator/CLI releases track AWS service APIs independently of deployed Lambda runtimes."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,6 +73,13 @@ relationships:
     conditions: "Declarative SAM YAML alternative to AWS CDK for AWS serverless stacks preferring template transforms and SAM CLI local emulation over typed constructs."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:aws-lambda"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AWS SAM defines Lambda functions and other serverless resources with minimal code."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -92,18 +99,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms aws/serverless-application-model latest stable version 1.118.0 (accessed 2026-12-12)."
-    source_url: https://github.com/aws/serverless-application-model/releases/tag/v1.118.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official aws/serverless-application-model release v1.118.0 confirms latest stable version 1.118.0."
+    source_url: "https://github.com/aws/serverless-application-model/releases/tag/v1.118.0"
+    source_tier: "tier1_official_primary"
     version_scope: "1.118.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:aws-sam: versions.tracked_majors (source: https://github.com/aws/serverless-application-model/releases).'
-    source_url: https://github.com/aws/serverless-application-model/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official aws/serverless-application-model releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/aws/serverless-application-model/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official AWS SAM documentation states SAM can quickly define AWS Lambda functions, API Gateway APIs, DynamoDB tables, and other serverless resources."
+    source_url: "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable SAM CLI/translator release and supported Lambda runtime/resource matrix are not pinned here; check aws/serverless-application-model releases/docs and pin versions per stack."
 spec:

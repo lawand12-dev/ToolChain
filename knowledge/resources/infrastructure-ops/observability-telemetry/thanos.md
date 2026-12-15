@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:thanos"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Thanos"
 aliases: []
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream; Thanos releases track compatible Prometheus versions and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Grafana queries the Thanos Querier as a Prometheus-compatible datasource for dashboards spanning local and long-term data."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:alertmanager"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Thanos Ruler evaluates rules and sends triggered alerts to Alertmanager via --alertmanagers.url."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -93,18 +100,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms thanos-io/thanos latest stable version 0.42.5 (accessed 2026-12-12)."
-    source_url: https://github.com/thanos-io/thanos/releases/tag/v0.42.5
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official thanos-io/thanos GitHub release v0.42.5 confirms latest stable version 0.42.5."
+    source_url: "https://github.com/thanos-io/thanos/releases/tag/v0.42.5"
+    source_tier: "tier1_official_primary"
     version_scope: "0.42.5"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:thanos: versions.tracked_majors (source: https://github.com/thanos-io/thanos/releases).'
-    source_url: https://github.com/thanos-io/thanos/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official thanos-io/thanos GitHub releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/thanos-io/thanos/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Thanos Rule documentation shows --alertmanagers.url flags and describes alerts triggered by Rule being sent to Alertmanager."
+    source_url: "https://github.com/thanos-io/thanos/blob/main/docs/components/rule.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Thanos release and Prometheus compatibility matrix are not pinned here; check thanos-io/thanos releases and official docs before upgrading."
 spec:

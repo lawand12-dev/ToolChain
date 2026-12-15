@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:webarena"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "WebArena"
 aliases: ["WebArena benchmark"]
@@ -39,7 +39,7 @@ software_status:
   note: "Maintained by the WebArena project; v0.2.0 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 120
 versions:
   scheme: "semver"
@@ -119,12 +119,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.2.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:webarena: links.documentation (source: https://github.com/web-arena-x/webarena).'
-    source_url: https://github.com/web-arena-x/webarena
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official web-arena-x/webarena GitHub repository documents WebArena setup, self-hosted replica sites, task configurations, and evaluation workflows (accessed 2026-12-15)."
+    source_url: "https://github.com/web-arena-x/webarena"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Replica-site Docker image versions must match the benchmark release you run; take image tags from the v0.2.0 release notes/installation docs."
 spec:

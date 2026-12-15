@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llama-stack"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Llama Stack (Meta)"
 aliases: ["Llama Stack"]
@@ -39,7 +39,7 @@ software_status:
   note: "Standardised API layer and distribution server (CLI + Python client) routing inference, RAG, agents, and safety to swappable providers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -77,14 +77,14 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The meta-llama/llama-stack repository presents Llama Stack as a framework for building generative AI applications with standardised APIs.", "source_url": "https://github.com/meta-llama/llama-stack", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Llama Stack documentation covers distributions, providers, and APIs for inference, RAG, agents, and safety.", "source_url": "https://llama-stack.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms meta-llama/llama-stack latest stable version 2.0.0 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/meta-llama/llama-stack/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official meta-llama/llama-stack release v2.0.0 confirms latest stable version 2.0.0.", source_url: "https://github.com/meta-llama/llama-stack/releases/tag/v2.0.0", source_tier: "tier1_official_primary", version_scope: "2.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: MIT-licensed open GenAI stack repository; page notes Llama Stack is now OGX (renamed, model-agnostic), per official repository. (accessed 2026-12-12).", "source_url": "https://github.com/meta-llama/llama-stack", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:llama-stack: versions.tracked_majors (source: https://github.com/meta-llama/llama-stack/releases).'
-    source_url: https://github.com/meta-llama/llama-stack/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official meta-llama/llama-stack releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/meta-llama/llama-stack/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "License SPDX was not pinned in this record; verify the current LICENSE in meta-llama/llama-stack at adoption before claiming a licence."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

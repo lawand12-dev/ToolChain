@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cakephp"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "CakePHP"
 aliases: ["CakePHP Framework"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,25 +70,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "CakePHP is distributed under the MIT License in the cakephp/cakephp repository on GitHub; the official site also states CakePHP is licensed under the MIT license.", source_url: "https://github.com/cakephp/cakephp", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official CakePHP book covers installation, routing, controllers, ORM, views, migrations, validation, security, and Bake.", source_url: "https://book.cakephp.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms cakephp/cakephp latest stable version 5.4.5 (accessed 2026-12-12).","source_url":"https://github.com/cakephp/cakephp/releases/tag/5.4.5","source_tier":"tier2_registry_advisory","version_scope":"5.4.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cakephp: versions.tracked_majors (source: https://github.com/cakephp/cakephp/releases).'
-    source_url: https://github.com/cakephp/cakephp/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official cakephp/cakephp release 5.4.5 confirms latest stable version 5.4.5.", source_url: "https://github.com/cakephp/cakephp/releases/tag/5.4.5", source_tier: "tier1_official_primary", version_scope: "5.4.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cakephp/cakephp releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/cakephp/cakephp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cakephp/cakephp releases page publishes versioned releases used for lifecycle and tracked-major history."
+    source_url: "https://github.com/cakephp/cakephp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://endoflife.date/api/v1/products/cakephp/releases/5.4). endoflife.date product ''cakephp'' (https://endoflife.date/api/v1/products/cakephp), latest cycle ''5.4'', observe…'
-    source_url: https://endoflife.date/api/v1/products/cakephp/releases/5.4
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cakephp/cakephp releases page lists versioned CakePHP releases with publication dates."
+    source_url: "https://github.com/cakephp/cakephp/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/cakephp/cakephp/releases?per_page=100&page=1). github releases cakephp/cakephp: major 2 last tag 2.10.24 published 2020-12-16; major 5 first ta…'
-    source_url: https://api.github.com/repos/cakephp/cakephp/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable CakePHP major and patch were not verified in this revision; check the official CakePHP releases."
   - "Exact PHP version floor for the adopted CakePHP release was not pinned in this revision."

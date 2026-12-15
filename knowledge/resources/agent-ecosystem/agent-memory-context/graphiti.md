@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:graphiti
-record_revision: 1
+record_revision: 2
 kind: library
 name: Graphiti
 aliases: []
@@ -40,7 +40,7 @@ software_status:
   note: "Python library via pip install graphiti-core; requires a graph database backend and an LLM provider configured by the application."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -79,6 +79,13 @@ relationships:
   conditions: Graphiti is the self-hosted graph construction framework inside Zep; Zep is the managed context layer serving graphs in production.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:neo4j"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Graphiti installation requirements list Neo4j 5.26 as a bring-your-own graph database option."
+  status: "verified"
+  evidence_ids: ["ev-004"]
 security:
   execution_model: local_code
   osv_ecosystem: PyPI
@@ -104,6 +111,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
+- id: "ev-004"
+  claim: "Official getzep/graphiti README lists installation requirements including Neo4j 5.26 and Bring your own: Neo4j, FalkorDB, Amazon Neptune, or Relate."
+  source_url: "https://github.com/getzep/graphiti/blob/main/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Exact latest stable core version was not pinned; the latest GitHub release tag seen was mcp-v1.1.5, scoped to the MCP server, so latest_stable is null.
 - Graph database, LLM, and embedder costs for a production deployment were not pinned here.

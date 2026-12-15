@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsx-a11y"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "eslint-plugin-jsx-a11y"
 aliases: ["jsx-a11y-eslint"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "jsx-eslint/eslint-plugin-jsx-a11y"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y#readme"
   repository: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "ESLint plugin (not a standalone checker): rules run through ESLint/editor integrations on JSX files, complementing runtime axe-core checks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -118,24 +118,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms jsx-eslint/eslint-plugin-jsx-a11y latest stable version 6.10.2 (accessed 2026-12-12)."
-    source_url: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/releases/tag/v6.10.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official jsx-eslint/eslint-plugin-jsx-a11y release v6.10.2 publishes eslint-plugin-jsx-a11y version 6.10.2."
+    source_url: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/releases/tag/v6.10.2"
+    source_tier: "tier1_official_primary"
     version_scope: "6.10.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jsx-a11y: versions.tracked_majors (source: https://registry.npmjs.org/eslint-plugin-jsx-a11y).'
-    source_url: https://registry.npmjs.org/eslint-plugin-jsx-a11y
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-jsx-a11y). npm time: major 0 last published 2016-04-08; major 5 first published 2017-05-05; zero publishes since'
-    source_url: https://registry.npmjs.org/eslint-plugin-jsx-a11y
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official jsx-eslint/eslint-plugin-jsx-a11y releases page publishes the release history used for tracked majors."
+    source_url: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jsx-eslint/eslint-plugin-jsx-a11y tags page lists version tags for releases."
+    source_url: "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/tags"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable eslint-plugin-jsx-a11y version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "Rule coverage versus full WCAG conformance is partial by design; manual/screen-reader testing still required."

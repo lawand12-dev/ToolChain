@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:foreman"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Foreman"
 aliases: []
@@ -39,13 +39,13 @@ software_status:
   note: "Community lifecycle-management project; Foreman versions independently of the providers, Smart Proxies, and configuration tools it orchestrates."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '5.0'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need one lifecycle process to provision bare-metal and cloud/virtual hosts, then configure, report on, and audit them centrally with RBAC."
@@ -97,24 +97,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms theforeman/foreman license GPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/theforeman/foreman/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official theforeman/foreman LICENSE file is the GNU General Public License Version 3 text."
+    source_url: "https://raw.githubusercontent.com/theforeman/foreman/develop/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: "Official pricing page states: Foreman repository/package is licensed under GNU GPL v3 or newer (with some exceptions) and described as free software per official repository licensing notes. (accessed 2026-12-12)."
     source_url: https://github.com/theforeman/foreman
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:foreman: versions.latest_stable (source: https://theforeman.org/manuals/3.3/index.html).'
-    source_url: https://theforeman.org/manuals/3.3/index.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official Foreman 5.0 manual is published at theforeman.org/manuals/5.0/."
+    source_url: "https://theforeman.org/manuals/5.0/index.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Foreman release stream is not pinned here; check official Foreman releases/manuals and pin server, Smart Proxy, and plugin versions together."
   - "Exact licence terms are not pinned in this record; verify the licence in the theforeman/foreman repository before redistribution or compliance sign-off."

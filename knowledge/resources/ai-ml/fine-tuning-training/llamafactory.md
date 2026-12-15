@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llamafactory"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LLaMA Factory"
 aliases: ["LLaMA-Factory", "llamafactory"]
@@ -41,7 +41,7 @@ software_status:
   note: "Unified efficient fine-tuning framework whose repository is Apache-2.0; base-model licences still apply per model."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -168,12 +168,12 @@ evidence:
   - {"id": "ev-001", "claim": "The LLaMA Factory repository is licensed under Apache-2.0 while noting model weights keep their own licences.", "source_url": "https://github.com/hiyouga/LLaMAFactory", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LLaMA Factory documentation covers supported models, training methods (SFT/LoRA/DPO), and CLI/Web UI workflows.", "source_url": "https://llamafactory.readthedocs.io/en/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": "Official hiyouga/LLaMAFactory GitHub releases page lists v0.9.5 as its first release block (released May 30), confirming latest stable version 0.9.5 (Latest badge not asserted).","source_url": "https://github.com/hiyouga/LLaMAFactory/releases","source_tier":"tier1_official_primary","version_scope":"0.9.5","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:llamafactory: versions.tracked_majors (source: https://pypi.org/pypi/llamafactory/json).'
-    source_url: https://pypi.org/pypi/llamafactory/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official hiyouga/LLaMAFactory GitHub release v0.9.5 confirms latest stable version 0.9.5 (accessed 2026-12-15)."
+    source_url: "https://github.com/hiyouga/LLaMAFactory/releases/tag/v0.9.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.5"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "Official hiyouga/LLaMAFactory pyproject.toml at tag v0.9.5 declares accelerate>=1.3.0,<1.11.0 as a core dependency."
     source_url: https://github.com/hiyouga/LLaMAFactory/blob/v0.9.5/pyproject.toml
