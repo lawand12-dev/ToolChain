@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mccabe"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "mccabe"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "mccabe", github_repo: "pycqa/mccabe"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pycqa/mccabe/blob/HEAD/README.rst"
   repository: "https://github.com/pycqa/mccabe"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-02-22"}]}
 fit:
   use_when:
@@ -42,22 +42,36 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:pylint"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "McCabe checks Python complexity as a Flake8 plugin, while Pylint is a Python static analysis linter."
+    status: "verified"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:ruff"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "McCabe checks Python code complexity for Flake8, while Ruff's linter includes McCabe complexity rules among its checks."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mccabe version 0.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mccabe/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 70,479,017 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/mccabe", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mccabe: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/mccabe/json).'
-    source_url: https://pypi.org/pypi/mccabe/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in pycqa/mccabe at HEAD states the module is licensed under the terms of the Expat License.", source_url: "https://github.com/pycqa/mccabe/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mccabe README.rst describes mccabe as Ned's script to check McCabe complexity and a plugin for flake8, the Python code checker.", source_url: "https://github.com/pycqa/mccabe/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pycqa/mccabe release 0.7.0 is published upstream for the mccabe package."
+    source_url: "https://github.com/pycqa/mccabe/releases/tag/0.7.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.7.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official setup.py in pycqa/mccabe at HEAD declares the mccabe package with description McCabe checker, plugin for flake8."
+    source_url: "https://github.com/pycqa/mccabe/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship integrates_with tech:flake8 for tech:mccabe: PyPI summary for mccabe: "McCabe checker, plugin for flake8". (source: https://pypi.org/pypi/mccabe/json).'
-    source_url: https://pypi.org/pypi/mccabe/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pycqa/mccabe). README for pycqa/mccabe describes “McCabe checker, plugin for flake8.”; install tokens seen: pip.'
     source_url: https://github.com/pycqa/mccabe

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:babel-loader"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "babel-loader"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "babel-loader", github_repo: "babel/babel-loader"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/babel/babel-loader/blob/HEAD/README.md"
   repository: "https://github.com/babel/babel-loader"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "10.1.1", lts: null, tracked_majors: [{"major": "10", "status": "current", "released_at": "2025-02-27"}]}
 fit:
   use_when:
@@ -39,17 +39,19 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:ts-loader", relation: "alternative_to", status: "conditional", conditions: "Babel Loader is the Babel module loader for webpack, while ts-loader is the TypeScript loader for webpack.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:webpack", relation: "works_with", status: "verified", conditions: "babel-loader is a webpack loader that applies Babel transforms during webpack builds.", evidence_ids: ["ev-004"]}
+  - {target_id: "tech:babel", relation: "works_with", status: "verified", conditions: "babel-loader loads Babel transforms into webpack builds as the Babel module loader for webpack.", evidence_ids: ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists babel-loader version 10.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/babel-loader", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 29,803,859 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/babel-loader", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (10) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/babel-loader", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:babel-loader: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/babel/babel-loader).'
-    source_url: https://github.com/babel/babel-loader
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-001", claim: "Official LICENSE file in babel/babel-loader at HEAD contains the MIT License terms for babel-loader.", source_url: "https://github.com/babel/babel-loader/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "10.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official babel-loader README states that it covers babel-loader v8/v9/v10 with Babel v7.", source_url: "https://github.com/babel/babel-loader/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official babel/babel-loader release v10.1.1 is published upstream for the babel-loader package.", source_url: "https://github.com/babel/babel-loader/releases/tag/v10.1.1", source_tier: "tier1_official_primary", version_scope: "10.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official package.json in babel/babel-loader at HEAD describes babel-loader as the babel module loader for webpack with main entry lib/index.js."
+    source_url: "https://github.com/babel/babel-loader/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.1.1"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/babel/babel-loader). README for babel/babel-loader describes “babel module loader for webpack.” (heading: Options); install tokens seen: npm; config files named in…'
     source_url: https://github.com/babel/babel-loader

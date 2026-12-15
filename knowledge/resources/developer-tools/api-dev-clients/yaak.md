@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:yaak"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Yaak"
 aliases: ["yaak api client"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "mountain-loop/yaak"
 links:
   official_site: "https://yaak.app/"
+  documentation: "https://yaak.app/docs/getting-started"
   repository: "https://github.com/mountain-loop/yaak"
 license:
   spdx: "MIT"
@@ -40,7 +41,7 @@ software_status:
   note: "Modern local-first API client (Tauri) positioned as a Postman/Insomnia alternative with Git-friendly storage options."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +71,7 @@ fit:
 relationships:
   - {target_id: "tech:bruno", relation: "alternative_to", conditions: "Both are local-first API clients; Yaak is a desktop GUI with workspace storage options, Bruno stores plain-text collections for Git and CLI runs.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:postman", relation: "alternative_to", conditions: "Both are GUI API clients; Yaak emphasises local-first desktop use, Postman emphasises its cloud workspace and Newman ecosystem.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:insomnia", relation: "alternative_to", conditions: "Both are API clients with local workspaces; Yaak emphasises a local-first desktop workflow while Insomnia emphasises its request and environment model.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "outbound_network", "api_credentials"]
@@ -77,26 +79,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "Yaak's official site distributes the client under Yaak licence terms from Mountain Loop; no single SPDX licence covers the product.", source_url: "https://yaak.app/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Yaak site describes the desktop API client, supported protocols, workspaces, and local-first workflow.", source_url: "https://github.com/mountain-loop/yaak", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mountain-loop/yaak latest stable version 2026.9.1 and license MIT (accessed 2026-12-12).","source_url":"https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1","source_tier":"tier2_registry_advisory","version_scope":"2026.9.1","observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official mountain-loop/yaak release v2026.9.1 confirms Yaak version 2026.9.1.", "source_url": "https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1", "source_tier": "tier1_official_primary", "version_scope": "2026.9.1", "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Source is MIT licensed and can be built/run free for personal and commercial use; prebuilt binaries are free for personal use, license required for commercial use, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/mountain-loop/yaak", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:yaak: versions.tracked_majors (source: https://github.com/mountain-loop/yaak/releases).'
-    source_url: https://github.com/mountain-loop/yaak/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official mountain-loop/yaak releases page publishes the 2026.x release history used for tracked majors."
+    source_url: "https://github.com/mountain-loop/yaak/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:yaak: pricing.tiers (source: https://yaak.app/blog/postman-free-plan-one-user).'
     source_url: https://yaak.app/blog/postman-free-plan-one-user
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/mountain-loop/yaak/releases?per_page=100&page=1). github releases mountain-loop/yaak: major 2023 last tag v2023.3.0 published 2023-11-17; major…'
-    source_url: https://api.github.com/repos/mountain-loop/yaak/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official mountain-loop/yaak releases page lists versioned Yaak releases."
+    source_url: "https://github.com/mountain-loop/yaak/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check yaak.app downloads before citing one."
   - "Current free versus paid plan boundaries and licence terms were not verified as a pinned record on 2026-12-11."

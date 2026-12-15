@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:undici"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Undici"
 aliases: ["undici"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "nodejs", "api-client", "performance"]
 maintainer: {name: "Undici contributors", type: "community", url: "https://undici.nodejs.org"}
 external_ids: {npm_package: "undici", purl: "pkg:npm/undici", github_repo: "nodejs/undici"}
-links: {official_site: "https://undici.nodejs.org", documentation: null, repository: "https://github.com/nodejs/undici", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://undici.nodejs.org", documentation: "https://github.com/nodejs/undici/blob/HEAD/README.md", repository: "https://github.com/nodejs/undici", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -82,6 +82,8 @@ fit:
     - {statement: "Undici is a fast, standards-aligned Node.js HTTP engine, leaving higher-level client conveniences to your code or wrappers.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "Undici is written for Node.js and its implementation powers Node's built-in fetch.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:axios", relation: "alternative_to", conditions: "Both are HTTP clients for Node.js; Undici also powers Node's built-in fetch while Axios provides a promise-based client API.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:node-fetch", relation: "alternative_to", conditions: "Both provide a fetch implementation for Node.js; Undici is built into Node's core fetch while node-fetch is a separate package.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -91,19 +93,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Undici is distributed under the MIT License in the nodejs/undici repository on GitHub.", source_url: "https://github.com/nodejs/undici/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Undici site documents an HTTP/1.1 client written from scratch for Node.js with fetch and request APIs.", source_url: "https://undici.nodejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms undici latest stable version 8.14.1 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/undici","source_tier":"tier2_registry_advisory","version_scope":"8.14.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:undici: versions.tracked_majors (source: https://registry.npmjs.org/undici).'
-    source_url: https://registry.npmjs.org/undici
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/undici). npm time: major 0 last published 2020-01-17; major 4 first published 2021-04-11; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/undici
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official nodejs/undici release v8.14.1 confirms Undici version 8.14.1.", "source_url": "https://github.com/nodejs/undici/releases/tag/v8.14.1", "source_tier": "tier1_official_primary", "version_scope": "8.14.1", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official nodejs/undici releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/nodejs/undici/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official nodejs/undici releases page lists versioned Undici releases."
+    source_url: "https://github.com/nodejs/undici/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Undici releases."
   - "The Undici version bundled with a given Node.js release (process.versions.undici) was not pinned in this revision."

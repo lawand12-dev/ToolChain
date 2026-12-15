@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:whatweb"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WhatWeb"
 aliases: ["whatweb-fingerprint"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "urbanadventurer/WhatWeb"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/urbanadventurer/WhatWeb/blob/HEAD/README.md"
   repository: "https://github.com/urbanadventurer/WhatWeb"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Plugin-based fingerprinting (server/framework/CMS/analytics signals) with aggression levels and JSON/log output for inventories."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {"target_id": "tech:nmap", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare WhatWeb HTTP fingerprint plugins with Nmap service/version detection for discovery stages.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nikto", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Fingerprint web stacks with WhatWeb, then run scoped Nikto checks on authorised web servers.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:nuclei", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "WhatWeb fingerprints web technologies while Nuclei templates check for known vulnerabilities during reconnaissance and scanning workflows.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,14 +62,14 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "WhatWeb is published on GitHub as an open-source web fingerprinter; no SPDX licence is pinned for it here.", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official WhatWeb documentation/repository describes plugins, aggression levels, and usage.", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms urbanadventurer/WhatWeb latest stable version 0.6.4 and license GPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/urbanadventurer/WhatWeb/releases/tag/v0.6.4","source_tier":"tier2_registry_advisory","version_scope":"0.6.4","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "GitHub repository license metadata lists GPL-2.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/urbanadventurer/WhatWeb", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:whatweb: versions.tracked_majors (source: https://github.com/urbanadventurer/WhatWeb/releases).'
-    source_url: https://github.com/urbanadventurer/WhatWeb/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {"id": "ev-003", "claim": "Official urbanadventurer/WhatWeb release v0.6.4 confirms WhatWeb version 0.6.4.", "source_url": "https://github.com/urbanadventurer/WhatWeb/releases/tag/v0.6.4", "source_tier": "tier1_official_primary", "version_scope": "0.6.4", "observed_at": "2026-12-15"}
+  - {"id": "ev-004", "claim": "Official urbanadventurer/WhatWeb LICENSE file states GNU General Public License Version 2 terms for WhatWeb.", "source_url": "https://raw.githubusercontent.com/urbanadventurer/WhatWeb/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official urbanadventurer/WhatWeb releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/urbanadventurer/WhatWeb/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable WhatWeb version was not pinned in this entry; check GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

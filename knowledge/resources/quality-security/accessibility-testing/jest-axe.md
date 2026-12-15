@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:jest-axe
-record_revision: 1
+record_revision: 2
 kind: library
 name: jest-axe
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   npm_package: jest-axe
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/NickColley/jest-axe/blob/HEAD/README.md
   repository: https://github.com/NickColley/jest-axe
   changelog: https://github.com/NickColley/jest-axe/blob/main/CHANGELOG.md
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: "Dev-dependency Jest matcher; README installs jest, jest-axe, and jest-environment-jsdom together."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -123,6 +123,13 @@ relationships:
   conditions: Compare jest-axe in-test Jest matchers with Pa11y CLI auditing of served pages for overlapping automated accessibility checks.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: tech:jest
+  relation: requires
+  source_version_range: null
+  target_version_range: null
+  conditions: jest-axe is a Jest matcher, so it requires Jest with a jsdom test environment.
+  status: conditional
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -149,17 +156,17 @@ evidence:
   version_scope: null
   observed_at: '2026-12-12'
 - id: ev-004
-  claim: "GitHub latest release confirms NickColley/jest-axe latest stable version 11.0.0 (accessed 2026-12-12)."
+  claim: "Official NickColley/jest-axe release v11.0.0 confirms latest stable version 11.0.0."
   source_url: https://github.com/NickColley/jest-axe/releases/tag/v11.0.0
-  source_tier: tier2_registry_advisory
+  source_tier: tier1_official_primary
   version_scope: "11.0.0"
-  observed_at: '2026-12-12'
+  observed_at: '2026-12-15'
 - id: ev-005
-  claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jest-axe). npm time: major 1 last published 2018-02-12; major 4 first published 2020-09-02; zero publishes since || npm time: major 2 last publis…'
-  source_url: https://registry.npmjs.org/jest-axe
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-14'
+  claim: 'Official NickColley/jest-axe releases page lists 11.x releases with their publication dates.'
+  source_url: https://github.com/NickColley/jest-axe/releases
+  source_tier: tier1_official_primary
+  version_scope: 11.x
+  observed_at: '2026-12-15'
 unknowns:
 - TypeScript types come from the community @types/jest-axe package per the README; its maintenance status was not pinned here.
 - Browser-mode coverage beyond jsdom (for example real-browser color contrast) was not pinned here.

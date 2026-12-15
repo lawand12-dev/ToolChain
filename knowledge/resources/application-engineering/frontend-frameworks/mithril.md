@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mithril"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Mithril.js"
 aliases: ["Mithril"]
@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "routing", "performance"]
 maintainer: {name: "Mithril contributors", type: "community", url: "https://mithril.js.org"}
 external_ids: {npm_package: "mithril", purl: "pkg:npm/mithril", github_repo: "MithrilJS/mithril.js"}
-links: {official_site: "https://mithril.js.org", documentation: null, repository: "https://github.com/MithrilJS/mithril.js", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://mithril.js.org", documentation: "https://mithril.js.org/simple-application.html", repository: "https://github.com/MithrilJS/mithril.js", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,7 @@ fit:
 relationships:
   - {target_id: "tech:preact", relation: "alternative_to", status: "conditional", conditions: "Both are small virtual DOM libraries; Preact mirrors React hooks, Mithril bundles routing and requests.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:react", relation: "alternative_to", status: "conditional", conditions: "React offers the largest component ecosystem; Mithril offers a smaller integrated routing and request core.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Both build browser user interfaces; Mithril provides a small virtual DOM core with routing while Vue provides a component framework with templates.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -72,19 +73,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mithril.js is distributed under the MIT License in the MithrilJS/mithril.js repository on GitHub.", source_url: "https://github.com/MithrilJS/mithril.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mithril.js site describes installation, virtual DOM rendering, routing, requests, and component APIs.", source_url: "https://mithril.js.org/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms mithril latest stable version 2.3.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/mithril","source_tier":"tier2_registry_advisory","version_scope":"2.3.8","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official MithrilJS/mithril.js release v2.3.8 confirms latest stable version 2.3.8.","source_url":"https://github.com/MithrilJS/mithril.js/releases/tag/v2.3.8","source_tier":"tier1_official_primary","version_scope":"2.3.8","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mithril: versions.tracked_majors (source: https://registry.npmjs.org/mithril).'
-    source_url: https://registry.npmjs.org/mithril
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official MithrilJS/mithril.js releases page publishes the 2.x release history used for tracked majors.'
+    source_url: https://github.com/MithrilJS/mithril.js/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mithril). npm time: major 0 last published 2017-07-13; major 2 first published 2018-10-25; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/mithril
-    source_tier: tier2_registry_advisory
+    claim: 'Official Mithril.js documentation covers building a simple Mithril application.'
+    source_url: https://mithril.js.org/simple-application.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Mithril.js releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

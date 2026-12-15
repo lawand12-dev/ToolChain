@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:git-bug"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-bug"
 aliases: ["git-bug distributed bug tracker"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "git-bug/git-bug"
 links:
   official_site: "https://git-bug.io/"
-  documentation: null
+  documentation: "https://github.com/git-bug/git-bug/blob/HEAD/README.md"
   repository: "https://github.com/git-bug/git-bug"
 license:
   spdx: "GPL-3.0"
@@ -35,7 +35,7 @@ software_status:
   note: "CLI bug tracker that stores issues inside the Git repository itself, designed for offline, distributed workflows."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,8 @@ fit:
     - {statement: "Issues travel, merge, and archive with the repository and work offline, traded against CLI-first UX and a niche Git-native data model.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "git-bug stores issues as Git objects inside a repository and synchronises them over normal Git remotes; Git is the required substrate.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:notion", relation: "alternative_to", conditions: "Both can organise project work items; git-bug stores bugs as Git objects offline while Notion tracks work in hosted databases.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:openssh", relation: "works_with", conditions: "git-bug synchronises issue objects over ordinary Git remotes, commonly accessed over SSH.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official git-bug/git-bug repository describes git-bug as a distributed bug tracker embedded in a Git repository.", source_url: "https://github.com/git-bug/git-bug", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official git-bug site documents storing issues and comments in Git so they can be used offline and synchronised with remotes.", source_url: "https://git-bug.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms git-bug/git-bug latest stable version 0.12.0 and license GPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/git-bug/git-bug/releases/tag/v0.12.0","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official git-bug/git-bug release v0.12.0 confirms latest stable version 0.12.0.","source_url":"https://github.com/git-bug/git-bug/releases/tag/v0.12.0","source_tier":"tier1_official_primary","version_scope":"0.12.0","observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: License section: project released under GPLv3 or later (logo separately CC BY 4.0); no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/git-bug/git-bug", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:git-bug: versions.tracked_majors (source: https://github.com/git-bug/git-bug/releases).'
+    claim: 'Official git-bug/git-bug releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/git-bug/git-bug/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "No single SPDX identifier is pinned here; check the repository licence files before redistributing builds."

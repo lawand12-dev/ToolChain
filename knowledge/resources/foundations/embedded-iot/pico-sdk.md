@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pico-sdk"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Raspberry Pi Pico SDK"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "Raspberry Pi", type: "company", url: "https://github.com/ras
 external_ids: {github_repo: "raspberrypi/pico-sdk"}
 links:
   official_site: "https://www.raspberrypi.com/documentation/microcontrollers/pico-sdk.html"
-  documentation: null
+  documentation: "https://github.com/raspberrypi/pico-sdk/blob/HEAD/README.md"
   repository: "https://github.com/raspberrypi/pico-sdk"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "The Pico SDK targets Raspberry Pi RP2040/RP2350 boards such as Pico and Pico 2."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.3.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2021-02-01"},{"major":"2","status":"current","released_at":"2024-08-08"}]}
 fit:
   use_when:
@@ -41,23 +41,24 @@ fit:
 relationships:
   - {"target_id": "tech:cmake", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pico SDK projects are configured and built with CMake for RP2040/RP2350 targets.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:platformio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "PlatformIO can build Pico SDK projects as one of its supported embedded frameworks.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are embedded development platforms; the Pico SDK targets Raspberry Pi RP2040 and RP2350 chips while Zephyr supports a broader range of boards.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Firmware and USB stacks run on-device; audit SDK examples before deploying and pin SDK releases for production boards."}
 evidence:
   - {"id": "ev-001", "claim": "The raspberrypi/pico-sdk repository LICENSE states the Pico SDK is distributed under the BSD 3-Clause license.", "source_url": "https://github.com/raspberrypi/pico-sdk/blob/master/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Raspberry Pi documentation describes the Pico SDK as C/C++ libraries and tools for RP2040/RP2350 microcontrollers.", "source_url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-sdk.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms raspberrypi/pico-sdk latest stable version 2.3.1 (accessed 2026-12-12).","source_url":"https://github.com/raspberrypi/pico-sdk/releases/tag/2.3.1","source_tier":"tier2_registry_advisory","version_scope":"2.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pico-sdk: versions.tracked_majors (source: https://github.com/raspberrypi/pico-sdk/releases).'
-    source_url: https://github.com/raspberrypi/pico-sdk/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/raspberrypi/pico-sdk/releases?per_page=100&page=1). github releases raspberrypi/pico-sdk: major 1 last tag 1.5.1 published 2023-06-14; major 2…'
-    source_url: https://api.github.com/repos/raspberrypi/pico-sdk/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official raspberrypi/pico-sdk release 2.3.1 confirms Pico SDK version 2.3.1.", "source_url": "https://github.com/raspberrypi/pico-sdk/releases/tag/2.3.1", "source_tier": "tier1_official_primary", "version_scope": "2.3.1", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official raspberrypi/pico-sdk releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/raspberrypi/pico-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official raspberrypi/pico-sdk releases page lists versioned Pico SDK releases."
+    source_url: "https://github.com/raspberrypi/pico-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest Pico SDK release minor was not recorded; check the Raspberry Pi documentation before pinning."
   - "Whether your board is RP2040 or RP2350 based, and which SDK support level it needs, was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitui"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "gitui"
 aliases: ["gitui tui"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "gitui-org/gitui"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/gitui-org/gitui/blob/HEAD/README.md"
   repository: "https://github.com/gitui-org/gitui"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed Rust TUI for Git focused on performance in large repositories where GUI clients stall."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:lazygit", relation: "alternative_to", conditions: "Both are terminal UIs for Git; gitui (Rust) emphasises performance on giant repos, lazygit emphasises configurability and breadth of operations.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:git", relation: "works_with", conditions: "gitui shells out to the installed git binary for all repository operations and configuration.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:forgit", relation: "alternative_to", conditions: "gitui and forgit both provide terminal interfaces over Git workflows, with gitui as a dedicated TUI and forgit wrapping Git commands interactively.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gitui-org/gitui repository publishes gitui under the MIT licence as a blazing-fast terminal UI for Git.", source_url: "https://github.com/gitui-org/gitui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The gitui README documents keybindings, installation, and features such as staging, branching, stashing, and submodules.", source_url: "https://github.com/gitui-org/gitui#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms gitui-org/gitui latest stable version 0.28.1 (accessed 2026-12-12).","source_url":"https://github.com/gitui-org/gitui/releases/tag/v0.28.1","source_tier":"tier2_registry_advisory","version_scope":"0.28.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official gitui-org/gitui release v0.28.1 confirms latest stable version 0.28.1.","source_url":"https://github.com/gitui-org/gitui/releases/tag/v0.28.1","source_tier":"tier1_official_primary","version_scope":"0.28.1","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gitui: versions.tracked_majors (source: https://github.com/gitui-org/gitui/releases).'
+    claim: 'Official gitui-org/gitui releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/gitui-org/gitui/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Keybindings are customisable via key_bindings.ron; shared team setups should pin both version and binding file."

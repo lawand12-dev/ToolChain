@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:orleans"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Orleans (Microsoft)"
 aliases: ["Microsoft Orleans", "Orleans"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "distributed-systems", "runtime"]
 maintainer: {name: "Microsoft", type: "company", url: "https://learn.microsoft.com/en-us/dotnet/orleans/overview"}
 external_ids: {github_repo: "dotnet/orleans"}
-links: {official_site: "https://learn.microsoft.com/en-us/dotnet/orleans/overview", documentation: null, repository: "https://github.com/dotnet/orleans", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://learn.microsoft.com/en-us/dotnet/orleans/overview", documentation: "https://learn.microsoft.com/en-us/dotnet/orleans/grains/", repository: "https://github.com/dotnet/orleans", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -71,6 +71,7 @@ fit:
 relationships:
   - {target_id: "tech:dotnet-runtime", relation: "requires", status: "verified", conditions: "Orleans silos and clients are .NET applications built with the .NET SDK.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aspnet-core", relation: "alternative_to", status: "conditional", conditions: "ASP.NET Core builds stateless HTTP services; Orleans builds clustered stateful grain applications, often hosted together.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:azure", relation: "works_with", conditions: "Orleans silos can be deployed on Azure hosting alongside other Azure services.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -80,19 +81,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Orleans is distributed under the MIT License in the dotnet/orleans repository on GitHub.", source_url: "https://github.com/dotnet/orleans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft Orleans documentation covers grains, silos, clustering, persistence, streaming, hosting, and configuration.", source_url: "https://learn.microsoft.com/en-us/dotnet/orleans/overview", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dotnet/orleans latest stable version 10.4.2 (accessed 2026-12-12).","source_url":"https://github.com/dotnet/orleans/releases/tag/v10.4.2","source_tier":"tier2_registry_advisory","version_scope":"10.4.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orleans: versions.tracked_majors (source: https://github.com/dotnet/orleans/releases).'
-    source_url: https://github.com/dotnet/orleans/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/dotnet/orleans/releases?per_page=100&page=1). github releases dotnet/orleans: major 1 last tag v1.5.10 published 2019-10-10; major 7 first tag…'
-    source_url: https://api.github.com/repos/dotnet/orleans/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official dotnet/orleans release v10.4.2 confirms Orleans version 10.4.2.", "source_url": "https://github.com/dotnet/orleans/releases/tag/v10.4.2", "source_tier": "tier1_official_primary", "version_scope": "10.4.2", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dotnet/orleans releases page publishes the 10.x release history used for tracked majors."
+    source_url: "https://github.com/dotnet/orleans/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dotnet/orleans releases page lists versioned Orleans releases."
+    source_url: "https://github.com/dotnet/orleans/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "10.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Orleans version was not verified in this revision; check the official Orleans releases."
   - "Exact .NET version floor for the adopted Orleans release was not pinned in this revision."

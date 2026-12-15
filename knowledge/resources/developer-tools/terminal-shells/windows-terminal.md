@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:windows-terminal"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Windows Terminal"
 aliases: ["Microsoft Windows Terminal"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "microsoft/terminal"
 links:
   official_site: "https://learn.microsoft.com/en-us/windows/terminal/"
-  documentation: null
+  documentation: "https://learn.microsoft.com/en-us/windows/terminal/command-line-arguments"
   repository: "https://github.com/microsoft/terminal"
 license:
   spdx: "MIT"
@@ -35,7 +35,7 @@ software_status:
   note: "The standard modern terminal host on Windows 11, with tabbed profiles, GPU-accelerated rendering, and settings.json configuration."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,7 @@ fit:
 relationships:
   - {target_id: "tech:wezterm", relation: "alternative_to", conditions: "Both are GPU-capable terminal emulators with tabs and panes; Windows Terminal is Windows-native, WezTerm is cross-platform and Lua-configured.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:alacritty", relation: "alternative_to", conditions: "Both are fast GPU terminal hosts; Alacritty is a minimal cross-platform emulator, Windows Terminal adds Windows profiles and shell integration.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kitty", relation: "alternative_to", conditions: "Both are GPU-accelerated terminal emulators with tabs and panes; Windows Terminal is Windows-native while Kitty is cross-platform.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -77,19 +78,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official microsoft/terminal repository publishes Windows Terminal under the MIT licence as the modern terminal application for Windows.", source_url: "https://github.com/microsoft/terminal", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft Learn documentation covers Windows Terminal profiles, tabs, panes, settings.json, and shell hosts including PowerShell and WSL.", source_url: "https://learn.microsoft.com/en-us/windows/terminal/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms microsoft/terminal latest stable version 1.25.3131.0 (accessed 2026-12-12).","source_url":"https://github.com/microsoft/terminal/releases/tag/v1.25.3131.0","source_tier":"tier2_registry_advisory","version_scope":"1.25.3131.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:windows-terminal: versions.tracked_majors (source: https://github.com/microsoft/terminal/releases).'
-    source_url: https://github.com/microsoft/terminal/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1). github releases microsoft/terminal: major 1708 last tag 1708.14008 published 2017-08-14; majo…'
-    source_url: https://api.github.com/repos/microsoft/terminal/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official microsoft/terminal release v1.25.3131.0 confirms Windows Terminal version 1.25.3131.0.", "source_url": "https://github.com/microsoft/terminal/releases/tag/v1.25.3131.0", "source_tier": "tier1_official_primary", "version_scope": "1.25.3131.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official microsoft/terminal releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/microsoft/terminal/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official microsoft/terminal releases page lists versioned Windows Terminal releases."
+    source_url: "https://github.com/microsoft/terminal/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Profile schema and shell integration differ by Windows build; confirm PowerShell and WSL profile behaviour on your target machines."

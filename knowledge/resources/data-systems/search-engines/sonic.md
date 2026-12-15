@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sonic
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Sonic"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: valeriansaliou/sonic
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/valeriansaliou/sonic/blob/HEAD/README.md"
   repository: "https://github.com/valeriansaliou/sonic"
 license:
   spdx: "MIT"
@@ -36,7 +36,7 @@ software_status:
   note: "Release cadence was not pinned in this record; check the Sonic repository releases before production adoption."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -57,6 +57,7 @@ fit:
 relationships:
   - {target_id: tech:meilisearch, relation: alternative_to, status: conditional, conditions: "Both are self-hosted search servers; Sonic uses a TCP channel protocol while Meilisearch provides HTTP JSON APIs.", evidence_ids: ["ev-002"]}
   - {target_id: tech:typesense, relation: alternative_to, status: conditional, conditions: "Both offer lightweight self-hosted search; Sonic centers a Rust TCP daemon while Typesense centers HTTP APIs.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:elasticsearch, relation: alternative_to, status: conditional, conditions: "Sonic is a lightweight Rust search engine alternative to larger search systems such as Elasticsearch for small deployments.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -69,13 +70,13 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Sonic GitHub repository publishes Sonic under the MIT License.", source_url: https://github.com/valeriansaliou/sonic, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Sonic repository documentation covers configuration, the TCP channel protocol, ingest, and search commands.", source_url: https://github.com/valeriansaliou/sonic/blob/master/README.md, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms valeriansaliou/sonic latest stable version 1.10.2 (accessed 2026-12-12).","source_url":"https://github.com/valeriansaliou/sonic/releases/tag/v1.10.2","source_tier":"tier2_registry_advisory","version_scope":"1.10.2","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official valeriansaliou/sonic release v1.10.2 confirms latest stable version 1.10.2.","source_url":"https://github.com/valeriansaliou/sonic/releases/tag/v1.10.2","source_tier":"tier1_official_primary","version_scope":"1.10.2","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sonic: versions.tracked_majors (source: https://github.com/valeriansaliou/sonic/releases).'
+    claim: 'Official valeriansaliou/sonic releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/valeriansaliou/sonic/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Sonic release cadence and maintenance status were not pinned in this record; pin a released version before production use."

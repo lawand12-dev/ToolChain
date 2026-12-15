@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spectre"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Spectre.css"
 aliases: ["Spectre"]
@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components"]
 maintainer: {name: "Yan Zhu (Spectre.css contributors)", type: "community", url: "https://github.com/picturepan2/spectre"}
 external_ids: {npm_package: "spectre.css", purl: "pkg:npm/spectre.css", github_repo: "picturepan2/spectre"}
-links: {official_site: "https://picturepan2.github.io/spectre/", documentation: null, repository: "https://github.com/picturepan2/spectre", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://picturepan2.github.io/spectre/", documentation: "https://picturepan2.github.io/spectre/getting-started.html", repository: "https://github.com/picturepan2/spectre", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Spectre.css is in maintenance-era maturity with infrequent releases; verify current activity before adopting for new long-lived products."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:bulma", relation: "alternative_to", status: "conditional", conditions: "Bulma is a CSS-only Flexbox component framework; Spectre.css is a lighter CSS-only alternative with a smaller component set.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap ships CSS plus optional JavaScript components; Spectre.css is CSS-only and ships no JavaScript.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:purecss", relation: "alternative_to", status: "conditional", conditions: "Spectre.css and Pure.css are lightweight CSS frameworks, with Spectre providing pure CSS components and utilities.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Spectre.css is distributed under the MIT License in the picturepan2/spectre repository on GitHub.", source_url: "https://github.com/picturepan2/spectre", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Spectre.css documentation describes a lightweight, responsive, modern CSS framework with typography, flexbox layout, pure CSS components, and utilities.", source_url: "https://picturepan2.github.io/spectre/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms spectre.css latest stable version 0.5.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/spectre.css","source_tier":"tier2_registry_advisory","version_scope":"0.5.9","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official picturepan2/spectre release v0.5.9 confirms latest stable version 0.5.9.","source_url":"https://github.com/picturepan2/spectre/releases/tag/v0.5.9","source_tier":"tier1_official_primary","version_scope":"0.5.9","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:spectre: versions.tracked_majors (source: https://registry.npmjs.org/spectre.css).'
-    source_url: https://registry.npmjs.org/spectre.css
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official picturepan2/spectre releases page publishes the 0.x release history used for tracked majors.'
+    source_url: https://github.com/picturepan2/spectre/releases
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable spectre.css patch version was not verified in this revision; check official Spectre.css releases."
   - "Current release cadence and maintainer activity level were not pinned beyond the maintenance-era status."

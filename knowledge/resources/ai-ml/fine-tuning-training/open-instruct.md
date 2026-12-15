@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:open-instruct"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "open-instruct (AI2)"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "allenai/open-instruct"
 links:
   official_site: "https://allenai.org"
-  documentation: null
+  documentation: "https://allenai.github.io/open-instruct/get_started/installation/"
   repository: "https://github.com/allenai/open-instruct"
   changelog: "https://github.com/allenai/open-instruct/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "AI2's open-recipe training/eval toolkit (Tulu lineage) for SFT and preference optimization at research scale."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:axolotl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Config-driven fine-tuning alternative oriented to smaller practical runs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepspeed", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "AI2 training recipes commonly use DeepSpeed for distributed training.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:trl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "open-instruct and TRL both provide instruction-tuning workflows over transformer models.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -70,13 +71,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The allenai/open-instruct repository is Apache-2.0 licensed and presents AI2's open instruction-tuning toolkit.", "source_url": "https://github.com/allenai/open-instruct", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The open-instruct README documents its SFT/preference training and evaluation workflows.", "source_url": "https://github.com/allenai/open-instruct#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms allenai/open-instruct latest stable version 0.3.0 (accessed 2026-12-12).","source_url":"https://github.com/allenai/open-instruct/releases/tag/v0.3.0","source_tier":"tier2_registry_advisory","version_scope":"0.3.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official allenai/open-instruct release v0.3.0 confirms latest stable version 0.3.0.","source_url":"https://github.com/allenai/open-instruct/releases/tag/v0.3.0","source_tier":"tier1_official_primary","version_scope":"0.3.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:open-instruct: versions.tracked_majors (source: https://github.com/allenai/open-instruct/releases).'
+    claim: 'Official allenai/open-instruct releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/allenai/open-instruct/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Recipe entrypoints, dataset mixes, and dependency pins change across releases; follow the pinned release's configs exactly."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

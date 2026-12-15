@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guarddog"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GuardDog"
 aliases: ["datadog-guarddog"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "DataDog/guarddog"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/DataDog/guarddog/blob/HEAD/README.md"
   repository: "https://github.com/DataDog/guarddog"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Static Semgrep rules over downloaded package artifacts (no execution of package code); supports PyPI and npm sources."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ relationships:
     conditions: "Compare GuardDog package vetting with Snyk CLI dependency testing."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:semgrep"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GuardDog uses Semgrep rules to detect malicious package indicators in PyPI and npm packages."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -103,23 +110,23 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms DataDog/guarddog latest stable version 3.2.0 (accessed 2026-12-12)."
+    claim: "Official DataDog/guarddog release v3.2.0 confirms latest stable version 3.2.0."
     source_url: https://github.com/DataDog/guarddog/releases/tag/v3.2.0
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "3.2.0"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:guarddog: versions.tracked_majors (source: https://github.com/DataDog/guarddog/releases).'
+    claim: 'Official DataDog/guarddog releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/DataDog/guarddog/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/DataDog/guarddog/releases?per_page=100&page=1). github releases DataDog/guarddog: major 0 last tag v0.1.10 published 2022-12-12; major 2 first…'
-    source_url: https://api.github.com/repos/DataDog/guarddog/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official DataDog/guarddog README documents scanning PyPI and npm packages for malicious-package indicators.'
+    source_url: https://github.com/DataDog/guarddog/blob/HEAD/README.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable GuardDog version was not pinned in this entry; check GitHub/PyPI releases before pinning."
   - "Rule/semgrep coverage updates between releases; re-scan critical dependencies after upgrading GuardDog."

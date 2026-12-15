@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guava"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Guava (Google Core Libraries for Java)"
 aliases: ["guava", "Google Guava"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "java", "cross-platform", "embedded"]
 maintainer: {name: "Google (Guava project)", type: "company", url: "https://github.com/google/guava"}
 external_ids: {context7_id: "/google/guava", github_repo: "google/guava", purl: "pkg:maven/com.google.guava/guava"}
-links: {official_site: null, documentation: null, repository: "https://github.com/google/guava", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://guava.dev/releases/33.8.0-jre/api/docs/", repository: "https://github.com/google/guava", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -114,6 +114,7 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "requires", status: "verified", conditions: "Guava is a Java library consumed as a Maven Central dependency in JVM applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:maven", relation: "works_with", status: "conditional", conditions: "Guava is added to Maven (or Gradle) builds as the com.google.guava:guava dependency from Maven Central.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gradle", relation: "works_with", status: "conditional", conditions: "Guava is added to Gradle builds as the com.google.guava:guava dependency from Maven Central.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "Maven"
@@ -123,19 +124,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Guava is distributed under the Apache License 2.0 in the google/guava repository LICENSE file on GitHub.", source_url: "https://github.com/google/guava/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official google/guava README describes Guava as Google core libraries for Java covering collections, caching, primitives, concurrency, strings, I/O, and graphs.", source_url: "https://github.com/google/guava#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms google/guava latest stable version 33.8.0 (accessed 2026-12-12).","source_url":"https://github.com/google/guava/releases/tag/v33.8.0","source_tier":"tier2_registry_advisory","version_scope":"33.8.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official google/guava release v33.8.0 confirms latest stable version 33.8.0.","source_url":"https://github.com/google/guava/releases/tag/v33.8.0","source_tier":"tier1_official_primary","version_scope":"33.8.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:guava: versions.tracked_majors (source: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json).'
-    source_url: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official google/guava releases page publishes the 33.x release history used for tracked majors.'
+    source_url: https://github.com/google/guava/releases
+    source_tier: tier1_official_primary
+    version_scope: 33.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json). maven versions: major 10 last published 2011-10-10; major 14 first p…'
-    source_url: https://search.maven.org/solrsearch/select?q=g:com.google.guava+AND+a:guava&core=gav&rows=200&wt=json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    claim: 'Official Guava API documentation for release 33.8.0 covers the Guava Java library classes.'
+    source_url: https://guava.dev/releases/33.8.0-jre/api/docs/
+    source_tier: tier1_official_primary
+    version_scope: 33.8.0
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Guava releases on Maven Central."
   - "Official site is the GitHub repository itself, so official_site and documentation are null to avoid duplicate link labels."

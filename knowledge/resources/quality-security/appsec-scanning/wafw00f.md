@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wafw00f"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WAFW00F"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "EnableSecurity/wafw00f"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/EnableSecurity/wafw00f/blob/HEAD/README.md"
   repository: "https://github.com/EnableSecurity/wafw00f"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Sends crafted probe requests and matches response headers/behaviour against known WAF signatures; results are fingerprints to confirm, not proof of coverage."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:whatweb", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare WAFW00F's WAF-focused fingerprinting with WhatWeb's broader technology fingerprinting for authorised reconnaissance.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nuclei", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "After authorised WAF identification, run template-based vulnerability checks (for example Nuclei) only within the same written scope.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:owasp-zap", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Both support authorised web security assessments; WAFW00F fingerprints WAF products while OWASP ZAP provides proxy-based active scanning.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -67,13 +68,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "WAFW00F is released on GitHub under the BSD 3-clause license (LICENSE file in the official repository).", source_url: "https://github.com/EnableSecurity/wafw00f", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WAFW00F repository documentation describes WAF fingerprinting probes, supported detections, and CLI usage.", source_url: "https://github.com/EnableSecurity/wafw00f", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms EnableSecurity/wafw00f latest stable version 2.4.2 (accessed 2026-12-12).","source_url":"https://github.com/EnableSecurity/wafw00f/releases/tag/v2.4.2","source_tier":"tier2_registry_advisory","version_scope":"2.4.2","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official EnableSecurity/wafw00f release v2.4.2 confirms latest stable version 2.4.2.","source_url":"https://github.com/EnableSecurity/wafw00f/releases/tag/v2.4.2","source_tier":"tier1_official_primary","version_scope":"2.4.2","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wafw00f: versions.tracked_majors (source: https://github.com/EnableSecurity/wafw00f/releases).'
+    claim: 'Official EnableSecurity/wafw00f releases page publishes the 2.x release history used for tracked majors.'
     source_url: https://github.com/EnableSecurity/wafw00f/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable WAFW00F version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Signature coverage varies by WAF/version and changes over time; treat 'not detected' as unknown, never as 'no WAF'."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:martini"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Martini (Go)"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "go", "http-framework"]
 maintainer: {name: "Martini contributors", type: "community", url: "https://github.com/go-martini/martini"}
 external_ids: {github_repo: "go-martini/martini"}
-links: {official_site: null, documentation: null, repository: "https://github.com/go-martini/martini", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/go-martini/martini/blob/HEAD/README.md", repository: "https://github.com/go-martini/martini", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "The upstream go-martini/martini repository is archived; do not start new services on Martini."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Martini applications are Go programs using martini.Classic with injected handler parameters.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:gin", relation: "alternative_to", status: "conditional", conditions: "Gin is an actively maintained Go router; Martini's upstream repository is archived, so new services should prefer maintained frameworks.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:echo", relation: "alternative_to", status: "conditional", conditions: "Martini and Echo are Go web frameworks, with Martini emphasizing dependency injection and middleware composition.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -63,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Martini is distributed under the MIT License in the go-martini/martini repository.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Martini repository presents martini.Classic, dependency-injected handlers, and composable middleware for Go web applications.", source_url: "https://github.com/go-martini/martini", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms go-martini/martini latest stable version 1.0 (accessed 2026-12-12).","source_url":"https://github.com/go-martini/martini/releases/tag/v1.0","source_tier":"tier2_registry_advisory","version_scope":"1.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official go-martini/martini release v1.0 confirms latest stable version 1.0.","source_url":"https://github.com/go-martini/martini/releases/tag/v1.0","source_tier":"tier1_official_primary","version_scope":"1.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:martini: versions.tracked_majors (source: https://github.com/go-martini/martini/releases).'
+    claim: 'Official go-martini/martini releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/go-martini/martini/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the archived repository tags."
   - "No supported Go version or security-fix policy exists for the archived upstream; verify compatibility before reuse."

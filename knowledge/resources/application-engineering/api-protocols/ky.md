@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ky"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Ky"
 aliases: ["ky"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "typescript", "api-client", "frontend"]
 maintainer: {name: "Sindre Sorhus", type: "individual", url: "https://github.com/sindresorhus/ky"}
 external_ids: {npm_package: "ky", purl: "pkg:npm/ky", github_repo: "sindresorhus/ky"}
-links: {official_site: null, documentation: null, repository: "https://github.com/sindresorhus/ky", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/sindresorhus/ky/blob/HEAD/readme.md", repository: "https://github.com/sindresorhus/ky", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ fit:
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Ky ships with TypeScript types and generics for typed fetch responses.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "conditional", conditions: "Ky runs in Node.js 18+ on the native fetch implementation available in modern Node.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:axios", relation: "alternative_to", status: "conditional", conditions: "Both are HTTP clients for JavaScript; Ky wraps native fetch with defaults and retries while Axios provides its own request pipeline.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -66,19 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ky is distributed under the MIT License in the sindresorhus/ky repository on GitHub.", source_url: "https://github.com/sindresorhus/ky/blob/HEAD/license", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official sindresorhus/ky README documents a tiny, elegant fetch wrapper with defaults, hooks, retries, and JSON helpers.", source_url: "https://github.com/sindresorhus/ky#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ky latest stable version 2.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ky","source_tier":"tier2_registry_advisory","version_scope":"2.3.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official sindresorhus/ky release v2.3.0 confirms latest stable version 2.3.0.","source_url":"https://github.com/sindresorhus/ky/releases/tag/v2.3.0","source_tier":"tier1_official_primary","version_scope":"2.3.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ky: versions.tracked_majors (source: https://registry.npmjs.org/ky).'
-    source_url: https://registry.npmjs.org/ky
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official sindresorhus/ky releases page publishes the 2.x release history used for tracked majors.'
+    source_url: https://github.com/sindresorhus/ky/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ky). npm time: major 0 last published 2023-03-16; major 2 first published 2026-03-29; zero publishes since'
-    source_url: https://registry.npmjs.org/ky
-    source_tier: tier2_registry_advisory
+    claim: 'Official sindresorhus/ky license file at HEAD states the MIT License terms for Ky.'
+    source_url: https://github.com/sindresorhus/ky/blob/HEAD/license
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Ky releases."
   - "Minimum Node.js and browser fetch requirements per Ky major were not pinned in this revision."

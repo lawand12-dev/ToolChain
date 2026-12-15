@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swiftformat"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SwiftFormat"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "nicklockwood/SwiftFormat"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/nicklockwood/SwiftFormat/blob/HEAD/README.md"
   repository: "https://github.com/nicklockwood/SwiftFormat"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Rule-based formatter: named formatting rules (indent, wrap, imports, redundant syntax) applied to Swift source, configurable via CLI flags or a .swiftformat file."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "tech:swift", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "SwiftFormat formats Swift source parsed against the Swift toolchain versions it targets.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:prettier", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare SwiftFormat's Swift-native rule formatter with Prettier's multi-language formatter if a monorepo wants one formatting tool.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:swiftlint", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "SwiftFormat formats Swift code while SwiftLint lints it, so teams pair or choose between them for style enforcement.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -61,13 +62,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "SwiftFormat is released on GitHub under the MIT license.", source_url: "https://github.com/nicklockwood/SwiftFormat", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SwiftFormat documentation describes its formatting rules, CLI options, and .swiftformat configuration file.", source_url: "https://github.com/nicklockwood/SwiftFormat", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms nicklockwood/SwiftFormat latest stable version 0.64.8 (accessed 2026-12-12).","source_url":"https://github.com/nicklockwood/SwiftFormat/releases/tag/0.64.8","source_tier":"tier2_registry_advisory","version_scope":"0.64.8","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official nicklockwood/SwiftFormat release 0.64.8 confirms latest stable version 0.64.8.","source_url":"https://github.com/nicklockwood/SwiftFormat/releases/tag/0.64.8","source_tier":"tier1_official_primary","version_scope":"0.64.8","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:swiftformat: versions.tracked_majors (source: https://github.com/nicklockwood/SwiftFormat/releases).'
+    claim: 'Official nicklockwood/SwiftFormat releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/nicklockwood/SwiftFormat/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable SwiftFormat version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule names and defaults evolve between releases; verify flags for the pinned version."

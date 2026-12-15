@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tsoa"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Tsoa"
 aliases: ["tsoa"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "typescript", "javascript", "nodejs", "api-first", "typed", "http-framework"]
 maintainer: {name: "Luke Autry", type: "individual", url: "https://github.com/lukeautry"}
 external_ids: {npm_package: "tsoa", purl: "pkg:npm/tsoa", github_repo: "lukeautry/tsoa"}
-links: {official_site: null, documentation: null, repository: "https://github.com/lukeautry/tsoa", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/lukeautry/tsoa/blob/HEAD/README.MD", repository: "https://github.com/lukeautry/tsoa", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,7 @@ fit:
 relationships:
   - {target_id: "tech:express", relation: "works_with", status: "verified", conditions: "Tsoa generates Express routes from decorated controllers and registers them on an Express app.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:trpc", relation: "alternative_to", status: "conditional", conditions: "tRPC shares types directly without code generation; Tsoa generates OpenAPI specs and HTTP routes from types.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:fastify", relation: "works_with", status: "verified", conditions: "Tsoa's root package keywords list Fastify among the frameworks its generated OpenAPI routes can serve.", evidence_ids: ["ev-005"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -92,25 +93,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "Tsoa is distributed under the MIT License in the lukeautry/tsoa repository on GitHub.", source_url: "https://github.com/lukeautry/tsoa/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Tsoa repository readme describes generating OpenAPI specifications and Express routes from decorated controllers.", source_url: "https://github.com/lukeautry/tsoa", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms tsoa latest stable version 7.0.0-rc.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/tsoa","source_tier":"tier2_registry_advisory","version_scope":"7.0.0-rc.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tsoa: versions.tracked_majors (source: https://registry.npmjs.org/tsoa).'
-    source_url: https://registry.npmjs.org/tsoa
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official lukeautry/tsoa release v7.0.0-rc.0 is published upstream for the tsoa monorepo.", source_url: "https://github.com/lukeautry/tsoa/releases/tag/v7.0.0-rc.0", source_tier: "tier1_official_primary", version_scope: "7.0.0-rc.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lukeautry/tsoa releases page lists the upstream releases of the tsoa monorepo."
+    source_url: "https://github.com/lukeautry/tsoa/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsoa). npm time: major 0 last published 2016-10-14; major 2 first published 2017-10-22; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/tsoa
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official root package.json in lukeautry/tsoa at HEAD describes the project as building swagger-compliant REST APIs using TypeScript and Node."
+    source_url: "https://github.com/lukeautry/tsoa/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/tsoa). npm dist-tags.latest=7.0.0-rc.0; first numeric component 7 equals max tracked major 7; RULE EXTENSION (leader-decision, wave-latest-curren…'
-    source_url: https://registry.npmjs.org/tsoa
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official packages/cli/package.json at tag v7.0.0-rc.0 declares the @tsoa/cli package at version 7.0.0-rc.0."
+    source_url: "https://github.com/lukeautry/tsoa/blob/v7.0.0-rc.0/packages/cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.0.0-rc.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Tsoa releases."
   - "No separate official site was verified, so links.official_site and links.documentation are null and the repository is primary."

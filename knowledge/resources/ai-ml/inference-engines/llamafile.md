@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:llamafile"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "llamafile"
 aliases: ["llamafile"]
@@ -18,7 +18,7 @@ external_ids:
   purl: "pkg:github/mozilla-ai/llamafile"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.mozilla.ai/llamafile/getting-started/pre-built-llamafiles"
   repository: "https://github.com/mozilla-ai/llamafile"
   changelog: "https://github.com/mozilla-ai/llamafile/releases"
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: "One executable file containing weights and llama.cpp runtime (Cosmopolitan build) that runs/serves a model with no install step."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {"target_id": "tech:llama-cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "llamafile embeds llama.cpp inference inside a single portable executable.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:ollama", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Single-file model executables versus Ollama's daemon/CLI local model management experience.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:exllamav2", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "llamafile packages a model and runtime into one executable, while ExLlamaV2 serves quantized models through a Python API.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -71,13 +72,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The mozilla-ai/llamafile repository is Apache-2.0 licensed and presents llamafile as a single-file LLM executable.", "source_url": "https://github.com/mozilla-ai/llamafile", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The llamafile README documents running a .llamafile model directly and starting its local server mode.", "source_url": "https://github.com/mozilla-ai/llamafile#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms mozilla-ai/llamafile latest stable version 0.10.7 (accessed 2026-12-12).","source_url":"https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7","source_tier":"tier2_registry_advisory","version_scope":"0.10.7","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official mozilla-ai/llamafile release 0.10.7 confirms latest stable version 0.10.7.","source_url":"https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7","source_tier":"tier1_official_primary","version_scope":"0.10.7","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:llamafile: versions.tracked_majors (source: https://github.com/mozilla-ai/llamafile/releases).'
+    claim: 'Official mozilla-ai/llamafile releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/mozilla-ai/llamafile/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Bundled models, chat templates, and server flags vary per llamafile release; pin the exact file and verify its model licence before redistribution."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

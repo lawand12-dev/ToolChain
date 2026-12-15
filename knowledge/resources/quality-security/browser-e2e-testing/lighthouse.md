@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lighthouse"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Lighthouse"
 aliases: ["chrome-lighthouse", "lighthouse-cli"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "GoogleChrome/lighthouse"
 links:
   official_site: "https://developer.chrome.com/docs/lighthouse/overview"
-  documentation: null
+  documentation: "https://developer.chrome.com/docs/devtools/lighthouse/"
   repository: "https://github.com/GoogleChrome/lighthouse"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Also powers Chrome DevTools audits and PageSpeed Insights; scores are lab estimates, not field data."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -121,6 +121,20 @@ relationships:
     conditions: "The Lighthouse CLI runs on Node.js and launches Chrome for audits."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:chrome-devtools"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lighthouse audits can be run from Chrome DevTools as well as from the command line."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:web-vitals"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Lighthouse estimates performance and quality in laboratory audits while web-vitals measures field Web Vitals from real user visits."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -140,24 +154,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms GoogleChrome/lighthouse latest stable version 13.8.0 (accessed 2026-12-12)."
-    source_url: https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official GoogleChrome/lighthouse release v13.8.0 confirms Lighthouse version 13.8.0."
+    source_url: "https://github.com/GoogleChrome/lighthouse/releases/tag/v13.8.0"
+    source_tier: "tier1_official_primary"
     version_scope: "13.8.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lighthouse: versions.tracked_majors (source: https://github.com/GoogleChrome/lighthouse/releases).'
-    source_url: https://github.com/GoogleChrome/lighthouse/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1). github releases GoogleChrome/lighthouse: major 1 last tag v1.6.5 published 2017-04-22; m…'
-    source_url: https://api.github.com/repos/GoogleChrome/lighthouse/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GoogleChrome/lighthouse releases page publishes the 13.x release history used for tracked majors."
+    source_url: "https://github.com/GoogleChrome/lighthouse/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GoogleChrome/lighthouse releases page lists versioned Lighthouse releases."
+    source_url: "https://github.com/GoogleChrome/lighthouse/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "13.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Lighthouse version was not pinned in this entry; check GitHub releases before pinning."
   - "Scoring weights and audit thresholds change between Lighthouse majors and need re-baselining."

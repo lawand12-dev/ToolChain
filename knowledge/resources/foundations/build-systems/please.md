@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:please"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Please"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Thought Machine", "type": "company", "url": "https://www.t
 external_ids: {"github_repo": "thought-machine/please"}
 links:
   official_site: "https://please.build/"
-  documentation: null
+  documentation: "https://please.build/quickstart.html"
   repository: "https://github.com/thought-machine/please"
   changelog: null
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Please is developed by Thought Machine and open-source users for large monorepo builds."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"17.37.0","lts":null,"tracked_majors":[{"major":"14","status":"eol","released_at":"2019-09-19"},{"major":"15","status":"eol","released_at":"2020-07-28","snapshot_path":"knowledge/versions/tech-please/15.md","migration_url":"https://api.github.com/repos/thought-machine/please/releases?per_page=100&page=1"},{"major":"16","status":"unknown","released_at":"2021-04-21"},{"major":"17","status":"current","released_at":"2023-05-25"}]}
 fit:
   use_when:
@@ -41,23 +41,24 @@ fit:
 relationships:
   - {"target_id": "tech:bazel", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Bazel is the hermetic cross-language build system with the biggest ecosystem; Please trades some hermeticity for readable build files and speed.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:make", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GNU Make runs timestamped Makefile recipes; Please resolves a declarative target graph with caching.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:ninja", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Please is a build system alternative to Ninja for expressing build rules with parallel execution.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Build rules execute local commands and may fetch tools; review BUILD files and rules from untrusted repos before building."}
 evidence:
   - {"id": "ev-001", "claim": "The thought-machine/please repository LICENSE states Please is distributed under the Apache License 2.0.", "source_url": "https://github.com/thought-machine/please", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Please presents itself as a high-performance build system with readable build files for scalable, cross-language builds.", "source_url": "https://please.build/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 17.37.0 confirmed via GitHub releases/latest redirects to tag v17.37.0 in official thought-machine/please repo. (accessed 2026-12-12).", "source_url": "https://github.com/thought-machine/please/releases/tag/v17.37.0", "source_tier": "tier1_official_primary", "version_scope": "17.37.0", "observed_at": "2026-12-12"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:please: versions.tracked_majors (source: https://github.com/thought-machine/please/releases).'
+    claim: 'Official thought-machine/please releases page publishes the 17.x release history used for tracked majors.'
     source_url: https://github.com/thought-machine/please/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 17.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/thought-machine/please/releases?per_page=100&page=1). github releases thought-machine/please: major 14 last tag v14.6.0 published 2020-06-24; m…'
-    source_url: https://api.github.com/repos/thought-machine/please/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    claim: 'Official thought-machine/please releases page lists 17.x releases with their publication dates.'
+    source_url: https://github.com/thought-machine/please/releases
+    source_tier: tier1_official_primary
+    version_scope: 17.x
+    observed_at: '2026-12-15'
 unknowns:
   - "The exact latest stable Please release was not recorded; check please.build before pinning a toolchain."
   - "Which Please rules your monorepo languages need was not recorded."

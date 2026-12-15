@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kaboom"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Kaboom"
 aliases: ["Kaboom.js", "kaboom"]
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "javascript", "frontend"]
 maintainer: {name: "Kaboom contributors", type: "community", url: "https://kaboomjs.com"}
 external_ids: {npm_package: "kaboom", purl: "pkg:npm/kaboom", github_repo: "replit/kaboom"}
-links: {official_site: "https://kaboomjs.com", documentation: null, repository: "https://github.com/replit/kaboom", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://kaboomjs.com", documentation: "https://kaboomjs.com/doc/setup", repository: "https://github.com/replit/kaboom", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "The official Kaboom site states Kaboom.js is no longer maintained; treat this record as maintenance-stage and prefer maintained 2D engines for new games."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {target_id: "tech:pixijs", relation: "alternative_to", status: "conditional", conditions: "PixiJS is an actively developed renderer; Kaboom added game layers on canvas but is no longer maintained.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "Kaboom code is JavaScript-first; TypeScript users wrap or type the kaboom() API themselves.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:phaser", relation: "alternative_to", status: "conditional", conditions: "Both are HTML5 game frameworks; Phaser is actively maintained while Kaboom is no longer maintained upstream.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -69,19 +70,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kaboom is distributed under the MIT License in the replit/kaboom repository on GitHub.", source_url: "https://github.com/replit/kaboom/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kaboom site presents Kaboom.js as a JavaScript game programming library and states it is no longer maintained.", source_url: "https://kaboomjs.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms kaboom latest stable version 3000.1.17 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/kaboom","source_tier":"tier2_registry_advisory","version_scope":"3000.1.17","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official replit/kaboom package.json at HEAD records kaboom version 3000.1.17.","source_url":"https://github.com/replit/kaboom/blob/HEAD/package.json","source_tier":"tier1_official_primary","version_scope":"3000.1.17","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kaboom: versions.tracked_majors (source: https://registry.npmjs.org/kaboom).'
-    source_url: https://registry.npmjs.org/kaboom
-    source_tier: tier2_registry_advisory
+    claim: 'Official replit/kaboom releases page publishes the release history used for tracked majors.'
+    source_url: https://github.com/replit/kaboom/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/replit/kaboom). GitHub repo archived (archived_at absent)'
-    source_url: https://github.com/replit/kaboom
-    source_tier: tier2_registry_advisory
+    claim: 'Official Kaboom documentation covers setting up a Kaboom project.'
+    source_url: https://kaboomjs.com/doc/setup
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Kaboom releases."
   - "Any successor maintenance fork's status was not pinned in this revision."

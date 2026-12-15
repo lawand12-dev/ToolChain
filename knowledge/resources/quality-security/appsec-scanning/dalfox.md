@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dalfox"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Dalfox"
 aliases: ["dalfox-xss"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "hahwul/dalfox"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/hahwul/dalfox/blob/HEAD/README.md"
   repository: "https://github.com/hahwul/dalfox"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Parameter analysis, payload generation/custom payloads, DOM-XSS and stored-XSS modes, and headless verification options in the pinned version."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {"target_id": "tech:owasp-zap", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Dalfox's XSS-specialised scanning with OWASP ZAP's broader proxy/DAST platform for web testing.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:nmap", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Use Nmap for scoped discovery of authorised hosts/ports before pointing Dalfox at in-scope web endpoints.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:nuclei", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are automated security scanners; Dalfox focuses on XSS detection and parameter analysis while Nuclei runs template-based checks for many vulnerability types.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -67,25 +68,25 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Dalfox is released on GitHub under the MIT license.", "source_url": "https://github.com/hahwul/dalfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Dalfox documentation/repository describes XSS scanning modes, parameters analysis, and usage.", "source_url": "https://github.com/hahwul/dalfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hahwul/dalfox latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://github.com/hahwul/dalfox/releases/tag/v3.3.0","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dalfox: versions.tracked_majors (source: https://github.com/hahwul/dalfox/releases).'
-    source_url: https://github.com/hahwul/dalfox/releases
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official hahwul/dalfox release v3.3.0 confirms Dalfox version 3.3.0.", "source_url": "https://github.com/hahwul/dalfox/releases/tag/v3.3.0", "source_tier": "tier1_official_primary", "version_scope": "3.3.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official hahwul/dalfox releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/hahwul/dalfox/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official hahwul/dalfox LICENSE.txt file states MIT License terms for Dalfox."
+    source_url: "https://raw.githubusercontent.com/hahwul/dalfox/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1). github releases hahwul/dalfox: major 1 last tag v1.2.1 published 2020-08-02; major 3 first tag v3.…'
-    source_url: https://api.github.com/repos/hahwul/dalfox/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official hahwul/dalfox README describes Dalfox as an open-source tool focused on automation for scanning for XSS flaws and analysing parameters."
+    source_url: "https://raw.githubusercontent.com/hahwul/dalfox/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/hahwul/dalfox/releases/tag/v3.3.0). GitHub GET /repos/hahwul/dalfox/releases/latest tag_name=v3.3.0 prerelease=false; tag stripped of leading v = 3.3.0 (…'
-    source_url: https://github.com/hahwul/dalfox/releases/tag/v3.3.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Dalfox version was not pinned in this entry; check GitHub releases before pinning."
   - "Payload sets, DOM-XSS coverage, and flags vary by major; verify modes for the pinned version."

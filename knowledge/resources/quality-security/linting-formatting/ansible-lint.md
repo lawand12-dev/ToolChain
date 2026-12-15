@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ansible-lint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ansible-lint"
 aliases: ["ansiblelint"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "ansible/ansible-lint"
 links:
   official_site: "https://ansible.readthedocs.io/projects/lint/"
-  documentation: null
+  documentation: "https://ansible.readthedocs.io/projects/lint/rules/"
   repository: "https://github.com/ansible/ansible-lint"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Runs ansible-core parsing plus rules (syntax, naming, handlers, vars, galaxy metadata) with --fix and profile levels; pairs with ansible-core tooling."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -84,6 +84,20 @@ relationships:
     conditions: "ansible-lint checks Ansible playbooks/roles/collections for the ansible-core automation platform."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:yaml"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ansible-lint parses the YAML playbooks, roles, and inventories it checks for Ansible projects."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:pre-commit"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ansible-lint can run as a pre-commit hook to check Ansible content before changes are committed."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -103,24 +117,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms ansible/ansible-lint latest stable version 26.11.1 and license GPL-3.0 (accessed 2026-12-12)."
-    source_url: https://github.com/ansible/ansible-lint/releases/tag/v26.11.1
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official ansible/ansible-lint release v26.11.1 confirms ansible-lint version 26.11.1."
+    source_url: "https://github.com/ansible/ansible-lint/releases/tag/v26.11.1"
+    source_tier: "tier1_official_primary"
     version_scope: "26.11.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ansible-lint: versions.tracked_majors (source: https://github.com/ansible/ansible-lint/releases).'
-    source_url: https://github.com/ansible/ansible-lint/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/ansible/ansible-lint/releases?per_page=100&page=1). github releases ansible/ansible-lint: major 4 last tag v4.3.7 published 2020-11-03; major 6…'
-    source_url: https://api.github.com/repos/ansible/ansible-lint/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official ansible/ansible-lint releases page publishes the 26.x release history used for tracked majors."
+    source_url: "https://github.com/ansible/ansible-lint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ansible/ansible-lint releases page lists versioned ansible-lint releases."
+    source_url: "https://github.com/ansible/ansible-lint/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable ansible-lint version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hanami"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Hanami"
 aliases: ["Hanami Ruby Framework", "Hanami 2"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "routing", "api-first"]
 maintainer: {name: "Hanami Contributors", type: "community", url: "https://hanamirb.com"}
 external_ids: {github_repo: "hanami/hanami"}
-links: {official_site: "https://hanamirb.com", documentation: null, repository: "https://github.com/hanami/hanami", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://hanamirb.com", documentation: "https://guides.hanamirb.org/learn/hanami/v3.0/getting-started", repository: "https://github.com/hanami/hanami", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Hanami 2 organises apps into slices with actions as the request units; persistence is provided by separate Hanami/ROM layers."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:ruby", relation: "requires", status: "verified", conditions: "Hanami applications are Ruby applications installed with RubyGems/Bundler.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ruby-on-rails", relation: "alternative_to", status: "conditional", conditions: "Rails is monolithic and convention-heavy; Hanami is a lightweight modular slice/action framework.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sinatra", relation: "alternative_to", status: "conditional", conditions: "Hanami and Sinatra are Ruby web frameworks, with Hanami targeting full slice-based applications and Sinatra targeting minimal apps.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "RubyGems"
@@ -60,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Hanami is distributed under the MIT License in the hanami/hanami repository on GitHub.", source_url: "https://github.com/hanami/hanami", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hanami site and documentation present Hanami actions, routing, slices, and application structure for Ruby web apps.", source_url: "https://hanamirb.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hanami/hanami latest stable version 3.0.3 (accessed 2026-12-12).","source_url":"https://github.com/hanami/hanami/releases/tag/v3.0.3","source_tier":"tier2_registry_advisory","version_scope":"3.0.3","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official hanami/hanami release v3.0.3 confirms latest stable version 3.0.3.","source_url":"https://github.com/hanami/hanami/releases/tag/v3.0.3","source_tier":"tier1_official_primary","version_scope":"3.0.3","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hanami: versions.tracked_majors (source: https://github.com/hanami/hanami/releases).'
+    claim: 'Official hanami/hanami releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/hanami/hanami/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Hanami version was not verified in this revision; check the official Hanami releases."
   - "Exact ROM/persistence component versions recommended with the adopted Hanami release were not pinned in this revision."

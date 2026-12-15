@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tilix"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Tilix"
 aliases: ["Tilix terminal"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "gnunn1/tilix"
 links:
   official_site: "https://gnunn1.github.io/tilix-web/"
-  documentation: null
+  documentation: "https://gnunn1.github.io/tilix-web/manual/"
   repository: "https://github.com/gnunn1/tilix"
 license:
   spdx: "MPL-2.0"
@@ -34,7 +34,7 @@ software_status:
   note: "Project is seeking maintainers and receives only minimal maintenance; no new features are planned by the current team."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:alacritty", relation: "alternative_to", conditions: "Both are GPU/VTE-class terminal emulators; Alacritty is a minimal actively developed emulator, Tilix is a GTK tiling terminal in maintenance mode.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wezterm", relation: "alternative_to", conditions: "Both support panes and splits; WezTerm adds multiplexing and Lua config cross-platform, Tilix focuses on GTK tiling on Linux.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kitty", relation: "alternative_to", conditions: "Both are GPU-accelerated Linux terminals; Kitty is actively developed cross-platform while Tilix focuses on GTK tiling splits in maintenance mode.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -65,13 +66,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gnunn1/tilix repository publishes Tilix under the Mozilla Public License 2.0 as a GTK 3 tiling terminal emulator.", source_url: "https://github.com/gnunn1/tilix", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tilix site and repository describe hierarchical tiling splits, drag-and-drop rearrangement, sessions, and the minimal-maintenance status.", source_url: "https://gnunn1.github.io/tilix-web/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms gnunn1/tilix latest stable version 1.9.6 (accessed 2026-12-12).","source_url":"https://github.com/gnunn1/tilix/releases/tag/1.9.6","source_tier":"tier2_registry_advisory","version_scope":"1.9.6","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official gnunn1/tilix release 1.9.6 confirms latest stable version 1.9.6.","source_url":"https://github.com/gnunn1/tilix/releases/tag/1.9.6","source_tier":"tier1_official_primary","version_scope":"1.9.6","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tilix: versions.tracked_majors (source: https://github.com/gnunn1/tilix/releases).'
+    claim: 'Official gnunn1/tilix releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/gnunn1/tilix/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the Tilix site before citing one."
   - "Maintenance is minimal and maintainers are sought; verify distro package freshness before standardising on Tilix."

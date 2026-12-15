@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lime"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "LIME"
 aliases: ["lime-xai"]
@@ -19,7 +19,7 @@ external_ids:
   purl: "pkg:pypi/lime"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://marcotcr.github.io/lime/tutorials/Lime%20-%20basic%20usage%2C%20two%20class%20case.html"
   repository: "https://github.com/marcotcr/lime"
   changelog: "https://github.com/marcotcr/lime/releases"
   pricing: null
@@ -41,7 +41,7 @@ software_status:
   note: "Local Interpretable Model-agnostic Explanations: tabular, text, and image explainers fitting local surrogates per instance."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,7 @@ fit:
 relationships:
   - {"target_id": "tech:scikit-learn", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LIME tabular explanations commonly wrap scikit-learn classifiers and regressors via predict/predict_proba.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:pandas", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LIME tabular explainers are typically initialised with training data held in NumPy/pandas-style tables.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:shap", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both explain machine learning predictions; LIME fits local surrogate models per instance while SHAP computes Shapley-based attributions.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -72,14 +73,14 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The marcotcr/lime repository presents LIME for local interpretable model-agnostic explanations of ML predictions.", "source_url": "https://github.com/marcotcr/lime", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The LIME README documents installing lime and applying tabular, text, and image explainers.", "source_url": "https://github.com/marcotcr/lime#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms lime latest stable version 0.2.0.1 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/lime/json","source_tier":"tier2_registry_advisory","version_scope":"0.2.0.1","observed_at":"2026-12-12"}
-  - {"id":"ev-004","claim":"GitHub latest release confirms marcotcr/lime license BSD-2-Clause (accessed 2026-12-12).","source_url":"https://github.com/marcotcr/lime/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official marcotcr/lime setup.py at HEAD records lime version 0.2.0.1.","source_url":"https://github.com/marcotcr/lime/blob/HEAD/setup.py","source_tier":"tier1_official_primary","version_scope":"0.2.0.1","observed_at":"2026-12-15"}
+  - {"id":"ev-004","claim":"Official marcotcr/lime LICENSE file at HEAD states BSD redistribution terms for LIME.","source_url":"https://github.com/marcotcr/lime/blob/HEAD/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lime: versions.tracked_majors (source: https://pypi.org/pypi/lime/json).'
-    source_url: https://pypi.org/pypi/lime/json
-    source_tier: tier2_registry_advisory
+    claim: 'Official marcotcr/lime releases page publishes the release history used for tracked majors.'
+    source_url: https://github.com/marcotcr/lime/releases
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Licence terms are not pinned in this record; verify the licence in the repository before redistribution."
   - "Explanation stability depends on sampling, discretisation, and kernel width; pin lime and seed/snapshot explanations in tests."

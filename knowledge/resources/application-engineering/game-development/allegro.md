@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:allegro"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Allegro"
 aliases: ["Allegro 5"]
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "cross-platform", "desktop", "embedded"]
 maintainer: {name: "Allegro contributors", type: "community", url: "https://liballeg.org"}
 external_ids: {github_repo: "liballeg/allegro5"}
-links: {official_site: "https://liballeg.org", documentation: null, repository: "https://github.com/liballeg/allegro5", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://liballeg.org", documentation: "https://liballeg.org/a5docs/5.2.11.3/", repository: "https://github.com/liballeg/allegro5", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Zlib"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -53,6 +53,8 @@ fit:
     - {statement: "Allegro is a proven portable C layer, traded against manual memory and resource management in C.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is a complete cross-platform engine with an editor; Allegro is a portable C library beneath your own game code.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sfml", relation: "alternative_to", status: "conditional", conditions: "Both are low-level multimedia libraries for games; Allegro 5 is a portable C library while SFML is a C++ multimedia library.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:cmake", relation: "works_with", status: "conditional", conditions: "Allegro 5 is built and integrated into projects with CMake as its build system.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -62,13 +64,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Allegro 5 is distributed under the zlib licence in the liballeg/allegro5 repository, recorded here with SPDX identifier Zlib.", source_url: "https://github.com/liballeg/allegro5", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Allegro site and manual describe Allegro 5 graphics, display and bitmaps, events and input, audio, timers, threads, and file APIs.", source_url: "https://liballeg.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms liballeg/allegro5 latest stable version 5.2.11.3 (accessed 2026-12-12).","source_url":"https://github.com/liballeg/allegro5/releases/tag/5.2.11.3","source_tier":"tier2_registry_advisory","version_scope":"5.2.11.3","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official liballeg/allegro5 release 5.2.11.3 confirms latest stable version 5.2.11.3.","source_url":"https://github.com/liballeg/allegro5/releases/tag/5.2.11.3","source_tier":"tier1_official_primary","version_scope":"5.2.11.3","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:allegro: versions.tracked_majors (source: https://github.com/liballeg/allegro5/releases).'
+    claim: 'Official liballeg/allegro5 releases page publishes the 5.x release history used for tracked majors.'
     source_url: https://github.com/liballeg/allegro5/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Allegro releases."
   - "Current platform support matrix per Allegro release was not pinned in this revision."

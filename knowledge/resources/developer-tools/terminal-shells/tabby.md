@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tabby"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Tabby"
 aliases: ["Tabby terminal", "Eugeny Tabby"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "Eugeny/tabby"
 links:
   official_site: "https://tabby.sh/"
-  documentation: null
+  documentation: "https://docs.tabby.sh/terminal/"
   repository: "https://github.com/Eugeny/tabby"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed TypeScript terminal (successor to Terminus) emphasising profiles for local shells, SSH, and serial devices."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:alacritty", relation: "alternative_to", conditions: "Both are cross-platform terminal emulators; Tabby is an Electron GUI with profiles and SSH, Alacritty is a minimal GPU emulator.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wezterm", relation: "alternative_to", conditions: "Both are programmable cross-platform terminals; Tabby manages GUI profiles and connections, WezTerm adds multiplexing and Lua config.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kitty", relation: "alternative_to", conditions: "Both are cross-platform terminal emulators; Tabby adds GUI profiles and SSH management while Kitty focuses on GPU-accelerated terminal performance.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Eugeny/tabby repository publishes Tabby under the MIT licence as a terminal emulator with SSH and serial support.", source_url: "https://github.com/Eugeny/tabby", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tabby site documents Tabby's official product/documentation surface.", source_url: "https://tabby.sh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms Eugeny/tabby latest stable version 1.0.238 (accessed 2026-12-12).","source_url":"https://github.com/Eugeny/tabby/releases/tag/v1.0.238","source_tier":"tier2_registry_advisory","version_scope":"1.0.238","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official Eugeny/tabby release v1.0.238 confirms latest stable version 1.0.238.","source_url":"https://github.com/Eugeny/tabby/releases/tag/v1.0.238","source_tier":"tier1_official_primary","version_scope":"1.0.238","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tabby: versions.tracked_majors (source: https://github.com/Eugeny/tabby/releases).'
+    claim: 'Official Eugeny/tabby releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/Eugeny/tabby/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check tabby.sh or GitHub releases before citing one."
   - "Serial and SSH profile details are local app state; teams should document connection settings outside the tool."

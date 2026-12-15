@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:strace"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "strace"
 aliases: ["strace tracer"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "strace/strace"
 links:
   official_site: "https://strace.io/"
+  documentation: "https://github.com/strace/strace/blob/HEAD/README.md"
   repository: "https://github.com/strace/strace"
   changelog: "https://github.com/strace/strace/releases"
 license:
@@ -34,7 +35,7 @@ software_status:
   note: "The standard Linux strace tool; it needs ptrace permission and slows the traced process noticeably under load."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +66,8 @@ fit:
     - {statement: "Complete ground truth of a process's kernel interactions, traded against heavy execution slowdown and root-scale permissions.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:perf", relation: "works_with", conditions: "perf profiles where time goes while strace shows which syscalls a process makes; the two are complementary diagnostics.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gdb", relation: "works_with", conditions: "strace shows the system calls a process makes while gdb inspects process state and execution at breakpoints.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ltrace", relation: "alternative_to", conditions: "strace traces system calls while ltrace traces library calls made by a process.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["target_process_control", "ptrace_attach"]
@@ -72,19 +75,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official strace/strace repository publishes strace under the BSD 3-clause licence terms in its COPYING file.", source_url: "https://github.com/strace/strace", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official strace project site describes strace as a diagnostic and debugging syscall tracer for Linux processes.", source_url: "https://strace.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms strace/strace latest stable version 7.3 (accessed 2026-12-12).","source_url":"https://github.com/strace/strace/releases/tag/v7.3","source_tier":"tier2_registry_advisory","version_scope":"7.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:strace: versions.tracked_majors (source: https://github.com/strace/strace/releases).'
-    source_url: https://github.com/strace/strace/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/strace/strace/releases?per_page=100&page=1). github releases strace/strace: major 4 last tag v4.26 published 2018-12-27; major 6 first tag v6.0…'
-    source_url: https://api.github.com/repos/strace/strace/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official strace/strace release v7.3 confirms strace version 7.3.", "source_url": "https://github.com/strace/strace/releases/tag/v7.3", "source_tier": "tier1_official_primary", "version_scope": "7.3", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official strace/strace releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/strace/strace/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official strace/strace releases page lists versioned strace releases."
+    source_url: "https://github.com/strace/strace/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-react-app"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-react-app"
 aliases: ["CRA", "create-react-app"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "react/create-react-app"
 links:
   official_site: "https://create-react-app.dev/"
-  documentation: null
+  documentation: "https://create-react-app.dev/docs/getting-started/"
   repository: "https://github.com/react/create-react-app"
   changelog: null
 license:
@@ -37,7 +37,7 @@ software_status:
   note: "Deprecated for new apps since February 2025 per the React team; in long-term stasis/maintenance mode — migrate new projects to a framework or Vite setup."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -79,6 +79,7 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "requires", conditions: "create-react-app scaffolds new React applications with no build configuration.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:create-next-app", relation: "alternative_to", conditions: "For new apps the React team recommends a framework such as Next.js over CRA; create-next-app is the official Next.js scaffold.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:vite", relation: "alternative_to", conditions: "Both scaffold and serve React applications; Vite provides a dev server and build tooling while Create React App is deprecated and in maintenance mode.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -86,19 +87,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The React team blog post sunsets Create React App: it is deprecated for new apps, has no active maintainers, and continues only in maintenance mode.", source_url: "https://react.dev/blog/2025/02/14/sunsetting-create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official react/create-react-app repository publishes the MIT-licensed CRA scaffolding CLI and states it is now in long-term stasis.", source_url: "https://github.com/react/create-react-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms react/create-react-app latest stable version 5.0.1 (accessed 2026-12-12).","source_url":"https://github.com/react/create-react-app/releases/tag/v5.0.1","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official react/create-react-app release v5.0.1 confirms latest stable version 5.0.1.","source_url":"https://github.com/react/create-react-app/releases/tag/v5.0.1","source_tier":"tier1_official_primary","version_scope":"5.0.1","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:create-react-app: versions.tracked_majors (source: https://github.com/react/create-react-app/releases).'
+    claim: 'Official react/create-react-app releases page publishes the 5.x release history used for tracked majors.'
     source_url: https://github.com/react/create-react-app/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1). github releases react/create-react-app: major 0 last tag v0.9.5 published 2017-03-09; maj…'
-    source_url: https://api.github.com/repos/react/create-react-app/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official Create React App documentation covers getting started with the scaffolding tool.'
+    source_url: https://create-react-app.dev/docs/getting-started/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Latest stable release number was not pinned for this record; pin the exact CRA version when maintaining a legacy project."
   - "Exact migration path (framework vs Vite/Parcel/Rsbuild) depends on the app; follow current React installation guidance for new projects."

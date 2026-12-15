@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuklear"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Nuklear"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "desktop-frameworks"
 tags: ["open-source", "desktop", "cross-platform", "embedded"]
 maintainer: {name: "Nuklear contributors", type: "community", url: "https://github.com/Immediate-Mode-UI/Nuklear"}
 external_ids: {github_repo: "Immediate-Mode-UI/Nuklear"}
-links: {official_site: null, documentation: null, repository: "https://github.com/Immediate-Mode-UI/Nuklear", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://immediate-mode-ui.github.io/Nuklear/md_src_2HEADER.html", repository: "https://github.com/Immediate-Mode-UI/Nuklear", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Nuklear is a vendored single-header library; pin the header version in your repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:c", relation: "requires", status: "verified", conditions: "Nuklear is an ANSI C library included in C or C++ applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:electron", relation: "alternative_to", status: "conditional", conditions: "Electron builds desktop apps in a browser shell; Nuklear builds lightweight native tool UIs in-process.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:qt", relation: "alternative_to", status: "conditional", conditions: "Nuklear is a single-header immediate-mode GUI library as an alternative to widget-toolkit approaches such as Qt for small C interfaces.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -60,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Immediate-Mode-UI/Nuklear repository distributes Nuklear under MIT terms as a single-header library.", source_url: "https://github.com/Immediate-Mode-UI/Nuklear", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Nuklear repository describes Nuklear as a single-header ANSI C immediate-mode GUI library.", source_url: "https://github.com/Immediate-Mode-UI/Nuklear", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms Immediate-Mode-UI/Nuklear latest stable version 4.13.4 (accessed 2026-12-12).","source_url":"https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.4","source_tier":"tier2_registry_advisory","version_scope":"4.13.4","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official Immediate-Mode-UI/Nuklear release v4.13.4 confirms latest stable version 4.13.4.","source_url":"https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.4","source_tier":"tier1_official_primary","version_scope":"4.13.4","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nuklear: versions.tracked_majors (source: https://github.com/Immediate-Mode-UI/Nuklear/releases).'
+    claim: 'Official Immediate-Mode-UI/Nuklear releases page publishes the 4.x release history used for tracked majors.'
     source_url: https://github.com/Immediate-Mode-UI/Nuklear/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 4.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest Nuklear release was not pinned in this revision; check the official repository."
   - "Exact backend example paired with your renderer was not pinned in this revision."

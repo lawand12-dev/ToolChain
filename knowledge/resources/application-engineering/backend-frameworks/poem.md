@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:poem"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Poem (Rust)"
 aliases: ["Poem", "poem-web"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "rust", "http-framework", "api-first", "typed", "memory-safe"]
 maintainer: {name: "Poem contributors", type: "community", url: "https://docs.rs/poem"}
 external_ids: {context7_id: "/poem-web/poem", crates_crate: "poem", purl: "pkg:cargo/poem", github_repo: "poem-web/poem"}
-links: {official_site: "https://docs.rs/poem", documentation: null, repository: "https://github.com/poem-web/poem", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://docs.rs/poem", documentation: "https://docs.rs/poem/2.0.0/poem/", repository: "https://github.com/poem-web/poem", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT OR Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {target_id: "tech:axum", relation: "alternative_to", status: "conditional", conditions: "Axum is the Tokio/Tower Rust framework alternative most often compared with Poem.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:rocket", relation: "alternative_to", status: "conditional", conditions: "Rocket is a Rust framework alternative with macros and a different routing model.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:actix-web", relation: "alternative_to", status: "conditional", conditions: "Poem and actix-web are Rust async web frameworks with routing and middleware, with Poem emphasizing OpenAPI integration.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -69,13 +70,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Poem is distributed under MIT OR Apache-2.0 terms in the poem-web/poem repository on GitHub.", source_url: "https://github.com/poem-web/poem/blob/master/LICENSE-APACHE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Poem documentation (docs.rs) describes routing, handlers, middleware, OpenAPI, and server builders.", source_url: "https://docs.rs/poem", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms poem-web/poem latest stable version 2.0.0 (accessed 2026-12-12).","source_url":"https://github.com/poem-web/poem/releases/tag/v2.0.0","source_tier":"tier2_registry_advisory","version_scope":"2.0.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official poem-web/poem release v2.0.0 confirms latest stable version 2.0.0.","source_url":"https://github.com/poem-web/poem/releases/tag/v2.0.0","source_tier":"tier1_official_primary","version_scope":"2.0.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:poem: versions.tracked_majors (source: https://crates.io/api/v1/crates/poem/versions).'
-    source_url: https://crates.io/api/v1/crates/poem/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official poem-web/poem releases page publishes the 2.x release history used for tracked majors.'
+    source_url: https://github.com/poem-web/poem/releases
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Poem releases."
 spec:

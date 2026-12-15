@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:koa"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Koa"
 aliases: ["Koa.js"]
@@ -20,7 +20,7 @@ external_ids:
   github_repo: "koajs/koa"
 links:
   official_site: "https://koajs.com"
-  documentation: null
+  documentation: "https://github.com/koajs/koa/blob/HEAD/Readme.md"
   repository: "https://github.com/koajs/koa"
   changelog: null
   pricing: null
@@ -42,7 +42,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -69,8 +69,14 @@ relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Koa runs on Node.js and builds on its http server primitives.", evidence_ids: ["ev-002"]}
   - target_id: tech:escape-html
     relation: requires
+    conditions: Koa lists escape-html as a runtime dependency in its package manifest.
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: tech:express
+    relation: alternative_to
+    conditions: Both are Node.js HTTP frameworks; Koa provides a small middleware core while Express bundles a larger middleware ecosystem.
+    status: conditional
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -80,19 +86,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Koa is distributed under the MIT License in the koajs/koa repository on GitHub.", source_url: "https://github.com/koajs/koa/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official documentation for Koa describes its purpose, installation, and core APIs at the official site.", source_url: "https://koajs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms koa latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/koa","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official koajs/koa release v3.3.0 confirms latest stable version 3.3.0.","source_url":"https://github.com/koajs/koa/releases/tag/v3.3.0","source_tier":"tier1_official_primary","version_scope":"3.3.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:escape-html for tech:koa: npm registry dependencies of koa@3.3.0: escape-html ^1.0.3 (source: https://registry.npmjs.org/koa).'
-    source_url: https://registry.npmjs.org/koa
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official koajs/koa package.json at tag v3.3.0 lists escape-html as a runtime dependency.'
+    source_url: https://github.com/koajs/koa/blob/v3.3.0/package.json
+    source_tier: tier1_official_primary
+    version_scope: 3.3.0
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:koa: versions.tracked_majors (source: https://github.com/koajs/koa/releases).'
+    claim: 'Official koajs/koa releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/koajs/koa/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable exact patch version was not pinned in this record: Exact latest stable patch version at review time."
 spec:

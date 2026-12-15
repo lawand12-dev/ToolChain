@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onefetch"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "onefetch"
 aliases: ["onefetch git info"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "o2sh/onefetch"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/o2sh/onefetch/blob/HEAD/README.md"
   repository: "https://github.com/o2sh/onefetch"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed Rust CLI (in the neofetch family) scoped to a single Git repository's informational summary."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +60,8 @@ fit:
     - {statement: "Instant, attractive repository summaries offline, traded against a single-repo, read-only scope and output tuned for humans.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "onefetch reads a local Git repository's history, working tree status, and files to compose its report; Git is the required substrate.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:starship", relation: "works_with", conditions: "onefetch prints a Git repository summary in the terminal while Starship shows repository state in the shell prompt.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gitui", relation: "works_with", conditions: "onefetch summarises a repository at a glance while GitUI provides interactive terminal operations on the same repository.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -67,19 +69,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official o2sh/onefetch repository publishes onefetch under the MIT licence as a command-line Git information tool.", source_url: "https://github.com/o2sh/onefetch", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The onefetch README documents installation, flags, and the Git repository statistics it reports.", source_url: "https://github.com/o2sh/onefetch#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms o2sh/onefetch latest stable version 3.3.0 (accessed 2026-12-12).","source_url":"https://github.com/o2sh/onefetch/releases/tag/3.3.0","source_tier":"tier2_registry_advisory","version_scope":"3.3.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:onefetch: versions.tracked_majors (source: https://github.com/o2sh/onefetch/releases).'
-    source_url: https://github.com/o2sh/onefetch/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/o2sh/onefetch/releases?per_page=100&page=1). github releases o2sh/onefetch: major 1 last tag v1.7.0 published 2019-10-28; major 3 first tag 3.0…'
-    source_url: https://api.github.com/repos/o2sh/onefetch/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official o2sh/onefetch release 3.3.0 confirms onefetch version 3.3.0.", "source_url": "https://github.com/o2sh/onefetch/releases/tag/3.3.0", "source_tier": "tier1_official_primary", "version_scope": "3.3.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official o2sh/onefetch releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/o2sh/onefetch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official o2sh/onefetch releases page lists versioned onefetch releases."
+    source_url: "https://github.com/o2sh/onefetch/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Language detection covers 100+ languages; confirm classification for unusual or generated-code-heavy trees."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:elf-state"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Elf"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Elf is in maintenance; NGNEAT publishes it more slowly than its Angular utilities, so check release cadence before adopting."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "tech:angular", relation: "works_with", status: "conditional", conditions: "Elf is commonly used in Angular applications alongside NGNEAT utilities.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ngrx", relation: "alternative_to", status: "conditional", conditions: "NgRx is the larger Angular Redux-style ecosystem; Elf provides RxJS stores and entities with less boilerplate.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:rxjs", relation: "works_with", status: "conditional", conditions: "Elf stores are built on RxJS observables, so Elf integrates with RxJS streams in Angular applications.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"

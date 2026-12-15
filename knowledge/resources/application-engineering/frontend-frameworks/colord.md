@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:colord"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Colord"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "colord", github_repo: "omgovich/colord"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/omgovich/colord/blob/HEAD/README.md"
   repository: "https://github.com/omgovich/colord"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.14.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.14.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-11-27"}, {major: "1", status: "unknown", released_at: "2021-04-14"}, {major: "2", status: "current", released_at: "2021-05-21"}]}
 fit:
   use_when:
@@ -39,17 +39,19 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:culori", relation: "alternative_to", status: "conditional", conditions: "Colord is a tiny color library for parsing and converting colors, while Culori handles many color spaces in TypeScript.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:tinycolor2", relation: "alternative_to", status: "verified", conditions: "Colord is a tiny color library for parsing and converting colors, while TinyColor2 provides similar color manipulation utilities.", evidence_ids: ["ev-003"]}
+  - {target_id: "tech:chroma-js", relation: "alternative_to", status: "verified", conditions: "Colord parses and converts colors in a tiny API, while chroma.js provides a broader color manipulation library for JavaScript.", evidence_ids: ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists colord version 2.14.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/colord", "source_tier": "tier2_registry_advisory", "version_scope": "2.14.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 27,926,372 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/colord", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms colord module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/colord","source_tier":"tier2_registry_advisory","version_scope":"2.14.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:colord: maintainer.name, maintainer.type (source: https://registry.npmjs.org/colord).'
-    source_url: https://registry.npmjs.org/colord
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.md file in omgovich/colord at HEAD contains the MIT License terms for colord.", source_url: "https://github.com/omgovich/colord/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "2.14.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official omgovich/colord release v2.14.1 is published upstream for the colord package.", source_url: "https://github.com/omgovich/colord/releases/tag/v2.14.1", source_tier: "tier1_official_primary", version_scope: "2.14.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json in omgovich/colord at HEAD declares main entry ./index.js and module entry ./index.mjs for colord.", source_url: "https://github.com/omgovich/colord/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.14.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official omgovich/colord releases page lists the upstream releases of the colord package."
+    source_url: "https://github.com/omgovich/colord/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

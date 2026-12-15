@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mage-build"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Mage (Go build tool)"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "magefile/mage"
 links:
   official_site: "https://magefile.org"
-  documentation: null
+  documentation: "https://magefile.org/magefiles/"
   repository: "https://github.com/magefile/mage"
   changelog: "https://github.com/magefile/mage/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Apache-2.0 upstream (magefile/mage); Mage releases independently of Go versions it targets. Not affiliated with Magento (PHP e-commerce)."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,13 @@ relationships:
     conditions: "Go-native build-task alternative to GNU Make for Go projects wanting typed/debuggable Magefile functions over Makefile recipes."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Mage targets can run as steps in GitHub Actions CI for Go projects."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -94,17 +101,17 @@ evidence:
     version_scope: "rolling"
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms magefile/mage latest stable version 1.17.2 (accessed 2026-12-12)."
+    claim: "Official magefile/mage release v1.17.2 confirms latest stable version 1.17.2."
     source_url: https://github.com/magefile/mage/releases/tag/v1.17.2
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "1.17.2"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mage-build: versions.tracked_majors (source: https://github.com/magefile/mage/releases).'
+    claim: 'Official magefile/mage releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/magefile/mage/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Mage release and supported Go-version matrix are not pinned here; check magefile/mage releases/docs. Mage (Go) is unrelated to Magento (PHP)."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:imgui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Dear ImGui"
 aliases: ["ImGui"]
@@ -11,7 +11,7 @@ subcategory: "desktop-frameworks"
 tags: ["open-source", "desktop", "cross-platform", "components"]
 maintainer: {name: "Omar Cornut", type: "individual", url: "https://github.com/ocornut/imgui"}
 external_ids: {github_repo: "ocornut/imgui"}
-links: {official_site: null, documentation: null, repository: "https://github.com/ocornut/imgui", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/ocornut/imgui/blob/HEAD/docs/README.md", repository: "https://github.com/ocornut/imgui", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "Dear ImGui is a library you vendor into your app; the host application provides windowing, graphics, and input backends."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -50,6 +50,8 @@ fit:
     - {statement: "Dear ImGui makes tool UIs extremely fast to write, traded against immediate-mode accessibility and styling limits.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:cpp", relation: "requires", status: "verified", conditions: "Dear ImGui is a C++ library vendored into the host application.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nuklear", relation: "alternative_to", status: "conditional", conditions: "Both are immediate-mode GUI libraries; Dear ImGui targets C++ tooling interfaces while Nuklear is a single-header C library.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:qt", relation: "alternative_to", status: "conditional", conditions: "Qt is a retained-mode application framework while Dear ImGui is an immediate-mode widget library for tooling interfaces.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -59,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ocornut/imgui repository distributes Dear ImGui under the MIT License.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Dear ImGui repository describes Dear ImGui as a bloat-free immediate-mode GUI library for C++ tooling and applications.", source_url: "https://github.com/ocornut/imgui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ocornut/imgui latest stable version 1.93.1 (accessed 2026-12-12).","source_url":"https://github.com/ocornut/imgui/releases/tag/v1.93.1","source_tier":"tier2_registry_advisory","version_scope":"1.93.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official ocornut/imgui release v1.93.1 confirms latest stable version 1.93.1.","source_url":"https://github.com/ocornut/imgui/releases/tag/v1.93.1","source_tier":"tier1_official_primary","version_scope":"1.93.1","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:imgui: versions.tracked_majors (source: https://github.com/ocornut/imgui/releases).'
+    claim: 'Official ocornut/imgui releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/ocornut/imgui/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Dear ImGui version was not pinned in this revision; check official releases."
   - "Exact backend pairing for your renderer was not pinned; check the example backend you use."

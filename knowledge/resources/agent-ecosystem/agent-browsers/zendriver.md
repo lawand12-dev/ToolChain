@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:zendriver
-record_revision: 1
+record_revision: 2
 kind: library
 name: zendriver
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   pypi_package: zendriver
 links:
   official_site: https://zendriver.dev
-  documentation: null
+  documentation: https://zendriver.dev/tutorials/cdp/
   repository: https://github.com/cdpdriver/zendriver
   changelog: https://github.com/cdpdriver/zendriver/releases
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Actively maintained fork based on ultrafunkamsterdam/nodriver; repository was not archived at verification."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -68,6 +68,20 @@ relationships:
   conditions: Both are Python browser libraries for agents; zendriver gives explicit CDP control, browser-use adds an LLM browsing loop.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: tech:playwright
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both automate browsers for testing and scraping; zendriver drives Chromium directly over CDP from Python while Playwright provides cross-browser drivers.
+  status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: tech:puppeteer
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both drive Chromium over the Chrome DevTools Protocol; zendriver is a Python library while Puppeteer is a Node.js library.
+  status: conditional
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -88,17 +102,17 @@ evidence:
   version_scope: null
   observed_at: '2026-12-11'
 - id: ev-003
-  claim: "PyPI registry confirms zendriver latest stable version 0.20.1 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/zendriver/json
-  source_tier: tier2_registry_advisory
+  claim: "Official cdpdriver/zendriver release v0.20.1 confirms latest stable version 0.20.1."
+  source_url: https://github.com/cdpdriver/zendriver/releases/tag/v0.20.1
+  source_tier: tier1_official_primary
   version_scope: "0.20.1"
-  observed_at: '2026-12-12'
+  observed_at: '2026-12-15'
 - id: ev-004
-  claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://pypi.org/pypi/zendriver/json
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  claim: "Official cdpdriver/zendriver releases page publishes the 0.x release history used for tracked majors."
+  source_url: https://github.com/cdpdriver/zendriver/releases
+  source_tier: tier1_official_primary
+  version_scope: 0.x
+  observed_at: '2026-12-15'
 unknowns:
 - Served-page behaviour against specific bot-detection systems was not pinned here.
 spec:

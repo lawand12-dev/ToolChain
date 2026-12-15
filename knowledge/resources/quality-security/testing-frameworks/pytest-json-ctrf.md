@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytest-json-ctrf"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pytest-json-ctrf"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytest-json-ctrf", github_repo: "infopulse/pytest-common-test-report-json"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/infopulse/pytest-common-test-report-json/blob/HEAD/README.md"
   repository: "https://github.com/infopulse/pytest-common-test-report-json"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.6.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.6.5", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2024-05-20"}]}
 fit:
   use_when:
@@ -42,22 +42,36 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-json-ctrf is a Python pytest plugin whose pyproject requires Python 3.9 or newer."
+    status: "verified"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CTRF JSON reports produced by pytest-json-ctrf are consumed by reporting steps in GitHub Actions workflows."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytest-json-ctrf version 0.6.5 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytest-json-ctrf/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 109,857,471 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytest-json-ctrf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-json-ctrf: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pytest-json-ctrf/json).'
-    source_url: https://pypi.org/pypi/pytest-json-ctrf/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pyproject.toml in infopulse/pytest-common-test-report-json at HEAD classifies pytest-json-ctrf under the MIT License.", source_url: "https://github.com/infopulse/pytest-common-test-report-json/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.md in infopulse/pytest-common-test-report-json is titled CTRF for pytest and documents the pytest plugin.", source_url: "https://github.com/infopulse/pytest-common-test-report-json/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official infopulse/pytest-common-test-report-json releases page lists the upstream releases of pytest-json-ctrf."
+    source_url: "https://github.com/infopulse/pytest-common-test-report-json/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pytest-json-ctrf: PyPI requires_dist of pytest-json-ctrf@0.6.5: pytest>=7.4 (source: https://pypi.org/pypi/pytest-json-ctrf/json).'
-    source_url: https://pypi.org/pypi/pytest-json-ctrf/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pyproject.toml in infopulse/pytest-common-test-report-json at HEAD declares dependencies including pytest, so pytest-json-ctrf requires pytest."
+    source_url: "https://github.com/infopulse/pytest-common-test-report-json/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/infopulse/pytest-common-test-report-json). README for infopulse/pytest-common-test-report-json describes “Pytest plugin to generate json report in CTRF (Common Tes…'
     source_url: https://github.com/infopulse/pytest-common-test-report-json

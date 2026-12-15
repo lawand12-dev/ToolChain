@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rr"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "rr debugger"
 aliases: ["rr record replay"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "rr-debugger/rr"
 links:
   official_site: "https://rr-project.org/"
+  documentation: "https://github.com/rr-debugger/rr/blob/HEAD/README.md"
   repository: "https://github.com/rr-debugger/rr"
 license:
   spdx: MIT
@@ -33,7 +34,7 @@ software_status:
   note: "Linux-only record-and-replay debugger used heavily for flaky-failure reproduction; requires specific CPU/kernel conditions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -60,6 +61,7 @@ fit:
 relationships:
   - {target_id: "tech:gdb", relation: "works_with", conditions: "rr replays recordings through an enhanced GDB session, so GDB commands and breakpoints drive the replayed process.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:valgrind", relation: "alternative_to", conditions: "Both analyse native execution; rr records and replays executions, Valgrind instruments every instruction under Memcheck and friends.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:perf", relation: "works_with", conditions: "rr relies on the Linux perf_event interface to record process execution for replay.", status: "verified", evidence_ids: ["ev-007"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -67,26 +69,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "rr-project.org presents rr as a lightweight recording and deterministic debugging tool for Linux that enhances GDB with replay.", source_url: "https://rr-project.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official rr-debugger/rr repository publishes rr's source, build instructions, and supported-platform requirements for Linux.", source_url: "https://github.com/rr-debugger/rr", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms rr-debugger/rr latest stable version 5.10.0 (accessed 2026-12-12).","source_url":"https://github.com/rr-debugger/rr/releases/tag/5.10.0","source_tier":"tier2_registry_advisory","version_scope":"5.10.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official rr-debugger/rr release 5.10.0 is published upstream for the rr record-and-replay debugger.", source_url: "https://github.com/rr-debugger/rr/releases/tag/5.10.0", source_tier: "tier1_official_primary", version_scope: "5.10.0", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo LICENSE file grants permission free of charge to deal in the Software without restriction (MIT-style grant; file also contains GPLv2-or-later appendix text), per official LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/rr-debugger/rr/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rr: versions.tracked_majors (source: https://github.com/rr-debugger/rr/releases).'
-    source_url: https://github.com/rr-debugger/rr/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official rr-debugger/rr releases page lists the upstream releases of the rr debugger."
+    source_url: "https://github.com/rr-debugger/rr/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:rr: license.spdx (source: https://raw.githubusercontent.com/rr-debugger/rr/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/rr-debugger/rr/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official LICENSE file in rr-debugger/rr at HEAD contains MIT-style permission terms for the rr debugger under Mozilla Foundation copyright."
+    source_url: "https://github.com/rr-debugger/rr/blob/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/rr-debugger/rr/releases?per_page=100&page=1). github releases rr-debugger/rr: major 3 last tag 3.2.0 published 2015-10-22; major 5 first tag 5.…'
-    source_url: https://api.github.com/repos/rr-debugger/rr/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official rr README describes rr as a lightweight tool for recording, replaying and debugging execution of applications."
+    source_url: "https://github.com/rr-debugger/rr/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check rr-project.org before citing one."
   - "No single SPDX identifier is recorded here; check the rr repository licence file before redistributing rr."

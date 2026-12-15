@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dep-scan"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "dep-scan (OWASP)"
 aliases: ["owasp-dep-scan"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "owasp-dep-scan/dep-scan"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://depscan.readthedocs.io/start/installation"
   repository: "https://github.com/owasp-dep-scan/dep-scan"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Scans source trees, lockfiles/manifests, container images, and existing SBOMs; outputs CycloneDX SBOMs and vulnerability reports for CI gates."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -95,6 +95,13 @@ relationships:
     conditions: "Compare OWASP dep-scan's local OSS scanning with Snyk CLI's hosted-platform dependency/code scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:trivy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both scan software artifacts for vulnerabilities; dep-scan focuses on dependency and SBOM scanning while Trivy also scans container images and infrastructure files."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -115,23 +122,23 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms owasp-dep-scan/dep-scan latest stable version 6.3.2 and license MIT (accessed 2026-12-12)."
+    claim: "Official owasp-dep-scan/dep-scan release v6.3.2 confirms latest stable version 6.3.2."
     source_url: https://github.com/owasp-dep-scan/dep-scan/releases/tag/v6.3.2
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "6.3.2"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dep-scan: versions.tracked_majors (source: https://github.com/owasp-dep-scan/dep-scan/releases).'
+    claim: 'Official owasp-dep-scan/dep-scan releases page publishes the 6.x release history used for tracked majors.'
     source_url: https://github.com/owasp-dep-scan/dep-scan/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 6.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1). github releases owasp-dep-scan/dep-scan: major 1 last tag v1.13.0 published 2021-03-19;…'
-    source_url: https://api.github.com/repos/owasp-dep-scan/dep-scan/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official dep-scan documentation covers installing dep-scan.'
+    source_url: https://depscan.readthedocs.io/start/installation
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable dep-scan version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Licence terms were not pinned here; verify the licence of the exact distribution you ship."

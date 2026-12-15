@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:evans"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Evans (gRPC client)"
 aliases: ["evans grpc cli"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "ktr0731/evans"
 links:
   official_site: null
+  documentation: "https://github.com/ktr0731/evans/blob/HEAD/README.md"
   repository: "https://github.com/ktr0731/evans"
 license:
   spdx: "MIT"
@@ -33,7 +34,7 @@ software_status:
   note: "Single-maintainer Go gRPC REPL/CLI; widely used for manual gRPC exploration where generated clients are overkill."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:grpc", relation: "works_with", conditions: "Evans connects to gRPC servers via reflection or supplied proto files and renders packages, services, and methods interactively.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:grpcurl", relation: "alternative_to", conditions: "Both are Go CLI gRPC clients; Evans emphasises an interactive REPL, grpcurl emphasises one-shot scriptable invocations.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:protobuf", relation: "works_with", conditions: "Evans explores gRPC services through protobuf reflection and descriptors exposed by servers.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ktr0731/evans repository publishes Evans under the MIT licence as a universal gRPC client.", source_url: "https://github.com/ktr0731/evans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Evans README documents REPL and CLI modes, reflection-based exploration, and calling RPCs against gRPC servers.", source_url: "https://github.com/ktr0731/evans", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ktr0731/evans latest stable version 0.10.11 (accessed 2026-12-12).","source_url":"https://github.com/ktr0731/evans/releases/tag/v0.10.11","source_tier":"tier2_registry_advisory","version_scope":"0.10.11","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official ktr0731/evans release v0.10.11 confirms latest stable version 0.10.11.","source_url":"https://github.com/ktr0731/evans/releases/tag/v0.10.11","source_tier":"tier1_official_primary","version_scope":"0.10.11","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:evans: versions.tracked_majors (source: https://github.com/ktr0731/evans/releases).'
+    claim: 'Official ktr0731/evans releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/ktr0731/evans/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Release cadence is maintainer-driven; pin Evans where teams share gRPC testing workflows."

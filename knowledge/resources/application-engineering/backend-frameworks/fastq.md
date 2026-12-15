@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fastq"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "fastq"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "fastq", github_repo: "mcollina/fastq"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/mcollina/fastq/blob/HEAD/README.md"
   repository: "https://github.com/mcollina/fastq"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.20.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.20.3", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2015-06-14"}]}
 fit:
   use_when:
@@ -40,24 +40,31 @@ fit:
 relationships:
   - {"target_id": "tech:p-queue", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Fastq is a fast in-memory work queue with a promise API, while p-queue is a promise queue with concurrency control.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Fastq's usage examples use require('fastq').promise(worker, concurrency) in Node.js.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:bullmq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both queue background jobs in Node.js; fastq is an in-memory queue while BullMQ persists jobs in Redis.", "status": "conditional", "evidence_ids": ["ev-007"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists fastq version 1.20.3 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fastq", "source_tier": "tier2_registry_advisory", "version_scope": "1.20.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 200,304,528 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fastq", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-001", "claim": "Official mcollina/fastq LICENSE file states ISC License terms for fastq.", "source_url": "https://raw.githubusercontent.com/mcollina/fastq/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official mcollina/fastq repository presents fastq as a fast, in-memory work queue for Node.js.", "source_url": "https://github.com/mcollina/fastq", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:p-queue documented: Fastq is a fast in-memory work queue with a promise API, while p-queue is a promise queue with concurrency control.", "source_url": "https://github.com/mcollina/fastq", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms fastq module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fastq","source_tier":"tier2_registry_advisory","version_scope":"1.20.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fastq: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fastq).'
-    source_url: https://registry.npmjs.org/fastq
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {"id": "ev-004", "claim": "Official mcollina/fastq release v1.20.3 confirms fastq version 1.20.3.", "source_url": "https://github.com/mcollina/fastq/releases/tag/v1.20.3", "source_tier": "tier1_official_primary", "version_scope": "1.20.3", "observed_at": "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official mcollina/fastq releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/mcollina/fastq/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/mcollina/fastq). README: ''Fast, in memory work queue.'' and Usage headings ''(callback API)'' / ''(promise API)'''
     source_url: https://github.com/mcollina/fastq
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official BullMQ site presents BullMQ as a job queue library for Node.js applications."
+    source_url: "https://bullmq.io"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

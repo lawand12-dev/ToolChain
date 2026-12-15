@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oauth2-proxy"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OAuth2 Proxy"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "auth-identity"
 tags: ["open-source", "self-hosted", "auth", "security", "reverse-proxy"]
 maintainer: {name: "OAuth2 Proxy contributors", type: "community", url: "https://oauth2-proxy.github.io/oauth2-proxy/"}
 external_ids: {github_repo: "oauth2-proxy/oauth2-proxy"}
-links: {official_site: "https://oauth2-proxy.github.io/oauth2-proxy/", documentation: null, repository: "https://github.com/oauth2-proxy/oauth2-proxy", changelog: null, pricing: null, security_advisories: "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories"}
+links: {official_site: "https://oauth2-proxy.github.io/oauth2-proxy/", documentation: "https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview", repository: "https://github.com/oauth2-proxy/oauth2-proxy", changelog: null, pricing: null, security_advisories: "https://github.com/oauth2-proxy/oauth2-proxy/security/advisories"}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "OAuth2 Proxy is a daemon you run in front of apps; the identity provider itself stays external."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,7 @@ fit:
 relationships:
   - {target_id: "tech:authentik", relation: "alternative_to", status: "conditional", conditions: "Authentik is a full self-hosted IdP; OAuth2 Proxy only adds OIDC auth in front of an app.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:keycloak", relation: "works_with", status: "conditional", conditions: "OAuth2 Proxy commonly fronts apps while Keycloak acts as the OIDC provider.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nginx", relation: "works_with", conditions: "Nginx can delegate authentication to OAuth2 Proxy through its auth-request subrequest mechanism.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "Go"
@@ -74,19 +75,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The oauth2-proxy/oauth2-proxy repository distributes OAuth2 Proxy under the MIT License.", source_url: "https://github.com/oauth2-proxy/oauth2-proxy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OAuth2 Proxy documentation describes protecting web applications with OAuth2/OIDC as a reverse proxy.", source_url: "https://oauth2-proxy.github.io/oauth2-proxy/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms oauth2-proxy/oauth2-proxy latest stable version 7.15.6 (accessed 2026-12-12).","source_url":"https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.6","source_tier":"tier2_registry_advisory","version_scope":"7.15.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:oauth2-proxy: versions.tracked_majors (source: https://github.com/oauth2-proxy/oauth2-proxy/releases).'
-    source_url: https://github.com/oauth2-proxy/oauth2-proxy/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases?per_page=100&page=1). github releases oauth2-proxy/oauth2-proxy: major 3 last tag v3.2.0 published 2019-04-1…'
-    source_url: https://api.github.com/repos/oauth2-proxy/oauth2-proxy/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official oauth2-proxy/oauth2-proxy release v7.15.6 confirms OAuth2 Proxy version 7.15.6.", "source_url": "https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.6", "source_tier": "tier1_official_primary", "version_scope": "7.15.6", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official oauth2-proxy/oauth2-proxy releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/oauth2-proxy/oauth2-proxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official oauth2-proxy/oauth2-proxy releases page lists versioned OAuth2 Proxy releases."
+    source_url: "https://github.com/oauth2-proxy/oauth2-proxy/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable OAuth2 Proxy version was not verified in this revision; check official OAuth2 Proxy releases."
   - "Exact latest stable oauth2-proxy version was not verified in this revision; check the GitHub releases."

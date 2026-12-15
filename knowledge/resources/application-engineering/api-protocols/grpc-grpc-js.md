@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grpc-grpc-js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@grpc/grpc-js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@grpc/grpc-js", github_repo: "grpc/grpc-node"}
 links:
   official_site: "https://grpc.io/"
-  documentation: null
+  documentation: "https://grpc.io/docs/languages/node/"
   repository: "https://github.com/grpc/grpc-node"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.14.7 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.14.7", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2018-04-30"}, {major: "1", status: "current", released_at: "2020-04-20"}]}
 fit:
   use_when:
@@ -40,18 +40,25 @@ fit:
 relationships:
   - {"target_id": "tech:grpc", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "@grpc/grpc-js is the pure JavaScript gRPC client installed for Node.js gRPC applications.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:grpc-proto-loader", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The README recommends using @grpc/proto-loader for .proto files and loading the resulting package definition into @grpc/grpc-js with loadPackageDefinition.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@grpc/grpc-js is the pure JavaScript gRPC client implementation for Node.js.", "status": "conditional", "evidence_ids": ["ev-006"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @grpc/grpc-js version 1.14.7 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@grpc%2fgrpc-js", "source_tier": "tier2_registry_advisory", "version_scope": "1.14.7", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 95,320,144 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@grpc/grpc-js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {"id": "ev-001", "claim": "Official grpc/grpc-node LICENSE file states Apache License Version 2.0 terms for @grpc/grpc-js.", "source_url": "https://raw.githubusercontent.com/grpc/grpc-node/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-002", "claim": "Official grpc/grpc-node packages/grpc-js documentation presents @grpc/grpc-js as a pure JavaScript gRPC client for Node.js.", "source_url": "https://github.com/grpc/grpc-node/tree/master/packages/grpc-js", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:grpc documented: @grpc/grpc-js is the pure JavaScript gRPC client installed for Node.js gRPC applications.", "source_url": "https://github.com/grpc/grpc-node/tree/master/packages/grpc-js", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @grpc/grpc-js module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40grpc%2Fgrpc-js","source_tier":"tier2_registry_advisory","version_scope":"1.14.7","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:grpc-grpc-js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40grpc%2Fgrpc-js).'
-    source_url: https://registry.npmjs.org/%40grpc%2Fgrpc-js
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-004", "claim": "Official grpc/grpc-node release @grpc/grpc-js@1.14.7 confirms @grpc/grpc-js version 1.14.7.", "source_url": "https://github.com/grpc/grpc-node/releases/tag/%40grpc%2Fgrpc-js%401.14.7", "source_tier": "tier1_official_primary", "version_scope": "1.14.7", "observed_at": "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official grpc/grpc-node releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/grpc/grpc-node/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Node.js site presents Node.js with the tagline Run JavaScript Everywhere."
+    source_url: "https://nodejs.org"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

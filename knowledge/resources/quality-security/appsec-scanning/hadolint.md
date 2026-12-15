@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hadolint"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "hadolint"
 aliases: ["hadolint-docker"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "hadolint/hadolint"
 links:
   official_site: "https://hadolint.io"
-  documentation: null
+  documentation: "https://hadolint.github.io/hadolint/"
   repository: "https://github.com/hadolint/hadolint"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Often run in CI/pre-commit; rules are configurable and suppressible per line with justification."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -70,6 +70,20 @@ relationships:
     conditions: "Hadolint lints Dockerfile best practice while Trivy scans built images and IaC configurations."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hadolint lints Dockerfiles that describe Docker image builds."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hadolint runs as a lint step in GitHub Actions pipelines for repositories with Dockerfiles."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -90,17 +104,17 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms hadolint/hadolint latest stable version 2.16.1 (accessed 2026-12-12)."
+    claim: "Official hadolint/hadolint release v2.16.1 confirms latest stable version 2.16.1."
     source_url: https://github.com/hadolint/hadolint/releases/tag/v2.16.1
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "2.16.1"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hadolint: versions.tracked_majors (source: https://github.com/hadolint/hadolint/releases).'
+    claim: 'Official hadolint/hadolint releases page publishes the 2.x release history used for tracked majors.'
     source_url: https://github.com/hadolint/hadolint/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable hadolint version was not pinned in this entry; check GitHub releases before pinning."
   - "Rule IDs and severities can change between releases; pin the CI version for stable diagnostics."

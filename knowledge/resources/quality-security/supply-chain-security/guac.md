@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:guac"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GUAC"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "guacsec/guac"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://docs.guac.sh/guac/"
   repository: "https://github.com/guacsec/guac"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Ingestor services normalise SBOM/provenance/vulnerability documents (CycloneDX, SPDX, SLSA/OSV sources) into the GUAC graph behind a GraphQL API."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:syft", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Syft-generated SBOMs are among the documents GUAC ingestors normalise into the supply-chain graph.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:cosign", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Cosign/Sigstore provenance attestations are ingested as SLSA-style provenance evidence alongside SBOMs in GUAC.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:cyclonedx-specification", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "GUAC ingests software bills of materials such as CycloneDX documents to build its graph of package relationships.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "mixed"
   osv_ecosystem: "Go"
@@ -64,13 +65,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "GUAC is released on GitHub under the Apache-2.0 license.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GUAC repository documentation describes its architecture, ingestors, graph stores, and GraphQL API.", source_url: "https://github.com/guacsec/guac", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms guacsec/guac latest stable version 1.1.0 (accessed 2026-12-12).","source_url":"https://github.com/guacsec/guac/releases/tag/v1.1.0","source_tier":"tier2_registry_advisory","version_scope":"1.1.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official guacsec/guac release v1.1.0 confirms latest stable version 1.1.0.","source_url":"https://github.com/guacsec/guac/releases/tag/v1.1.0","source_tier":"tier1_official_primary","version_scope":"1.1.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:guac: versions.tracked_majors (source: https://github.com/guacsec/guac/releases).'
+    claim: 'Official guacsec/guac releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/guacsec/guac/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable GUAC version was not pinned in this entry; check GitHub releases before pinning."
   - "Deployment topology (database, object storage, auth) varies significantly by installation; verify components for the pinned release."

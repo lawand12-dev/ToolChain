@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pyxel"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Pyxel"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "python", "desktop", "cross-platform"]
 maintainer: {name: "Takashi Kitao", type: "individual", url: "https://github.com/kitao/pyxel"}
 external_ids: {pypi_package: "pyxel", purl: "pkg:pypi/pyxel", github_repo: "kitao/pyxel"}
-links: {official_site: "https://pyxel.dev", documentation: null, repository: "https://github.com/kitao/pyxel", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://pyxel.dev", documentation: "https://github.com/kitao/pyxel/blob/HEAD/README.md", repository: "https://github.com/kitao/pyxel", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "Pyxel games are authored in Python using pyxel.init, update/draw callbacks, and pyxel.run.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pygame", relation: "alternative_to", status: "conditional", conditions: "Pygame is a general 2D library set; Pyxel is a retro fantasy-console engine with integrated editors and resource banks.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:godot", relation: "alternative_to", conditions: "Pyxel is a retro fantasy console for Python games while Godot is a general-purpose 2D and 3D game engine with a visual editor.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -66,19 +67,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pyxel is distributed under the MIT License in the kitao/pyxel repository.", source_url: "https://github.com/kitao/pyxel/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Pyxel site and repository describe a Python retro game engine with pixel-art, tilemap, sound, and music editors and desktop and browser delivery.", source_url: "https://pyxel.dev", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pyxel latest stable version 3.0.6 (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pyxel/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pyxel: versions.tracked_majors (source: https://pypi.org/pypi/pyxel/json).'
-    source_url: https://pypi.org/pypi/pyxel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pyxel/json). pypi releases: major 1 last published 2023-07-08; major 3 first published 2026-11-05; zero publishes since'
-    source_url: https://pypi.org/pypi/pyxel/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official kitao/pyxel release v3.0.6 confirms Pyxel version 3.0.6.", "source_url": "https://github.com/kitao/pyxel/releases/tag/v3.0.6", "source_tier": "tier1_official_primary", "version_scope": "3.0.6", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official kitao/pyxel releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/kitao/pyxel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official kitao/pyxel releases page lists versioned Pyxel releases."
+    source_url: "https://github.com/kitao/pyxel/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Pyxel releases."
   - "Current supported Python and platform packaging specifics were not pinned in this revision."

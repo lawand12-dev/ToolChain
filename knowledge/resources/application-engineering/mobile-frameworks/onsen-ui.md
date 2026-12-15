@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:onsen-ui"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Onsen UI"
 aliases: ["Onsen"]
@@ -11,7 +11,7 @@ subcategory: "mobile-frameworks"
 tags: ["open-source", "javascript", "mobile", "frontend", "components", "cross-platform"]
 maintainer: {name: "Onsen UI community", type: "community", url: "https://onsen.io"}
 external_ids: {npm_package: "onsenui", purl: "pkg:npm/onsenui", github_repo: "OnsenUI/OnsenUI"}
-links: {official_site: "https://onsen.io", documentation: null, repository: "https://github.com/OnsenUI/OnsenUI", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://onsen.io", documentation: "https://onsen.io/v2/guide/index.html", repository: "https://github.com/OnsenUI/OnsenUI", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,7 @@ fit:
 relationships:
   - {target_id: "tech:ionic-framework", relation: "alternative_to", status: "conditional", conditions: "Ionic Framework is the alternative hybrid mobile UI framework with its own component/action-sheet system.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:capacitor", relation: "works_with", status: "conditional", conditions: "Onsen UI web components can be packaged inside a Capacitor WebView shell.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:cordova", relation: "works_with", status: "conditional", conditions: "Onsen UI hybrid apps can be packaged with Cordova for device access.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -66,13 +67,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Onsen UI is distributed under the Apache-2.0 License in the OnsenUI/OnsenUI repository on GitHub.", source_url: "https://github.com/OnsenUI/OnsenUI/blob/master/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Onsen UI site describes its mobile components, framework bindings (React/Vue/Angular), and hybrid-app usage.", source_url: "https://onsen.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms onsenui latest stable version 2.12.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/onsenui","source_tier":"tier2_registry_advisory","version_scope":"2.12.9","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official OnsenUI/OnsenUI releases page lists published Onsen UI releases; recorded version 2.12.9 is the npm onsenui version and no matching GitHub tag is asserted.","source_url":"https://github.com/OnsenUI/OnsenUI/releases","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:onsen-ui: versions.tracked_majors (source: https://registry.npmjs.org/onsenui).'
-    source_url: https://registry.npmjs.org/onsenui
-    source_tier: tier2_registry_advisory
+    claim: 'Official Onsen UI v2 guide getting-started page provides getting-started documentation for the framework.'
+    source_url: https://onsen.io/v2/guide/index.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Onsen UI releases."
   - "Which framework bindings are actively maintained for current React/Vue/Angular majors was not pinned here."

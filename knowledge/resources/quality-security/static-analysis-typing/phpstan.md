@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:phpstan"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PHPStan"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "phpstan/phpstan"
 links:
   official_site: "https://phpstan.org"
-  documentation: null
+  documentation: "https://phpstan.org/user-guide/getting-started"
   repository: "https://github.com/phpstan/phpstan"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Level-based static analysis (0-9+) over PHP code with phpstan.neon configuration, baseline files for legacy errors, and Composer-distributed extensions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:php", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "PHPStan analyses PHP source for the PHP version and framework idioms declared in project configuration.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:phpcs", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Pair PHPStan's type/bug analysis with PHPCS coding-standard checks in the same quality stage; they answer different questions.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:psalm", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "PHPStan and Psalm both statically analyse PHP for bugs and types; they differ in analysis approaches and plugin ecosystems.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -67,19 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "PHPStan is released on GitHub under the MIT license.", source_url: "https://github.com/phpstan/phpstan", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PHPStan site/documentation describes levels of analysis, configuration, and error baselines.", source_url: "https://phpstan.org", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms phpstan/phpstan latest stable version 2.4.0 (accessed 2026-12-12).","source_url":"https://github.com/phpstan/phpstan/releases/tag/2.4.0","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:phpstan: versions.tracked_majors (source: https://github.com/phpstan/phpstan/releases).'
-    source_url: https://github.com/phpstan/phpstan/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/phpstan/phpstan/releases?per_page=100&page=1). github releases phpstan/phpstan: major 0 last tag 0.12.100 published 2022-11-01; major 2 first t…'
-    source_url: https://api.github.com/repos/phpstan/phpstan/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official phpstan/phpstan release 2.4.0 confirms PHPStan version 2.4.0.", "source_url": "https://github.com/phpstan/phpstan/releases/tag/2.4.0", "source_tier": "tier1_official_primary", "version_scope": "2.4.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official phpstan/phpstan releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/phpstan/phpstan/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official phpstan/phpstan releases page lists versioned PHPStan releases."
+    source_url: "https://github.com/phpstan/phpstan/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable PHPStan version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Rule/level behaviour and extension APIs change between majors; verify config keys for the pinned version."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:in-toto"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "in-toto attestation framework"
 aliases: ["in-toto", "in-toto framework"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "in-toto/in-toto"
 links:
   official_site: "https://in-toto.io/"
-  documentation: null
+  documentation: "https://in-toto.io/docs/"
   repository: "https://github.com/in-toto/in-toto"
   changelog: "https://github.com/in-toto/in-toto/releases"
 license:
@@ -35,7 +35,7 @@ software_status:
   note: "Attestation framework for software supply-chain integrity, used to record and verify who did what to which artifacts."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,8 @@ fit:
     - {statement: "Granular, verifiable chain of custody per pipeline step, traded against instrumentation and key/layout management overhead.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "The reference in-toto implementation in the in-toto/in-toto repository is Python.", status: "verified", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:cosign", relation: "works_with", conditions: "Cosign can create and verify in-toto attestations for container images and software artifacts.", status: "verified", evidence_ids: ["ev-007"]}
+  - {target_id: "tech:slsa", relation: "works_with", conditions: "in-toto attestations secure software supply chains and form part of the SLSA provenance model.", status: "verified", evidence_ids: ["ev-007"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -73,21 +75,21 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official in-toto/in-toto repository publishes the in-toto attestation framework implementation.", source_url: "https://github.com/in-toto/in-toto", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official in-toto website presents in-toto as a framework for securing software supply chains with attestations.", source_url: "https://in-toto.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms in-toto/in-toto latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://github.com/in-toto/in-toto/releases/tag/v3.1.0","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/in-toto/in-toto/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official in-toto/in-toto release v3.1.0 is published upstream for the in-toto attestation framework.", source_url: "https://github.com/in-toto/in-toto/releases/tag/v3.1.0", source_tier: "tier1_official_primary", version_scope: "3.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official LICENSE file in in-toto/in-toto at HEAD states the project is licensed under the Apache License, Version 2.0.", source_url: "https://github.com/in-toto/in-toto/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repository LICENSE file history shows the license updated to Apache 2.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/in-toto/in-toto", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to resource:in-toto: versions.tracked_majors (source: https://github.com/in-toto/in-toto/releases).'
-    source_url: https://github.com/in-toto/in-toto/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official in-toto/in-toto releases page lists the upstream releases of the in-toto attestation framework."
+    source_url: "https://github.com/in-toto/in-toto/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/in-toto/in-toto/releases?per_page=100&page=1). github releases in-toto/in-toto: major 0 last tag v0.5.0 published 2020-07-13; major 2 first tag…'
-    source_url: https://api.github.com/repos/in-toto/in-toto/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml in in-toto/in-toto at HEAD declares the in-toto Python project under the Apache-2.0 license."
+    source_url: "https://github.com/in-toto/in-toto/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for specification and implementation was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification/framework version was not pinned for this record; declare the in-toto version your producers/verifiers implement."

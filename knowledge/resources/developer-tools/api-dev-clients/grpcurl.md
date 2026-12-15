@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grpcurl"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "grpcurl"
 aliases: ["grpcurl cli"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "fullstorydev/grpcurl"
 links:
   official_site: null
+  documentation: "https://github.com/fullstorydev/grpcurl/blob/HEAD/README.md"
   repository: "https://github.com/fullstorydev/grpcurl"
 license:
   spdx: "MIT"
@@ -33,7 +34,7 @@ software_status:
   note: "Maintained Go CLI from Fullstory (successor to the original jhump project) for reflection-based gRPC calls."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:grpc", relation: "works_with", conditions: "grpcurl speaks the gRPC protocol to servers, using server reflection or supplied .proto descriptors to build requests.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:evans", relation: "alternative_to", conditions: "Both are CLI gRPC clients; grpcurl is a one-shot curl-like invoker, Evans adds an interactive REPL for exploring services.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:protobuf", relation: "requires", conditions: "grpcurl invokes RPCs using protobuf descriptors or reflection exposed by gRPC servers.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official fullstorydev/grpcurl repository publishes grpcurl under the MIT licence as a CLI tool for invoking gRPC services.", source_url: "https://github.com/fullstorydev/grpcurl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The grpcurl README documents reflection, descriptor-based invocation, JSON payloads, and TLS options for calling RPCs.", source_url: "https://github.com/fullstorydev/grpcurl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms fullstorydev/grpcurl latest stable version 1.9.4 (accessed 2026-12-12).","source_url":"https://github.com/fullstorydev/grpcurl/releases/tag/v1.9.4","source_tier":"tier2_registry_advisory","version_scope":"1.9.4","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official fullstorydev/grpcurl release v1.9.4 confirms latest stable version 1.9.4.","source_url":"https://github.com/fullstorydev/grpcurl/releases/tag/v1.9.4","source_tier":"tier1_official_primary","version_scope":"1.9.4","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grpcurl: versions.tracked_majors (source: https://github.com/fullstorydev/grpcurl/releases).'
+    claim: 'Official fullstorydev/grpcurl releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/fullstorydev/grpcurl/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Servers must enable reflection or you must supply protos; production services often disable reflection deliberately."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lucide-react"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Lucide"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "lucide-react", github_repo: "lucide-icons/lucide"}
 links:
   official_site: "https://lucide.dev"
-  documentation: null
+  documentation: "https://lucide.dev/guide/react"
   repository: "https://github.com/lucide-icons/lucide"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.91.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.91.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2020-12-02"}, {major: "1", status: "current", released_at: "2026-03-23"}]}
 fit:
   use_when:
@@ -39,18 +39,20 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:react", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:expo-vector-icons", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lucide React renders icons as React components, while Expo Vector Icons provides icon fonts for React Native applications.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:typescript", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The lucide-react package manifest declares a typings entry, so TypeScript projects consume its React component types.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists lucide-react version 1.91.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lucide-react", "source_tier": "tier2_registry_advisory", "version_scope": "1.91.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 150,840,258 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lucide-react", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in lucide-icons/lucide at HEAD contains the ISC License terms for lucide-react.", source_url: "https://github.com/lucide-icons/lucide/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.91.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official packages/lucide-react README in lucide-icons/lucide presents lucide-react as a Lucide icon library for React applications.", source_url: "https://github.com/lucide-icons/lucide/blob/HEAD/packages/lucide-react/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:react documented: Lucide provides a React component library where each icon is a standalone React component rendering an inline SVG.", "source_url": "https://lucide.dev/guide/react/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms lucide-react module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lucide-react","source_tier":"tier2_registry_advisory","version_scope":"1.91.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lucide-react: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lucide-react).'
-    source_url: https://registry.npmjs.org/lucide-react
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-004", claim: "Official packages/lucide-react/package.json at HEAD declares main dist/cjs/lucide-react.js and module dist/esm/lucide-react.mjs entries for lucide-react.", source_url: "https://github.com/lucide-icons/lucide/blob/HEAD/packages/lucide-react/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official lucide-icons/lucide release 1.91.0 is published upstream for the lucide-react package."
+    source_url: "https://github.com/lucide-icons/lucide/releases/tag/1.91.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.91.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

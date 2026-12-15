@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitflow"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-flow"
 aliases: ["gitflow AVH", "git-flow AVH edition"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "petervanderdoes/gitflow-avh"
 links:
   official_site: "https://petervanderdoes.github.io/gitflow-avh/"
-  documentation: null
+  documentation: "https://github.com/petervanderdoes/gitflow-avh/blob/HEAD/README.md"
   repository: "https://github.com/petervanderdoes/gitflow-avh"
 license:
   spdx: "BSD-2-Clause"
@@ -34,7 +34,7 @@ software_status:
   note: "Maintained AVH fork of the original git-flow scripts, implementing the Gitflow branching model as git subcommands."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +54,8 @@ fit:
     - {statement: "Structured release branching with scripted lifecycle commands, traded against long-lived branches and process overhead for continuous delivery.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "git-flow installs as git subcommands that operate on a local Git repository; Git is the required substrate for every workflow.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:bash", relation: "requires", conditions: "git-flow AVH Edition is implemented as shell scripts that install git flow subcommands.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:github-actions", relation: "works_with", conditions: "git-flow branch operations can be scripted in GitHub Actions workflows that manage a repository's branches.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,15 +63,15 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official petervanderdoes/gitflow-avh repository publishes the AVH git-flow fork with a layered LICENSE file covering the fork, the original git-flow, and bundled shFlags.", source_url: "https://github.com/petervanderdoes/gitflow-avh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official gitflow AVH site documents feature, release, and hotfix workflows built on main and develop branches.", source_url: "https://petervanderdoes.github.io/gitflow-avh/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms petervanderdoes/gitflow-avh latest stable version 1.12.3 (accessed 2026-12-12).","source_url":"https://github.com/petervanderdoes/gitflow-avh/releases/tag/1.12.3","source_tier":"tier2_registry_advisory","version_scope":"1.12.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies BSD-2-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/petervanderdoes/gitflow-avh/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official petervanderdoes/gitflow-avh release 1.12.3 confirms gitflow-avh version 1.12.3.", "source_url": "https://github.com/petervanderdoes/gitflow-avh/releases/tag/1.12.3", "source_tier": "tier1_official_primary", "version_scope": "1.12.3", "observed_at": "2026-12-15"}
+  - {"id": "ev-004", "claim": "Official petervanderdoes/gitflow-avh LICENSE file includes BSD 2-Clause redistribution terms for the AVH edition changes.", "source_url": "https://raw.githubusercontent.com/petervanderdoes/gitflow-avh/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: License terms: git-flow (AVH Edition) is published under the FreeBSD License; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/petervanderdoes/gitflow-avh", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:gitflow: versions.tracked_majors (source: https://github.com/petervanderdoes/gitflow-avh/releases).'
-    source_url: https://github.com/petervanderdoes/gitflow-avh/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-006"
+    claim: "Official petervanderdoes/gitflow-avh releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/petervanderdoes/gitflow-avh/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the gitflow AVH site before citing one."
   - "Licence terms are layered across the AVH fork, original git-flow, and bundled shFlags; no single SPDX identifier is pinned here."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:errcheck"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "errcheck"
 aliases: ["errcheck-go"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "kisielk/errcheck"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/kisielk/errcheck/blob/HEAD/README.md"
   repository: "https://github.com/kisielk/errcheck"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Targets one bug class: return values (especially errors) that callers never check, with -blank/-ignore flags for intentional patterns."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {"target_id": "tech:golangci-lint", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "golangci-lint bundles errcheck as one of its linters for unified Go CI gates.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:gosec", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pair errcheck's unchecked-error gate with gosec's Go security checks in the same static-analysis stage.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:staticcheck", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Pair the errcheck unchecked-error gate with Staticcheck Go analysis in the same CI lint stage.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -61,13 +62,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "errcheck is released on GitHub under the MIT license.", "source_url": "https://github.com/kisielk/errcheck", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official errcheck documentation describes unchecked-error detection, flags, and golangci-lint integration.", "source_url": "https://github.com/kisielk/errcheck", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms kisielk/errcheck latest stable version 1.30.0 (accessed 2026-12-12).","source_url":"https://github.com/kisielk/errcheck/releases/tag/v1.30.0","source_tier":"tier2_registry_advisory","version_scope":"1.30.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official kisielk/errcheck release v1.30.0 confirms latest stable version 1.30.0.","source_url":"https://github.com/kisielk/errcheck/releases/tag/v1.30.0","source_tier":"tier1_official_primary","version_scope":"1.30.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:errcheck: versions.tracked_majors (source: https://github.com/kisielk/errcheck/releases).'
+    claim: 'Official kisielk/errcheck releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/kisielk/errcheck/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable errcheck version was not pinned in this entry; check GitHub releases before pinning."
   - "Default exclusions and flag names evolve; verify -blank/-ignore behaviour for the pinned version."

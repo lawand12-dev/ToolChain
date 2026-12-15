@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:h2ogpt"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "h2oGPT"
 aliases: ["h2oGPT (H2O.ai)"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "h2oAI/h2ogpt"
 links:
   official_site: "https://h2o.ai"
-  documentation: null
+  documentation: "https://github.com/h2oAI/h2ogpt/blob/HEAD/README.md"
   repository: "https://github.com/h2oAI/h2ogpt"
   changelog: "https://github.com/h2oAI/h2ogpt/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Full-document chat application (upload files, RAG over them, local/cloud LLMs, agents) rather than a bare inference engine."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:gradio", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "h2oGPT's chat interface is built on the Gradio UI framework.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ollama", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Local model backends can be served through Ollama-style local inference endpoints.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:langchain", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "h2oGPT document chat can build on LangChain loaders and vector stores in retrieval-augmented workflows.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -70,13 +71,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The h2oAI/h2ogpt repository is Apache-2.0 licensed and presents h2oGPT as a private GenAI chat application over documents and data.", "source_url": "https://github.com/h2oAI/h2ogpt", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The h2oGPT README documents installing and launching the application with local/cloud models, document-chat modes, and API usage.", "source_url": "https://github.com/h2oAI/h2ogpt#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms h2oAI/h2ogpt latest stable version 0.2.1 (accessed 2026-12-12).","source_url":"https://github.com/h2oAI/h2ogpt/releases/tag/0.2.1","source_tier":"tier2_registry_advisory","version_scope":"0.2.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official h2oAI/h2ogpt release 0.2.1 confirms latest stable version 0.2.1.","source_url":"https://github.com/h2oAI/h2ogpt/releases/tag/0.2.1","source_tier":"tier1_official_primary","version_scope":"0.2.1","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:h2ogpt: versions.tracked_majors (source: https://github.com/h2oAI/h2ogpt/releases).'
+    claim: 'Official h2oAI/h2ogpt releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/h2oAI/h2ogpt/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported base models, launch flags, and ingestion formats evolve across releases; pin h2ogpt with the exact model backend and test document-chat modes."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

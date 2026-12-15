@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:isort"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "isort"
 aliases: ["isort-imports"]
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "PyCQA/isort"
 links:
   official_site: "https://pycqa.github.io/isort/"
-  documentation: null
+  documentation: "https://isort.readthedocs.io/en/latest/quick_start/2.-cli.html"
   repository: "https://github.com/PyCQA/isort"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Sorts imports into sections (future, stdlib, third-party, first-party, local) with wrap/combine options and named profiles including black."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -84,6 +84,7 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "isort operates on Python import statements and reads project layout from pyproject/setup.cfg configuration.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ruff", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare standalone isort with Ruff's built-in import-sorting rules when consolidating Python lint/format tools.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:black", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "isort provides a Black-compatible profile so import sorting stays consistent with Black code formatting.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -93,19 +94,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "isort is released on GitHub under the MIT license.", "source_url": "https://github.com/PyCQA/isort", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official isort documentation describes configuration, profiles, sections, and command-line usage.", "source_url": "https://pycqa.github.io/isort/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms PyCQA/isort latest stable version 9.0.2 (accessed 2026-12-12).","source_url":"https://github.com/PyCQA/isort/releases/tag/9.0.2","source_tier":"tier2_registry_advisory","version_scope":"9.0.2","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official PyCQA/isort release 9.0.2 confirms latest stable version 9.0.2.","source_url":"https://github.com/PyCQA/isort/releases/tag/9.0.2","source_tier":"tier1_official_primary","version_scope":"9.0.2","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:isort: versions.tracked_majors (source: https://github.com/PyCQA/isort/releases).'
+    claim: 'Official PyCQA/isort releases page publishes the 9.x release history used for tracked majors.'
     source_url: https://github.com/PyCQA/isort/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 9.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1). github releases PyCQA/isort: major 0 last tag 0.0.9 published 2013-09-04; major 3 first tag 3.9.2 pu…'
-    source_url: https://api.github.com/repos/PyCQA/isort/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official isort documentation covers command-line usage and import sorting options.'
+    source_url: https://isort.readthedocs.io/en/latest/quick_start/2.-cli.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable isort version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Profile and section behaviour changes between majors; verify the pinned profile against your formatter settings."

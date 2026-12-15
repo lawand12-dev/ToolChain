@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docsify"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Docsify"
 aliases: ["docsify js"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "docsifyjs/docsify"
 links:
   official_site: "https://docsify.js.org/"
-  documentation: null
+  documentation: "https://github.com/docsifyjs/docsify/blob/HEAD/README.md"
   repository: "https://github.com/docsifyjs/docsify"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Runtime-rendered docs: Markdown files are served as-is and converted in the browser; no build step."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both build documentation sites; Docsify renders Markdown at runtime with no build, Docusaurus pre-renders React/MDX sites with versioning.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vitepress", relation: "alternative_to", conditions: "Both are lightweight Vue-era docs options; Docsify has no build step, VitePress pre-renders with Vite and Vue components.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vuepress", relation: "alternative_to", conditions: "Both generate documentation sites from Markdown; Docsify renders at runtime with no build step while VuePress pre-renders pages at build time.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "static_build_pipeline"]
@@ -65,19 +66,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official docsifyjs/docsify repository publishes Docsify under the MIT licence terms.", source_url: "https://github.com/docsifyjs/docsify", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Docsify documentation covers quick start, configuration, plugins, theming, and deployment of Markdown docs.", source_url: "https://docsify.js.org/#/introduction", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms docsifyjs/docsify latest stable version 5.1.0 (accessed 2026-12-12).","source_url":"https://github.com/docsifyjs/docsify/releases/tag/v5.1.0","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official docsifyjs/docsify release v5.1.0 confirms latest stable version 5.1.0.","source_url":"https://github.com/docsifyjs/docsify/releases/tag/v5.1.0","source_tier":"tier1_official_primary","version_scope":"5.1.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:docsify: versions.tracked_majors (source: https://github.com/docsifyjs/docsify/releases).'
+    claim: 'Official docsifyjs/docsify releases page publishes the 5.x release history used for tracked majors.'
     source_url: https://github.com/docsifyjs/docsify/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/docsifyjs/docsify/releases?per_page=100&page=1). github releases docsifyjs/docsify: major 4 last tag v4.13.1 published 2023-06-24; major 5 firs…'
-    source_url: https://api.github.com/repos/docsifyjs/docsify/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official docsifyjs/docsify README documents Docsify Markdown documentation sites and usage.'
+    source_url: https://github.com/docsifyjs/docsify/blob/HEAD/README.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Plugin maintenance varies across the ecosystem; vet any plugin you enable for internal docs."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eza"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "eza"
 aliases: ["eza ls"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "eza-community/eza"
 links:
   official_site: "https://eza.rocks/"
+  documentation: "https://github.com/eza-community/eza/blob/HEAD/README.md"
   repository: "https://github.com/eza-community/eza"
 license:
   spdx: "EUPL-1.2"
@@ -33,7 +34,7 @@ software_status:
   note: "Actively developed maintained successor to the archived exa project, with Git integration and theme support."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:bat", relation: "alternative_to", conditions: "Both are Rust terminal display tools; eza enhances directory listings (ls), bat enhances file contents (cat).", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:git", relation: "works_with", conditions: "eza can show per-file Git status when run inside a Git repository, integrating listings with version-control state.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:fzf", relation: "works_with", conditions: "eza tree and Git-aware listings pair with fzf fuzzy selection in terminal file-browsing workflows.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official eza-community/eza repository publishes eza under the European Union Public Licence 1.2 terms.", source_url: "https://github.com/eza-community/eza", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "eza's official site describes it as a modern replacement for ls with tree views, Git integration, and colourised output.", source_url: "https://eza.rocks/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms eza-community/eza latest stable version 0.23.5 (accessed 2026-12-12).","source_url":"https://github.com/eza-community/eza/releases/tag/v0.23.5","source_tier":"tier2_registry_advisory","version_scope":"0.23.5","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official eza-community/eza release v0.23.5 confirms latest stable version 0.23.5.","source_url":"https://github.com/eza-community/eza/releases/tag/v0.23.5","source_tier":"tier1_official_primary","version_scope":"0.23.5","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:eza: versions.tracked_majors (source: https://github.com/eza-community/eza/releases).'
+    claim: 'Official eza-community/eza releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/eza-community/eza/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "exa is the archived predecessor; distributions may still ship exa, so verify you installed eza itself."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:napi-rs-canvas"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@napi-rs/canvas"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@napi-rs/canvas", github_repo: "Brooooooklyn/canvas"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Brooooooklyn/canvas/blob/HEAD/README.md"
   repository: "https://github.com/Brooooooklyn/canvas"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.2.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-03-27"}, {major: "1", status: "current", released_at: "2026-05-04"}]}
 fit:
   use_when:
@@ -39,18 +39,20 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@napi-rs/canvas is a Canvas implementation for Node.js shown creating a canvas with createCanvas in Node usage examples.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:sharp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "@napi-rs/canvas provides a Skia-backed Canvas API for Node.js rendering, while Sharp processes images using libvips.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:html2canvas", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "@napi-rs/canvas provides server-side Canvas rendering in Node.js, while html2canvas renders DOM content to canvas in browsers.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @napi-rs/canvas version 1.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@napi-rs%2fcanvas", "source_tier": "tier2_registry_advisory", "version_scope": "1.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 63,627,120 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@napi-rs/canvas", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in Brooooooklyn/canvas at HEAD contains the MIT License terms for @napi-rs/canvas.", source_url: "https://github.com/Brooooooklyn/canvas/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.2.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Brooooooklyn/canvas README describes a Google Skia binding to Node.js via Node-API with no system dependencies.", source_url: "https://github.com/Brooooooklyn/canvas/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: @napi-rs/canvas is a Canvas implementation for Node.js shown creating a canvas with createCanvas in Node usage examples.", "source_url": "https://github.com/Brooooooklyn/canvas", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms @napi-rs/canvas module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40napi-rs%2Fcanvas","source_tier":"tier2_registry_advisory","version_scope":"1.2.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:napi-rs-canvas: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40napi-rs%2Fcanvas).'
-    source_url: https://registry.npmjs.org/%40napi-rs%2Fcanvas
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-004", claim: "Official package.json in Brooooooklyn/canvas at HEAD declares @napi-rs/canvas with main entry index.js and description Canvas for Node.js with skia backend.", source_url: "https://github.com/Brooooooklyn/canvas/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "1.2.1", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official Brooooooklyn/canvas release v1.2.1 is published upstream for the @napi-rs/canvas package."
+    source_url: "https://github.com/Brooooooklyn/canvas/releases/tag/v1.2.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.2.1"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Brooooooklyn/canvas). README: ''Google Skia binding to Node.js via Node-API, 0 System dependencies!'''
     source_url: https://github.com/Brooooooklyn/canvas

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:melonjs"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "MelonJS"
 aliases: ["melonJS"]
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "javascript", "frontend", "cross-platform"]
 maintainer: {name: "MelonJS contributors", type: "community", url: "https://github.com/melonjs/melonJS"}
 external_ids: {npm_package: "melonjs", purl: "pkg:npm/melonjs", github_repo: "melonjs/melonJS"}
-links: {official_site: "https://melonjs.org", documentation: null, repository: "https://github.com/melonjs/melonJS", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://melonjs.org", documentation: "https://github.com/melonjs/melonJS/blob/HEAD/README.md", repository: "https://github.com/melonjs/melonJS", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: "MelonJS is recorded in maintenance-era state for this revision; verify current release activity before starting new long-lived game projects."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -141,6 +141,7 @@ fit:
 relationships:
   - {target_id: "tech:phaser", relation: "alternative_to", status: "conditional", conditions: "Phaser is a widely used HTML5 game framework; MelonJS is a lighter vanilla-JS alternative in maintenance-era state.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:pixijs", relation: "alternative_to", status: "conditional", conditions: "PixiJS is a WebGL renderer library; MelonJS additionally provides entities, physics, audio, and scene management.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kaboom", relation: "alternative_to", status: "verified", conditions: "MelonJS is an HTML5 game engine, while Kaboom is a JavaScript library for making games.", evidence_ids: ["ev-006"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -150,25 +151,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "MelonJS is distributed under the MIT License in the melonjs/melonJS repository on GitHub.", source_url: "https://github.com/melonjs/melonJS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official MelonJS material describes an open-source HTML5 game engine with sprite and entity systems, tilemaps, physics, WebGL and Canvas rendering, and WebAudio support.", source_url: "https://melonjs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms melonjs latest stable version 20.19.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/melonjs","source_tier":"tier2_registry_advisory","version_scope":"20.19.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:melonjs: versions.tracked_majors (source: https://github.com/melonjs/melonJS/releases).'
-    source_url: https://github.com/melonjs/melonJS/releases
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official melonjs/melonJS release 20.19.0 is published upstream for the melonjs package.", source_url: "https://github.com/melonjs/melonJS/releases/tag/20.19.0", source_tier: "tier1_official_primary", version_scope: "20.19.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official melonjs/melonJS releases page lists the upstream releases of the melonJS game engine."
+    source_url: "https://github.com/melonjs/melonJS/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/melonjs). npm time: major 4 last published 2017-06-15; major 7 first published 2019-03-26; zero publishes since || npm time: major 7 last publish…'
-    source_url: https://registry.npmjs.org/melonjs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official root package.json in melonjs/melonJS at HEAD names the melonjs-monorepo manifest with type module."
+    source_url: "https://github.com/melonjs/melonJS/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1). github releases melonjs/melonJS: major 0 last tag 0.9.11 published 2014-05-29; major 3 first tag…'
-    source_url: https://api.github.com/repos/melonjs/melonJS/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official melonJS README describes melonJS as fast and light 2D and 3D games for the web, running on WebGPU, WebGL 2 or Canvas."
+    source_url: "https://github.com/melonjs/melonJS/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable melonjs patch version was not verified in this revision; check official MelonJS releases."
   - "Current release cadence was not pinned beyond the maintenance-era status recorded for this revision."

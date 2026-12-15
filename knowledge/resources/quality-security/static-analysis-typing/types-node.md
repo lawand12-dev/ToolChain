@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:types-node"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Node.js types"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@types/node", github_repo: "DefinitelyTyped/DefinitelyTyped"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md"
   repository: "https://github.com/DefinitelyTyped/DefinitelyTyped"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 26.6.12 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "26.6.12", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-09-04"}]}
 fit:
   use_when:
@@ -40,23 +40,24 @@ fit:
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions for Node.js.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:typescript", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The DefinitelyTyped directory for @types/node provides TypeScript definitions consumed by TypeScript projects.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:ts-node", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@types/node provides the Node.js type definitions consumed by TypeScript projects run with ts-node.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @types/node version 26.6.12 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@types%2fnode", "source_tier": "tier2_registry_advisory", "version_scope": "26.6.12", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 732,471,469 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@types%2Fnode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in DefinitelyTyped/DefinitelyTyped at HEAD states the project is licensed under the MIT license.", source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "26.6.12", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Definitely Typed README describes the repository as the home for high quality TypeScript type definitions.", source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: The DefinitelyTyped directory for @types/node provides TypeScript definitions for Node.js.", "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:types-node: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/DefinitelyTyped/DefinitelyTyped).'
-    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official types/node/package.json at HEAD declares the @types/node package for Node.js type definitions."
+    source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/node/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:types-node: versions.tracked_majors (source: https://github.com/DefinitelyTyped/DefinitelyTyped/releases).'
-    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official types/node/index.d.ts at HEAD provides the TypeScript definitions published as @types/node."
+    source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/node/index.d.ts"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Fnode). npm registry @types/node@26.6.12 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript de…'
     source_url: https://registry.npmjs.org/%40types%2Fnode

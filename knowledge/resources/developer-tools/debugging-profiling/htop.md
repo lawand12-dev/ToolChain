@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:htop"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "htop"
 aliases: ["htop process viewer"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "htop-dev/htop"
 links:
   official_site: "https://htop.dev/"
-  documentation: null
+  documentation: "https://github.com/htop-dev/htop/blob/HEAD/README.md"
   repository: "https://github.com/htop-dev/htop"
 license:
   spdx: "GPL-2.0-only"
@@ -34,7 +34,7 @@ software_status:
   note: "The classic interactive top replacement, maintained by the htop-dev community on Linux, macOS, and BSDs."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,8 @@ fit:
     - {statement: "Immediate, humane process inspection on any Unix host, traded against no history, no alerting, and a purely local view.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:sysdig", relation: "alternative_to", conditions: "Both inspect live system behaviour; htop shows the process table interactively, Sysdig traces syscalls and containers with filters.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:psutil", relation: "alternative_to", conditions: "Both inspect operating system processes; htop is an interactive terminal interface while psutil is a programmatic Python API.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tmux", relation: "works_with", conditions: "htop runs inside tmux panes so live process views persist across detached terminal sessions.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -64,13 +66,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official htop-dev/htop repository publishes htop under GPL-2.0-only terms as an interactive process viewer.", source_url: "https://github.com/htop-dev/htop", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official htop site documents htop's official product/documentation surface.", source_url: "https://htop.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms htop-dev/htop latest stable version 3.5.3 (accessed 2026-12-12).","source_url":"https://github.com/htop-dev/htop/releases/tag/3.5.3","source_tier":"tier2_registry_advisory","version_scope":"3.5.3","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official htop-dev/htop release 3.5.3 confirms latest stable version 3.5.3.","source_url":"https://github.com/htop-dev/htop/releases/tag/3.5.3","source_tier":"tier1_official_primary","version_scope":"3.5.3","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:htop: versions.tracked_majors (source: https://github.com/htop-dev/htop/releases).'
+    claim: 'Official htop-dev/htop releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/htop-dev/htop/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check htop.dev or GitHub releases before citing one."
   - "Container views depend on host/proc visibility; hidepid and namespaces change what htop can show."

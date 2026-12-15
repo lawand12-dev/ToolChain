@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openapi-generator"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OpenAPI Generator"
 aliases: ["OpenAPI Generator CLI"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "cli-first", "open-standard", "compiler", "java"]
 maintainer: {name: "OpenAPI Generator contributors", type: "community", url: "https://openapi-generator.tech"}
 external_ids: {npm_package: "openapi-generator-cli", github_repo: "OpenAPITools/openapi-generator"}
-links: {official_site: "https://openapi-generator.tech", documentation: null, repository: "https://github.com/OpenAPITools/openapi-generator", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://openapi-generator.tech", documentation: "https://openapi-generator.tech/docs/generators/openapi/", repository: "https://github.com/OpenAPITools/openapi-generator", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,7 @@ fit:
 relationships:
   - {target_id: "resource:openapi-specification", relation: "works_with", status: "verified", conditions: "OpenAPI Generator reads OpenAPI descriptions conforming to the OpenAPI Specification to generate code.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:java", relation: "requires", status: "conditional", conditions: "Running the generator JAR directly requires a Java runtime; Docker and npm wrappers avoid a local JDK.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "Generated TypeScript clients from OpenAPI Generator integrate with TypeScript applications.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -57,8 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "OpenAPI Generator is distributed under the Apache License 2.0 in the OpenAPITools/openapi-generator repository on GitHub.", source_url: "https://github.com/OpenAPITools/openapi-generator/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official OpenAPI Generator documentation describes generating clients, server stubs, and documentation from OpenAPI descriptions for many targets.", source_url: "https://openapi-generator.tech", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms openapi-generator-cli latest stable version 1.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/openapi-generator-cli","source_tier":"tier2_registry_advisory","version_scope":"1.0.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/openapi-generator-cli", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"Official OpenAPITools/openapi-generator releases page lists published generator releases; recorded version 1.0.0 is the npm openapi-generator-cli wrapper version and no matching GitHub tag is asserted.","source_url":"https://github.com/OpenAPITools/openapi-generator/releases","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
+  - {"id": "ev-004", "claim": "Official OpenAPI Generator documentation for the openapi generator describes generating clients and servers from OpenAPI descriptions.", "source_url": "https://openapi-generator.tech/docs/generators/openapi/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official OpenAPI Generator releases."
   - "Per-target generator maturity varies and was not pinned target-by-target here."

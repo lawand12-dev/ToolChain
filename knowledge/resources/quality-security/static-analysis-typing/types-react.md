@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:types-react"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React types"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@types/react", github_repo: "DefinitelyTyped/DefinitelyTyped"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md"
   repository: https://github.com/DefinitelyTyped/DefinitelyTyped
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 19.3.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "19.3.3", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2019-09-04"}]}
 fit:
   use_when:
@@ -40,23 +40,24 @@ fit:
 relationships:
   - {"target_id": "tech:react", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions for React.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:typescript", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The DefinitelyTyped directory for @types/react provides TypeScript definitions consumed by TypeScript projects.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:types-react-dom", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "@types/react is used alongside @types/react-dom in TypeScript projects that render React DOM applications.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @types/react version 19.3.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@types%2freact", "source_tier": "tier2_registry_advisory", "version_scope": "19.3.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 265,780,394 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@types%2Freact", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in DefinitelyTyped/DefinitelyTyped at HEAD states the project is licensed under the MIT license.", source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "19.3.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Definitely Typed README describes the repository as the home for high quality TypeScript type definitions.", source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:react documented: The DefinitelyTyped directory for @types/react provides TypeScript definitions for React.", "source_url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:types-react: links.repository (source: https://github.com/DefinitelyTyped/DefinitelyTyped).'
-    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official types/react/package.json at HEAD declares the @types/react package with typed exports for React."
+    source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:types-react: versions.tracked_majors (source: https://github.com/DefinitelyTyped/DefinitelyTyped/releases).'
-    source_url: https://github.com/DefinitelyTyped/DefinitelyTyped/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official types/react/index.d.ts at HEAD provides the TypeScript definitions published as @types/react."
+    source_url: "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react/index.d.ts"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40types%2Freact). npm registry @types/react@19.3.3 (main/types/exports inspected) plus README for DefinitelyTyped/DefinitelyTyped describing “TypeScript d…'
     source_url: https://registry.npmjs.org/%40types%2Freact

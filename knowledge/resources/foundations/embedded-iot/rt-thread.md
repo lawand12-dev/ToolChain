@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rt-thread"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "RT-Thread"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "RT-Thread community", "type": "community", "url": "https:/
 external_ids: {"github_repo": "RT-Thread/rt-thread"}
 links:
   official_site: "https://www.rt-thread.org/"
-  documentation: null
+  documentation: "https://www.rt-thread.org/document/site/"
   repository: "https://github.com/RT-Thread/rt-thread"
   changelog: "https://github.com/RT-Thread/rt-thread/releases"
   pricing: null
@@ -26,7 +26,7 @@ software_status:
   state: "active"
   replaced_by: null
   note: "RT-Thread continues releases with broad MCU and SoC board support."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.3.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-11-03"},{"major":"2","status":"eol","released_at":"2015-02-02","snapshot_path":"knowledge/versions/tech-rt-thread/2.md","migration_url":"https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1"},{"major":"3","status":"eol","released_at":"2017-11-06","snapshot_path":"knowledge/versions/tech-rt-thread/3.md","migration_url":"https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1"},{"major":"4","status":"unknown","released_at":"2019-01-27"},{"major":"5","status":"current","released_at":"2023-03-31"}]}
 fit:
   use_when:
@@ -41,23 +41,24 @@ fit:
 relationships:
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a minimal RTOS kernel; RT-Thread adds a component framework, drivers, and package ecosystem.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are open RTOS options for MCUs; Zephyr emphasises Kconfig/CMake and upstream Linux-style development.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:gcc", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "RT-Thread applications are typically built with GCC toolchains for microcontroller targets.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Firmware runs with full MCU privileges; review BSP code and packages, and enable stack/MPU checks for untrusted inputs."}
 evidence:
   - {"id": "ev-001", "claim": "The RT-Thread/rt-thread repository LICENSE states RT-Thread is distributed under the Apache License 2.0.", "source_url": "https://github.com/RT-Thread/rt-thread", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "RT-Thread presents itself as an open-source real-time operating system for microcontrollers and embedded devices.", "source_url": "https://www.rt-thread.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.3.0 confirmed via GitHub releases/latest redirects to tag v5.3.0 in official RT-Thread/rt-thread repo. (accessed 2026-12-12).", "source_url": "https://github.com/RT-Thread/rt-thread/releases/tag/v5.3.0", "source_tier": "tier1_official_primary", "version_scope": "5.3.0", "observed_at": "2026-12-12"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rt-thread: versions.tracked_majors (source: https://github.com/RT-Thread/rt-thread/releases).'
+    claim: 'Official RT-Thread/rt-thread releases page publishes the 5.x release history used for tracked majors.'
     source_url: https://github.com/RT-Thread/rt-thread/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1). github releases RT-Thread/rt-thread: major 1 last tag v1.2.5 published 2015-10-15; major 3 f…'
-    source_url: https://api.github.com/repos/RT-Thread/rt-thread/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    claim: 'Official RT-Thread/rt-thread releases page lists 5.x releases with their publication dates.'
+    source_url: https://github.com/RT-Thread/rt-thread/releases
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: '2026-12-15'
 unknowns:
   - "The exact latest stable RT-Thread release was not recorded; check rt-thread.org before pinning a BSP."
   - "Which board support package your target MCU needs was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:soapui"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SoapUI"
 aliases: ["SoapUI API testing"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "SmartBear/soapui"
 links:
   official_site: "https://www.soapui.org/"
-  documentation: null
+  documentation: "https://www.soapui.org/docs/"
   repository: "https://github.com/SmartBear/soapui"
 license:
   spdx: EUPL-1.1
@@ -41,7 +41,7 @@ software_status:
   note: "Long-established SmartBear API testing tool, strongest for SOAP/WSDL projects with data-driven and security test suites."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,8 @@ fit:
     - {statement: "Deep SOAP testing and mature GUI project tooling, traded against proprietary edition boundaries and a heavier Java desktop app.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:postman", relation: "alternative_to", conditions: "Both are GUI API testing clients; SoapUI emphasises SOAP/WSDL projects and test suites, Postman emphasises collections and cloud workspaces.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:openapi-specification", relation: "works_with", conditions: "SoapUI builds API test cases from OpenAPI definitions alongside its SOAP and WSDL testing support.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:k6", relation: "alternative_to", conditions: "Both test APIs; SoapUI emphasises graphical functional testing of SOAP and REST services while k6 focuses on scripted load testing.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -68,20 +70,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official SmartBear/soapui repository distributes the SoapUI core project structure and build modules under SmartBear terms.", source_url: "https://github.com/SmartBear/soapui", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official SoapUI site documents SOAP, REST, and GraphQL testing, mocking, assertions, and automation features.", source_url: "https://www.soapui.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms SmartBear/soapui latest stable version 5.10.1 (accessed 2026-12-12).","source_url":"https://github.com/SmartBear/soapui/releases/tag/v5.10.1","source_tier":"tier2_registry_advisory","version_scope":"5.10.1","observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official SmartBear/soapui release v5.10.1 confirms SoapUI version 5.10.1.", "source_url": "https://github.com/SmartBear/soapui/releases/tag/v5.10.1", "source_tier": "tier1_official_primary", "version_scope": "5.10.1", "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site presents 'SoapUI Open Source' alongside a full platform trial (14-day trial, no credit card required); no amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.soapui.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:soapui: versions.tracked_majors (source: https://github.com/SmartBear/soapui/releases).'
-    source_url: https://github.com/SmartBear/soapui/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SmartBear/soapui releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/SmartBear/soapui/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official SmartBear/soapui LICENSE.md states SoapUI is licensed under the European Union Public Licence Version 1.1 terms."
+    source_url: "https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:soapui: license.spdx (source: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/SmartBear/soapui/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:soapui: pricing.tiers (source: https://smartbear.com/product/ready-api/pricing/).'
     source_url: https://smartbear.com/product/ready-api/pricing/

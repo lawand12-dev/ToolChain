@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jasmine"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Jasmine"
 aliases: ["jasmine-core"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "jasmine/jasmine"
 links:
   official_site: "https://jasmine.github.io"
-  documentation: null
+  documentation: "https://jasmine.github.io/pages/docs_home.html"
   repository: "https://github.com/jasmine/jasmine"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "Framework-agnostic core (jasmine-core) with separate Node (jasmine) and browser boot/standalone runners."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -91,6 +91,13 @@ relationships:
     conditions: "Compare Jasmine's bundled assertions/spies with Mocha's assertion-library-agnostic runner model."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:vitest"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both test JavaScript code with describe and it style specs; Jasmine bundles expectations and spies while Vitest integrates with Vite pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -111,23 +118,23 @@ evidence:
     version_scope: null
     observed_at: "2026-12-11"
   - id: ev-003
-    claim: "GitHub latest release confirms jasmine/jasmine latest stable version 7.0.1 (accessed 2026-12-12)."
+    claim: "Official jasmine/jasmine release v7.0.1 confirms latest stable version 7.0.1."
     source_url: https://github.com/jasmine/jasmine/releases/tag/v7.0.1
-    source_tier: tier2_registry_advisory
+    source_tier: tier1_official_primary
     version_scope: "7.0.1"
-    observed_at: '2026-12-12'
+    observed_at: '2026-12-15'
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jasmine: versions.tracked_majors (source: https://registry.npmjs.org/jasmine-core).'
-    source_url: https://registry.npmjs.org/jasmine-core
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official jasmine/jasmine releases page publishes the 7.x release history used for tracked majors.'
+    source_url: https://github.com/jasmine/jasmine/releases
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jasmine-core). npm time: major 2 last published 2018-02-07; major 4 first published 2022-01-01; zero publishes since || npm time: major 3 last pu…'
-    source_url: https://registry.npmjs.org/jasmine-core
-    source_tier: tier2_registry_advisory
+    claim: 'Official Jasmine documentation covers specs, expectations, and test runners.'
+    source_url: https://jasmine.github.io/pages/docs_home.html
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable Jasmine version was not pinned in this entry; check npm/GitHub releases before pinning."
   - "jasmine-core, jasmine (Node), and jasmine-browser-runner versions move independently; pin the matching trio."

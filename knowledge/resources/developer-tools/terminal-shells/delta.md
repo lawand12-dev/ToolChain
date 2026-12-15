@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:delta"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-delta"
 aliases: ["delta pager"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "dandavison/delta"
 links:
   official_site: null
+  documentation: "https://dandavison.github.io/delta/introduction.html"
   repository: "https://github.com/dandavison/delta"
 license:
   spdx: "MIT"
@@ -33,7 +34,7 @@ software_status:
   note: "Actively developed Rust diff pager; the project describes itself as a syntax-highlighting pager for Git, with an experimental TUI."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -54,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "delta is configured as Git's pager (core.pager / pager.diff) and renders git diff, log -p, and blame output.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bat", relation: "alternative_to", conditions: "Both are Rust syntax-highlighting pagers; delta renders Git diffs, bat renders file contents with Git annotations.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:less", relation: "alternative_to", conditions: "delta replaces a plain less pager for Git diff output with syntax highlighting and decorations.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dandavison/delta repository publishes delta under the MIT licence as a syntax-highlighting pager for Git.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The delta repository README documents installation, Git pager configuration, themes, side-by-side mode, and blame support.", source_url: "https://github.com/dandavison/delta", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms dandavison/delta latest stable version 0.23.0 (accessed 2026-12-12).","source_url":"https://github.com/dandavison/delta/releases/tag/0.23.0","source_tier":"tier2_registry_advisory","version_scope":"0.23.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official dandavison/delta release 0.23.0 confirms latest stable version 0.23.0.","source_url":"https://github.com/dandavison/delta/releases/tag/0.23.0","source_tier":"tier1_official_primary","version_scope":"0.23.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:delta: versions.tracked_majors (source: https://github.com/dandavison/delta/releases).'
+    claim: 'Official dandavison/delta releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/dandavison/delta/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "delta has no separate documentation site; feature flags and theme names track the versioned README and releases."

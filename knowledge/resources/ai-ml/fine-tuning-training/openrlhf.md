@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openrlhf"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "OpenRLHF"
 aliases: ["OpenRLHF (RLHF framework)"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "OpenRLHF/OpenRLHF"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://openrlhf.readthedocs.io/en/latest/architecture.html"
   repository: "https://github.com/OpenRLHF/OpenRLHF"
   changelog: "https://github.com/OpenRLHF/OpenRLHF/releases"
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "RLHF framework (async PPO/DPO variants) over vLLM generation, Ray actors, and DeepSpeed training; pin stack per release."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:trl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Transformers RLHF training alternative to OpenRLHF distributed architecture.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:deepspeed", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "OpenRLHF training actors are built on DeepSpeed for distributed model training.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:axolotl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenRLHF focuses on RLHF alignment training, while Axolotl focuses on supervised fine-tuning workflows.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -70,13 +71,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The OpenRLHF/OpenRLHF repository is Apache-2.0 licensed and presents an RLHF framework for LLMs.", "source_url": "https://github.com/OpenRLHF/OpenRLHF", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenRLHF README documents installation and PPO/DPO training launch commands.", "source_url": "https://github.com/OpenRLHF/OpenRLHF#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms OpenRLHF/OpenRLHF latest stable version 0.12.0 (accessed 2026-12-12).","source_url":"https://github.com/OpenRLHF/OpenRLHF/releases/tag/v0.12.0","source_tier":"tier2_registry_advisory","version_scope":"0.12.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official OpenRLHF/OpenRLHF release v0.12.0 confirms latest stable version 0.12.0.","source_url":"https://github.com/OpenRLHF/OpenRLHF/releases/tag/v0.12.0","source_tier":"tier1_official_primary","version_scope":"0.12.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openrlhf: versions.tracked_majors (source: https://github.com/OpenRLHF/OpenRLHF/releases).'
+    claim: 'Official OpenRLHF/OpenRLHF releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/OpenRLHF/OpenRLHF/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Supported algorithms, model architectures, and library pins (vLLM/Ray/DeepSpeed/CUDA) vary by release; pin as one stack."
   - "Latest stable version is not asserted here; pin the version from the official releases page at adoption time."

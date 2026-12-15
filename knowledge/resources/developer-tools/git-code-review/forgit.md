@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:forgit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "forgit"
 aliases: ["forgit git plugin"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "wfxr/forgit"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/wfxr/forgit/blob/HEAD/README.md"
   repository: "https://github.com/wfxr/forgit"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Actively maintained zsh plugin that wraps Git commands with fzf-powered interactive selection."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -69,6 +69,7 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "forgit wraps local Git operations such as log, diff, add, reset, and stash behind interactive fzf selection.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:fzf", relation: "works_with", conditions: "forgit uses fzf as its fuzzy finder engine for selecting commits, branches, files, and hunks.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:zsh", relation: "works_with", conditions: "forgit is a zsh plugin that adds interactive Git commands to zsh sessions.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -76,19 +77,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official wfxr/forgit repository publishes forgit under the MIT licence as an interactive Git zsh plugin.", source_url: "https://github.com/wfxr/forgit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The forgit README documents its interactive commands for log, diff, add, reset, stash, branch, and related Git workflows.", source_url: "https://github.com/wfxr/forgit#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wfxr/forgit latest stable version 26.11.0 (accessed 2026-12-12).","source_url":"https://github.com/wfxr/forgit/releases/tag/26.11.0","source_tier":"tier2_registry_advisory","version_scope":"26.11.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official wfxr/forgit release 26.11.0 confirms latest stable version 26.11.0.","source_url":"https://github.com/wfxr/forgit/releases/tag/26.11.0","source_tier":"tier1_official_primary","version_scope":"26.11.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:forgit: versions.tracked_majors (source: https://github.com/wfxr/forgit/releases).'
+    claim: 'Official wfxr/forgit releases page publishes the 26.x release history used for tracked majors.'
     source_url: https://github.com/wfxr/forgit/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 26.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/wfxr/forgit/releases?per_page=100&page=1). github releases wfxr/forgit: major 22 last tag 22.12.0 published 2022-12-06; major 24 first tag 24.0…'
-    source_url: https://api.github.com/repos/wfxr/forgit/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    claim: 'Official wfxr/forgit releases page lists versioned forgit releases.'
+    source_url: https://github.com/wfxr/forgit/releases
+    source_tier: tier1_official_primary
+    version_scope: 26.x
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "forgit requires zsh and fzf; confirm the exact command set and keybindings against your installed version."

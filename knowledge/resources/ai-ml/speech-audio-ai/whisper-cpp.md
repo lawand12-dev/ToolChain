@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:whisper-cpp"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "whisper.cpp"
 aliases: ["whisper-cpp"]
@@ -18,7 +18,7 @@ external_ids:
   purl: "pkg:github/ggml-org/whisper.cpp"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/ggml-org/whisper.cpp/blob/HEAD/README.md"
   repository: "https://github.com/ggml-org/whisper.cpp"
   changelog: "https://github.com/ggml-org/whisper.cpp/releases"
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: "Inference-only C/C++ implementation of Whisper (quantized GGML models) with CLI, server, and bindings for many platforms."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {"target_id": "tech:whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "C/C++ inference-only port of the same Whisper checkpoints versus OpenAI's Python reference implementation.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:faster-whisper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "whisper.cpp GGML inference versus faster-whisper CTranslate2 optimized local serving.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:whisperx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "whisper.cpp provides C/C++ inference for Whisper models while WhisperX adds word-level timestamps and diarisation on Whisper models.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -71,13 +72,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The ggml-org/whisper.cpp repository is MIT licensed and presents whisper.cpp as a C/C++ Whisper inference implementation.", "source_url": "https://github.com/ggml-org/whisper.cpp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The whisper.cpp README documents building the project, downloading GGML models, and running transcription CLI/server examples.", "source_url": "https://github.com/ggml-org/whisper.cpp#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ggml-org/whisper.cpp latest stable version 1.9.6 (accessed 2026-12-12).","source_url":"https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6","source_tier":"tier2_registry_advisory","version_scope":"1.9.6","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official ggml-org/whisper.cpp release v1.9.6 confirms latest stable version 1.9.6.","source_url":"https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6","source_tier":"tier1_official_primary","version_scope":"1.9.6","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:whisper-cpp: versions.tracked_majors (source: https://github.com/ggml-org/whisper.cpp/releases).'
+    claim: 'Official ggml-org/whisper.cpp releases page publishes the 1.x release history used for tracked majors.'
     source_url: https://github.com/ggml-org/whisper.cpp/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Backend flags (CUDA, Metal, Vulkan, CoreML), model quantisation, and language support vary by tag and model; pin one tag and benchmark your audio."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

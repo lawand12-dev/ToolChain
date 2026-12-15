@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:git-extras"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "git-extras"
 aliases: ["git extras"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "tj/git-extras"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://tj.github.io/git-extras/"
   repository: "https://github.com/tj/git-extras"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Long-running community collection of Git subcommands, maintained as many small scripts rather than one monolithic tool."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -75,6 +75,8 @@ fit:
     - {statement: "Many small, scriptable Git utilities from one install, traded against uneven command surfaces and shell-environment assumptions.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "Every git-extras command is a git-* extension script that operates on a local Git repository using Git plumbing.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:bash", relation: "requires", conditions: "git-extras commands are Bash scripts installed as git subcommands.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:github-actions", relation: "works_with", conditions: "git-extras commands can run in GitHub Actions workflows that operate on a checked-out repository.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -82,19 +84,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tj/git-extras repository publishes git-extras under the MIT licence as a collection of Git utility commands.", source_url: "https://github.com/tj/git-extras", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The git-extras README documents its command set, including changelog, effort, squash, and ignore utilities.", source_url: "https://github.com/tj/git-extras#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tj/git-extras latest stable version 7.5.0 (accessed 2026-12-12).","source_url":"https://github.com/tj/git-extras/releases/tag/7.5.0","source_tier":"tier2_registry_advisory","version_scope":"7.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:git-extras: versions.tracked_majors (source: https://github.com/tj/git-extras/releases).'
-    source_url: https://github.com/tj/git-extras/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/tj/git-extras/releases?per_page=100&page=1). github releases tj/git-extras: major 2 last tag 2.2.0 published 2014-11-18; major 4 first tag 4.0.…'
-    source_url: https://api.github.com/repos/tj/git-extras/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official tj/git-extras release 7.5.0 confirms git-extras version 7.5.0.", "source_url": "https://github.com/tj/git-extras/releases/tag/7.5.0", "source_tier": "tier1_official_primary", "version_scope": "7.5.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tj/git-extras releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/tj/git-extras/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tj/git-extras releases page lists versioned git-extras releases."
+    source_url: "https://github.com/tj/git-extras/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Individual commands vary in maturity and flags; check the installed command help before scripting them in CI."

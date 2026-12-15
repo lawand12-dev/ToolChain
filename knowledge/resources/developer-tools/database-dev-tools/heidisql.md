@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:heidisql"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "HeidiSQL"
 aliases: ["HeidiSQL DB client"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "HeidiSQL/HeidiSQL"
 links:
   official_site: "https://www.heidisql.com/"
-  documentation: null
+  documentation: "https://www.heidisql.com/help.php"
   repository: "https://github.com/HeidiSQL/HeidiSQL"
 license:
   spdx: "GPL-2.0-only"
@@ -34,7 +34,7 @@ software_status:
   note: "Long-running free SQL client, Windows-native (Linux via community/Wine routes) with strong MySQL/MariaDB administration features."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,7 @@ fit:
 relationships:
   - {target_id: "tech:mysql", relation: "works_with", conditions: "HeidiSQL connects to MySQL and MariaDB servers to browse schemas, edit data, and administer users and tables.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are GUI database clients; HeidiSQL is a free MySQL-first desktop app, DBeaver is a cross-platform multi-engine JDBC/ODBC client.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:postgresql", relation: "works_with", conditions: "HeidiSQL connects to PostgreSQL servers alongside MySQL servers for schema browsing and data editing.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -73,19 +74,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official HeidiSQL/HeidiSQL repository publishes HeidiSQL under the GNU General Public License v2 terms.", source_url: "https://github.com/HeidiSQL/HeidiSQL", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official HeidiSQL site documents HeidiSQL's official product/documentation surface.", source_url: "https://www.heidisql.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms HeidiSQL/HeidiSQL latest stable version 12.23 (accessed 2026-12-12).","source_url":"https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.23","source_tier":"tier2_registry_advisory","version_scope":"12.23","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official HeidiSQL/HeidiSQL release v12.23 confirms latest stable version 12.23.","source_url":"https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.23","source_tier":"tier1_official_primary","version_scope":"12.23","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:heidisql: versions.tracked_majors (source: https://github.com/HeidiSQL/HeidiSQL/releases).'
+    claim: 'Official HeidiSQL/HeidiSQL releases page publishes the 12.x release history used for tracked majors.'
     source_url: https://github.com/HeidiSQL/HeidiSQL/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 12.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases?per_page=100&page=1). github releases HeidiSQL/HeidiSQL: major 9 last tag 9.5 published 2017-12-19; major 10 first t…'
-    source_url: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official HeidiSQL help page documents HeidiSQL features and usage.'
+    source_url: https://www.heidisql.com/help.php
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check heidisql.com before citing one."
   - "Native support is Windows-first; verify your Linux route (community build/Wine) before standardising on it."

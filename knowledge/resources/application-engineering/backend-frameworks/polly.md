@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:polly"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Polly"
 aliases: []
@@ -18,7 +18,7 @@ external_ids:
   purl: "pkg:nuget/Polly"
 links:
   official_site: "https://www.pollydocs.org/"
-  documentation: null
+  documentation: "https://www.pollydocs.org/strategies/index.html"
   repository: "https://github.com/App-vNext/Polly"
   changelog: null
   pricing: null
@@ -40,7 +40,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,7 @@ fit:
 relationships:
   - {target_id: "tech:dotnet-runtime", relation: "requires", conditions: "Polly is a .NET library distributed via NuGet and referenced from .NET applications.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:aspnet-core", relation: "works_with", conditions: "Polly pipelines commonly wrap outbound HTTP and service calls made from ASP.NET Core applications.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nuget", relation: "works_with", conditions: "Polly is distributed as a NuGet package for .NET applications.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -95,13 +96,13 @@ lock_in:
 evidence:
   - {id: "ev-001", claim: "The App-vNext/Polly repository LICENSE file publishes Polly under the BSD 3-Clause License.", source_url: "https://github.com/App-vNext/Polly", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Polly documentation describes the .NET resilience library and policies such as retry, circuit breaker, timeout, bulkhead, and fallback.", source_url: "https://www.pollydocs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms App-vNext/Polly latest stable version 8.9.1 (accessed 2026-12-12).","source_url":"https://github.com/App-vNext/Polly/releases/tag/8.9.1","source_tier":"tier2_registry_advisory","version_scope":"8.9.1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official App-vNext/Polly release 8.9.1 confirms latest stable version 8.9.1.","source_url":"https://github.com/App-vNext/Polly/releases/tag/8.9.1","source_tier":"tier1_official_primary","version_scope":"8.9.1","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:polly: versions.tracked_majors (source: https://api.nuget.org/v3-flatcontainer/polly/index.json).'
-    source_url: https://api.nuget.org/v3-flatcontainer/polly/index.json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official App-vNext/Polly releases page publishes the 8.x release history used for tracked majors.'
+    source_url: https://github.com/App-vNext/Polly/releases
+    source_tier: tier1_official_primary
+    version_scope: 8.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Polly version was not verified in this revision; versions.latest_stable is intentionally null."
   - "Migration differences between Polly major versions and Microsoft.Extensions.Http.Resilience integration guidance were not verified in this record."

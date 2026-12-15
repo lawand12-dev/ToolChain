@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:omi"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Omi"
 aliases: ["Omi.js"]
@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "typescript", "frontend", "components", "extensible"]
 maintainer: {name: "Tencent", type: "company", url: "https://omi.js.org"}
 external_ids: {npm_package: "omi", purl: "pkg:npm/omi", github_repo: "Tencent/omi"}
-links: {official_site: "https://omi.js.org/", documentation: null, repository: "https://github.com/Tencent/omi", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://omi.js.org/", documentation: "https://github.com/Tencent/omi/blob/HEAD/README.md", repository: "https://github.com/Tencent/omi", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,6 +83,7 @@ fit:
 relationships:
   - {target_id: "tech:lit", relation: "alternative_to", status: "conditional", conditions: "Lit is a standards-first Web Components library; Omi layers its own rendering and framework conventions.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:preact", relation: "alternative_to", status: "conditional", conditions: "Preact renders React-like components; Omi renders standards-based custom elements with shadow DOM.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:react", relation: "alternative_to", conditions: "Omi renders standards-based Web Components with shadow DOM while React renders components into a virtual DOM it manages.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -92,19 +93,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Omi is distributed under the MIT License in the Tencent/omi repository on GitHub.", source_url: "https://github.com/Tencent/omi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Omi site describes Omi as a Web Components framework with virtual DOM and shadow DOM support.", source_url: "https://omi.js.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms omi latest stable version 7.7.17 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/omi","source_tier":"tier2_registry_advisory","version_scope":"7.7.17","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:omi: versions.tracked_majors (source: https://registry.npmjs.org/omi).'
-    source_url: https://registry.npmjs.org/omi
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/omi). npm time: major 0 last published 2017-03-10; major 2 first published 2018-05-03; zero publishes since || npm time: major 1 last published 2…'
-    source_url: https://registry.npmjs.org/omi
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official Tencent/omi packages/omi/package.json declares omi version 7.7.17.", "source_url": "https://raw.githubusercontent.com/Tencent/omi/HEAD/packages/omi/package.json", "source_tier": "tier1_official_primary", "version_scope": "7.7.17", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Tencent/omi releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/Tencent/omi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Tencent/omi releases page lists versioned omi releases."
+    source_url: "https://github.com/Tencent/omi/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Omi releases."
   - "Documentation lives on the official site, so links.documentation is intentionally null in this record."

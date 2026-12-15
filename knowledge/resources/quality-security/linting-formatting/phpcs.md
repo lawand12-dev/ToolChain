@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:phpcs"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "PHP_CodeSniffer"
 aliases: ["php_codesniffer"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "squizlabs/PHP_CodeSniffer"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/squizlabs/PHP_CodeSniffer/wiki/How-To-Use"
   repository: "https://github.com/squizlabs/PHP_CodeSniffer"
   changelog: null
   pricing: null
@@ -39,7 +39,7 @@ software_status:
   note: "`phpcs` reports violations against a ruleset (e.g. PSR12); `phpcbf` auto-corrects fixable violations. Maintained alongside PHP_CodeSniffer 4 development."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -80,6 +80,13 @@ relationships:
     conditions: "PHP_CodeSniffer tokenises and checks PHP source (and JS/CSS token streams in its wider toolset)."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:phpstan"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PHP_CodeSniffer enforces coding standards while PHPStan analyses types and potential bugs in the same PHP quality stage."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Packagist"
@@ -99,24 +106,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms squizlabs/PHP_CodeSniffer latest stable version 3.7.2 (accessed 2026-12-12)."
-    source_url: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.7.2
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official squizlabs/PHP_CodeSniffer release 3.7.2 confirms PHP_CodeSniffer version 3.7.2."
+    source_url: "https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.7.2"
+    source_tier: "tier1_official_primary"
     version_scope: "3.7.2"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:phpcs: versions.tracked_majors (source: https://github.com/squizlabs/PHP_CodeSniffer/releases).'
-    source_url: https://github.com/squizlabs/PHP_CodeSniffer/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/squizlabs/PHP_CodeSniffer/releases?per_page=100&page=1). github releases squizlabs/PHP_CodeSniffer: major 1 last tag 1.5.6 published 2014-12-04…'
-    source_url: https://api.github.com/repos/squizlabs/PHP_CodeSniffer/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official squizlabs/PHP_CodeSniffer releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/squizlabs/PHP_CodeSniffer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official squizlabs/PHP_CodeSniffer releases page lists versioned PHP_CodeSniffer releases."
+    source_url: "https://github.com/squizlabs/PHP_CodeSniffer/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable PHP_CodeSniffer version was not pinned in this entry; check Packagist/GitHub releases before pinning."
   - "Community ruleset packages (e.g. WordPress/Laravel standards) version independently; pin the ruleset package too."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ws"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "ws (WebSocket client/server library)"
 aliases: ["ws"]
@@ -11,7 +11,7 @@ subcategory: "api-protocols"
 tags: ["open-source", "javascript", "nodejs", "messaging", "api-first", "runtime"]
 maintainer: {name: "ws contributors", type: "community", url: "https://github.com/websockets/ws"}
 external_ids: {npm_package: "ws", purl: "pkg:npm/ws", github_repo: "websockets/ws"}
-links: {official_site: null, documentation: null, repository: "https://github.com/websockets/ws", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: null, documentation: "https://github.com/websockets/ws/blob/HEAD/README.md", repository: "https://github.com/websockets/ws", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,7 @@ fit:
 relationships:
   - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "ws is a server-oriented Node.js WebSocket library.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:socket-io", relation: "alternative_to", status: "conditional", conditions: "Socket.IO layers rooms/reconnection/fallbacks over WebSockets; ws is the raw protocol primitive.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:express", relation: "works_with", status: "conditional", conditions: "ws attaches to HTTP servers such as those created with Express to serve WebSocket endpoints.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,8 +58,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "ws is distributed under the MIT License in the websockets/ws repository on GitHub.", source_url: "https://github.com/websockets/ws/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official websockets/ws README documents the WebSocketServer and client usage for Node.js.", source_url: "https://github.com/websockets/ws#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ws latest stable version 8.23.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ws","source_tier":"tier2_registry_advisory","version_scope":"8.23.2","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ws", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id":"ev-003","claim":"Official websockets/ws release 8.23.2 confirms latest stable version 8.23.2.","source_url":"https://github.com/websockets/ws/releases/tag/8.23.2","source_tier":"tier1_official_primary","version_scope":"8.23.2","observed_at":"2026-12-15"}
+  - {"id": "ev-004", "claim": "Official websockets/ws releases page publishes the 8.x release history used for tracked majors.", "source_url": "https://github.com/websockets/ws/releases", "source_tier": "tier1_official_primary", "version_scope": "8.x", "observed_at": "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official ws releases."
   - "Official site is the GitHub repository itself, so official_site is null to avoid duplicate link labels."

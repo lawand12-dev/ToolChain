@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wapiti"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Wapiti"
 aliases: []
@@ -14,7 +14,7 @@ external_ids:
   github_repo: "wapiti-scanner/wapiti"
 links:
   official_site: "https://wapiti-scanner.github.io/"
-  documentation: null
+  documentation: "https://github.com/wapiti-scanner/wapiti/wiki/Basic-usage"
   repository: "https://github.com/wapiti-scanner/wapiti"
   changelog: null
   pricing: null
@@ -29,7 +29,7 @@ software_status:
   note: "Black-box web audit scanner: crawls the target application and fires attack payloads at discovered pages, parameters, and forms, reporting candidate vulnerabilities."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -52,6 +52,7 @@ fit:
 relationships:
   - {target_id: "tech:owasp-zap", relation: "alternative_to", source_version_range: null, target_version_range: null, conditions: "Compare Wapiti's scripted black-box DAST scans with OWASP ZAP's proxy-based active scanning for authorised assessments.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nuclei", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Results are complementary: Wapiti probes application inputs while template-based checks such as Nuclei probe known exposure patterns, only within the same written scope.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sqlmap", relation: "works_with", source_version_range: null, target_version_range: null, conditions: "Wapiti audits web applications for injection flaws while SQLMap automates SQL injection checks within an authorised assessment scope.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -61,13 +62,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Wapiti is released under the GNU General Public License version 2 (official site and LICENSE file in the official repository).", source_url: "https://wapiti-scanner.github.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wapiti documentation describes it as a free and open-source web application vulnerability scanner (DAST) auditing for flaws including XSS, SQL/XPath injection, file inclusion, command execution, and XXE.", source_url: "https://wapiti-scanner.github.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wapiti-scanner/wapiti latest stable version 3.3.7 (accessed 2026-12-12).","source_url":"https://github.com/wapiti-scanner/wapiti/releases/tag/3.3.7","source_tier":"tier2_registry_advisory","version_scope":"3.3.7","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official wapiti-scanner/wapiti release 3.3.7 confirms latest stable version 3.3.7.","source_url":"https://github.com/wapiti-scanner/wapiti/releases/tag/3.3.7","source_tier":"tier1_official_primary","version_scope":"3.3.7","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wapiti: versions.tracked_majors (source: https://github.com/wapiti-scanner/wapiti/releases).'
+    claim: 'Official wapiti-scanner/wapiti releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/wapiti-scanner/wapiti/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Wapiti version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Attack-module coverage, crawl behaviour, and CLI flags change between releases; verify options for the pinned version before an engagement."

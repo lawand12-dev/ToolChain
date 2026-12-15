@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lite-xl"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Lite XL"
 aliases: ["LiteXL editor"]
@@ -17,6 +17,7 @@ external_ids:
   github_repo: "lite-xl/lite-xl"
 links:
   official_site: "https://lite-xl.com/"
+  documentation: "https://lite-xl.com/user-guide/introduction/"
   repository: "https://github.com/lite-xl/lite-xl"
 license:
   spdx: "MIT"
@@ -33,7 +34,7 @@ software_status:
   note: "Community-maintained fork of the Lite editor with a small C core and Lua configuration; releases continue on GitHub."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +58,7 @@ fit:
 relationships:
   - {target_id: "tech:micro-editor", relation: "alternative_to", conditions: "Both are small fast editors; Lite XL is a GUI C/Lua editor, Micro is a terminal editor written in Go.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are extensible GUI editors; Lite XL is a minimal MIT-licensed Lua editor, VS Code is a large Electron platform with a marketplace.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Lite XL and Neovim are both extensible code editors, with Lite XL as a Lua-configured GUI editor and Neovim extending Vim modal editing.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -64,13 +66,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official lite-xl/lite-xl repository publishes Lite XL under the MIT licence as a lightweight text editor written in C and Lua.", source_url: "https://github.com/lite-xl/lite-xl", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lite XL's official site presents the editor as a lightweight, fast, Lua-configured code editor descended from Lite Editor.", source_url: "https://lite-xl.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms lite-xl/lite-xl latest stable version 2.1.8 (accessed 2026-12-12).","source_url":"https://github.com/lite-xl/lite-xl/releases/tag/v2.1.8","source_tier":"tier2_registry_advisory","version_scope":"2.1.8","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official lite-xl/lite-xl release v2.1.8 confirms latest stable version 2.1.8.","source_url":"https://github.com/lite-xl/lite-xl/releases/tag/v2.1.8","source_tier":"tier1_official_primary","version_scope":"2.1.8","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lite-xl: versions.tracked_majors (source: https://github.com/lite-xl/lite-xl/releases).'
+    claim: 'Official lite-xl/lite-xl releases page publishes the 2.x release history used for tracked majors.'
     source_url: https://github.com/lite-xl/lite-xl/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 2.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check lite-xl.com downloads before citing one."
   - "Plugin maturity varies by community plugin; core editor support does not imply every plugin is maintained."

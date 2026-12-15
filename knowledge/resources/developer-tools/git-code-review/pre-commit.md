@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pre-commit"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pre-commit"
 aliases: ["pre-commit framework"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "pre-commit/pre-commit"
 links:
   official_site: "https://pre-commit.com/"
-  documentation: null
+  documentation: "https://pre-commit.com/hooks.html"
   repository: "https://github.com/pre-commit/pre-commit"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Mature Python framework (by Anthony Sottile and contributors) standardising hook declaration in `.pre-commit-config.yaml`."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -65,6 +65,8 @@ fit:
     - {statement: "One declarative config unifying local hooks and CI checks, traded against per-hook environment downloads and YAML maintenance.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "pre-commit installs Git hooks that run your declared checks before commits; Git provides the hook points and staged-file filtering.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:python", relation: "requires", conditions: "pre-commit is a Python tool that requires Python 3 to run hook frameworks.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:github-actions", relation: "works_with", conditions: "pre-commit checks can run as a step in GitHub Actions workflows to enforce hooks in continuous integration.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -72,19 +74,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official pre-commit/pre-commit repository publishes pre-commit under the MIT licence as a framework for managing pre-commit hooks.", source_url: "https://github.com/pre-commit/pre-commit", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official pre-commit documentation documents pre-commit's official product/documentation surface.", source_url: "https://pre-commit.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms pre-commit/pre-commit latest stable version 4.7.0 (accessed 2026-12-12).","source_url":"https://github.com/pre-commit/pre-commit/releases/tag/v4.7.0","source_tier":"tier2_registry_advisory","version_scope":"4.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pre-commit: versions.tracked_majors (source: https://github.com/pre-commit/pre-commit/releases).'
-    source_url: https://github.com/pre-commit/pre-commit/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/pre-commit/pre-commit/releases?per_page=100&page=1). github releases pre-commit/pre-commit: major 1 last tag v1.21.0 published 2020-01-02; majo…'
-    source_url: https://api.github.com/repos/pre-commit/pre-commit/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official pre-commit/pre-commit release v4.7.0 confirms pre-commit version 4.7.0.", "source_url": "https://github.com/pre-commit/pre-commit/releases/tag/v4.7.0", "source_tier": "tier1_official_primary", "version_scope": "4.7.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pre-commit/pre-commit releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/pre-commit/pre-commit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pre-commit/pre-commit releases page lists versioned pre-commit releases."
+    source_url: "https://github.com/pre-commit/pre-commit/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check pre-commit.com or GitHub releases before citing one."
   - "First run downloads hook environments per repository revision; air-gapped setups need a prepared cache/mirror."

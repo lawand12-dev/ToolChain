@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:joplin"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Joplin"
 aliases: ["Joplin notes"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "laurent22/joplin"
 links:
   official_site: "https://joplinapp.org/"
-  documentation: null
+  documentation: "https://joplinapp.org/help/"
   repository: "https://github.com/laurent22/joplin"
 license:
   spdx: "AGPL-3.0-or-later"
@@ -34,7 +34,7 @@ software_status:
   note: "Actively developed cross-platform notes application (Electron desktop, mobile, CLI) with local-first Markdown storage and sync options."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -61,6 +61,7 @@ fit:
 relationships:
   - {target_id: "tech:obsidian", relation: "alternative_to", conditions: "Both store Markdown notes locally; Joplin adds built-in multi-device sync concepts, Obsidian centres a vault/plugin local-first model.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:logseq", relation: "alternative_to", conditions: "Both are local-first note tools; Logseq is outline/block-reference centric, Joplin is a conventional notebook app with sync and sharing.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:notion", relation: "alternative_to", conditions: "Both organise notes and project information; Joplin stores Markdown notes locally with sync while Notion is a hosted collaborative workspace.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "mixed"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -68,19 +69,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official laurent22/joplin repository states code is licensed under AGPL-3.0-or-later unless a directory contains its own LICENSE file.", source_url: "https://github.com/laurent22/joplin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Joplin site documents its cross-platform Markdown notes apps, local storage, synchronisation, and end-to-end encryption options.", source_url: "https://joplinapp.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms laurent22/joplin latest stable version 3.7.24 (accessed 2026-12-12).","source_url":"https://github.com/laurent22/joplin/releases/tag/v3.7.24","source_tier":"tier2_registry_advisory","version_scope":"3.7.24","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official laurent22/joplin release v3.7.24 confirms latest stable version 3.7.24.","source_url":"https://github.com/laurent22/joplin/releases/tag/v3.7.24","source_tier":"tier1_official_primary","version_scope":"3.7.24","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:joplin: versions.tracked_majors (source: https://github.com/laurent22/joplin/releases).'
+    claim: 'Official laurent22/joplin releases page publishes the 3.x release history used for tracked majors.'
     source_url: https://github.com/laurent22/joplin/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 3.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/laurent22/joplin/releases?per_page=100&page=1). github releases laurent22/joplin: major 1 last tag v1.8.5 published 2021-05-10; major 3 first t…'
-    source_url: https://api.github.com/repos/laurent22/joplin/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official Joplin help pages document notes, synchronisation, and end-to-end encryption options.'
+    source_url: https://joplinapp.org/help/
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check joplinapp.org before citing one."
   - "Some sub-directories carry their own licence files instead of the AGPL default; check component licences before redistributing builds."

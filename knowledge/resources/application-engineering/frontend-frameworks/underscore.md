@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:underscore"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Underscore.js"
 aliases: ["Underscore", "underscore"]
@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "javascript", "frontend"]
 maintainer: {name: "Jeremy Ashkenas and Underscore contributors", type: "community", url: "https://underscorejs.org"}
 external_ids: {npm_package: "underscore", purl: "pkg:npm/underscore", github_repo: "jashkenas/underscore"}
-links: {official_site: "https://underscorejs.org", documentation: null, repository: "https://github.com/jashkenas/underscore", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://underscorejs.org", documentation: "https://underscorejs.org/docs/modules/underscore.html", repository: "https://github.com/jashkenas/underscore", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:backbone", relation: "works_with", status: "conditional", conditions: "Backbone.js historically delegates collection and object utilities to Underscore.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "TypeScript projects consume Underscore types via the DefinitelyTyped underscore type definitions.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:lodash", relation: "alternative_to", status: "conditional", conditions: "Both are JavaScript utility libraries for collections and objects; Lodash offers a larger API while Underscore is a smaller dependency-free set.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -60,13 +61,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Underscore.js is distributed under the MIT License in the jashkenas/underscore repository on GitHub.", source_url: "https://github.com/jashkenas/underscore/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Underscore.js site documents collection, array, function, object, utility, and chaining helpers.", source_url: "https://underscorejs.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms underscore latest stable version 1.13.8 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/underscore","source_tier":"tier2_registry_advisory","version_scope":"1.13.8","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official jashkenas/underscore release 1.13.8 confirms latest stable version 1.13.8.","source_url":"https://github.com/jashkenas/underscore/releases/tag/1.13.8","source_tier":"tier1_official_primary","version_scope":"1.13.8","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:underscore: versions.tracked_majors (source: https://registry.npmjs.org/underscore).'
-    source_url: https://registry.npmjs.org/underscore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official jashkenas/underscore releases page publishes the 1.x release history used for tracked majors.'
+    source_url: https://github.com/jashkenas/underscore/releases
+    source_tier: tier1_official_primary
+    version_scope: 1.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Underscore.js releases."
   - "Backbone-relative version compatibility for each Underscore release was not pinned in this revision."

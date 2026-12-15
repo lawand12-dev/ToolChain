@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:evergreen"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Evergreen UI"
 aliases: ["Evergreen"]
@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["open-source", "react", "javascript", "typescript", "components", "accessibility", "frontend"]
 maintainer: {name: "Segment", type: "company", url: "https://evergreen.segment.com"}
 external_ids: {npm_package: "evergreen-ui", purl: "pkg:npm/evergreen-ui", github_repo: "segmentio/evergreen"}
-links: {official_site: "https://evergreen.segment.com", documentation: null, repository: "https://github.com/segmentio/evergreen", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://evergreen.segment.com", documentation: "https://evergreen.segment.com/introduction/getting-started", repository: "https://github.com/segmentio/evergreen", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,7 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "Evergreen UI components are React components consumed in React applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:mui", relation: "alternative_to", status: "conditional", conditions: "MUI implements Material Design with a larger component set; Evergreen offers Segment's design language.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:chakra-ui", relation: "alternative_to", status: "conditional", conditions: "Both are React component libraries; Evergreen provides Segment design-system components while Chakra UI provides themeable accessible primitives.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -87,19 +88,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Evergreen UI is distributed under the MIT License in the segmentio/evergreen repository on GitHub.", source_url: "https://github.com/segmentio/evergreen/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Evergreen site presents the component library, theming, and getting-started guidance for React apps.", source_url: "https://evergreen.segment.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms evergreen-ui latest stable version 7.1.9 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/evergreen-ui","source_tier":"tier2_registry_advisory","version_scope":"7.1.9","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official segmentio/evergreen release v7.1.9 confirms latest stable version 7.1.9.","source_url":"https://github.com/segmentio/evergreen/releases/tag/v7.1.9","source_tier":"tier1_official_primary","version_scope":"7.1.9","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:evergreen: versions.tracked_majors (source: https://registry.npmjs.org/evergreen-ui).'
-    source_url: https://registry.npmjs.org/evergreen-ui
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    claim: 'Official segmentio/evergreen releases page publishes the 7.x release history used for tracked majors.'
+    source_url: https://github.com/segmentio/evergreen/releases
+    source_tier: tier1_official_primary
+    version_scope: 7.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/evergreen-ui). npm time: major 1 last published 2018-02-13; major 5 first published 2020-04-21; zero publishes since || npm time: major 2 last pu…'
-    source_url: https://registry.npmjs.org/evergreen-ui
-    source_tier: tier2_registry_advisory
+    claim: 'Official Evergreen documentation covers getting started with the React component library.'
+    source_url: https://evergreen.segment.com/introduction/getting-started
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Evergreen releases."
   - "Documentation lives on the official site root, so links.documentation is intentionally null in this record."

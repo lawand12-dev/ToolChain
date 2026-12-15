@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:purecss"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Pure CSS"
 aliases: ["Pure", "Pure.css"]
@@ -11,7 +11,7 @@ subcategory: "ui-styling"
 tags: ["open-source", "css", "frontend", "components", "accessibility"]
 maintainer: {name: "Pure CSS contributors", type: "community", url: "https://purecss.io"}
 external_ids: {npm_package: "purecss", purl: "pkg:npm/purecss", github_repo: "pure-css/pure"}
-links: {official_site: "https://purecss.io", documentation: null, repository: "https://github.com/pure-css/pure", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://purecss.io", documentation: "https://purecss.io/start/", repository: "https://github.com/pure-css/pure", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "BSD-3-Clause"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {target_id: "tech:bootstrap", relation: "alternative_to", status: "conditional", conditions: "Bootstrap ships CSS plus JavaScript components; Pure provides only small CSS modules with no required JavaScript.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:bulma", relation: "alternative_to", status: "conditional", conditions: "Bulma provides a larger Flexbox component set; Pure provides smaller stand-alone modules you opt into.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tailwindcss", relation: "alternative_to", conditions: "Pure provides small composable CSS modules while Tailwind CSS generates utility classes from the classes used in markup.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -71,19 +72,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pure CSS is distributed under the BSD 3-Clause License in the pure-css/pure repository.", source_url: "https://github.com/pure-css/pure", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Pure CSS site introduces its modules for base, grids, forms, buttons, tables, menus, and customization.", source_url: "https://purecss.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms purecss latest stable version 3.1.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/purecss","source_tier":"tier2_registry_advisory","version_scope":"3.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:purecss: versions.tracked_majors (source: https://registry.npmjs.org/purecss).'
-    source_url: https://registry.npmjs.org/purecss
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/purecss). npm time: major 0 last published 2017-01-06; major 2 first published 2020-05-02; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/purecss
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official pure-css/pure release v3.1.0 confirms Pure CSS version 3.1.0.", "source_url": "https://github.com/pure-css/pure/releases/tag/v3.1.0", "source_tier": "tier1_official_primary", "version_scope": "3.1.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pure-css/pure releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/pure-css/pure/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pure-css/pure releases page lists versioned Pure CSS releases."
+    source_url: "https://github.com/pure-css/pure/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Pure CSS releases."
   - "Current release cadence of the pure-css/pure repository was not pinned in this revision."

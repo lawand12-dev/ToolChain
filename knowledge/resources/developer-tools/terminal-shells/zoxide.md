@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zoxide"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "zoxide"
 aliases: ["z oxide"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "ajeetdsouza/zoxide"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/ajeetdsouza/zoxide/blob/HEAD/README.md"
   repository: "https://github.com/ajeetdsouza/zoxide"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Single-maintainer Rust shell utility with shell hooks for bash, zsh, fish, and others; actively released."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -55,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:fzf", relation: "alternative_to", conditions: "Both accelerate navigation by fuzzy matching; zoxide jumps to learned directories, fzf fuzzy-finds files and history interactively.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:zsh", relation: "works_with", conditions: "zoxide ships a zsh init hook (zoxide init zsh) and records directories through the shell's directory-tracking.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:bash", relation: "works_with", conditions: "zoxide ships a bash init hook (zoxide init bash) and records directories visited in bash sessions.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -62,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ajeetdsouza/zoxide repository publishes zoxide under the MIT licence as a smarter cd command.", source_url: "https://github.com/ajeetdsouza/zoxide", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The zoxide README documents shell integration for bash, zsh, and fish, the _ZO_DATA_DIR database, and frecency ranking.", source_url: "https://github.com/ajeetdsouza/zoxide#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ajeetdsouza/zoxide latest stable version 0.11.0 (accessed 2026-12-12).","source_url":"https://github.com/ajeetdsouza/zoxide/releases/tag/v0.11.0","source_tier":"tier2_registry_advisory","version_scope":"0.11.0","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official ajeetdsouza/zoxide release v0.11.0 confirms latest stable version 0.11.0.","source_url":"https://github.com/ajeetdsouza/zoxide/releases/tag/v0.11.0","source_tier":"tier1_official_primary","version_scope":"0.11.0","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:zoxide: versions.tracked_majors (source: https://github.com/ajeetdsouza/zoxide/releases).'
+    claim: 'Official ajeetdsouza/zoxide releases page publishes the 0.x release history used for tracked majors.'
     source_url: https://github.com/ajeetdsouza/zoxide/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 0.x
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Hook behaviour differs per shell (bash, zsh, fish, PowerShell); verify init lines for your shell's exact syntax."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quartz"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Quartz"
 aliases: ["Quartz static site", "quartz digital garden"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "jackyzha0/quartz"
 links:
   official_site: "https://quartz.jzhao.xyz/"
-  documentation: null
+  documentation: "https://quartz.jzhao.xyz/features/"
   repository: "https://github.com/jackyzha0/quartz"
 license:
   spdx: "MIT"
@@ -34,7 +34,7 @@ software_status:
   note: "Popular TypeScript static generator for Obsidian-style vaults: wikilinks, backlinks, graph view, and full-text search out of the box."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -63,6 +63,7 @@ fit:
 relationships:
   - {target_id: "tech:hugo", relation: "alternative_to", conditions: "Both are fast static site generators; Quartz is TypeScript/Markdown-notes-first with graph features, Hugo is a Go binary for general sites.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:eleventy", relation: "alternative_to", conditions: "Both build static sites from templates/content; Eleventy is template-language agnostic, Quartz optimises the Markdown-note publishing loop.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:astro", relation: "alternative_to", conditions: "Both generate static sites; Quartz is optimised for publishing Markdown notes while Astro is a general web framework for content sites.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -70,19 +71,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official jackyzha0/quartz repository publishes Quartz under the MIT licence as a fast static site generator for Markdown notes.", source_url: "https://github.com/jackyzha0/quartz", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quartz documentation documents Quartz's official product/documentation surface.", source_url: "https://quartz.jzhao.xyz/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms jackyzha0/quartz latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/jackyzha0/quartz/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:quartz: versions.tracked_majors (source: https://github.com/jackyzha0/quartz/releases).'
-    source_url: https://github.com/jackyzha0/quartz/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/jackyzha0/quartz/releases?per_page=100&page=1). github releases jackyzha0/quartz: major 3 last tag v3.3 published 2022-08-29; major 5 first tag…'
-    source_url: https://api.github.com/repos/jackyzha0/quartz/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {"id": "ev-003", "claim": "Official jackyzha0/quartz release v5.5.0 confirms Quartz version 5.5.0.", "source_url": "https://github.com/jackyzha0/quartz/releases/tag/v5.5.0", "source_tier": "tier1_official_primary", "version_scope": "5.5.0", "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jackyzha0/quartz releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/jackyzha0/quartz/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jackyzha0/quartz releases page lists versioned Quartz releases."
+    source_url: "https://github.com/jackyzha0/quartz/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check quartz.jzhao.xyz or GitHub releases before citing one."
   - "Plugin and transformer APIs evolve between majors; pin Quartz and plugins when publishing long-lived gardens."

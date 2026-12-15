@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:feathers"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "FeathersJS"
 aliases: ["Feathers"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "typescript", "javascript", "nodejs", "http-framework", "api-first"]
 maintainer: {name: "FeathersJS community", type: "community", url: "https://feathersjs.com"}
 external_ids: {npm_package: "@feathersjs/feathers", purl: "pkg:npm/%40feathersjs/feathers", github_repo: "feathersjs/feathers"}
-links: {official_site: "https://feathersjs.com", documentation: null, repository: "https://github.com/feathersjs/feathers", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://feathersjs.com", documentation: "https://github.com/feathersjs/feathers/blob/HEAD/README.md", repository: "https://github.com/feathersjs/feathers", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -67,6 +67,7 @@ fit:
 relationships:
   - {target_id: "tech:socket-io", relation: "works_with", status: "verified", conditions: "FeathersJS exposes services over Socket.io realtime transports in addition to HTTP.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:express", relation: "works_with", status: "conditional", conditions: "FeathersJS commonly runs its HTTP transport on Express.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nodejs", relation: "requires", status: "verified", conditions: "Feathers is a Node.js framework for building real-time applications with services.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -76,19 +77,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "FeathersJS is distributed under the MIT License in the feathersjs/feathers repository on GitHub.", source_url: "https://github.com/feathersjs/feathers/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official FeathersJS site and guides describe services, hooks, channels, realtime transports, and database adapters.", source_url: "https://feathersjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @feathersjs/feathers latest stable version 5.0.56 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@feathersjs%2ffeathers","source_tier":"tier2_registry_advisory","version_scope":"5.0.56","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official feathersjs/feathers release v5.0.56 confirms latest stable version 5.0.56.","source_url":"https://github.com/feathersjs/feathers/releases/tag/v5.0.56","source_tier":"tier1_official_primary","version_scope":"5.0.56","observed_at":"2026-12-15"}
   - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:feathers: versions.tracked_majors (source: https://github.com/feathersjs/feathers/releases).'
+    claim: 'Official feathersjs/feathers releases page publishes the 5.x release history used for tracked majors.'
     source_url: https://github.com/feathersjs/feathers/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: tier1_official_primary
+    version_scope: 5.x
+    observed_at: "2026-12-15"
   - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1). github releases feathersjs/feathers: major 0 last tag 0.4.0 published 2014-04-08; major 2 fi…'
-    source_url: https://api.github.com/repos/feathersjs/feathers/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    claim: 'Official feathersjs/feathers README documents Feathers services, hooks, and transports.'
+    source_url: https://github.com/feathersjs/feathers/blob/HEAD/README.md
+    source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official FeathersJS releases."
 spec:
