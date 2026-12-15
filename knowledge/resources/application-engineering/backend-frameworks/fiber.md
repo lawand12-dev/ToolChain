@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fiber"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Fiber"
 aliases: ["Fiber Go", "GoFiber"]
@@ -33,11 +33,11 @@ software_status:
   note: "Fiber v2 is widely deployed; check the docs for the current major before starting a project."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "3.7.0"
+  latest_stable: "3.8.0"
   tracked_majors:
     - major: '1'
       status: eol
@@ -60,6 +60,21 @@ fit:
 relationships:
   - {target_id: "tech:go", relation: "works_with", conditions: "Fiber applications are written in Go and built with Go modules.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:redis", relation: "works_with", conditions: "Fiber middleware and cache/session examples commonly integrate Redis-backed storage.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:echo"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fiber and Echo are both Go HTTP frameworks with different routing and middleware designs."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+
+  - target_id: "tech:express"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Fiber deliberately mirrors Express conventions in Go, while Express runs on Node.js."
+    status: "conditional"
+    evidence_ids: ["ev-006", "ev-007"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -77,24 +92,36 @@ evidence:
     source_url: "https://docs.gofiber.io/"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms gofiber/fiber latest stable version 3.7.0 (accessed 2026-12-12)."
-    source_url: https://github.com/gofiber/fiber/releases/tag/v3.7.0
-    source_tier: tier2_registry_advisory
-    version_scope: "3.7.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fiber: versions.tracked_majors (source: https://github.com/gofiber/fiber/releases).'
+  - id: "ev-003"
+    claim: "Official gofiber/fiber release v3.8.0 confirms latest stable version 3.8.0 published 2026-12-14."
+    source_url: https://github.com/gofiber/fiber/releases/tag/v3.8.0
+    source_tier: "tier1_official_primary"
+    version_scope: "3.8.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official gofiber/fiber releases publish the 3.x release history used for tracked majors."
     source_url: https://github.com/gofiber/fiber/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/gofiber/fiber/releases?per_page=100&page=1). github releases gofiber/fiber: major 1 last tag v1.14.6 published 2020-09-11; major 3 first tag v3…'
-    source_url: https://api.github.com/repos/gofiber/fiber/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official gofiber/fiber releases list the 3.x line as current."
+    source_url: https://github.com/gofiber/fiber/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Fiber documentation describes Fiber as an Express-inspired web framework built on Fasthttp."
+    source_url: https://docs.gofiber.io/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Express documentation describes Express as a minimal and flexible Node.js web framework."
+    source_url: https://expressjs.com/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   domain: "http_web_backend"

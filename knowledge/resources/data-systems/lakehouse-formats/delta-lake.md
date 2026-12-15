@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:delta-lake
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: "Delta Lake"
 aliases: ["Delta"]
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -73,6 +73,21 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "DuckDB can query Delta Lake tables on object storage through its Delta extension.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both serve analytical queries; Delta Lake is an open format over Parquet while ClickHouse is a columnar database itself.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:spark"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Spark reads and writes Delta Lake tables through the Delta Spark connector."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+
+  - target_id: "tech:flink"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flink reads and writes Delta tables through the Flink connector built on Delta Standalone."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -85,21 +100,32 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Delta Lake GitHub repository publishes Delta Lake under the Apache License 2.0.", source_url: "https://github.com/delta-io/delta", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Delta Lake documentation covers transactions, schema enforcement, time travel, and table management.", source_url: "https://docs.delta.io/latest/index.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms delta-io/delta latest stable version 4.5.0 (accessed 2026-12-12).","source_url":"https://github.com/delta-io/delta/releases/tag/v4.5.0","source_tier":"tier2_registry_advisory","version_scope":"4.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:delta-lake: versions.tracked_majors (source: https://github.com/delta-io/delta/releases).'
+  - {id: "ev-003", claim: "Official delta-io/delta release v4.5.0 confirms latest stable version 4.5.0 published 2026-12-12.", source_url: https://github.com/delta-io/delta/releases/tag/v4.5.0, source_tier: "tier1_official_primary", version_scope: "4.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official delta-io/delta releases publish the 4.x release history used for tracked majors."
     source_url: https://github.com/delta-io/delta/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/delta-io/delta/releases?per_page=100&page=1). github releases delta-io/delta: major 0 last tag v0.8.0 published 2021-02-05; major 2 first tag v…'
-    source_url: https://api.github.com/repos/delta-io/delta/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official delta-io/delta releases list the 4.x line as current."
+    source_url: https://github.com/delta-io/delta/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Delta Lake quick-start documentation describes reading and writing Delta tables with Apache Spark."
+    source_url: https://docs.delta.io/latest/quick-start.html
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Delta Standalone documentation notes a Flink sink/source connector in the Delta Lake repository."
+    source_url: https://docs.delta.io/latest/delta-standalone.html
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Delta protocol feature support per engine and cloud-service differences were not verified in this record."
 spec:
   resource_subtype: "open_standard"
@@ -145,7 +171,7 @@ print(delta.history().show())
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- `latest_stable` is pinned to 4.5.0 from the official delta-io/delta release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -153,4 +179,4 @@ print(delta.history().show())
 | `ev-001` | GitHub repository | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
 
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Delta protocol feature support per engine and cloud-service differences were not verified in this record.
+**Unknowns:** Delta protocol feature support per engine and cloud-service differences were not verified in this record.

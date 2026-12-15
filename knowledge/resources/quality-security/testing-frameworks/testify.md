@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testify"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "testify (Go)"
 aliases: ["stretchr/testify"]
@@ -38,7 +38,7 @@ software_status:
   note: "Adopt assert/require per package; reaching for testify/mock everywhere can hide simpler interface-based tests."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -73,6 +73,14 @@ relationships:
     conditions: "Choose testify assertions/mocks over plain standard-library testing helpers."
     status: "conditional"
     evidence_ids: ["ev-002"]
+
+  - target_id: "tech:golangci-lint"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "golangci-lint includes the testifylint analyzer to enforce testify usage conventions in CI."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -92,20 +100,25 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms stretchr/testify latest stable version 1.12.1 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official stretchr/testify release v1.12.1 confirms latest stable version 1.12.1 published 2026-08-19."
     source_url: https://github.com/stretchr/testify/releases/tag/v1.12.1
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "1.12.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:testify: versions.tracked_majors (source: https://proxy.golang.org/github.com/stretchr/testify/@v/list).'
-    source_url: https://proxy.golang.org/github.com/stretchr/testify/@v/list
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official stretchr/testify releases publish the 1.x release history used for tracked majors."
+    source_url: https://github.com/stretchr/testify/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official golangci-lint documentation lists the testifylint analyzer, which checks testify assertions and usage."
+    source_url: https://golangci-lint.run/docs/linters/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable testify version was not pinned in this entry; check GitHub releases before pinning in go.mod."
   - "Whether a package should use assert, require, mock, or suite needs per-company or per-repository conventions."
 spec:
   package_ecosystem: "go"
@@ -165,8 +178,8 @@ Run the tests with `go test ./...`.
 - Pin testify in go.mod/go.sum and review upgrades like any dependency.
 
 ## Version notes
-- testify releases are not pinned here; verify the version required by your Go toolchain before upgrading.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- Pin the same testify version across go.mod and CI so assertion behavior stays consistent.
+- `latest_stable` is pinned to 1.12.1 from the official stretchr/testify release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -174,4 +187,4 @@ Run the tests with `go test ./...`.
 | `ev-001` | testify is released on GitHub under the MIT license. | https://github.com/stretchr/testify | 2026-12-11 |
 | `ev-002` | The testify Go package documentation describes the assert, require, mock, and suite subpackages. | https://pkg.go.dev/github.com/stretchr/testify | 2026-12-11 |
 
-**Unknowns:** Exact latest stable testify version was not pinned in this entry; check GitHub releases before pinning in go.mod. Whether a package should use assert, require, mock, or suite needs per-company or per-repository conventions.
+**Unknowns:** Whether a package should use assert, require, mock, or suite needs per-company or per-repository conventions.

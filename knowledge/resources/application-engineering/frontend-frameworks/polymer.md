@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:polymer"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Polymer"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: "Polymer is archived/superseded: Google moved web-component guidance to Lit, and new projects should not start on Polymer 3."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -57,6 +57,13 @@ fit:
 relationships:
   - {target_id: "tech:lit", relation: "alternative_to", status: "conditional", conditions: "Lit is the maintained successor library for web components from the Polymer team lineage.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "Polymer 3 codebases may use TypeScript or plain JavaScript modules.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vue can render and bind custom elements produced by Polymer because both use browser Web Components APIs."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -66,15 +73,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Polymer/polymer repository distributes Polymer under the BSD-3-Clause License.", source_url: "https://github.com/Polymer/polymer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Polymer documentation covers Polymer 3 custom elements, properties, and data binding.", source_url: "https://www.polymer-project.org/3.0/docs/devguide/custom-elements", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @polymer/polymer latest stable version 3.5.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@polymer%2fpolymer","source_tier":"tier2_registry_advisory","version_scope":"3.5.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:polymer: versions.tracked_majors (source: https://registry.npmjs.org/%40polymer%2Fpolymer).'
-    source_url: https://registry.npmjs.org/%40polymer%2Fpolymer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official Polymer/polymer release v3.5.2 confirms latest stable version 3.5.2 published 2024-10-07.", source_url: https://github.com/Polymer/polymer/releases/tag/v3.5.2, source_tier: "tier1_official_primary", version_scope: "3.5.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Polymer/polymer releases publish the 3.x release history."
+    source_url: https://github.com/Polymer/polymer/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Vue documentation describes consuming and interoperating with custom elements produced by Web Components libraries."
+    source_url: https://vuejs.org/guide/extras/web-components.html
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Polymer version was not verified in this revision; check official Polymer releases."
   - "Exact final Polymer 3 patch versions were not pinned; check the Polymer releases before maintaining legacy apps."
 spec:
   package_ecosystem: "npm"
@@ -132,4 +144,4 @@ Use `<my-greeter name="team"></my-greeter>` in pages that still run Polymer.
 |:---|:---|:---|:---|
 | `ev-001` | The Polymer/polymer repository distributes Polymer under the BSD-3-Clause License. | https://github.com/Polymer/polymer | 2026-12-11 |
 | `ev-002` | Official Polymer documentation covers Polymer 3 custom elements, properties, and data binding. | https://www.polymer-project.org/3.0/docs/devguide/custom-elements | 2026-12-11 |
-**Unknowns:** Exact latest stable Polymer version was not verified in this revision; check official Polymer releases. Exact final Polymer 3 patch versions were not pinned; check the Polymer releases before maintaining legacy apps.
+**Unknowns:** Exact final Polymer 3 patch versions were not pinned; check the Polymer releases before maintaining legacy apps.

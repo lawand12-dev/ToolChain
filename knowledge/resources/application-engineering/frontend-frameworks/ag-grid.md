@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ag-grid"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "AG Grid"
 aliases:
@@ -42,7 +42,7 @@ pricing:
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Licence split matters: ag-grid-community is MIT; ag-grid-enterprise features are commercially licensed separately."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: "2026-12-15", review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "37.0.0", lts: null, tracked_majors: [{"major": "37", "status": "current", "released_at": "2026-12-09"}]}
 fit:
   use_when:
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "AG Grid ships ag-grid-react bindings used for React data grids with column definitions and grid APIs.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tanstack-query", relation: "works_with", status: "conditional", conditions: "TanStack Query can fetch/paginate row data that AG Grid renders with client- or server-side row models.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vue"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AG Grid ships Vue bindings so the grid can render row data fetched by Vue application code."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -65,14 +72,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "AG Grid official site describes a free open-source (Community, MIT) data grid library used with React, Angular, Vue, and JavaScript.", source_url: "https://www.ag-grid.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "ag-grid/ag-grid repository and docs describe Community vs Enterprise feature split for the JavaScript data grid.", source_url: "https://www.ag-grid.com/javascript-data-grid/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms ag-grid-community latest stable version 37.0.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ag-grid-community","source_tier":"tier2_registry_advisory","version_scope":"37.0.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (37) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/ag-grid-community", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official ag-grid/ag-grid release release-37.0.0 confirms latest stable version 37.0.0 published 2026-12-09.", source_url: https://github.com/ag-grid/ag-grid/releases/tag/release-37.0.0, source_tier: "tier1_official_primary", version_scope: "37.0.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official ag-grid/ag-grid releases publish the 37.x release history used for tracked majors.", source_url: https://github.com/ag-grid/ag-grid/releases, source_tier: "tier1_official_primary", version_scope: "37.x", observed_at: "2026-12-15"}
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:ag-grid: pricing.tiers (source: https://www.ag-grid.com/license-pricing/).'
     source_url: https://www.ag-grid.com/license-pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Official AG Grid documentation provides Vue data grid bindings and integration guidance."
+    source_url: https://www.ag-grid.com/vue-data-grid/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Current Enterprise pricing tiers and per-developer terms were not pinned; check the official pricing page."
   - "Which advanced features sit in Enterprise vs Community changes per release; verify per feature before adopting."
@@ -132,7 +145,7 @@ export function OrdersGrid() {
 
 ## Version notes
 - Pin ag-grid-community (and framework wrapper) versions together; AG Grid majors carry theming/API migrations.
-- `latest_stable` is intentionally null in this revision (partially_verified, 2026-12-11); confirm the current release on the official repository/docs before pinning.
+- `latest_stable` is pinned to 37.0.0 from the official ag-grid/ag-grid release tag (2026-12-09).
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

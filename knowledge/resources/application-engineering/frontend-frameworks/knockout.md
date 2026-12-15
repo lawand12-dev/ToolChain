@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:knockout"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Knockout.js"
 aliases: ["Knockout"]
@@ -29,7 +29,7 @@ software_status:
   note: "Upstream project is in maintenance mode with infrequent releases; new projects usually prefer actively maintained reactive frameworks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "alternative_to", status: "conditional", conditions: "React is the actively maintained component-model alternative for new browser UIs; Knockout binds a view model to the DOM.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "alternative_to", status: "conditional", conditions: "Vue provides actively maintained reactivity and components; Knockout is the legacy observables-and-bindings approach.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:angularjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AngularJS and Knockout both use two-way binding to DOM templates; AngularJS provides a fuller MVC framework while Knockout focuses on observables."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,10 +64,10 @@ security:
 evidence:
   - {id: "ev-001", claim: "Knockout.js is distributed under the MIT License in the knockout/knockout repository on GitHub.", source_url: "https://github.com/knockout/knockout", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Knockout documentation introduces observables, computed observables, declarative bindings, and applyBindings setup.", source_url: "https://knockoutjs.com/documentation/introduction.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms knockout latest stable version 3.5.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/knockout","source_tier":"tier2_registry_advisory","version_scope":"3.5.3","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/knockout", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official knockout/knockout release v3.5.3 confirms latest stable version 3.5.3 published 2026-03-25.", source_url: https://github.com/knockout/knockout/releases/tag/v3.5.3, source_tier: "tier1_official_primary", version_scope: "3.5.3", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official knockout/knockout releases publish the 3.x release history used for tracked majors.", source_url: https://github.com/knockout/knockout/releases, source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official AngularJS documentation describes its declarative templates, controllers, and two-way data binding.", source_url: https://docs.angularjs.org/guide/introduction, source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
 unknowns:
-  - "Exact latest stable Knockout version and release cadence were not pinned in this revision; check the official Knockout releases."
   - "TypeScript type-package maintenance status was not verified in this revision."
 spec:
   package_ecosystem: "npm"
@@ -126,4 +133,4 @@ Bind a view model to the DOM with an observable and a text binding:
 | `ev-001` | Knockout.js is distributed under the MIT License in the knockout/knockout repository on GitHub. | https://github.com/knockout/knockout | 2026-12-11 |
 | `ev-002` | Official Knockout documentation introduces observables, computed observables, declarative bindings, and applyBindings setup. | https://knockoutjs.com/documentation/introduction.html | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Knockout version and release cadence were not pinned in this revision; check the official Knockout releases. TypeScript type-package maintenance status was not verified in this revision.
+**Unknowns:** TypeScript type-package maintenance status was not verified in this revision.

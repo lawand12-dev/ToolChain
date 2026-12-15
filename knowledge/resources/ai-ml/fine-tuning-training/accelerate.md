@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:accelerate"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Accelerate (HF)"
 aliases: ["huggingface-accelerate"]
@@ -42,7 +42,7 @@ software_status:
   note: "Thin abstraction over PyTorch/HF distributed launchers (single/multi-GPU, mixed precision, checkpointing)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -151,12 +151,12 @@ evidence:
   - {"id": "ev-002", "claim": "Official Accelerate documentation covers the Accelerator API, mixed precision, distributed training, and checkpointing.", "source_url": "https://huggingface.co/docs/accelerate/index", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim": "Official huggingface/accelerate GitHub releases page lists v1.16.0 as its first release block (released 16 Nov), confirming latest stable version 1.16.0 (Latest badge not asserted).","source_url": "https://github.com/huggingface/accelerate/releases","source_tier":"tier1_official_primary","version_scope":"1.16.0","observed_at": "2026-12-13"}
   - {"id": "ev-004", "claim": "Official huggingface/accelerate GitHub release v1.0.0 published 2024-10-07 confirms tracked major 1 released_at 2024-10-07.", "source_url": "https://github.com/huggingface/accelerate/releases/tag/v1.0.0", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-13"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:accelerate: links.documentation (source: https://github.com/huggingface/accelerate).'
-    source_url: https://github.com/huggingface/accelerate
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official Hugging Face Accelerate documentation is the project documentation linked from the huggingface/accelerate repository."
+    source_url: https://huggingface.co/docs/accelerate/index
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: "Official huggingface/accelerate setup.py at tag v1.16.0 declares numpy>=1.17 as a core dependency."
     source_url: https://github.com/huggingface/accelerate/blob/v1.16.0/setup.py

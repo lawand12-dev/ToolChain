@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:gorm
-record_revision: 1
+record_revision: 2
 kind: library
 name: "GORM"
 summary: "Object-relational mapper for Go providing CRUD, associations, migrations, and hooks over SQL databases with developer-friendly APIs."
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "GORM commonly targets PostgreSQL through its dedicated driver in Go services.", evidence_ids: ["ev-002"]}
   - {target_id: tech:sqlite, relation: works_with, status: conditional, conditions: "GORM supports SQLite for embedded applications and local development data access.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mysql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GORM connects to MySQL through its official MySQL driver."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -72,15 +79,20 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "GORM GitHub repository publishes the Go ORM under the MIT License.", source_url: "https://github.com/go-gorm/gorm", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official GORM documentation describes models, CRUD, associations, migrations, and database drivers.", source_url: "https://gorm.io/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms go-gorm/gorm latest stable version 1.31.2 (accessed 2026-12-12).","source_url":"https://github.com/go-gorm/gorm/releases/tag/v1.31.2","source_tier":"tier2_registry_advisory","version_scope":"1.31.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gorm: versions.tracked_majors (source: https://proxy.golang.org/gorm.io/gorm/@v/list).'
-    source_url: https://proxy.golang.org/gorm.io/gorm/@v/list
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official go-gorm/gorm release v1.31.2 confirms latest stable version 1.31.2 published 2026-06-25.", source_url: https://github.com/go-gorm/gorm/releases/tag/v1.31.2, source_tier: "tier1_official_primary", version_scope: "1.31.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official go-gorm/gorm releases publish the 1.x release history used for tracked majors."
+    source_url: https://github.com/go-gorm/gorm/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official GORM documentation provides a MySQL driver and connection configuration for MySQL databases."
+    source_url: https://gorm.io/docs/connecting_to_the_database.html
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact driver behavior differs per database and driver versions were not verified in this record."
 spec:
   package_ecosystem: "Go"
@@ -127,7 +139,7 @@ db.Create(&User{Email: "ada@example.com"})
 - Review dependencies and pin versions in lockfiles; keep credentials out of source control.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- `latest_stable` is pinned to 1.31.2 from the official go-gorm/gorm release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -135,4 +147,4 @@ db.Create(&User{Email: "ada@example.com"})
 | `ev-001` | GitHub repository or official product page | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
 
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Exact driver behavior differs per database and driver versions were not verified in this record.
+**Unknowns:** Exact driver behavior differs per database and driver versions were not verified in this record.

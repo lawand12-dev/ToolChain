@@ -9453,6 +9453,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Actix Web runs on the Tokio asynchronous runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -9974,6 +9985,17 @@
         "conditions": "TanStack Query can fetch/paginate row data that AG Grid renders with client- or server-side row models.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AG Grid ships Vue bindings so the grid can render row data fetched by Vue application code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],
@@ -13254,9 +13276,35 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vue is an actively maintained component framework; AngularJS binds scopes and directives to DOM templates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:knockout",
+        "target_id": "tech:angularjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AngularJS and Knockout both use two-way binding to DOM templates; AngularJS provides a fuller MVC framework while Knockout focuses on observables.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:animejs": {
     "outgoing": [
@@ -21629,6 +21677,28 @@
         "evidence_ids": [
           "ev-004"
         ]
+      },
+      {
+        "target_id": "tech:hyper",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum builds its HTTP stack on hyper.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is a Rust crate consumed through Cargo and a Rust toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
       }
     ],
     "incoming": [
@@ -24616,6 +24686,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source 3D engines; Bevy targets native Rust with an ECS-first design while three.js targets browser JavaScript rendering.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
     "incoming": []
@@ -26835,6 +26917,32 @@
         ]
       },
       {
+        "source_id": "tech:notte",
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browsers for AI agents; Notte provides cloud sessions and browser functions while Browser Use focuses on stealth browser infrastructure.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007",
+          "ev-008"
+        ]
+      },
+      {
+        "source_id": "tech:skyvern",
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browsers for AI agents; Browser Use provides hosted stealth browser infrastructure while Skyvern runs open-source LLM/vision workflows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:zendriver",
         "target_id": "tech:browser-use",
         "relation": "alternative_to",
@@ -28390,6 +28498,19 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nikto",
+        "target_id": "tech:burp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Burp Suite and ZAP are both web security testing proxies with scanning capabilities.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005",
+          "ev-006"
         ]
       }
     ]
@@ -30955,6 +31076,18 @@
         ]
       },
       {
+        "source_id": "tech:hatchet",
+        "target_id": "tech:celery",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hatchet and Celery both run background tasks; Hatchet adds a Postgres-backed durable workflow engine and UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:kombu",
         "target_id": "tech:celery",
         "relation": "works_with",
@@ -32123,6 +32256,28 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkov scans Terraform plans and configurations for misconfigurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkov scans Kubernetes manifests for misconfigurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -49855,6 +50010,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Delta Lake tables through the Delta Spark connector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:flink",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink reads and writes Delta tables through the Flink connector built on Delta Standalone.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": [
@@ -57652,9 +57829,35 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:fiber",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Echo and Fiber are both Go HTTP frameworks; Echo uses net/http while Fiber builds on Fasthttp.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:fiber",
+        "target_id": "tech:echo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fiber and Echo are both Go HTTP frameworks with different routing and middleware designs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:eclipse": {
     "outgoing": [
@@ -62281,6 +62484,19 @@
         ]
       },
       {
+        "source_id": "tech:fiber",
+        "target_id": "tech:express",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fiber deliberately mirrors Express conventions in Go, while Express runs on Node.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006",
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:firebase-tools",
         "target_id": "tech:express",
         "relation": "requires",
@@ -65297,6 +65513,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:nikto",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ffuf and Nikto both probe web servers; ffuf fuzzes user-supplied wordlists while Nikto runs a fixed server-check database.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -65333,9 +65561,47 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:echo",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fiber and Echo are both Go HTTP frameworks with different routing and middleware designs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:express",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Fiber deliberately mirrors Express conventions in Go, while Express runs on Node.js.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-006",
+          "ev-007"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:echo",
+        "target_id": "tech:fiber",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Echo and Fiber are both Go HTTP frameworks; Echo uses net/http while Fiber builds on Fasthttp.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:fiftyone": {
     "outgoing": [
@@ -67668,6 +67934,18 @@
         ]
       },
       {
+        "source_id": "tech:delta-lake",
+        "target_id": "tech:flink",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink reads and writes Delta tables through the Flink connector built on Delta Standalone.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:iceberg",
         "target_id": "tech:flink",
         "relation": "works_with",
@@ -67697,6 +67975,19 @@
         "conditions": "Both process unbounded streams with state; ksqlDB uses streaming SQL over Kafka while Flink is a general dataflow engine.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:materialize",
+        "target_id": "tech:flink",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run continuous SQL over changing data; Materialize maintains incrementally updated views from sources while Flink is a general stream-processing runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007",
+          "ev-008"
         ]
       },
       {
@@ -75503,6 +75794,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:testify",
+        "target_id": "tech:golangci-lint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "golangci-lint includes the testifylint analyzer to enforce testify usage conventions in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ]
   },
@@ -76542,6 +76845,17 @@
         "conditions": "GORM supports SQLite for embedded applications and local development data access.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GORM connects to MySQL through its official MySQL driver.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -80923,6 +81237,28 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hatchet Lite self-hosting stores task and workflow state in PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
+        "target_id": "tech:celery",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hatchet and Celery both run background tasks; Hatchet adds a Postgres-backed durable workflow engine and UI.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007"
+        ]
       }
     ],
     "incoming": []
@@ -85111,6 +85447,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:axum",
+        "target_id": "tech:hyper",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum builds its HTTP stack on hyper.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:hyperframe",
         "target_id": "tech:hyper",
         "relation": "works_with",
@@ -89210,6 +89558,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer supports OSS-Fuzz for continuous JVM fuzzing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       }
     ],
@@ -94326,6 +94685,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:angularjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AngularJS and Knockout both use two-way binding to DOM templates; AngularJS provides a fuller MVC framework while Knockout focuses on observables.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -95589,6 +95960,18 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:checkov",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkov scans Kubernetes manifests for misconfigurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -98956,6 +99339,30 @@
         "conditions": "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:quill",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Quill packages a WYSIWYG editor while Lexical exposes a headless node/transformer core.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:tiptap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are headless extensible editor frameworks; Lexical comes from Meta with React bindings while Tiptap builds on ProseMirror.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       }
     ],
@@ -106414,6 +106821,18 @@
         "conditions": "Materialize ingests PostgreSQL logical replication changes as a source for streaming SQL.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:flink",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both run continuous SQL over changing data; Materialize maintains incrementally updated views from sources while Flink is a general stream-processing runtime.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007",
+          "ev-008"
         ]
       }
     ],
@@ -114459,6 +114878,18 @@
         ]
       },
       {
+        "source_id": "tech:gorm",
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "GORM connects to MySQL through its official MySQL driver.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:heidisql",
         "target_id": "tech:mysql",
         "relation": "works_with",
@@ -114631,6 +115062,18 @@
         "conditions": "sqlboiler supports MySQL drivers when generating models from a live MySQL schema.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:sqlc",
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "sqlc generates typed Go code from MySQL schemas and queries using its MySQL engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -118335,9 +118778,46 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:owasp-zap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nikto and ZAP both scan web servers for security issues; ZAP adds an intercepting proxy and interactive testing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:burp",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Burp Suite and ZAP are both web security testing proxies with scanning capabilities.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-005",
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:ffuf",
+        "target_id": "tech:nikto",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "ffuf and Nikto both probe web servers; ffuf fuzzes user-supplied wordlists while Nikto runs a fixed server-check database.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:whatweb",
         "target_id": "tech:nikto",
@@ -121422,9 +121902,46 @@
         "evidence_ids": [
           "ev-001"
         ]
+      },
+      {
+        "target_id": "tech:playwright",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Notte can connect an existing Playwright script to a browser session over CDP.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browsers for AI agents; Notte provides cloud sessions and browser functions while Browser Use focuses on stealth browser infrastructure.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-007",
+          "ev-008"
+        ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:skyvern",
+        "target_id": "tech:notte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide browser automation platforms for AI agents with cloud sessions and agent functions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      }
+    ]
   },
   "tech:novita": {
     "outgoing": [
@@ -130598,6 +131115,18 @@
         ]
       },
       {
+        "source_id": "tech:jazzer",
+        "target_id": "tech:oss-fuzz",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Jazzer supports OSS-Fuzz for continuous JVM fuzzing.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:libfuzzer",
         "target_id": "tech:oss-fuzz",
         "relation": "works_with",
@@ -131256,6 +131785,19 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:nikto",
+        "target_id": "tech:owasp-zap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Nikto and ZAP both scan web servers for security issues; ZAP adds an intercepting proxy and interactive testing.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       },
       {
@@ -139711,6 +140253,18 @@
         ]
       },
       {
+        "source_id": "tech:notte",
+        "target_id": "tech:playwright",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Notte can connect an existing Playwright script to a browser session over CDP.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-007"
+        ]
+      },
+      {
         "source_id": "tech:playwright-stealth",
         "target_id": "tech:playwright",
         "relation": "integrates_with",
@@ -140998,6 +141552,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vue can render and bind custom elements produced by Polymer because both use browser Web Components APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
     "incoming": []
@@ -141820,6 +142386,18 @@
         "conditions": "Hasura connects to PostgreSQL data sources and generates GraphQL over tracked tables.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:hatchet",
+        "target_id": "tech:postgresql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Hatchet Lite self-hosting stores task and workflow state in PostgreSQL.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -159258,6 +159836,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:lexical",
+        "target_id": "tech:quill",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Quill packages a WYSIWYG editor while Lexical exposes a headless node/transformer core.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:tiptap",
         "target_id": "tech:quill",
         "relation": "alternative_to",
@@ -171065,6 +171656,18 @@
         ]
       },
       {
+        "source_id": "tech:axum",
+        "target_id": "tech:rust",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Axum is a Rust crate consumed through Cargo and a Rust toolchain.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002"
+        ]
+      },
+      {
         "source_id": "tech:bevy",
         "target_id": "tech:rust",
         "relation": "requires",
@@ -179338,6 +179941,30 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:browser-use",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both automate browsers for AI agents; Browser Use provides hosted stealth browser infrastructure while Skyvern runs open-source LLM/vision workflows.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:notte",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both provide browser automation platforms for AI agents with cloud sessions and agent functions.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
       }
     ],
     "incoming": []
@@ -181264,6 +181891,18 @@
         "conditions": "Databricks runs Apache Spark clusters as its processing engine under managed workspace orchestration.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:delta-lake",
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Delta Lake tables through the Delta Spark connector.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
         ]
       },
       {
@@ -183348,6 +183987,17 @@
         "conditions": "sqlc supports SQLite schemas and queries for embedded applications.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mysql",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "sqlc generates typed Go code from MySQL schemas and queries using its MySQL engine.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -191825,6 +192475,18 @@
         ]
       },
       {
+        "source_id": "tech:checkov",
+        "target_id": "tech:terraform",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Checkov scans Terraform plans and configurations for misconfigurations.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:contabo",
         "target_id": "tech:terraform",
         "relation": "works_with",
@@ -192494,6 +193156,17 @@
         "status": "conditional",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:golangci-lint",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "golangci-lint includes the testifylint analyzer to enforce testify usage conventions in CI.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       }
     ],
@@ -193334,6 +194007,19 @@
         ]
       },
       {
+        "source_id": "tech:bevy",
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are open-source 3D engines; Bevy targets native Rust with an ECS-first design while three.js targets browser JavaScript rendering.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:camera-controls",
         "target_id": "tech:threejs",
         "relation": "requires",
@@ -194078,6 +194764,19 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:lexical",
+        "target_id": "tech:tiptap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are headless extensible editor frameworks; Lexical comes from Meta with React bindings while Tiptap builds on ProseMirror.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:quill",
         "target_id": "tech:tiptap",
         "relation": "alternative_to",
@@ -194674,6 +195373,18 @@
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:actix-web",
+        "target_id": "tech:tokio",
+        "relation": "requires",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Actix Web runs on the Tokio asynchronous runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
       {
         "source_id": "tech:anyhow",
         "target_id": "tech:tokio",
@@ -210267,6 +210978,18 @@
         ]
       },
       {
+        "source_id": "tech:ag-grid",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "AG Grid ships Vue bindings so the grid can render row data fetched by Vue application code.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-006"
+        ]
+      },
+      {
         "source_id": "tech:alpinejs",
         "target_id": "tech:vue",
         "relation": "alternative_to",
@@ -210288,6 +211011,19 @@
         "status": "verified",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:angularjs",
+        "target_id": "tech:vue",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vue is an actively maintained component framework; AngularJS binds scopes and directives to DOM templates.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       },
       {
@@ -210482,6 +211218,19 @@
         "conditions": "Pinia stores are built on Vue 3 reactivity and installed as a Vue plugin.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:polymer",
+        "target_id": "tech:vue",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Vue can render and bind custom elements produced by Polymer because both use browser Web Components APIs.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-005"
         ]
       },
       {

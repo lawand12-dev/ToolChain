@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nikto"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Nikto"
 aliases: ["nikto2"]
@@ -38,7 +38,7 @@ software_status:
   note: "Thousands of checks against a server's web root and configuration, with tuning/outfile options for assessments."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -66,6 +66,20 @@ relationships:
     conditions: "Compare Nikto web-server checks with Nuclei template-based vulnerability scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:owasp-zap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Nikto and ZAP both scan web servers for security issues; ZAP adds an intercepting proxy and interactive testing."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+  - target_id: "tech:burp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Burp Suite and ZAP are both web security testing proxies with scanning capabilities."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -85,20 +99,31 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms sullo/nikto latest stable version 2.6.1 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official sullo/nikto release 2.6.1 confirms latest stable version 2.6.1 published 2026-07-31."
     source_url: https://github.com/sullo/nikto/releases/tag/2.6.1
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "2.6.1"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:nikto: versions.tracked_majors (source: https://github.com/sullo/nikto/releases).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official sullo/nikto releases publish the 2.x release history used for tracked majors."
     source_url: https://github.com/sullo/nikto/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official OWASP ZAP documentation describes ZAP as a web application security scanner and proxy."
+    source_url: https://www.zaproxy.org/docs/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official PortSwigger Burp documentation describes Burp Suite as a web security testing toolkit."
+    source_url: https://portswigger.net/burp/documentation
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Nikto version was not pinned in this entry; check GitHub releases before pinning."
   - "Nikto's check database updates over time; pin versions for comparable assessment results."
 spec:
   interface: "cli"
@@ -150,7 +175,7 @@ Tune with `-useragent`, `-evasion`, or host exclusions per your authorised rules
 
 ## Version notes
 - Nikto releases/check databases evolve slowly; pin the clone revision used for an assessment and record it in the report.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- `latest_stable` is pinned to 2.6.1 from the official sullo/nikto release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -158,4 +183,4 @@ Tune with `-useragent`, `-evasion`, or host exclusions per your authorised rules
 | `ev-001` | Nikto is released on GitHub under the GPL-2.0 license. | https://github.com/sullo/nikto | 2026-12-11 |
 | `ev-002` | The Nikto repository documentation describes running Nikto against web servers to check for dangerous files and misconfigurations. | https://github.com/sullo/nikto/blob/master/README.md | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Nikto version was not pinned in this entry; check GitHub releases before pinning. Nikto's check database updates over time; pin versions for comparable assessment results.
+**Unknowns:** Nikto's check database updates over time; pin versions for comparable assessment results.

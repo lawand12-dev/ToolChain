@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:notte"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Notte"
 aliases: ["Notte Labs", "nottelabs/notte"]
@@ -52,11 +52,11 @@ software_status:
   note: "Hosted platform is the primary product and rolls continuously; the OSS repo latest release is recorded under versions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "1.10.34"
+  latest_stable: "1.10.35"
   lts: null
   tracked_majors:
     - major: '1'
@@ -84,6 +84,20 @@ relationships:
     conditions: "Both provide cloud browsers; Notte adds AI agents/functions, persona identities, secret vaults, and the Anything API."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:playwright"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Notte can connect an existing Playwright script to a browser session over CDP."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:browser-use"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both automate browsers for AI agents; Notte provides cloud sessions and browser functions while Browser Use focuses on stealth browser infrastructure."
+    status: "conditional"
+    evidence_ids: ["ev-007", "ev-008"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -110,17 +124,35 @@ evidence:
     version_scope: null
     observed_at: "2026-12-12"
   - id: "ev-004"
-    claim: "The nottelabs/notte GitHub LICENSE is Server Side Public License 1.0 (SSPL-1.0), and GitHub releases latest resolves to tag v1.10.34."
-    source_url: "https://raw.githubusercontent.com/nottelabs/notte/main/LICENSE"
+    claim: "The nottelabs/notte GitHub LICENSE is Server Side Public License 1.0 (SSPL-1.0)."
+    source_url: https://raw.githubusercontent.com/nottelabs/notte/main/LICENSE
     source_tier: "tier1_official_primary"
-    version_scope: "1.10.34"
-    observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:notte: versions.tracked_majors (source: https://github.com/nottelabs/notte/releases).'
-    source_url: https://github.com/nottelabs/notte/releases
-    source_tier: tier2_registry_advisory
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official nottelabs/notte releases publish the 1.x release history used for tracked majors."
+    source_url: https://github.com/nottelabs/notte/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official nottelabs/notte release v1.10.35 confirms latest stable version 1.10.35 published 2026-12-13."
+    source_url: https://github.com/nottelabs/notte/releases/tag/v1.10.35
+    source_tier: "tier1_official_primary"
+    version_scope: "1.10.35"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Notte documentation describes controlling browsers with Playwright over CDP and integrating Browser Use."
+    source_url: https://docs.notte.cc/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Browser Use documentation describes stealth browser infrastructure and hosted agents for AI browser automation."
+    source_url: https://docs.browser-use.com/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted platform and OSS component versions move independently; full Enterprise terms, regions, and replay-retention defaults were not pinned here."
 spec:
@@ -174,7 +206,7 @@ Start a cloud session, use personas/vaults for authenticated flows, and package 
 - Notte lists SOC 2 Type II, ISO 27001, GDPR, and HIPAA on its site; confirm scope in its trust/security pages.
 
 ## Version notes
-- `latest_stable: 1.10.34` is the latest GitHub release of the `nottelabs/notte` repository observed 2026-12-12; the hosted service itself rolls continuously.
+- `latest_stable: 1.10.35` is the latest GitHub release of the `nottelabs/notte` repository observed 2026-12-15; the hosted service itself rolls continuously.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -182,6 +214,6 @@ Start a cloud session, use personas/vaults for authenticated flows, and package 
 | `ev-001` | Cloud sessions, functions, personas, vaults, MCP | notte.cc | 2026-12-12 |
 | `ev-002` | Free $0, Developer $20/mo, Startup $100/mo credits | notte.cc/pricing | 2026-12-12 |
 | `ev-003` | YC Summer 2025 company page | ycombinator.com/companies/notte | 2026-12-12 |
-| `ev-004` | SSPL-1.0 LICENSE; latest release v1.10.34 | GitHub nottelabs/notte | 2026-12-12 |
+| `ev-004` | SSPL-1.0 LICENSE | GitHub nottelabs/notte | 2026-12-15 |
 
 **Unknowns:** Enterprise terms, region list, and replay-retention defaults were not pinned here; hosted service and repo releases move independently.

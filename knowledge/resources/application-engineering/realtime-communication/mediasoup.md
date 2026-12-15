@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mediasoup"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "mediasoup"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -83,12 +83,12 @@ evidence:
   - {id: "ev-001", claim: "mediasoup is distributed under the ISC License in the versatica/mediasoup repository on GitHub.", source_url: "https://github.com/versatica/mediasoup/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official mediasoup v3 documentation describes Workers, Routers, Transports, Producers, and Consumers for Node.js WebRTC applications.", source_url: "https://mediasoup.org/documentation/v3/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim": "Official versatica/mediasoup GitHub releases page lists 3.34.1 as its first 3.x block (overall Latest badge is on rust-0.36.0, not asserted).","source_url": "https://github.com/versatica/mediasoup/releases","source_tier":"tier1_official_primary","version_scope":"3.34.1","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mediasoup: versions.tracked_majors (source: https://registry.npmjs.org/mediasoup).'
-    source_url: https://registry.npmjs.org/mediasoup
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official versatica/mediasoup tags publish the 3.x release line used for tracked majors."
+    source_url: https://github.com/versatica/mediasoup/tags
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "Official versatica/mediasoup package.json at tag 3.34.1 declares \"debug\": \"^4.4.3\" in dependencies."
     source_url: https://github.com/versatica/mediasoup/blob/3.34.1/package.json
@@ -107,14 +107,13 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/mediasoup). npm time: major 0 last published 2017-04-05; major 3 first published 2019-05-06; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/mediasoup
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official versatica/mediasoup releases list 3.34.1 within the current 3.x line alongside separate rust release tags."
+    source_url: https://github.com/versatica/mediasoup/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official mediasoup releases."
   - "Client-side protoo/device library versions per deployment were not pinned in this revision."
 spec:
   package_ecosystem: "npm"
@@ -180,4 +179,4 @@ console.log("Router RTP capabilities ready:", router.rtpCapabilities.codecs?.len
 | `ev-001` | mediasoup is distributed under the ISC License in the versatica/mediasoup repository on GitHub. | https://github.com/versatica/mediasoup/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official mediasoup v3 documentation describes Workers, Routers, Transports, Producers, and Consumers for Node.js WebRTC applications. | https://mediasoup.org/documentation/v3/ | 2026-12-11 |
 
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official mediasoup releases. Client-side protoo/device library versions per deployment were not pinned in this revision.
+**Unknowns:** Client-side protoo/device library versions per deployment were not pinned in this revision.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bevy"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Bevy"
 aliases: ["Bevy Engine"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -51,6 +51,13 @@ fit:
 relationships:
   - {target_id: "tech:rust", relation: "requires", status: "verified", conditions: "Bevy is a Rust framework built with Cargo; building games needs a Rust toolchain.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot offers a built-in editor and GDScript; Bevy is code-first Rust ECS with a smaller editor surface.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:threejs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are open-source 3D engines; Bevy targets native Rust with an ECS-first design while three.js targets browser JavaScript rendering."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates.io"
@@ -60,15 +67,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bevy is distributed under dual MIT or Apache-2.0 licences in the bevyengine/bevy repository on GitHub.", source_url: "https://github.com/bevyengine/bevy/blob/HEAD/LICENSE-MIT", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bevy documentation on docs.rs describes the App, plugins, ECS schedules, systems, and rendering crates of the Bevy engine.", source_url: "https://docs.rs/bevy", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms bevyengine/bevy latest stable version 0.20.1 (accessed 2026-12-12).","source_url":"https://github.com/bevyengine/bevy/releases/tag/v0.20.1","source_tier":"tier2_registry_advisory","version_scope":"0.20.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bevy: versions.tracked_majors (source: https://crates.io/api/v1/crates/bevy/versions).'
-    source_url: https://crates.io/api/v1/crates/bevy/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official bevyengine/bevy release v0.20.1 confirms latest stable version 0.20.1 published 2026-10-28.", source_url: https://github.com/bevyengine/bevy/releases/tag/v0.20.1, source_tier: "tier1_official_primary", version_scope: "0.20.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official bevyengine/bevy releases publish the 0.x release history used for tracked majors."
+    source_url: https://github.com/bevyengine/bevy/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official three.js manual describes three.js as a JavaScript 3D library for WebGL rendering."
+    source_url: https://threejs.org/manual/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Bevy releases."
   - "Editor/tooling maturity per release was not pinned in this revision."
 spec:
   domain: "game_engine"
@@ -135,4 +147,4 @@ fn main() {
 | `ev-001` | Bevy is distributed under dual MIT or Apache-2.0 licences in the bevyengine/bevy repository on GitHub. | https://github.com/bevyengine/bevy/blob/HEAD/LICENSE-MIT | 2026-12-11 |
 | `ev-002` | Official Bevy documentation on docs.rs describes the App, plugins, ECS schedules, systems, and rendering crates of the Bevy engine. | https://docs.rs/bevy | 2026-12-11 |
 
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Bevy releases. Editor/tooling maturity per release was not pinned in this revision.
+**Unknowns:** Editor/tooling maturity per release was not pinned in this revision.

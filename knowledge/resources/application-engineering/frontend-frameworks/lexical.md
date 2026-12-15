@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lexical"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Lexical"
 aliases:
@@ -26,7 +26,7 @@ pricing:
 platforms: ["browser", "cross-platform"]
 languages: ["TypeScript", "JavaScript"]
 software_status: {state: "active", replaced_by: null, note: "Meta's editor framework behind Facebook rich text; headless core with React bindings."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
+verification: {status: "partially_verified", last_verified_at: "2026-12-15", review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.54.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-06-16"}]}
 fit:
   use_when:
@@ -39,6 +39,21 @@ fit:
     - {statement: "Headless architecture means assembling plugins/toolbars yourself (collaboration, tables, mentions).", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Lexical provides @lexical/react composer/plugins used to build React rich-text editors.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:quill"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript rich-text editors; Quill packages a WYSIWYG editor while Lexical exposes a headless node/transformer core."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
+
+  - target_id: "tech:tiptap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are headless extensible editor frameworks; Lexical comes from Meta with React bindings while Tiptap builds on ProseMirror."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -48,13 +63,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The facebook/lexical repository is Meta's MIT-licensed extensible text editor framework.", source_url: "https://github.com/facebook/lexical", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Lexical official docs/intro describe the editor core, rich-text/plain-text presets, nodes, and React integration.", source_url: "https://lexical.dev/docs/intro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms lexical latest stable version 0.54.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lexical","source_tier":"tier2_registry_advisory","version_scope":"0.54.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:lexical: versions.tracked_majors (source: https://registry.npmjs.org/lexical).'
-    source_url: https://registry.npmjs.org/lexical
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official facebook/lexical release v0.54.0 confirms latest stable version 0.54.0 published 2026-12-02.", source_url: https://github.com/facebook/lexical/releases/tag/v0.54.0, source_tier: "tier1_official_primary", version_scope: "0.54.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official facebook/lexical releases publish the 0.x release history used for tracked majors."
+    source_url: https://github.com/facebook/lexical/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Quill documentation describes Quill as a rich-text editor with an integrated WYSIWYG experience."
+    source_url: https://quilljs.com/docs/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Tiptap documentation describes Tiptap as a headless rich-text editor framework built on ProseMirror."
+    source_url: https://tiptap.dev/docs
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not pinned in this revision; check facebook/lexical releases."
   - "Headless Lexical (non-DOM) maturity for server rendering flows was not pinned in this revision."
@@ -110,7 +137,7 @@ editor.setRootElement(document.getElementById("editor"));
 
 ## Version notes
 - Lexical ships frequent minors; pin lexical and @lexical/* packages to matching versions and review changelogs.
-- `latest_stable` is intentionally null in this revision (partially_verified, 2026-12-11); confirm the current release on the official repository/docs before pinning.
+- `latest_stable` is pinned to 0.54.0 from the official facebook/lexical release tag (2026-12-02).
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

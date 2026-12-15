@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:materialize
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Materialize"
 aliases: []
@@ -49,7 +49,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -73,6 +73,13 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Materialize commonly subscribes to Kafka topics as streaming sources for materialized views.", evidence_ids: ["ev-002"]}
   - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Materialize ingests PostgreSQL logical replication changes as a source for streaming SQL.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:flink"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both run continuous SQL over changing data; Materialize maintains incrementally updated views from sources while Flink is a general stream-processing runtime."
+    status: "conditional"
+    evidence_ids: ["ev-007", "ev-008"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -85,22 +92,33 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Materialize GitHub repository is a primary source for the streaming SQL database implementation.", source_url: "https://github.com/MaterializeInc/materialize", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Materialize documentation covers sources, materialized views, streaming SQL, and clusters.", source_url: "https://materialize.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms MaterializeInc/materialize latest stable version 26.54.0 (accessed 2026-12-12).","source_url":"https://github.com/MaterializeInc/materialize/releases/tag/v26.54.0","source_tier":"tier2_registry_advisory","version_scope":"26.54.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/MaterializeInc/materialize/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:materialize: versions.tracked_majors (source: https://github.com/MaterializeInc/materialize/releases).'
+  - {id: "ev-003", claim: "Official MaterializeInc/materialize release v26.54.0 confirms latest stable version 26.54.0 published 2026-12-10.", source_url: https://github.com/MaterializeInc/materialize/releases/tag/v26.54.0, source_tier: "tier1_official_primary", version_scope: "26.54.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Materialize repository LICENSE states Apache-2.0 terms.", source_url: https://raw.githubusercontent.com/MaterializeInc/materialize/HEAD/LICENSE, source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official MaterializeInc/materialize releases publish the 26.x release history used for tracked majors."
     source_url: https://github.com/MaterializeInc/materialize/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:materialize: pricing.tiers (source: https://materialize.com/materialize-pricing/).'
     source_url: https://materialize.com/materialize-pricing/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
+  - id: "ev-007"
+    claim: "Official Materialize documentation describes streaming SQL that maintains materialized views over changing data."
+    source_url: https://materialize.com/docs/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Apache Flink documentation describes continuous streaming SQL queries over bounded and unbounded data."
+    source_url: https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/table/sql/overview/
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Materialize license terms for self-managed deployments and cloud pricing were not verified in this record."
 spec:
   data_model: "streaming_sql_materialized_views"
@@ -148,7 +166,7 @@ CREATE MATERIALIZED VIEW revenue AS
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- `latest_stable` is pinned to 26.54.0 from the official MaterializeInc/materialize release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -156,4 +174,4 @@ CREATE MATERIALIZED VIEW revenue AS
 | `ev-001` | GitHub repository | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
 
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Materialize license terms for self-managed deployments and cloud pricing were not verified in this record.
+**Unknowns:** Materialize license terms for self-managed deployments and cloud pricing were not verified in this record.

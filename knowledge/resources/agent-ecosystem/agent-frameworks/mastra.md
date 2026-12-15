@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mastra
-record_revision: 2
+record_revision: 3
 kind: framework
 name: Mastra
 aliases:
@@ -55,7 +55,7 @@ software_status:
   note: Core framework is Apache-2.0; LICENSE.md places ee/ directories under a separate Mastra enterprise license.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -117,18 +117,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms mastra latest stable version 1.43.0 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/mastra
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official mastra-ai/mastra tag mastra@1.43.0 marks the current mastra package release."
+  source_url: https://github.com/mastra-ai/mastra/releases/tag/mastra%401.43.0
+  source_tier: "tier1_official_primary"
   version_scope: "1.43.0"
-  observed_at: '2026-12-12'
-- id: ev-004
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://registry.npmjs.org/mastra
-  source_tier: tier2_registry_advisory
-  version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official mastra-ai/mastra tags publish the 1.x mastra package release history used for tracked majors."
+  source_url: https://github.com/mastra-ai/mastra/tags
+  source_tier: "tier1_official_primary"
+  version_scope: "1.x"
+  observed_at: "2026-12-15"
 - id: ev-005
   claim: "Official Y Combinator directory page lists this company in the Winter 2025 batch (Active)."
   source_url: https://www.ycombinator.com/companies/mastra
@@ -188,7 +188,7 @@ Studio: http://localhost:4111
 - Keep LLM provider keys in environment variables and scope any storage/vector-store credentials to least privilege.
 
 ## Version notes
-Recorded with `latest_stable: null`: no exact stable version was pinned during verification, so none is invented. Check the npm `mastra` package or GitHub releases for the current exact release.
+`latest_stable` is pinned to 1.43.0 from the official `mastra@1.43.0` tag in the mastra-ai/mastra repository.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:actix-web"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Actix Web"
 aliases: ["actix-web"]
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "4.22.0"
+  latest_stable: "4.23.1"
   lts: null
   tracked_majors:
     - major: '0'
@@ -63,6 +63,13 @@ fit:
 relationships:
   - {target_id: "tech:axum", relation: "alternative_to", status: "conditional", conditions: "Axum is a Tokio/Tower Rust web framework alternative to Actix Web actors.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:rocket", relation: "alternative_to", status: "conditional", conditions: "Rocket is a Rust framework alternative with a different async and macro model.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:tokio"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Actix Web runs on the Tokio asynchronous runtime."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "crates"
@@ -72,15 +79,20 @@ security:
 evidence:
   - {id: "ev-001", claim: "Actix Web is distributed under MIT OR Apache-2.0 terms in the actix/actix-web repository on GitHub.", source_url: "https://github.com/actix/actix-web/blob/master/LICENSE-APACHE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Actix Web documentation (docs.rs) describes extractors, handlers, middleware, and server configuration.", source_url: "https://docs.rs/actix-web", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "Latest stable version 4.22.0 confirmed via crates.io actix-web crate page: 'pkg:cargo/actix-web@4.22.0', actix-web = \"4.22.0\", docs.rs/actix-web/4.22.0. (accessed 2026-12-12).", "source_url": "https://crates.io/crates/actix-web", "source_tier": "tier1_official_primary", "version_scope": "4.22.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:actix-web: versions.tracked_majors (source: https://crates.io/api/v1/crates/actix-web/versions).'
-    source_url: https://crates.io/api/v1/crates/actix-web/versions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check official Actix Web releases."
+  - {id: "ev-003", claim: "Official actix/actix-web release actix-web-v4.23.1 confirms latest stable version 4.23.1 published 2026-12-13.", source_url: https://github.com/actix/actix-web/releases/tag/actix-web-v4.23.1, source_tier: "tier1_official_primary", version_scope: "4.23.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official actix/actix-web releases publish the 4.x release history used for tracked majors."
+    source_url: https://github.com/actix/actix-web/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Actix Web documentation describes its Tokio-based asynchronous runtime integration."
+    source_url: https://docs.rs/actix-web/latest/actix_web/
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+unknowns: []
 spec:
   domain: "http_api"
   primary_languages: ["Rust"]
@@ -150,5 +162,3 @@ async fn main() -> std::io::Result<()> {
 |:---|:---|:---|:---|
 | `ev-001` | Actix Web is distributed under MIT OR Apache-2.0 terms in the actix/actix-web repository on GitHub. | https://github.com/actix/actix-web/blob/master/LICENSE-APACHE | 2026-12-11 |
 | `ev-002` | Official Actix Web documentation (docs.rs) describes extractors, handlers, middleware, and server configuration. | https://docs.rs/actix-web | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check official Actix Web releases.

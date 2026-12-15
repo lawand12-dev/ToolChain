@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:skyvern
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Skyvern
 aliases:
@@ -50,7 +50,7 @@ software_status:
   note: Open-source self-hostable browser automation with a hosted cloud offering; cloud pricing was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -91,6 +91,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:browser-use"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both automate browsers for AI agents; Browser Use provides hosted stealth browser infrastructure while Skyvern runs open-source LLM/vision workflows."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-004"]
+- target_id: "tech:notte"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide browser automation platforms for AI agents with cloud sessions and agent functions."
+  status: "conditional"
+  evidence_ids: ["ev-002", "ev-005"]
 security:
   execution_model: mixed
   osv_ecosystem: null
@@ -112,12 +126,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "PyPI registry confirms skyvern latest stable version 1.0.58 (accessed 2026-12-12)."
-  source_url: https://pypi.org/pypi/skyvern/json
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official Skyvern-AI/skyvern release v1.0.58 confirms latest stable version 1.0.58 published 2026-11-15."
+  source_url: https://github.com/Skyvern-AI/skyvern/releases/tag/v1.0.58
+  source_tier: "tier1_official_primary"
   version_scope: "1.0.58"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
+- id: "ev-004"
+  claim: "Official Browser Use documentation describes stealth browser infrastructure and hosted agents for AI browser automation."
+  source_url: https://docs.browser-use.com/
+  source_tier: "tier1_official_primary"
+  version_scope: "rolling"
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Notte documentation describes browser automation for AI agents with Playwright, Puppeteer, and Browser Use integrations."
+  source_url: https://docs.notte.cc/
+  source_tier: "tier1_official_primary"
+  version_scope: "rolling"
+  observed_at: "2026-12-15"
 unknowns:
 - Hosted Skyvern Cloud pricing and plan limits were not pinned here.
 spec:
@@ -169,7 +195,7 @@ Provide LLM provider keys through environment variables; never commit them
 - AI workflows act on live websites; sandbox credentials, confirm consequential submissions, and treat page content as untrusted prompt surface.
 
 ## Version notes
-Recorded with `latest_stable: null`: no exact stable version was pinned during verification, so none is invented. Check the official package/repository releases before budgeting an upgrade.
+`latest_stable` is pinned to 1.0.58 from the official Skyvern-AI/skyvern release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |

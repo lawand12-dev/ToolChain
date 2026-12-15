@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:51:51.000Z",
+  "generated_at": "2026-12-15T10:59:10.000Z",
   "schema_version": "2.0.0",
   "total_resources": 3226,
   "items": [
@@ -4234,7 +4234,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:accumulo",
@@ -4353,11 +4353,11 @@
         "typed"
       ],
       "summary": "Actix Web is a fast Rust web framework built on Actix actors and Tokio that provides extractors, middleware, and high-throughput HTTP and WebSocket services.",
-      "latest_stable": "4.22.0",
+      "latest_stable": "4.23.1",
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:acyclic-labs",
@@ -4601,7 +4601,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:ag2",
@@ -5673,7 +5673,7 @@
       "license_spdx": "MIT",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:animejs",
@@ -8054,7 +8054,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:azure",
@@ -9025,7 +9025,7 @@
       "license_spdx": "MIT OR Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:big-js",
@@ -11671,11 +11671,11 @@
         "cli-first"
       ],
       "summary": "IaC security scanner by Bridgecrew (Palo Alto Networks) that checks Terraform, CloudFormation, Kubernetes, Helm, and Dockerfiles for misconfigurations against policy-as-code rules.",
-      "latest_stable": "3.4.14",
+      "latest_stable": "3.4.15",
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:checkstyle",
@@ -16548,7 +16548,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:deltalake",
@@ -18557,7 +18557,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:eclipse",
@@ -20953,7 +20953,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fiber",
@@ -20971,11 +20971,11 @@
         "routing"
       ],
       "summary": "Express-inspired Go web framework built on Fasthttp providing routing, middleware, and fast HTTP handlers with a familiar API.",
-      "latest_stable": "3.7.0",
+      "latest_stable": "3.8.0",
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:fiftyone",
@@ -21172,7 +21172,7 @@
       "license_spdx": "IDPL-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:firecracker",
@@ -24099,7 +24099,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:gosec",
@@ -25558,7 +25558,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:hatchling",
@@ -28473,7 +28473,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:jdbi",
@@ -30148,7 +30148,7 @@
       "license_spdx": "MIT",
       "software_status": "maintenance",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:koa",
@@ -31295,7 +31295,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-11"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:libfuzzer",
@@ -33628,7 +33628,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:materialize",
@@ -33649,7 +33649,7 @@
       "license_spdx": "Apache-2.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mathjax-full",
@@ -33963,7 +33963,7 @@
       "license_spdx": "ISC",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:mediatr",
@@ -37239,7 +37239,7 @@
       "license_spdx": "GPL-2.0-only",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:nim",
@@ -37721,11 +37721,11 @@
         "y-combinator"
       ],
       "summary": "Full-stack cloud browser platform for AI agents with hosted sessions, personas, secret vaults, serverless browser functions, retries and replays.",
-      "latest_stable": "1.10.34",
+      "latest_stable": "1.10.35",
       "license_spdx": "SSPL-1.0",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:novita",
@@ -42957,7 +42957,7 @@
       "license_spdx": "BSD-3-Clause",
       "software_status": "archived",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:pony",
@@ -51706,7 +51706,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:slack-bolt",
@@ -53124,7 +53124,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:sqlectron",
@@ -56354,7 +56354,7 @@
       "license_spdx": "MIT",
       "software_status": "active",
       "verification_status": "partially_verified",
-      "last_verified_at": "2026-12-12"
+      "last_verified_at": "2026-12-15"
     },
     {
       "id": "tech:testing-library-angular",

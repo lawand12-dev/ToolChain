@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jazzer"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Jazzer"
 aliases: ["jazzer-fuzzer"]
@@ -39,7 +39,7 @@ software_status:
   note: "Based on libFuzzer concepts for the JVM; distributed via Maven Central (com.code-intelligence:jazzer) and the official repository."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -74,6 +74,14 @@ relationships:
     conditions: "Jazzer is a JVM coverage-guided fuzzer based on libFuzzer's in-process design, so libFuzzer is its native-code analogue."
     status: "conditional"
     evidence_ids: ["ev-002"]
+
+  - target_id: "tech:oss-fuzz"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jazzer supports OSS-Fuzz for continuous JVM fuzzing."
+    status: "verified"
+    evidence_ids: ["ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -93,26 +101,31 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms CodeIntelligenceTesting/jazzer latest stable version 0.30.0 (accessed 2026-12-12)."
+  - id: "ev-003"
+    claim: "Official CodeIntelligenceTesting/jazzer release v0.30.0 confirms latest stable version 0.30.0 published 2026-02-24."
     source_url: https://github.com/CodeIntelligenceTesting/jazzer/releases/tag/v0.30.0
-    source_tier: tier2_registry_advisory
+    source_tier: "tier1_official_primary"
     version_scope: "0.30.0"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jazzer: links.documentation (source: https://github.com/CodeIntelligenceTesting/jazzer).'
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Jazzer repository and README document JVM fuzzing installation and usage."
     source_url: https://github.com/CodeIntelligenceTesting/jazzer
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:jazzer: versions.tracked_majors (source: https://github.com/CodeIntelligenceTesting/jazzer/releases).'
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official CodeIntelligenceTesting/jazzer releases publish the 0.x release history used for tracked majors."
     source_url: https://github.com/CodeIntelligenceTesting/jazzer/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Jazzer README documents OSS-Fuzz support for Java, Kotlin, and other JVM languages."
+    source_url: https://github.com/CodeIntelligenceTesting/jazzer#oss-fuzz
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Jazzer version was not pinned in this entry; check Maven Central/GitHub releases before pinning."
   - "Supported JDK/JVM versions and JUnit-platform integration details vary by release; verify against your build."
 spec:
   interface: "cli"
@@ -164,11 +177,11 @@ java -cp .:jazzer.jar --instrumentation_includes=com.example.** \
 - Fuzz only classes you own or are authorised to test; treat corpora/crash inputs as potentially sensitive test data.
 ## Version notes
 - Jazzer releases track JVM/JDK compatibility; read release notes before upgrading.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on Maven Central/the repository before pinning in CI.
+- `latest_stable` is pinned to 0.30.0 from the official CodeIntelligenceTesting/jazzer release tag.
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
 | :--- | :--- | :--- | :--- |
 | `ev-001` | The Jazzer GitHub repository is released under the Apache-2.0 license. | https://github.com/CodeIntelligenceTesting/jazzer | 2026-12-11 |
 | `ev-002` | The Jazzer repository describes Jazzer as a coverage-guided, in-process fuzzer for the JVM developed by Code Intelligence, based on libFuzzer. | https://github.com/CodeIntelligenceTesting/jazzer | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Jazzer version was not pinned in this entry; check Maven Central/GitHub releases before pinning. Supported JDK/JVM versions and JUnit-platform integration details vary by release; verify against your build.
+**Unknowns:** Supported JDK/JVM versions and JUnit-platform integration details vary by release; verify against your build.

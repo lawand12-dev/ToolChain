@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:checkov"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Checkov"
 aliases: ["bridgecrew-checkov"]
@@ -39,11 +39,11 @@ software_status:
   note: "Hundreds of built-in policies across IaC frameworks, with custom YAML policies and suppressions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "3.4.14"
+  latest_stable: "3.4.15"
   lts: null
   tracked_majors:
     - major: '3'
@@ -67,6 +67,20 @@ relationships:
     conditions: "Compare Checkov's IaC policy depth with Trivy's combined container/IaC/secret scanning."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:terraform"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Checkov scans Terraform plans and configurations for misconfigurations."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Checkov scans Kubernetes manifests for misconfigurations."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "PyPI"
@@ -86,20 +100,25 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms bridgecrewio/checkov latest stable version 3.4.14 (accessed 2026-12-12)."
-    source_url: https://github.com/bridgecrewio/checkov/releases/tag/3.4.14
-    source_tier: tier2_registry_advisory
-    version_scope: "3.4.14"
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:checkov: versions.tracked_majors (source: https://github.com/bridgecrewio/checkov/releases).'
+  - id: "ev-003"
+    claim: "Official bridgecrewio/checkov release 3.4.15 confirms latest stable version 3.4.15 published 2026-12-13."
+    source_url: https://github.com/bridgecrewio/checkov/releases/tag/3.4.15
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.15"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official bridgecrewio/checkov releases publish the 3.x release history used for tracked majors."
     source_url: https://github.com/bridgecrewio/checkov/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Checkov documentation lists Terraform and Kubernetes among the infrastructure-as-code frameworks it scans."
+    source_url: https://www.checkov.io/1.Welcome/What%20is%20Checkov.html
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable Checkov version was not pinned in this entry; check PyPI/GitHub releases before pinning."
   - "Rego/custom-policy and platform feature boundaries between open-source Checkov and hosted Prisma Cloud need per-version checks."
 spec:
   interface: "cli"
@@ -156,7 +175,7 @@ checkov -d . --framework terraform
 
 ## Version notes
 - Not pinned here; policy packs update frequently, so pin a version in CI and review new-rule failures on upgrade.
-- Latest stable version is not pinned in this entry (`latest_stable: null`); verify the current release on the official releases/documentation page before pinning in CI.
+- `latest_stable` is pinned to 3.4.15 from the official bridgecrewio/checkov release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -164,4 +183,4 @@ checkov -d . --framework terraform
 | `ev-001` | Checkov is released on GitHub under the Apache-2.0 license. | https://github.com/bridgecrewio/checkov/blob/main/LICENSE | 2026-12-11 |
 | `ev-002` | Official documentation explains installing Checkov and scanning IaC frameworks from the command line. | https://www.checkov.io/1.Introduction/Quick%20Start.html | 2026-12-11 |
 
-**Unknowns:** Exact latest stable Checkov version was not pinned in this entry; check PyPI/GitHub releases before pinning. Rego/custom-policy and platform feature boundaries between open-source Checkov and hosted Prisma Cloud need per-version checks.
+**Unknowns:** Rego/custom-policy and platform feature boundaries between open-source Checkov and hosted Prisma Cloud need per-version checks.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:echo"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Echo (Go)"
 aliases: ["Echo", "LabStack Echo"]
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {target_id: "tech:go", relation: "requires", status: "verified", conditions: "Echo is a Go web framework imported as github.com/labstack/echo/v4.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:gin", relation: "alternative_to", status: "conditional", conditions: "Gin and Echo are both minimalist Go HTTP frameworks with different middleware/routing styles.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:fiber"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Echo and Fiber are both Go HTTP frameworks; Echo uses net/http while Fiber builds on Fasthttp."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -81,21 +88,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "Echo is distributed under the MIT License in the labstack/echo repository on GitHub.", source_url: "https://github.com/labstack/echo/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Echo quick-start documentation covers routing, handlers, middleware, and starting a server.", source_url: "https://echo.labstack.com/docs/quick-start", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms labstack/echo latest stable version 5.5.0 (accessed 2026-12-12).","source_url":"https://github.com/labstack/echo/releases/tag/v5.5.0","source_tier":"tier2_registry_advisory","version_scope":"5.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:echo: versions.tracked_majors (source: https://github.com/labstack/echo/releases).'
+  - {id: "ev-003", claim: "Official labstack/echo release v5.5.0 confirms latest stable version 5.5.0 published 2026-12-12.", source_url: https://github.com/labstack/echo/releases/tag/v5.5.0, source_tier: "tier1_official_primary", version_scope: "5.5.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official labstack/echo releases publish the 5.x release history used for tracked majors."
     source_url: https://github.com/labstack/echo/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/labstack/echo/releases?per_page=100&page=1). github releases labstack/echo: major 0 last tag v0.0.16 published 2015-05-23; major 2 first tag v2…'
-    source_url: https://api.github.com/repos/labstack/echo/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Echo releases."
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official labstack/echo releases list the 5.x line as current."
+    source_url: https://github.com/labstack/echo/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Fiber documentation describes Fiber as an Express-inspired Go web framework built on Fasthttp."
+    source_url: https://docs.gofiber.io/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+unknowns: []
 spec:
   domain: "http_api"
   primary_languages: ["Go"]
@@ -165,5 +177,3 @@ func main() {
 |:---|:---|:---|:---|
 | `ev-001` | Echo is distributed under the MIT License in the labstack/echo repository on GitHub. | https://github.com/labstack/echo/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Echo quick-start documentation covers routing, handlers, middleware, and starting a server. | https://echo.labstack.com/docs/quick-start | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Echo releases.

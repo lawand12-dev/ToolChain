@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:firebird
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Firebird"
 aliases: []
@@ -36,7 +36,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -83,14 +83,13 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4). GitHub GET /repos/FirebirdSQL/firebird/releases/latest tag_name=v5.0.4 prerelease=false; tag stripped of leadi…'
+  - id: "ev-005"
+    claim: "Official FirebirdSQL/firebird release v5.0.4 confirms latest stable version 5.0.4 published 2026-04-17."
     source_url: https://github.com/FirebirdSQL/firebird/releases/tag/v5.0.4
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0.4"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Some Firebird modules are distributed under IPL-1.0 rather than IDPL-1.0; per-module terms were not verified in this record."
 spec:
   data_model: "relational_sql"
@@ -132,7 +131,7 @@ SELECT id, name FROM customers WHERE id = 1;
 - Restrict network exposure, enforce authentication and TLS, and apply least-privilege credentials.
 
 ## Version notes
-- Exact latest stable version is not verified in this record (`versions.latest_stable: null`); pin versions from official release notes.
+- `latest_stable` is pinned to 5.0.4 from the official FirebirdSQL/firebird release tag.
 
 ## Sources and unknowns
 | Evidence ID | Claim | Source | Observed |
@@ -140,4 +139,4 @@ SELECT id, name FROM customers WHERE id = 1;
 | `ev-001` | Official product page | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
 
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Some Firebird modules are distributed under IPL-1.0 rather than IDPL-1.0; per-module terms were not verified in this record.
+**Unknowns:** Some Firebird modules are distributed under IPL-1.0 rather than IDPL-1.0; per-module terms were not verified in this record.

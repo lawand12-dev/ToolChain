@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hatchet"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hatchet"
 aliases: ["Hatchet Cloud"]
@@ -46,7 +46,7 @@ software_status:
   note: "MIT orchestration engine plus managed Hatchet Cloud; workers run on your infrastructure while the engine is hosted or self-hosted."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -78,6 +78,20 @@ relationships:
     conditions: "Both orchestrate durable long-running work; Hatchet uses SDK task functions/DAGs with a Postgres-backed engine, Temporal uses deterministic workflow replay."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hatchet Lite self-hosting stores task and workflow state in PostgreSQL."
+    status: "verified"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:celery"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hatchet and Celery both run background tasks; Hatchet adds a Postgres-backed durable workflow engine and UI."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -109,12 +123,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.123.4"
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:hatchet: versions.tracked_majors (source: https://github.com/hatchet-dev/hatchet/releases).'
+  - id: "ev-005"
+    claim: "Official hatchet-dev/hatchet releases publish the 0.x release history used for tracked majors."
     source_url: https://github.com/hatchet-dev/hatchet/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Hatchet self-hosting documentation describes a PostgreSQL-backed Hatchet Lite deployment."
+    source_url: https://docs.hatchet.run/self-hosting/hatchet-lite
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Hatchet documentation compares Hatchet with Celery and Temporal for durable task orchestration."
+    source_url: https://docs.hatchet.run/home
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SDK package names/versions per language, migration semantics from Temporal/Celery, and Custom-plan region/SLA terms were not pinned here."
 spec:
