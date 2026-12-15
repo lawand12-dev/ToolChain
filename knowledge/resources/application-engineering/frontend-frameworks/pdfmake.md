@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pdfmake"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Pdfmake"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "pdfmake", github_repo: "bpampuch/pdfmake"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/bpampuch/pdfmake/blob/HEAD/README.md"
   repository: "https://github.com/bpampuch/pdfmake"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.3.16 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.3.16", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-03-05"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:jspdf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pdfmake builds PDFs from document definitions in pure JavaScript while jsPDF generates PDFs client-side by drawing content programmatically."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:pdf-lib"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pdfmake generates PDFs from document definitions for client and server while pdf-lib creates and modifies PDF files programmatically."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists pdfmake version 0.3.16 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pdfmake", "source_tier": "tier2_registry_advisory", "version_scope": "0.3.16", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 5,792,251 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/pdfmake", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms pdfmake module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pdfmake","source_tier":"tier2_registry_advisory","version_scope":"0.3.16","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pdfmake: maintainer.name, maintainer.type (source: https://registry.npmjs.org/pdfmake).'
-    source_url: https://registry.npmjs.org/pdfmake
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official bpampuch/pdfmake LICENSE states MIT license terms under bpampuch and liborm85 copyright notices.", source_url: "https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pdfmake package.json describes pdfmake as client/server side PDF printing in pure JavaScript.", source_url: "https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pdfmake package.json sets main js/pdfmake.node.cjs for the pdfmake Node entry point.", source_url: "https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pdfmake package.json lists author Bartek Pampuch for pdfmake."
+    source_url: "https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:pdfmake: README heading ''# pdfmake'' + ''PDF document generation library for Node.js and browsers, written in pure JavaScript.'' (source:…'
-    source_url: https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pdfmake README describes pdfmake as a PDF document generation library for Node.js and browsers written in pure JavaScript."
+    source_url: "https://raw.githubusercontent.com/bpampuch/pdfmake/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pdf-lib GitHub repository describes creating and modifying PDF documents with JavaScript."
+    source_url: "https://github.com/Hopding/pdf-lib"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official jsPDF GitHub repository describes a JavaScript library for generating PDF documents on the client side."
+    source_url: "https://github.com/parallax/jsPDF"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

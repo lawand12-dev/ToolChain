@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:giget"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "giget"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "giget", github_repo: "unjs/giget"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/unjs/giget/blob/HEAD/README.md"
   repository: "https://github.com/unjs/giget"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.3.2", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2023-10-04"}, {major: "2", status: "unknown", released_at: "2025-02-25"}, {major: "3", status: "current", released_at: "2026-01-20"}]}
 fit:
   use_when:
@@ -38,38 +38,52 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:degit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Giget and degit both download git repositories and templates; giget also supports unpacking template archives from registry sources."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Giget ships TypeScript declarations, so TypeScript projects can consume it with typed imports."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
   - target_id: tech:git
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists giget version 3.3.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/giget", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 44,469,413 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/giget", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:giget: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/unjs/giget).'
-    source_url: https://github.com/unjs/giget
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official unjs/giget LICENSE file states MIT License terms for giget.", source_url: "https://raw.githubusercontent.com/unjs/giget/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official unjs/giget release v3.3.2 publishes giget version 3.3.2.", source_url: "https://github.com/unjs/giget/releases/tag/v3.3.2", source_tier: "tier1_official_primary", version_scope: "3.3.2", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official unjs/giget repository hosts the giget source code."
+    source_url: "https://github.com/unjs/giget"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:giget: versions.tracked_majors (source: https://github.com/unjs/giget/releases).'
-    source_url: https://github.com/unjs/giget/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official unjs/giget releases page publishes the giget release history."
+    source_url: "https://github.com/unjs/giget/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/giget). README for unjs/giget describes “Download templates and git repositories with pleasure!” (heading: giget); install tokens seen: npm, npx, pnpm.'
     source_url: https://github.com/unjs/giget
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:git for tech:giget: README heading ''# giget'' + ''> Download templates and git repositories with pleasure!'' (source: https://raw.githubusercontent.com/unjs/giget/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/unjs/giget/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official unjs/giget README describes giget and its purpose."
+    source_url: "https://raw.githubusercontent.com/unjs/giget/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

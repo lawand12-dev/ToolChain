@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pulumi-aws"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "@pulumi/aws"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@pulumi/aws", github_repo: "pulumi/pulumi-aws"}
 links:
   official_site: "https://pulumi.io"
-  documentation: null
+  documentation: "https://www.pulumi.com/docs/clouds/aws/"
   repository: "https://github.com/pulumi/pulumi-aws"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.56.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.56.0","lts":null,"tracked_majors":[{"major":"4","status":"eol","released_at":"2021-06-15"},{"major":"5","status":"eol","released_at":"2022-03-23","snapshot_path":"knowledge/versions/tech-pulumi-aws/5.md","migration_url":"https://registry.npmjs.org/%40pulumi%2Faws"},{"major":"6","status":"unknown","released_at":"2023-08-28"},{"major":"7","status":"current","released_at":"2025-07-18"}]}
 fit:
   use_when:
@@ -40,35 +40,36 @@ fit:
 relationships:
   - {"target_id": "tech:aws", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "The @pulumi/aws package provides a strongly-typed means to create cloud applications that create and interact closely with AWS resources.", "status": "verified", "evidence_ids": ["ev-003"]}
   - {"target_id": "tech:pulumi", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The AWS resource provider for Pulumi lets you use AWS resources in Pulumi cloud programs after installing the Pulumi CLI.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:terraform", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both provision AWS resources as code, with @pulumi/aws creating AWS resources in Pulumi programs.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @pulumi/aws version 7.56.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@pulumi%2faws", "source_tier": "tier2_registry_advisory", "version_scope": "7.56.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,874,547 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@pulumi%2Faws", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official pulumi/pulumi-aws LICENSE file is the Apache-2.0 license text for @pulumi/aws.", source_url: "https://github.com/pulumi/pulumi-aws/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pulumi/pulumi-aws release tag v7.56.0 confirms version 7.56.0 of @pulumi/aws.", source_url: "https://github.com/pulumi/pulumi-aws/releases/tag/v7.56.0", source_tier: "tier1_official_primary", version_scope: "7.56.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:aws documented: The @pulumi/aws package provides a strongly-typed means to create cloud applications that create and interact closely with AWS resources.", "source_url": "https://github.com/pulumi/pulumi-aws", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pulumi-aws: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pulumi/pulumi-aws).'
-    source_url: https://github.com/pulumi/pulumi-aws
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official repository README titles pulumi-aws as the Amazon Web Services (AWS) provider for Pulumi."
+    source_url: "https://github.com/pulumi/pulumi-aws/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:pulumi-aws: versions.tracked_majors (source: https://github.com/pulumi/pulumi-aws/releases).'
-    source_url: https://github.com/pulumi/pulumi-aws/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Node.js SDK manifest at tag v7.56.0 declares @pulumi/aws under the Apache-2.0 license."
+    source_url: "https://github.com/pulumi/pulumi-aws/blob/v7.56.0/sdk/nodejs/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Node.js SDK manifest at tag v7.56.0 lists @pulumi/pulumi among the dependencies of @pulumi/aws."
+    source_url: "https://github.com/pulumi/pulumi-aws/blob/v7.56.0/sdk/nodejs/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.56.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Pulumi documentation provides an AWS cloud page for using Pulumi with AWS resources."
+    source_url: "https://www.pulumi.com/docs/clouds/aws/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://registry.npmjs.org/%40pulumi%2Faws). npm registry @pulumi/aws@7.56.0 (main/types/exports inspected) plus README for pulumi/pulumi-aws describing “A Pulumi package for creatin…'
-    source_url: https://registry.npmjs.org/%40pulumi%2Faws
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40pulumi%2Faws). npm time: major 4 last published 2022-03-11; major 6 first published 2023-06-14; zero publishes since || npm time: major 5 last…'
-    source_url: https://registry.npmjs.org/%40pulumi%2Faws
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

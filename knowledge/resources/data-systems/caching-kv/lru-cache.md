@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lru-cache"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "lru-cache"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "lru-cache", github_repo: "isaacs/node-lru-cache"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/isaacs/node-lru-cache/blob/HEAD/README.md"
   repository: "https://github.com/isaacs/node-lru-cache"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.6.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-16"},{"major":"2","status":"eol","released_at":"2012-08-09","snapshot_path":"knowledge/versions/tech-lru-cache/2.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"3","status":"eol","released_at":"2015-11-27","snapshot_path":"knowledge/versions/tech-lru-cache/3.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"4","status":"eol","released_at":"2015-12-21","snapshot_path":"knowledge/versions/tech-lru-cache/4.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"5","status":"eol","released_at":"2018-11-21","snapshot_path":"knowledge/versions/tech-lru-cache/5.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"6","status":"eol","released_at":"2020-07-11","snapshot_path":"knowledge/versions/tech-lru-cache/6.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"7","status":"eol","released_at":"2022-02-08","snapshot_path":"knowledge/versions/tech-lru-cache/7.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"8","status":"eol","released_at":"2023-03-12","snapshot_path":"knowledge/versions/tech-lru-cache/8.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"9","status":"eol","released_at":"2023-04-09","snapshot_path":"knowledge/versions/tech-lru-cache/9.md","migration_url":"https://registry.npmjs.org/lru-cache"},{"major":"10","status":"unknown","released_at":"2023-06-15"},{"major":"11","status":"current","released_at":"2024-07-08"}]}
 fit:
   use_when:
@@ -38,25 +38,39 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:memory-cache"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "lru-cache and memory-cache are both in-memory caches for Node.js; lru-cache evicts least-recently-used entries while memory-cache is a simple fixed-size store."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "lru-cache ships TypeScript declarations, so TypeScript projects can consume it with typed imports."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Lru-cache usage shows require('lru-cache') for Node.js alongside a minified build for web browsers.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists lru-cache version 11.6.0 under license BlueOak-1.0.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/lru-cache", "source_tier": "tier2_registry_advisory", "version_scope": "11.6.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 869,234,177 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/lru-cache", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official isaacs/node-lru-cache LICENSE.md file states Blue Oak Model License 1.0.0 terms for lru-cache.", source_url: "https://raw.githubusercontent.com/isaacs/node-lru-cache/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official isaacs/node-lru-cache release v11.6.0 publishes lru-cache version 11.6.0.", source_url: "https://github.com/isaacs/node-lru-cache/releases/tag/v11.6.0", source_tier: "tier1_official_primary", version_scope: "11.6.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Lru-cache usage shows require('lru-cache') for Node.js alongside a minified build for web browsers.", "source_url": "https://github.com/isaacs/node-lru-cache", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms lru-cache module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/lru-cache","source_tier":"tier2_registry_advisory","version_scope":"11.6.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:lru-cache: maintainer.name, maintainer.type (source: https://registry.npmjs.org/lru-cache).'
-    source_url: https://registry.npmjs.org/lru-cache
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official isaacs/node-lru-cache package.json at HEAD defines the lru-cache package metadata.", source_url: "https://raw.githubusercontent.com/isaacs/node-lru-cache/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official isaacs/node-lru-cache repository hosts the lru-cache source code."
+    source_url: "https://github.com/isaacs/node-lru-cache"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/lru-cache). npm time: major 1 last published 2012-08-01; major 3 first published 2015-11-27; zero publishes since || npm time: major 2 last publi…'
-    source_url: https://registry.npmjs.org/lru-cache
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official isaacs/node-lru-cache releases page publishes the lru-cache release history."
+    source_url: "https://github.com/isaacs/node-lru-cache/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

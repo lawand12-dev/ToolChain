@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:esprima"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "esprima"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "esprima", github_repo: "jquery/esprima"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://esprima.org/"
   repository: "https://github.com/jquery/esprima"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-11-25"},{"major":"1","status":"eol","released_at":"2012-10-22","snapshot_path":"knowledge/versions/tech-esprima/1.md","migration_url":"https://registry.npmjs.org/esprima"},{"major":"2","status":"unknown","released_at":"2015-02-06"},{"major":"3","status":"unknown","released_at":"2016-09-03"},{"major":"4","status":"current","released_at":"2017-06-10"}]}
 fit:
   use_when:
@@ -39,23 +39,25 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:espree", relation: "alternative_to", status: "conditional", conditions: "Esprima is a multipurpose ECMAScript parsing infrastructure, while Espree is an Esprima-compatible JavaScript parser built on Acorn.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:nodejs", relation: "works_with", status: "conditional", conditions: "esprima parses ECMAScript in Node.js tooling that needs an abstract syntax tree.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:babel", relation: "alternative_to", status: "conditional", conditions: "esprima parses ECMAScript to an AST while Babel parses and transforms JavaScript with plugins.", evidence_ids: ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists esprima version 4.0.1 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/esprima", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 164,520,807 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/esprima", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms esprima module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/esprima","source_tier":"tier2_registry_advisory","version_scope":"4.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:esprima: maintainer.name, maintainer.type (source: https://registry.npmjs.org/esprima).'
-    source_url: https://registry.npmjs.org/esprima
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jquery/esprima package.json declares license BSD-2-Clause for esprima.", source_url: "https://raw.githubusercontent.com/jquery/esprima/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jquery/esprima release 4.0.1 confirms latest stable esprima version 4.0.1.", source_url: "https://github.com/jquery/esprima/releases/tag/4.0.1", source_tier: "tier1_official_primary", version_scope: "4.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jquery/esprima package.json declares the esprima package with main entry fields.", source_url: "https://raw.githubusercontent.com/jquery/esprima/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jquery/esprima repository hosts the esprima source code."
+    source_url: "https://github.com/jquery/esprima"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/esprima). npm time: major 0 last published 2012-03-29; major 2 first published 2015-02-06; zero publishes since || npm time: major 1 last publish…'
-    source_url: https://registry.npmjs.org/esprima
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jquery/esprima releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/jquery/esprima/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

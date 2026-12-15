@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ini"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ini"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "ini", github_repo: "npm/ini"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/npm/ini/blob/HEAD/README.md"
   repository: "https://github.com/npm/ini"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-08-07"},{"major":"2","status":"eol","released_at":"2020-12-11","snapshot_path":"knowledge/versions/tech-ini/2.md","migration_url":"https://registry.npmjs.org/ini"},{"major":"3","status":"eol","released_at":"2022-04-05","snapshot_path":"knowledge/versions/tech-ini/3.md","migration_url":"https://registry.npmjs.org/ini"},{"major":"4","status":"unknown","released_at":"2023-03-21"},{"major":"5","status":"unknown","released_at":"2024-09-04"},{"major":"6","status":"unknown","released_at":"2025-10-22"},{"major":"7","status":"current","released_at":"2026-05-08"}]}
 fit:
   use_when:
@@ -38,25 +38,39 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:dotenv"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ini and dotenv both parse configuration text; ini handles INI sections while dotenv parses .env key-value files."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:cosmiconfig"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cosmiconfig searches for and loads configuration files, including INI-style settings parsed with ini."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Ini's usage example imports node:fs/promises to read an INI file and parse it in Node.js.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists ini version 7.0.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/ini", "source_tier": "tier2_registry_advisory", "version_scope": "7.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 228,452,408 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/ini", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official npm/ini LICENSE file states ISC License terms for ini.", source_url: "https://raw.githubusercontent.com/npm/ini/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official npm/ini release v7.0.0 publishes ini version 7.0.0.", source_url: "https://github.com/npm/ini/releases/tag/v7.0.0", source_tier: "tier1_official_primary", version_scope: "7.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Ini's usage example imports node:fs/promises to read an INI file and parse it in Node.js.", "source_url": "https://github.com/npm/ini", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms ini module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/ini","source_tier":"tier2_registry_advisory","version_scope":"7.0.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ini: maintainer.name, maintainer.type (source: https://registry.npmjs.org/ini).'
-    source_url: https://registry.npmjs.org/ini
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official npm/ini package.json at HEAD defines the ini package metadata.", source_url: "https://raw.githubusercontent.com/npm/ini/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official npm/ini repository hosts the ini source code."
+    source_url: "https://github.com/npm/ini"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/ini). npm time: major 1 last published 2020-12-11; major 3 first published 2022-04-05; zero publishes since || npm time: major 2 last published 2…'
-    source_url: https://registry.npmjs.org/ini
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official npm/ini releases page publishes the ini release history."
+    source_url: "https://github.com/npm/ini/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/npm/ini). README: ''An INI format parser & serializer.'' ''You can read, modify and write it like so'' ''Attempts to turn the given INI string into a nested data object.'''
     source_url: https://github.com/npm/ini

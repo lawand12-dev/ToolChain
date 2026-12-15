@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:viem"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Viem"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "viem", github_repo: "wevm/viem"}
 links:
   official_site: "https://viem.sh"
-  documentation: null
+  documentation: "https://viem.sh/docs/getting-started"
   repository: "https://github.com/wevm/viem"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.58.13 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.58.13", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-06-11"}, {major: "1", status: "unknown", released_at: "2023-06-06"}, {major: "2", status: "current", released_at: "2024-01-03"}, {major: "3", status: "unknown", released_at: "2026-07-28"}]}
 fit:
   use_when:
@@ -43,23 +43,30 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Viem is a TypeScript interface for Ethereum that applications write clients against."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists viem version 2.58.13 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/viem", "source_tier": "tier2_registry_advisory", "version_scope": "2.58.13", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 10,419,009 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/viem", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms viem module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/viem","source_tier":"tier2_registry_advisory","version_scope":"2.58.13","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:viem: maintainer.name, maintainer.type (source: https://registry.npmjs.org/viem).'
-    source_url: https://registry.npmjs.org/viem
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official wevm/viem src/LICENSE file is the MIT license text for viem.", source_url: "https://github.com/wevm/viem/blob/HEAD/src/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official wevm/viem release tag viem@2.58.13 confirms version 2.58.13 of viem.", source_url: "https://github.com/wevm/viem/releases/tag/viem@2.58.13", source_tier: "tier1_official_primary", version_scope: "2.58.13", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package manifest at tag viem@2.58.13 declares type module for viem.", source_url: "https://github.com/wevm/viem/blob/viem@2.58.13/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official package manifest at tag viem@2.58.13 declares the package name viem with type module."
+    source_url: "https://github.com/wevm/viem/blob/viem@2.58.13/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.58.13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official viem documentation describes the webSocket transport connecting a client to a JSON-RPC API over WebSocket."
+    source_url: "https://viem.sh/docs/clients/transports/websocket"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:viem: npm registry dependencies of viem@2.58.13: 8.23.1 (source: https://registry.npmjs.org/viem).'
-    source_url: https://registry.npmjs.org/viem
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

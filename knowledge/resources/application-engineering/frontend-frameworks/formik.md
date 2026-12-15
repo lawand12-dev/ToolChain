@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:formik"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Formik"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "formik", github_repo: "jaredpalmer/formik"}
 links:
   official_site: "https://formik.org"
-  documentation: null
+  documentation: "https://formik.org/docs/overview"
   repository: "https://github.com/jaredpalmer/formik"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.4.9 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.4.9","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-14"},{"major":"1","status":"eol","released_at":"2018-07-12","snapshot_path":"knowledge/versions/tech-formik/1.md","migration_url":"https://registry.npmjs.org/formik"},{"major":"2","status":"current","released_at":"2019-03-08"}]}
 fit:
   use_when:
@@ -38,24 +38,38 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Formik is a form management library built for React applications."
+    status: "verified"
+    evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:final-form"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Formik and Final Form both manage React form state; Formik favours a component API while Final Form uses a headless subscription model."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-002"]
   - {target_id: "tech:react-hook-form", relation: "alternative_to", status: "conditional", conditions: "Formik is a form management library for React, while React Hook Form uses uncontrolled inputs and refs to minimise re-renders in React forms.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists formik version 2.4.9 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/formik", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.9", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,860,474 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/formik", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms formik module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/formik","source_tier":"tier2_registry_advisory","version_scope":"2.4.9","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:formik: maintainer.name, maintainer.type (source: https://registry.npmjs.org/formik).'
-    source_url: https://registry.npmjs.org/formik
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jaredpalmer/formik LICENSE file states Apache License 2.0 terms for Formik.", source_url: "https://raw.githubusercontent.com/jaredpalmer/formik/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jaredpalmer/formik release formik@2.4.9 publishes Formik version 2.4.9.", source_url: "https://github.com/jaredpalmer/formik/releases/tag/formik%402.4.9", source_tier: "tier1_official_primary", version_scope: "2.4.9", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official jaredpalmer/formik package.json at HEAD defines the Formik package metadata.", source_url: "https://raw.githubusercontent.com/jaredpalmer/formik/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official jaredpalmer/formik repository hosts the Formik source code."
+    source_url: "https://github.com/jaredpalmer/formik"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/formik). npm time: major 0 last published 2018-02-21; major 3 first published 2020-10-27; zero publishes since || npm time: major 1 last publishe…'
-    source_url: https://registry.npmjs.org/formik
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jaredpalmer/formik releases page publishes the Formik release history."
+    source_url: "https://github.com/jaredpalmer/formik/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deprecation"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "deprecation"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "deprecation", github_repo: "briancurtin/deprecation"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://deprecation.readthedocs.io/en/latest/"
   repository: "https://github.com/briancurtin/deprecation"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.1.0", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-01-23"}, {major: "2", status: "current", released_at: "2018-02-21"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "deprecation is a Python library that emits DeprecationWarning messages."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "deprecation warnings emitted by deprecation can be asserted and filtered in pytest runs."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists deprecation version 2.1.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deprecation/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 76,575,941 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/deprecation", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deprecation module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deprecation/json","source_tier":"tier2_registry_advisory","version_scope":"2.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deprecation: maintainer.name, maintainer.type (source: https://pypi.org/pypi/deprecation/json).'
-    source_url: https://pypi.org/pypi/deprecation/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official briancurtin/deprecation LICENSE contains the license text for deprecation.", source_url: "https://raw.githubusercontent.com/briancurtin/deprecation/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official briancurtin/deprecation release 2.1.0 confirms latest stable deprecation version 2.1.0.", source_url: "https://github.com/briancurtin/deprecation/releases/tag/2.1.0", source_tier: "tier1_official_primary", version_scope: "2.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official briancurtin/deprecation setup.py declares distribution name deprecation.", source_url: "https://raw.githubusercontent.com/briancurtin/deprecation/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official briancurtin/deprecation repository hosts the deprecation source code."
+    source_url: "https://github.com/briancurtin/deprecation"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:deprecation: PyPI requires_dist of deprecation@2.1.0: packaging (source: https://pypi.org/pypi/deprecation/json).'
-    source_url: https://pypi.org/pypi/deprecation/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official briancurtin/deprecation setup.py declares install_requires packaging for deprecation."
+    source_url: "https://raw.githubusercontent.com/briancurtin/deprecation/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

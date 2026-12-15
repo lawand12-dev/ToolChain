@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httplib2"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "httplib2"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "httplib2", github_repo: "httplib2/httplib2"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/httplib2/httplib2/blob/HEAD/README.md"
   repository: "https://github.com/httplib2/httplib2"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.32.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.32.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2012-03-02"}]}
 fit:
   use_when:
@@ -38,27 +38,41 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "httplib2 is a Python HTTP client library used from Python applications."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:httpx"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "httplib2 and HTTPX are both Python HTTP clients; httplib2 supports HTTP/1.1 caching while HTTPX offers HTTP/2 and a modern API."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
   - target_id: tech:pyparsing
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists httplib2 version 0.32.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/httplib2/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.32.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 126,117,067 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/httplib2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms httplib2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httplib2/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:httplib2: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/httplib2/json).'
-    source_url: https://pypi.org/pypi/httplib2/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official httplib2/httplib2 LICENSE file states Httplib2 Software License terms for httplib2.", source_url: "https://raw.githubusercontent.com/httplib2/httplib2/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official httplib2/httplib2 release v0.32.1 publishes httplib2 version 0.32.1.", source_url: "https://github.com/httplib2/httplib2/releases/tag/v0.32.1", source_tier: "tier1_official_primary", version_scope: "0.32.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official httplib2/httplib2 pyproject.toml at HEAD defines the httplib2 package metadata.", source_url: "https://raw.githubusercontent.com/httplib2/httplib2/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official httplib2/httplib2 releases page publishes the httplib2 release history."
+    source_url: "https://github.com/httplib2/httplib2/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pyparsing for tech:httplib2: PyPI requires_dist of httplib2@0.32.1: pyparsing<4,>=3.1 (source: https://pypi.org/pypi/httplib2/json).'
-    source_url: https://pypi.org/pypi/httplib2/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official httplib2 requirements.txt pins pyparsing>=3.1,<4 as an install requirement."
+    source_url: "https://raw.githubusercontent.com/httplib2/httplib2/HEAD/requirements.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/httplib2/httplib2). README: ''httplib2 is a comprehensive HTTP client library, httplib2.py supports many features left out of other HTTP libraries.'''
     source_url: https://github.com/httplib2/httplib2

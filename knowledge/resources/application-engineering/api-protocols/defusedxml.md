@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:defusedxml"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "defusedxml"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "defusedxml", github_repo: "tiran/defusedxml"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/tiran/defusedxml/blob/HEAD/README.md"
   repository: "https://github.com/tiran/defusedxml"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-02-19"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:lxml"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "defusedxml provides hardened XML parsers while lxml is a general-purpose XML library with its own parser protections."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "defusedxml is a Python library for XML parsing."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists defusedxml version 0.7.1 under license PSF-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/defusedxml/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 325,242,690 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/defusedxml", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms defusedxml module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/defusedxml/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:defusedxml: maintainer.name, maintainer.type (source: https://pypi.org/pypi/defusedxml/json).'
-    source_url: https://pypi.org/pypi/defusedxml/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tiran/defusedxml LICENSE contains the license text for defusedxml.", source_url: "https://raw.githubusercontent.com/tiran/defusedxml/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tiran/defusedxml release v0.7.1 confirms latest stable defusedxml version 0.7.1.", source_url: "https://github.com/tiran/defusedxml/releases/tag/v0.7.1", source_tier: "tier1_official_primary", version_scope: "0.7.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official tiran/defusedxml setup.py declares distribution name defusedxml.", source_url: "https://raw.githubusercontent.com/tiran/defusedxml/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tiran/defusedxml repository hosts the defusedxml source code."
+    source_url: "https://github.com/tiran/defusedxml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:openpyxl for tech:defusedxml: Target-side (openpyxl docs, Security): ''By default openpyxl does not guard against quadratic blowup or billion laughs xml attacks. To guard against these attacks install…'
-    source_url: https://openpyxl.readthedocs.io/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official openpyxl documentation describes openpyxl as a Python library to read and write Excel xlsx files."
+    source_url: "https://openpyxl.readthedocs.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

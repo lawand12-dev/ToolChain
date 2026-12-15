@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graceful-fs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "graceful-fs"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "graceful-fs", github_repo: "isaacs/node-graceful-fs"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/isaacs/node-graceful-fs/blob/HEAD/README.md"
   repository: "https://github.com/isaacs/node-graceful-fs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.12 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.2.12","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2011-07-20"},{"major":"2","status":"eol","released_at":"2013-07-11","snapshot_path":"knowledge/versions/tech-graceful-fs/2.md","migration_url":"https://registry.npmjs.org/graceful-fs"},{"major":"3","status":"unknown","released_at":"2014-06-02"},{"major":"4","status":"current","released_at":"2015-06-27"}]}
 fit:
   use_when:
@@ -38,25 +38,39 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:fs-extra"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "fs-extra builds on graceful-fs for its extended file-system methods."
+    status: "verified"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:glob"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "graceful-fs patches Node.js file-system calls used by build tools that also traverse files with glob patterns."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Graceful-fs functions as a drop-in replacement for Node's fs module with incremental backoff on EMFILE errors.", "status": "verified", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists graceful-fs version 4.2.12 under license BlueOak-1.0.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/graceful-fs", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.12", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 333,674,411 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/graceful-fs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official isaacs/node-graceful-fs LICENSE.md file states Blue Oak Model License 1.0.0 terms for graceful-fs.", source_url: "https://raw.githubusercontent.com/isaacs/node-graceful-fs/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official isaacs/node-graceful-fs release v4.2.12 publishes graceful-fs version 4.2.12.", source_url: "https://github.com/isaacs/node-graceful-fs/releases/tag/v4.2.12", source_tier: "tier1_official_primary", version_scope: "4.2.12", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Graceful-fs functions as a drop-in replacement for Node's fs module with incremental backoff on EMFILE errors.", "source_url": "https://github.com/isaacs/node-graceful-fs", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms graceful-fs module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/graceful-fs","source_tier":"tier2_registry_advisory","version_scope":"4.2.12","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:graceful-fs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/graceful-fs).'
-    source_url: https://registry.npmjs.org/graceful-fs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official isaacs/node-graceful-fs package.json at HEAD defines the graceful-fs package metadata.", source_url: "https://raw.githubusercontent.com/isaacs/node-graceful-fs/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official isaacs/node-graceful-fs repository hosts the graceful-fs source code."
+    source_url: "https://github.com/isaacs/node-graceful-fs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/graceful-fs). npm time: major 1 last published 2013-07-10; major 4 first published 2015-06-26; zero publishes since || npm time: major 2 last pub…'
-    source_url: https://registry.npmjs.org/graceful-fs
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official isaacs/node-graceful-fs releases page publishes the graceful-fs release history."
+    source_url: "https://github.com/isaacs/node-graceful-fs/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

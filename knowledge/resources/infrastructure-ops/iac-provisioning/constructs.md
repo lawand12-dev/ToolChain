@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:constructs"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "constructs"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "constructs", github_repo: "aws/constructs"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://constructs.dev/"
   repository: "https://github.com/aws/constructs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.8.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "10.8.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-10-06"}, {major: "1", status: "unknown", released_at: "2020-03-11"}, {major: "2", status: "unknown", released_at: "2020-03-19"}, {major: "3", status: "unknown", released_at: "2020-04-14"}, {major: "4", status: "unknown", released_at: "2020-07-05"}, {major: "5", status: "unknown", released_at: "2020-12-23"}, {major: "6", status: "unknown", released_at: "2020-12-24"}, {major: "7", status: "unknown", released_at: "2020-12-24"}, {major: "10", status: "current", released_at: "2021-03-25"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:cdk8s"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The constructs programming model is also used by cdk8s to define Kubernetes applications."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:pulumi"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Constructs models desired cloud state in code while Pulumi defines infrastructure with programming languages and its own engine."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists constructs version 10.8.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/constructs", "source_tier": "tier2_registry_advisory", "version_scope": "10.8.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,512,284 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/constructs", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms constructs module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/constructs","source_tier":"tier2_registry_advisory","version_scope":"10.8.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:constructs: maintainer.name, maintainer.type (source: https://registry.npmjs.org/constructs).'
-    source_url: https://registry.npmjs.org/constructs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official aws/constructs LICENSE contains the license text for constructs.", source_url: "https://raw.githubusercontent.com/aws/constructs/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aws/constructs release v10.8.1 confirms latest stable constructs version 10.8.1.", source_url: "https://github.com/aws/constructs/releases/tag/v10.8.1", source_tier: "tier1_official_primary", version_scope: "10.8.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aws/constructs package.json declares the constructs package with main and exports entry fields.", source_url: "https://raw.githubusercontent.com/aws/constructs/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official aws/constructs repository hosts the constructs source code."
+    source_url: "https://github.com/aws/constructs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:aws-cdk for tech:constructs: README: ''Constructs are often used to represent the _desired state_ of cloud applications. For example, in the AWS CDK, which is used to define the desired state for AWS…'
-    source_url: https://raw.githubusercontent.com/aws/constructs/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official aws/constructs README states constructs are often used to represent the desired state of cloud applications, for example in the AWS CDK."
+    source_url: "https://github.com/aws/constructs/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:argon2-cffi"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "argon2-cffi"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "argon2-cffi", github_repo: "hynek/argon2-cffi"}
 links:
   official_site: "https://argon2-cffi.readthedocs.io/"
-  documentation: null
+  documentation: "https://argon2-cffi.readthedocs.io/en/stable/installation.html"
   repository: "https://github.com/hynek/argon2-cffi"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 25.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "25.1.0", lts: null, tracked_majors: [{"major": "25", "status": "current", "released_at": "2025-06-03"}]}
 fit:
   use_when:
@@ -39,18 +39,20 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:argon2", relation: "alternative_to", status: "conditional", conditions: "Argon2-cffi provides Argon2 for Python, while Argon2 provides Argon2 password hashing for Node.js.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "argon2-cffi is the simplest way to use Argon2 in Python.", evidence_ids: ["ev-006"]}
+  - {target_id: "tech:django", relation: "works_with", status: "verified", conditions: "argon2-cffi provides Argon2 password hashing for Python applications including Django projects that need password hashers.", evidence_ids: ["ev-006"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists argon2-cffi version 25.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/argon2-cffi/json", "source_tier": "tier2_registry_advisory", "version_scope": "25.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 85,235,652 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/argon2-cffi", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/argon2-cffi/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms argon2-cffi module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/argon2-cffi/json","source_tier":"tier2_registry_advisory","version_scope":"25.1.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:argon2-cffi: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/hynek/argon2-cffi).'
-    source_url: https://github.com/hynek/argon2-cffi
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official hynek/argon2-cffi LICENSE file is the MIT license text for argon2-cffi.", source_url: "https://github.com/hynek/argon2-cffi/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official hynek/argon2-cffi release tag 25.1.0 confirms version 25.1.0 of argon2-cffi.", source_url: "https://github.com/hynek/argon2-cffi/releases/tag/25.1.0", source_tier: "tier1_official_primary", version_scope: "25.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at tag 25.1.0 declares argon2-cffi under the MIT license for Python 3.8 and later, described as Argon2 for Python.", source_url: "https://github.com/hynek/argon2-cffi/blob/25.1.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "25.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pyproject.toml at tag 25.1.0 declares the hatchling build backend and requires-python >=3.8.", source_url: "https://github.com/hynek/argon2-cffi/blob/25.1.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official argon2-cffi documentation provides installation guidance for the Python package."
+    source_url: "https://argon2-cffi.readthedocs.io/en/stable/installation.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/hynek/argon2-cffi). README: ''Argon2 won the Password Hashing Competition and argon2-cffi is the simplest way to use it in Python:'''
     source_url: https://github.com/hynek/argon2-cffi

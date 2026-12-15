@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:docutils"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "docutils"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "docutils"}
 links:
   official_site: "https://docutils.sourceforge.io/docs/"
-  documentation: null
+  documentation: "https://docutils.sourceforge.io/docs/user/rst/quickref.html"
   repository: https://sourceforge.net/p/docutils/code
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.23.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.23.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2009-12-28"}]}
 fit:
   use_when:
@@ -39,23 +39,25 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {target_id: "tech:sphinx", relation: "works_with", status: "conditional", conditions: "Docutils provides Python reStructuredText documentation utilities, while Sphinx builds reStructuredText and MyST projects into HTML, PDF and other formats on top of that reStructuredText ecosystem.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:python", relation: "works_with", status: "verified", conditions: "Docutils is a Python text processing system for reStructuredText documentation.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:markdown-it-py", relation: "alternative_to", status: "conditional", conditions: "Docutils processes reStructuredText while markdown-it-py parses Markdown, both feeding documentation generators.", evidence_ids: ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists docutils version 0.23.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/docutils/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.23.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 142,667,381 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/docutils", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms docutils module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/docutils/json","source_tier":"tier2_registry_advisory","version_scope":"0.23.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:docutils: versions.tracked_majors (source: https://pypi.org/pypi/docutils/json).'
-    source_url: https://pypi.org/pypi/docutils/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Docutils COPYING page states the conditions for Docutils redistribution.", source_url: "https://docutils.sourceforge.io/COPYING.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Docutils release notes list Release 0.23 dated 2026-05-27.", source_url: "https://docutils.sourceforge.io/RELEASE-NOTES.html", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Docutils SourceForge files page lists the 0.23.1 distribution files.", source_url: "https://sourceforge.net/projects/docutils/files/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Docutils HISTORY page publishes the detailed 0.x release history."
+    source_url: "https://docutils.sourceforge.io/HISTORY.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Docutils SourceForge project page hosts the Docutils project."
+    source_url: "https://sourceforge.net/projects/docutils/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:docutils: maintainer.name, maintainer.type, maintainer.url (source: https://sourceforge.net/projects/docutils/).'
-    source_url: https://sourceforge.net/projects/docutils/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

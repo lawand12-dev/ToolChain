@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ruamel-yaml"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ruamel.yaml"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ruamel-yaml"}
 links:
   official_site: "https://yaml.dev/doc/ruamel.yaml"
-  documentation: null
+  documentation: "https://yaml.dev/doc/ruamel.yaml/overview/"
   repository: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.19.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.19.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-11-23"}]}
 fit:
   use_when:
@@ -42,23 +42,43 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:yaml"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ruamel.yaml loads and dumps YAML 1.2 data for Python while the JavaScript yaml parser stringifies YAML in JavaScript; both process YAML documents in their runtimes."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:pyyaml"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ruamel.yaml preserves comments, key order and flow style when loading and dumping YAML in Python while PyYAML is a standard YAML parser and emitter for Python."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists ruamel-yaml version 0.19.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ruamel-yaml/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.19.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 192,654,712 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/ruamel-yaml", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ruamel-yaml module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ruamel-yaml/json","source_tier":"tier2_registry_advisory","version_scope":"0.19.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ruamel-yaml: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/ruamel-yaml/json).'
-    source_url: https://pypi.org/pypi/ruamel-yaml/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ruamel.yaml documentation home page links the MIT license (opensource.org/licenses/MIT) for ruamel.yaml.", source_url: "https://yaml.dev/doc/ruamel.yaml/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ruamel.yaml documentation home describes ruamel.yaml as a YAML 1.2 loader/dumper package for Python.", source_url: "https://yaml.dev/doc/ruamel.yaml/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ruamel.yaml installation documentation describes installing the ruamel.yaml package for Python.", source_url: "https://yaml.dev/doc/ruamel.yaml/install/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ruamel.yaml overview documentation describes the ruamel.yaml round-trip YAML package for Python."
+    source_url: "https://yaml.dev/doc/ruamel.yaml/overview/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:ruamel-yaml: Official docs home: ''`ruamel.yaml` is a YAML 1.2 loader/dumper package for Python.'' [fetched via Context web-search highlights] (source: https://yaml.dev/doc/ruamel.yaml/).'
-    source_url: https://yaml.dev/doc/ruamel.yaml/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ruamel.yaml documentation home states ruamel.yaml is a YAML 1.2 loader/dumper package for Python."
+    source_url: "https://yaml.dev/doc/ruamel.yaml/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official PyYAML GitHub repository describes PyYAML as a YAML parser and emitter for Python."
+    source_url: "https://github.com/yaml/pyyaml"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

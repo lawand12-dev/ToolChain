@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cookie-parser"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "cookie-parser"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cookie-parser", github_repo: "expressjs/cookie-parser"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/expressjs/cookie-parser/blob/HEAD/README.md"
   repository: "https://github.com/expressjs/cookie-parser"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.4.7 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.4.7", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2014-05-12"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cookie-parser parses Cookie headers into req.cookies for Express applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cookie-parser runs as Node.js middleware that populates req.cookies from the Cookie header."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cookie-parser version 1.4.7 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cookie-parser", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.7", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 17,506,564 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cookie-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cookie-parser: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/cookie-parser).'
-    source_url: https://github.com/expressjs/cookie-parser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official expressjs/cookie-parser LICENSE contains the license text for cookie-parser.", source_url: "https://raw.githubusercontent.com/expressjs/cookie-parser/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official expressjs/cookie-parser release 1.4.7 confirms latest stable cookie-parser version 1.4.7.", source_url: "https://github.com/expressjs/cookie-parser/releases/tag/1.4.7", source_tier: "tier1_official_primary", version_scope: "1.4.7", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official expressjs/cookie-parser repository hosts the cookie-parser source code."
+    source_url: "https://github.com/expressjs/cookie-parser"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:cookie-parser: npm registry dependencies of cookie-parser@1.4.7: cookie 0.7.2 (source: https://registry.npmjs.org/cookie-parser).'
-    source_url: https://registry.npmjs.org/cookie-parser
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official expressjs/cookie-parser package.json declares a dependency on cookie 0.7.2 for cookie-parser."
+    source_url: "https://raw.githubusercontent.com/expressjs/cookie-parser/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cookie-parser: versions.tracked_majors (source: https://github.com/expressjs/cookie-parser/releases).'
-    source_url: https://github.com/expressjs/cookie-parser/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official expressjs/cookie-parser releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/expressjs/cookie-parser/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/cookie-parser). npm registry cookie-parser@1.4.7 (main/types/exports inspected) plus README for expressjs/cookie-parser describing “Parse HTTP request co…'
     source_url: https://github.com/expressjs/cookie-parser

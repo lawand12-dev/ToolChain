@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-plugin-promise"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "eslint-plugin-promise"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-plugin-promise", github_repo: "eslint-community/eslint-plugin-promise"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/README.md"
   repository: "https://github.com/eslint-community/eslint-plugin-promise"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 7.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "7.3.0", lts: null, tracked_majors: [{major: "6", status: "unknown", released_at: "2022-10-13"}, {major: "7", status: "current", released_at: "2024-07-24"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:prettier"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "eslint-plugin-promise rules run alongside Prettier formatting in the same lint pipeline."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript-eslint"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "eslint-plugin-promise enforces promise best practices while typescript-eslint adds TypeScript-aware lint rules."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists eslint-plugin-promise version 7.3.0 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-plugin-promise", "source_tier": "tier2_registry_advisory", "version_scope": "7.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,253,543 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eslint-plugin-promise", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-promise: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eslint-community/eslint-plugin-promise).'
-    source_url: https://github.com/eslint-community/eslint-plugin-promise
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official eslint-community/eslint-plugin-promise LICENSE.md contains the license text for eslint-plugin-promise.", source_url: "https://raw.githubusercontent.com/eslint-community/eslint-plugin-promise/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official eslint-community/eslint-plugin-promise release v7.3.0 confirms latest stable eslint-plugin-promise version 7.3.0.", source_url: "https://github.com/eslint-community/eslint-plugin-promise/releases/tag/v7.3.0", source_tier: "tier1_official_primary", version_scope: "7.3.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official eslint-community/eslint-plugin-promise repository hosts the eslint-plugin-promise source code."
+    source_url: "https://github.com/eslint-community/eslint-plugin-promise"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-promise: versions.tracked_majors (source: https://github.com/eslint-community/eslint-plugin-promise/releases).'
-    source_url: https://github.com/eslint-community/eslint-plugin-promise/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official eslint-community/eslint-plugin-promise releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/eslint-community/eslint-plugin-promise/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official eslint-community/eslint-plugin-promise package.json declares a peer dependency on eslint for eslint-plugin-promise."
+    source_url: "https://raw.githubusercontent.com/eslint-community/eslint-plugin-promise/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eslint for tech:eslint-plugin-promise: npm registry peerDependencies of eslint-plugin-promise@7.3.0: eslint@^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 (source: https://registry.npmjs.org/eslint-plugin-promise).'
-    source_url: https://registry.npmjs.org/eslint-plugin-promise
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/eslint-community/eslint-plugin-promise). README for eslint-community/eslint-plugin-promise describes “Enforce best practices for JavaScript promises.” (heading: es…'
     source_url: https://github.com/eslint-community/eslint-plugin-promise

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:polka"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Polka"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "polka", github_repo: "lukeed/polka"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/lukeed/polka/blob/HEAD/readme.md"
   repository: "https://github.com/lukeed/polka"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.5.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.5.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2018-01-12"}]}
 fit:
   use_when:
@@ -42,34 +42,54 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Polka package.json describes polka as a micro web server package for Node.js HTTP handling."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:koa"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Polka is a minimal Express.js alternative micro web server while Koa is a small expressive Node.js web framework; both handle HTTP requests on Node."
+    status: "conditional"
+    evidence_ids: ["ev-006", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists polka version 0.5.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/polka", "source_tier": "tier2_registry_advisory", "version_scope": "0.5.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,475,714 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/polka", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:polka: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/lukeed/polka).'
-    source_url: https://github.com/lukeed/polka
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official lukeed/polka license file states MIT license terms for Polka.", source_url: "https://raw.githubusercontent.com/lukeed/polka/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official packages/polka/package.json describes polka as a micro web server so fast it will make you dance, at version 0.5.2.", source_url: "https://raw.githubusercontent.com/lukeed/polka/HEAD/packages/polka/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official packages/polka/package.json lists author Luke Edwards for polka."
+    source_url: "https://raw.githubusercontent.com/lukeed/polka/HEAD/packages/polka/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:polka: versions.tracked_majors (source: https://github.com/lukeed/polka/releases).'
-    source_url: https://github.com/lukeed/polka/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official lukeed/polka releases page publishes the Polka release history used to track current majors."
+    source_url: "https://github.com/lukeed/polka/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/lukeed/polka). README for lukeed/polka describes “A micro web server so fast, it''ll make you dance! :dancers:.”; model/capabilities taken from README feature descr…'
     source_url: https://github.com/lukeed/polka
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship alternative_to tech:express for tech:polka: README: "Polka is an extremely minimal, highly performant Express.js alternative" (source: https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md).'
-    source_url: https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official Polka readme.md describes Polka as an extremely minimal, highly performant Express.js alternative micro web server."
+    source_url: "https://raw.githubusercontent.com/lukeed/polka/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Koa GitHub repository describes Koa as an expressive Node.js web application framework."
+    source_url: "https://github.com/koajs/koa"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

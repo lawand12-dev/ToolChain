@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uuid"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "uuid"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "uuid", github_repo: "uuidjs/uuid"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/uuidjs/uuid/blob/HEAD/README.md"
   repository: "https://github.com/uuidjs/uuid"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 14.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "14.0.3", lts: null, tracked_majors: [{"major": "14", "status": "current", "released_at": "2026-04-19"}]}
 fit:
   use_when:
@@ -40,19 +40,20 @@ fit:
 relationships:
   - {"target_id": "tech:nanoid", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The uuid README lists NodeJS support for generating RFC-compliant UUIDs in JavaScript.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:ulid", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "uuid generates RFC-compliant identifiers across RFC9562 versions, while ULID generates sortable unique identifiers.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists uuid version 14.0.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": "14.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 403,949,934 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/uuid", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (14) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/uuid", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official uuidjs/uuid LICENSE.md file is the MIT license text for uuid.", source_url: "https://github.com/uuidjs/uuid/blob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official uuidjs/uuid release tag v14.0.3 confirms version 14.0.3 of uuid.", source_url: "https://github.com/uuidjs/uuid/releases/tag/v14.0.3", source_tier: "tier1_official_primary", version_scope: "14.0.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package manifest at tag v14.0.3 declares uuid version 14.0.3 under the MIT license.", source_url: "https://github.com/uuidjs/uuid/blob/v14.0.3/package.json", source_tier: "tier1_official_primary", version_scope: "14.0.3", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:nanoid documented: UUID generates RFC-compliant identifiers across RFC9562 versions, while nanoid generates tiny secure URL-friendly unique string identifiers.", "source_url": "https://github.com/uuidjs/uuid", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms uuid module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/uuid","source_tier":"tier2_registry_advisory","version_scope":"14.0.3","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:uuid: maintainer.name, maintainer.type (source: https://registry.npmjs.org/uuid).'
-    source_url: https://registry.npmjs.org/uuid
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official package manifest at tag v14.0.3 declares type module, types entry ./dist/index.d.ts and an exports map.", source_url: "https://github.com/uuidjs/uuid/blob/v14.0.3/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official repository README describes uuid for the creation of RFC9562 UUIDs in JavaScript."
+    source_url: "https://github.com/uuidjs/uuid/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

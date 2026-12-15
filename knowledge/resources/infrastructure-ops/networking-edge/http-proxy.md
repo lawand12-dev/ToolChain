@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:http-proxy"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "http-proxy"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "http-proxy", github_repo: "http-party/node-http-proxy"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/http-party/node-http-proxy/blob/HEAD/README.md"
   repository: "https://github.com/http-party/node-http-proxy"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.18.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.18.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2011-05-23"}, {major: "1", status: "current", released_at: "2014-01-17"}]}
 fit:
   use_when:
@@ -38,27 +38,41 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:http-proxy-middleware"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "http-proxy-middleware builds on http-proxy to proxy requests inside Express applications."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:haproxy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "http-proxy and HAProxy both proxy HTTP traffic; http-proxy is a Node.js library while HAProxy is a standalone proxy server."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
   - target_id: tech:eventemitter3
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists http-proxy version 1.18.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/http-proxy", "source_tier": "tier2_registry_advisory", "version_scope": "1.18.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 33,994,908 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/http-proxy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms http-proxy module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/http-proxy","source_tier":"tier2_registry_advisory","version_scope":"1.18.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:http-proxy: maintainer.name, maintainer.type (source: https://registry.npmjs.org/http-proxy).'
-    source_url: https://registry.npmjs.org/http-proxy
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official http-party/node-http-proxy LICENSE file states MIT-style permission terms for http-proxy.", source_url: "https://raw.githubusercontent.com/http-party/node-http-proxy/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official http-party/node-http-proxy release 1.18.1 publishes http-proxy version 1.18.1.", source_url: "https://github.com/http-party/node-http-proxy/releases/tag/1.18.1", source_tier: "tier1_official_primary", version_scope: "1.18.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official http-party/node-http-proxy package.json at HEAD defines the http-proxy package metadata.", source_url: "https://raw.githubusercontent.com/http-party/node-http-proxy/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official http-party/node-http-proxy repository hosts the http-proxy source code."
+    source_url: "https://github.com/http-party/node-http-proxy"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:http-proxy: npm registry dependencies of http-proxy@1.18.1: ^4.0.0 (source: https://registry.npmjs.org/http-proxy).'
-    source_url: https://registry.npmjs.org/http-proxy
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official http-party/node-http-proxy package.json lists eventemitter3 ^4.0.0 as a dependency."
+    source_url: "https://raw.githubusercontent.com/http-party/node-http-proxy/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/http-party/node-http-proxy). README: ''node-http-proxy is an HTTP programmable proxying library that supports websockets. It is suitable for implementing components such…'
     source_url: https://github.com/http-party/node-http-proxy

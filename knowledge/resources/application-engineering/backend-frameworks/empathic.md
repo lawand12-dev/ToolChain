@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:empathic"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "empathic"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "empathic", github_repo: "lukeed/empathic"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/lukeed/empathic/blob/HEAD/readme.md"
   repository: "https://github.com/lukeed/empathic"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.1.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2024-08-29"}, {major: "1", status: "unknown", released_at: "2024-09-03"}, {major: "2", status: "current", released_at: "2025-06-20"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:env-paths"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "empathic resolves filesystem paths for Node.js while env-paths resolves platform config and data directories."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "empathic path resolution utilities are used by Node.js build tooling that locates files and packages."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists empathic version 2.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/empathic", "source_tier": "tier2_registry_advisory", "version_scope": "2.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 69,139,331 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/empathic", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms empathic module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/empathic","source_tier":"tier2_registry_advisory","version_scope":"2.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:empathic: maintainer.name, maintainer.type (source: https://registry.npmjs.org/empathic).'
-    source_url: https://registry.npmjs.org/empathic
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official lukeed/empathic package.json declares license MIT for empathic.", source_url: "https://raw.githubusercontent.com/lukeed/empathic/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official lukeed/empathic release v2.1.0 confirms latest stable empathic version 2.1.0.", source_url: "https://github.com/lukeed/empathic/releases/tag/v2.1.0", source_tier: "tier1_official_primary", version_scope: "2.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official lukeed/empathic package.json declares the empathic package with exports entry fields.", source_url: "https://raw.githubusercontent.com/lukeed/empathic/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lukeed/empathic repository hosts the empathic source code."
+    source_url: "https://github.com/lukeed/empathic"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:empathic: README heading ''# empathic'' + ''> A set of small and [fast](/benchmarks.md) Node.js utilities to understand your pathing needs.'' (source:…'
-    source_url: https://raw.githubusercontent.com/lukeed/empathic/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lukeed/empathic README states empathic is a set of small and fast Node.js utilities to understand your pathing needs."
+    source_url: "https://github.com/lukeed/empathic/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

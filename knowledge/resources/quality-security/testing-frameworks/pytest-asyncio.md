@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytest-asyncio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pytest-asyncio"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytest-asyncio", github_repo: "pytest-dev/pytest-asyncio"}
 links:
   official_site: "https://pytest-asyncio.readthedocs.io"
-  documentation: null
+  documentation: "https://pytest-asyncio.readthedocs.io/en/stable/"
   repository: "https://github.com/pytest-dev/pytest-asyncio"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.5.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2015-04-11"}, {major: "1", status: "current", released_at: "2025-05-26"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-asyncio pyproject.toml declares requires-python >=3.11 for its pytest plugin."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:anyio"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-asyncio provides pytest support specifically for asyncio tests while AnyIO unifies asyncio and Trio including pytest plugin support."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytest-asyncio version 1.5.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytest-asyncio/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 301,718,032 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytest-asyncio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-asyncio: versions.tracked_majors (source: https://pypi.org/pypi/pytest-asyncio/json).'
-    source_url: https://pypi.org/pypi/pytest-asyncio/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pytest-dev/pytest-asyncio LICENSE contains Apache License 2.0 terms for pytest-asyncio.", source_url: "https://raw.githubusercontent.com/pytest-dev/pytest-asyncio/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pytest-asyncio pyproject.toml describes the project as 'Pytest support for asyncio'.", source_url: "https://raw.githubusercontent.com/pytest-dev/pytest-asyncio/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pytest-dev/pytest-asyncio releases page publishes the pytest-asyncio release history used to track current majors."
+    source_url: "https://github.com/pytest-dev/pytest-asyncio/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pytest-asyncio pyproject.toml lists maintainers Tom Kuson and Michael Seifert."
+    source_url: "https://raw.githubusercontent.com/pytest-dev/pytest-asyncio/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-asyncio: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pytest-dev/pytest-asyncio).'
-    source_url: https://github.com/pytest-dev/pytest-asyncio
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pytest-asyncio pyproject.toml declares dependency pytest>=8.4 and requires-python >=3.11."
+    source_url: "https://raw.githubusercontent.com/pytest-dev/pytest-asyncio/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pytest-asyncio: PyPI requires_dist of pytest-asyncio@1.5.0: pytest>=8.4 (source: https://pypi.org/pypi/pytest-asyncio/json).'
-    source_url: https://pypi.org/pypi/pytest-asyncio/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-asyncio). README for pytest-dev/pytest-asyncio describes “Pytest support for asyncio.”; install tokens seen: pip.'
     source_url: https://github.com/pytest-dev/pytest-asyncio
@@ -76,6 +90,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official AnyIO GitHub repository describes a high-level asynchronous networking and concurrency framework presenting a unified asyncio/Trio API."
+    source_url: "https://github.com/agronholm/anyio"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

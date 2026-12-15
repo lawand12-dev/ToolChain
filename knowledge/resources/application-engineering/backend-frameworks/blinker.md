@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:blinker"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "blinker"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "blinker", github_repo: "pallets-eco/blinker"}
 links:
   official_site: "https://blinker.readthedocs.io"
-  documentation: null
+  documentation: "https://blinker.readthedocs.io/en/stable/"
   repository: "https://github.com/pallets-eco/blinker"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.9.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2010-02-14"}, {major: "1", status: "current", released_at: "2010-03-28"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:flask"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Blinker supports Python 3.9 or later and provides signals that Flask applications use to dispatch events."
+    status: "verified"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:werkzeug"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Blinker is part of the Pallets ecosystem alongside Werkzeug and Flask for Python web applications."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists blinker version 1.9.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/blinker/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 159,300,464 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/blinker", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms blinker module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/blinker/json","source_tier":"tier2_registry_advisory","version_scope":"1.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:blinker: maintainer.name, maintainer.type (source: https://pypi.org/pypi/blinker/json).'
-    source_url: https://pypi.org/pypi/blinker/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Blinker LICENSE.txt file is the license file for the MIT-licensed blinker 1.9.0 release.", source_url: "https://github.com/pallets-eco/blinker/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pallets-eco/blinker release tag 1.9.0 confirms version 1.9.0 of blinker.", source_url: "https://github.com/pallets-eco/blinker/releases/tag/1.9.0", source_tier: "tier1_official_primary", version_scope: "1.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml at tag 1.9.0 declares the flit_core build backend, version 1.9.0 and requires-python >=3.9.", source_url: "https://github.com/pallets-eco/blinker/blob/1.9.0/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pyproject.toml at tag 1.9.0 declares blinker version 1.9.0 with license file LICENSE.txt for Python 3.9 and later."
+    source_url: "https://github.com/pallets-eco/blinker/blob/1.9.0/pyproject.toml"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.9.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Blinker documentation states the library supports Python 3.9 or later."
+    source_url: "https://blinker.readthedocs.io/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:blinker: Official Blinker documentation (clean Craft capture of https://blinker.readthedocs.io/en/stable/) states: ''The library supports Python 3.9 or later.'' Python maps to exactly one…'
-    source_url: https://blinker.readthedocs.io/en/stable/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

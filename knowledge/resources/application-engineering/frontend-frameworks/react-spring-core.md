@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-spring-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@react-spring/core", github_repo: "pmndrs/react-spring"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pmndrs/react-spring/blob/HEAD/README.md"
   repository: "https://github.com/pmndrs/react-spring"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 10.1.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "10.1.2", lts: null, tracked_majors: [{major: "9", status: "unknown", released_at: "2021-03-23"}, {major: "10", status: "current", released_at: "2025-05-14"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:gsap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "React-Spring core targets React spring animations while GSAP is an imperative JavaScript animation library for DOM, SVG and canvas; both animate web interfaces."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:motion"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@react-spring/core provides spring-physics animation primitives for React while Motion provides an animation library for React and JavaScript; both animate UI motion."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @react-spring/core version 10.1.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@react-spring%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "10.1.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,163,388 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@react-spring/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @react-spring/core module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40react-spring%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"10.1.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-spring-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40react-spring%2Fcore).'
-    source_url: https://registry.npmjs.org/%40react-spring%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pmndrs/react-spring LICENSE states MIT license terms under Paul Henschel, react-spring and contributors copyright.", source_url: "https://raw.githubusercontent.com/pmndrs/react-spring/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official packages/core/package.json declares name @react-spring/core for the react-spring core package.", source_url: "https://raw.githubusercontent.com/pmndrs/react-spring/HEAD/packages/core/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official packages/core/package.json sets type module with ESM exports for @react-spring/core.", source_url: "https://raw.githubusercontent.com/pmndrs/react-spring/HEAD/packages/core/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official packages/core/package.json lists author Paul Henschel for @react-spring/core."
+    source_url: "https://raw.githubusercontent.com/pmndrs/react-spring/HEAD/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-spring-core: npm registry peerDependencies of @react-spring/core@10.1.2: react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 (source: https://registry.npmjs.org/%40react-spring%2Fcore).'
-    source_url: https://registry.npmjs.org/%40react-spring%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official packages/core/package.json declares a react peerDependency range covering React 16 through 19 for @react-spring/core."
+    source_url: "https://raw.githubusercontent.com/pmndrs/react-spring/HEAD/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Motion GitHub repository describes motion as an animation library for JavaScript and React."
+    source_url: "https://github.com/motiondivision/motion"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official GSAP GitHub repository describes GSAP as a JavaScript animation library for DOM, SVG, canvas and WebGL."
+    source_url: "https://github.com/greensock/GSAP"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

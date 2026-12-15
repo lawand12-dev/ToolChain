@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pandocfilters"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pandocfilters"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pandocfilters", github_repo: "jgm/pandocfilters"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/jgm/pandocfilters/blob/HEAD/README.rst"
   repository: "https://github.com/jgm/pandocfilters"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.5.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2013-09-12"}]}
 fit:
   use_when:
@@ -42,23 +42,43 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:markdown"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Pandoc filters commonly transform Markdown documents through the Pandoc JSON AST described in the pandocfilters README."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:markdown-it-py"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pandocfilters transforms documents through Pandoc JSON AST filters while markdown-it-py parses Markdown directly in Python; both process Markdown documents in Python pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pandocfilters version 1.5.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pandocfilters/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.5.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 63,258,156 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pandocfilters", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms pandocfilters module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/pandocfilters/json","source_tier":"tier2_registry_advisory","version_scope":"1.5.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pandocfilters: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/pandocfilters/json).'
-    source_url: https://pypi.org/pypi/pandocfilters/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jgm/pandocfilters LICENSE file states BSD license terms under John MacFarlane copyright.", source_url: "https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pandocfilters README.rst describes pandocfilters as a Python module for writing pandoc filters.", source_url: "https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pandocfilters setup.py declares name pandocfilters and license BSD-3-Clause.", source_url: "https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pandocfilters setup.py lists author John MacFarlane for the pandocfilters package."
+    source_url: "https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:pandocfilters: README heading ''pandocfilters'' + ''A python module for writing `pandoc` filters'' (pandoc itself has no catalog record; Python target does) (source:…'
-    source_url: https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pandocfilters README.rst explains pandoc filters read the Pandoc JSON AST from stdin and write the transformed AST to stdout for use with pandoc."
+    source_url: "https://raw.githubusercontent.com/jgm/pandocfilters/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official markdown-it-py GitHub repository describes a Python port of the markdown-it markdown parser."
+    source_url: "https://github.com/executablebooks/markdown-it-py"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

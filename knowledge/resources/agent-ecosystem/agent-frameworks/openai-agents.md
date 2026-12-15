@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openai-agents"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "OpenAI Agents SDK (TS)"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@openai/agents", github_repo: "openai/openai-agents-js"}
 links:
   official_site: "https://openai.github.io/openai-agents-js/"
-  documentation: null
+  documentation: "https://openai.github.io/openai-agents-js/guides/quickstart/"
   repository: "https://github.com/openai/openai-agents-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.23.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.23.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2025-10-17"}]}
 fit:
   use_when:
@@ -42,34 +42,54 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The @openai/agents packages/agents manifest is the TypeScript OpenAI Agents SDK package in the openai-agents-js repository."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:langchain"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenAI Agents SDK provides multi-agent workflows on OpenAI models while LangChain is a provider-agnostic LLM application framework; both orchestrate model and tool calls."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @openai/agents version 0.23.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@openai%2fagents", "source_tier": "tier2_registry_advisory", "version_scope": "0.23.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,236,796 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@openai%2Fagents", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:openai-agents: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/openai/openai-agents-js).'
-    source_url: https://github.com/openai/openai-agents-js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official openai/openai-agents-js LICENSE states MIT license terms under OpenAI copyright.", source_url: "https://raw.githubusercontent.com/openai/openai-agents-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official packages/agents/package.json describes @openai/agents as a lightweight yet powerful framework for building multi-agent workflows.", source_url: "https://raw.githubusercontent.com/openai/openai-agents-js/HEAD/packages/agents/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official packages/agents/package.json lists author OpenAI for @openai/agents."
+    source_url: "https://raw.githubusercontent.com/openai/openai-agents-js/HEAD/packages/agents/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openai-agents: versions.tracked_majors (source: https://github.com/openai/openai-agents-js/releases).'
-    source_url: https://github.com/openai/openai-agents-js/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openai/openai-agents-js releases page publishes the Agents SDK release history used to track current majors."
+    source_url: "https://github.com/openai/openai-agents-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official packages/agents/package.json declares peerDependency zod ^4.0.0 for @openai/agents."
+    source_url: "https://raw.githubusercontent.com/openai/openai-agents-js/HEAD/packages/agents/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:zod for tech:openai-agents: npm registry peerDependencies of @openai/agents@0.23.2: zod@^4.0.0 (source: https://registry.npmjs.org/%40openai%2Fagents).'
-    source_url: https://registry.npmjs.org/%40openai%2Fagents
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/openai/openai-agents-js). README for openai/openai-agents-js describes “The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent work…'
     source_url: https://github.com/openai/openai-agents-js
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official LangChain GitHub repository describes LangChain as a framework for building applications powered by large language models."
+    source_url: "https://github.com/langchain-ai/langchain"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

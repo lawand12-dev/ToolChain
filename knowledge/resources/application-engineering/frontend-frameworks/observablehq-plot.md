@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:observablehq-plot"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Observable Plot"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@observablehq/plot", github_repo: "observablehq/plot"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/observablehq/plot/blob/HEAD/README.md"
   repository: "https://github.com/observablehq/plot"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.6.19 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.6.19", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2021-05-04"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:echarts"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plot builds exploratory D3 visualizations while ECharts is a broad interactive charting library; both render interactive data visualizations in the browser."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:chart-js"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plot is a grammar-of-graphics library built on D3 for exploratory visualization while Chart.js renders charts on HTML5 canvas; both present data as browser charts."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @observablehq/plot version 0.6.19 under license ISC (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@observablehq%2fplot", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.19", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,370,659 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@observablehq/plot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @observablehq/plot module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40observablehq%2Fplot","source_tier":"tier2_registry_advisory","version_scope":"0.6.19","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:observablehq-plot: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40observablehq%2Fplot).'
-    source_url: https://registry.npmjs.org/%40observablehq%2Fplot
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official observablehq/plot LICENSE file states ISC license terms under Observable, Inc. copyright.", source_url: "https://raw.githubusercontent.com/observablehq/plot/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official @observablehq/plot package.json describes Plot as 'A JavaScript library for exploratory data visualization.'", source_url: "https://raw.githubusercontent.com/observablehq/plot/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @observablehq/plot package.json sets type module and main dist/plot.js.", source_url: "https://raw.githubusercontent.com/observablehq/plot/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official @observablehq/plot package.json lists author Observable, Inc. for @observablehq/plot."
+    source_url: "https://raw.githubusercontent.com/observablehq/plot/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:d3 for tech:observablehq-plot: npm registry dependencies of @observablehq/plot@0.6.19: ^7.9.2 (source: https://registry.npmjs.org/%40observablehq%2Fplot).'
-    source_url: https://registry.npmjs.org/%40observablehq%2Fplot
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @observablehq/plot package.json declares runtime dependency d3 ^7.9.2."
+    source_url: "https://raw.githubusercontent.com/observablehq/plot/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Chart.js site describes Chart.js as an open-source JavaScript charting library rendering charts on HTML5 canvas."
+    source_url: "https://www.chartjs.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Apache ECharts site describes ECharts as an open-source JavaScript visualization library for interactive charts."
+    source_url: "https://echarts.apache.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

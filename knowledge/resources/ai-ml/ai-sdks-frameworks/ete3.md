@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ete3"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "ete3"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "ete3", github_repo: "etetoolkit/ete"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://etetoolkit.org/docs/latest/tutorial/index.html"
   repository: "https://github.com/etetoolkit/ete"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.1.3", lts: null, tracked_majors: [{major: "3", status: "current", released_at: "2017-11-03"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: requires
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:biopython"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ETE 3 manipulates phylogenetic trees in Python alongside libraries such as Biopython used for sequence data."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:pandas"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ete3 outputs tree and annotation tables that can be analysed with pandas."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists ete3 version 3.1.3 under license GNU General Public License (GPL) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/ete3/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 192,895 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/ete3", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms ete3 module formats sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/ete3/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ete3: maintainer.name, maintainer.type (source: https://pypi.org/pypi/ete3/json).'
-    source_url: https://pypi.org/pypi/ete3/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official etetoolkit/ete LICENSE contains the license text for ete3.", source_url: "https://raw.githubusercontent.com/etetoolkit/ete/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official etetoolkit/ete release 3.1.3 confirms latest stable ete3 version 3.1.3.", source_url: "https://github.com/etetoolkit/ete/releases/tag/3.1.3", source_tier: "tier1_official_primary", version_scope: "3.1.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official etetoolkit/ete setup.py at tag 3.1.3 declares distribution name ete3.", source_url: "https://raw.githubusercontent.com/etetoolkit/ete/3.1.3/setup.py", source_tier: "tier1_official_primary", version_scope: "3.1.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official etetoolkit/ete repository hosts the ete3 source code."
+    source_url: "https://github.com/etetoolkit/ete"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:python for tech:ete3: Search-driven official ETE Toolkit 3.0 docs: ''ETE is a Python programming toolkit that assists in the automated manipulation, analysis and visualization of phylogenetic trees.'' Page is…'
-    source_url: https://etetoolkit.org/docs/latest/index.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ETE Toolkit documentation states ETE is a Python programming toolkit that assists in the automated manipulation, analysis and visualization of phylogenetic trees."
+    source_url: "https://etetoolkit.org/docs/latest/index.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

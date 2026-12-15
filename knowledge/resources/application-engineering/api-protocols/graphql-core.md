@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphql-core"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "graphql-core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "graphql-core", github_repo: "graphql-python/graphql-core"}
 links:
   official_site: "https://graphql-core-3.readthedocs.io/"
-  documentation: null
+  documentation: "https://graphql-core-3.readthedocs.io/en/stable/"
   repository: "https://github.com/graphql-python/graphql-core"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.3.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-11-17"},{"major":"1","status":"eol","released_at":"2016-09-26","snapshot_path":"knowledge/versions/tech-graphql-core/1.md","migration_url":"https://pypi.org/pypi/graphql-core/json"},{"major":"2","status":"unknown","released_at":"2017-10-25"},{"major":"3","status":"current","released_at":"2019-11-30"}]}
 fit:
   use_when:
@@ -38,24 +38,38 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:graphql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GraphQL-core is a Python implementation of the GraphQL specification."
+    status: "verified"
+    evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GraphQL-core is a Python package installed and imported in Python applications."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
   - {target_id: "tech:strawberry-graphql", relation: "alternative_to", status: "conditional", conditions: "GraphQL-core is a Python port of the JavaScript GraphQL.js reference implementation, while Strawberry GraphQL defines schemas with Python type hints.", evidence_ids: ["ev-001"]}
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists graphql-core version 3.3.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/graphql-core/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.3.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 83,853,434 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/graphql-core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms graphql-core module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/graphql-core/json","source_tier":"tier2_registry_advisory","version_scope":"3.3.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:graphql-core: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/graphql-core/json).'
-    source_url: https://pypi.org/pypi/graphql-core/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official graphql-python/graphql-core LICENSE file states MIT License terms for graphql-core.", source_url: "https://raw.githubusercontent.com/graphql-python/graphql-core/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official graphql-python/graphql-core release v3.3.2 publishes graphql-core version 3.3.2.", source_url: "https://github.com/graphql-python/graphql-core/releases/tag/v3.3.2", source_tier: "tier1_official_primary", version_scope: "3.3.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official graphql-python/graphql-core pyproject.toml at HEAD defines the graphql-core package metadata.", source_url: "https://raw.githubusercontent.com/graphql-python/graphql-core/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official graphql-python/graphql-core releases page publishes the graphql-core release history."
+    source_url: "https://github.com/graphql-python/graphql-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/graphql-core/json). pypi releases: major 0 last published 2016-06-21; major 2 first published 2017-10-25; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/graphql-core/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official graphql-python/graphql-core releases page publishes the graphql-core release history."
+    source_url: "https://github.com/graphql-python/graphql-core/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

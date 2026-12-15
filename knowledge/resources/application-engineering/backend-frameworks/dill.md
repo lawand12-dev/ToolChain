@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dill"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "dill"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "dill", github_repo: "uqfoundation/dill"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://dill.readthedocs.io/en/latest/"
   repository: "https://github.com/uqfoundation/dill"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.4.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.4.1", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2014-05-19"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:cloudpickle"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dill and cloudpickle both serialise Python objects beyond pickle, dill covers most built-in types while cloudpickle targets cloud deployment of functions."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:joblib"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dill serializes Python objects for joblib-based parallel pipelines that pickle callables and closures."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists dill version 0.4.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/dill/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.4.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 155,251,880 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/dill", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms dill module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/dill/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dill: maintainer.name, maintainer.type (source: https://pypi.org/pypi/dill/json).'
-    source_url: https://pypi.org/pypi/dill/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official uqfoundation/dill LICENSE contains the license text for dill.", source_url: "https://raw.githubusercontent.com/uqfoundation/dill/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official uqfoundation/dill release 0.4.1 confirms latest stable dill version 0.4.1.", source_url: "https://github.com/uqfoundation/dill/releases/tag/0.4.1", source_tier: "tier1_official_primary", version_scope: "0.4.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official uqfoundation/dill setup.py declares distribution name dill.", source_url: "https://raw.githubusercontent.com/uqfoundation/dill/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official uqfoundation/dill repository hosts the dill source code."
+    source_url: "https://github.com/uqfoundation/dill"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:dill: README: ''``dill`` extends Python\''s ``pickle`` module for serializing and de-serializing Python objects to the majority of the built-in Python types.'' (source:…'
-    source_url: https://raw.githubusercontent.com/uqfoundation/dill/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official uqfoundation/dill README states dill extends the Python pickle module for serializing and de-serializing Python objects."
+    source_url: "https://github.com/uqfoundation/dill/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/uqfoundation/dill). README: ''serialize all of Python'' and ''dill extends Python''s pickle module for serializing and de-serializing Python objects to the majority of the b…'
     source_url: https://github.com/uqfoundation/dill

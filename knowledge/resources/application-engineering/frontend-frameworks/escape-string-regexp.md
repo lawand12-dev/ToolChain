@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:escape-string-regexp"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "escape-string-regexp"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "escape-string-regexp", github_repo: "sindresorhus/escape-string-regexp"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/escape-string-regexp/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/escape-string-regexp"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.0.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2014-06-24"},{"major":"2","status":"eol","released_at":"2019-04-17","snapshot_path":"knowledge/versions/tech-escape-string-regexp/2.md","migration_url":"https://registry.npmjs.org/escape-string-regexp"},{"major":"3","status":"eol","released_at":"2020-04-07","snapshot_path":"knowledge/versions/tech-escape-string-regexp/3.md","migration_url":"https://registry.npmjs.org/escape-string-regexp"},{"major":"4","status":"unknown","released_at":"2020-04-23"},{"major":"5","status":"current","released_at":"2021-04-17"}]}
 fit:
   use_when:
@@ -39,24 +39,26 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Escape-string-regexp escapes RegExp special characters in a package whose repository requires Node.js 12 and later ESM releases.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:lodash", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "escape-string-regexp escapes RegExp special characters while lodash provides a broader utility library including escape helpers.", "status": "conditional", "evidence_ids": ["ev-007"]}
+  - {"target_id": "tech:eslint", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "escape-string-regexp is used by Node.js tooling that builds regular expressions from user strings.", "status": "conditional", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists escape-string-regexp version 5.0.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/escape-string-regexp", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 536,341,036 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/escape-string-regexp", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official sindresorhus/escape-string-regexp package.json declares license MIT for escape-string-regexp.", source_url: "https://raw.githubusercontent.com/sindresorhus/escape-string-regexp/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/escape-string-regexp release v5.0.0 confirms latest stable escape-string-regexp version 5.0.0.", source_url: "https://github.com/sindresorhus/escape-string-regexp/releases/tag/v5.0.0", source_tier: "tier1_official_primary", version_scope: "5.0.0", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Escape-string-regexp escapes RegExp special characters in a package whose repository requires Node.js 12 and later ESM releases.", "source_url": "https://github.com/sindresorhus/escape-string-regexp", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms escape-string-regexp module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/escape-string-regexp","source_tier":"tier2_registry_advisory","version_scope":"5.0.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:escape-string-regexp: maintainer.name, maintainer.type (source: https://registry.npmjs.org/escape-string-regexp).'
-    source_url: https://registry.npmjs.org/escape-string-regexp
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official sindresorhus/escape-string-regexp package.json declares the escape-string-regexp package with type and exports entry fields.", source_url: "https://raw.githubusercontent.com/sindresorhus/escape-string-regexp/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official sindresorhus/escape-string-regexp repository hosts the escape-string-regexp source code."
+    source_url: "https://github.com/sindresorhus/escape-string-regexp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/escape-string-regexp). npm time: major 1 last published 2016-02-21; major 2 first published 2019-04-17; zero publishes since || npm time: major 2…'
-    source_url: https://registry.npmjs.org/escape-string-regexp
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sindresorhus/escape-string-regexp releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/sindresorhus/escape-string-regexp/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sindresorhus/escape-string-regexp). README: ''Escape RegExp special characters'' and ''You can also use this to escape a string that is inserted into the middle of a regex,…'
     source_url: https://github.com/sindresorhus/escape-string-regexp

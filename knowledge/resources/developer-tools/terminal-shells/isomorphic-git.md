@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:isomorphic-git"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "isomorphic-git"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "isomorphic-git", github_repo: "isomorphic-git/isomorphic-git"}
 links:
   official_site: "https://isomorphic-git.org/"
-  documentation: null
+  documentation: "https://isomorphic-git.org/docs/en/quickstart"
   repository: "https://github.com/isomorphic-git/isomorphic-git"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.45.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.45.8", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2019-08-21"}, {major: "1", status: "current", released_at: "2020-02-26"}]}
 fit:
   use_when:
@@ -38,32 +38,46 @@ fit:
     - statement: "High download counts include transitive and CI installs; popularity is not a quality or security endorsement."
       evidence_ids: ["ev-002"]
 relationships:
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "isomorphic-git implements Git operations in JavaScript without a native git binary."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "isomorphic-git ships TypeScript declarations, so TypeScript projects can consume it with typed imports."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
   - target_id: tech:ignore
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists isomorphic-git version 1.45.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/isomorphic-git", "source_tier": "tier2_registry_advisory", "version_scope": "1.45.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,212,065 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/isomorphic-git", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:isomorphic-git: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/isomorphic-git/isomorphic-git).'
-    source_url: https://github.com/isomorphic-git/isomorphic-git
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official isomorphic-git/isomorphic-git LICENSE.md file states MIT license terms for isomorphic-git.", source_url: "https://raw.githubusercontent.com/isomorphic-git/isomorphic-git/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official isomorphic-git/isomorphic-git release v1.45.8 publishes isomorphic-git version 1.45.8.", source_url: "https://github.com/isomorphic-git/isomorphic-git/releases/tag/v1.45.8", source_tier: "tier1_official_primary", version_scope: "1.45.8", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official isomorphic-git/isomorphic-git repository hosts the isomorphic-git source code."
+    source_url: "https://github.com/isomorphic-git/isomorphic-git"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:ignore for tech:isomorphic-git: npm registry dependencies of isomorphic-git@1.45.11: ignore ^5.1.4 (source: https://registry.npmjs.org/isomorphic-git).'
-    source_url: https://registry.npmjs.org/isomorphic-git
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official isomorphic-git/isomorphic-git package.json lists ignore ^5.1.4 as a dependency."
+    source_url: "https://raw.githubusercontent.com/isomorphic-git/isomorphic-git/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:isomorphic-git: versions.tracked_majors (source: https://github.com/isomorphic-git/isomorphic-git/releases).'
-    source_url: https://github.com/isomorphic-git/isomorphic-git/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official isomorphic-git/isomorphic-git releases page publishes the isomorphic-git release history."
+    source_url: "https://github.com/isomorphic-git/isomorphic-git/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/isomorphic-git/isomorphic-git). README for isomorphic-git/isomorphic-git describes “A pure JavaScript reimplementation of git for node and browsers.” (heading: iso…'
     source_url: https://github.com/isomorphic-git/isomorphic-git

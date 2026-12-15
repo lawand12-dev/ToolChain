@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:distlib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "distlib"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "distlib", github_repo: "pypa/distlib"}
 links:
   official_site: "https://distlib.readthedocs.io/"
-  documentation: null
+  documentation: "https://distlib.readthedocs.io/en/latest/tutorial.html"
   repository: "https://github.com/pypa/distlib"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.4.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.4.5", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-03-02"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:virtualenv"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "distlib provides packaging and distribution utilities used by Python environment tooling such as virtualenv."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:packaging"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "distlib implements low-level packaging and distribution functions while packaging provides higher-level metadata utilities."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists distlib version 0.4.5 under license PSF-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/distlib/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.4.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 241,759,647 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/distlib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms distlib module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/distlib/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:distlib: maintainer.name, maintainer.type (source: https://pypi.org/pypi/distlib/json).'
-    source_url: https://pypi.org/pypi/distlib/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pypa/distlib LICENSE.txt contains the license text for distlib.", source_url: "https://raw.githubusercontent.com/pypa/distlib/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pypa/distlib release 0.4.5 confirms latest stable distlib version 0.4.5.", source_url: "https://github.com/pypa/distlib/releases/tag/0.4.5", source_tier: "tier1_official_primary", version_scope: "0.4.5", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pypa/distlib setup.cfg declares distribution name distlib.", source_url: "https://raw.githubusercontent.com/pypa/distlib/HEAD/setup.cfg", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pypa/distlib repository hosts the distlib source code."
+    source_url: "https://github.com/pypa/distlib"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:distlib: README: ''Distlib is a library which implements low-level functions that relate to packaging and distribution of Python software.'' (source:…'
-    source_url: https://raw.githubusercontent.com/pypa/distlib/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pypa/distlib README states distlib is a library which implements low-level functions that relate to packaging and distribution of Python software."
+    source_url: "https://github.com/pypa/distlib/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pypa/distlib). README.rst: ''Distlib is a library which implements low-level functions that relate to packaging and distribution of Python software. It is intended to be…'
     source_url: https://github.com/pypa/distlib

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pdf-lib"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "pdf-lib"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "pdf-lib", github_repo: "Hopding/pdf-lib"}
 links:
   official_site: "https://pdf-lib.js.org/"
-  documentation: null
+  documentation: "https://pdf-lib.js.org/docs/api"
   repository: "https://github.com/Hopding/pdf-lib"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.17.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.17.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2017-09-04"}, {major: "1", status: "current", released_at: "2019-07-27"}]}
 fit:
   use_when:
@@ -42,23 +42,43 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pdf-lib ships CJS and ESM entry points (main/module) for Node.js import."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:pdfmake"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pdf-lib creates and modifies PDF files programmatically while pdfmake generates PDFs from document definitions in JavaScript."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists pdf-lib version 1.17.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pdf-lib", "source_tier": "tier2_registry_advisory", "version_scope": "1.17.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 38,237,995 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/pdf-lib", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms pdf-lib module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/pdf-lib","source_tier":"tier2_registry_advisory","version_scope":"1.17.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pdf-lib: maintainer.name, maintainer.type (source: https://registry.npmjs.org/pdf-lib).'
-    source_url: https://registry.npmjs.org/pdf-lib
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Hopding/pdf-lib LICENSE.md states MIT license terms under Andrew Dillon copyright.", source_url: "https://raw.githubusercontent.com/Hopding/pdf-lib/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pdf-lib package.json describes pdf-lib as creating and modifying PDF files with JavaScript.", source_url: "https://raw.githubusercontent.com/Hopding/pdf-lib/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pdf-lib package.json sets main cjs/index.js and module es/index.js entry points for pdf-lib.", source_url: "https://raw.githubusercontent.com/Hopding/pdf-lib/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pdf-lib package.json lists author Andrew Dillon for pdf-lib."
+    source_url: "https://raw.githubusercontent.com/Hopding/pdf-lib/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:pdf-lib: npm registry dependencies of pdf-lib@1.17.1: ^1.11.1 (source: https://registry.npmjs.org/pdf-lib).'
-    source_url: https://registry.npmjs.org/pdf-lib
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pdf-lib package.json declares dependency tslib ^1.11.1 for pdf-lib."
+    source_url: "https://raw.githubusercontent.com/Hopding/pdf-lib/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pdfmake GitHub repository describes pdfmake as client/server side PDF printing in pure JavaScript."
+    source_url: "https://github.com/bpampuch/pdfmake"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shiki"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Shiki"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "shiki", github_repo: "shikijs/shiki"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://shiki.style/guide/"
   repository: "https://github.com/shikijs/shiki"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.6.1", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-05-07"}, {major: "1", status: "unknown", released_at: "2024-02-07"}, {major: "2", status: "unknown", released_at: "2025-01-20"}, {major: "3", status: "unknown", released_at: "2025-02-18"}, {major: "4", status: "current", released_at: "2026-02-27"}]}
 fit:
   use_when:
@@ -46,28 +46,35 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:astro"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Shiki runs on any JavaScript runtime including Node.js, so it can syntax-highlight code inside Astro sites."
+    status: "verified"
+    evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists shiki version 4.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/shiki", "source_tier": "tier2_registry_advisory", "version_scope": "4.6.1", "observed_at": "2026-12-12"}
-  - {"id":"ev-002","claim":"npm registry confirms shiki module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/shiki","source_tier":"tier2_registry_advisory","version_scope":"4.6.1","observed_at":"2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:shiki: maintainer.name, maintainer.type (source: https://registry.npmjs.org/shiki).'
-    source_url: https://registry.npmjs.org/shiki
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official shikijs/shiki LICENSE file is the MIT license text for shiki.", source_url: "https://github.com/shikijs/shiki/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official shikijs/shiki release tag v4.6.1 confirms version 4.6.1 of shiki.", source_url: "https://github.com/shikijs/shiki/releases/tag/v4.6.1", source_tier: "tier1_official_primary", version_scope: "4.6.1", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official package manifest at tag v4.6.1 declares type module and an exports map with root entry ./dist/index.mjs."
+    source_url: "https://github.com/shikijs/shiki/blob/v4.6.1/packages/shiki/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:vscode for tech:shiki: Docs page heading ''# Shiki'' + ''TextMate grammar powered, same engine as your VS Code. Improves with VS Code.'' (source: https://shiki.style/).'
-    source_url: https://shiki.style/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Shiki site describes Shiki as TextMate grammar powered with the same engine as VS Code."
+    source_url: "https://shiki.style/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:shiki: Docs page heading ''# Shiki'' + section ''ESM & Universal'': ''Fully tree-shakable ESM, runs on any JavaScript runtime, Browser, Node.js, Cloudflare Workers, etc.'' (source:…'
-    source_url: https://shiki.style/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Shiki site describes Shiki as fully tree-shakable ESM running on any JavaScript runtime including Node.js."
+    source_url: "https://shiki.style/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

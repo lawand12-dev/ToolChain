@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:debug"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "debug"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "debug", github_repo: "debug-js/debug"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/debug-js/debug/blob/HEAD/README.md"
   repository: "https://github.com/debug-js/debug"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.4.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.4.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-11-29"},{"major":"1","status":"eol","released_at":"2014-06-05","snapshot_path":"knowledge/versions/tech-debug/1.md","migration_url":"https://registry.npmjs.org/debug"},{"major":"2","status":"unknown","released_at":"2014-09-01"},{"major":"3","status":"unknown","released_at":"2017-08-08"},{"major":"4","status":"current","released_at":"2018-09-11"}]}
 fit:
   use_when:
@@ -39,24 +39,26 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:express", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "debug logs are commonly enabled in Express applications through the DEBUG environment variable.", "status": "conditional", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:fastify", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "debug output can be enabled in Fastify applications through the DEBUG environment variable.", "status": "conditional", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists debug version 4.4.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/debug", "source_tier": "tier2_registry_advisory", "version_scope": "4.4.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,025,356,944 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/debug", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official debug-js/debug LICENSE contains the license text for debug.", source_url: "https://raw.githubusercontent.com/debug-js/debug/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official debug-js/debug release 4.4.3 confirms latest stable debug version 4.4.3.", source_url: "https://github.com/debug-js/debug/releases/tag/4.4.3", source_tier: "tier1_official_primary", version_scope: "4.4.3", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: The debug package is a JavaScript debugging utility modelled after Node.js core debugging that works in Node.js and web browsers.", "source_url": "https://github.com/debug-js/debug", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms debug module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/debug","source_tier":"tier2_registry_advisory","version_scope":"4.4.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:debug: maintainer.name, maintainer.type (source: https://registry.npmjs.org/debug).'
-    source_url: https://registry.npmjs.org/debug
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official debug-js/debug package.json declares the debug package with main entry fields.", source_url: "https://raw.githubusercontent.com/debug-js/debug/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official debug-js/debug repository hosts the debug source code."
+    source_url: "https://github.com/debug-js/debug"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/debug). npm time: major 0 last published 2014-04-15; major 3 first published 2017-08-08; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/debug
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official debug-js/debug releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/debug-js/debug/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

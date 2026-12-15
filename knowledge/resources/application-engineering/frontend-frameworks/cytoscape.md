@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cytoscape"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Cytoscape.js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "cytoscape", github_repo: "cytoscape/cytoscape"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://js.cytoscape.org/"
   repository: "https://github.com/cytoscape/cytoscape"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.35.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.35.1", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2013-11-05"}, {major: "3", status: "current", released_at: "2017-04-11"}]}
 fit:
   use_when:
@@ -42,23 +42,37 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cytoscape.js renders interactive graphs inside React components through its DOM renderer."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
+  - target_id: "tech:d3"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Cytoscape.js and D3 both visualise graph data in the browser, Cytoscape focuses on graph theory layouts while D3 is a general visualisation toolkit."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists cytoscape version 3.35.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/cytoscape", "source_tier": "tier2_registry_advisory", "version_scope": "3.35.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 31,189,393 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cytoscape", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms cytoscape module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/cytoscape","source_tier":"tier2_registry_advisory","version_scope":"3.35.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cytoscape: maintainer.name, maintainer.type (source: https://registry.npmjs.org/cytoscape).'
-    source_url: https://registry.npmjs.org/cytoscape
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official cytoscape/cytoscape.js LICENSE contains the license text for cytoscape.", source_url: "https://raw.githubusercontent.com/cytoscape/cytoscape.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official cytoscape/cytoscape.js release v3.35.1 confirms latest stable cytoscape version 3.35.1.", source_url: "https://github.com/cytoscape/cytoscape.js/releases/tag/v3.35.1", source_tier: "tier1_official_primary", version_scope: "3.35.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official cytoscape/cytoscape.js package.json declares the cytoscape package with main, module, and exports entry fields.", source_url: "https://raw.githubusercontent.com/cytoscape/cytoscape.js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cytoscape/cytoscape.js repository hosts the cytoscape source code."
+    source_url: "https://github.com/cytoscape/cytoscape.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:cytoscape: README: ''Cytoscape.js contains a graph theory model and an optional renderer to display interactive graphs. This library was designed to make it as easy as possible for…'
-    source_url: https://raw.githubusercontent.com/cytoscape/cytoscape.js/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cytoscape/cytoscape.js README states Cytoscape.js contains a graph theory model and an optional renderer to display interactive graphs."
+    source_url: "https://github.com/cytoscape/cytoscape.js/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

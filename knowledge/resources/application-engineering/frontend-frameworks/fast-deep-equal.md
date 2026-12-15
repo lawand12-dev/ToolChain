@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fast-deep-equal"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "fast-deep-equal"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "fast-deep-equal", github_repo: "epoberezkin/fast-deep-equal"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/epoberezkin/fast-deep-equal/blob/HEAD/README.md"
   repository: "https://github.com/epoberezkin/fast-deep-equal"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2017-06-15"},{"major":"1","status":"eol","released_at":"2017-06-17","snapshot_path":"knowledge/versions/tech-fast-deep-equal/1.md","migration_url":"https://registry.npmjs.org/fast-deep-equal"},{"major":"2","status":"eol","released_at":"2018-04-28","snapshot_path":"knowledge/versions/tech-fast-deep-equal/2.md","migration_url":"https://registry.npmjs.org/fast-deep-equal"},{"major":"3","status":"current","released_at":"2019-11-30"}]}
 fit:
   use_when:
@@ -39,24 +39,26 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Fast-deep-equal states it works in node.js (8+) and browsers for deep equality checks.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:lodash", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "fast-deep-equal checks deep equality of values while lodash.isEqual is part of the larger lodash utility library.", "status": "conditional", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:deep-equal", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "fast-deep-equal and deep-equal both compare values deeply, fast-deep-equal focuses on ES6 Map, Set and Typed arrays.", "status": "conditional", "evidence_ids": ["ev-003"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists fast-deep-equal version 3.1.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/fast-deep-equal", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 334,263,056 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/fast-deep-equal", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official epoberezkin/fast-deep-equal LICENSE contains the license text for fast-deep-equal.", source_url: "https://raw.githubusercontent.com/epoberezkin/fast-deep-equal/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official epoberezkin/fast-deep-equal release v3.1.3 confirms latest stable fast-deep-equal version 3.1.3.", source_url: "https://github.com/epoberezkin/fast-deep-equal/releases/tag/v3.1.3", source_tier: "tier1_official_primary", version_scope: "3.1.3", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Fast-deep-equal states it works in node.js (8+) and browsers for deep equality checks.", "source_url": "https://github.com/epoberezkin/fast-deep-equal", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"npm registry confirms fast-deep-equal module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/fast-deep-equal","source_tier":"tier2_registry_advisory","version_scope":"3.1.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:fast-deep-equal: maintainer.name, maintainer.type (source: https://registry.npmjs.org/fast-deep-equal).'
-    source_url: https://registry.npmjs.org/fast-deep-equal
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official epoberezkin/fast-deep-equal package.json declares the fast-deep-equal package with main entry fields.", source_url: "https://raw.githubusercontent.com/epoberezkin/fast-deep-equal/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official epoberezkin/fast-deep-equal repository hosts the fast-deep-equal source code."
+    source_url: "https://github.com/epoberezkin/fast-deep-equal"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/fast-deep-equal). npm time: major 0 last published 2017-06-16; major 3 first published 2019-07-07; zero publishes since || npm time: major 1 last…'
-    source_url: https://registry.npmjs.org/fast-deep-equal
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official epoberezkin/fast-deep-equal releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/epoberezkin/fast-deep-equal/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

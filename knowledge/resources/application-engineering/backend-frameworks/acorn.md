@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:acorn"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "acorn"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "acorn", github_repo: "acornjs/acorn"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/acornjs/acorn/blob/HEAD/README.md"
   repository: "https://github.com/acornjs/acorn"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.19.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "8.19.2", lts: null, tracked_majors: [{"major": "8", "status": "current", "released_at": "2020-08-12"}]}
 fit:
   use_when:
@@ -39,19 +39,21 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:espree", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Acorn is a tiny fast JavaScript parser written completely in JavaScript, while espree is an Esprima-compatible JavaScript parser built on Acorn.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:esprima", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Acorn is a tiny fast JavaScript parser written in JavaScript, while Esprima provides ECMAScript parsing infrastructure.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Acorn is written completely in JavaScript for Node.js tooling that parses JavaScript source.", "status": "verified", "evidence_ids": ["ev-007"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists acorn version 8.19.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/acorn", "source_tier": "tier2_registry_advisory", "version_scope": "8.19.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 369,155,836 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/acorn", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (8) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/acorn", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official package manifest at tag 8.19.2 declares the MIT license for acorn.", source_url: "https://github.com/acornjs/acorn/blob/8.19.2/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official acornjs/acorn release tag 8.19.2 confirms version 8.19.2 of acorn.", source_url: "https://github.com/acornjs/acorn/releases/tag/8.19.2", source_tier: "tier1_official_primary", version_scope: "8.19.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official AUTHORS file lists Acorn contributors headed by a list updated before every release.", source_url: "https://github.com/acornjs/acorn/blob/HEAD/AUTHORS", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "alternative_to tie to tech:espree documented: Acorn is a tiny fast JavaScript parser written completely in JavaScript, while espree is an Esprima-compatible JavaScript parser built on Acorn.", "source_url": "https://github.com/acornjs/acorn", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms acorn module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/acorn","source_tier":"tier2_registry_advisory","version_scope":"8.19.2","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:acorn: maintainer.name, maintainer.type (source: https://registry.npmjs.org/acorn).'
-    source_url: https://registry.npmjs.org/acorn
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official package manifest at tag 8.19.2 declares the MIT license and repository for acorn.", source_url: "https://github.com/acornjs/acorn/blob/8.19.2/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official repository README documents Acorn community resources for the JavaScript parser."
+    source_url: "https://github.com/acornjs/acorn/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/acornjs/acorn). README: ''A tiny, fast JavaScript parser, written completely in JavaScript.'''
     source_url: https://github.com/acornjs/acorn
