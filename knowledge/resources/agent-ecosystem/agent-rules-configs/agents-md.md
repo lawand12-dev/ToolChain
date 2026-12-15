@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:agents-md
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: AGENTS.md Open Specification
 aliases:
@@ -25,7 +25,7 @@ external_ids:
   github_repo: agentsmd/agents.md
 links:
   official_site: https://agents.md
-  documentation: null
+  documentation: https://github.com/agentsmd/agents.md/blob/main/README.md
   repository: https://github.com/agentsmd/agents.md
   changelog: https://github.com/agentsmd/agents.md/commits/main
   pricing: null
@@ -51,13 +51,13 @@ software_status:
   note: Widely adopted cross-agent repository guidance standard supported by Codex, Cursor, Windsurf, Copilot, Gemini CLI, and Claude ecosystems.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: 2026-12-15
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: "1.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "1", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: A repository wants one vendor-neutral instructions file for build commands, lint gates, commit conventions, and forbidden patterns across multiple coding agents.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:mdn-web-docs"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "MDN Web Docs"
 aliases: ["mdn", "MDN Content"]
@@ -39,13 +39,13 @@ software_status:
   note: "Continuously updated evergreen reference; the mdn/content repository publishes no versioned releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "rolling"
   latest_stable: "evergreen"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need authoritative syntax, semantics, or compatibility facts for HTML, CSS, JavaScript, or Web APIs."

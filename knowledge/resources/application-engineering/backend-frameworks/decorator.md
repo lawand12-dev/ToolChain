@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:decorator"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "decorator"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "decorator", github_repo: "micheles/decorator"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/micheles/decorator/blob/HEAD/README.rst"
   repository: "https://github.com/micheles/decorator"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.3.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.3.2","lts":null,"tracked_majors":[{"major":"3","status":"eol","released_at":"2011-04-22"},{"major":"4","status":"eol","released_at":"2015-07-24","snapshot_path":"knowledge/versions/tech-decorator/4.md","migration_url":"https://pypi.org/pypi/decorator/json"},{"major":"5","status":"current","released_at":"2021-04-02"}]}
 fit:
   use_when:
@@ -48,43 +48,57 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-010"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The decorator module defines signature-preserving decorators for Python functions."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:typeguard"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both deal with Python function signatures at runtime; decorator preserves signatures while typeguard checks annotations."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists decorator version 5.3.2 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/decorator/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.3.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 157,206,777 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/decorator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official decorator LICENSE.txt contains two-condition BSD terms, copyright Michele Simionato.", source_url: "https://github.com/micheles/decorator/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.rst states the goal of the decorator module is to make it easy to define signature-preserving function decorators and decorator factories.", source_url: "https://github.com/micheles/decorator/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "Official pricing page states: README says released under a two-clauses BSD license; repo states BSD-2-Clause; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/micheles/decorator", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Registry metadata (PyPI) lists BSD-2-Clause for this package (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/decorator/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms decorator module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/decorator/json","source_tier":"tier2_registry_advisory","version_scope":"5.3.2","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:decorator: versions.tracked_majors (source: https://pypi.org/pypi/decorator/json).'
-    source_url: https://pypi.org/pypi/decorator/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-004", claim: "Official pyproject.toml describes decorator as Decorators for Humans, licensed BSD-2-Clause.", source_url: "https://github.com/micheles/decorator/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official README.rst provides installation instructions for the decorator module.", source_url: "https://github.com/micheles/decorator/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pyproject.toml lists Michele Simionato as author of decorator."
+    source_url: "https://github.com/micheles/decorator/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:decorator: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/micheles/decorator).'
-    source_url: https://github.com/micheles/decorator
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official micheles/decorator GitHub release 5.3.2 exists for decorator."
+    source_url: "https://github.com/micheles/decorator/releases/tag/5.3.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.3.2"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official README.rst states the decorator module also includes an implementation of multiple dispatch."
+    source_url: "https://github.com/micheles/decorator/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/decorator/json). pypi releases: major 3 last published 2015-03-22; major 5 first published 2021-04-02; zero publishes since || pypi releases: major 4…'
-    source_url: https://pypi.org/pypi/decorator/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/micheles/decorator). README.rst: ''The goal of the decorator module is to make it easy to define signature-preserving function decorators and decorator factories.'''
     source_url: https://github.com/micheles/decorator
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship works_with tech:librosa for tech:decorator: Reciprocity draft: reverse of original catalog edge tech:librosa -requires(unknown)-> tech:decorator (ev-010 on tech:librosa); re-fetched evidence_url 2026-12-14 (HTTP 200):…'
-    source_url: https://pypi.org/pypi/librosa/json
-    source_tier: tier2_registry_advisory
+  - id: "ev-010"
+    claim: "Official librosa pyproject.toml lists decorator among librosa dependencies."
+    source_url: "https://github.com/librosa/librosa/blob/main/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

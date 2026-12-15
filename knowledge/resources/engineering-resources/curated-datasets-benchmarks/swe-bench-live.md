@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:swe-bench-live"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "SWE-bench Live"
 aliases: ["SWE-bench-Live", "SWE-bench live"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "microsoft/SWE-bench-Live"
 links:
   official_site: "https://swe-bench-live.github.io/"
-  documentation: null
+  documentation: "https://github.com/microsoft/SWE-bench-Live/blob/main/README.md"
   repository: "https://github.com/microsoft/SWE-bench-Live"
   changelog: null
 license:
@@ -35,12 +35,12 @@ software_status:
   note: "Live SWE-bench successor effort (NeurIPS 2025 Datasets & Benchmarks per repository) with a continuously refreshed task set and leaderboard."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate coding agents on fresh real-world GitHub issue tasks less likely to be memorized from static benchmarks.", evidence_ids: ["ev-001", "ev-002"]}
@@ -52,6 +52,8 @@ fit:
     - {statement: "Fresh, contamination-resistant tasks, traded against churn that makes scores non-comparable across time without a pinned snapshot.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "SWE-bench-Live extends SWE-bench-style GitHub issue resolution with continuously updated live tasks; SWE-bench is the fixed static set.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "tech:python", relation: "works_with", conditions: "SWE-bench Live evaluation code in the official repository is Python.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:paperbench", relation: "alternative_to", conditions: "Both evaluate coding agents end-to-end; SWE-bench Live resolves live GitHub issues while PaperBench replicates whole papers from scratch.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -59,6 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official microsoft/SWE-bench-Live repository (MIT) publishes SWE-bench-Live, described as SWE-bench going live at NeurIPS 2025 Datasets & Benchmarks.", source_url: "https://github.com/microsoft/SWE-bench-Live", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official SWE-bench-Live homepage/leaderboard site presents the live benchmark and its continuously updated presentation.", source_url: "https://swe-bench-live.github.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official SWE-bench-Live README presents SWE-bench Live as a brand-new continuously updated benchmark.", source_url: "https://github.com/microsoft/SWE-bench-Live/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact task-source coverage, language mix, and snapshot/versioning policy were not pinned for this record; cite the dated snapshot/release you evaluated on."
   - "Leaderboard submission process lives outside the main repository; confirm the current submission route on the project site before submitting results."

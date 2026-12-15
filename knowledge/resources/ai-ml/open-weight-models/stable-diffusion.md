@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stable-diffusion"
-record_revision: 2
+record_revision: 3
 kind: "ai_model"
 name: "Stable Diffusion"
 aliases: []
@@ -45,7 +45,7 @@ versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need local text-to-image (or image-to-image) generation you can run on your own GPU.", "evidence_ids": ["ev-001", "ev-002"]}

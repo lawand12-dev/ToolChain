@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:firecracker"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Firecracker"
 aliases: ["Firecracker VMM", "firecracker-microvm"]
@@ -18,7 +18,7 @@ external_ids:
   context7_id: "/firecracker-microvm/firecracker"
 links:
   official_site: "https://firecracker-microvm.github.io"
-  documentation: null
+  documentation: "https://github.com/firecracker-microvm/firecracker/blob/main/README.md"
   repository: "https://github.com/firecracker-microvm/firecracker"
   changelog: "https://github.com/firecracker-microvm/firecracker/releases"
   security_advisories: "https://github.com/firecracker-microvm/firecracker/security/advisories"
@@ -39,7 +39,7 @@ software_status:
   note: "Actively maintained by AWS and contributors (foundation of Lambda/Fargate isolation); v1.18.0 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "semver"

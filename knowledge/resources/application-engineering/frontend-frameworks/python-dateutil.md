@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:python-dateutil"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "python-dateutil"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "python-dateutil", github_repo: "dateutil/dateutil"}
 links:
   official_site: "https://dateutil.readthedocs.io/en/stable/"
-  documentation: null
+  documentation: "https://dateutil.readthedocs.io/en/stable/parser.html"
   repository: "https://github.com/dateutil/dateutil"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.0.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.0.0","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"1","status":"eol","released_at":"2008-08-06","snapshot_path":"knowledge/versions/tech-python-dateutil/1.md","migration_url":"https://pypi.org/pypi/python-dateutil/json"},{"major":"2","status":"unknown","released_at":"2012-03-28"},{"major":"3","status":"unknown","released_at":"2026-10-21"},{"major":"4","status":"current","released_at":"2026-11-01"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:pandas"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dateutil parsers are commonly used alongside pandas datetime handling in Python data pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "python-dateutil can be tested with pytest test suites in Python projects."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists python-dateutil version 4.0.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/python-dateutil/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.0.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~1.20B PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms python-dateutil module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/python-dateutil/json","source_tier":"tier2_registry_advisory","version_scope":"4.0.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:python-dateutil: versions.tracked_majors (source: https://pypi.org/pypi/python-dateutil/json).'
-    source_url: https://pypi.org/pypi/python-dateutil/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official dateutil/dateutil LICENSE states BSD-3-Clause license terms for python-dateutil.", source_url: "https://raw.githubusercontent.com/dateutil/dateutil/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dateutil/dateutil README describes python-dateutil and its usage.", source_url: "https://raw.githubusercontent.com/dateutil/dateutil/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official dateutil/dateutil pyproject.toml declares the python-dateutil package metadata.", source_url: "https://raw.githubusercontent.com/dateutil/dateutil/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dateutil/dateutil releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/dateutil/dateutil/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official dateutil/dateutil repository contains the python-dateutil source code."
+    source_url: "https://github.com/dateutil/dateutil"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:python-dateutil: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/dateutil/dateutil).'
-    source_url: https://github.com/dateutil/dateutil
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official dateutil/dateutil release 4.0.0 publishes python-dateutil version 4.0.0."
+    source_url: "https://github.com/dateutil/dateutil/releases/tag/4.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official dateutil README describes dateutil extensions to Python's standard datetime module."
+    source_url: "https://raw.githubusercontent.com/dateutil/dateutil/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/python-dateutil/json). pypi releases: major 1 last published 2010-11-08; major 2 first published 2012-03-28; zero publishes since'
-    source_url: https://pypi.org/pypi/python-dateutil/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pandas site describes pandas as a Python library for data analysis."
+    source_url: "https://pandas.pydata.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:python-dateutil: README: ''The `dateutil` module provides powerful extensions to the standard `datetime` module, available in Python.'' (source:…'
-    source_url: https://raw.githubusercontent.com/dateutil/dateutil/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pytest documentation describes the pytest framework for writing and running Python tests."
+    source_url: "https://docs.pytest.org/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

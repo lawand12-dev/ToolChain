@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-easy-crop"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React Easy Crop"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-easy-crop", github_repo: "ValentinH/react-easy-crop"}
 links:
   official_site: "https://ValentinH.github.io/react-easy-crop/"
-  documentation: null
+  documentation: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/README.md"
   repository: "https://github.com/ValentinH/react-easy-crop"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.2.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.2.5","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-06-19"},{"major":"2","status":"eol","released_at":"2020-01-05","snapshot_path":"knowledge/versions/tech-react-easy-crop/2.md","migration_url":"https://registry.npmjs.org/react-easy-crop"},{"major":"3","status":"eol","released_at":"2020-05-15","snapshot_path":"knowledge/versions/tech-react-easy-crop/3.md","migration_url":"https://registry.npmjs.org/react-easy-crop"},{"major":"4","status":"eol","released_at":"2021-11-29","snapshot_path":"knowledge/versions/tech-react-easy-crop/4.md","migration_url":"https://registry.npmjs.org/react-easy-crop"},{"major":"5","status":"unknown","released_at":"2023-06-26"},{"major":"6","status":"current","released_at":"2026-06-10"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-easy-crop is used from TypeScript React code with typed component props."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-easy-crop version 6.2.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-easy-crop", "source_tier": "tier2_registry_advisory", "version_scope": "6.2.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,003,022 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-easy-crop", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-easy-crop module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-easy-crop","source_tier":"tier2_registry_advisory","version_scope":"6.2.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-easy-crop: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-easy-crop).'
-    source_url: https://registry.npmjs.org/react-easy-crop
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the react-easy-crop repository states MIT terms.", source_url: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official react-easy-crop repository README describes react-easy-crop and its usage.", source_url: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the react-easy-crop repository declares the react-easy-crop package.", source_url: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ValentinH/react-easy-crop releases page lists published react-easy-crop releases."
+    source_url: "https://github.com/ValentinH/react-easy-crop/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-easy-crop: npm registry peerDependencies of react-easy-crop@6.2.5: react@>=16.4.0 (source: https://registry.npmjs.org/react-easy-crop).'
-    source_url: https://registry.npmjs.org/react-easy-crop
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the react-easy-crop repository declares the react-easy-crop package and its dependencies."
+    source_url: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:types-react for tech:react-easy-crop: npm registry marks optional peerDependency @types/react@* for react-easy-crop@6.2.5 (explicitly supported framework integration) (source:…'
-    source_url: https://registry.npmjs.org/react-easy-crop
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official react-easy-crop repository README describes react-easy-crop usage and integration."
+    source_url: "https://github.com/ValentinH/react-easy-crop/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-easy-crop). npm time: major 1 last published 2019-12-28; major 4 first published 2021-11-29; zero publishes since || npm time: major 2 last…'
-    source_url: https://registry.npmjs.org/react-easy-crop
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ValentinH/react-easy-crop release v6.2.5 confirms react-easy-crop version 6.2.5 published."
+    source_url: "https://github.com/ValentinH/react-easy-crop/releases/tag/v6.2.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.2.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

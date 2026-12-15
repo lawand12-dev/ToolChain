@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:puppeteer
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Puppeteer MCP Server
 aliases:
@@ -24,7 +24,7 @@ external_ids:
   npm_package: '@modelcontextprotocol/server-puppeteer'
 links:
   official_site: https://modelcontextprotocol.io
-  documentation: null
+  documentation: https://github.com/modelcontextprotocol/servers-archived/blob/main/src/puppeteer/README.md
   repository: https://github.com/modelcontextprotocol/servers
   changelog: https://www.npmjs.com/package/@modelcontextprotocol/server-puppeteer
   security_advisories: null
@@ -51,7 +51,7 @@ software_status:
   note: Removed from modelcontextprotocol/servers src/ (observed 2026-12-11); last npm publish 2025.5.12. Prefer Playwright MCP for new work.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: calver
@@ -117,12 +117,18 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-002
-  claim: npm registry package @modelcontextprotocol/server-puppeteer latest 2025.5.12 with MIT license observed at check time.
-  source_url: https://registry.npmjs.org/@modelcontextprotocol%2fserver-puppeteer
-  source_tier: tier2_registry_advisory
-  version_scope: 2025.5.12
-  observed_at: '2026-12-11'
+- id: "ev-002"
+  claim: "Official modelcontextprotocol/servers package.json at tag 2025.5.12 names @modelcontextprotocol/server-puppeteer version 2025.5.12 under the MIT license."
+  source_url: "https://github.com/modelcontextprotocol/servers/blob/2025.5.12/src/puppeteer/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: "2025.5.12"
+  observed_at: "2026-12-15"
+- id: "ev-003"
+  claim: "Official archived Puppeteer MCP server README describes browser automation tools including navigate, screenshot, click, and fill."
+  source_url: "https://github.com/modelcontextprotocol/servers-archived/blob/main/src/puppeteer/README.md"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - 'Upstream removal: puppeteer no longer appears in modelcontextprotocol/servers src/ (observed 2026-12-11); treat as archived/deprecated.'
 - Last npm version 2025.5.12 (calver) per registry; no fixes are expected upstream.

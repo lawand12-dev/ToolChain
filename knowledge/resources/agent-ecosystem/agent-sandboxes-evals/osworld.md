@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: resource:osworld
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: OSWorld
 aliases:
@@ -23,7 +23,7 @@ external_ids:
   github_repo: xlang-ai/OSWorld
 links:
   official_site: https://os-world.github.io/
-  documentation: null
+  documentation: https://github.com/xlang-ai/OSWorld/blob/main/README.md
   repository: https://github.com/xlang-ai/OSWorld
   changelog: null
   pricing: null
@@ -49,13 +49,13 @@ software_status:
   note: Open benchmark repository for OS-level computer-use agent evaluation; exact task-set version was not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You are evaluating multimodal agents that must operate real desktop applications and operating systems.
@@ -84,6 +84,22 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: tech:python
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: OSWorld evaluation and task code in the official repository is Python.
+  status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: resource:mind2web
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: Both evaluate agents on real tasks; OSWorld uses full operating-system desktops while Mind2Web focuses on real websites.
+  status: conditional
+  evidence_ids:
+  - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -105,6 +121,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: The official OSWorld README links the project website and presents the OSWorld benchmark repository.
+  source_url: https://github.com/xlang-ai/OSWorld/blob/main/README.md
+  source_tier: tier1_official_primary
+  version_scope: null
+  observed_at: '2026-12-15'
 unknowns:
 - Exact task count and benchmark version for the current release line were not pinned during this verification.
 - Provider costs and VM image requirements for a full run were not pinned here.

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:agentbench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "AgentBench"
 aliases: ["AgentBench benchmark", "AGENTBENCH"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "THUDM/AgentBench"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/THUDM/AgentBench/blob/main/README.md"
   repository: "https://github.com/THUDM/AgentBench"
   changelog: null
   pricing: null
@@ -39,12 +39,12 @@ software_status:
   note: "Official repository remains active; the original benchmark and newer function-calling variant material coexist there."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate LLMs as agents across multiple interactive environments instead of a single task type.", evidence_ids: ["ev-001", "ev-002"]}
@@ -67,6 +67,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official THUDM/AgentBench repository (Apache-2.0) releases datasets, environments, and an integrated evaluation package; its README recommends Python 3.9 for dependency install.", source_url: "https://github.com/THUDM/AgentBench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The AgentBench paper presents a multi-dimensional benchmark of 8 distinct environments and reports evaluation of 29 API-based and open-sourced LLMs as agents.", source_url: "https://arxiv.org/abs/2308.03688", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official THUDM/AgentBench README documents the benchmark datasets, environments, and evaluation package with Python 3.9 install guidance.", source_url: "https://github.com/THUDM/AgentBench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "The repository also carries function-calling (agentbench_fc) material alongside the original benchmark; cite the exact branch and dataset version used."
   - "Exact environment composition, task counts, and scoring details differ by version; pin dataset, branch, and model/API settings when reporting scores."

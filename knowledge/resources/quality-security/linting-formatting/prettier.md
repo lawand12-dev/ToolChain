@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prettier"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Prettier"
 aliases: ["prettier"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained with regular minor releases; 3.10.2 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ relationships:
     conditions: "Prettier formats TypeScript source (including TSX) via its built-in TypeScript parser support in editors, hooks, and CI."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:eslint"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Prettier formatting pairs with ESLint linting in JavaScript and TypeScript projects, commonly via eslint-config-prettier."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-003"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -102,6 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official ESLint site describes ESLint as a pluggable JavaScript linter for finding and fixing problems in code."
+    source_url: "https://eslint.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Language-specific plugin coverage (for example TOML, SQL dialects) depends on third-party plugins whose maturity varies; verify per file type before gating CI on it."
 spec:

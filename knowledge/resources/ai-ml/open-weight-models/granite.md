@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:granite"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "IBM Granite"
 aliases: ["Granite 4.2", "IBM Granite 4", "granite-4.2-8b"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://www.ibm.com"
 links:
   official_site: "https://www.ibm.com/granite/docs/models/granite4-2"
-  documentation: null
+  documentation: "https://huggingface.co/ibm-granite/granite-4.2-8b/blob/main/README.md"
   repository: "https://huggingface.co/ibm-granite/granite-4.2-8b"
   changelog: null
   pricing: null
@@ -37,13 +37,13 @@ software_status:
   note: "Granite 4.2 dense checkpoints (3B/8B/30B) natively support 128K context; the 30B model documents a 512K long-context extension."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want Apache-2.0 enterprise LLM weights for chat, RAG, coding, and tool calling that you can self-host.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,6 +66,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "IBM's Granite 4.2 model page states all models natively support a 128K context window and are released under Apache 2.0.", "source_url": "https://www.ibm.com/granite/docs/models/granite4-2", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The ibm-granite/granite-4.2-8b Hugging Face card publishes the 8B Granite 4.2 checkpoint in the family.", "source_url": "https://huggingface.co/ibm-granite/granite-4.2-8b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {id: "ev-003", claim: "Official ibm-granite/granite-4.2-8b config.json shows GraniteForCausalLM architecture with 131072 max position embeddings.", source_url: "https://huggingface.co/ibm-granite/granite-4.2-8b/raw/main/config.json", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "context_window_tokens is recorded conservatively as the native 131072; the 30B model documents extension to 512K, so confirm effective recall per checkpoint."
   - "max_output_tokens is recorded conservatively as 8192 (the IBM generation example length), not as a hard checkpoint cap; confirm per serving stack."

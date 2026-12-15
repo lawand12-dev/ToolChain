@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tzlocal"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tzlocal"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "tzlocal", github_repo: "regebro/tzlocal"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/regebro/tzlocal/blob/HEAD/README.rst"
   repository: "https://github.com/regebro/tzlocal"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.4.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.4.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-09-11"},{"major":"1","status":"eol","released_at":"2013-05-29","snapshot_path":"knowledge/versions/tech-tzlocal/1.md","migration_url":"https://pypi.org/pypi/tzlocal/json"},{"major":"2","status":"eol","released_at":"2019-07-23","snapshot_path":"knowledge/versions/tech-tzlocal/2.md","migration_url":"https://pypi.org/pypi/tzlocal/json"},{"major":"3","status":"eol","released_at":"2021-08-13","snapshot_path":"knowledge/versions/tech-tzlocal/3.md","migration_url":"https://pypi.org/pypi/tzlocal/json"},{"major":"4","status":"unknown","released_at":"2021-10-18"},{"major":"5","status":"current","released_at":"2023-05-14"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:pytz"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tzlocal README discusses pytz compatibility through pytz_deprecation_shim since version 3.0."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: tech:python-dateutil
+    relation: alternative_to
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both help with timezone handling in Python; tzlocal finds the local timezone while dateutil provides parsing and timezone utilities."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists tzlocal version 5.4.5 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/tzlocal/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 194,290,782 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/tzlocal", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tzlocal module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tzlocal/json","source_tier":"tier2_registry_advisory","version_scope":"5.4.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tzlocal: versions.tracked_majors (source: https://pypi.org/pypi/tzlocal/json).'
-    source_url: https://pypi.org/pypi/tzlocal/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tzlocal LICENSE.txt contains MIT license permission text, copyright Lennart Regebro.", source_url: "https://github.com/regebro/tzlocal/blob/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.rst notes that with tzlocal 3.0 returned objects changed from pytz to zoneinfo.", source_url: "https://github.com/regebro/tzlocal/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml names tzlocal, described as tzinfo object for the local timezone, licensed MIT.", source_url: "https://github.com/regebro/tzlocal/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official README.rst notes tzlocal 4.0 adds get_localzone_name() to get only the timezone name."
+    source_url: "https://github.com/regebro/tzlocal/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:tzlocal: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/regebro/tzlocal).'
-    source_url: https://github.com/regebro/tzlocal
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml lists Lennart Regebro as author of tzlocal."
+    source_url: "https://github.com/regebro/tzlocal/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tzlocal/json). pypi releases: major 0 last published 2012-09-13; major 2 first published 2018-08-15; zero publishes since || pypi releases: major 1 la…'
-    source_url: https://pypi.org/pypi/tzlocal/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official regebro/tzlocal GitHub release 5.4.5 exists for tzlocal."
+    source_url: "https://github.com/regebro/tzlocal/releases/tag/5.4.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.4.5"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml describes tzlocal as a tzinfo object for the local timezone in Python."
+    source_url: "https://github.com/regebro/tzlocal/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:tzlocal: README heading ''tzlocal'' + ''This Python module returns the `IANA time zone name <https://www.iana.org/time-zones>`_ for your local time zone or a ``tzinfo`` object with the local…'
-    source_url: https://raw.githubusercontent.com/regebro/tzlocal/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/regebro/tzlocal). README.rst: ''This Python module returns the IANA time zone name for your local time zone or a tzinfo object with the local timezone information, under…'
     source_url: https://github.com/regebro/tzlocal

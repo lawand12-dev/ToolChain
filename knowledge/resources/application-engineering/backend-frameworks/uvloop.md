@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:uvloop"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "uvloop"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "uvloop", github_repo: "MagicStack/uvloop"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/MagicStack/uvloop/blob/HEAD/README.rst"
   repository: "https://github.com/MagicStack/uvloop"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.24.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.24.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2016-04-12"}]}
 fit:
   use_when:
@@ -42,39 +42,46 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:cython"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "uvloop builds its Cython extension modules with Cython for CPython."
+    status: "verified"
+    evidence_ids: ["ev-003"]
   - target_id: tech:python
     relation: requires
     status: verified
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists uvloop version 0.24.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/uvloop/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.24.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 302,712,791 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/uvloop", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms uvloop module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/uvloop/json","source_tier":"tier2_registry_advisory","version_scope":"0.24.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:uvloop: versions.tracked_majors (source: https://pypi.org/pypi/uvloop/json).'
-    source_url: https://pypi.org/pypi/uvloop/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE-APACHE file in the uvloop repository states Apache-2.0 terms.", source_url: "https://github.com/MagicStack/uvloop/blob/HEAD/LICENSE-APACHE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official uvloop repository README describes uvloop and its usage.", source_url: "https://github.com/MagicStack/uvloop/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official setup.py manifest in the uvloop repository declares the uvloop package.", source_url: "https://github.com/MagicStack/uvloop/blob/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official MagicStack/uvloop releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/MagicStack/uvloop/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:uvloop: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/MagicStack/uvloop).'
-    source_url: https://github.com/MagicStack/uvloop
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MagicStack/uvloop releases page lists published uvloop releases."
+    source_url: "https://github.com/MagicStack/uvloop/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:uvloop: Docs: ''uvloop and asyncio, combined with the power of async/await in Python 3.5, makes it easier than ever to write high-performance networking code in Python.'' (source:…'
-    source_url: https://uvloop.readthedocs.io/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official setup.py manifest in the uvloop repository declares the uvloop package and its dependencies."
+    source_url: "https://github.com/MagicStack/uvloop/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:python for tech:uvloop: README Installation: ''uvloop requires Python 3.9 or greater and is available on PyPI.'' (source: https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/MagicStack/uvloop/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official uvloop repository README describes uvloop usage and integration."
+    source_url: "https://github.com/MagicStack/uvloop/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

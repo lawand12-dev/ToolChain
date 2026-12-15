@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:gitlab-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: GitLab MCP Server
 aliases:
@@ -63,7 +63,7 @@ versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: An agent must work with GitLab projects, issues, merge requests, pipelines, or wikis on GitLab.com or a self-managed instance.

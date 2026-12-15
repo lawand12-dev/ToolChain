@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:sops
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: SOPS
 aliases:
@@ -26,7 +26,7 @@ external_ids:
   context7_id: /getsops/sops
 links:
   official_site: https://getsops.io/
-  documentation: null
+  documentation: https://github.com/getsops/sops/blob/main/README.rst
   repository: https://github.com/getsops/sops
   changelog: https://github.com/getsops/sops/releases
   security_advisories: https://github.com/getsops/sops/security/advisories
@@ -53,7 +53,7 @@ software_status:
   note: v3.13.3 verified on GitHub (getsops/sops) on 2026-12-11 under MPL-2.0.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bcrypt"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "bcrypt"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "bcrypt", github_repo: "pyca/bcrypt"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/pyca/bcrypt/blob/HEAD/README.rst"
   repository: "https://github.com/pyca/bcrypt"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "5.1.0", lts: null, tracked_majors: [{"major": "5", "status": "current", "released_at": "2025-09-25"}]}
 fit:
   use_when:
@@ -52,32 +52,39 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-009"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bcrypt pyproject records the Python package bcrypt at version 5.1.0."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists bcrypt version 5.1.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/bcrypt/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 178,128,540 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/bcrypt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/bcrypt/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "LICENSE file text in the project repository identifies Apache-2.0 terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pyca/bcrypt/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official bcrypt LICENSE file is the Apache License Version 2.0.", source_url: "https://github.com/pyca/bcrypt/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.rst presents bcrypt as acceptable password hashing for your software and your servers.", source_url: "https://github.com/pyca/bcrypt/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml records bcrypt version 5.1.0.", source_url: "https://github.com/pyca/bcrypt/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "5.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official README.rst provides installation instructions for bcrypt.", source_url: "https://github.com/pyca/bcrypt/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo About/Resources states Apache-2.0 license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/pyca/bcrypt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-006","claim":"PyPI registry confirms bcrypt module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/bcrypt/json","source_tier":"tier2_registry_advisory","version_scope":"5.1.0","observed_at":"2026-12-12"}
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:bcrypt: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pyca/bcrypt).'
-    source_url: https://github.com/pyca/bcrypt
-    source_tier: tier2_registry_advisory
+  - {id: "ev-006", claim: "Official pyca/bcrypt GitHub release 5.1.0 exists for bcrypt.", source_url: "https://github.com/pyca/bcrypt/releases/tag/5.1.0", source_tier: "tier1_official_primary", version_scope: "5.1.0", observed_at: "2026-12-15"}
+  - id: "ev-007"
+    claim: "Official pyproject.toml lists The Python Cryptographic Authority developers as bcrypt authors."
+    source_url: "https://github.com/pyca/bcrypt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:bcrypt: PyPI requires_dist of bcrypt@5.1.0: pytest!=3.3.0,>=3.2.1; extra == "tests" (source: https://pypi.org/pypi/bcrypt/json).'
-    source_url: https://pypi.org/pypi/bcrypt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official bcrypt pyproject.toml declares pytest in its test dependencies."
+    source_url: "https://github.com/pyca/bcrypt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:mypy for tech:bcrypt: PyPI requires_dist of bcrypt@5.1.0: mypy; extra == "typecheck" (source: https://pypi.org/pypi/bcrypt/json).'
-    source_url: https://pypi.org/pypi/bcrypt/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official bcrypt pyproject.toml declares mypy in its development dependencies."
+    source_url: "https://github.com/pyca/bcrypt/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

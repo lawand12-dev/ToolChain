@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:mistral
-record_revision: 1
+record_revision: 2
 kind: ai_model
 name: Mistral (Open-Weight Models)
 aliases:
@@ -54,13 +54,13 @@ software_status:
   note: "Verified 2026-12-11: HF cards declare apache-2.0 (Mistral Small 3.1, 7B v0.3); mistral-inference code is Apache-2.0."
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: Mistral-Small-3.1-24B-Instruct-2503
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want Apache-2.0 open weights you can self-host (Mistral 7B for single-GPU work, Mistral Small 3.1 for multimodal 128k-context tasks) via vLLM.
@@ -132,6 +132,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: all
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Hugging Face model card for mistralai/Mistral-7B-v0.3 declares license apache-2.0 and recommends mistral-inference for use with the checkpoint."
+  source_url: "https://huggingface.co/mistralai/Mistral-7B-v0.3"
+  source_tier: "tier1_official_primary"
+  version_scope: "7B-v0.3"
+  observed_at: "2026-12-15"
 unknowns:
 - License terms differ across Mistral releases (some newer checkpoints use Mistral Research or commercial licenses); always read the target checkpoint's card.
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:realworld"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "RealWorld"
 aliases: ["realworld-spec", "Conduit"]
@@ -38,13 +38,13 @@ software_status:
   note: "Long-lived community spec; the gothinkster/realworld repository publishes no versioned releases, so it is recorded as unversioned."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 365
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want a shared, framework-agnostic spec (JWT auth, articles, comments, follows) to compare or learn backend/frontend stacks against."

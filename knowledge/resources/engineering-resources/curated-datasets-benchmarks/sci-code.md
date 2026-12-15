@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:sci-code"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "SciCode"
 aliases: ["SciCode benchmark"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "scicode-bench/SciCode"
 links:
   official_site: "https://scicode-bench.github.io/"
-  documentation: null
+  documentation: "https://github.com/scicode-bench/SciCode/blob/main/README.md"
   repository: "https://github.com/scicode-bench/SciCode"
   changelog: null
 license:
@@ -36,12 +36,12 @@ software_status:
   note: "NeurIPS 2024 Datasets and Benchmarks paper; dataset also released via Hugging Face Datasets (2025-02 per repository)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate LLMs on realistic scientific research coding, where problems factorise into subproblems needing knowledge recall, reasoning, and code synthesis.", evidence_ids: ["ev-001", "ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "Both score generated code by tests; SciCode decomposes real scientific problems into subproblems, SWE-bench uses GitHub issues in existing repositories.", status: "conditional", evidence_ids: ["ev-001"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "SciCode evaluation/generation code in the official repository is Python (pip install -e .).", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:ds1000", relation: "alternative_to", conditions: "Both score generated code by execution; SciCode decomposes scientific research problems while DS-1000 covers data-science library snippets.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -61,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official scicode-bench/SciCode repository (Apache-2.0) contains evaluation code for SciCode, 338 subproblems decomposed from 80 main problems.", source_url: "https://github.com/scicode-bench/SciCode", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official SciCode project site presents scientist-curated research problems across natural-science subfields, with optional background and gold tests.", source_url: "https://scicode-bench.github.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official SciCode README states the repository contains evaluation code for the SciCode research coding benchmark paper.", source_url: "https://github.com/scicode-bench/SciCode/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact subfield/domain counts are stated inconsistently across the project site and repository; cite the dataset version you evaluated on rather than a domain count."
   - "Numeric test data are distributed separately (repository instructions/Hugging Face); confirm its current access terms and file placement for your pinned version."

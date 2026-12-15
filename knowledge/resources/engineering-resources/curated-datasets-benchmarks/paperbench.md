@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:paperbench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "PaperBench"
 aliases: ["PaperBench benchmark"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "openai/frontier-evals"
 links:
   official_site: "https://openai.com/index/paperbench/"
-  documentation: null
+  documentation: "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md"
   repository: "https://github.com/openai/frontier-evals"
   changelog: null
 license:
@@ -36,12 +36,12 @@ software_status:
   note: "PaperBench lives in project/paperbench of openai/frontier-evals (formerly openai/preparedness); each eval is an isolated uv project."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate AI agents on end-to-end replication of AI research papers, from understanding contributions to running experiments.", evidence_ids: ["ev-001"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "resource:swe-bench-live", relation: "alternative_to", conditions: "Both evaluate coding agents end-to-end; PaperBench replicates whole papers from scratch, SWE-bench Live resolves real GitHub issues verified by tests.", status: "conditional", evidence_ids: ["ev-001", "ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "PaperBench agent/codebase work and the frontier-evals harness are Python/uv projects.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "Both evaluate coding agents end-to-end by tests; PaperBench replicates whole papers while SWE-bench resolves GitHub issues in existing repositories.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -61,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "OpenAI introduces PaperBench: agents replicate 20 ICML 2024 Spotlight and Oral papers from scratch, graded by rubrics totalling 8,316 tasks plus an LLM judge.", source_url: "https://openai.com/index/paperbench/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official openai/frontier-evals repository (MIT) contains PaperBench under project/paperbench and documents uv-based per-eval setup.", source_url: "https://github.com/openai/frontier-evals", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official frontier-evals PaperBench README states the repo contains the dataset and code for the PaperBench paper on replicating AI research.", source_url: "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact rubric and LLM-judge versions change over time and were not pinned for this record; cite the repository commit and judge configuration you evaluated with."
   - "Licence/access terms for the replicated papers' own artefacts are per original paper and were not pinned beyond the MIT code licence here."

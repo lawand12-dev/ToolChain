@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cloudpickle"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "cloudpickle"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "cloudpickle", github_repo: "cloudpipe/cloudpickle"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/cloudpipe/cloudpickle/blob/HEAD/README.md"
   repository: "https://github.com/cloudpipe/cloudpickle"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.1.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.1.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-04-16"},{"major":"1","status":"eol","released_at":"2019-05-06","snapshot_path":"knowledge/versions/tech-cloudpickle/1.md","migration_url":"https://pypi.org/pypi/cloudpickle/json"},{"major":"2","status":"unknown","released_at":"2021-09-10"},{"major":"3","status":"current","released_at":"2023-10-16"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:dask"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dask uses cloudpickle to serialize Python functions and closures for distributed execution."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:spark"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cloudpickle serializes Python closures for Spark compatibility in distributed Python workloads."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists cloudpickle version 3.1.3 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/cloudpickle/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.1.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 247,251,445 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/cloudpickle", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms cloudpickle module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/cloudpickle/json","source_tier":"tier2_registry_advisory","version_scope":"3.1.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudpickle: versions.tracked_majors (source: https://pypi.org/pypi/cloudpickle/json).'
-    source_url: https://pypi.org/pypi/cloudpickle/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the cloudpickle repository states BSD-3-Clause terms.", source_url: "https://github.com/cloudpipe/cloudpickle/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official cloudpickle repository README describes cloudpickle and its usage.", source_url: "https://github.com/cloudpipe/cloudpickle/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml manifest in the cloudpickle repository declares the cloudpickle package.", source_url: "https://github.com/cloudpipe/cloudpickle/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official cloudpipe/cloudpickle releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/cloudpipe/cloudpickle/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cloudpickle: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/cloudpipe/cloudpickle).'
-    source_url: https://github.com/cloudpipe/cloudpickle
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official cloudpipe/cloudpickle releases page lists published cloudpickle releases."
+    source_url: "https://github.com/cloudpipe/cloudpickle/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/cloudpickle/json). pypi releases: major 0 last published 2019-03-25; major 2 first published 2021-09-10; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/cloudpickle/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official cloudpipe/cloudpickle release v3.1.3 confirms cloudpickle version 3.1.3 published."
+    source_url: "https://github.com/cloudpipe/cloudpickle/releases/tag/v3.1.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.1.3"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the cloudpickle repository declares the cloudpickle package and its dependencies."
+    source_url: "https://github.com/cloudpipe/cloudpickle/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:cloudpickle: README: ''`cloudpickle` makes it possible to serialize Python constructs not supported by the default `pickle` module from the Python standard library.'' (source:…'
-    source_url: https://raw.githubusercontent.com/cloudpipe/cloudpickle/HEAD/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

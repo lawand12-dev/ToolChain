@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pytest-cov"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pytest-cov"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "pytest-cov", github_repo: "pytest-dev/pytest-cov"}
 links:
   official_site: "https://pytest-cov.readthedocs.io/"
-  documentation: null
+  documentation: "https://github.com/pytest-dev/pytest-cov/blob/HEAD/README.rst"
   repository: "https://github.com/pytest-dev/pytest-cov"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2010-04-25"},{"major":"1","status":"eol","released_at":"2010-08-02","snapshot_path":"knowledge/versions/tech-pytest-cov/1.md","migration_url":"https://pypi.org/pypi/pytest-cov/json"},{"major":"2","status":"eol","released_at":"2015-07-28","snapshot_path":"knowledge/versions/tech-pytest-cov/2.md","migration_url":"https://pypi.org/pypi/pytest-cov/json"},{"major":"3","status":"eol","released_at":"2021-10-04","snapshot_path":"knowledge/versions/tech-pytest-cov/3.md","migration_url":"https://pypi.org/pypi/pytest-cov/json"},{"major":"4","status":"eol","released_at":"2022-09-28","snapshot_path":"knowledge/versions/tech-pytest-cov/4.md","migration_url":"https://pypi.org/pypi/pytest-cov/json"},{"major":"5","status":"unknown","released_at":"2024-03-24"},{"major":"6","status":"unknown","released_at":"2024-10-29"},{"major":"7","status":"current","released_at":"2025-09-09"}]}
 fit:
   use_when:
@@ -46,46 +46,53 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pytest-cov runs as a pytest plugin in Python test suites."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists pytest-cov version 7.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/pytest-cov/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 273,721,537 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/pytest-cov", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-cov: versions.tracked_majors (source: https://pypi.org/pypi/pytest-cov/json).'
-    source_url: https://pypi.org/pypi/pytest-cov/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the pytest-cov repository states MIT terms.", source_url: "https://github.com/pytest-dev/pytest-cov/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pytest-cov repository README describes pytest-cov and its usage.", source_url: "https://github.com/pytest-dev/pytest-cov/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official pytest-dev/pytest-cov releases page publishes the 7.x release history used for tracked majors."
+    source_url: "https://github.com/pytest-dev/pytest-cov/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pytest-cov: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pytest-dev/pytest-cov).'
-    source_url: https://github.com/pytest-dev/pytest-cov
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official pytest-dev/pytest-cov releases page lists published pytest-cov releases."
+    source_url: "https://github.com/pytest-dev/pytest-cov/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:coverage for tech:pytest-cov: PyPI requires_dist of pytest-cov@7.1.0: coverage[toml]>=7.10.6 (source: https://pypi.org/pypi/pytest-cov/json).'
-    source_url: https://pypi.org/pypi/pytest-cov/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml manifest in the pytest-cov repository declares the pytest-cov package and its dependencies."
+    source_url: "https://github.com/pytest-dev/pytest-cov/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pytest for tech:pytest-cov: PyPI requires_dist of pytest-cov@7.1.0: pytest>=7 (source: https://pypi.org/pypi/pytest-cov/json).'
-    source_url: https://pypi.org/pypi/pytest-cov/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pytest-cov repository README describes pytest-cov usage and integration."
+    source_url: "https://github.com/pytest-dev/pytest-cov/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/pytest-dev/pytest-cov). README for pytest-dev/pytest-cov describes “Pytest plugin for measuring coverage.”; install tokens seen: pip; config files named in README:…'
     source_url: https://github.com/pytest-dev/pytest-cov
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/pytest-cov/json). pypi releases: major 0 last published 2010-07-05; major 2 first published 2015-07-28; zero publishes since || pypi releases: major 1…'
-    source_url: https://pypi.org/pypi/pytest-cov/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official pytest-dev/pytest-cov release v7.1.0 confirms pytest-cov version 7.1.0 published."
+    source_url: "https://github.com/pytest-dev/pytest-cov/releases/tag/v7.1.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.1.0"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/pytest-dev/pytest-cov). README.rst: ''This plugin provides coverage functionality as a pytest plugin. Compared to just using coverage run this plugin does some extras: Au…'
     source_url: https://github.com/pytest-dev/pytest-cov

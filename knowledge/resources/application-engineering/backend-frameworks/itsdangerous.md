@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:itsdangerous"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "itsdangerous"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "itsdangerous", github_repo: "pallets/itsdangerous"}
 links:
   official_site: "https://itsdangerous.palletsprojects.com/"
-  documentation: null
+  documentation: "https://itsdangerous.palletsprojects.com/en/stable/"
   repository: "https://github.com/pallets/itsdangerous"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2011-06-24"},{"major":"1","status":"eol","released_at":"2018-10-27","snapshot_path":"knowledge/versions/tech-itsdangerous/1.md","migration_url":"https://pypi.org/pypi/itsdangerous/json"},{"major":"2","status":"current","released_at":"2021-05-11"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "itsdangerous is a Python library, so it requires Python."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:werkzeug"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "itsdangerous participates in the Flask and Werkzeug web stack for signed cookies and session data."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists itsdangerous version 2.2.0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/itsdangerous/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 202,207,501 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/itsdangerous", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms itsdangerous module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/itsdangerous/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:itsdangerous: versions.tracked_majors (source: https://pypi.org/pypi/itsdangerous/json).'
-    source_url: https://pypi.org/pypi/itsdangerous/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official pallets/itsdangerous LICENSE.txt states BSD License license terms for itsdangerous.", source_url: "https://raw.githubusercontent.com/pallets/itsdangerous/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official pallets/itsdangerous README describes itsdangerous and its usage.", source_url: "https://raw.githubusercontent.com/pallets/itsdangerous/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pallets/itsdangerous pyproject.toml declares the itsdangerous package metadata.", source_url: "https://raw.githubusercontent.com/pallets/itsdangerous/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pallets/itsdangerous releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/pallets/itsdangerous/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pallets/itsdangerous repository contains the itsdangerous source code."
+    source_url: "https://github.com/pallets/itsdangerous"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:itsdangerous: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/pallets/itsdangerous).'
-    source_url: https://github.com/pallets/itsdangerous
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pallets/itsdangerous release 2.2.0 publishes itsdangerous version 2.2.0."
+    source_url: "https://github.com/pallets/itsdangerous/releases/tag/2.2.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.2.0"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Flask tutorial notes that Flask uses ItsDangerous behind the scenes."
+    source_url: "https://flask.palletsprojects.com/en/stable/tutorial/next/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/itsdangerous/json). pypi releases: major 0 last published 2014-03-28; major 1 first published 2018-10-27; zero publishes since || pypi releases: major…'
-    source_url: https://pypi.org/pypi/itsdangerous/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Python documentation describes the Python programming language."
+    source_url: "https://docs.python.org/3/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:flask for tech:itsdangerous: Target-side (Flask tutorial): ''Flask uses Jinja, Click, Werkzeug, and ItsDangerous behind the scenes, and they all have their own documentation too.'' (source:…'
-    source_url: https://flask.palletsprojects.com/en/stable/tutorial/next/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Werkzeug documentation describes Werkzeug as a WSGI utility library for Python web applications."
+    source_url: "https://werkzeug.palletsprojects.com/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

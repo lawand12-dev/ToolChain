@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:glitchtip
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: GlitchTip
 aliases: []
@@ -57,7 +57,7 @@ versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: An app already sending errors via Sentry client SDKs wants a simpler, cheaper error-tracking backend, hosted or self-hosted.

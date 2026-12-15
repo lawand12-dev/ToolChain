@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wails"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "Wails"
 aliases: ["wails", "Wails v3"]
@@ -41,7 +41,7 @@ software_status:
   note: "Actively maintained; the v3 line is the current verified release series (v3.1.0 verified 2026-12-11)."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -83,6 +83,13 @@ relationships:
     conditions: "Wails applications are written in Go, with bound Go structs exposed to the frontend instead of IPC boilerplate."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:tauri"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both build desktop apps with web frontends; Wails pairs a Go backend with the OS webview while Tauri uses a Rust backend."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-003"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "Go"
@@ -102,6 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "3.x"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official Tauri site describes Tauri as a cross-platform app building toolkit."
+    source_url: "https://tauri.app/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Wails v2-to-v3 migration specifics and template availability vary by starter; check the v3 release notes before starting a production app."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:samber-caveman
-record_revision: 2
+record_revision: 3
 kind: agent_skill
 name: Caveman
 aliases:
@@ -47,13 +47,13 @@ software_status:
   note: Community-maintained Agent Skill pack.
 verification:
   status: verified
-  last_verified_at: '2026-12-01'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
   latest_stable: 1.x
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "1", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: You want terse, fact-dense agent responses and compressed instruction files to reduce output token spend.

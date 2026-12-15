@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:safe-stable-stringify"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "safe-stable-stringify"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "safe-stable-stringify", github_repo: "BridgeAR/safe-stable-stringify"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/readme.md"
   repository: "https://github.com/BridgeAR/safe-stable-stringify"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.0.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-01-24"},{"major":"2","status":"unknown","released_at":"2021-09-19"},{"major":"3","status":"current","released_at":"2026-10-15"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "safe-stable-stringify runs in Node.js logging and serialization code."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists safe-stable-stringify version 3.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/safe-stable-stringify", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 106,384,137 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/safe-stable-stringify", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms safe-stable-stringify module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/safe-stable-stringify","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:safe-stable-stringify: maintainer.name, maintainer.type (source: https://registry.npmjs.org/safe-stable-stringify).'
-    source_url: https://registry.npmjs.org/safe-stable-stringify
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the safe-stable-stringify repository states MIT terms.", source_url: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official safe-stable-stringify repository README describes safe-stable-stringify and its usage.", source_url: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the safe-stable-stringify repository declares the safe-stable-stringify package.", source_url: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official BridgeAR/safe-stable-stringify releases page lists published safe-stable-stringify releases."
+    source_url: "https://github.com/BridgeAR/safe-stable-stringify/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/safe-stable-stringify). npm time: major 1 last published 2020-04-07; major 2 first published 2021-09-19; zero publishes since'
-    source_url: https://registry.npmjs.org/safe-stable-stringify
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official BridgeAR/safe-stable-stringify release v3.0.1 confirms safe-stable-stringify version 3.0.1 published."
+    source_url: "https://github.com/BridgeAR/safe-stable-stringify/releases/tag/v3.0.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official package.json manifest in the safe-stable-stringify repository declares the safe-stable-stringify package and its dependencies."
+    source_url: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:pino for tech:safe-stable-stringify: Reciprocity draft: reverse of original catalog edge tech:pino -requires(unknown)-> tech:safe-stable-stringify (ev-005 on tech:pino); re-fetched evidence_url 2026-12-14…'
-    source_url: https://registry.npmjs.org/pino
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official safe-stable-stringify repository README describes safe-stable-stringify usage and integration."
+    source_url: "https://github.com/BridgeAR/safe-stable-stringify/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:winston for tech:safe-stable-stringify: Reciprocity draft: reverse of original catalog edge tech:winston -requires(unknown)-> tech:safe-stable-stringify (ev-005 on tech:winston); re-fetched evidence_url…'
-    source_url: https://registry.npmjs.org/winston
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

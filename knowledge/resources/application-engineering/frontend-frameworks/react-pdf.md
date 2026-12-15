@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-pdf"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React PDF"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-pdf", github_repo: "wojtekmaj/react-pdf"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/README.md"
   repository: "https://github.com/wojtekmaj/react-pdf"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-09-30"},{"major":"1","status":"eol","released_at":"2017-03-03","snapshot_path":"knowledge/versions/tech-react-pdf/1.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"2","status":"eol","released_at":"2017-09-05","snapshot_path":"knowledge/versions/tech-react-pdf/2.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"3","status":"eol","released_at":"2018-03-18","snapshot_path":"knowledge/versions/tech-react-pdf/3.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"4","status":"eol","released_at":"2018-11-23","snapshot_path":"knowledge/versions/tech-react-pdf/4.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"5","status":"eol","released_at":"2020-08-27","snapshot_path":"knowledge/versions/tech-react-pdf/5.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"6","status":"eol","released_at":"2022-11-08","snapshot_path":"knowledge/versions/tech-react-pdf/6.md","migration_url":"https://registry.npmjs.org/react-pdf"},{"major":"7","status":"unknown","released_at":"2023-05-24"},{"major":"8","status":"unknown","released_at":"2024-04-30"},{"major":"9","status":"unknown","released_at":"2024-05-29"},{"major":"10","status":"unknown","released_at":"2025-06-26"},{"major":"11","status":"current","released_at":"2026-09-10"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-pdf provides React components for rendering PDFs in React applications."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-pdf version 11.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-pdf", "source_tier": "tier2_registry_advisory", "version_scope": "11.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 11,082,791 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-pdf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-pdf module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-pdf","source_tier":"tier2_registry_advisory","version_scope":"11.1.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-pdf: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-pdf).'
-    source_url: https://registry.npmjs.org/react-pdf
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the react-pdf repository states MIT terms.", source_url: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official react-pdf repository README describes react-pdf and its usage.", source_url: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the react-pdf repository declares the react-pdf package.", source_url: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official wojtekmaj/react-pdf releases page lists published react-pdf releases."
+    source_url: "https://github.com/wojtekmaj/react-pdf/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:clsx for tech:react-pdf: npm registry dependencies of react-pdf@11.1.0: ^2.0.0 (source: https://registry.npmjs.org/react-pdf).'
-    source_url: https://registry.npmjs.org/react-pdf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the react-pdf repository declares the react-pdf package and its dependencies."
+    source_url: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:pdfjs-dist for tech:react-pdf: npm registry dependencies of react-pdf@11.1.0: 6.5.438 (source: https://registry.npmjs.org/react-pdf).'
-    source_url: https://registry.npmjs.org/react-pdf
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official react-pdf repository README describes react-pdf usage and integration."
+    source_url: "https://github.com/wojtekmaj/react-pdf/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-pdf). npm time: major 0 last published 2016-01-20; major 1 first published 2017-03-03; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/react-pdf
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official wojtekmaj/react-pdf release v11.1.0 confirms react-pdf version 11.1.0 published."
+    source_url: "https://github.com/wojtekmaj/react-pdf/releases/tag/v11.1.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.1.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

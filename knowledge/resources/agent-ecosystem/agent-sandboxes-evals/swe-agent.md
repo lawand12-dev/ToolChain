@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swe-agent"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "SWE-agent"
 aliases: ["SWE-agent framework", "sweagent"]
@@ -19,7 +19,7 @@ external_ids:
   context7_id: "/swe-agent/swe-agent"
 links:
   official_site: "https://swe-agent.com/latest/"
-  documentation: null
+  documentation: "https://github.com/SWE-agent/SWE-agent/blob/main/README.md"
   repository: "https://github.com/SWE-agent/SWE-agent"
   changelog: "https://github.com/SWE-agent/SWE-agent/releases"
   security_advisories: "https://github.com/SWE-agent/SWE-agent/security/advisories"
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained (moved from princeton-nlp/SWE-agent to SWE-agent/SWE-agent); v1.1.0 verified on 2026-12-11 via GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 120
 versions:
   scheme: "semver"

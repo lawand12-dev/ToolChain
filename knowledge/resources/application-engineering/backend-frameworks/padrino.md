@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:padrino"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Padrino"
 aliases: ["Padrino Ruby", "Padrino Framework"]
@@ -11,7 +11,7 @@ subcategory: "backend-frameworks"
 tags: ["open-source", "http-framework", "routing", "api-first", "extensible"]
 maintainer: {name: "Padrino Contributors", type: "community", url: "https://padrinorb.com"}
 external_ids: {github_repo: "padrino/padrino-framework"}
-links: {official_site: "https://padrinorb.com", documentation: null, repository: "https://github.com/padrino/padrino-framework", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://padrinorb.com", documentation: "https://padrinorb.com/guides/", repository: "https://github.com/padrino/padrino-framework", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: "Padrino is built on Sinatra/Rack; a Rack server is configured alongside it for production."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.19.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need more structure than Sinatra — named routes, controllers, helpers, mailers, and generators — without moving to Rails.", evidence_ids: ["ev-002"]}

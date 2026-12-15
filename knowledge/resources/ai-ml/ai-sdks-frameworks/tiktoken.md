@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tiktoken"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tiktoken"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "tiktoken", github_repo: "openai/tiktoken"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/openai/tiktoken/blob/HEAD/README.md"
   repository: "https://github.com/openai/tiktoken"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.14.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.14.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2022-12-15"}]}
 fit:
   use_when:
@@ -52,31 +52,38 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-008"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tiktoken is imported from Python code to count BPE tokens."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists tiktoken version 0.14.0 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/tiktoken/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.14.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 247,561,059 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/tiktoken", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/openai/tiktoken/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in the tiktoken repository states MIT terms.", source_url: "https://github.com/openai/tiktoken/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tiktoken repository README describes tiktoken and its usage.", source_url: "https://github.com/openai/tiktoken/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official openai/tiktoken repository presents the tiktoken project.", source_url: "https://github.com/openai/tiktoken", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo states MIT license and calls it 'The open source version of tiktoken'; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/openai/tiktoken", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms tiktoken module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tiktoken/json","source_tier":"tier2_registry_advisory","version_scope":"0.14.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:tiktoken: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/tiktoken/json).'
-    source_url: https://pypi.org/pypi/tiktoken/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official pyproject.toml manifest in the tiktoken repository declares the tiktoken package.", source_url: "https://github.com/openai/tiktoken/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official openai/tiktoken releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/openai/tiktoken/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:regex for tech:tiktoken: PyPI requires_dist of tiktoken@0.14.0: regex (source: https://pypi.org/pypi/tiktoken/json).'
-    source_url: https://pypi.org/pypi/tiktoken/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml manifest in the tiktoken repository declares the tiktoken package and its dependencies."
+    source_url: "https://github.com/openai/tiktoken/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:requests for tech:tiktoken: PyPI requires_dist of tiktoken@0.14.0: requests (source: https://pypi.org/pypi/tiktoken/json).'
-    source_url: https://pypi.org/pypi/tiktoken/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official tiktoken repository README describes tiktoken usage and integration."
+    source_url: "https://github.com/openai/tiktoken/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
   - "License SPDX was not captured from the registry during record creation; verify terms on the registry page before adoption."

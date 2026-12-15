@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dokuwiki"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "DokuWiki"
 aliases: []
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "dokuwiki/dokuwiki"
 links:
   official_site: "https://www.dokuwiki.org/"
-  documentation: null
+  documentation: "https://github.com/dokuwiki/dokuwiki/blob/HEAD/README"
   repository: "https://github.com/dokuwiki/dokuwiki"
 license:
   spdx: "GPL-2.0-or-later"
@@ -35,12 +35,12 @@ software_status:
   note: "Database-free PHP wiki kept simple by storing pages as plain files, tuned for small teams and intranets."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026-07-14"
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a small self-hosted PHP wiki with no database to administer, using namespaces over plain-text files.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:bookstack", relation: "alternative_to", conditions: "Both are self-hosted team wikis; BookStack offers a polished books/chapters model, DokuWiki offers database-free namespaces and files.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wikijs", relation: "alternative_to", conditions: "Both are self-hosted documentation wikis; Wiki.js is a modern Node application, DokuWiki is a database-free PHP application.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mediawiki", relation: "alternative_to", conditions: "Both are self-hosted wikis; DokuWiki stores database-free plain-text files while MediaWiki uses a database-backed model.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]
@@ -60,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dokuwiki/dokuwiki repository publishes DokuWiki as GPL-licenced PHP wiki software storing pages as plain-text files.", source_url: "https://github.com/dokuwiki/dokuwiki", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official DokuWiki site documents a self-hosted wiki with namespaces, access control, and no database requirement.", source_url: "https://www.dokuwiki.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dokuwiki: versions.latest_stable (source: https://update.dokuwiki.org/check/).'
-    source_url: https://update.dokuwiki.org/check/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official dokuwiki/dokuwiki GitHub release release-2026-07-14 exists for the recorded DokuWiki latest stable version."
+    source_url: "https://github.com/dokuwiki/dokuwiki/releases/tag/release-2026-07-14"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026-07-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the official site before citing one."
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check dokuwiki.org before citing one."

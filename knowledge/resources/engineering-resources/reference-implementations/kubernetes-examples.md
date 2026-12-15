@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:kubernetes-examples"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "Kubernetes Examples"
 aliases: ["k8s-examples", "kubernetes/examples"]
@@ -38,13 +38,13 @@ software_status:
   note: "Long-lived examples repository; publishes no versioned releases and tracks Kubernetes mainline in-tree."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 365
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You are learning Kubernetes concepts and want small, official manifests for pods, replication, services, and guestbook-style apps."

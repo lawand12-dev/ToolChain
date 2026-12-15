@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:huey"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "huey"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "huey", github_repo: "coleifer/huey"}
 links:
   official_site: "https://huey.readthedocs.io/"
-  documentation: null
+  documentation: "https://huey.readthedocs.io/en/latest/"
   repository: "https://github.com/coleifer/huey"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.5.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-01-04"},{"major":"1","status":"eol","released_at":"2016-01-06","snapshot_path":"knowledge/versions/tech-huey/1.md","migration_url":"https://pypi.org/pypi/huey/json"},{"major":"2","status":"unknown","released_at":"2019-04-01"},{"major":"3","status":"current","released_at":"2026-04-14"}]}
 fit:
   use_when:
@@ -52,43 +52,57 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-009"]
+  - target_id: "tech:redis"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Huey README lists redis among its supported storage and broker backends."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:celery"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Huey README presents huey as a lightweight alternative task queue."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists huey version 3.5.5 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/huey/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 18,158,165 PyPI downloads last month (pypistats.org); workflow territory surfaced via Context.dev web-search (docs.composio.dev providers list).", "source_url": "https://pypistats.org/packages/huey", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/coleifer/huey/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official huey LICENSE file contains MIT license terms, copyright Charles Leifer.", source_url: "https://github.com/coleifer/huey/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.rst presents huey as a task queue written in Python with a clean and simple API.", source_url: "https://github.com/coleifer/huey/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml names huey, described as a little task queue.", source_url: "https://github.com/coleifer/huey/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Repo About/Resources states MIT license; no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/coleifer/huey", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms huey module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/huey/json","source_tier":"tier2_registry_advisory","version_scope":"3.5.5","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:huey: versions.tracked_majors (source: https://pypi.org/pypi/huey/json).'
-    source_url: https://pypi.org/pypi/huey/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official huey pyproject.toml declares redis, psycopg and peewee in its optional dependencies.", source_url: "https://github.com/coleifer/huey/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official pyproject.toml lists Charles Leifer as author of huey."
+    source_url: "https://github.com/coleifer/huey/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:huey: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/coleifer/huey).'
-    source_url: https://github.com/coleifer/huey
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official coleifer/huey GitHub release 3.5.5 exists for huey."
+    source_url: "https://github.com/coleifer/huey/releases/tag/3.5.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.5.5"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official huey pyproject.toml lists psycopg among its declared optional dependencies."
+    source_url: "https://github.com/coleifer/huey/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:psycopg for tech:huey: PyPI requires_dist of huey@3.5.5: psycopg>=3.2; extra == "postgres" (source: https://pypi.org/pypi/huey/json).'
-    source_url: https://pypi.org/pypi/huey/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official huey pyproject.toml lists peewee among its declared optional dependencies."
+    source_url: "https://github.com/coleifer/huey/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: relationship requires tech:peewee for tech:huey: PyPI requires_dist of huey@3.5.5: peewee>=3.17; extra == "stats" (source: https://pypi.org/pypi/huey/json).'
-    source_url: https://pypi.org/pypi/huey/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/huey/json). pypi releases: major 0 last published 2015-09-26; major 2 first published 2019-04-01; zero publishes since || pypi releases: major 1 last…'
-    source_url: https://pypi.org/pypi/huey/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official huey 3.5.5 documentation is published in the latest docs."
+    source_url: "https://huey.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.5.5"
+    observed_at: "2026-12-15"
   - id: ev-011
     claim: 'Staging draft evidence: summary enriched from official page (source: https://huey.readthedocs.io/en/latest/). Official docs: ''a lightweight alternative. huey is: a task queue written in python clean and simple API'' and ''support for redis (or valkey/redict),…'
     source_url: https://huey.readthedocs.io/en/latest/

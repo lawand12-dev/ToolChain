@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pgvector
-record_revision: 3
+record_revision: 4
 kind: database_engine
 name: pgvector
 aliases:
@@ -27,7 +27,7 @@ external_ids:
   context7_id: /pgvector/pgvector
 links:
   official_site: null
-  documentation: null
+  documentation: https://github.com/pgvector/pgvector/blob/master/README.md
   repository: https://github.com/pgvector/pgvector
   changelog: https://github.com/pgvector/pgvector/releases
   security_advisories: https://github.com/pgvector/pgvector/security/advisories
@@ -56,13 +56,13 @@ software_status:
   note: Actively maintained with support for PostgreSQL 15 through 19 (dropped PostgreSQL 13 and 14 in late 2026).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 0.8.7
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
     - statement: You already run PostgreSQL and want transactional vector search joined directly with relational metadata, Row-Level Security (RLS), and full-text search without operating a second database.

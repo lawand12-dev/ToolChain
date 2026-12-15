@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gpt-oss"
-record_revision: 2
+record_revision: 3
 kind: "ai_model"
 name: "GPT-OSS (120B & 20B Open-Weight Models)"
 aliases:
@@ -56,13 +56,13 @@ software_status:
   note: "Text-only reasoning models: 120B runs on a single 80GB GPU in MXFP4, 20B targets consumer hardware."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "unversioned"
   latest_stable: "gpt-oss-120b"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need Apache-2.0 reasoning weights with function calling that fit one 80GB GPU (120B) or a consumer card (20B)."

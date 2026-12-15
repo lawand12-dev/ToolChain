@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clip"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "CLIP (OpenAI)"
 aliases: ["OpenAI CLIP"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "openai/CLIP"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/openai/CLIP/blob/main/README.md"
   repository: "https://github.com/openai/CLIP"
   changelog: null
   pricing: null
@@ -39,13 +39,13 @@ software_status:
   note: "Reference CLIP implementation (ViT/ResNet encoders); maintained mainly as research reference, wrappers use Transformers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need zero-shot image classification or image-text embeddings from a reference implementation.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Transformers provides packaged CLIPModels used when the reference code is not required.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:blip", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Vision-language alternative adding captioning/VQA tasks beyond CLIP embeddings.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "CLIP reference implementation loads pretrained encoders in PyTorch.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The openai/CLIP repository is MIT licensed and presents CLIP contrastive image-text pretraining.", "source_url": "https://github.com/openai/CLIP", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The CLIP repository README documents installing from git and loading pretrained encoders.", "source_url": "https://github.com/openai/CLIP#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official CLIP README presents CLIP with links to the blog post, paper and model card.", "source_url": "https://github.com/openai/CLIP/blob/main/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
 unknowns:
   - "There is no versioned PyPI release for the reference code; pin the git revision and checkpoint URL together."
   - "Latest stable version is not asserted here; reference implementation is unversioned, pin revision at adoption time."

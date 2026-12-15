@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:websockets"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "websockets"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {pypi_package: "websockets", github_repo: "python-websockets/websockets"}
 links:
   official_site: "https://websockets.readthedocs.io/"
-  documentation: null
+  documentation: "https://websockets.readthedocs.io/en/latest/"
   repository: "https://github.com/python-websockets/websockets"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 17.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"17.4","lts":null,"tracked_majors":[{"major":"0","status":"unknown","released_at":null},{"major":"1","status":"eol","released_at":"2013-11-14","snapshot_path":"knowledge/versions/tech-websockets/1.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"2","status":"eol","released_at":"2014-03-17","snapshot_path":"knowledge/versions/tech-websockets/2.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"3","status":"eol","released_at":"2015-12-25","snapshot_path":"knowledge/versions/tech-websockets/3.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"4","status":"eol","released_at":"2017-11-02","snapshot_path":"knowledge/versions/tech-websockets/4.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"5","status":"eol","released_at":"2018-05-22","snapshot_path":"knowledge/versions/tech-websockets/5.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"6","status":"eol","released_at":"2018-07-16","snapshot_path":"knowledge/versions/tech-websockets/6.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"7","status":"eol","released_at":"2018-11-01","snapshot_path":"knowledge/versions/tech-websockets/7.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"8","status":"eol","released_at":"2019-07-07","snapshot_path":"knowledge/versions/tech-websockets/8.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"9","status":"eol","released_at":"2021-05-01","snapshot_path":"knowledge/versions/tech-websockets/9.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"10","status":"eol","released_at":"2021-09-09","snapshot_path":"knowledge/versions/tech-websockets/10.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"11","status":"eol","released_at":"2023-04-02","snapshot_path":"knowledge/versions/tech-websockets/11.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"12","status":"eol","released_at":"2023-10-21","snapshot_path":"knowledge/versions/tech-websockets/12.md","migration_url":"https://pypi.org/pypi/websockets/json"},{"major":"13","status":"unknown","released_at":"2024-08-20"},{"major":"14","status":"unknown","released_at":"2024-11-09"},{"major":"15","status":"unknown","released_at":"2025-02-16"},{"major":"16","status":"unknown","released_at":"2026-01-10"},{"major":"17","status":"current","released_at":"2026-07-29"}]}
 fit:
   use_when:
@@ -42,35 +42,49 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:aiohttp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide async Python HTTP and WebSocket support; aiohttp is a full async HTTP framework while websockets focuses on the WebSocket protocol."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
+  - target_id: "tech:wsproto"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both implement the WebSocket protocol in Python; wsproto is sans-IO while websockets provides asyncio client and server APIs."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists websockets version 17.4 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/websockets/json", "source_tier": "tier2_registry_advisory", "version_scope": "17.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: ~551M PyPI downloads in 30 days to 2026-12-01.", "source_url": "https://pythonresources.com/top-packages/", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms websockets module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/websockets/json","source_tier":"tier2_registry_advisory","version_scope":"17.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:websockets: versions.tracked_majors (source: https://pypi.org/pypi/websockets/json).'
-    source_url: https://pypi.org/pypi/websockets/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official websockets LICENSE file contains BSD redistribution terms, copyright Aymeric Augustin and contributors.", source_url: "https://github.com/python-websockets/websockets/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.rst presents websockets as a library for building WebSocket servers and clients in Python.", source_url: "https://github.com/python-websockets/websockets/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml describes websockets as an implementation of the WebSocket Protocol (RFC 6455 and 7692), licensed BSD-3-Clause.", source_url: "https://github.com/python-websockets/websockets/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official websockets 17.4 documentation is published in the latest docs."
+    source_url: "https://websockets.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.4"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml lists Aymeric Augustin as author of websockets."
+    source_url: "https://github.com/python-websockets/websockets/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:websockets: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/python-websockets/websockets).'
-    source_url: https://github.com/python-websockets/websockets
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official python-websockets/websockets GitHub release 17.4 exists for websockets."
+    source_url: "https://github.com/python-websockets/websockets/releases/tag/17.4"
+    source_tier: "tier1_official_primary"
+    version_scope: "17.4"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official pyproject.toml requires Python >=3.11 for websockets."
+    source_url: "https://github.com/python-websockets/websockets/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/websockets/json). pypi releases: major 1 last published 2013-11-14; major 3 first published 2015-12-25; zero publishes since || pypi releases: major 2…'
-    source_url: https://pypi.org/pypi/websockets/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:websockets: README: ''websockets is a library for building WebSocket_ servers and clients in Python'' (source: https://raw.githubusercontent.com/python-websockets/websockets/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/python-websockets/websockets/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

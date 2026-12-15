@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "plugin:wshobson-agents"
-record_revision: 1
+record_revision: 2
 kind: "plugin_extension"
 name: "Wshobson Agents (Claude Code Plugin Marketplace)"
 aliases:
@@ -55,13 +55,13 @@ software_status:
   note: "Unversioned marketplace repository (no release tags); adapters generate Codex, Cursor, OpenCode, Copilot, and Pi variants from Claude Code source."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want granular installable plugins (one per domain: python-development, security, cloud) via a Claude Code marketplace."

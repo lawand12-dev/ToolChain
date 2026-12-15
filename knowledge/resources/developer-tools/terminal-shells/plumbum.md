@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:plumbum"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "plumbum"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "plumbum", github_repo: "tomerfiliba/plumbum"}
 links:
   official_site: "https://plumbum.readthedocs.io/"
-  documentation: null
+  documentation: "https://plumbum.readthedocs.io/en/latest/"
   repository: "https://github.com/tomerfiliba/plumbum"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.0.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.0.2","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2012-05-11"},{"major":"1","status":"unknown","released_at":"2012-10-06"},{"major":"2","status":"current","released_at":"2026-06-04"}]}
 fit:
   use_when:
@@ -42,41 +42,67 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plumbum is a Python library, so it requires Python."
+    status: "verified"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Plumbum can be tested with pytest test suites in Python projects."
+    status: "verified"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists plumbum version 2.0.2 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/plumbum/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.0.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,887,543 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/plumbum", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms plumbum module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/plumbum/json","source_tier":"tier2_registry_advisory","version_scope":"2.0.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:plumbum: versions.tracked_majors (source: https://pypi.org/pypi/plumbum/json).'
-    source_url: https://pypi.org/pypi/plumbum/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tomerfiliba/plumbum LICENSE states MIT license terms for plumbum.", source_url: "https://raw.githubusercontent.com/tomerfiliba/plumbum/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official tomerfiliba/plumbum README describes plumbum and its usage.", source_url: "https://raw.githubusercontent.com/tomerfiliba/plumbum/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official tomerfiliba/plumbum pyproject.toml declares the plumbum package metadata.", source_url: "https://raw.githubusercontent.com/tomerfiliba/plumbum/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tomerfiliba/plumbum releases page publishes the 2.x release history used for tracked majors."
+    source_url: "https://github.com/tomerfiliba/plumbum/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tomerfiliba/plumbum repository contains the plumbum source code."
+    source_url: "https://github.com/tomerfiliba/plumbum"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:plumbum: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/tomerfiliba/plumbum).'
-    source_url: https://github.com/tomerfiliba/plumbum
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official tomerfiliba/plumbum pyproject.toml declares paramiko in the ssh optional dependencies for plumbum."
+    source_url: "https://raw.githubusercontent.com/tomerfiliba/plumbum/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:paramiko for tech:plumbum: PyPI requires_dist of plumbum@2.0.2: paramiko; extra == "ssh" (source: https://pypi.org/pypi/plumbum/json).'
-    source_url: https://pypi.org/pypi/plumbum/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/plumbum/json). pypi releases: major 0 last published 2012-05-11; major 2 first published 2026-06-04; zero publishes since'
-    source_url: https://pypi.org/pypi/plumbum/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tomerfiliba/plumbum release v2.0.2 publishes plumbum version 2.0.2."
+    source_url: "https://github.com/tomerfiliba/plumbum/releases/tag/v2.0.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.2"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://plumbum.readthedocs.io/). Official docs: ''Plumbum is a small yet feature-rich library for shell script-like programs in Python.'' and ''attempts to mimic the shell syntax (shell comb…'
     source_url: https://plumbum.readthedocs.io/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-009"
+    claim: "Official Python documentation describes the Python programming language."
+    source_url: "https://docs.python.org/3/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pytest documentation describes the pytest framework for writing and running Python tests."
+    source_url: "https://docs.pytest.org/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:oss-fuzz"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "OSS-Fuzz"
 aliases: ["ossfuzz", "google-oss-fuzz"]
@@ -39,13 +39,13 @@ software_status:
   note: "Hosted continuous fuzzing for open-source projects meeting inclusion criteria; the framework/infra can also be self-hosted via ClusterFuzz."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "An open-source project wants continuous, scalable fuzzing (libFuzzer/AFL++ engines, sanitizers, bisected crash reports) without running its own fleet."
@@ -97,6 +97,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official OSS-Fuzz new-project guide documents setting up a new project for continuous fuzzing with OSS-Fuzz."
+    source_url: "https://google.github.io/oss-fuzz/getting-started/new-project-guide/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current OSS-Fuzz service terms and project inclusion criteria were not pinned; check the official site before onboarding."
   - "Self-hosting ClusterFuzz capacity/cost for private fuzzing was not verified in this entry."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:unified"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "unified"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "unified", github_repo: "unifiedjs/unified"}
 links:
   official_site: "https://unifiedjs.com"
-  documentation: null
+  documentation: "https://github.com/unifiedjs/unified/blob/HEAD/readme.md"
   repository: "https://github.com/unifiedjs/unified"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 11.0.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"11.0.5","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-07-31"},{"major":"2","status":"eol","released_at":"2015-09-16","snapshot_path":"knowledge/versions/tech-unified/2.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"3","status":"eol","released_at":"2016-02-13","snapshot_path":"knowledge/versions/tech-unified/3.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"4","status":"eol","released_at":"2016-05-24","snapshot_path":"knowledge/versions/tech-unified/4.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"5","status":"eol","released_at":"2016-08-21","snapshot_path":"knowledge/versions/tech-unified/5.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"6","status":"eol","released_at":"2017-02-23","snapshot_path":"knowledge/versions/tech-unified/6.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"7","status":"eol","released_at":"2018-05-10","snapshot_path":"knowledge/versions/tech-unified/7.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"8","status":"eol","released_at":"2019-06-25","snapshot_path":"knowledge/versions/tech-unified/8.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"9","status":"eol","released_at":"2020-03-30","snapshot_path":"knowledge/versions/tech-unified/9.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"10","status":"eol","released_at":"2021-07-15","snapshot_path":"knowledge/versions/tech-unified/10.md","migration_url":"https://registry.npmjs.org/unified"},{"major":"11","status":"current","released_at":"2023-08-15"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "unified runs in Node.js content processing pipelines."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists unified version 11.0.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unified", "source_tier": "tier2_registry_advisory", "version_scope": "11.0.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 103,856,224 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/unified", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms unified module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/unified","source_tier":"tier2_registry_advisory","version_scope":"11.0.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:unified: maintainer.name, maintainer.type (source: https://registry.npmjs.org/unified).'
-    source_url: https://registry.npmjs.org/unified
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the unified repository states MIT terms.", source_url: "https://github.com/unifiedjs/unified/blob/HEAD/license", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official unified repository README describes unified and its usage.", source_url: "https://github.com/unifiedjs/unified/blob/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the unified repository declares the unified package.", source_url: "https://github.com/unifiedjs/unified/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official unifiedjs/unified releases page lists published unified releases."
+    source_url: "https://github.com/unifiedjs/unified/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:docusaurus for tech:unified: README: "it is used in MDX, Gatsby, Docusaurus, etc." (source: https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md).'
-    source_url: https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the unified repository declares the unified package and its dependencies."
+    source_url: "https://github.com/unifiedjs/unified/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:gatsby for tech:unified: README: "it is used in MDX, Gatsby, Docusaurus, etc." (source: https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md).'
-    source_url: https://raw.githubusercontent.com/unifiedjs/unified/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official unified repository README describes unified usage and integration."
+    source_url: "https://github.com/unifiedjs/unified/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/unified). npm time: major 1 last published 2015-07-31; major 5 first published 2016-08-21; zero publishes since || npm time: major 2 last publish…'
-    source_url: https://registry.npmjs.org/unified
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official unifiedjs/unified release 11.0.5 confirms unified version 11.0.5 published."
+    source_url: "https://github.com/unifiedjs/unified/releases/tag/11.0.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.0.5"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

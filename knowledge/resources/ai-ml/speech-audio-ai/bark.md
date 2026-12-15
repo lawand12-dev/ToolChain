@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bark"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Bark (Suno)"
 aliases: ["Bark TTS"]
@@ -18,7 +18,7 @@ external_ids:
   github_repo: "suno-ai/bark"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/suno-ai/bark/blob/main/README.md"
   repository: "https://github.com/suno-ai/bark"
   changelog: null
   pricing: null
@@ -40,13 +40,13 @@ software_status:
   note: "Suno Bark reference implementation (pretrained transformers); treat as maintenance/reference code, pin git revision and assets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need local generative TTS that can emit laughter, sighs, music cues, and speaker-prompted voices.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -59,6 +59,7 @@ fit:
 relationships:
   - {"target_id": "tech:piper", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Fast deterministic local TTS alternative to Bark's generative audio model.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:parler-tts", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Prompt-described TTS alternative with a different controllability model.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Bark generation runs on PyTorch and torchaudio per the official README requirements.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -68,6 +69,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The suno-ai/bark repository is MIT licensed and presents Bark as a generative audio model for TTS.", "source_url": "https://github.com/suno-ai/bark", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Bark README documents prompts, speaker history, and generating WAV output.", "source_url": "https://github.com/suno-ai/bark#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official suno-ai/bark LICENSE file is the MIT License, copyright Suno, Inc.", "source_url": "https://github.com/suno-ai/bark/blob/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
 unknowns:
   - "There is no versioned PyPI release relied on here; pin the git revision and downloaded model assets together."
   - "Latest stable version is not asserted here; reference implementation is unversioned, pin revision at adoption time."

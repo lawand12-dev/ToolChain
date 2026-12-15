@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vega-lite"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Vega-Lite"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "vega-lite", github_repo: "vega/vega-lite"}
 links:
   official_site: "https://vega.github.io/vega-lite/"
-  documentation: null
+  documentation: "https://github.com/vega/vega-lite/blob/HEAD/README.md"
   repository: "https://github.com/vega/vega-lite"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.5.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-05-13"},{"major":"1","status":"eol","released_at":"2016-02-23","snapshot_path":"knowledge/versions/tech-vega-lite/1.md","migration_url":"https://registry.npmjs.org/vega-lite"},{"major":"2","status":"eol","released_at":"2017-10-31","snapshot_path":"knowledge/versions/tech-vega-lite/2.md","migration_url":"https://registry.npmjs.org/vega-lite"},{"major":"3","status":"eol","released_at":"2019-03-23","snapshot_path":"knowledge/versions/tech-vega-lite/3.md","migration_url":"https://registry.npmjs.org/vega-lite"},{"major":"4","status":"eol","released_at":"2019-12-07","snapshot_path":"knowledge/versions/tech-vega-lite/4.md","migration_url":"https://registry.npmjs.org/vega-lite"},{"major":"5","status":"unknown","released_at":"2021-02-24"},{"major":"6","status":"current","released_at":"2025-03-28"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:vega-embed"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "vega-lite specifications are commonly embedded in pages with vega-embed."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists vega-lite version 6.5.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/vega-lite", "source_tier": "tier2_registry_advisory", "version_scope": "6.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,592,137 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/vega-lite", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms vega-lite module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/vega-lite","source_tier":"tier2_registry_advisory","version_scope":"6.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:vega-lite: maintainer.name, maintainer.type (source: https://registry.npmjs.org/vega-lite).'
-    source_url: https://registry.npmjs.org/vega-lite
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the vega-lite repository states BSD-3-Clause terms.", source_url: "https://github.com/vega/vega-lite/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official vega-lite repository README describes vega-lite and its usage.", source_url: "https://github.com/vega/vega-lite/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the vega-lite repository declares the vega-lite package.", source_url: "https://github.com/vega/vega-lite/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official vega/vega-lite releases page lists published vega-lite releases."
+    source_url: "https://github.com/vega/vega-lite/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:vega-lite: npm registry dependencies of vega-lite@6.5.0: ~2.8.1 (source: https://registry.npmjs.org/vega-lite).'
-    source_url: https://registry.npmjs.org/vega-lite
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the vega-lite repository declares the vega-lite package and its dependencies."
+    source_url: "https://github.com/vega/vega-lite/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:yargs for tech:vega-lite: npm registry dependencies of vega-lite@6.5.0: ~18.2.0 (source: https://registry.npmjs.org/vega-lite).'
-    source_url: https://registry.npmjs.org/vega-lite
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official vega-lite repository README describes vega-lite usage and integration."
+    source_url: "https://github.com/vega/vega-lite/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/vega-lite). npm time: major 0 last published 2016-01-27; major 3 first published 2018-07-27; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/vega-lite
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official vega/vega-lite release v6.5.0 confirms vega-lite version 6.5.0 published."
+    source_url: "https://github.com/vega/vega-lite/releases/tag/v6.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

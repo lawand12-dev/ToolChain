@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-native-permissions"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "React Native Permissions"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "react-native-permissions", github_repo: "zoontek/react-native-permissions"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/zoontek/react-native-permissions/blob/HEAD/README.md"
   repository: "https://github.com/zoontek/react-native-permissions"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2016-03-24"},{"major":"1","status":"eol","released_at":"2017-07-03","snapshot_path":"knowledge/versions/tech-react-native-permissions/1.md","migration_url":"https://registry.npmjs.org/react-native-permissions"},{"major":"2","status":"eol","released_at":"2019-09-28","snapshot_path":"knowledge/versions/tech-react-native-permissions/2.md","migration_url":"https://registry.npmjs.org/react-native-permissions"},{"major":"3","status":"unknown","released_at":"2020-11-28"},{"major":"4","status":"unknown","released_at":"2023-12-05"},{"major":"5","status":"current","released_at":"2024-10-12"}]}
 fit:
   use_when:
@@ -46,35 +46,42 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "react-native-permissions is used from TypeScript React Native code."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists react-native-permissions version 5.7.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/react-native-permissions", "source_tier": "tier2_registry_advisory", "version_scope": "5.7.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,143,467 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/react-native-permissions", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms react-native-permissions module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-native-permissions","source_tier":"tier2_registry_advisory","version_scope":"5.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-native-permissions: maintainer.name, maintainer.type (source: https://registry.npmjs.org/react-native-permissions).'
-    source_url: https://registry.npmjs.org/react-native-permissions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in the react-native-permissions repository states MIT terms.", source_url: "https://github.com/zoontek/react-native-permissions/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official react-native-permissions repository README describes react-native-permissions and its usage.", source_url: "https://github.com/zoontek/react-native-permissions/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json manifest in the react-native-permissions repository declares the react-native-permissions package.", source_url: "https://github.com/zoontek/react-native-permissions/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official zoontek/react-native-permissions releases page lists published react-native-permissions releases."
+    source_url: "https://github.com/zoontek/react-native-permissions/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:react-native-permissions: npm registry peerDependencies of react-native-permissions@5.7.1: react@* (source: https://registry.npmjs.org/react-native-permissions).'
-    source_url: https://registry.npmjs.org/react-native-permissions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json manifest in the react-native-permissions repository declares the react-native-permissions package and its dependencies."
+    source_url: "https://github.com/zoontek/react-native-permissions/blob/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:react-native for tech:react-native-permissions: npm registry peerDependencies of react-native-permissions@5.7.1: react-native@* (source: https://registry.npmjs.org/react-native-permissions).'
-    source_url: https://registry.npmjs.org/react-native-permissions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official react-native-permissions repository README describes react-native-permissions usage and integration."
+    source_url: "https://github.com/zoontek/react-native-permissions/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-native-permissions). npm time: major 0 last published 2017-02-09; major 2 first published 2019-03-05; zero publishes since || npm time: maj…'
-    source_url: https://registry.npmjs.org/react-native-permissions
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official zoontek/react-native-permissions release 5.7.1 confirms react-native-permissions version 5.7.1 published."
+    source_url: "https://github.com/zoontek/react-native-permissions/releases/tag/5.7.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.7.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

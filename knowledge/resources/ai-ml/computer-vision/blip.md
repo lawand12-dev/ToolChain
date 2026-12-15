@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:blip"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "BLIP"
 aliases: ["BLIP (Salesforce)"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "salesforce/BLIP"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/salesforce/BLIP/blob/main/README.md"
   repository: "https://github.com/salesforce/BLIP"
   changelog: null
   pricing: null
@@ -39,13 +39,13 @@ software_status:
   note: "Salesforce research code now in maintenance; packaged model classes are more commonly used via Transformers."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need BLIP captioning, VQA, or retrieval research code with official checkpoints.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +58,7 @@ fit:
 relationships:
   - {"target_id": "tech:clip", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Embeddings-only alternative when captioning/VQA generation is not needed.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Transformers packages BlipForConditionalGeneration-style models for production use.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "BLIP reference code runs PyTorch models for captioning, VQA and retrieval.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The salesforce/BLIP repository presents BLIP for vision-language pretraining under a BSD licence file.", "source_url": "https://github.com/salesforce/BLIP", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The BLIP repository README documents captioning, VQA, and retrieval demos with checkpoints.", "source_url": "https://github.com/salesforce/BLIP#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
+  - {"id": "ev-003", "claim": "Official BLIP README presents BLIP bootstrapping language-image pre-training and notes the repository is deprecated.", "source_url": "https://github.com/salesforce/BLIP/blob/main/README.md", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-15"}
 unknowns:
   - "There is no official PyPI package named for BLIP (the PyPI 'blip' name is unrelated); clone the pinned git revision."
   - "Latest stable version is not asserted here; research code is unversioned, pin git revision and checkpoint together."

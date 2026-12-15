@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sse-starlette"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "sse-starlette"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "sse-starlette", github_repo: "sysid/sse-starlette"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sysid/sse-starlette/blob/HEAD/README.md"
   repository: "https://github.com/sysid/sse-starlette"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.7.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.7.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2020-02-21"},{"major":"1","status":"eol","released_at":"2022-07-24","snapshot_path":"knowledge/versions/tech-sse-starlette/1.md","migration_url":"https://pypi.org/pypi/sse-starlette/json"},{"major":"2","status":"unknown","released_at":"2024-01-25"},{"major":"3","status":"current","released_at":"2025-07-26"}]}
 fit:
   use_when:
@@ -46,41 +46,48 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:starlette"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "sse-starlette official pyproject describes it as an SSE plugin for Starlette."
+    status: "verified"
+    evidence_ids: ["ev-003"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists sse-starlette version 3.7.1 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/sse-starlette/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 389,346,747 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/sse-starlette", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms sse-starlette module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/sse-starlette/json","source_tier":"tier2_registry_advisory","version_scope":"3.7.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sse-starlette: versions.tracked_majors (source: https://pypi.org/pypi/sse-starlette/json).'
-    source_url: https://pypi.org/pypi/sse-starlette/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sse-starlette LICENSE file contains three-condition BSD redistribution terms, copyright sysid.", source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README.md presents production-ready Server-Sent Events for Starlette and FastAPI following the W3C SSE specification.", source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml describes sse-starlette as an SSE plugin for Starlette, licensed BSD-3-Clause.", source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official README.md links background material on Server-Sent Events at sysid.github.io."
+    source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sse-starlette: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/sysid/sse-starlette).'
-    source_url: https://github.com/sysid/sse-starlette
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official pyproject.toml lists sysid as author of sse-starlette."
+    source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:sse-starlette: PyPI requires_dist of sse-starlette@3.8.0: anyio>=4.7.0 (source: https://pypi.org/pypi/sse-starlette/json).'
-    source_url: https://pypi.org/pypi/sse-starlette/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sysid/sse-starlette GitHub release v3.7.1 exists for sse-starlette."
+    source_url: "https://github.com/sysid/sse-starlette/releases/tag/v3.7.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.7.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sse-starlette pyproject.toml lists anyio among its declared dependencies."
+    source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:granian for tech:sse-starlette: PyPI extra "granian" of sse-starlette@3.8.0 optionally pulls in granian>=2.3.1 (source: https://pypi.org/pypi/sse-starlette/json).'
-    source_url: https://pypi.org/pypi/sse-starlette/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official sse-starlette pyproject.toml lists granian among its declared optional dependencies."
+    source_url: "https://github.com/sysid/sse-starlette/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/sse-starlette/json). pypi releases: major 0 last published 2022-01-25; major 2 first published 2024-01-25; zero publishes since || pypi releases: majo…'
-    source_url: https://pypi.org/pypi/sse-starlette/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/sysid/sse-starlette). README: ''Production ready Server-Sent Events implementation for Starlette and FastAPI following the W3C SSE specification.'' (heading: ''Server-Sent…'
     source_url: https://github.com/sysid/sse-starlette

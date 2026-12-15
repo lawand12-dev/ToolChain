@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mixtral"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "Mixtral (Mistral AI)"
 aliases: ["Mixtral 8x7B", "Mixtral 8x22B"]
@@ -39,13 +39,13 @@ software_status:
   note: "Open weights remain downloadable; Mistral docs mark the hosted Mixtral 8x7B v0.1 model retired since 2025-03-30, so pin self-hosted checkpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need Apache-2.0 MoE open weights with roughly 13B active parameters per token and a 32k context window, self-hosted.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -68,6 +68,7 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Mistral AI released Mixtral 8x7B as a sparse mixture-of-experts model with open weights licensed under Apache 2.0 and handling a 32k context.", "source_url": "https://mistral.ai/news/mixtral-of-experts/", "source_tier": "tier1_official_primary", "version_scope": "8x7B v0.1", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Mistral documentation lists Mixtral 8x7B base and instruct weights as Apache 2.0, about 47B total and 13B active parameters, with a 32K context; the hosted model is retired since 2025-03-30.", "source_url": "https://docs.mistral.ai/models/mixtral-8x7b-0-1", "source_tier": "tier1_official_primary", "version_scope": "8x7B v0.1", "observed_at": "2026-12-11"}
+  - {id: "ev-003", claim: "Hugging Face model card for mistralai/Mixtral-8x7B-Instruct-v0.1 declares license apache-2.0 with library_name vllm and base_model Mixtral-8x7B-v0.1.", source_url: "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1", source_tier: "tier1_official_primary", version_scope: "8x7B v0.1", observed_at: "2026-12-15"}
 unknowns:
   - "Family record tech:mistral already exists for dense Mistral checkpoints; this record covers the sparse Mixtral MoE checkpoints only, and per-checkpoint revisions must be pinned."
   - "Conservative max_output_tokens 8192 asserted here; actual generation limits depend on the serving stack (vLLM/Transformers) and prompt length."

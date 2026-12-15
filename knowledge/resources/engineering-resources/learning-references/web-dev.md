@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:web-dev"
-record_revision: 2
+record_revision: 3
 kind: "engineering_resource"
 name: "web.dev"
 aliases: ["webdev", "Chrome web.dev"]
@@ -39,13 +39,13 @@ software_status:
   note: "Continuously updated evergreen site; the GoogleChrome/web.dev repository publishes no GitHub releases."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "rolling"
   latest_stable: "evergreen"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need guidance on Core Web Vitals, performance budgets, image/font optimisation, or accessibility practices."

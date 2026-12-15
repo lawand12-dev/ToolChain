@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:foot"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Foot"
 aliases: ["foot terminal", "dnkl foot"]
@@ -15,7 +15,7 @@ maintainer:
   url: "https://codeberg.org/dnkl"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://codeberg.org/dnkl/foot/src/branch/master/README.md"
   repository: "https://codeberg.org/dnkl/foot"
 license:
   spdx: "MIT"
@@ -32,12 +32,12 @@ software_status:
   note: "Maintained Wayland terminal (by Daniel Eklund) known for speed, low memory use, and its daemon/server mode."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.28.0
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You run a Wayland desktop (Sway/wlroots) and want a fast native terminal without X11 compatibility layers.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,7 @@ fit:
 relationships:
   - {target_id: "tech:alacritty", relation: "alternative_to", conditions: "Both are fast minimal terminal emulators; foot is Wayland-native Linux-only, Alacritty is cross-platform on GPU/OpenGL.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ghostty", relation: "alternative_to", conditions: "Both are modern fast terminals; foot is a lean Wayland C emulator, Ghostty is a cross-platform native-UI terminal.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kitty", relation: "alternative_to", conditions: "Both are fast terminal emulators; foot is a lean Wayland-native C terminal while Kitty is cross-platform.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -57,12 +58,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official dnkl/foot repository publishes Foot under the MIT licence as a fast Wayland terminal emulator.", source_url: "https://codeberg.org/dnkl/foot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The dnkl/foot repository documents Foot's Wayland terminal features, configuration, and server mode.", source_url: "https://codeberg.org/dnkl/foot", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:foot: versions.latest_stable (source: https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=5).'
-    source_url: https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=5
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official dnkl/foot release 1.28.0 exists on Codeberg for the recorded Foot latest stable version."
+    source_url: "https://codeberg.org/dnkl/foot/releases/tag/1.28.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.28.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check the foot repository releases before citing one."
   - "Wayland-only scope: verify your compositor session type before standardising on foot."

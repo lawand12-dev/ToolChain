@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:atlassian-mcp
-record_revision: 2
+record_revision: 3
 kind: mcp_server
 name: Atlassian MCP Server
 aliases:
@@ -54,7 +54,7 @@ versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs Jira/Confluence/Bitbucket data in context without switching tools or pasting tickets manually.

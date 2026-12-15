@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swc"
-record_revision: 2
+record_revision: 3
 kind: "runtime_toolchain"
 name: "SWC"
 aliases: ["swc", "@swc/core"]
@@ -42,7 +42,7 @@ software_status:
   note: "Actively maintained with very frequent patch releases; v1.16.30 verified on 2026-12-11."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -84,6 +84,13 @@ relationships:
     conditions: "SWC strips TypeScript types and transpiles TS/TSX/JSX without type checking; pair it with tsc for type diagnostics."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:rust"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "SWC is a Rust-based compiler platform for JavaScript and TypeScript transpilation and minification."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -103,6 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "1.x"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official swc-project/swc LICENSE file states the Apache-2.0 license terms for the SWC source code."
+    source_url: "https://github.com/swc-project/swc/blob/main/LICENSE"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact @swc/core npm version-to-GitHub-tag correspondence per release should be confirmed in the npm registry when pinning; this record pins the GitHub v1.16.30 release."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:mind2web"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Mind2Web"
 aliases: ["Mind2Web benchmark"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "OSU-NLP-Group/Mind2Web"
 links:
   official_site: "https://osu-nlp-group.github.io/Mind2Web/"
-  documentation: null
+  documentation: "https://github.com/OSU-NLP-Group/Mind2Web/blob/main/README.md"
   repository: "https://github.com/OSU-NLP-Group/Mind2Web"
   changelog: null
 license:
@@ -36,12 +36,12 @@ software_status:
   note: "NeurIPS 2023 spotlight benchmark for generalist web agents on real websites."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate generalist web agents on tasks/instructions drawn from real websites across many domains.", evidence_ids: ["ev-001", "ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "resource:webarena", relation: "alternative_to", conditions: "Both evaluate web agents; Mind2Web uses tasks from real websites, WebArena uses self-hosted replica sites with programmatic state checks.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "Mind2Web evaluation/data-loading code in the official repository is Python.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:osworld", relation: "alternative_to", conditions: "Both evaluate agents on real tasks; Mind2Web focuses on real websites while OSWorld runs full operating-system desktops.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -61,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official OSU-NLP-Group/Mind2Web repository (MIT) publishes Mind2Web, a NeurIPS'23 benchmark for generalist web agents.", source_url: "https://github.com/OSU-NLP-Group/Mind2Web", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mind2Web project site presents the benchmark's real-website tasks and generalist web-agent evaluation.", source_url: "https://osu-nlp-group.github.io/Mind2Web/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official Mind2Web README presents dataset, code and models for the Mind2Web paper towards a generalist agent for the web.", source_url: "https://github.com/OSU-NLP-Group/Mind2Web/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact dataset access terms for website-derived task data were not pinned beyond the repository licence for this record; confirm before redistributing data."
   - "Exact split/task counts and website availability drift over time; cite the dataset version and split you evaluated on."

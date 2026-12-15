@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:awesome-claude-code
-record_revision: 2
+record_revision: 3
 kind: agent_skill
 name: Awesome Claude Code
 aliases:
@@ -54,7 +54,7 @@ versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want a broad, curated map of the Claude Code ecosystem beyond just skills.

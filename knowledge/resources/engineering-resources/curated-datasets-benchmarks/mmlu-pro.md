@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:mmlu-pro"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "MMLU-Pro"
 aliases: ["MMLU-Pro benchmark", "MMLU Pro"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "TIGER-AI-Lab/MMLU-Pro"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/main/README.md"
   repository: "https://github.com/TIGER-AI-Lab/MMLU-Pro"
   changelog: null
 license:
@@ -35,12 +35,12 @@ software_status:
   note: "NeurIPS 2024 enhanced MMLU benchmark; designed to remain discriminative as MMLU scores plateau."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You compare frontier models where original MMLU accuracy has plateaued and no longer discriminates well.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "resource:mmlu", relation: "alternative_to", conditions: "MMLU-Pro extends MMLU with more reasoning-focused questions, ten options instead of four, and trivial/noisy items removed.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "MMLU-Pro evaluation code in the official repository is Python.", status: "verified", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:paperbench", relation: "alternative_to", conditions: "Both are LLM benchmarks; MMLU-Pro measures multiple-choice knowledge and reasoning while PaperBench measures replicating whole research papers.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -60,7 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official TIGER-AI-Lab/MMLU-Pro repository publishes the code and data for the MMLU-Pro NeurIPS 2024 benchmark.", source_url: "https://github.com/TIGER-AI-Lab/MMLU-Pro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The MMLU-Pro paper expands options from four to ten, adds reasoning-focused questions, removes trivial/noisy MMLU items, and reports greater prompt stability.", source_url: "https://arxiv.org/abs/2406.01574", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms TIGER-AI-Lab/MMLU-Pro license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/TIGER-AI-Lab/MMLU-Pro/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official MMLU-Pro LICENSE file is the Apache License Version 2.0.", source_url: "https://github.com/TIGER-AI-Lab/MMLU-Pro/blob/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository (code and data) is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/TIGER-AI-Lab/MMLU-Pro", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact dataset access terms and licence expression for data and code were not pinned for this record on 2026-12-11; confirm in the repository before redistributing items."

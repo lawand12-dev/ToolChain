@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:pyright
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Pyright
 aliases:
@@ -27,7 +27,7 @@ external_ids:
   context7_id: /microsoft/pyright
 links:
   official_site: https://microsoft.github.io/pyright/
-  documentation: null
+  documentation: https://github.com/microsoft/pyright/blob/main/README.md
   repository: https://github.com/microsoft/pyright
   changelog: https://github.com/microsoft/pyright/releases
   security_advisories: https://github.com/microsoft/pyright/security/advisories
@@ -55,7 +55,7 @@ software_status:
   note: Pyright 1.1.414 verified on 2026-12-11 from GitHub releases/latest; LICENSE.txt is MIT (GitHub license endpoint reports NOASSERTION; raw LICENSE.txt resolves to MIT).
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: semver
@@ -130,6 +130,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 1.1.x
   observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official microsoft/pyright LICENSE.txt states the MIT License terms for the Pyright source code."
+  source_url: "https://github.com/microsoft/pyright/blob/main/LICENSE.txt"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - Feature parity with the closed Pylance extension (some reports/inference) should be checked if your workflow depends on VS Code-only behavior.
 spec:

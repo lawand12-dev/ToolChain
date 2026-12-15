@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiocache"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiocache"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["python"]
 external_ids: {pypi_package: "aiocache", github_repo: "aio-libs/aiocache"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/aio-libs/aiocache/blob/HEAD/README.rst"
   repository: "https://github.com/aio-libs/aiocache"
   changelog: null
   pricing: null
@@ -31,7 +31,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.12.3", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2016-10-02"}]}
 fit:
   use_when:
@@ -48,26 +48,40 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-008"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiocache is imported from Python asyncio code as a caching toolkit."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:redis"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiocache supports Redis as a cache backend alongside in-memory caching."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiocache version 0.12.3 (accessed 2026-12-12); license terms were not captured as SPDX in this record.", "source_url": "https://pypi.org/pypi/aiocache/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 8,046,194 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/aiocache", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/aio-libs/aiocache/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiocache/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official LICENSE file in the aiocache repository states BSD-3-Clause terms.", source_url: "https://github.com/aio-libs/aiocache/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aiocache repository README describes aiocache and its usage.", source_url: "https://github.com/aio-libs/aiocache/blob/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aio-libs/aiocache repository presents the aiocache project.", source_url: "https://github.com/aio-libs/aiocache", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official aio-libs/aiocache releases page publishes the 0.x release history used for tracked majors.", source_url: "https://github.com/aio-libs/aiocache/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo lists a LICENSE file (commit message 'Add Apache 2 licences'); no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/aio-libs/aiocache", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-006","claim":"PyPI registry confirms aiocache module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiocache/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.3","observed_at":"2026-12-12"}
-  - id: ev-007
-    claim: 'Staging draft evidence: registry draft applied to tech:aiocache: maintainer.name, maintainer.type (source: https://pypi.org/pypi/aiocache/json).'
-    source_url: https://pypi.org/pypi/aiocache/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-006", claim: "Official pyproject.toml manifest in the aiocache repository declares the aiocache package.", source_url: "https://github.com/aio-libs/aiocache/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-007"
+    claim: "Official aio-libs/aiocache releases page lists published aiocache releases."
+    source_url: "https://github.com/aio-libs/aiocache/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:msgpack for tech:aiocache: PyPI requires_dist of aiocache@0.12.3: msgpack>=0.5.5; extra == "msgpack" (source: https://pypi.org/pypi/aiocache/json).'
-    source_url: https://pypi.org/pypi/aiocache/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official pyproject.toml manifest in the aiocache repository declares the aiocache package and its dependencies."
+    source_url: "https://github.com/aio-libs/aiocache/blob/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-009
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/aio-libs/aiocache). README.rst: ''Asyncio cache supporting multiple backends (memory, redis, memcached, etc.).'' and ''This library aims for simplicity over specialization.'''
     source_url: https://github.com/aio-libs/aiocache

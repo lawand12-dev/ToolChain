@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:orjson"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "orjson"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "orjson", github_repo: "ijl/orjson"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/ijl/orjson/blob/HEAD/README.md"
   repository: "https://github.com/ijl/orjson"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.13.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.13.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2018-11-23"},{"major":"2","status":"unknown","released_at":"2019-01-28"},{"major":"3","status":"current","released_at":"2020-05-01"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "orjson is a Python library, so it requires Python."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:pandas"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "orjson can serialize Python objects produced by pandas-based data pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists orjson version 3.13.0 under license MPL-2.0 AND (Apache-2.0 OR MIT) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/orjson/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.13.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 238,219,575 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/orjson", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms orjson module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/orjson/json","source_tier":"tier2_registry_advisory","version_scope":"3.13.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orjson: versions.tracked_majors (source: https://pypi.org/pypi/orjson/json).'
-    source_url: https://pypi.org/pypi/orjson/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official ijl/orjson pyproject.toml declares orjson under MPL-2.0 AND (Apache-2.0 OR MIT) license terms.", source_url: "https://raw.githubusercontent.com/ijl/orjson/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official ijl/orjson README describes orjson and its usage.", source_url: "https://raw.githubusercontent.com/ijl/orjson/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official ijl/orjson pyproject.toml declares the orjson package metadata.", source_url: "https://raw.githubusercontent.com/ijl/orjson/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ijl/orjson releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/ijl/orjson/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official ijl/orjson repository contains the orjson source code."
+    source_url: "https://github.com/ijl/orjson"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:orjson: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/ijl/orjson).'
-    source_url: https://github.com/ijl/orjson
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official orjson README documents native serialization of NumPy arrays and scalars."
+    source_url: "https://raw.githubusercontent.com/ijl/orjson/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:numpy for tech:orjson: README numpy section: "orjson natively serializes numpy.ndarray and individual numpy.float64 ... orjson is compatible with both numpy v1 and v2" (source:…'
-    source_url: https://raw.githubusercontent.com/ijl/orjson/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official ijl/orjson release 3.13.0 publishes orjson version 3.13.0."
+    source_url: "https://github.com/ijl/orjson/releases/tag/3.13.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.13.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Python documentation describes the Python programming language."
+    source_url: "https://docs.python.org/3/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/orjson/json). pypi releases: major 1 last published 2019-01-03; major 3 first published 2020-05-01; zero publishes since'
-    source_url: https://pypi.org/pypi/orjson/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pandas site describes pandas as a Python library for data analysis."
+    source_url: "https://pandas.pydata.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

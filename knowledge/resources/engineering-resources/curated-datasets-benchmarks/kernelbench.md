@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:kernelbench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "KernelBench"
 aliases: ["KernelBench benchmark"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "ScalingIntelligence/KernelBench"
 links:
   official_site: "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
-  documentation: null
+  documentation: "https://github.com/ScalingIntelligence/KernelBench/blob/main/README.md"
   repository: "https://github.com/ScalingIntelligence/KernelBench"
   changelog: null
 license:
@@ -36,12 +36,12 @@ software_status:
   note: "ICML 2025 benchmark; repository states latest stable is on main, with v0/v0.1 tags also present."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate whether LLMs can generate GPU kernels that are both correct and faster than the PyTorch reference on a named GPU.", evidence_ids: ["ev-001", "ev-002"]}
@@ -54,6 +54,7 @@ fit:
 relationships:
   - {target_id: "tech:pytorch", relation: "works_with", conditions: "KernelBench tasks give PyTorch reference programs/operators that the model must reimplement as CUDA or other DSL kernels.", status: "conditional", evidence_ids: ["ev-001"]}
   - {target_id: "tech:cuda", relation: "works_with", conditions: "Generated kernels target CUDA (and other DSL backends) and are compiled and timed on the target GPU.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "Both benchmark LLM code generation with execution-based scoring; KernelBench targets GPU kernels while SWE-bench targets repository issues.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "outbound_network"]
@@ -61,6 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ScalingIntelligence/KernelBench repository (MIT) tasks LLMs with generating correct and efficient CUDA/DSL kernels for PyTorch programs, organised in four levels.", source_url: "https://github.com/ScalingIntelligence/KernelBench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The KernelBench paper defines fast_p, the percentage of generated kernels that are correct and faster than baseline by an adjustable threshold, over 250 PyTorch workloads.", source_url: "https://arxiv.org/abs/2502.10517", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
+  - {id: "ev-003", claim: "Official KernelBench README presents KernelBench as a benchmark tasking LLMs with generating correct and efficient CUDA kernels.", source_url: "https://github.com/ScalingIntelligence/KernelBench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
 unknowns:
   - "Exact problem counts and DSL/GPU-arch support vary between the v0 and v0.1 dataset releases and the main branch; cite the dataset version and hardware you evaluated on."
   - "Timing results are hardware-dependent even with the repository baselines; generate your own baseline times for comparability on other GPUs."

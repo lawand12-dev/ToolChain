@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:arcade
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Arcade.dev
 aliases: []
@@ -54,7 +54,7 @@ versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: Your agents need authenticated actions in external SaaS tools without hand-building OAuth and credential handling per integration.

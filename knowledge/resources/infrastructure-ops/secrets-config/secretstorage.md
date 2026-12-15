@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:secretstorage"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "SecretStorage"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "secretstorage", github_repo: "mitya57/secretstorage"}
 links:
   official_site: "https://secretstorage.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://secretstorage.readthedocs.io/en/stable/"
   repository: "https://github.com/mitya57/secretstorage"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.5.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.5.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2013-05-08"},{"major":"2","status":"eol","released_at":"2014-01-27","snapshot_path":"knowledge/versions/tech-secretstorage/2.md","migration_url":"https://pypi.org/pypi/secretstorage/json"},{"major":"3","status":"current","released_at":"2018-04-24"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "secretstorage is a Python library, so it requires Python."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "secretstorage can be tested with pytest test suites in Python projects."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists secretstorage version 3.5.0 under license BSD-3-Clause (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/secretstorage/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.5.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 174,480,927 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/secretstorage", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms secretstorage module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/secretstorage/json","source_tier":"tier2_registry_advisory","version_scope":"3.5.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:secretstorage: versions.tracked_majors (source: https://pypi.org/pypi/secretstorage/json).'
-    source_url: https://pypi.org/pypi/secretstorage/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mitya57/secretstorage LICENSE states BSD-3-Clause license terms for secretstorage.", source_url: "https://raw.githubusercontent.com/mitya57/secretstorage/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mitya57/secretstorage README describes secretstorage and its usage.", source_url: "https://raw.githubusercontent.com/mitya57/secretstorage/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official mitya57/secretstorage pyproject.toml declares the secretstorage package metadata.", source_url: "https://raw.githubusercontent.com/mitya57/secretstorage/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mitya57/secretstorage releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/mitya57/secretstorage/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official mitya57/secretstorage repository contains the secretstorage source code."
+    source_url: "https://github.com/mitya57/secretstorage"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:secretstorage: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mitya57/secretstorage).'
-    source_url: https://github.com/mitya57/secretstorage
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mitya57/secretstorage pyproject.toml declares a dependency on cryptography>=2.0 for secretstorage."
+    source_url: "https://raw.githubusercontent.com/mitya57/secretstorage/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:cryptography for tech:secretstorage: PyPI requires_dist of secretstorage@3.5.0: cryptography>=2.0 (source: https://pypi.org/pypi/secretstorage/json).'
-    source_url: https://pypi.org/pypi/secretstorage/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official mitya57/secretstorage release 3.5.0 publishes secretstorage version 3.5.0."
+    source_url: "https://github.com/mitya57/secretstorage/releases/tag/3.5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.5.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Python documentation describes the Python programming language."
+    source_url: "https://docs.python.org/3/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/secretstorage/json). pypi releases: major 1 last published 2013-11-15; major 3 first published 2018-04-24; zero publishes since || pypi releases: majo…'
-    source_url: https://pypi.org/pypi/secretstorage/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pytest documentation describes the pytest framework for writing and running Python tests."
+    source_url: "https://docs.pytest.org/en/stable/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

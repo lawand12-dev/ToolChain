@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tinycss2"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tinycss2"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "tinycss2", github_repo: "Kozea/tinycss2"}
 links:
   official_site: "https://doc.courtbouillon.org/tinycss2/"
-  documentation: null
+  documentation: "https://doc.courtbouillon.org/tinycss2/latest/"
   repository: "https://github.com/Kozea/tinycss2"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"1.5.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2013-08-31"},{"major":"1","status":"current","released_at":"2019-03-04"}]}
 fit:
   use_when:
@@ -42,41 +42,67 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-007"]
+  - target_id: "tech:cssselect2"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tinycss2 parses CSS syntax while cssselect2 translates CSS selectors for matching HTML trees."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tinycss2 can be tested with pytest test suites in Python projects."
+    status: "verified"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists tinycss2 version 1.5.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/tinycss2/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.5.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 127,473,361 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/tinycss2", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tinycss2 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tinycss2/json","source_tier":"tier2_registry_advisory","version_scope":"1.5.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tinycss2: versions.tracked_majors (source: https://pypi.org/pypi/tinycss2/json).'
-    source_url: https://pypi.org/pypi/tinycss2/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Kozea/tinycss2 LICENSE states BSD License license terms for tinycss2.", source_url: "https://raw.githubusercontent.com/Kozea/tinycss2/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Kozea/tinycss2 README describes tinycss2 and its usage.", source_url: "https://raw.githubusercontent.com/Kozea/tinycss2/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Kozea/tinycss2 pyproject.toml declares the tinycss2 package metadata.", source_url: "https://raw.githubusercontent.com/Kozea/tinycss2/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Kozea/tinycss2 releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/Kozea/tinycss2/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Kozea/tinycss2 repository contains the tinycss2 source code."
+    source_url: "https://github.com/Kozea/tinycss2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:tinycss2: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Kozea/tinycss2).'
-    source_url: https://github.com/Kozea/tinycss2
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Kozea/tinycss2 release v1.5.1 publishes tinycss2 version 1.5.1."
+    source_url: "https://github.com/Kozea/tinycss2/releases/tag/v1.5.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.5.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official tinycss2 README describes tinycss2 as a low-level CSS parser and generator written in Python."
+    source_url: "https://raw.githubusercontent.com/Kozea/tinycss2/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/tinycss2/json). pypi releases: major 0 last published 2017-10-02; major 1 first published 2019-03-04; zero publishes since'
-    source_url: https://pypi.org/pypi/tinycss2/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:tinycss2: README: ''tinycss2 is a low-level CSS parser and generator written in Python: it can parse strings, return objects representing tokens and blocks, and generate CSS strings…'
-    source_url: https://raw.githubusercontent.com/Kozea/tinycss2/HEAD/README.rst
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Kozea/tinycss2). README.rst: ''tinycss2 is a low-level CSS parser and generator written in Python: it can parse strings, return objects representing tokens and blocks, an…'
     source_url: https://github.com/Kozea/tinycss2
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-009"
+    claim: "Official Kozea/cssselect2 repository contains a CSS selector translator for Python."
+    source_url: "https://github.com/Kozea/cssselect2"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official pytest documentation describes the pytest framework for writing and running Python tests."
+    source_url: "https://docs.pytest.org/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

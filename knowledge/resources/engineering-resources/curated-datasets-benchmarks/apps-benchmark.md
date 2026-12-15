@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:apps-benchmark"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "APPS"
 aliases: ["APPS benchmark", "Automated Programming Progress Standard"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "hendrycks/apps"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/hendrycks/apps/blob/HEAD/README.md"
   repository: "https://github.com/hendrycks/apps"
   changelog: null
 license:
@@ -35,12 +35,12 @@ software_status:
   note: "10,000-problem Python code-generation benchmark (NeurIPS 2021) scored by executing generated code on test cases."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You evaluate code generation from an arbitrary natural-language specification to satisfactory Python code.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "APPS measures generating satisfactory Python code from a natural-language specification.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:humaneval", relation: "alternative_to", conditions: "Both evaluate generated code by execution; APPS spans 10,000 problems of varied difficulty while HumanEval is a smaller function-synthesis set.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:ds1000", relation: "alternative_to", conditions: "Both evaluate code generation by execution; APPS uses standalone programming problems while DS-1000 covers data-science library snippets.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -60,7 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official hendrycks/apps repository publishes the APPS benchmark (Automated Programming Progress Standard, NeurIPS 2021).", source_url: "https://github.com/hendrycks/apps", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The APPS paper introduces a 10,000-problem code-generation benchmark scored by checking generated Python on test cases.", source_url: "https://arxiv.org/abs/2105.09938", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms hendrycks/apps license MIT (accessed 2026-12-12).","source_url":"https://github.com/hendrycks/apps/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official hendrycks/apps LICENSE file is the MIT License, copyright Dan Hendrycks.", source_url: "https://github.com/hendrycks/apps/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/hendrycks/apps", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact dataset access terms and licence expression covering problems and solutions were not pinned for this record on 2026-12-11; confirm in the repository."

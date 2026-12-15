@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:twelve-factor"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "The Twelve-Factor App"
 aliases: ["12factor", "Twelve-Factor Methodology"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "12factor/12factor"
 links:
   official_site: "https://12factor.net"
-  documentation: null
+  documentation: "https://12factor.net/build-release-run"
   repository: "https://github.com/12factor/12factor"
   changelog: null
   security_advisories: null
@@ -38,13 +38,13 @@ software_status:
   note: "Frozen canonical text (site unchanged since 2016) still used as the reference baseline; verified on 2026-12-11 via 12factor.net and the MIT-licensed repo."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You are designing a new web service for cloud/container deployment and need a checklist for config, processes, and release discipline."

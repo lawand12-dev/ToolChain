@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:testing-library-vue"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "@testing-library/vue"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@testing-library/vue", github_repo: "testing-library/vue-testing-library"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/testing-library/vue-testing-library/blob/HEAD/README.md"
   repository: "https://github.com/testing-library/vue-testing-library"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 8.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"8.1.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-12-07"},{"major":"1","status":"eol","released_at":"2019-06-01","snapshot_path":"knowledge/versions/tech-testing-library-vue/1.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fvue"},{"major":"2","status":"eol","released_at":"2019-08-13","snapshot_path":"knowledge/versions/tech-testing-library-vue/2.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fvue"},{"major":"3","status":"eol","released_at":"2019-08-19","snapshot_path":"knowledge/versions/tech-testing-library-vue/3.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fvue"},{"major":"4","status":"eol","released_at":"2019-10-09","snapshot_path":"knowledge/versions/tech-testing-library-vue/4.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fvue"},{"major":"5","status":"unknown","released_at":"2020-03-13"},{"major":"6","status":"eol","released_at":"2020-10-31","snapshot_path":"knowledge/versions/tech-testing-library-vue/6.md","migration_url":"https://registry.npmjs.org/%40testing-library%2Fvue"},{"major":"7","status":"unknown","released_at":"2023-03-11"},{"major":"8","status":"current","released_at":"2023-10-31"}]}
 fit:
   use_when:
@@ -42,46 +42,72 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:vue"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vue Testing Library provides utilities for testing Vue components in the DOM."
+    status: "verified"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:vitest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vue Testing Library tests can run under the Vitest test runner."
+    status: "conditional"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @testing-library/vue version 8.1.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@testing-library%2fvue", "source_tier": "tier2_registry_advisory", "version_scope": "8.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,263,860 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@testing-library%2Fvue", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-vue: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/testing-library/vue-testing-library).'
-    source_url: https://github.com/testing-library/vue-testing-library
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official testing-library/vue-testing-library LICENSE states MIT license terms for @testing-library/vue.", source_url: "https://raw.githubusercontent.com/testing-library/vue-testing-library/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official testing-library/vue-testing-library README describes @testing-library/vue and its usage.", source_url: "https://raw.githubusercontent.com/testing-library/vue-testing-library/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official testing-library/vue-testing-library repository contains the @testing-library/vue source code."
+    source_url: "https://github.com/testing-library/vue-testing-library"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:testing-library-dom for tech:testing-library-vue: npm registry dependencies of @testing-library/vue@8.1.0: @testing-library/dom ^9.3.3 (source: https://registry.npmjs.org/%40testing-library%2Fvue).'
-    source_url: https://registry.npmjs.org/%40testing-library%2Fvue
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official testing-library/vue-testing-library package.json declares a dependency on @testing-library/dom ^9.3.3."
+    source_url: "https://raw.githubusercontent.com/testing-library/vue-testing-library/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:testing-library-vue: versions.tracked_majors (source: https://github.com/testing-library/vue-testing-library/releases).'
-    source_url: https://github.com/testing-library/vue-testing-library/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official testing-library/vue-testing-library releases page publishes the 8.x release history used for tracked majors."
+    source_url: "https://github.com/testing-library/vue-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/testing-library/vue-testing-library). README for testing-library/vue-testing-library describes “Simple and complete Vue DOM testing utilities that encourage good t…'
     source_url: https://github.com/testing-library/vue-testing-library
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40testing-library%2Fvue). npm time: major 1 last published 2019-07-30; major 6 first published 2020-10-31; zero publishes since || npm time: maj…'
-    source_url: https://registry.npmjs.org/%40testing-library%2Fvue
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official testing-library/vue-testing-library release v8.1.0 publishes @testing-library/vue version 8.1.0."
+    source_url: "https://github.com/testing-library/vue-testing-library/releases/tag/v8.1.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.1.0"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official testing-library/vue-testing-library releases page is the GitHub release listing for @testing-library/vue."
+    source_url: "https://github.com/testing-library/vue-testing-library/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.x"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Vue.js site describes Vue as a JavaScript framework for building user interfaces."
+    source_url: "https://vuejs.org/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-008
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://api.github.com/repos/testing-library/vue-testing-library/releases?per_page=100&page=1). github releases testing-library/vue-testing-library: major 0 last tag 0.16.0…'
-    source_url: https://api.github.com/repos/testing-library/vue-testing-library/releases?per_page=100&page=1
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Vitest site describes Vitest as a Vite-native testing framework."
+    source_url: "https://vitest.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: skill:composio-awesome-claude-skills
-record_revision: 2
+record_revision: 3
 kind: agent_skill
 name: Awesome Claude Skills (Composio)
 aliases:
@@ -53,7 +53,7 @@ versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{major: "0", status: "current", released_at: null}]
 fit:
   use_when:
   - statement: You want a curated starting point for discovering community Claude Skills and related tooling.
