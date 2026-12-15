@@ -90,7 +90,7 @@ const SYNONYMS: Record<string, string[]> = {
 
 /** Synonym tokens for one query token (empty when none are curated). */
 export function synonymsFor(token: string): string[] {
-  return SYNONYMS[token] ?? [];
+  return Object.hasOwn(SYNONYMS, token) ? (SYNONYMS[token] ?? []) : [];
 }
 
 const SINGLE_CHAR_TOKEN_PATTERNS = new Map<string, RegExp>();

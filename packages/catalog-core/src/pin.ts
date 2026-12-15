@@ -260,7 +260,11 @@ export function pinFor(records: CatalogRecord[], opts: PinForOptions = {}): PinR
   const compatUnknown = Boolean(opts.compatibleWith?.trim()) && compat === null;
 
   const status: PinResult["status"] =
-    firewallBlock || compatBlock ? "block" : !pinned || compatUnknown ? "unknown" : "pass";
+    firewallBlock || compatBlock
+      ? "block"
+      : !pinned || compatUnknown || check?.verdict === "unknown"
+        ? "unknown"
+        : "pass";
 
   const reasonCodes = dedup([
     ...(check?.reason_codes ?? []),

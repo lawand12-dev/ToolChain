@@ -948,7 +948,7 @@ function tokenize(text: string): Set<string> {
   const tokens = new Set<string>();
   for (const raw of text.toLowerCase().split(/[^a-z0-9]+/)) {
     if (!raw || STOPWORDS.has(raw)) continue;
-    const mapped = TOKEN_SYNONYMS[raw] ?? raw;
+    const mapped = Object.hasOwn(TOKEN_SYNONYMS, raw) ? (TOKEN_SYNONYMS[raw] ?? raw) : raw;
     if (STOPWORDS.has(mapped)) continue;
     const stemmed = stemToken(mapped);
     if (stemmed.length < 2 || STOPWORDS.has(stemmed)) continue;

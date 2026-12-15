@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeTestRecord } from "./make-test-record";
 import { classifyMatch, rankResources } from "./rank";
+import { synonymsFor } from "./tokenize";
 
 describe("rankResources", () => {
   it("returns neutral relevance for an empty query", () => {
@@ -193,5 +194,18 @@ describe("classifyMatch", () => {
     const record = makeTestRecord({ id: "a", name: "Alpha" });
     expect(classifyMatch(record, "")).toBeNull();
     expect(classifyMatch(record, "the and of")).toBeNull();
+  });
+});
+
+describe("prototype-member tokens", () => {
+  it("synonymsFor returns [] for Object.prototype member names", () => {
+    expect(synonymsFor("constructor")).toEqual([]);
+    expect(synonymsFor("toString")).toEqual([]);
+    expect(synonymsFor("__proto__")).toEqual([]);
+  });
+
+  it("rankResources does not throw for a zero-hit query named constructor", () => {
+    const records = [makeTestRecord({ id: "a", name: "Alpha" })];
+    expect(() => rankResources(records, "constructor")).not.toThrow();
   });
 });

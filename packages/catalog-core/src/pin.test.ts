@@ -39,6 +39,16 @@ describe("pinFor", () => {
     expect(result.evidence_ids).toContain("ev-example-001");
   });
 
+  it("reports unknown (not pass) when the firewall verdict is unknown", () => {
+    const record = cleanRecord({
+      external_ids: { npm_package: "clean-tool-pkg" },
+      license: { spdx: "", status: "unknown", evidence_ids: [] },
+    });
+    const result = pinFor([record], { id: "lib:clean-tool", licensePolicy: "permissive-only" });
+    expect(result.firewall?.verdict).toBe("unknown");
+    expect(result.status).toBe("unknown");
+  });
+
   it("resolves by npm package name and uses catalog range style", () => {
     const record = cleanRecord({ external_ids: { npm_package: "clean-tool-pkg" } });
     const result = pinFor([record], { name: "CLEAN-TOOL-PKG", rangeStyle: "catalog" });

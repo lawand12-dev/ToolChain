@@ -167,4 +167,21 @@ describe("compareResources", () => {
     const ids = records.map((r) => r.id).concat(["a", "b", "c", "d", "e", "f"]);
     expect(compareResources(records, ids).ids.length).toBeLessThanOrEqual(5);
   });
+
+  it("expands a literal auto dimension instead of leaking it", () => {
+    const r = compareResources(records, ["devtool-supabase"], ["auto", "name"]);
+    expect(r.dimensions).not.toContain("auto");
+    expect(r.dimensions).toContain("name");
+  });
+
+  it("does not throw for kind constructor and returns fresh dimension arrays", () => {
+    const weird = records
+      .slice(0, 1)
+      .map((r) => ({ ...r, id: "weird", kind: "constructor" as typeof r.kind }));
+    expect(() => compareResources(weird, ["weird"])).not.toThrow();
+    const first = compareResources(records, ["devtool-supabase"]);
+    first.dimensions.push("polluted");
+    const second = compareResources(records, ["devtool-supabase"]);
+    expect(second.dimensions).not.toContain("polluted");
+  });
 });
