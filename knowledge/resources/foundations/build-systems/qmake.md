@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qmake"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "qmake"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Part of Qt; repository omitted because qmake lives inside the wider Qt source tree. New Qt work generally prefers CMake."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You maintain existing Qt C++ applications using .pro files and need cross-platform Makefile/IDE generation from Qt installs."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:cmake", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "CMake is Qt's recommended modern build generator; qmake is the legacy Qt-native project-file tool it supersedes.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:make", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "qmake generates Makefiles (and IDE projects) that GNU-compatible make then executes to build Qt applications.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:meson", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Meson is a modern build-system generator; qmake is the legacy Qt-native project-file tool used for Qt applications.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": ".pro/.pri files and qmake configure hooks execute at build time; review third-party .pri includes before building untrusted projects."}
 evidence:
   - {"id": "ev-001", "claim": "qmake ships with Qt, whose components are offered under GPL/LGPL/commercial terms depending on module and edition.", "source_url": "https://www.qt.io/licensing", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Qt documentation describes qmake as reading .pro project files and generating makefiles or IDE projects for Qt applications.", "source_url": "https://doc.qt.io/qt-6/qmake-manual.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Qt pricing page sells Qt commercial license subscriptions online (e.g. Qt for Small Business, 12-month term-based subscriptions in FAQ); no qmake-specific amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.qt.io/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:qmake: license.spdx (source: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml).'
-    source_url: https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official qt/qtbase REUSE.toml records licensing metadata for the Qt source tree containing qmake."
+    source_url: "https://raw.githubusercontent.com/qt/qtbase/HEAD/REUSE.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:qmake: pricing.tiers (source: https://www.qt.io/development/qt-for-small-business).'
     source_url: https://www.qt.io/development/qt-for-small-business

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:moonshot"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Moonshot AI (Kimi API)"
 aliases: ["Moonshot Open Platform", "Kimi API"]
@@ -41,13 +41,16 @@ software_status:
   note: "Hosted Kimi API surface from Moonshot's Open Platform; distinct from downloadable Kimi weights."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want hosted Kimi long-context models through Moonshot's official OpenAI-compatible API.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +63,7 @@ fit:
 relationships:
   - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "OpenAI-compatible hosted API alternative to the direct OpenAI API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:kimi", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The Open Platform serves Kimi models whose checkpoints are also published as open weights.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:deepseek", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both provide OpenAI-compatible hosted model APIs; Moonshot serves Kimi models while DeepSeek serves its own model family.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +73,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Moonshot's Open Platform documentation describes the hosted Kimi API and its chat endpoints.", "source_url": "https://platform.moonshot.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Moonshot AI presents the Kimi API / Open Platform offering on its official platform site.", "source_url": "https://platform.moonshot.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:moonshot: license.spdx (source: https://platform.moonshot.ai).'
-    source_url: https://platform.moonshot.ai
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Moonshot Open Platform presents the hosted Kimi API under commercial platform terms."
+    source_url: "https://platform.moonshot.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:moonshot: pricing.tiers (source: https://platform.moonshot.ai/api-keys).'
     source_url: https://platform.moonshot.ai/api-keys

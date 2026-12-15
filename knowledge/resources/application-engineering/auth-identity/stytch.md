@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stytch"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Stytch"
 aliases: ["Stytch Auth"]
@@ -36,13 +36,13 @@ software_status:
   note: "Proprietary managed SaaS; no open-source license is claimed in this record."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want hosted passwordless, passkey, social, and enterprise SSO auth via APIs/SDKs.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,13 @@ fit:
 relationships:
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 and Stytch are both managed identity platforms with different product/philosophy emphasis.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk is a developer-first hosted auth platform; Stytch emphasizes passwordless/auth APIs.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:okta"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Okta is a broad enterprise identity cloud while Stytch emphasizes passwordless authentication APIs for developers."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -64,12 +71,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Stytch presents its managed authentication platform on stytch.com as its official product site.", source_url: "https://stytch.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stytch documentation covers passwordless, passkeys, OAuth/SSO, sessions, and SDK/API integration.", source_url: "https://stytch.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:stytch: license.spdx (source: https://stytch.com/pricing).'
-    source_url: https://stytch.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Stytch pricing page describes pricing for the managed passwordless authentication platform."
+    source_url: "https://stytch.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Stytch docs/changelog."
   - "Stytch pricing, per-MAU limits, and plan-gated features were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:manufact"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Manufact"
 aliases: ["Manufact MCP Cloud", "mcp-use cloud"]
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted MCP platform for third-party MCP servers; it is not itself an MCP server record. The mcp-use OSS framework is separate."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need to deploy, preview, and ship an MCP server or MCP App to ChatGPT, Claude, and other marketplaces from GitHub or a CLI."
@@ -77,6 +77,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Manufact offers build presets including FastMCP for Python and TypeScript MCP servers, with Dockerfile stacks and preview MCP URLs for other stacks."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:mcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Manufact hosts, publishes, and monitors MCP servers consumed by MCP clients."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:cursor"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Manufact-published MCP servers and plugins serve agent clients such as Claude, Cursor, and ChatGPT."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -104,12 +118,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:manufact: license.spdx (source: https://manufact.com/pricing).'
-    source_url: https://manufact.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Manufact Terms of Service govern use of the MCP hosting platform."
+    source_url: "https://manufact.com/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted platform license, full region list, and graduated usage rates by volume/date were not pinned here; check manufact.com/pricing.md before budgeting."
 spec:

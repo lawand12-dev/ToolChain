@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:incident-io"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "incident.io"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: "Proprietary hosted platform; service license recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your incidents already coordinate in Slack or Microsoft Teams and you want native incident/on-call workflows there."
@@ -69,6 +69,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: Both coordinate incident response and on-call; incident.io is Slack-native, PagerDuty is the broad incumbent platform.
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:datadog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both coordinate incident response; incident.io is a dedicated response tool while Datadog bundles incident workflows in its observability suite."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:grafana"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Grafana incident tooling is part of an observability platform, while incident.io focuses on Slack-native incident response."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -96,12 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:incident-io: license.spdx (source: https://incident.io/pricing).'
-    source_url: https://incident.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official incident.io terms and conditions govern use of the incident-management service."
+    source_url: "https://incident.io/legal/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Enterprise custom pricing and exact Slack-vs-Teams feature parity were not pinned here."
 spec:

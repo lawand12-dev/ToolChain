@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:mssql
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Microsoft SQL Server"
 aliases: []
@@ -68,13 +68,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: '2025'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2025"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Enterprise OLTP applications needing T-SQL stored procedures, transactional integrity, and Microsoft tooling on Windows or Linux containers.", evidence_ids: ["ev-002"]}
@@ -86,6 +89,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both are ACID relational SQL databases; SQL Server centers on T-SQL and Microsoft editions while PostgreSQL is the open-source upstream engine.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both serve OLTP SQL workloads; SQL Server uses T-SQL and enterprise programmability while MySQL uses its own dialect and editions.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:oracle, relation: alternative_to, status: conditional, conditions: "Both are enterprise relational databases; SQL Server centers on T-SQL and Microsoft tooling while Oracle Database uses PL/SQL and Oracle's platform stack.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -98,12 +102,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Microsoft publishes SQL Server as its enterprise relational database platform for transactional applications.", source_url: https://www.microsoft.com/en-us/sql-server, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SQL Server documentation covers T-SQL, installation on Windows and Linux, high availability, and administration.", source_url: https://learn.microsoft.com/en-us/sql/sql-server/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mssql: license.spdx (source: https://www.microsoft.com/en-us/sql-server).'
-    source_url: https://www.microsoft.com/en-us/sql-server
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Microsoft SQL Server page presents SQL Server editions under Microsoft commercial licensing terms."
+    source_url: "https://www.microsoft.com/en-us/sql-server"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:mssql: pricing.tiers (source: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing).'
     source_url: https://www.microsoft.com/en-us/sql-server/sql-server-2022-pricing

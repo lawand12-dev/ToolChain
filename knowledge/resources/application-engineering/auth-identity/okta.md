@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:okta"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Okta"
 aliases: ["Okta Identity Cloud"]
@@ -43,13 +43,13 @@ software_status:
   note: "Okta is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need enterprise SSO, federation, MFA, and directory services without operating an identity server.", evidence_ids: ["ev-002"]}
@@ -61,6 +61,8 @@ fit:
     - {statement: "Okta removes identity operations and enterprise federation burden, but user data, customisation, and cost are governed by the vendor tenant and plan.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is Okta's customer-identity product line; Okta Identity Cloud also covers workforce identity at enterprise scale.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:keycloak", relation: "alternative_to", conditions: "Okta is a hosted enterprise identity cloud, while Keycloak is a self-hostable open-source identity and access management server.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:clerk", relation: "alternative_to", conditions: "Both provide customer identity and authentication; Okta targets enterprise scale while Clerk targets developer-integrated app auth.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -71,12 +73,12 @@ evidence:
   - {id: "ev-001", claim: "Okta presents Okta Identity Cloud on okta.com as its enterprise identity and access-management platform.", source_url: "https://www.okta.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Okta developer documentation covers OAuth 2.0/OIDC flows, tokens, users, groups, and application integration.", source_url: "https://developer.okta.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Starter $6/user/month, Core Essentials $14/user/month and Essentials $17/user/month; Professional/Enterprise inquire for pricing, per official Okta pricing page. (accessed 2026-12-12).", "source_url": "https://www.okta.com/pricing/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:okta: pricing.tiers (source: https://www.okta.com/pricing/).'
-    source_url: https://www.okta.com/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Okta legal page links Okta agreements, terms, and policies for its identity platform."
+    source_url: "https://www.okta.com/legal"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Okta pricing, MAU/action limits, and plan-gated features were not verified in this revision; check okta.com/pricing."

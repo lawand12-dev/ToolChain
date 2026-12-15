@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:stardog
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Stardog"
 aliases: []
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Enterprise data must be unified as a knowledge graph queried with standards-based SPARQL.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both query connected data; Stardog is an RDF knowledge graph with SPARQL while Neo4j is a property graph database with Cypher.", evidence_ids: ["ev-002"]}
   - {target_id: tech:janusgraph, relation: alternative_to, status: conditional, conditions: "Both store graphs at scale; Stardog governs RDF knowledge graphs while JanusGraph is an open-source distributed property graph.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:arangodb"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "ArangoDB is a multi-model database with graph support while Stardog focuses on RDF knowledge graphs and SPARQL."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -71,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Stardog describes its enterprise knowledge graph platform for unifying and querying data.", source_url: "https://www.stardog.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Stardog documentation covers RDF storage, SPARQL, virtual graphs, and access control.", source_url: "https://docs.stardog.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:stardog: license.spdx (source: https://www.stardog.com/).'
-    source_url: https://www.stardog.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Stardog site presents its enterprise knowledge graph platform for unifying and querying data."
+    source_url: "https://www.stardog.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:stardog: pricing.tiers (source: https://www.stardog.com/pricing).'
     source_url: https://www.stardog.com/pricing

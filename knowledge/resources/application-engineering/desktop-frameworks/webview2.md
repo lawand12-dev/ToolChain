@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webview2"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "WebView2"
 aliases: ["Microsoft Edge WebView2"]
@@ -28,13 +28,13 @@ software_status:
   note: "WebView2 defaults to Evergreen runtime updates; a Fixed Version runtime can be packaged for strict compatibility."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "158.0.4370.33"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "158", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build a native Windows app and want to embed web content with the Microsoft Edge runtime.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,13 @@ fit:
 relationships:
   - {target_id: "tech:electron", relation: "alternative_to", status: "conditional", conditions: "Electron carries its own Chromium and Node.js shell cross-platform; WebView2 hosts the Edge runtime on Windows.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tauri", relation: "alternative_to", status: "conditional", conditions: "Tauri uses the OS webview with a Rust core; WebView2 uses the Microsoft Edge Chromium runtime on Windows.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:cef"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "CEF embeds a full Chromium browser in native apps while WebView2 hosts the Microsoft Edge runtime on Windows."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -57,12 +64,12 @@ evidence:
   - {id: "ev-001", claim: "Microsoft distributes WebView2 under proprietary terms; no SPDX licence identifier is pinned for the runtime or SDK here.", source_url: "https://developer.microsoft.com/en-us/microsoft-edge/webview2", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft Learn documentation describes WebView2 for embedding HTML, CSS, and JavaScript in native Windows applications.", source_url: "https://learn.microsoft.com/en-us/microsoft-edge/webview2/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 158.0.4370.33 confirmed via Official WebView2 Runtime release notes (Microsoft Learn): 'Runtime 158.0.4370.33 (Nov. 21, 2026)' is the newest non-preview entry; the 159.0.4402.13 entry above it is labelled Preview Runtime. (accessed…", "source_url": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/runtime/", "source_tier": "tier1_official_primary", "version_scope": "158.0.4370.33", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:webview2: license.spdx (source: https://developer.microsoft.com/en-us/microsoft-edge/webview2).'
-    source_url: https://developer.microsoft.com/en-us/microsoft-edge/webview2
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Microsoft WebView2 page presents the runtime for embedding HTML, CSS, and JavaScript in Windows applications."
+    source_url: "https://developer.microsoft.com/en-us/microsoft-edge/webview2"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact WebView2 SDK and Evergreen runtime versions were not pinned here; check Microsoft Learn release notes."
   - "Exact proprietary WebView2 licence terms per distribution channel were not pinned in this revision."

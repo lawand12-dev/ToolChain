@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:rds
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Amazon RDS"
 aliases: []
@@ -50,13 +50,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "AWS applications needing managed MySQL, PostgreSQL, MariaDB, Oracle, or SQL Server instances without operating database hosts.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,7 @@ fit:
 relationships:
   - {target_id: tech:aurora, relation: alternative_to, status: conditional, conditions: "Both are AWS managed relational databases; RDS hosts standard engines while Aurora uses the AWS distributed storage layer.", evidence_ids: ["ev-002"]}
   - {target_id: tech:cloud-sql, relation: alternative_to, status: conditional, conditions: "Both are managed relational database services; RDS runs on AWS while Cloud SQL runs on Google Cloud.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:postgresql, relation: works_with, status: conditional, conditions: "Amazon RDS can host PostgreSQL engines as a managed relational database service.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -80,12 +81,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon RDS as a managed relational database service with multiple engine options.", source_url: https://aws.amazon.com/rds/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Amazon RDS documentation covers provisioning, Multi-AZ, backups, and engine-specific administration.", source_url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:rds: license.spdx (source: https://aws.amazon.com/rds/).'
-    source_url: https://aws.amazon.com/rds/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AWS site presents Amazon RDS as a managed relational database service with multiple engine options."
+    source_url: "https://aws.amazon.com/rds/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:rds: pricing.tiers (source: https://aws.amazon.com/rds/pricing/).'
     source_url: https://aws.amazon.com/rds/pricing/

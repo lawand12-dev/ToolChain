@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:odata"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "OData"
 aliases: ["Open Data Protocol"]
@@ -28,13 +28,13 @@ software_status:
   note: "OData V4.01 is the current OASIS edition family referenced by odata.org; check the OASIS site for the edition you implement."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You expose structured entity data over REST and want standard filtering, ordering, paging, and projection query options.", evidence_ids: ["ev-002"]}
@@ -47,6 +47,7 @@ fit:
 relationships:
   - {target_id: "tech:graphql", relation: "alternative_to", status: "conditional", conditions: "GraphQL lets clients select fields over one typed endpoint; OData exposes entities with standard query options over HTTP.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:grpc", relation: "alternative_to", status: "conditional", conditions: "gRPC is binary service RPC over HTTP/2; OData is an HTTP data protocol with JSON or XML entity representations.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:soap", relation: "alternative_to", status: "conditional", conditions: "SOAP defines XML RPC contracts with WSDL; OData exposes RESTful entities with standard query options.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -56,12 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "OData presents the Open Data Protocol at odata.org as an OASIS standard for RESTful data APIs.", source_url: "https://www.odata.org", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "OData documentation defines entity models, URL conventions, query options, and JSON/XML representations for V4 services.", source_url: "https://www.odata.org/documentation/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:odata: license.spdx (source: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html).'
-    source_url: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official OASIS OData V4.01 Part 1 Protocol document defines the OData RESTful data protocol, entities, and URL conventions."
+    source_url: "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.01"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current OASIS OData edition and errata were not pinned in this revision; check docs.oasis-open.org for the edition implemented."
   - "Exact implementation profiles (for example SAP Gateway or Microsoft Dynamics) were not verified in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:neptune
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Amazon Neptune"
 aliases: ["Neptune"]
@@ -44,13 +44,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You are already on AWS and need a managed property-graph database with Gremlin or Cypher.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,7 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both are property-graph databases; Neptune is AWS-managed while Neo4j can be self-hosted.", evidence_ids: ["ev-002"]}
   - {target_id: tech:arangodb, relation: alternative_to, status: conditional, conditions: "Both handle graph data; Neptune is a dedicated AWS graph service with RDF support.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:dgraph, relation: alternative_to, status: conditional, conditions: "Both are graph databases for connected data; Neptune is AWS-managed with Gremlin, Cypher, and SPARQL while Dgraph is distributed and self-hosted.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -74,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon Neptune as a managed graph database service for property graphs and RDF data.", source_url: "https://aws.amazon.com/neptune/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Neptune documentation covers Gremlin, Cypher, SPARQL, clusters, and Neptune Analytics.", source_url: "https://docs.aws.amazon.com/neptune/latest/userguide/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:neptune: license.spdx (source: https://aws.amazon.com/neptune/).'
-    source_url: https://aws.amazon.com/neptune/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Amazon Neptune page presents Neptune as a managed AWS graph database service offered under AWS terms."
+    source_url: "https://aws.amazon.com/neptune/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:neptune: pricing.tiers (source: https://aws.amazon.com/neptune/pricing/).'
     source_url: https://aws.amazon.com/neptune/pricing/

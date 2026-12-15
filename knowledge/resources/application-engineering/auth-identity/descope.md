@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:descope"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Descope"
 aliases: ["Descope Auth"]
@@ -40,13 +40,13 @@ software_status:
   note: "Descope is a managed SaaS; SDKs and plan-gated features change over time."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want passwordless/passkey auth UI and flows embedded in minutes without operating an identity server.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,8 @@ fit:
     - {statement: "Descope removes auth-UI and flow operations, but user data and pricing remain governed by the vendor project and plan.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk is the alternative managed auth SaaS with drop-in components and per-MAU pricing.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:auth0", relation: "alternative_to", conditions: "Both are managed customer-authentication platforms; Descope emphasizes embeddable passwordless components while Auth0 is a broader identity platform.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:okta", relation: "alternative_to", conditions: "Descope targets developer-integrated customer auth, while Okta targets enterprise workforce and customer identity at larger scale.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -67,12 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Descope presents Descope on descope.com as its managed customer authentication platform.", source_url: "https://www.descope.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Descope documentation covers passwordless/passkey flows, components, session tokens, SSO, and SDK integration.", source_url: "https://docs.descope.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:descope: pricing.tiers (source: https://www.descope.com/pricing).'
-    source_url: https://www.descope.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Descope pricing page lists plans and pricing for the managed customer-authentication platform."
+    source_url: "https://www.descope.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Descope pricing, MAU limits, and plan-gated features were not verified in this revision; check descope.com/pricing."

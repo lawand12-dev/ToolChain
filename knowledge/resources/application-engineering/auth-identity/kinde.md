@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kinde"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Kinde"
 aliases: []
@@ -40,13 +40,16 @@ software_status:
   note: "Kinde is a continuously updated managed identity SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Your SaaS app needs hosted sign-in with organizations, roles, and user management without operating an identity server.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,7 @@ fit:
 relationships:
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk and Kinde are both developer-first managed customer identity platforms with different SDK and pricing models.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is a broad managed identity platform; Kinde targets SaaS customer identity with organizations and roles built in.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:firebase", relation: "alternative_to", status: "conditional", conditions: "Both provide managed authentication for applications; Kinde focuses on SaaS organizations and roles while Firebase Auth is part of Google's mobile backend suite.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +73,12 @@ evidence:
   - {id: "ev-001", claim: "Kinde presents Kinde on kinde.com as its managed customer identity platform for applications.", source_url: "https://kinde.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kinde documentation covers authentication, organizations, roles and permissions, users, sessions, and SDK integration.", source_url: "https://kinde.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Free base plan includes 10,500 monthly active users free with no credit card; next tier base price $25 with $0.0175 per extra MAU, per official Kinde pricing page. (accessed 2026-12-12).", "source_url": "https://kinde.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kinde: pricing.tiers (source: https://kinde.com/pricing).'
-    source_url: https://kinde.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Kinde pricing page describes plans for its managed customer identity platform, including a free tier."
+    source_url: "https://kinde.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Kinde pricing, MAU limits, and plan-gated features were not verified in this revision; check kinde.com/pricing."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:oauth-2-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "OAuth 2.0 (RFC 6749)"
 aliases: ["oauth2", "rfc 6749", "oauth 2.0 framework"]
@@ -35,12 +35,12 @@ software_status:
   note: "The base authorization framework every OAuth 2.0 deployment builds on; later RFCs profile and harden specific flows."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You design delegated authorization (grant an app access to an API without password sharing) and need the normative flow definitions.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-003"]
+  - target_id: "tech:okta"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Okta identity services implement OAuth 2.0 authorization flows defined by RFC 6749."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:auth0"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Auth0 implements OAuth 2.0 flows and token issuance as defined by RFC 6749."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-002"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -62,12 +76,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The IETF datatracker publishes RFC 6749 as the OAuth 2.0 Authorization Framework specification.", source_url: "https://datatracker.ietf.org/doc/html/rfc6749", source_tier: "tier1_official_primary", version_scope: "RFC 6749", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The RFC Editor text of RFC 6749 defines roles, authorization grants, access tokens, refresh tokens, and endpoints.", source_url: "https://www.rfc-editor.org/rfc/rfc6749.txt", source_tier: "tier1_official_primary", version_scope: "RFC 6749", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship works_with resource:openid-connect-specification for resource:oauth-2-specification: OpenID Connect Core 1.0 Abstract: "OpenID Connect 1.0 is a simple identity layer on top of the OAuth 2.0 protocol" / "authentication…'
-    source_url: https://openid.net/specs/openid-connect-core-1_0.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official OpenID Connect Core 1.0 specification describes OpenID Connect as an identity layer on top of the OAuth 2.0 protocol."
+    source_url: "https://openid.net/specs/openid-connect-core-1_0.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://datatracker.ietf.org/doc/html/rfc6749). RFC 6749 as published by the IETF datatracker states its copyright notice under the IETF Trust Legal Provisions…'
     source_url: https://datatracker.ietf.org/doc/html/rfc6749

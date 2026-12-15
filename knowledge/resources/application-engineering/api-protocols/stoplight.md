@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stoplight"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Stoplight Platform"
 aliases: ["Stoplight"]
@@ -44,13 +44,13 @@ software_status:
   note: "Stoplight Platform is a continuously updated hosted service; features and plans change by product surface."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your API team wants a visual OpenAPI designer with validation, mocking, and docs previews in one hosted workspace.", evidence_ids: ["ev-002"]}
@@ -63,6 +63,13 @@ fit:
 relationships:
   - {target_id: "tech:spectral", relation: "works_with", status: "conditional", conditions: "Stoplight also maintains the open-source Spectral linter; Platform style guides bring similar validation into the hosted design workflow.", evidence_ids: ["ev-002"]}
   - {target_id: "resource:openapi-specification", relation: "works_with", status: "verified", conditions: "Stoplight Platform designs and documents APIs using OpenAPI descriptions and JSON Schema.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:swagger"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Stoplight Platform designs OpenAPI descriptions that Swagger tooling can render and test."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -72,12 +79,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Stoplight presents its hosted Platform at stoplight.io under SmartBear with free start and Pro/Enterprise plans, so no SPDX license identifier is claimed here.", source_url: "https://stoplight.io/api-design", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Stoplight pages describe a visual OpenAPI and JSON Schema designer with style guides, mock servers, reusable components, live previews, and Git workflows.", source_url: "https://stoplight.io/api-design", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:stoplight: pricing.tiers (source: https://stoplight.io/pricing).'
-    source_url: https://stoplight.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Stoplight pricing page describes the hosted Platform plans for API design and documentation."
+    source_url: "https://stoplight.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.stoplight.io/docs/whats-new/august-2025). Stoplight publishes monthly deployment notes (''August 2025 Deployments'', ''May 2025 Deployments'', ''No…'
     source_url: https://docs.stoplight.io/docs/whats-new/august-2025

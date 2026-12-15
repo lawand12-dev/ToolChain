@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:better-stack"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Better Stack"
 aliases: ["BetterStack"]
@@ -43,13 +43,13 @@ software_status:
   note: "Hosted platform rolls continuously; service license recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want logs, traces, metrics, errors, uptime checks and on-call/status pages in one hosted suite instead of stitching separate vendors."
@@ -68,6 +68,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Better Stack combines logs, traces, metrics, error tracking, uptime and incidents in one suite, while Datadog unifies metrics, logs, APM traces, RUM and security signals."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:grafana"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both cover logs, metrics, and traces; Better Stack bundles them with uptime and incident tooling in one hosted suite."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:sentry"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Better Stack includes error tracking in its observability suite, while Sentry specializes in application error monitoring."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -95,12 +109,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:better-stack: license.spdx (source: https://betterstack.com/pricing).'
-    source_url: https://betterstack.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Better Stack Terms of Use govern use of the Better Stack observability service."
+    source_url: "https://betterstack.com/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Prior-research $6/month entry figure was not verified for observability live on 2026-12-12 (that price appears on the page for cloud servers); observability tiers above are the verified live figures."
   - "Full bundle, region and add-on price tables change over time; check the official pricing page before budgeting."

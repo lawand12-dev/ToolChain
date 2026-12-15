@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swiftui"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "SwiftUI"
 aliases: ["SwiftUI framework"]
@@ -29,11 +29,12 @@ software_status:
   note: "SwiftUI evolves with annual Apple OS releases; availability of some APIs depends on OS version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building native Apple-platform interfaces (iOS/macOS/watchOS/tvOS) with declarative Swift views and two-way bindings.", evidence_ids: ["ev-002"]}
@@ -46,6 +47,13 @@ fit:
 relationships:
   - {target_id: "tech:swift", relation: "works_with", conditions: "SwiftUI views, app lifecycle, and state are written in Swift.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:flutter", relation: "alternative_to", conditions: "SwiftUI is Apple-only declarative UI; Flutter targets iOS/Android/desktop/web from Dart.", status: "conditional", evidence_ids: ["ev-002"]}
+  - target_id: "tech:uikit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "UIKit builds Apple interfaces imperatively while SwiftUI declares interfaces that are rendered from Swift state."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,12 +71,12 @@ evidence:
     source_url: "https://developer.apple.com/documentation/swiftui"
     source_tier: "tier1_official_primary"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:swiftui: license.spdx (source: https://developer.apple.com/swiftui/).'
-    source_url: https://developer.apple.com/swiftui/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Apple's official SwiftUI page presents the framework for building declarative user interfaces with Swift across Apple platforms."
+    source_url: "https://developer.apple.com/swiftui/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "SwiftUI has no standalone version or open-source license; exact OS availability must be checked per API in Apple docs."]
 spec:
   domain: "apple_platform_ui"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:veo"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Google Veo"
 aliases: ["Veo"]
@@ -41,13 +41,13 @@ software_status:
   note: "Managed video-generation model family (Veo 3.x) offered through Google Cloud Gemini/Vertex platform APIs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need hosted text-to-video or image-to-video generation through official Google Cloud APIs without operating GPU infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +60,13 @@ fit:
 relationships:
   - {"target_id": "tech:runway", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted Google Cloud video generation versus Runway's hosted generative video API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:vertex-ai", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Veo models are served through Google Cloud Vertex AI / Gemini Enterprise platform APIs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:sora"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Sora and Veo are both hosted text-to-video generation models from OpenAI and Google respectively."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Google Cloud documentation lists Veo 3.1 Generate capabilities including text-to-video, image-to-video, and sound generation.", "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Google Cloud documentation describes generating videos from an image with Veo via REST on the platform.", "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/generate-videos-from-an-image", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:veo: license.spdx (source: https://cloud.google.com).'
-    source_url: https://cloud.google.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Google DeepMind Veo page describes Veo as a state-of-the-art video generation model."
+    source_url: "https://deepmind.google/models/veo/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:veo: pricing.tiers (source: https://cloud.google.com/model-garden/pricing).'
     source_url: https://cloud.google.com/model-garden/pricing

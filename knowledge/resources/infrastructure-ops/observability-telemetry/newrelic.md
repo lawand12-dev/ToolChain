@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:newrelic"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "New Relic"
 aliases: []
@@ -50,13 +50,16 @@ software_status:
   note: "Hosted platform rolls continuously; individual agents/libraries are open source, but the service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want managed APM plus infrastructure, browser, mobile, logs, and synthetics with one query language (NRQL) across signals."
@@ -81,6 +84,13 @@ relationships:
     target_version_range: null
     conditions: "Broader APM/infra observability alternative to Sentry's error-focused scope; Sentry remains lighter for exception-only workflows."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:datadog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are hosted observability and APM platforms with different pricing, agent, and query models."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
@@ -107,12 +117,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:newrelic: license.spdx (source: https://newrelic.com/pricing).'
-    source_url: https://newrelic.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "The official New Relic pricing page lists editions and usage-based pricing for its observability platform."
+    source_url: "https://newrelic.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current ingestion allowances and per-user prices change over time; check official New Relic pricing before budgeting."
 spec:

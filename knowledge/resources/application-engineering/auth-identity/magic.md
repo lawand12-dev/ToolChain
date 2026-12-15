@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:magic"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Magic"
 aliases: ["Magic (passwordless auth)", "Magic Labs"]
@@ -37,13 +37,16 @@ software_status:
   note: "Magic is a continuously updated managed SaaS; SDKs, login methods, and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Your consumer app needs passwordless email or social login and embedded wallets without operating an identity service.", evidence_ids: ["ev-002"]}
@@ -56,6 +59,7 @@ fit:
 relationships:
   - {target_id: "tech:stytch", relation: "alternative_to", status: "conditional", conditions: "Stytch emphasizes passwordless consumer auth APIs; Magic additionally bundles embedded wallets and Web3 onboarding.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk is a developer-first hosted identity platform with drop-in components; Magic emphasizes passwordless login and embedded wallets.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Both are managed authentication platforms; Magic focuses on passwordless login and embedded wallets.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -65,12 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Magic presents Magic at magic.link as its managed passwordless authentication platform for applications.", source_url: "https://magic.link", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Magic documentation covers passwordless login options, embedded wallets, authentication flows, and SDK integrations.", source_url: "https://docs.magic.link", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:magic: license.spdx (source: https://magic.link).'
-    source_url: https://magic.link
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Magic site presents Magic as a managed passwordless authentication service with embedded wallets."
+    source_url: "https://magic.link"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:magic: pricing.tiers (source: https://magic.link/pricing).'
     source_url: https://magic.link/pricing

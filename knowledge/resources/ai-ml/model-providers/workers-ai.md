@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:workers-ai"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Cloudflare Workers AI"
 aliases: ["Workers AI"]
@@ -53,13 +53,13 @@ software_status:
   note: "Runs on Cloudflare's edge network; model catalogue and per-model limits change as Cloudflare adds models."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You already deploy on Cloudflare Workers and want co-located inference without a separate model vendor.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {"target_id": "tech:cloudflare-workers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Workers AI models are bound into Worker scripts deployed on Cloudflare Workers.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:replicate", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Cloudflare-native serverless inference instead of Replicate's hosted model marketplace.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:huggingface"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hugging Face Hub hosts models and inference endpoints while Workers AI runs models on Cloudflare's edge network."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -81,12 +88,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Cloudflare Workers AI documentation describes running AI models on Cloudflare's network via Workers bindings and REST APIs.", "source_url": "https://developers.cloudflare.com/workers-ai/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Cloudflare's Workers AI pricing documentation describes usage-based billing by model inference units.", "source_url": "https://developers.cloudflare.com/workers-ai/pricing/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:workers-ai: license.spdx (source: https://developers.cloudflare.com/workers-ai/pricing/).'
-    source_url: https://developers.cloudflare.com/workers-ai/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Cloudflare Workers AI documentation lists models available through Workers bindings and the REST API."
+    source_url: "https://developers.cloudflare.com/workers-ai/models/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:workers-ai: pricing.tiers (source: https://www.cloudflare.com/plans/).'
     source_url: https://www.cloudflare.com/plans/

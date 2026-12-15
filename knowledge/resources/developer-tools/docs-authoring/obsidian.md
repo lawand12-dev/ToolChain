@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:obsidian"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Obsidian"
 aliases: ["Obsidian notes", "obsidian.md"]
@@ -48,12 +48,15 @@ software_status:
   note: "Widely adopted proprietary local-first note app; vaults are plain Markdown files, with plugins and Sync/Publish as paid extras."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.15.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You think in linked Markdown notes and want graph/backlink navigation over files on your own disk.", evidence_ids: ["ev-002"]}
@@ -66,6 +69,7 @@ fit:
 relationships:
   - {target_id: "tech:logseq", relation: "alternative_to", conditions: "Both are local-first linked-note apps over Markdown; Obsidian is proprietary and file-centric, Logseq is open-source and block/outliner-centric.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:trilium", relation: "alternative_to", conditions: "Both note apps with trees/graphs; Obsidian is local-file based, Trilium is a self-hosted database-backed knowledge base.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:joplin", relation: "alternative_to", conditions: "Both are local-first note apps storing Markdown; Obsidian adds linking and plugins while Joplin focuses on sync and notebooks.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -74,12 +78,12 @@ evidence:
   - {id: "ev-001", claim: "Obsidian's official site presents Obsidian as a private, local-first Markdown knowledge base app available on desktop and mobile.", source_url: "https://obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Obsidian help documentation documents Obsidian's official product/documentation surface.", source_url: "https://help.obsidian.md/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 1.15.1 confirmed via Official Obsidian releases GitHub repo: '1.15.1 Latest' with Obsidian-1.15.1 installers. (accessed 2026-12-12).", "source_url": "https://github.com/obsidianmd/obsidian-releases/releases", "source_tier": "tier1_official_primary", "version_scope": "1.15.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:obsidian: license.spdx (source: https://obsidian.md/license).'
-    source_url: https://obsidian.md/license
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "The official Obsidian licence page describes the terms for using the proprietary Obsidian software."
+    source_url: "https://obsidian.md/license"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:obsidian: pricing.tiers (source: https://obsidian.md/pricing).'
     source_url: https://obsidian.md/pricing

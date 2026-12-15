@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:snowflake
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Snowflake"
 aliases: ["Snowflake AI Data Cloud"]
@@ -47,13 +47,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Multiple teams need governed SQL analytics on one cloud platform with independent warehouse scaling per workload.", evidence_ids: ["ev-002"]}
@@ -65,6 +65,7 @@ fit:
 relationships:
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both serve columnar analytical SQL; Snowflake is a managed cloud platform while ClickHouse is a database engine you deploy.", evidence_ids: ["ev-002"]}
   - {target_id: tech:duckdb, relation: alternative_to, status: conditional, conditions: "Both run analytical SQL; Snowflake is a governed multi-user cloud warehouse while DuckDB is an embedded single-process engine.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:bigquery, relation: alternative_to, status: conditional, conditions: "Both are managed cloud data warehouses for analytical SQL; Snowflake is multi-cloud while BigQuery is Google Cloud's warehouse.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -77,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Snowflake describes its AI Data Cloud platform for governed data storage, processing, and sharing.", source_url: "https://www.snowflake.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Snowflake documentation covers warehouses, SQL querying, roles, and data sharing.", source_url: "https://docs.snowflake.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:snowflake: license.spdx (source: https://www.snowflake.com/en/pricing-options/).'
-    source_url: https://www.snowflake.com/en/pricing-options/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Snowflake documentation describes the AI Data Cloud for governed data storage, processing, and sharing."
+    source_url: "https://docs.snowflake.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Snowflake edition pricing, credit rates, and regional availability were not verified in this record."

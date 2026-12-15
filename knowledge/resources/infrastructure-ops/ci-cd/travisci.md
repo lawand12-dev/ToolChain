@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:travisci"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Travis CI"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Still operating hosted CI, but pace has retrenched since its peak and many projects migrated elsewhere; evaluate new pipelines against actively developed alternatives."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You already run a repository on Travis CI with a working `.travis.yml` and need continuity for existing Linux/macOS jobs while planning any migration."
@@ -79,6 +79,13 @@ relationships:
     conditions: "Actively developed GitHub-native CI alternative for teams migrating `.travis.yml` pipelines to workflow YAML, actions, and hosted/self-hosted runners."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:jenkins"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Jenkins is a self-hosted CI server you operate yourself while Travis CI provides hosted CI pipelines."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -98,12 +105,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:travisci: license.spdx (source: https://www.travis-ci.com).'
-    source_url: https://www.travis-ci.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Travis CI site presents hosted continuous integration for GitHub repositories."
+    source_url: "https://www.travis-ci.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:travisci: pricing.tiers (source: https://www.travis-ci.com/pricing/).'
     source_url: https://www.travis-ci.com/pricing/

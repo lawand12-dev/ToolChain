@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:visual-studio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Visual Studio"
 aliases: ["Microsoft Visual Studio"]
@@ -50,12 +50,12 @@ software_status:
   note: "Visual Studio for Mac has been retired; Visual Studio on Windows is the current flagship IDE for .NET and native development."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "18.13.0"
-  tracked_majors: []
+  tracked_majors: [{"major": "18", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You develop .NET or native C++ on Windows and want integrated editing, debugging, profiling, and testing in one IDE.", evidence_ids: ["ev-002"]}
@@ -68,6 +68,13 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are Microsoft editors; Visual Studio is the full Windows IDE for .NET and C++, VS Code is the lightweight cross-platform editor.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:xcode", relation: "alternative_to", conditions: "Both are platform-vendor IDEs with integrated debugging; Visual Studio targets Windows/.NET/C++, Xcode targets Apple platforms.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:neovim"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Neovim is a terminal editor while Visual Studio is a full graphical IDE for Windows and .NET development."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process", "outbound_network"]
@@ -76,12 +83,12 @@ evidence:
   - {id: "ev-001", claim: "The official Visual Studio site describes Microsoft's IDE for Windows covering code editing, debugging, and development across .NET and other workloads.", source_url: "https://visualstudio.microsoft.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Microsoft Learn Visual Studio documentation covers the IDE, editors, debuggers, and workload tooling for Windows development.", source_url: "https://learn.microsoft.com/en-us/visualstudio/ide/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 18.13.0 confirmed via Official Visual Studio 2026 release notes (Microsoft Learn): 'the availability of the Visual Studio 2026 December update' — '18.13.0 Released on December 8, 2026', the newest entry on the page. (accessed 2026-12-12).", "source_url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes", "source_tier": "tier1_official_primary", "version_scope": "18.13.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:visual-studio: license.spdx (source: https://visualstudio.microsoft.com/).'
-    source_url: https://visualstudio.microsoft.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Visual Studio site describes Microsoft's IDE for Windows covering editing, debugging, and .NET development."
+    source_url: "https://visualstudio.microsoft.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:visual-studio: pricing.tiers (source: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions).'
     source_url: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions

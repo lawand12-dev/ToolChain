@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:readme"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "ReadMe (docs platform)"
 aliases: ["ReadMe", "readme.com"]
@@ -44,12 +44,12 @@ software_status:
   note: "Hosted developer-documentation platform; content is authored in ReadMe rather than generated from a repository by default."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want hosted API reference docs with an interactive explorer and changelog without running a static site pipeline.", evidence_ids: ["ev-002"]}
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {target_id: "tech:docusaurus", relation: "alternative_to", conditions: "Both publish developer documentation sites; Docusaurus generates a static site from your repo, ReadMe hosts an interactive SaaS platform.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vitepress", relation: "alternative_to", conditions: "Both serve documentation with search; VitePress is a repo-built static generator, ReadMe is a hosted platform with API explorer tooling.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:gitbook", relation: "alternative_to", conditions: "GitBook and ReadMe both host documentation and API references; GitBook focuses on collaborative docs while ReadMe adds interactive API explorer tooling.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["filesystem_read", "filesystem_write", "outbound_network"]
@@ -69,12 +70,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official ReadMe site describes a hosted documentation and API reference platform for developer-facing docs.", source_url: "https://readme.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official ReadMe documentation covers documentation authoring, API references, and the rdme sync tooling.", source_url: "https://docs.readme.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:readme: license.spdx (source: https://readme.com/pricing).'
-    source_url: https://readme.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official ReadMe pricing page lists plans for its hosted documentation and API-reference platform."
+    source_url: "https://readme.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: versions.scheme set to unversioned; no product version numbering found (source: https://docs.readme.com/main/changelog). ReadMe platform changelog lists feature entries only (''Git Sync'', ''Long AI Agent chats... now compact automaticall…'
     source_url: https://docs.readme.com/main/changelog

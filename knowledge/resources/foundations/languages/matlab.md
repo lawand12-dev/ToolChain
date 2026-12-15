@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:matlab"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "MATLAB"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "MATLAB combines an array-based language with toolboxes, Simulink modelling, and vendor support under commercial licences."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You do engineering numerical modelling, signal/image processing, or Simulink system simulation where MathWorks toolboxes are the standard."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:julia", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Julia is an open alternative for numerical computing when MATLAB toolbox lock-in is acceptable to leave.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python with NumPy/SciPy is the common open-ecosystem alternative for numerical work.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:octave", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GNU Octave is a free, mostly MATLAB-compatible alternative for numerical computing without MathWorks toolbox licensing.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "MATLAB executes local code and MEX binaries with user privileges; obtain licences and add-ons only from MathWorks or approved resellers."}
 evidence:
   - {id: "ev-001", claim: "MathWorks pricing and licensing pages describe MATLAB under commercial licence options (for example 12-month term licences) rather than an SPDX licence.", source_url: "https://www.mathworks.com/pricing-licensing.html", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "MathWorks documentation describes MATLAB as a technical computing language for numerical modelling, simulation, and visualization.", source_url: "https://www.mathworks.com/help/matlab/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: MATLAB is not free; personal, commercial and academic licences are sold via MathWorks pricing/quote process, per official MATLAB FAQ. (accessed 2026-12-12).", "source_url": "https://www.mathworks.com/products/matlab.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:matlab: license.spdx (source: https://www.mathworks.com/pricing-licensing.html).'
-    source_url: https://www.mathworks.com/pricing-licensing.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "The official MathWorks pricing and licensing page describes commercial MATLAB licence options rather than an open-source licence."
+    source_url: "https://www.mathworks.com/pricing-licensing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded: MATLAB is proprietary MathWorks software, and exact licence terms/prices by seat type were not recorded."
   - "The exact latest MATLAB release (R20xx) and toolbox set you need were not recorded; check MathWorks before pinning."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ida-pro"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "IDA Pro"
 aliases: ["IDA", "Interactive Disassembler"]
@@ -65,12 +65,12 @@ software_status:
   note: "Long-established commercial disassembler and decompiler platform, with interactive GUI and batch automation modes."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '9.5'
-  tracked_majors: []
+  tracked_majors: [{"major": "9", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You do sustained professional binary analysis and need IDA's disassembler, Hex-Rays decompiler, graph views, and debugger.", evidence_ids: ["ev-002"]}
@@ -82,6 +82,8 @@ fit:
     - {statement: "Most mature interactive disassembly and decompilation workflow with deep automation, traded against proprietary per-seat licensing cost.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:gdb", relation: "alternative_to", conditions: "Both inspect native code deeply; GDB is a free live debugger, IDA Pro is a commercial static-analysis workbench with decompilation and patching.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ghidra", relation: "alternative_to", conditions: "Both are interactive disassemblers with decompilers; IDA Pro is commercial from Hex-Rays while Ghidra is an open-source NSA release.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:radare2", relation: "alternative_to", conditions: "Both reverse-engineer binaries with scripting; IDA Pro is a commercial GUI-centric platform while radare2 is an open-source framework.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -89,12 +91,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Hex-Rays IDA Pro page describes IDA as a powerful disassembler, decompiler, and debugger across platforms and processor families.", source_url: "https://hex-rays.com/ida-pro", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Hex-Rays documentation covers IDA's interactive analysis, Hex-Rays decompiler, and scripting interfaces.", source_url: "https://docs.hex-rays.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ida-pro: license.spdx (source: https://hex-rays.com/ida-pro).'
-    source_url: https://hex-rays.com/ida-pro
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Hex-Rays Terms of Service describe software licensing and usage terms for IDA."
+    source_url: "https://hex-rays.com/terms"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.5"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:ida-pro: pricing.tiers (source: https://hex-rays.com/pricing).'
     source_url: https://hex-rays.com/pricing

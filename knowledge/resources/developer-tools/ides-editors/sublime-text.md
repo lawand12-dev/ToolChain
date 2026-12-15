@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sublime-text"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sublime Text"
 aliases: ["Sublime"]
@@ -38,12 +38,12 @@ software_status:
   note: "Long-established fast editor; language features such as LSP arrive through packages rather than built in."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "Build 4215"
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a very fast GUI editor for large files, with multiple selections and a command-palette-first workflow.", evidence_ids: ["ev-002"]}
@@ -56,6 +56,13 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI code editors; Sublime Text is a focused proprietary editor, VS Code is an open-source extension-host platform.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:zed", relation: "alternative_to", conditions: "Both are fast GUI editors; Sublime Text is long-established and package-based, Zed is a newer open-source collaborative editor.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:vim"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Vim is a terminal modal editor while Sublime Text is a graphical editor with a package-based extension system."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "extension_subprocesses"]
@@ -65,12 +72,12 @@ evidence:
   - {id: "ev-002", claim: "Official Sublime Text documentation covers settings, key bindings, packages, and the Python API for editor customisation.", source_url: "https://www.sublimetext.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version Build 4215 confirmed via Official Sublime Text download page: 'Sublime Text 4 is the current version... Version: Build 4215'. See caveats. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/download", "source_tier": "tier1_official_primary", "version_scope": "Build 4215", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: May be downloaded and evaluated for free, but a licence must be purchased for continued use; personal licences are a one-off purchase with 3 years of updates, per official buy page. (accessed 2026-12-12).", "source_url": "https://www.sublimetext.com/buy", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sublime-text: license.spdx (source: https://www.sublimetext.com/download).'
-    source_url: https://www.sublimetext.com/download
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Sublime Text download page offers Sublime Text 4 for download and free evaluation."
+    source_url: "https://www.sublimetext.com/download"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:sublime-text: pricing.tiers (source: https://www.sublimehq.com/store/text).'
     source_url: https://www.sublimehq.com/store/text

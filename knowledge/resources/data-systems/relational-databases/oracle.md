@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:oracle
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Oracle Database"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 26ai
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "26", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Large OLTP and mixed workloads needing Oracle RAC, partitioning, and mature enterprise database features with vendor support.", evidence_ids: ["ev-002"]}
@@ -65,6 +65,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both are mature relational SQL databases; Oracle Database is proprietary with PL/SQL and RAC while PostgreSQL is open source.", evidence_ids: ["ev-002"]}
   - {target_id: tech:gaussdb, relation: alternative_to, status: conditional, conditions: "Both target enterprise transactional workloads; GaussDB is Huawei PostgreSQL-lineage software while Oracle Database is Oracle proprietary SQL and PL/SQL.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both are mature relational SQL databases; Oracle Database is proprietary enterprise software while MySQL is a widely deployed open-source server.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -77,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Oracle publishes Oracle Database as its enterprise relational database for transactional and analytical workloads.", source_url: https://www.oracle.com/database/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Oracle Database documentation covers SQL, PL/SQL, RAC, partitioning, and database administration.", source_url: https://docs.oracle.com/en/database/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:oracle: license.spdx (source: https://www.oracle.com/database/).'
-    source_url: https://www.oracle.com/database/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Oracle site presents Oracle Database as an enterprise relational database for transactional and analytical workloads."
+    source_url: "https://www.oracle.com/database/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:oracle: pricing.tiers (source: https://www.oracle.com/database/base-database-service/pricing/).'
     source_url: https://www.oracle.com/database/base-database-service/pricing/

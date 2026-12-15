@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:raku"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Raku"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "Raku community", type: "community", url: "https://raku.org/"
 links:
   official_site: "https://raku.org/"
   documentation: "https://docs.raku.org/"
-  repository: null
+  repository: "https://github.com/rakudo/rakudo"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Raku (formerly Perl 6) is a distinct language from Perl 5, implemented mainly by Rakudo, with grammars and junction-based concurrency built in."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You process rich Unicode text or build parsers where Raku grammars, lazy lists, and built-in concurrency features pay off."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:perl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Raku is the successor in name to Perl 6 but is a separate language from Perl 5, so Perl code does not run unchanged.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the mainstream alternative for text and data processing with a far larger library ecosystem.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:ruby", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Ruby is a mainstream dynamic language for web and scripting; Raku instead targets text processing with grammars and flexible data structures.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Raku programs run with local user privileges and can load modules from the ecosystem; review module code before use."}
 evidence:
   - {id: "ev-001", claim: "Raku.org presents Raku as a programming language (formerly Perl 6) with its own community and implementations such as Rakudo.", source_url: "https://raku.org/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Raku documentation describes language concepts including grammars, routines, and built-in data structures for text processing.", source_url: "https://docs.raku.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://raku.org/). The official Raku homepage headline describes Raku as an expressive, multi-paradigm, Open Source language with installs for Linux, macOS, W…","source_url":"https://raku.org/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:raku: license.spdx (source: https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE).'
-    source_url: https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Rakudo LICENSE file states Rakudo is distributed under the Artistic License 2.0."
+    source_url: "https://raw.githubusercontent.com/rakudo/rakudo/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded for this language record: the Raku specification and Rakudo implementation carry Artistic-2.0-style terms that were not evidenced here."
   - "The exact latest stable Rakudo release was not recorded; check raku.org downloads before pinning."

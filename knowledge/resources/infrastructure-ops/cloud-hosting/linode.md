@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:linode"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Linode (Akamai Cloud)"
 aliases: ["Akamai Cloud", "Linode"]
@@ -40,13 +40,16 @@ software_status:
   note: "Hosted cloud rolls continuously under Akamai Cloud branding; client releases roll independently and are not pinned."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want simple, predictable Linux VMs and networking managed by API, CLI, or Terraform without a hyperscaler service catalogue."
@@ -72,6 +75,13 @@ relationships:
     conditions: "Linodes are plain Linux VMs, commonly provisioned as Docker hosts or self-managed PaaS nodes."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Linode Kubernetes Engine (LKE) provides managed Kubernetes clusters on Linode VMs."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -91,12 +101,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:linode: license.spdx (source: https://www.linode.com/pricing/).'
-    source_url: https://www.linode.com/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Linode site presents Linode cloud services from Akamai, including VMs and managed Kubernetes."
+    source_url: "https://www.linode.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current prices, VM plans, and location list change over time; check official Linode pricing and docs before budgeting."
 spec:

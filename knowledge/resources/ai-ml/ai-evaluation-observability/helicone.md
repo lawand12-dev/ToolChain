@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:helicone"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Helicone"
 aliases: ["Helicone AI Gateway", "helicone.ai"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.helicone.ai"
   documentation: "https://docs.helicone.ai"
-  repository: null
+  repository: "https://github.com/Helicone/helicone"
   changelog: null
   pricing: "https://www.helicone.ai/pricing"
   security_advisories: null
@@ -50,13 +50,16 @@ software_status:
   note: "Proxy/gateway model: requests flow through Helicone to reach providers; hosted-service terms apply to logged payloads."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want low-instrumentation LLM request logging — cost, latency, tokens, prompts — by routing provider calls through Helicone.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -67,6 +70,7 @@ fit:
 relationships:
   - {"target_id": "tech:langfuse", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Langfuse offers tracing/evals with self-hosting instead of proxy-only logging.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:openai-api", "relation": "integrates_with", "source_version_range": null, "target_version_range": null, "conditions": "Helicone proxies OpenAI-compatible provider requests by changing the base URL or adding its header.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:langsmith", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both provide LLM tracing and observability; Helicone centers on a proxy gateway while LangSmith centers on tracing and evaluation workflows.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -76,12 +80,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Helicone is an LLM observability/gateway platform whose official pricing page describes usage-based plans.", "source_url": "https://www.helicone.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Helicone documentation covers request logging, gateway routing, caching, and cost/latency analytics for LLM calls.", "source_url": "https://docs.helicone.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:helicone: pricing.tiers (source: https://www.helicone.ai/pricing).'
-    source_url: https://www.helicone.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Helicone pricing page describes usage-based plans for the LLM observability and gateway platform."
+    source_url: "https://www.helicone.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact free-tier quotas, overage prices, and retention windows were not pinned here; check the pricing page at adoption.", "Whether the open-source gateway components change the hosted service terms was not asserted in this entry."]
 spec:
   service_model: "saas_api"

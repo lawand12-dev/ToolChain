@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nhost"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Nhost"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://nhost.io"
   documentation: "https://docs.nhost.io"
-  repository: null
+  repository: "https://github.com/nhost/nhost"
   changelog: null
   pricing: "https://nhost.io/pricing"
   security_advisories: null
@@ -50,13 +50,16 @@ software_status:
   note: "Hosted backend rolls continuously; client SDKs/CLI release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want hosted PostgreSQL with an instant GraphQL API plus auth, storage, and functions, without operating Hasura/auth/storage services yourself."
@@ -82,6 +85,13 @@ relationships:
     conditions: "Hosted Postgres BaaS alternative to Supabase for teams preferring Nhost's GraphQL-first auth/storage/functions project model."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:hasura"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Nhost exposes PostgreSQL through Hasura GraphQL, automatic REST APIs, and authentication."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -101,12 +111,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:nhost: pricing.tiers (source: https://nhost.io/pricing).'
-    source_url: https://nhost.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Nhost pricing page describes plans for its hosted PostgreSQL backend platform."
+    source_url: "https://nhost.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact free/paid tier limits, regions, and current prices change over time; check official Nhost pricing and docs before budgeting or migrating data."
 spec:

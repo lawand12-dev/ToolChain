@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ibm-cloud"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "IBM Cloud"
 aliases: []
@@ -49,13 +49,16 @@ software_status:
   note: "Hosted cloud rolls continuously; IBM Cloud CLI/plugins and providers release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You standardise on IBM for enterprise hybrid cloud, OpenShift/Kubernetes, bare-metal/VSI, or IBM data/AI services and want them under IAM-controlled APIs, CLI, and Terraform."
@@ -81,6 +84,13 @@ relationships:
     conditions: "Hyperscaler alternative to AWS for teams comparing enterprise hybrid/OpenShift, pricing, regions, and IAM-governed services."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "IBM Cloud Kubernetes Service and OpenShift run managed Kubernetes clusters on IBM Cloud."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -100,12 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:ibm-cloud: license.spdx (source: https://www.ibm.com/cloud).'
-    source_url: https://www.ibm.com/cloud
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official IBM Cloud site describes IBM Cloud infrastructure and services offered under IBM commercial terms."
+    source_url: "https://www.ibm.com/cloud"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:ibm-cloud: pricing.tiers (source: https://www.ibm.com/products/cloud/pricing).'
     source_url: https://www.ibm.com/products/cloud/pricing

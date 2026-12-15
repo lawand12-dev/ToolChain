@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gbrain"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "GBrain"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://gbrain.io"
   documentation: "https://gbrain.io/docs"
-  repository: null
+  repository: "https://github.com/garrytan/gbrain"
   changelog: null
   pricing: "https://gbrain.io/pricing"
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted workspace rolls continuously; no pinned service version is recorded here. Exact open-source license identifier for the underlying memory/skills was not pinned here (record policy)."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A team's knowledge is scattered across individual chats and every member's AI should read one shared, correctable memory."
@@ -76,6 +76,20 @@ relationships:
     conditions: "Both give agents persistent memory across tools; GBrain is a hosted team workspace with plain-file memory, connector custody, and scheduled skills, while Mem0 is an embeddable open-source memory library you operate providers for."
     status: "conditional"
     evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:obsidian"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both store knowledge in plain files; GBrain gives AI agents one shared team memory while Obsidian is a personal knowledge application."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:cursor"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GBrain memory is readable by AI tools including Cursor, Claude, ChatGPT, Codex, and terminal agents."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -101,12 +115,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gbrain: license.spdx (source: https://gbrain.io/pricing).'
-    source_url: https://gbrain.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official GBrain GitHub repository describes GBrain shared plain-file agent memory."
+    source_url: "https://github.com/garrytan/gbrain"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact REST API/CLI auth scopes, retention periods, and compliance certifications were not pinned here; check official docs/security pages before connecting production accounts."
   - "Hosted service license identifier recorded as unknown per record policy, despite the pricing page describing underlying memory/skills as open source."

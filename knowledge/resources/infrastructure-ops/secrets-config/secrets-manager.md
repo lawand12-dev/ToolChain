@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:secrets-manager"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "AWS Secrets Manager"
 aliases: ["Secrets Manager"]
@@ -40,13 +40,13 @@ software_status:
   note: "Hosted AWS service rolls continuously; applications reach it through IAM-scoped APIs/SDKs in the region where each secret lives."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your workloads are on AWS and you want managed secret storage with KMS encryption, automatic rotation for supported databases, and audit trails."
@@ -72,6 +72,13 @@ relationships:
     conditions: "Managed, AWS-scoped alternative to HashiCorp Vault for static/rotatable cloud credentials without operating servers."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:aws"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "AWS Secrets Manager integrates with AWS IAM and KMS for access control and encryption of stored secrets."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -91,12 +98,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:secrets-manager: license.spdx (source: https://aws.amazon.com/secrets-manager/pricing/).'
-    source_url: https://aws.amazon.com/secrets-manager/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AWS pricing page lists Secrets Manager pricing for managed secret storage."
+    source_url: "https://aws.amazon.com/secrets-manager/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current per-secret and per-request prices, rotation-supported engines, and region limits change over time; check official AWS docs before budgeting."
 spec:

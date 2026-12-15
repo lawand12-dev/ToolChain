@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bandwidth"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Bandwidth"
 aliases: ["Bandwidth API"]
@@ -31,13 +31,13 @@ software_status:
   note: "Bandwidth is a continuously updated managed platform; APIs, numbers, and regulatory rules change by product and region."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Adding US voice, messaging, phone numbers, and emergency-service capabilities to an application without operating carrier infrastructure.", evidence_ids: ["ev-002"]}
@@ -49,6 +49,8 @@ fit:
     - {statement: "Bandwidth removes carrier operations, but numbers, pricing, recording, and emergency rules are governed by vendor coverage and regulation.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:twilio", relation: "alternative_to", status: "conditional", conditions: "Twilio provides global managed communications APIs; Bandwidth provides its managed voice, messaging, numbers, and emergency-services platform with US carrier focus.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vonage", relation: "alternative_to", conditions: "Bandwidth and Vonage both provide cloud voice and messaging APIs, numbers, and webhooks for applications.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:plivo", relation: "alternative_to", conditions: "Bandwidth and Plivo both provide programmable voice and messaging APIs for applications.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -58,12 +60,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Bandwidth presents Bandwidth at bandwidth.com as its cloud communications platform for voice, messaging, numbers, and emergency services.", source_url: "https://www.bandwidth.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Bandwidth developer documentation covers voice, messaging, numbers, emergency service, authentication, SDKs, and webhooks.", source_url: "https://dev.bandwidth.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:bandwidth: license.spdx (source: https://www.bandwidth.com).'
-    source_url: https://www.bandwidth.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Bandwidth terms of use govern use of Bandwidth websites and services."
+    source_url: "https://www.bandwidth.com/legal/terms-of-use-bandwidthcom-web-sites/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:bandwidth: pricing.tiers (source: https://www.bandwidth.com/pricing/).'
     source_url: https://www.bandwidth.com/pricing/

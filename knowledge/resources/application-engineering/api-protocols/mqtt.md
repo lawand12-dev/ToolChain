@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mqtt"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "MQTT"
 aliases: ["MQTT protocol"]
@@ -28,11 +28,12 @@ software_status:
   note: "MQTT 5.0 is the current OASIS standard edition; MQTT 3.1.1 remains widely deployed."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "5.0"
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You publish telemetry or commands between constrained IoT devices/services through a broker using topic-based pub/sub.", evidence_ids: ["ev-002"]}
@@ -44,6 +45,8 @@ fit:
     - {statement: "MQTT's brokered pub/sub is efficient for telemetry, but topic design, QoS choices, and broker operations become your systems responsibility.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:redis", relation: "alternative_to", conditions: "Redis pub/sub is an in-datacenter messaging option; MQTT is a brokered device/IoT protocol standard.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kafka", relation: "alternative_to", conditions: "Kafka provides durable log streaming, while MQTT provides lightweight brokered telemetry pub/sub to constrained devices.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:nats", relation: "alternative_to", conditions: "NATS is a general pub/sub messaging system, while MQTT is a brokered device protocol standard for telemetry and commands.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -67,12 +70,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "5.0"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mqtt: license.spdx (source: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html).'
-    source_url: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-004"
+    claim: "The OASIS MQTT 5.0 specification defines publish-subscribe messaging for constrained devices and brokers."
+    source_url: "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   resource_subtype: "open_standard"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:msvc"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "MSVC (Microsoft C++ compiler)"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "MSVC is the default native C/C++ toolchain for Windows development in Visual Studio."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: "14.51", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "major_minor", latest_stable: "14.51", lts: null, tracked_majors: [{major: "14", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build native Windows C or C++ applications with Visual Studio, the Windows SDK, and Microsoft libraries."
@@ -40,18 +40,19 @@ fit:
 relationships:
   - {"target_id": "tech:cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MSVC is the principal compiler for C++ programs targeting Windows platforms.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:clang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Clang also compiles C++ for Windows and other platforms as an alternative to MSVC.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:gcc", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GCC is a free compiler that also builds C and C++ programs on Windows and other platforms as an alternative to MSVC.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "MSVC builds produce native Windows executables; code-sign release binaries and audit third-party libraries before linking."}
 evidence:
   - {"id": "ev-001", "claim": "Microsoft C++ documentation is published under Microsoft proprietary product terms rather than an SPDX licence.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Microsoft documentation describes MSVC compiler options for building C and C++ programs with Visual Studio.", "source_url": "https://learn.microsoft.com/en-us/cpp/build/reference/compiler-options", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Visual Studio page offers 'Get free downloads' and lists Community, Professional and Enterprise editions to download; no edition prices in highlights. (accessed 2026-12-12).", "source_url": "https://visualstudio.microsoft.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 14.51 confirmed via Microsoft Learn MSVC compiler-versioning table for Visual Studio 2026+: MSVC Build Tools 14.51 listed as Standard (14.50 Long-term below it; 14.52 marked Preview and excluded). (accessed 2026-12-12).", "source_url": "https://learn.microsoft.com/en-us/cpp/overview/compiler-versions", "source_tier": "tier1_official_primary", "version_scope": "14.51", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:msvc: license.spdx (source: https://visualstudio.microsoft.com/).'
-    source_url: https://visualstudio.microsoft.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "The official Visual Studio site presents MSVC as the C++ compiler included with Visual Studio under Microsoft commercial terms."
+    source_url: "https://visualstudio.microsoft.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:msvc: pricing.tiers (source: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions).'
     source_url: https://visualstudio.microsoft.com/vs/pricing/?tab=paid-subscriptions

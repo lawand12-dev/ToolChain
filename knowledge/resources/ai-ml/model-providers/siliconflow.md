@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:siliconflow"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "SiliconFlow"
 aliases: ["SiliconFlow AI"]
@@ -41,13 +41,13 @@ software_status:
   note: "Hosted inference for open-weight models (LLM, embedding, and image APIs); catalogue evolves by release."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want hosted open-weight models through an API without operating GPU inference yourself.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -60,6 +60,7 @@ fit:
 relationships:
   - {"target_id": "tech:together-ai", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted open-weight inference API alternative with a similar OpenAI-compatible surface.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:novita", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted open-model API alternative focused on a different provider catalogue.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:groq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Groq serves hosted fast LLM inference APIs; SiliconFlow instead focuses on OpenAI-compatible hosted open-weight model APIs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -69,12 +70,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "SiliconFlow documentation describes hosted model APIs for LLM, embedding, and image endpoints.", "source_url": "https://docs.siliconflow.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SiliconFlow presents its hosted AI inference platform and model catalogue on its official site.", "source_url": "https://www.siliconflow.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:siliconflow: license.spdx (source: https://www.siliconflow.com).'
-    source_url: https://www.siliconflow.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official SiliconFlow site presents its hosted AI inference platform and model catalogue."
+    source_url: "https://www.siliconflow.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:siliconflow: pricing.tiers (source: https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing).'
     source_url: https://www.siliconflow.com/blog/glm-5-3-flash-architecture-pricing

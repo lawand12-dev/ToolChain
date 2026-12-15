@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openwork"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "OpenWork"
 aliases: ["OpenWork Labs"]
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: "https://openworklabs.com"
   documentation: "https://openworklabs.com/docs"
-  repository: null
+  repository: "https://github.com/different-ai/openwork"
   changelog: null
   pricing: "https://openworklabs.com/pricing"
   security_advisories: null
@@ -48,13 +48,13 @@ software_status:
   note: "Desktop app runs locally on your files; cloud workers and the MCP gateway are optional hosted pieces. Exact license identifier was not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want a local desktop agent workspace over your own files with any of 50+ model providers and no forced model lock-in."
@@ -75,6 +75,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "OpenWork is a free open-source desktop app built on OpenCode that runs AI agents on local files with any model or provider."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:cursor"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are desktop AI coding agent apps; OpenWork is open source and built on OpenCode with local-file agents."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:mcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenWork includes an org-wide MCP gateway alongside its local agent desktop app."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -102,12 +116,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openwork: license.spdx (source: https://openworklabs.com/pricing).'
-    source_url: https://openworklabs.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official OpenWork GitHub repository describes the open-source OpenWork desktop app powered by OpenCode."
+    source_url: "https://github.com/different-ai/openwork"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact open-source license identifier and repository location were not pinned here; verify before redistribution."
   - "OpenWork Web is described as alpha and Dispatch/live artifacts as coming soon on the homepage; treat as unshipped."

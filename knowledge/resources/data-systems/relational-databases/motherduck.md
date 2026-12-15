@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:motherduck
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "MotherDuck"
 aliases: []
@@ -44,13 +44,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Analytical SQL workloads want DuckDB semantics and file formats without operating warehouse infrastructure.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,7 @@ fit:
 relationships:
   - {target_id: tech:duckdb, relation: works_with, status: conditional, conditions: "MotherDuck is built on DuckDB, and DuckDB clients connect to MotherDuck databases through the MotherDuck extension.", evidence_ids: ["ev-002"]}
   - {target_id: tech:snowflake, relation: alternative_to, status: conditional, conditions: "Both are managed cloud analytical SQL warehouses; MotherDuck centers on DuckDB compatibility while Snowflake provides separated storage and compute warehouses.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:bigquery, relation: alternative_to, status: conditional, conditions: "Both are managed analytical SQL warehouses; MotherDuck centers on DuckDB compatibility while BigQuery is Google Cloud's serverless warehouse.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -74,12 +78,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "MotherDuck presents itself as a serverless cloud data warehouse built on DuckDB.", source_url: "https://motherduck.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official MotherDuck documentation covers connecting DuckDB clients, drivers, and a Postgres endpoint, loading data, and authenticating with access tokens.", source_url: "https://motherduck.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:motherduck: license.spdx (source: https://motherduck.com/).'
-    source_url: https://motherduck.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official MotherDuck site presents MotherDuck as a serverless cloud data warehouse built on DuckDB under commercial terms."
+    source_url: "https://motherduck.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:motherduck: pricing.tiers (source: https://motherduck.com/product/pricing/).'
     source_url: https://motherduck.com/product/pricing/

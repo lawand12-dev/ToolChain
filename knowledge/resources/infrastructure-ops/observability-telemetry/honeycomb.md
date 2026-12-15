@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:honeycomb"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Honeycomb"
 aliases: []
@@ -46,13 +46,16 @@ software_status:
   note: "Hosted observability platform rolls continuously; SDKs/collectors release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You debug distributed production behaviour and want hosted high-cardinality traces/logs/events with interactive querying, SLOs/alerting, and trace-to-log correlation."
@@ -77,6 +80,13 @@ relationships:
     target_version_range: null
     conditions: "Hosted tracing/observability alternative to self-operating Jaeger when you want managed querying, correlation, and alerting over the same trace data."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:datadog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are hosted observability platforms; Honeycomb centers on querying high-cardinality events while Datadog covers a broader monitoring suite."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
@@ -103,12 +113,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:honeycomb: license.spdx (source: https://www.honeycomb.io/pricing).'
-    source_url: https://www.honeycomb.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Honeycomb pricing page describes plan tiers and event-volume allowances for its hosted observability platform."
+    source_url: "https://www.honeycomb.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current event pricing, free-tier allowances, retention, and regions are not pinned here; check official Honeycomb pricing/docs before budgeting or sending sensitive telemetry."
 spec:

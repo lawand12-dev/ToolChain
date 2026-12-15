@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:instana"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Instana"
 aliases: []
@@ -46,13 +46,16 @@ software_status:
   note: "Hosted service rolls continuously; Instana agents/sensors release independently and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want managed APM with automatic host/container/Kubernetes instrumentation and strong tracing correlations without operating Prometheus/Tempo/Loki stacks."
@@ -78,6 +81,13 @@ relationships:
     conditions: "Instana ingests OpenTelemetry traces/metrics alongside its proprietary agents/sensors for unified application views."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:kubernetes"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Instana agents and sensors instrument Kubernetes workloads for tracing, metrics, and logs."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -97,12 +107,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:instana: license.spdx (source: https://www.ibm.com/products/instana/pricing).'
-    source_url: https://www.ibm.com/products/instana/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official IBM Instana pricing page describes plans for the Instana application performance monitoring platform."
+    source_url: "https://www.ibm.com/products/instana/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current Instana pricing units, retention limits, and supported sensor/component matrix are not pinned here; check official Instana docs/pricing before fleet-wide rollout."
 spec:

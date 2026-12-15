@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:zoom"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Zoom API"
 aliases: ["Zoom"]
@@ -40,13 +40,13 @@ software_status:
   note: "Zoom is a continuously updated managed platform; APIs, plans, and compliance rules change by product."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your app needs programmatic meetings, webinars, phone, or chat without operating media infrastructure.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ fit:
 relationships:
   - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "LiveKit provides WebRTC media infrastructure you can self-host or use hosted; Zoom API exposes Zoom's managed meetings and communications products.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:agora", relation: "alternative_to", status: "conditional", conditions: "Agora provides managed RTC media SDKs you embed; Zoom API centres on Zoom meetings, webinars, phone, and chat products.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:twilio", relation: "alternative_to", conditions: "Zoom is a meetings and communications platform while Twilio provides programmable voice and messaging APIs; both deliver cloud communications.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -68,12 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Zoom presents Zoom at zoom.us as its communications platform for meetings, chat, phone, and related products.", source_url: "https://zoom.us", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Zoom developer documentation covers REST APIs, webhooks, Meeting SDK, Video SDK, authentication, and app integrations.", source_url: "https://developers.zoom.us/docs/api/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:zoom: license.spdx (source: https://zoom.us).'
-    source_url: https://zoom.us
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Zoom Terms of Service govern use of Zoom meetings, chat, phone, webinar, and related services."
+    source_url: "https://zoom.us/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:zoom: pricing.tiers (source: https://zoom.us/pricing).'
     source_url: https://zoom.us/pricing

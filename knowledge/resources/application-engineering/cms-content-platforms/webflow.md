@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webflow"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Webflow"
 aliases: ["Webflow CMS"]
@@ -79,13 +79,13 @@ software_status:
   note: "Webflow is a continuously updated managed SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "A team wants to design, build, and host a responsive marketing site visually without operating servers.", evidence_ids: ["ev-002"]}
@@ -98,6 +98,13 @@ fit:
 relationships:
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress runs on your own PHP hosting with themes and plugins; Webflow sites are vendor-hosted and visually built.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:contentful", relation: "alternative_to", status: "conditional", conditions: "Contentful is a headless content API for any frontend; Webflow couples design, CMS, and hosting in one SaaS.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:ghost"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ghost is an open-source publishing CMS you self-host while Webflow couples visual design, CMS, and hosting in one SaaS."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -107,12 +114,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Webflow presents Webflow on webflow.com as its managed website builder and hosting platform.", source_url: "https://webflow.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Webflow help documentation covers the Designer, CMS collections, hosting, publishing, and site settings.", source_url: "https://help.webflow.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:webflow: license.spdx (source: https://webflow.com).'
-    source_url: https://webflow.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Webflow site presents its managed website builder with integrated CMS, hosting, and publishing."
+    source_url: "https://webflow.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:webflow: pricing.tiers (source: https://webflow.com/pricing).'
     source_url: https://webflow.com/pricing

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:planetscale
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "PlanetScale"
 aliases: []
@@ -41,13 +41,13 @@ software_status:
   note: "Paid self-serve plans remain offered; the free Hobby plan was deprecated on 2024-04-08."
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "MySQL-compatible applications need managed Vitess databases with branching and horizontal sharding.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ fit:
 relationships:
   - {target_id: tech:vitess, relation: works_with, status: conditional, conditions: "PlanetScale self-serve databases are fully-managed Vitess clusters, so Vitess semantics govern sharding and routing.", evidence_ids: ["ev-002"]}
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both expose MySQL-compatible SQL; PlanetScale is a managed Vitess service while MySQL is a database server you operate.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:neon, relation: alternative_to, status: conditional, conditions: "Both are managed relational database services; PlanetScale focuses on Vitess/MySQL and Postgres while Neon focuses on managed PostgreSQL.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -71,12 +72,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "PlanetScale pricing page offers Vitess, Neki, and Postgres cluster pricing for its managed database plans.", source_url: "https://planetscale.com/pricing", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official PlanetScale plans documentation describes a self-serve plan with fully-managed Vitess (MySQL-compatible), Neki, and Postgres databases.", source_url: "https://planetscale.com/docs/planetscale-plans", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:planetscale: license.spdx (source: https://planetscale.com/).'
-    source_url: https://planetscale.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official PlanetScale site presents its managed database platform for application databases."
+    source_url: "https://planetscale.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:planetscale: pricing.tiers (source: https://planetscale.com/pricing).'
     source_url: https://planetscale.com/pricing

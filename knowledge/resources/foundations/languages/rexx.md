@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rexx"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "REXX"
 aliases: ["Rexx", "Object REXX"]
@@ -25,8 +25,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "Classic REXX remains maintained through implementations such as ooRexx and Regina, especially on mainframe and legacy automation estates."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "unversioned", "latest_stable": null, "lts": null, "tracked_majors": [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You automate system commands, file processing, or host tasks where readable procedure-oriented scripts and strong string handling matter."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the mainstream alternative for new scripting and automation work outside legacy REXX estates.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:awk", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Awk covers text-stream processing, while REXX covers broader command execution and general procedural scripts.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:perl", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Perl is a mainstream scripting language for text and automation; REXX instead targets command execution and procedural scripts in legacy estates.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "REXX interpreters execute host commands by design; run only reviewed scripts and constrain command-host access in production."}
 evidence:
   - {"id": "ev-001", "claim": "The ooRexx project site presents Open Object Rexx as a home for ooRexx products and projects, showing REXX is served by named implementations rather than one product.", "source_url": "https://www.oorexx.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "RexxLA describes ooRexx as a free Object REXX implementation providing a powerful full-featured language with human-oriented syntax.", "source_url": "https://rexxla.org/products.srsp", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/ooRexx/oorexx). ooRexx/oorexx CPLv1.0.txt states the accompanying program is provided under the Common Public License Version 1.0.","source_url":"https://github.com/ooRexx/oorexx","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rexx: license.spdx (source: https://www.oorexx.org/license.rsp).'
-    source_url: https://www.oorexx.org/license.rsp
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ooRexx CPLv1.0.txt states the accompanying program is provided under the Common Public License Version 1.0."
+    source_url: "https://raw.githubusercontent.com/ooRexx/oorexx/master/CPLv1.0.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier was recorded: licensing varies between REXX implementations such as ooRexx and Regina."
   - "Which REXX implementation and dialect features your target host provides was not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:turbopuffer
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Turbopuffer"
 aliases: []
@@ -44,13 +44,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Retrieval applications need serverless vector search with attribute filters and no index or cluster operations.", evidence_ids: ["ev-002"]}
@@ -62,6 +62,13 @@ fit:
 relationships:
   - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both perform filtered vector search; Turbopuffer is serverless and hosted-only while Qdrant can be self-hosted.", evidence_ids: ["ev-002"]}
   - {target_id: tech:pinecone, relation: alternative_to, status: conditional, conditions: "Both are managed vector search services; they differ in indexing, filtering, and deployment models despite similar retrieval workloads.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:weaviate"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Weaviate is a vector database you can self-host or run managed while Turbopuffer is a hosted serverless service."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -74,12 +81,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Turbopuffer publishes official vector search documentation describing namespaces, SPFresh indexing, and filtered queries.", source_url: "https://turbopuffer.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Turbopuffer documentation shows Python SDK usage with regions, namespaces, and embedding-aware queries.", source_url: "https://turbopuffer.com/docs/vector", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:turbopuffer: license.spdx (source: https://turbopuffer.com/).'
-    source_url: https://turbopuffer.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Turbopuffer site presents its serverless vector search service built for high-performance retrieval."
+    source_url: "https://turbopuffer.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:turbopuffer: pricing.tiers (source: https://turbopuffer.com/pricing).'
     source_url: https://turbopuffer.com/pricing

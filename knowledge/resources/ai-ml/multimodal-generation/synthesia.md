@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:synthesia"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Synthesia"
 aliases: ["Synthesia"]
@@ -53,13 +53,13 @@ software_status:
   note: "Managed avatar video platform generating presenter videos from scripts, templates, avatars, and voices via web app and API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need studio-style avatar presenter videos from scripts without cameras, presenters, or editing pipelines.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +72,13 @@ fit:
 relationships:
   - {"target_id": "tech:elevenlabs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Synthesia avatar narration can complement hosted voice generation such as ElevenLabs for scripted audio.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:stable-diffusion", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Scripted avatar presenter video versus self-hosted still-image diffusion outputs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:heygen"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "HeyGen and Synthesia both create AI presenter videos from text with avatar and voice generation."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -81,12 +88,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Synthesia documentation describes its video generation API for creating avatar videos programmatically.", "source_url": "https://docs.synthesia.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Synthesia official site presents its AI avatar video platform for creating presenter videos from text.", "source_url": "https://www.synthesia.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:synthesia: license.spdx (source: https://www.synthesia.io/pricing).'
-    source_url: https://www.synthesia.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Synthesia pricing page describes plans for the AI avatar video generation platform."
+    source_url: "https://www.synthesia.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Avatar/voice catalogue, minute pricing, and API fields change across plans; pin avatar, voice, and template IDs from current docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

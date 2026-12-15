@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:android-studio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Android Studio"
 aliases: ["androidstudio"]
@@ -31,12 +31,12 @@ software_status:
   note: "Official Android IDE from Google; ships with Android SDK tools and emulator support."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.2.3"
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build native Android apps in Kotlin or Java and need the official SDK manager, emulator, and Gradle integration.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,8 @@ fit:
     - {statement: "The complete official Android toolchain in one IDE, traded against SDK/emulator disk footprint and Google desktop terms.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI editors; Android Studio is the official Android IDE, VS Code covers Android work via extensions and the command-line SDK.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:kotlin", relation: "works_with", conditions: "Android Studio is Google's IDE for building Kotlin and Java Android applications.", status: "conditional", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "tech:gradle", relation: "works_with", conditions: "Android Studio bundles Gradle tooling for building and configuring Android projects.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "android_sdk", "emulator_subprocesses"]
@@ -58,12 +60,12 @@ evidence:
   - {id: "ev-003", claim: "Official Android developer page for downloading Android Studio builds for supported desktop platforms.", source_url: "https://developer.android.com/studio#downloads", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Official pricing page states: Free to download from official Android Developers download page (Windows, Mac and Linux packages listed) under Google SDK licence terms. (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Latest stable version 2026.2.3 confirmed via Official Android Studio releases page download offer heading: 'Download Android Studio Rabbit 3 | 2026.2.3' (latest stable channel download on the page). (accessed 2026-12-12).", "source_url": "https://developer.android.com/studio/releases", "source_tier": "tier1_official_primary", "version_scope": "2026.2.3", "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:android-studio: license.spdx (source: https://developer.android.com/studio).'
-    source_url: https://developer.android.com/studio
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official Android Studio terms and conditions govern licensing and use of Android Studio."
+    source_url: "https://developer.android.com/studio/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Component licences inside the bundled SDK vary by component and were not collapsed into one SPDX identifier."
 spec:

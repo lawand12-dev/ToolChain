@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prolog"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Prolog"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "SWI-Prolog Community", "type": "community", "url": "https:
 links:
   official_site: "https://www.swi-prolog.org"
   documentation: "https://www.swi-prolog.org/pldoc/doc_for?object=manual"
-  repository: null
+  repository: "https://github.com/SWI-Prolog/swipl"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "SWI-Prolog is the dominant open implementation; licensing varies by implementation (see unknowns)."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "11.0.2", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "11.0.2", "lts": null, "tracked_majors": [{"major": "11", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You model search, inference, rule engines, parsing grammars, or constraint problems declaratively as relations."
@@ -40,18 +40,19 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Python is the general-purpose default; Prolog replaces hand-written search loops with unification and backtracking for relational problems.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:erlang", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Erlang targets concurrent fault-tolerant services; Prolog instead targets symbolic inference and rule-based search.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:lisp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lisp targets general symbolic programming with macros; Prolog instead provides declarative relations searched by unification and backtracking.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Treat Prolog pack/code downloads as executable code; sandbox inference over untrusted input and validate queries at boundaries."}
 evidence:
   - {"id": "ev-001", "claim": "Prolog is standardized as ISO/IEC 13211; individual implementations such as SWI-Prolog and GNU Prolog carry their own licenses.", "source_url": "https://www.iso.org/standard/2920.html", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "SWI-Prolog documentation describes Prolog as a logic programming language based on facts, rules, unification, and backtracking search.", "source_url": "https://www.swi-prolog.org/pldoc/doc_for?object=manual", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 11.0.2 confirmed via Official SWI-Prolog stable download directory (bin listing): newest swipl installer series is 11.0.2 (swipl-11.0.2-* files), above 11.0.1/11.0.0 and 10.x. (accessed 2026-12-12).", "source_url": "https://www.swi-prolog.org/download/stable/bin/", "source_tier": "tier1_official_primary", "version_scope": "11.0.2", "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://www.swi-prolog.org). The SWI-Prolog homepage describes SWI-Prolog as robust, mature and free, and offers a comprehensive free Prolog environment for do…","source_url":"https://www.swi-prolog.org","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:prolog: license.spdx (source: https://www.swi-prolog.org/license.html).'
-    source_url: https://www.swi-prolog.org/license.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SWI-Prolog license page states SWI-Prolog is covered by the Simplified BSD license (BSD-2-Clause)."
+    source_url: "https://www.swi-prolog.org/license.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Prolog licensing is implementation-specific (no single SPDX for the ISO language); check SWI-Prolog or GNU Prolog terms per deployment."
   - "The exact latest stable SWI-Prolog minor release was not recorded; check swi-prolog.org/download before pinning a runtime."

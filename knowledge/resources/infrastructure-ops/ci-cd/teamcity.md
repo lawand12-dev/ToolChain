@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:teamcity"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "TeamCity"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: "TeamCity spans a self-hosted server and TeamCity Cloud; the two deployment models have different agent, storage, and licensing terms."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "calver"
   latest_stable: "2026.3"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You run many build configurations across agent pools and want JetBrains' VCS-triggered builds, gatekeepers, and artifact/deployer workflows."
@@ -77,6 +77,13 @@ relationships:
     target_version_range: null
     conditions: "TeamCity agents commonly build/test inside Docker containers or publish Docker images as build steps."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:gitlab-ci"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GitLab CI runs pipelines defined in .gitlab-ci.yml while TeamCity uses server-side build configurations and Kotlin DSL."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
@@ -103,12 +110,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2026.3"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:teamcity: license.spdx (source: https://www.jetbrains.com/help/teamcity/licensing-policy.html).'
-    source_url: https://www.jetbrains.com/help/teamcity/licensing-policy.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official TeamCity licensing policy documentation describes JetBrains licensing terms for the TeamCity CI server."
+    source_url: "https://www.jetbrains.com/help/teamcity/licensing-policy.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:teamcity: pricing.tiers (source: https://www.jetbrains.com/teamcity/buy/).'
     source_url: https://www.jetbrains.com/teamcity/buy/

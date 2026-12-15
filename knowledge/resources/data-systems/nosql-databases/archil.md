@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:archil"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Archil"
 aliases: []
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted service rolls continuously; Enterprise supports BYOC in your own cloud account."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need a persistent, fast filesystem layer that AI agents/sandboxes can mount and share, backed by S3-compatible storage."
@@ -75,6 +75,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Archil is an S3-compatible filesystem connecting agents and sandboxes to persistent data with bring-your-own-bucket storage, while Cloudflare R2 is S3-compatible object storage with zero egress fees."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:aws"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Archil provides an S3-compatible filesystem over buckets in AWS and GCP regions, while AWS S3 itself is raw object storage."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:docker"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Archil mounts persistent disks into the sandboxes and containers where agent code runs."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -102,12 +116,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:archil: license.spdx (source: https://archil.com/pricing).'
-    source_url: https://archil.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Archil Terms of Service govern use of the Archil filesystem service."
+    source_url: "https://archil.com/legal/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Proprietary service license terms were not pinned here."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mercurial"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Mercurial"
 aliases: ["hg", "mercurial scm"]
@@ -16,6 +16,7 @@ maintainer:
 links:
   official_site: "https://www.mercurial-scm.org/"
   documentation: "https://wiki.mercurial-scm.org/"
+  repository: "https://www.mercurial-scm.org/repo/hg"
 license:
   spdx: "GPL-2.0-or-later"
   status: "verified"
@@ -31,12 +32,15 @@ software_status:
   note: "Mature DVCS whose changeset and extension model underpins successors such as Sapling; Git remains the wider ecosystem default."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 7.2.6
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You maintain or study Mercurial-history repositories, migrations, or tools built on the hg changeset model.", evidence_ids: ["ev-002"]}
@@ -49,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "alternative_to", conditions: "Both are distributed version control systems; Mercurial uses a changeset model, Git is the wider hosted ecosystem default.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sapling", relation: "alternative_to", conditions: "Sapling evolved from Mercurial for large monorepos; Mercurial remains the upstream changeset-based DVCS.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:svn", relation: "alternative_to", conditions: "Subversion is a centralized version-control alternative for teams that do not need distributed commits or offline history.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "network_remote_access"]
@@ -56,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official Mercurial site presents Mercurial as free software distributed under GPLv2-or-later terms by the project.", source_url: "https://www.mercurial-scm.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Mercurial wiki documents commands, bookmarks, phases, extensions, and repository workflows for hg.", source_url: "https://wiki.mercurial-scm.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mercurial: versions.latest_stable (source: https://www.mercurial-scm.org/).'
-    source_url: https://www.mercurial-scm.org/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Mercurial homepage lists Mercurial 7.2.6 as the current release distribution."
+    source_url: "https://www.mercurial-scm.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.6"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; distro packages move independently."
   - "Upstream Mercurial development pace varies; check the wiki for current maintainer guidance before standardising."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lm-studio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "LM Studio"
 aliases: ["LMStudio"]
@@ -37,13 +37,16 @@ software_status:
   note: "Closed-source desktop app (free download); the models it runs keep their own licences."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want a graphical local playground to browse, download, benchmark, and chat with open-weight models without CLI setup.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -54,6 +57,7 @@ fit:
 relationships:
   - {"target_id": "tech:ollama", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Ollama is the CLI-first local runtime alternative to LM Studio's GUI workflow.", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:llama-cpp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "llama.cpp is the low-level engine local-LLM GUIs commonly wrap.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:huggingface", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "LM Studio discovers and loads local models, many of which are published on Hugging Face Hub.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,12 +67,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LM Studio provides installers to download the desktop app for running local models across supported platforms.", "source_url": "https://lmstudio.ai/download", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official LM Studio documentation covers discovering, loading, and serving local models with its built-in server.", "source_url": "https://lmstudio.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:lm-studio: license.spdx (source: https://lmstudio.ai/pricing).'
-    source_url: https://lmstudio.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official LM Studio site presents LM Studio as a desktop application for downloading and running local LLMs."
+    source_url: "https://lmstudio.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns: ["Pricing/licence terms for commercial or team use were not verified from the official site in this entry.", "No exact latest-stable version is asserted; the desktop app auto-updates outside package managers."]
 spec:
   interface: "gui"

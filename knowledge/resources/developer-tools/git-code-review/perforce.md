@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:perforce"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Perforce Helix Core"
 aliases: ["Perforce", "P4", "Helix Core"]
@@ -44,12 +44,12 @@ software_status:
   note: "Standard in large game, semiconductor, and media monorepos where Git needs special extensions for huge binary trees."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.2"
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You version terabytes of binary assets in one monorepo and need lazy fetching and centralised permissions at that scale.", evidence_ids: ["ev-002"]}
@@ -62,6 +62,7 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "alternative_to", conditions: "Both version large codebases; Perforce Helix Core is a proprietary centralised system for huge binary trees, Git is distributed and open source.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sapling", relation: "alternative_to", conditions: "Both target huge monorepos; Sapling is Meta's open-source Git-compatible DVCS, Perforce is a proprietary centralised server system.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mercurial", relation: "alternative_to", conditions: "Mercurial is an open-source distributed VCS; Perforce Helix Core is a proprietary centralised system for huge binary trees.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   permissions_required: ["workspace_filesystem", "network_remote_access", "server_credentials"]
@@ -71,12 +72,12 @@ evidence:
   - {id: "ev-002", claim: "Official Perforce Helix Core documentation covers workspaces, streams, branching, changelists, and server administration.", source_url: "https://help.perforce.com/helix-core/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official P4 page says you can get started with P4 for free for up to 5 users and 20 workspaces, and its navigation lists Pricing; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://www.perforce.com/products/p4", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2026.2 confirmed via Official Perforce P4/Helix Core docs: 'What's new in P4 Server' page titled '(2026.2)'; the 2026.1 what's-new page sits under the 2026.2 documentation set. (accessed 2026-12-12).", "source_url": "https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/CmdRef/about.whatsnew.html", "source_tier": "tier1_official_primary", "version_scope": "2026.2", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:perforce: license.spdx (source: https://www.perforce.com/products/helix-core).'
-    source_url: https://www.perforce.com/products/helix-core
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Perforce site presents Helix Core as a proprietary commercial version-control system for large monorepos."
+    source_url: "https://www.perforce.com/products/helix-core"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:perforce: pricing.tiers (source: https://www.perforce.com/products/p4/pricing).'
     source_url: https://www.perforce.com/products/p4/pricing

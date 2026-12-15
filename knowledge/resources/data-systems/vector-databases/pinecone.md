@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:pinecone
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "Pinecone"
 summary: "Fully managed vector database service for storing embeddings and serving low-latency similarity search at application scale."
@@ -46,13 +46,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want managed vector search with no cluster operations for embeddings-backed retrieval features.", evidence_ids: ["ev-002"]}
@@ -64,6 +64,7 @@ fit:
 relationships:
   - {target_id: tech:qdrant, relation: alternative_to, status: conditional, conditions: "Both serve vector search; Pinecone is fully managed while Qdrant can be self-hosted.", evidence_ids: ["ev-002"]}
   - {target_id: tech:pgvector, relation: alternative_to, status: conditional, conditions: "pgvector keeps vectors inside PostgreSQL, while Pinecone is a dedicated managed vector service.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:weaviate, relation: alternative_to, status: conditional, conditions: "Both are vector databases; Pinecone is fully managed while Weaviate can be self-hosted.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -76,12 +77,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Pinecone describes its product as a managed vector database for building vector search applications.", source_url: "https://www.pinecone.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Pinecone documentation covers indexes, namespaces, upserts, and similarity queries.", source_url: "https://docs.pinecone.io", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pinecone: license.spdx (source: https://www.pinecone.io).'
-    source_url: https://www.pinecone.io
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Pinecone site presents Pinecone as a managed vector database for vector search applications."
+    source_url: "https://www.pinecone.io"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:pinecone: pricing.tiers (source: https://www.pinecone.io/pricing/).'
     source_url: https://www.pinecone.io/pricing/

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:temurin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Eclipse Temurin"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {name: "Eclipse Adoptium", type: "foundation", url: "https://adoptiu
 links:
   official_site: "https://adoptium.net/"
   documentation: "https://adoptium.net/supported-platforms/"
-  repository: null
+  repository: "https://github.com/adoptium/temurin-build"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Eclipse Temurin is the Adoptium-supported OpenJDK distribution tracked by Java LTS releases."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "25.0.5.1+2", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "25.0.5.1+2", lts: null, tracked_majors: [{"major": "25", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You deploy Java applications and need a free, certified OpenJDK build from a vendor-neutral foundation."
@@ -40,17 +40,24 @@ fit:
 relationships:
   - {"target_id": "tech:java", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Temurin packages and certifies OpenJDK builds implementing the Java SE specification.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:graalvm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GraalVM is an alternative JDK distribution adding native-image and polyglot capabilities.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - target_id: "tech:kotlin"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Kotlin/JVM applications run on Eclipse Temurin JDK builds like other JVM languages."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Download Temurin only from Adoptium or a trusted package manager and verify checksums before installing system-wide."}
 evidence:
   - {"id": "ev-001", "claim": "Adoptium FAQ states Eclipse Temurin binaries are provided at no cost under GPLv2 with Classpath Exception with mixed component licences.", "source_url": "https://adoptium.net/docs/faq/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Adoptium supported-platforms documentation lists Temurin JDK builds across operating systems and architectures.", "source_url": "https://adoptium.net/supported-platforms/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 25.0.5.1+2 confirmed via Official Eclipse Temurin 25 binaries GitHub release jdk-25.0.5.1+2 (release_type ga, 2026-11-18), the newest GA asset for the JDK 25 LTS line per the Adoptium API (most_recent_lts 25; adoptium.net homepage…", "source_url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2", "source_tier": "tier1_official_primary", "version_scope": "25.0.5.1+2", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:temurin: license.spdx (source: https://adoptium.net/docs/faq/).'
-    source_url: https://adoptium.net/docs/faq/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Adoptium FAQ states Eclipse Temurin binaries are provided at no cost under GPLv2 with Classpath Exception."
+    source_url: "https://adoptium.net/docs/faq/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier was recorded: Temurin mixes OpenJDK GPLv2-with-Classpath-Exception code with Apache-2.0 build infrastructure."
   - "The exact latest Temurin LTS Java version and minor were not recorded; check adoptium.net before pinning."

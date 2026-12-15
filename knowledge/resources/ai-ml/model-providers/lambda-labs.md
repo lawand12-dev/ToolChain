@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:lambda-labs"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Lambda Labs"
 aliases: ["Lambda", "Lambda Cloud"]
@@ -53,13 +53,16 @@ software_status:
   note: "GPU cloud (on-demand/reserved instances and workstations) for training and inference; hardware catalogue evolves."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need rentable cloud GPUs for training or inference without buying hardware.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +75,7 @@ fit:
 relationships:
   - {"target_id": "tech:baseten", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Raw GPU cloud alternative to managed hosted model-deployment platforms.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:replicate", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Rent-your-own-GPU alternative to hosted per-model prediction APIs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:coreweave", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both offer on-demand cloud GPUs for AI training and inference workloads.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -81,12 +85,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Lambda documentation describes provisioning and connecting to cloud GPU instances.", "source_url": "https://docs.lambda.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Lambda presents its cloud GPUs and AI infrastructure offerings on its official site.", "source_url": "https://lambda.ai/cloud", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:lambda-labs: license.spdx (source: https://lambda.ai/pricing).'
-    source_url: https://lambda.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Lambda pricing page describes usage-based pricing for cloud GPU instances."
+    source_url: "https://lambda.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:lambda-labs: pricing.tiers (source: https://lambda.com/pricing).'
     source_url: https://lambda.com/pricing

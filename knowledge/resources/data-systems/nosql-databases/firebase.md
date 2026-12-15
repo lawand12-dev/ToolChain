@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:firebase
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Firebase"
 summary: "Google backend platform bundling Firestore document database, authentication, storage, and hosting APIs for web and mobile applications."
@@ -40,13 +40,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a web or mobile app that can run directly against managed backend services and client SDKs.", evidence_ids: ["ev-002"]}
@@ -57,6 +57,8 @@ fit:
     - {statement: "Firestore's document/query model and security rules shape application architecture and can lock in data modeling.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: tech:supabase, relation: alternative_to, status: conditional, conditions: "Both are backend-as-a-service platforms; Firebase is Google-hosted while Supabase centers on managed PostgreSQL.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:aws-amplify", relation: "alternative_to", conditions: "Both bundle hosted backend services for web and mobile apps; Firebase centers on Firestore while Amplify centers on AWS services.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:flutter", relation: "works_with", conditions: "Flutter apps commonly use Firebase through the official FlutterFire plugins for Firestore, Auth, and Storage.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -69,12 +71,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Google describes Firebase as a platform of hosted backend services including Firestore, Authentication, and Storage.", source_url: "https://firebase.google.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Firebase documentation covers Firestore, Authentication, Storage, Functions, and the local emulator suite.", source_url: "https://firebase.google.com/docs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:firebase: license.spdx (source: https://firebase.google.com).'
-    source_url: https://firebase.google.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Firebase Terms of Service govern use of Firebase hosted backend services."
+    source_url: "https://firebase.google.com/terms"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:firebase: pricing.tiers (source: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).'
     source_url: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans

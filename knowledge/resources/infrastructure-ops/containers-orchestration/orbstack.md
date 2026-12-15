@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:orbstack"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "OrbStack"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: "Proprietary desktop app with rolling updates; engine/Kubernetes components version with the app and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.2.5"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You develop containers on macOS/Windows and want a fast, lightweight Docker Desktop alternative with Linux VMs, file sharing, and optional local Kubernetes."
@@ -76,6 +76,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "OrbStack can run a local Kubernetes distribution for development, exposing a kubeconfig alongside its container engine."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:docker-compose"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OrbStack runs Docker-compatible containers and Compose workflows on macOS."
     status: "verified"
     evidence_ids: ["ev-002"]
 security:
@@ -103,12 +110,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: "2.2.5"
     observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:orbstack: license.spdx (source: https://orbstack.dev/pricing).'
-    source_url: https://orbstack.dev/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official OrbStack pricing page describes OrbStack plans for its container and Linux VM platform on macOS."
+    source_url: "https://orbstack.dev/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current OrbStack release, per-platform availability, and commercial license/pricing terms are not pinned here; check official OrbStack docs/pricing before adopting fleet-wide."
 spec:

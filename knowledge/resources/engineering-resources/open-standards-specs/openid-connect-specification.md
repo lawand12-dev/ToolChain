@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:openid-connect-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "OpenID Connect Core"
 aliases: ["oidc", "openid connect core 1.0"]
@@ -35,12 +35,12 @@ software_status:
   note: "OIDC Core 1.0 is the stable identity profile over OAuth 2.0; discovery, dynamic registration, and session specs complement it."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need federated sign-in beyond raw OAuth tokens: standard ID Token validation and user identity claims.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,20 @@ relationships:
     relation: works_with
     status: unknown
     evidence_ids: ["ev-003"]
+  - target_id: "tech:okta"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Okta implements OpenID Connect identity flows built on OAuth 2.0."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:auth0"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Auth0 implements OpenID Connect sign-in flows built on OAuth 2.0."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -62,12 +76,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The OpenID Foundation publishes OpenID Connect Core 1.0 as the identity layer on OAuth 2.0, including ID Tokens and UserInfo.", source_url: "https://openid.net/specs/openid-connect-core-1_0.html", source_tier: "tier1_official_primary", version_scope: "OpenID Connect Core 1.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The OpenID Foundation developer specifications page lists the Core specification alongside discovery and related OIDC documents.", source_url: "https://openid.net/developers/specs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship works_with resource:oauth-2-specification for resource:openid-connect-specification: Official OpenID Connect Core 1.0 specification (openid.net, same URL as the record official_site) states in Abstract/Introduction:…'
-    source_url: https://openid.net/specs/openid-connect-core-1_0.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-003"
+    claim: "RFC 6749 defines the OAuth 2.0 authorization framework with authorization grants, access tokens, and refresh tokens."
+    source_url: "https://www.rfc-editor.org/rfc/rfc6749.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: "RFC 6749"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://openid.net/specs/openid-connect-core-1_0.html). OpenID Connect Core 1.0 Appendix C grants a non-exclusive, royalty-free, worldwide copyright license to…'
     source_url: https://openid.net/specs/openid-connect-core-1_0.html

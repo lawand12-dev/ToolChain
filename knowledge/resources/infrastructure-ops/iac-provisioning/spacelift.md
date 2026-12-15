@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spacelift"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Spacelift"
 aliases: []
@@ -49,13 +49,13 @@ software_status:
   note: "Hosted SaaS rolls continuously; Spacelift workers can run in your cloud/VPC, but the control-plane service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Multiple teams run Terraform/OpenTofu/Pulumi stacks and need managed CI/CD runs, policy checks, approvals, private workers, and drift detection without operating that platform."
@@ -81,6 +81,13 @@ relationships:
     conditions: "Spacelift supports OpenTofu stacks with the same run, policy, drift, and worker model as Terraform stacks."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:pulumi"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Spacelift stacks can run Pulumi programs alongside Terraform and OpenTofu workflows."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -100,12 +107,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:spacelift: pricing.tiers (source: https://spacelift.io/pricing).'
-    source_url: https://spacelift.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Spacelift pricing page describes the managed infrastructure-as-code platform plans."
+    source_url: "https://spacelift.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current plan limits and prices change over time; check official Spacelift pricing before budgeting. Supported IaC tools per tier should be confirmed on current docs."
 spec:

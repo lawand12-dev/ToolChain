@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:heygen"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "HeyGen"
 aliases: ["HeyGen"]
@@ -53,13 +53,16 @@ software_status:
   note: "Managed avatar video platform turning scripts and avatar/voice choices into presenter videos via web app and API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need talking-avatar presenter videos from scripts without filming or 3D/animation pipelines.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -72,6 +75,7 @@ fit:
 relationships:
   - {"target_id": "tech:elevenlabs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "HeyGen avatar videos commonly pair an avatar with generated voice narration; ElevenLabs is a hosted voice alternative/complement.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:stable-diffusion", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Scripted avatar presenter video versus self-hosted still-image diffusion outputs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:runway", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both generate media with AI; HeyGen focuses on avatar presenter videos while Runway focuses on text-to-video generation.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -81,12 +85,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "HeyGen documentation describes its avatar video generation API for creating videos from inputs and scripts.", "source_url": "https://docs.heygen.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "HeyGen official site presents its AI avatar video platform and API offering.", "source_url": "https://www.heygen.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:heygen: license.spdx (source: https://www.heygen.com/pricing).'
-    source_url: https://www.heygen.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official HeyGen pricing page presents paid avatar video plans; HeyGen is offered as a hosted service under commercial terms."
+    source_url: "https://www.heygen.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Avatar/voice catalogue, credit-per-minute rates, and API fields change across plans; pin avatar, voice, and model IDs from current docs at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

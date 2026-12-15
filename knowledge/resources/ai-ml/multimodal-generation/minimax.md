@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:minimax"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "MiniMax (Hailuo)"
 aliases: ["MiniMax", "Hailuo AI"]
@@ -56,13 +56,13 @@ software_status:
   note: "Managed multimodal model family (language, video, image, speech, music) exposed to developers through its API platform."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need hosted video generation (Hailuo) or music/speech/image generation without operating GPU model infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -74,6 +74,8 @@ fit:
     - {"statement": "Broad hosted multimodal generation trades against usage pricing, model churn, and third-party processing of media.", "evidence_ids": ["ev-001", "ev-002"]}
 relationships:
   - {"target_id": "tech:runway", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "MiniMax hosted video/multimodal generation APIs versus Runway's hosted generative video API.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:openai-api", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "MiniMax provides hosted multimodal model APIs as an alternative to OpenAI's hosted model APIs.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:elevenlabs", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both offer hosted speech and audio AI APIs; MiniMax also covers video, music, and image generation.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -83,12 +85,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MiniMax's official site presents its multimodal model family and API platform for enterprises and developers worldwide.", "source_url": "https://www.minimax.io", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MiniMax's developer platform provides API access/console for its hosted models to developers.", "source_url": "https://platform.minimax.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:minimax: license.spdx (source: https://www.minimax.io).'
-    source_url: https://www.minimax.io
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official MiniMax site presents MiniMax's hosted multimodal models and developer platform."
+    source_url: "https://www.minimax.io"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:minimax: pricing.tiers (source: https://platform.minimax.io/docs/pricing/overview).'
     source_url: https://platform.minimax.io/docs/pricing/overview

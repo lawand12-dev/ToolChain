@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:contentful"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Contentful"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a hosted headless CMS with content modeling, media delivery, and editorial roles for many channels.", evidence_ids: ["ev-002"]}
@@ -64,6 +64,8 @@ fit:
     - {statement: "Contentful removes CMS operations, but the content model and APIs are a hosted vendor platform's.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nextjs", relation: "works_with", status: "conditional", conditions: "Contentful delivery and preview APIs are commonly consumed from Next.js server components at build/request time.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sanity", relation: "alternative_to", conditions: "Both are hosted headless content platforms with structured content APIs; Contentful and Sanity differ in modeling and query layers.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:strapi", relation: "alternative_to", conditions: "Contentful is a hosted headless CMS, while Strapi is a self-hostable open-source headless CMS.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -73,12 +75,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Contentful describes its hosted headless content platform on the official Contentful site under proprietary SaaS terms; no single SPDX licence expression applies.", source_url: "https://www.contentful.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Contentful developer documentation covers the Content Delivery and Preview APIs, content modeling, GraphQL, and management APIs.", source_url: "https://www.contentful.com/developers/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:contentful: license.spdx (source: https://www.contentful.com/pricing/).'
-    source_url: https://www.contentful.com/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Contentful Management API client repository documents the JavaScript library for Contentful's Management API."
+    source_url: "https://github.com/contentful/contentful-management.js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current plan tiers, API limits, and prices were not verified in this revision; check the official Contentful pricing page."
   - "Regional and compliance offerings per plan were not verified in this revision."

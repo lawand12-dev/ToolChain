@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:seq"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Seq"
 aliases: []
@@ -49,13 +49,13 @@ software_status:
   note: "Proprietary self-hosted product by Datalust (Windows/Docker/Linux per docs); exact licence/SPDX terms are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2026", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You want a focused self-hosted structured-log server: ingest logs/traces/metrics, then search, pivot, dashboard, and alert in SeqQL without operating a full ELK/Graylog stack."
@@ -79,6 +79,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Structured-log alternative to Grafana Loki for teams wanting full-event search/pivots and built-in alerting rather than Loki's label-indexed model."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:opentelemetry"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Seq ingests OpenTelemetry logs, traces, and metrics alongside other structured log sources."
     status: "verified"
     evidence_ids: ["ev-002"]
 security:
@@ -112,12 +119,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:seq: license.spdx (source: https://datalust.com/seq).'
-    source_url: https://datalust.com/seq
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Datalust site presents Seq as a self-hosted server for structured logs, traces, and metrics."
+    source_url: "https://datalust.com/seq"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:seq: pricing.tiers (source: https://datalust.co/Pricing).'
     source_url: https://datalust.co/Pricing

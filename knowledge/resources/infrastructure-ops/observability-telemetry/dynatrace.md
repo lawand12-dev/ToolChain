@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dynatrace"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Dynatrace"
 aliases: []
@@ -46,13 +46,13 @@ software_status:
   note: "Hosted platform rolls continuously; service license recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need full-stack APM, infrastructure, log and RUM observability with automated root-cause analysis across hosts, containers and Kubernetes."
@@ -71,6 +71,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Dynatrace is an APM and observability platform with automated root-cause analysis, while Splunk is a data platform for searching and monitoring machine data at scale."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:datadog"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide APM and observability platforms; Dynatrace emphasizes automated root-cause analysis under annual platform commitments."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:grafana"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dynatrace is a full commercial observability platform, while Grafana is an open-source visualization and monitoring stack you assemble."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -98,12 +112,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dynatrace: license.spdx (source: https://www.dynatrace.com/pricing).'
-    source_url: https://www.dynatrace.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Dynatrace legal page links Dynatrace terms, policies, and trust documentation."
+    source_url: "https://www.dynatrace.com/company/legal/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Discounted DPS commit prices by volume and full rate-card terms beyond host/log/traces rates shown were not pinned here."
 spec:

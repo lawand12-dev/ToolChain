@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:watsonx"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "IBM watsonx.ai"
 aliases: ["watsonx.ai", "IBM watsonx"]
@@ -47,13 +47,13 @@ software_status:
   note: "Managed watsonx.ai service centred on IBM Granite models plus partner models; deployment variants differ from the hosted API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want IBM Granite models behind IBM Cloud IAM with governance and AI-studio tooling around them.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,6 +66,13 @@ fit:
 relationships:
   - {"target_id": "tech:amazon-bedrock", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "IBM-managed multi-model AI platform alternative instead of AWS Bedrock.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:vertex-ai", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Managed foundation-model platform alternative inside IBM Cloud instead of Google Vertex AI.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:huggingface"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "IBM Granite models used through watsonx are also distributed openly through Hugging Face Hub."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -75,12 +82,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "IBM watsonx documentation describes watsonx.ai as a studio and API for building and deploying AI models including Granite.", "source_url": "https://www.ibm.com/docs/en/watsonx-as-a-service", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "IBM's watsonx product page presents the managed watsonx.ai platform for enterprise AI applications and governance.", "source_url": "https://www.ibm.com/watsonx", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:watsonx: license.spdx (source: https://www.ibm.com/products/watsonx-ai).'
-    source_url: https://www.ibm.com/products/watsonx-ai
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official IBM watsonx.ai product page presents the managed platform for building and deploying AI models."
+    source_url: "https://www.ibm.com/products/watsonx-ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:watsonx: pricing.tiers (source: https://www.ibm.com/products/watsonx-ai/pricing).'
     source_url: https://www.ibm.com/products/watsonx-ai/pricing

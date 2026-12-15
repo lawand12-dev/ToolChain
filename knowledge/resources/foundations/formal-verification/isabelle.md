@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:isabelle"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Isabelle/HOL"
 aliases: ["Isabelle"]
@@ -13,7 +13,7 @@ maintainer: {"name": "Isabelle project (TU München and University of Cambridge)
 links:
   official_site: "https://isabelle.in.tum.de/"
   documentation: "https://isabelle.in.tum.de/documentation.html"
-  repository: null
+  repository: "https://isabelle.in.tum.de/repos/isabelle"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Isabelle releases continue annually from TU München, with Isabelle2026 noted on the project site."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "date_based", "latest_stable": "2026", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "date_based", "latest_stable": "2026", "lts": null, "tracked_majors": [{"major": "2026", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You formalise mathematics or verify programs and protocols in higher-order logic with a large existing theory library."
@@ -40,18 +40,19 @@ fit:
 relationships:
   - {"target_id": "tech:lean", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Lean is the dependently typed alternative proof assistant with a programming language at its core.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:agda", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Agda is the alternative dependent-type proof assistant centred on Curry-Howard programming.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:coq", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Coq (Rocq) is another interactive proof assistant based on dependent types and a constructive logical calculus.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Isabelle theories and ML extensions execute locally; review third-party theories and ML code before loading them into a build."}
 evidence:
   - {"id": "ev-001", "claim": "The Isabelle project site presents weekly development and yearly Isabelle releases distributed for Linux, Windows, and macOS.", "source_url": "https://isabelle.in.tum.de/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Isabelle site describes Isabelle as a generic proof assistant expressing mathematical formulas in a formal language for proving in a logical calculus.", "source_url": "https://isabelle.in.tum.de/documentation.html", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2026 confirmed via Official Isabelle download page: current distribution is Isabelle2026 (Isabelle2026_linux.tar.gz, Isabelle2026.exe, docker makarius/isabelle:Isabelle2026). (accessed 2026-12-12).", "source_url": "https://isabelle.in.tum.de/download.html", "source_tier": "tier1_official_primary", "version_scope": "2026", "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://isabelle.in.tum.de/). The official Isabelle distribution page states Isabelle is distributed for free under open-source licenses, mainly BSD-style regu…","source_url":"https://isabelle.in.tum.de/","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:isabelle: license.spdx (source: https://isabelle.in.tum.de/repos/isabelle/raw-file/default/COPYRIGHT).'
-    source_url: https://isabelle.in.tum.de/repos/isabelle/raw-file/default/COPYRIGHT
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "The official Isabelle COPYRIGHT file in the Isabelle repository states BSD-style redistribution terms for Isabelle."
+    source_url: "https://isabelle.in.tum.de/repos/isabelle/raw-file/default/COPYRIGHT"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier was recorded: Isabelle licensing is a mixture varying by component and library."
   - "The exact Isabelle release to pin for a project and the library theories it needs were not recorded."

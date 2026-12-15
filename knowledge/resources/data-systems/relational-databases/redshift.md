@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:redshift
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Amazon Redshift"
 aliases: ["Redshift"]
@@ -38,13 +38,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Analytical queries over large AWS-resident datasets need a managed columnar warehouse without operating clusters.", evidence_ids: ["ev-002"]}
@@ -56,6 +56,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both accept SQL; Redshift is a columnar MPP warehouse while PostgreSQL is a general-purpose transactional database.", evidence_ids: ["ev-002"]}
   - {target_id: tech:clickhouse, relation: alternative_to, status: conditional, conditions: "Both run analytical SQL at scale; Redshift is AWS-managed while ClickHouse is a self-hosted or cloud columnar database service of its own.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:snowflake, relation: alternative_to, status: conditional, conditions: "Both are cloud data warehouses for analytical SQL; Redshift is AWS-managed while Snowflake is a multi-cloud managed platform.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -68,12 +69,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS describes Amazon Redshift as a managed data warehouse service for analytics at scale.", source_url: "https://aws.amazon.com/redshift/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Redshift documentation covers clusters, columnar storage, loading data, and SQL querying.", source_url: "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:redshift: license.spdx (source: https://aws.amazon.com/redshift/).'
-    source_url: https://aws.amazon.com/redshift/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official AWS site presents Amazon Redshift as a managed data warehouse service for analytics at scale."
+    source_url: "https://aws.amazon.com/redshift/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:redshift: pricing.tiers (source: https://aws.amazon.com/redshift/pricing/).'
     source_url: https://aws.amazon.com/redshift/pricing/

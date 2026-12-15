@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pubnub"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "PubNub"
 aliases: ["PubNub Realtime Network"]
@@ -40,13 +40,13 @@ software_status:
   note: "PubNub is a continuously updated managed SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need global pub/sub messaging, presence, and chat features without operating realtime infrastructure.", evidence_ids: ["ev-002"]}
@@ -59,6 +59,7 @@ fit:
 relationships:
   - {target_id: "tech:pusher", relation: "alternative_to", status: "conditional", conditions: "Pusher Channels focuses on hosted pub/sub for web and mobile; PubNub additionally targets chat, presence, and IoT scale.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:ably", relation: "alternative_to", status: "conditional", conditions: "Ably and PubNub are both managed realtime pub/sub platforms with different pricing and feature emphasis.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:signalwire", relation: "alternative_to", status: "conditional", conditions: "SignalWire offers cloud voice, messaging, and video APIs; PubNub focuses on realtime pub/sub, presence, and chat infrastructure.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -68,12 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "PubNub presents PubNub on pubnub.com as its managed realtime messaging and chat platform.", source_url: "https://www.pubnub.com", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official PubNub documentation covers publish/subscribe, presence, history, access management, functions, and client SDKs.", source_url: "https://www.pubnub.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pubnub: license.spdx (source: https://www.pubnub.com).'
-    source_url: https://www.pubnub.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official PubNub site presents its managed realtime messaging and chat platform."
+    source_url: "https://www.pubnub.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:pubnub: pricing.tiers (source: https://www.pubnub.com/pricing/).'
     source_url: https://www.pubnub.com/pricing/

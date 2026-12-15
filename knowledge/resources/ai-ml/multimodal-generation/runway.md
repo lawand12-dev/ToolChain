@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:runway"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Runway"
 aliases: ["RunwayML"]
@@ -50,13 +50,13 @@ software_status:
   note: "Managed generative video platform (Gen models) for text/image-to-video and editing workflows via web app and API."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need hosted text-to-video or image-to-video generation without operating GPU diffusion infrastructure.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -69,6 +69,7 @@ fit:
 relationships:
   - {"target_id": "tech:stable-diffusion", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted video generation service versus self-hosted Stable Diffusion image pipelines.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:flux", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Hosted video-first generation versus FLUX still-image model workflows.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:pika", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Pika is another hosted AI video-generation service; Runway instead focuses on its Gen model family and creative production tools.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -78,12 +79,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Runway documentation describes its generative video APIs for creating and managing video generations.", "source_url": "https://docs.runwayml.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Runway pricing page describes credit-based plans for its generative media platform.", "source_url": "https://runwayml.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:runway: license.spdx (source: https://runwayml.com/pricing).'
-    source_url: https://runwayml.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Runway pricing page lists plans and credits for its AI video generation platform."
+    source_url: "https://runwayml.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:runway: pricing.tiers (source: https://runway.com/pricing).'
     source_url: https://runway.com/pricing

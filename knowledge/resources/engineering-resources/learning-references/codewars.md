@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:codewars"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Codewars"
 aliases: ["Codewars platform"]
@@ -47,12 +47,12 @@ software_status:
   note: "Community-authored kata and language support evolve continuously on the hosted platform; counts change over time."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want repeated short coding drills (kata) ranked from beginner to expert in a language you already use.", evidence_ids: ["ev-001"]}
@@ -64,6 +64,8 @@ fit:
     - {statement: "Instant browser kata practice across 55+ languages, traded against self-direction and community-authored challenge quality variance.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "resource:exercism", relation: "alternative_to", conditions: "Exercism offers per-language tracks with automated analysis and optional human mentoring; Codewars offers ranked community kata and honor progression without mentoring tracks.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:freecodecamp", relation: "alternative_to", conditions: "freeCodeCamp offers structured interactive coding lessons, while Codewars offers ranked community-authored kata challenges.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:vscode", relation: "works_with", conditions: "Learners commonly write and test code in VS Code alongside browser-based kata practice on Codewars.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -80,12 +82,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:codewars: license.spdx (source: https://www.codewars.com/about/terms-of-service).'
-    source_url: https://www.codewars.com/about/terms-of-service
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Codewars Terms of Use govern use of the Codewars platform and its kata services."
+    source_url: "https://www.codewars.com/about/terms-of-service"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX licence is pinned: Codewars is a proprietary hosted platform, so SPDX is null; kata-by-kata reuse terms were not pinned."
   - "Pricing/free-tier limits, kata counts, and language coverage (including beta languages) were not pinned; confirm current terms on the official site."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:keil"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Keil MDK"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Keil MDK bundles the uVision IDE, Arm Compiler 6, CMSIS packs, and debugger support for Cortex-M devices from all silicon vendors."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "major_minor", latest_stable: "6", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "major_minor", latest_stable: "6", lts: null, tracked_majors: [{major: "6", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You develop Cortex-M firmware with vendor CMSIS packs, the uVision debugger, and a commercially supported Arm Compiler toolchain."
@@ -40,17 +40,18 @@ fit:
 relationships:
   - {"target_id": "tech:gcc", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "GCC via the Arm GNU Toolchain is the free open-source alternative compiler for Cortex-M firmware.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:freertos", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MDK integrates CMSIS-RTOS2 and middleware, and FreeRTOS kernels are commonly built/debugged inside Keil MDK projects.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:zephyr", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr RTOS applications for Arm Cortex-M targets can be built and debugged with Keil MDK tooling.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {execution_model: "local_code", osv_ecosystem: null, openssf_scorecard: null, permissions_required: ["filesystem_read_write"], trust_notes: "Keil tools run on the host and download device packs/support code; keep licence seats managed and audit pack contents before shipping firmware."}
 evidence:
   - {id: "ev-001", claim: "Arm Keil states MDK tools are free for non-commercial projects under the Community Edition licence, while commercial use needs an Essential or Professional licence.", source_url: "https://www.keil.arm.com/", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Keil describes MDK as a complete development environment for Arm Cortex-M microcontrollers including uVision IDE, Arm C/C++ compiler, and debugger support.", source_url: "https://www.keil.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Keil MDK tools are free for non-commercial projects under Community Edition license; commercial use requires Essential or Professional Edition license, per official Arm Keil page. (accessed 2026-12-12).", "source_url": "https://www.keil.arm.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:keil: license.spdx (source: https://www.keil.arm.com/).'
-    source_url: https://www.keil.arm.com/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "The official Arm Keil site describes MDK licensing, with Community Edition free for non-commercial projects and commercial editions for professional use."
+    source_url: "https://www.keil.arm.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:keil: pricing.tiers (source: https://store.arm.com/mdk-6/essentials/?billingInterval=monthly).'
     source_url: https://store.arm.com/mdk-6/essentials/?billingInterval=monthly

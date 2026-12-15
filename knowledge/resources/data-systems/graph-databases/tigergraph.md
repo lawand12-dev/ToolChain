@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:tigergraph
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "TigerGraph"
 summary: "Distributed property-graph database and analytics platform for deep-link queries, fraud detection, and graph analytics workloads."
@@ -49,13 +49,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "4.2.7"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Workloads need multi-hop traversals and pattern queries over large connected datasets.", evidence_ids: ["ev-002"]}
@@ -67,6 +67,13 @@ fit:
 relationships:
   - {target_id: tech:neo4j, relation: alternative_to, status: conditional, conditions: "Both are property-graph databases; TigerGraph emphasizes distributed MPP graph analytics and GSQL.", evidence_ids: ["ev-002"]}
   - {target_id: tech:arangodb, relation: alternative_to, status: conditional, conditions: "Both model graphs; TigerGraph is a dedicated distributed graph engine while ArangoDB is multi-model.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:janusgraph"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "JanusGraph is an open-source distributed property graph database while TigerGraph is a commercial distributed graph platform."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -80,12 +87,12 @@ evidence:
   - {id: ev-001, claim: "TigerGraph describes its platform as a scalable graph database and analytics platform for connected data.", source_url: "https://www.tigergraph.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official TigerGraph documentation covers GSQL, graph schema, Cypher queries, and distributed deployment.", source_url: "https://docs.tigergraph.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 4.2.7 confirmed via Official TigerGraph DB 4.2 release notes: newest release section is for 4.2.7 ('Fixed and Improved in 4.2.7'); the 4.3 release-notes page lists only 4.3.0-rc1/rc2 Preview releases, so 4.2.7 is the latest stable.…", "source_url": "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/", "source_tier": "tier1_official_primary", "version_scope": "4.2.7", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tigergraph: license.spdx (source: https://www.tigergraph.com).'
-    source_url: https://www.tigergraph.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official TigerGraph site presents its scalable graph database and analytics platform for connected data."
+    source_url: "https://www.tigergraph.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:tigergraph: pricing.tiers (source: https://www.tigergraph.com/pricing/).'
     source_url: https://www.tigergraph.com/pricing/

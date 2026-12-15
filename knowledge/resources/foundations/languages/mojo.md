@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mojo"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Mojo"
 aliases: ["Mojo lang"]
@@ -13,7 +13,7 @@ maintainer: {"name": "Modular", "type": "company", "url": "https://www.modular.c
 links:
   official_site: "https://www.modular.com/mojo"
   documentation: "https://docs.modular.com/mojo/"
-  repository: null
+  repository: "https://github.com/modular/modular"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "experimental"
   replaced_by: null
   note: "Modular SDK under active development; language maturity and long-term API stability are not recorded as verified."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "1.2.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "1.2.0", "lts": null, "tracked_majors": [{"major": "1", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You write Python-flavoured AI kernels for CPU and GPU targets and want compiled performance without leaving a Python-like syntax."
@@ -40,18 +40,19 @@ fit:
 relationships:
   - {"target_id": "tech:python", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Mojo is a Python superset for compiled accelerator code; ordinary Python remains the general scripting and ML ecosystem default.", "status": "verified", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:rust", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Rust offers ownership and zero-cost systems performance; Mojo borrows ownership ideas inside a Python-like language for AI workloads.", "status": "verified", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:cuda", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Mojo targets GPU programming for accelerators such as NVIDIA GPUs programmed through CUDA.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Mojo compiles and runs local native code through the Modular toolchain; verify SDK licence terms before production or redistribution use."}
 evidence:
   - {"id": "ev-001", "claim": "Official Mojo documentation describes Mojo as a Python superset language for AI developers with structs, explicit types, and GPU programming support.", "source_url": "https://docs.modular.com/mojo/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Modular's Mojo page presents Mojo as part of the Modular platform and SDK for building AI applications and accelerators.", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Mojo is fully open source under Apache License 2.0 per official Modular Mojo page. (accessed 2026-12-12).", "source_url": "https://www.modular.com/mojo", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 1.2.0 confirmed via Official Mojo releases page: 'Latest release: 1.2.0 (Oct 22, 2026)'; stable table lists Mojo v1.2.0 above v1.1.0/v1.0.0 (nightly 1.3.0.dev excluded). (accessed 2026-12-12).", "source_url": "https://docs.modular.com/mojo/changelog", "source_tier": "tier1_official_primary", "version_scope": "1.2.0", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mojo: license.spdx (source: https://www.modular.com/mojo).'
-    source_url: https://www.modular.com/mojo
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "The official Modular Mojo page presents Mojo as part of the Modular platform for building AI applications and accelerators."
+    source_url: "https://www.modular.com/mojo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Mojo SDK licence terms were not recorded as an SPDX identifier; license is left null until the current SDK terms are verified."
   - "Language maturity, API stability, and the exact latest stable Mojo release were not recorded; check Modular release notes before committing production code."

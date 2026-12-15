@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openshift"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Red Hat OpenShift"
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "Versioned enterprise platform releases (major.minor train); managed offerings roll per service and exact latest release is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: '5'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need an enterprise Kubernetes platform with supported installation/upgrades, Operators, integrated builds/CI, ingress routes, monitoring/logging, and policy controls."
@@ -84,6 +84,13 @@ relationships:
     conditions: "OpenShift clusters and platform resources can be provisioned/managed through cloud/IaC tooling and Kubernetes/OpenShift providers where supported."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:helm"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Helm charts deploy containerised applications onto OpenShift Kubernetes clusters."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -103,12 +110,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:openshift: license.spdx (source: https://www.openshift.com).'
-    source_url: https://www.openshift.com
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Red Hat OpenShift site presents OpenShift as an enterprise Kubernetes platform with managed and self-managed offerings."
+    source_url: "https://www.openshift.com"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:openshift: pricing.tiers (source: https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing).'
     source_url: https://www.redhat.com/en/technologies/cloud-computing/openshift/pricing
