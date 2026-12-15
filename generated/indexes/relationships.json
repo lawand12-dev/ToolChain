@@ -20475,6 +20475,29 @@
           "ev-001",
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:azure-cli",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud provider command-line interfaces: AWS CLI for AWS and Azure CLI for Azure.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The AWS CLI updates kubeconfig for an EKS cluster so kubectl can reach the Kubernetes API server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": []
@@ -21837,7 +21860,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:aws-cli",
+        "target_id": "tech:azure-cli",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are official cloud provider command-line interfaces: AWS CLI for AWS and Azure CLI for Azure.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-004"
+        ]
+      }
+    ]
   },
   "tech:azure-core": {
     "outgoing": [
@@ -22314,6 +22351,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript/TypeScript 3D engines for the web; Babylon.js bundles a broader engine and tooling stack while three.js is renderer-focused.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -22335,6 +22384,19 @@
         "conditions": "Babylon.js is a code-first WebGL engine from Microsoft; PlayCanvas centers a browser editor with an open-source runtime.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:threejs",
+        "target_id": "tech:babylonjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript/TypeScript 3D engines for the web; three.js is renderer-focused while Babylon.js bundles a broader engine and tooling stack.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       }
     ]
@@ -31997,6 +32059,18 @@
         "conditions": "Chart.js works with Vue apps directly or through community wrapper components.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript charting libraries; Chart.js uses a canvas-first API while ECharts emphasizes large dashboards and many chart types.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-006"
         ]
       }
     ],
@@ -53821,6 +53895,18 @@
     ],
     "incoming": [
       {
+        "source_id": "tech:podman",
+        "target_id": "tech:docker-compose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "podman compose runs a compose provider such as docker-compose against the local Podman socket.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
         "source_id": "tech:rsync",
         "target_id": "tech:docker-compose",
         "relation": "works_with",
@@ -57510,7 +57596,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:chart-js",
+        "target_id": "tech:echarts",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript charting libraries; Chart.js uses a canvas-first API while ECharts emphasizes large dashboards and many chart types.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-001",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:echarts-for-react": {
     "outgoing": [
@@ -61160,7 +61260,8 @@
         "source_id": "tech:quill",
         "target_id": "tech:eventemitter3",
         "relation": "requires",
-        "status": "unknown",
+        "conditions": "The official quill package declares eventemitter3 as a runtime dependency.",
+        "status": "verified",
         "evidence_ids": [
           "ev-005"
         ]
@@ -67542,6 +67643,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:iceberg",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink jobs read and write Iceberg tables through the official Iceberg Flink integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": [
@@ -67553,6 +67665,18 @@
         "conditions": "Beam pipelines commonly execute on Apache Flink as a distributed runner for streaming transforms.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:iceberg",
+        "target_id": "tech:flink",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink reads and writes Iceberg tables through the official Iceberg Flink integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
         ]
       },
       {
@@ -85536,6 +85660,28 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Iceberg tables through the official Iceberg Spark runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
+      },
+      {
+        "target_id": "tech:flink",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink reads and writes Iceberg tables through the official Iceberg Flink integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
       }
     ],
     "incoming": [
@@ -85547,6 +85693,18 @@
         "conditions": "Both are open lakehouse table formats; DuckLake stores metadata in a SQL catalog database while Iceberg uses its own metadata files and catalogs.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:flink",
+        "target_id": "tech:iceberg",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Flink jobs read and write Iceberg tables through the official Iceberg Flink integration.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
         ]
       },
       {
@@ -95350,6 +95508,18 @@
         ]
       },
       {
+        "source_id": "tech:aws-cli",
+        "target_id": "tech:kubernetes",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "The AWS CLI updates kubeconfig for an EKS cluster so kubectl can reach the Kubernetes API server.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-005"
+        ]
+      },
+      {
         "source_id": "tech:balena",
         "target_id": "tech:kubernetes",
         "relation": "alternative_to",
@@ -98381,6 +98551,18 @@
         "conditions": "Vite serves Leaflet CSS/assets in frontend apps; tile layers still load from the chosen provider at runtime.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:mapbox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript web mapping libraries; Leaflet is open source with pluggable tile providers while Mapbox GL JS is tied to Mapbox services.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       }
     ],
@@ -105133,7 +105315,21 @@
         ]
       }
     ],
-    "incoming": []
+    "incoming": [
+      {
+        "source_id": "tech:leaflet",
+        "target_id": "tech:mapbox",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript web mapping libraries; Leaflet is open source with pluggable tile providers while Mapbox GL JS is tied to Mapbox services.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      }
+    ]
   },
   "tech:maplibre-gl": {
     "outgoing": [
@@ -140254,6 +140450,17 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:docker-compose",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "podman compose runs a compose provider such as docker-compose against the local Podman socket.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ],
     "incoming": [
@@ -159030,13 +159237,39 @@
       {
         "target_id": "tech:eventemitter3",
         "relation": "requires",
-        "status": "unknown",
+        "conditions": "The official quill package declares eventemitter3 as a runtime dependency.",
+        "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "target_id": "tech:tiptap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Quill provides an integrated WYSIWYG editor while Tiptap is headless and extension-based.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:tiptap",
+        "target_id": "tech:quill",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Tiptap is headless and extension-based while Quill provides an integrated WYSIWYG editor.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:yjs",
         "target_id": "tech:quill",
@@ -162887,6 +163120,18 @@
         "conditions": "Ships bundled TypeScript types for form values, resolvers, and field paths.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "target_id": "tech:zod",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Hook Form resolvers integrate schema validation libraries such as Zod through the resolver option.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       }
     ],
@@ -181020,6 +181265,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "source_id": "tech:iceberg",
+        "target_id": "tech:spark",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Spark reads and writes Iceberg tables through the official Iceberg Spark runtime.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-004"
+        ]
       }
     ]
   },
@@ -193038,6 +193295,18 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:babylonjs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript/TypeScript 3D engines for the web; three.js is renderer-focused while Babylon.js bundles a broader engine and tooling stack.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
@@ -193049,6 +193318,19 @@
         "conditions": "A-Frame is built on top of Three.js and renders scenes through it.",
         "evidence_ids": [
           "ev-002"
+        ]
+      },
+      {
+        "source_id": "tech:babylonjs",
+        "target_id": "tech:threejs",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript/TypeScript 3D engines for the web; Babylon.js bundles a broader engine and tooling stack while three.js is renderer-focused.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       },
       {
@@ -193780,9 +194062,34 @@
         "evidence_ids": [
           "ev-002"
         ]
+      },
+      {
+        "target_id": "tech:quill",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Tiptap is headless and extension-based while Quill provides an integrated WYSIWYG editor.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
       }
     ],
     "incoming": [
+      {
+        "source_id": "tech:quill",
+        "target_id": "tech:tiptap",
+        "relation": "alternative_to",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "Both are JavaScript rich-text editors; Quill provides an integrated WYSIWYG editor while Tiptap is headless and extension-based.",
+        "status": "conditional",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
+        ]
+      },
       {
         "source_id": "tech:yjs",
         "target_id": "tech:tiptap",
@@ -217873,6 +218180,19 @@
         "status": "verified",
         "evidence_ids": [
           "ev-005"
+        ]
+      },
+      {
+        "source_id": "tech:react-hook-form",
+        "target_id": "tech:zod",
+        "relation": "works_with",
+        "source_version_range": null,
+        "target_version_range": null,
+        "conditions": "React Hook Form resolvers integrate schema validation libraries such as Zod through the resolver option.",
+        "status": "verified",
+        "evidence_ids": [
+          "ev-002",
+          "ev-006"
         ]
       },
       {

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:polars
-record_revision: 1
+record_revision: 2
 kind: library
 name: "Polars"
 aliases: []
@@ -37,7 +37,7 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -130,12 +130,12 @@ evidence:
   - {id: ev-002, claim: "Official Polars documentation describes lazy frames, expressions, and Parquet and CSV scanning.", source_url: "https://docs.pola.rs/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.2.0 confirmed via PyPI JSON API: polars info.version = 2.2.0 (GitHub py-2.2.0 Latest release agrees). (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/polars/json", "source_tier": "tier1_official_primary", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2.2.0 confirmed via official source (wave-3 appendix research) (accessed 2026-12-12).", "source_url": "https://pypi.org/project/polars/", "source_tier": "tier1_official_primary", "version_scope": "2.2.0", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:polars: versions.tracked_majors (source: https://pypi.org/pypi/polars/json).'
-    source_url: https://pypi.org/pypi/polars/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official pola-rs/polars releases list py-2.2.0 as the latest stable release and publish the 2.x release history."
+    source_url: https://github.com/pola-rs/polars/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: "Official pola-rs/polars py-polars/pyproject.toml at tag py-2.2.0 declares numpy>=1.16.0 under extra \"numpy\"."
     source_url: https://github.com/pola-rs/polars/blob/py-2.2.0/py-polars/pyproject.toml
@@ -215,7 +215,6 @@ evidence:
     version_scope: null
     observed_at: "2026-12-13"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Polars API differences between Python and Rust bindings were not verified in this record."
 spec:
   package_ecosystem: "PyPI"
@@ -272,5 +271,3 @@ print(result)
 | :--- | :--- | :--- | :--- |
 | `ev-001` | GitHub repository | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
-
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Polars API differences between Python and Rust bindings were not verified in this record.

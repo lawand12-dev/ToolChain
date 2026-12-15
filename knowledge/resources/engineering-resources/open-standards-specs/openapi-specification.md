@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: resource:openapi-specification
-record_revision: 2
+record_revision: 3
 kind: engineering_resource
 name: OpenAPI Specification
 aliases:
@@ -51,7 +51,7 @@ software_status:
   note: OpenAPI Specification 3.2.1 is the latest GitHub release (2026-09-10, verified 2026-12-11); Apache-2.0 confirmed via GitHub license endpoint.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -136,6 +136,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: 3.2.x
   observed_at: '2026-12-11'
+- id: ev-003
+  claim: The official OpenAPI Initiative site publishes the normative OpenAPI Specification 3.2.1 document.
+  source_url: https://spec.openapis.org/oas/v3.2.1.html
+  source_tier: tier1_official_primary
+  version_scope: 3.2.1
+  observed_at: '2026-12-15'
 unknowns:
 - Generator/validator support for newer 3.2 features (e.g. querystring parameters, extended mime types) lags across tools; pin tool versions per project.
 spec:

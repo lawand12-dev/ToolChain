@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:react-hook-form"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "React Hook Form"
 aliases:
@@ -40,6 +40,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "requires", status: "verified", conditions: "React Hook Form is a React library: inputs are registered with React components through useForm hooks.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Ships bundled TypeScript types for form values, resolvers, and field paths.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:zod"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "React Hook Form resolvers integrate schema validation libraries such as Zod through the resolver option."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -49,21 +56,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "The react-hook-form/react-hook-form repository is the MIT-licensed React form library using uncontrolled inputs to minimise re-renders.", source_url: "https://github.com/react-hook-form/react-hook-form", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "React Hook Form official docs cover useForm/register/Controller, validation resolvers, field arrays, and devtools.", source_url: "https://react-hook-form.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms react-hook-form latest stable version 7.93.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/react-hook-form","source_tier":"tier2_registry_advisory","version_scope":"7.93.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:react-hook-form: versions.tracked_majors (source: https://registry.npmjs.org/react-hook-form).'
-    source_url: https://registry.npmjs.org/react-hook-form
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/react-hook-form). npm time: major 0 last published 2019-03-27; major 6 first published 2020-05-03; zero publishes since || npm time: major 1 last…'
-    source_url: https://registry.npmjs.org/react-hook-form
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official react-hook-form/react-hook-form release v7.93.0 confirms latest stable version 7.93.0 released 2026-12-05.", source_url: https://github.com/react-hook-form/react-hook-form/releases/tag/v7.93.0, source_tier: "tier1_official_primary", version_scope: "7.93.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official react-hook-form/releases list v7.93.0 as the latest stable release and publish the 7.x release history."
+    source_url: https://github.com/react-hook-form/react-hook-form/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official react-hook-form releases publish versioned tags and release notes for the 7.x line."
+    source_url: https://github.com/react-hook-form/react-hook-form/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "7.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Zod documentation describes Zod as a TypeScript-first schema validation library."
+    source_url: https://zod.dev
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not pinned in this revision; check react-hook-form releases."
   - "Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision."
 spec:
   package_ecosystem: npm
@@ -130,5 +142,3 @@ export function SignupForm() {
 |:---|:---|:---|:---|
 | `ev-001` | The react-hook-form/react-hook-form repository is the MIT-licensed React form library using uncontrolled inputs to minimise re-renders. | https://github.com/react-hook-form/react-hook-form | 2026-12-11 |
 | `ev-002` | React Hook Form official docs cover useForm/register/Controller, validation resolvers, field arrays, and devtools. | https://react-hook-form.com/docs | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not pinned in this revision; check react-hook-form releases. Resolver package versions for specific schema libraries (Zod/Yup/etc.) were not pinned in this revision.

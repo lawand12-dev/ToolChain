@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:threejs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Three.js"
 aliases: []
@@ -29,7 +29,7 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Vite serves and bundles Three.js applications with HMR and static asset handling.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Three.js npm packages expose TypeScript types used by TypeScript render code.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:babylonjs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript/TypeScript 3D engines for the web; three.js is renderer-focused while Babylon.js bundles a broader engine and tooling stack."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,11 +64,16 @@ security:
 evidence:
   - {id: "ev-001", claim: "Three.js is distributed under the MIT License in the mrdoob/three repository on GitHub.", source_url: "https://github.com/mrdoob/three/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Three.js documentation and manual cover scenes, cameras, lights, geometry, materials, loaders, and the WebGL renderer.", source_url: "https://threejs.org/manual/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms three latest stable version 0.187.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/three","source_tier":"tier2_registry_advisory","version_scope":"0.187.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/three", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/three", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official mrdoob/three.js release r187 confirms latest stable release r187 (npm 0.187.0) published 2026-10-30.", source_url: https://github.com/mrdoob/three.js/releases/tag/r187, source_tier: "tier1_official_primary", version_scope: "0.187.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official mrdoob/three.js releases list r187 as the latest stable release and publish the r-series release history.", source_url: https://github.com/mrdoob/three.js/releases, source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official mrdoob/three.js releases publish versioned r-series tags and release notes.", source_url: https://github.com/mrdoob/three.js/releases, source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official Babylon.js documentation describes Babylon.js as an open-source web rendering engine."
+    source_url: https://doc.babylonjs.com/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Three.js releases."
   - "WebGPU renderer maturity per release was not pinned in this revision."
 spec:
   package_ecosystem: "npm"
@@ -129,5 +141,3 @@ renderer.setAnimationLoop(() => {
 |:---|:---|:---|:---|
 | `ev-001` | Three.js is distributed under the MIT License in the mrdoob/three repository on GitHub. | https://github.com/mrdoob/three/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Three.js documentation and manual cover scenes, cameras, lights, geometry, materials, loaders, and the WebGL renderer. | https://threejs.org/manual/ | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Three.js releases. WebGPU renderer maturity per release was not pinned in this revision.

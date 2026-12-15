@@ -1,8 +1,12 @@
 {
-  "generated_at": "2026-12-15T10:46:01.000Z",
+  "generated_at": "2026-12-15T10:51:51.000Z",
   "recently_verified": [
     {
       "id": "mcp:github-mcp-server",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "resource:openapi-specification",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -11,6 +15,14 @@
     },
     {
       "id": "tech:argo-cd",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:aws-cli",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:babylonjs",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -34,6 +46,14 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:fastapi",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:flink",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:fluxcd",
       "last_verified_at": "2026-12-15"
     },
@@ -43,6 +63,10 @@
     },
     {
       "id": "tech:helm",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:iceberg",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -66,6 +90,14 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:podman",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:polars",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:presto",
       "last_verified_at": "2026-12-15"
     },
@@ -78,6 +110,10 @@
       "last_verified_at": "2026-12-15"
     },
     {
+      "id": "tech:ruff",
+      "last_verified_at": "2026-12-15"
+    },
+    {
       "id": "tech:rust",
       "last_verified_at": "2026-12-15"
     },
@@ -87,6 +123,10 @@
     },
     {
       "id": "tech:sqlmap",
+      "last_verified_at": "2026-12-15"
+    },
+    {
+      "id": "tech:threejs",
       "last_verified_at": "2026-12-15"
     },
     {
@@ -1102,10 +1142,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:aws-cli",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:aws-sam",
       "last_verified_at": "2026-12-12"
     },
@@ -1179,10 +1215,6 @@
     },
     {
       "id": "tech:babel-loader",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:babylonjs",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -3058,10 +3090,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:fastapi",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:fastchat",
       "last_verified_at": "2026-12-12"
     },
@@ -3219,10 +3247,6 @@
     },
     {
       "id": "tech:flexsearch",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:flink",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -4003,10 +4027,6 @@
     },
     {
       "id": "tech:ib-insync",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:iceberg",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -6370,10 +6390,6 @@
       "last_verified_at": "2026-12-12"
     },
     {
-      "id": "tech:polars",
-      "last_verified_at": "2026-12-12"
-    },
-    {
       "id": "tech:polka",
       "last_verified_at": "2026-12-12"
     },
@@ -7431,10 +7447,6 @@
     },
     {
       "id": "tech:ruby-on-rails",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:ruff",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -8575,10 +8587,6 @@
     },
     {
       "id": "tech:three-stdlib",
-      "last_verified_at": "2026-12-12"
-    },
-    {
-      "id": "tech:threejs",
       "last_verified_at": "2026-12-12"
     },
     {
@@ -9831,10 +9839,6 @@
     },
     {
       "id": "resource:open-images",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "resource:openapi-specification",
       "last_verified_at": "2026-12-11"
     },
     {
@@ -11951,10 +11955,6 @@
     },
     {
       "id": "tech:plivo",
-      "last_verified_at": "2026-12-11"
-    },
-    {
-      "id": "tech:podman",
       "last_verified_at": "2026-12-11"
     },
     {

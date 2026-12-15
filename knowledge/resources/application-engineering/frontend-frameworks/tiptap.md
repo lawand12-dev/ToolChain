@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tiptap"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Tiptap"
 aliases:
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "verified", conditions: "Tiptap provides React bindings (@tiptap/react) with hooks for editor state and toolbar rendering.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "works_with", status: "conditional", conditions: "Tiptap ships Vue 3 bindings for building Vue rich-text editors with the same extension system.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:quill"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript rich-text editors; Tiptap is headless and extension-based while Quill provides an integrated WYSIWYG editor."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -61,13 +68,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "The ueberdosis/tiptap repository is the MIT-licensed headless rich-text editor framework built on ProseMirror.", source_url: "https://github.com/ueberdosis/tiptap", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Tiptap official docs describe extensions, nodes/marks/commands, framework integrations, and collaboration options.", source_url: "https://tiptap.dev/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @tiptap/core latest stable version 3.35.2 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@tiptap%2fcore","source_tier":"tier2_registry_advisory","version_scope":"3.35.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tiptap: versions.tracked_majors (source: https://registry.npmjs.org/%40tiptap%2Fcore).'
-    source_url: https://registry.npmjs.org/%40tiptap%2Fcore
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official ueberdosis/tiptap release v3.35.2 confirms latest stable version 3.35.2 released 2026-12-07.", source_url: https://github.com/ueberdosis/tiptap/releases/tag/v3.35.2, source_tier: "tier1_official_primary", version_scope: "3.35.2", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ueberdosis/tiptap releases list v3.35.2 as the latest stable release and publish the 3.x release history."
+    source_url: https://github.com/ueberdosis/tiptap/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Quill documentation describes Quill as a rich-text editor with an integrated WYSIWYG experience."
+    source_url: https://quilljs.com/docs/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:tiptap: pricing.tiers (source: https://tiptap.dev/pricing).'
     source_url: https://tiptap.dev/pricing
@@ -76,7 +89,6 @@ evidence:
     observed_at: "2026-12-14"
 unknowns:
   - "Which extensions are core-MIT vs paid Cloud/pro features changes over time; verify on tiptap.dev before adopting collaboration features."
-  - "Exact latest stable patch version was not pinned in this revision."
 spec:
   package_ecosystem: npm
   package_name: "@tiptap/core"
@@ -136,5 +148,3 @@ const editor = new Editor({
 |:---|:---|:---|:---|
 | `ev-001` | The ueberdosis/tiptap repository is the MIT-licensed headless rich-text editor framework built on ProseMirror. | https://github.com/ueberdosis/tiptap | 2026-12-11 |
 | `ev-002` | Tiptap official docs describe extensions, nodes/marks/commands, framework integrations, and collaboration options. | https://tiptap.dev/docs | 2026-12-11 |
-
-**Unknowns:** Which extensions are core-MIT vs paid Cloud/pro features changes over time; verify on tiptap.dev before adopting collaboration features. Exact latest stable patch version was not pinned in this revision.

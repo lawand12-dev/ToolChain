@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:podman"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Podman"
 aliases: ["podman", "Podman Engine"]
@@ -40,7 +40,7 @@ software_status:
   note: "Actively maintained container engine; v6.2.1 verified on 2026-12-11. Canonical repo is podman-container-tools/podman."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
@@ -82,6 +82,13 @@ relationships:
     conditions: "Podman can generate and play Kubernetes pod YAML (podman generate kube / podman kube play) for local development against cluster manifests."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:docker-compose"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "podman compose runs a compose provider such as docker-compose against the local Podman socket."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -101,6 +108,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "6.x"
     observed_at: "2026-12-11"
+  - id: "ev-003"
+    claim: "Official containers/podman releases list v6.2.1 as the latest stable release and publish the 6.x release history."
+    source_url: https://github.com/containers/podman/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Podman documentation states podman compose runs Compose workloads through an external compose provider such as docker-compose."
+    source_url: https://docs.podman.io/en/latest/markdown/podman-compose.1.html
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact distro package version lag behind upstream v6.2.1 varies by distribution release cadence and is not tracked here."
 spec:

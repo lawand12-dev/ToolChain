@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ruff"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Ruff"
 aliases: ["astral-ruff", "ruff-linter", "ruff-formatter"]
@@ -42,11 +42,11 @@ software_status:
   note: "Pre-1.0 SemVer with rapid releases and broad rule coverage (800+ rules); v0.17.3 verified on 2026-12-01."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "0.17.3"
+  latest_stable: "0.17.7"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2022-08-27"}]
   lts: null
 fit:
@@ -116,18 +116,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "0.17.x"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/ruff/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/ruff/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
+  - id: "ev-005"
+    claim: "Official astral-sh/ruff release 0.17.7 confirms latest stable version 0.17.7 released 2026-12-10."
+    source_url: https://github.com/astral-sh/ruff/releases/tag/0.17.7
+    source_tier: "tier1_official_primary"
+    version_scope: "0.17.7"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official astral-sh/ruff releases list 0.17.7 as the latest stable release and publish the 0.x release history."
+    source_url: https://github.com/astral-sh/ruff/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact timeline for a 1.0.0 stabilization release and future custom rule plugin support remains unconfirmed."
 spec:

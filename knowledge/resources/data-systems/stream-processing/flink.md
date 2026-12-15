@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:flink
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache Flink"
 aliases: ["Flink"]
@@ -36,13 +36,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.3.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Unbounded streams need event-time windows, watermarks, and checkpointed state restored after failures.", evidence_ids: ["ev-002"]}
@@ -54,6 +54,13 @@ fit:
 relationships:
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Flink streaming jobs commonly consume and produce partitioned Kafka topics as sources and sinks.", evidence_ids: ["ev-002"]}
   - {target_id: tech:apache-pulsar, relation: works_with, status: conditional, conditions: "Flink connectors read and write Pulsar topics for stream processing pipelines.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:iceberg"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Flink jobs read and write Iceberg tables through the official Iceberg Flink integration."
+    status: "verified"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -67,8 +74,13 @@ evidence:
   - {id: ev-001, claim: "Apache Flink GitHub repository publishes Flink under the Apache License 2.0.", source_url: "https://github.com/apache/flink", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Flink documentation describes DataStream jobs, streaming SQL, checkpoints, and deployment options.", source_url: "https://nightlies.apache.org/flink/flink-docs/stable/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.3.1 confirmed via Official Apache Flink downloads page: 'Apache Flink 2.3.1 is the latest stable release'. (accessed 2026-12-12).", "source_url": "https://flink.apache.org/downloads/", "source_tier": "tier1_official_primary", "version_scope": "2.3.1", "observed_at": "2026-12-12"}
+  - id: "ev-004"
+    claim: "Official Apache Iceberg documentation describes reading and writing Iceberg tables from Apache Flink."
+    source_url: https://iceberg.apache.org/docs/latest/flink/
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Flink connector versions and managed service offerings were not verified in this record."
 spec:
   interface: "daemon"
@@ -120,5 +132,3 @@ CREATE TABLE orders (
 | :--- | :--- | :--- | :--- |
 | `ev-001` | GitHub repository | Official source | 2026-12-11 |
 | `ev-002` | Official documentation | Official docs | 2026-12-11 |
-
-**Unknowns:** Exact latest stable version not verified in this record; versions.latest_stable is intentionally null. Flink connector versions and managed service offerings were not verified in this record.

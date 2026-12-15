@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:babylonjs"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Babylon.js"
 aliases: ["BabylonJS"]
@@ -29,11 +29,11 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
-  latest_stable: "9.39.0"
+  latest_stable: "9.40.0"
   tracked_majors: [{"major": "9", "status": "current", "released_at": "2026-03-26"}]
   lts: null
 fit:
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Vite serves and bundles Babylon.js applications during development and production builds.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:typescript", relation: "works_with", status: "verified", conditions: "Babylon.js core packages ship TypeScript definitions for scenes, meshes, and the engine.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:threejs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript/TypeScript 3D engines for the web; Babylon.js bundles a broader engine and tooling stack while three.js is renderer-focused."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,11 +64,16 @@ security:
 evidence:
   - {id: "ev-001", claim: "Babylon.js is distributed under the Apache License 2.0 in the BabylonJS/Babylon.js repository on GitHub.", source_url: "https://github.com/BabylonJS/Babylon.js/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Babylon.js documentation covers the engine, scene graph, cameras, lights, meshes, physics, GUI, and the Inspector.", source_url: "https://doc.babylonjs.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @babylonjs/core latest stable version 9.39.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@babylonjs%2fcore","source_tier":"tier2_registry_advisory","version_scope":"9.39.0","observed_at":"2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (9) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40babylonjs%2Fcore", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-003", claim: "Official BabylonJS/Babylon.js release 9.40.0 confirms latest stable version 9.40.0 released 2026-12-14.", source_url: https://github.com/BabylonJS/Babylon.js/releases/tag/9.40.0, source_tier: "tier1_official_primary", version_scope: "9.40.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official BabylonJS/Babylon.js releases list 9.40.0 as the latest stable release and publish the 9.x release history.", source_url: https://github.com/BabylonJS/Babylon.js/releases, source_tier: "tier1_official_primary", version_scope: "9.x", observed_at: "2026-12-15"}
+  - {id: "ev-005", claim: "Official BabylonJS/Babylon.js releases publish versioned tags and release notes for the 9.x line.", source_url: https://github.com/BabylonJS/Babylon.js/releases, source_tier: "tier1_official_primary", version_scope: "9.x", observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official three.js manual describes three.js as a JavaScript 3D library for WebGL rendering."
+    source_url: https://threejs.org/manual/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not verified in this revision; check the official Babylon.js releases."
   - "WebGPU native module maturity per release was not pinned in this revision."
 spec:
   package_ecosystem: "npm"
@@ -129,5 +141,3 @@ engine.runRenderLoop(() => scene.render());
 |:---|:---|:---|:---|
 | `ev-001` | Babylon.js is distributed under the Apache License 2.0 in the BabylonJS/Babylon.js repository on GitHub. | https://github.com/BabylonJS/Babylon.js/blob/HEAD/LICENSE | 2026-12-11 |
 | `ev-002` | Official Babylon.js documentation covers the engine, scene graph, cameras, lights, meshes, physics, GUI, and the Inspector. | https://doc.babylonjs.com/ | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not verified in this revision; check the official Babylon.js releases. WebGPU native module maturity per release was not pinned in this revision.

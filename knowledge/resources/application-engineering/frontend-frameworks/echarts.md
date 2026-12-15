@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:echarts"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Apache ECharts"
 aliases:
@@ -54,26 +54,25 @@ evidence:
   - {id: "ev-001", claim: "Apache ECharts official site describes an open-source JavaScript visualization library with 20+ chart types and Canvas/SVG rendering.", source_url: "https://echarts.apache.org/en/index.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The apache/echarts repository contains the ECharts library source, examples, and release changelog.", source_url: "https://github.com/apache/echarts", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim": "echarts@6.1.0 (official apache/echarts package.json at tag 6.1.0) declares version 6.1.0.","source_url": "https://github.com/apache/echarts/blob/6.1.0/package.json","source_tier":"tier1_official_primary","version_scope":"6.1.0","observed_at": "2026-12-13"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:echarts: versions.tracked_majors (source: https://registry.npmjs.org/echarts).'
-    source_url: https://registry.npmjs.org/echarts
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-004"
+    claim: "Official apache/echarts releases list 6.1.0 as the latest stable release and publish the 6.x release history."
+    source_url: https://github.com/apache/echarts/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: "echarts@6.1.0 (official apache/echarts package.json at tag 6.1.0) depends on tslib 2.3.0."
     source_url: https://github.com/apache/echarts/blob/6.1.0/package.json
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/echarts). npm time: major 2 last published 2015-11-07; major 4 first published 2018-01-16; zero publishes since || npm time: major 3 last publish…'
-    source_url: https://registry.npmjs.org/echarts
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - id: "ev-006"
+    claim: "Official apache/echarts release 6.1.0 was published 2026-05-19."
+    source_url: https://github.com/apache/echarts/releases/tag/6.1.0
+    source_tier: "tier1_official_primary"
+    version_scope: "6.1.0"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest patch version wording on the official site (6.1 live banner) vs npm was not pinned in this revision."
   - "Map/geo component data licensing for built-in world maps was not pinned in this revision."
 spec:
   package_ecosystem: npm
@@ -134,5 +133,3 @@ chart.setOption({
 |:---|:---|:---|:---|
 | `ev-001` | Apache ECharts official site describes an open-source JavaScript visualization library with 20+ chart types and Canvas/SVG rendering. | https://echarts.apache.org/en/index.html | 2026-12-11 |
 | `ev-002` | The apache/echarts repository contains the ECharts library source, examples, and release changelog. | https://github.com/apache/echarts | 2026-12-11 |
-
-**Unknowns:** Exact latest patch version wording on the official site (6.1 live banner) vs npm was not pinned in this revision. Map/geo component data licensing for built-in world maps was not pinned in this revision.

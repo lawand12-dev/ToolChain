@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:leaflet"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Leaflet"
 aliases:
@@ -39,6 +39,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Leaflet is commonly wrapped for React (for example via react-leaflet) when maps must follow component state.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Vite serves Leaflet CSS/assets in frontend apps; tile layers still load from the chosen provider at runtime.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:mapbox"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript web mapping libraries; Leaflet is open source with pluggable tile providers while Mapbox GL JS is tied to Mapbox services."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -48,19 +55,25 @@ security:
 evidence:
   - {id: "ev-001", claim: "The Leaflet/Leaflet repository shows the BSD-2-Clause license for the Leaflet JavaScript mapping library.", source_url: "https://github.com/Leaflet/Leaflet", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Leaflet official reference/docs cover maps, tile layers, markers, GeoJSON layers, controls, and events for interactive web maps.", source_url: "https://leafletjs.com/reference.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms leaflet latest stable version 1.9.4 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/leaflet","source_tier":"tier2_registry_advisory","version_scope":"1.9.4","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:leaflet: versions.tracked_majors (source: https://registry.npmjs.org/leaflet).'
-    source_url: https://registry.npmjs.org/leaflet
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/leaflet). npm time: major 0 last published 2015-10-26; major 2 first published 2025-05-18; zero publishes since'
-    source_url: https://registry.npmjs.org/leaflet
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official Leaflet/Leaflet release v1.9.4 confirms latest stable version 1.9.4 released 2023-05-18.", source_url: https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4, source_tier: "tier1_official_primary", version_scope: "1.9.4", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Leaflet/Leaflet releases list v1.9.4 as the latest stable release and publish the 1.x release history."
+    source_url: https://github.com/Leaflet/Leaflet/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Leaflet/Leaflet releases publish versioned tags and release notes for the 1.x line."
+    source_url: https://github.com/Leaflet/Leaflet/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Mapbox GL JS documentation describes a client-side JavaScript library for interactive web maps."
+    source_url: https://docs.mapbox.com/mapbox-gl-js/guides/
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Tile-provider terms and pricing (for example hosted basemaps) are provider-specific and were not pinned in this revision."
   - "Leaflet 2.x packaging/module changes were not pinned; this revision describes the Leaflet 1.x line."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quill"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Quill"
 aliases:
@@ -41,8 +41,16 @@ relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Quill is used inside React via ref/effect wrappers that mount the editor and sync Delta content.", evidence_ids: ["ev-002"]}
   - target_id: tech:eventemitter3
     relation: requires
-    status: unknown
+    conditions: "The official quill package declares eventemitter3 as a runtime dependency."
+    status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:tiptap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript rich-text editors; Quill provides an integrated WYSIWYG editor while Tiptap is headless and extension-based."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -52,22 +60,27 @@ security:
 evidence:
   - {id: "ev-001", claim: "The quilljs/quill repository distributes Quill under the BSD 3-clause licence as an open-source WYSIWYG editor.", source_url: "https://github.com/quilljs/quill/blob/develop/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Quill official docs cover the Editor API, Delta format, modules/themes/formats, and framework integration starting points.", source_url: "https://quilljs.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms quill latest stable version 2.0.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/quill","source_tier":"tier2_registry_advisory","version_scope":"2.0.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:quill: versions.tracked_majors (source: https://registry.npmjs.org/quill).'
-    source_url: https://registry.npmjs.org/quill
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:quill: npm registry dependencies of quill@2.0.3: ^5.0.1 (source: https://registry.npmjs.org/quill).'
-    source_url: https://registry.npmjs.org/quill
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - {id: "ev-003", claim: "Official slab/quill release v2.0.3 confirms latest stable version 2.0.3 released 2024-11-30.", source_url: https://github.com/slab/quill/releases/tag/v2.0.3, source_tier: "tier1_official_primary", version_scope: "2.0.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official slab/quill releases list v2.0.3 as the latest stable release and publish the 2.x release history."
+    source_url: https://github.com/slab/quill/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "2.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The official quill package manifest at v2.0.3 declares eventemitter3 ^5.0.1 as a runtime dependency."
+    source_url: https://github.com/slab/quill/blob/v2.0.3/packages/quill/package.json
+    source_tier: "tier1_official_primary"
+    version_scope: "2.0.3"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Tiptap documentation describes Tiptap as a headless rich-text editor framework based on ProseMirror."
+    source_url: https://tiptap.dev/docs
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
   - "Maintenance cadence of the upstream Quill 2.x line vs community forks was not pinned in this revision."
-  - "Exact latest stable patch version was not pinned; check quilljs/quill releases."
 spec:
   package_ecosystem: npm
   package_name: quill
@@ -124,5 +137,3 @@ quill.setContents([{ insert: "Hello Quill\n" }]);
 |:---|:---|:---|:---|
 | `ev-001` | The quilljs/quill repository distributes Quill under the BSD 3-clause licence as an open-source WYSIWYG editor. | https://github.com/quilljs/quill/blob/develop/LICENSE | 2026-12-11 |
 | `ev-002` | Quill official docs cover the Editor API, Delta format, modules/themes/formats, and framework integration starting points. | https://quilljs.com/docs/ | 2026-12-11 |
-
-**Unknowns:** Maintenance cadence of the upstream Quill 2.x line vs community forks was not pinned in this revision. Exact latest stable patch version was not pinned; check quilljs/quill releases.

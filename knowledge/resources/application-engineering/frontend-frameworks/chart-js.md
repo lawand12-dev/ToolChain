@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chart-js"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Chart.js"
 aliases:
@@ -39,6 +39,13 @@ fit:
 relationships:
   - {target_id: "tech:react", relation: "works_with", status: "conditional", conditions: "Chart.js is framework-agnostic and commonly wrapped (react-chartjs-2) inside React components.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vue", relation: "works_with", status: "conditional", conditions: "Chart.js works with Vue apps directly or through community wrapper components.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:echarts"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript charting libraries; Chart.js uses a canvas-first API while ECharts emphasizes large dashboards and many chart types."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: "npm"
@@ -48,21 +55,26 @@ security:
 evidence:
   - {id: "ev-001", claim: "Chart.js official docs state it is open-source under the permissive MIT license with built-in TypeScript typings.", source_url: "https://www.chartjs.org/docs/latest/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The chartjs/Chart.js repository contains the library source, docs, and release history for the canvas charting library.", source_url: "https://github.com/chartjs/Chart.js", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms chart.js latest stable version 4.6.3 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/chart.js","source_tier":"tier2_registry_advisory","version_scope":"4.6.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chart-js: versions.tracked_majors (source: https://registry.npmjs.org/chart.js).'
-    source_url: https://registry.npmjs.org/chart.js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/chart.js). npm time: major 1 last published 2016-04-05; major 3 first published 2020-03-12; zero publishes since || npm time: major 2 last publis…'
-    source_url: https://registry.npmjs.org/chart.js
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-14'
+  - {id: "ev-003", claim: "Official chartjs/Chart.js release v4.6.3 confirms latest stable version 4.6.3 released 2026-12-06.", source_url: https://github.com/chartjs/Chart.js/releases/tag/v4.6.3, source_tier: "tier1_official_primary", version_scope: "4.6.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official chartjs/Chart.js releases list v4.6.3 as the latest stable release and publish the 4.x release history."
+    source_url: https://github.com/chartjs/Chart.js/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official chartjs/Chart.js releases publish versioned tags and migration notes for the 4.x line."
+    source_url: https://github.com/chartjs/Chart.js/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "The official Apache ECharts site describes ECharts as an open-source JavaScript visualization library."
+    source_url: https://echarts.apache.org/en/index.html
+    source_tier: "tier1_official_primary"
+    version_scope: "rolling"
+    observed_at: "2026-12-15"
 unknowns:
-  - "Exact latest stable patch version was not pinned in this revision; check chartjs/Chart.js releases."
   - "V4 plugin ecosystem maturity for niche chart types was not pinned in this revision."
 spec:
   package_ecosystem: npm
@@ -122,5 +134,3 @@ new Chart(document.getElementById("chart")!, {
 |:---|:---|:---|:---|
 | `ev-001` | Chart.js official docs state it is open-source under the permissive MIT license with built-in TypeScript typings. | https://www.chartjs.org/docs/latest/ | 2026-12-11 |
 | `ev-002` | The chartjs/Chart.js repository contains the library source, docs, and release history for the canvas charting library. | https://github.com/chartjs/Chart.js | 2026-12-11 |
-
-**Unknowns:** Exact latest stable patch version was not pinned in this revision; check chartjs/Chart.js releases. V4 plugin ecosystem maturity for niche chart types was not pinned in this revision.

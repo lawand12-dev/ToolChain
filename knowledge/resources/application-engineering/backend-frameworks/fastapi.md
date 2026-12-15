@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fastapi"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "FastAPI"
 aliases:
@@ -56,11 +56,11 @@ software_status:
   note: "Pre-1.0 SemVer (0.11x) with wide production adoption; built on Starlette and Pydantic v2."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: "semver"
-  latest_stable: "0.117.0"
+  latest_stable: "0.168.1"
   tracked_majors: [{"major": "0", "status": "current", "released_at": "2018-12-08"}]
   lts: null
 fit:
@@ -190,78 +190,78 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "current"
     observed_at: "2026-12-11"
-  - id: ev-005
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-006
-    claim: "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:anyio for tech:fastapi: PyPI requires_dist of fastapi@0.168.0: anyio>=4.1.0 (source: https://pypi.org/pypi/fastapi/json).'
-    source_url: https://pypi.org/pypi/fastapi/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pydantic>=1.7.4,!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0 as a core dependency."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares httpx >=0.23.0,<1.0.0 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares jinja2 >=3.1.5 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-011
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares python-multipart >=0.0.18 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-012
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares email-validator >=2.0.0 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-013
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares uvicorn[standard] >=0.12.0 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-014
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pydantic-settings >=2.0.0 under extra \"standard\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-015
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares itsdangerous >=1.1.0 under extra \"all\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-016
-    claim: "Official fastapi/fastapi pyproject.toml at tag 0.117.0 declares pyyaml >=5.3.1 under extra \"all\"."
-    source_url: https://github.com/fastapi/fastapi/blob/0.117.0/pyproject.toml
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-005"
+    claim: "Official fastapi/fastapi release 0.168.1 confirms latest stable version 0.168.1 released 2026-12-14."
+    source_url: https://github.com/fastapi/fastapi/releases/tag/0.168.1
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official fastapi/fastapi releases list 0.168.1 as the latest stable release and publish the 0.x release history."
+    source_url: https://github.com/fastapi/fastapi/releases
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares anyio>=4.1.0 as a core dependency."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares pydantic>=2.9.0 as a core dependency."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares httpx >=0.23.0,<1.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares jinja2 >=3.1.5 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-011"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares python-multipart >=0.0.18 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-012"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares email-validator >=2.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-013"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares uvicorn[standard] >=0.12.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-014"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares pydantic-settings >=2.0.0 under extra \"standard\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-015"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares itsdangerous >=1.1.0 under extra \"all\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
+  - id: "ev-016"
+    claim: "The official fastapi/fastapi pyproject.toml at tag 0.168.1 declares pyyaml >=5.3.1 under extra \"all\"."
+    source_url: https://github.com/fastapi/fastapi/blob/0.168.1/pyproject.toml
+    source_tier: "tier1_official_primary"
+    version_scope: "0.168.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact 1.0.0 stable release timing remains unannounced despite long-standing production usage of 0.11x versions."
 spec:
