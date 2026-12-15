@@ -742,8 +742,20 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
   const missing = ids.filter((_, idx) => !source.records.some((r) => r.id === resolved[idx]));
   const result = compareResources(source.records, known.slice(0, 5), dimensions);
   if (dimensions && !(dimensions.length === 1 && dimensions[0] === "auto")) {
+    const allowed = new Set<string>([
+      ...COMPARE_DIMENSION_CATALOG.defaults,
+      ...new Set(
+        result.records.flatMap((r) =>
+          Object.hasOwn(COMPARE_DIMENSION_CATALOG.kind_extras, r.kind)
+            ? (COMPARE_DIMENSION_CATALOG.kind_extras[r.kind] ?? [])
+            : [],
+        ),
+      ),
+    ]);
     const unknown = dimensions.filter(
       (d) =>
+        d !== "auto" &&
+        !allowed.has(d) &&
         !result.records.some((record) => {
           const v = readPath(record, d);
           return v !== undefined && v !== null;
@@ -753,12 +765,7 @@ export function compareResourcesTool(source: CatalogSource, ids: string[], dimen
       return {
         error_code: "UNKNOWN_DIMENSION" as const,
         unknown_dimensions: unknown,
-        available_dimensions: [
-          ...COMPARE_DIMENSION_CATALOG.defaults,
-          ...new Set(
-            result.records.flatMap((r) => COMPARE_DIMENSION_CATALOG.kind_extras[r.kind] ?? []),
-          ),
-        ],
+        available_dimensions: [...allowed],
         ids: result.ids,
         identity: [],
         dimensions: [],

@@ -118,6 +118,10 @@ export function getClientIp(request: Request): string {
   }
   const cf = request.headers.get("cf-connecting-ip")?.trim();
   if (cf) return cf;
+  // No platform proxy headers: every such client shares one fail-closed
+  // bucket. Deployments must run behind a proxy that sets
+  // x-forwarded-for/cf-connecting-ip (Vercel does; the self-hosted serve.ts
+  // adapter overwrites x-forwarded-for with the socket address).
   return "unknown";
 }
 

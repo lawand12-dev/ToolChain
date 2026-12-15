@@ -113,7 +113,7 @@ describe("tool profile registration", () => {
     expect(() => inputSchema?.["ecosystem"]?.parse("gradle")).toThrow();
   });
 
-  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core, resources/prompts untouched", () => {
+  it("registers only the 7 core tools under TOOLCHAIN_PROFILE=core; prompts gated on their tools", () => {
     const { server, tools, resources, prompts } = capturingServer();
     registerTools(server, emptySource, { env: { TOOLCHAIN_PROFILE: "core" } });
     expect(tools).toEqual([
@@ -128,7 +128,9 @@ describe("tool profile registration", () => {
     expect(tools).not.toContain("check_compatibility");
     expect(tools).not.toContain("context_pack");
     expect(resources).toHaveLength(7);
-    expect(prompts).toHaveLength(3);
+    // Every prompt workflow names a full-profile tool, so the core profile
+    // must not advertise prompts that would call unregistered tools.
+    expect(prompts).toHaveLength(0);
   });
 });
 

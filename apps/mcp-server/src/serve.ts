@@ -9,7 +9,12 @@
 import { createServer } from "node:http";
 import { GET, OPTIONS, POST } from "./http";
 
-const port = Number(process.env["PORT"] ?? 8787);
+const rawPort = process.env["PORT"] ?? "8787";
+const port = Number(rawPort);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  process.stderr.write(`Invalid PORT "${rawPort}": expected an integer between 1 and 65535\n`);
+  process.exit(1);
+}
 const host = process.env["CATALOG_API_HOST"] ?? "127.0.0.1";
 
 const server = createServer(async (req, res) => {

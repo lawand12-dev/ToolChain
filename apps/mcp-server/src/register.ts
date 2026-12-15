@@ -336,6 +336,9 @@ export function registerTools(
     (server.registerTool as (...args: unknown[]) => unknown)(name, config, handler);
   }) as McpServer["registerTool"];
 
+  // Prompts direct agents through tools; each registration below is guarded
+  // by the full-profile tools its workflow names (see enabledTools checks).
+
   registerTool(
     "list_taxonomy",
     {
@@ -908,18 +911,26 @@ export function registerTools(
         configured_tools: z
           .array(
             z.looseObject({
-              name: z.string(),
-              description: z.string().optional(),
+              name: z.string().max(200),
+              description: z.string().max(5000).optional(),
               inputSchema: z.unknown().optional(),
               annotations: z.unknown().optional(),
             }),
           )
+          .max(100)
           .optional(),
         pinned_tools: z
-          .array(z.looseObject({ name: z.string(), fingerprint: z.string() }))
+          .array(z.looseObject({ name: z.string().max(200), fingerprint: z.string().max(500) }))
+          .max(100)
           .optional(),
         peer_servers: z
-          .array(z.looseObject({ id: z.string(), tools: z.array(z.string()) }))
+          .array(
+            z.looseObject({
+              id: z.string().max(200),
+              tools: z.array(z.string().max(200)).max(100),
+            }),
+          )
+          .max(20)
           .optional(),
         max_tokens: z.number().int().min(500).max(20000).optional(),
       },
@@ -986,7 +997,7 @@ export function registerTools(
         "Audit MCP client config contents for plaintext secrets, shell commands, unpinned servers. Secrets masked, names only.",
       inputSchema: {
         configs: z
-          .array(z.looseObject({ path: z.string(), content: z.string() }))
+          .array(z.looseObject({ path: z.string().max(500), content: z.string().max(1_000_000) }))
           .min(1)
           .max(20),
         cwd: z.string().optional(),
@@ -1134,8 +1145,8 @@ export function registerTools(
     {
       description: "Audit manifests for EOL, licenses, conflicts.",
       inputSchema: {
-        filename: z.string().optional(),
-        content: z.string().optional(),
+        filename: z.string().max(200).optional(),
+        content: z.string().max(1_000_000).optional(),
         dependencies: z.record(z.string(), z.string()).optional(),
         ecosystem: z
           .enum(["npm", "pypi", "cargo", "golang", "ruby", "maven", "unknown"])
@@ -1313,7 +1324,11 @@ export function registerTools(
         {
           uri: uri.href,
           mimeType: "application/json",
-          text: JSON.stringify(decorate(getPlaybookTool(source, { slug: String(slug) })), null, 2),
+          text: JSON.stringify(
+            decorate(getPlaybookTool(source, { slug: String(slug), detail: "full" })),
+            null,
+            2,
+          ),
         },
       ],
     }),
@@ -1352,98 +1367,101 @@ export function registerTools(
   );
 
   // 3 Reusable MCP Prompts with argument autocompletion
-  server.registerPrompt(
-    "audit-stack",
-    {
-      description:
-        "Guide an agent through auditing a project manifest for EOL majors, license risks, compatibility conflicts, and relevant playbooks.",
-      argsSchema: {
-        manifest_filename: z.string().optional(),
-        focus: z.string().optional(),
-      },
-    },
-    async ({ manifest_filename, focus }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text: [
-              `Audit this repository's ${manifest_filename ?? "package.json / pyproject.toml / Cargo.toml / go.mod"} using ToolChain MCP:`,
-              "1. Call `audit_project_manifest` with the manifest file content or dependency map.",
-              "2. For any EOL or maintenance dependency, call `get_resource` with `installed_version` to fetch migration guidance.",
-              "3. For every matched playbook slug, call `get_playbook` to surface production pitfalls and verification checklists.",
-              focus ? `4. Pay special attention to: ${focus}` : "",
-              "Report exact versions, primary-source URLs, explicit unknowns, and never auto-run install commands without confirmation.",
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          },
+  if (enabledTools.has("get_playbook"))
+    server.registerPrompt(
+      "audit-stack",
+      {
+        description:
+          "Guide an agent through auditing a project manifest for EOL majors, license risks, compatibility conflicts, and relevant playbooks.",
+        argsSchema: {
+          manifest_filename: z.string().optional(),
+          focus: z.string().optional(),
         },
-      ],
-    }),
-  );
+      },
+      async ({ manifest_filename, focus }) => ({
+        messages: [
+          {
+            role: "user",
+            content: {
+              type: "text",
+              text: [
+                `Audit this repository's ${manifest_filename ?? "package.json / pyproject.toml / Cargo.toml / go.mod"} using ToolChain MCP:`,
+                "1. Call `audit_project_manifest` with the manifest file content or dependency map.",
+                "2. For any EOL or maintenance dependency, call `get_resource` with `installed_version` to fetch migration guidance.",
+                "3. For every matched playbook slug, call `get_playbook` to surface production pitfalls and verification checklists.",
+                focus ? `4. Pay special attention to: ${focus}` : "",
+                "Report exact versions, primary-source URLs, explicit unknowns, and never auto-run install commands without confirmation.",
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            },
+          },
+        ],
+      }),
+    );
 
-  server.registerPrompt(
-    "prepare-project",
-    {
-      description:
-        "Generate a deterministic stack blueprint, compare finalists, and attach relevant problem playbooks before scaffolding code.",
-      argsSchema: {
-        description: z.string(),
-        languages: z.string().optional(),
-        constraints: z.string().optional(),
-      },
-    },
-    async ({ description, languages, constraints }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text: [
-              `Prepare an evidence-backed architecture blueprint for: "${description}"`,
-              languages ? `Languages: ${languages}` : "",
-              constraints ? `Constraints: ${constraints}` : "",
-              "Workflow:",
-              "1. Call `prepare_project_blueprint` with the project description, languages, and constraints.",
-              "2. Call `compare_resources` on the top 2-3 candidates for any contested layer (never crown a universal winner).",
-              "3. Call `get_playbook` for matching architectural risks (auth, RLS, pooling, billing, RAG, migrations).",
-              "4. Summarize decisions, version pins, security boundaries, and unresolved questions with primary-source URLs.",
-            ]
-              .filter(Boolean)
-              .join("\n"),
-          },
+  if (enabledTools.has("prepare_project_blueprint") && enabledTools.has("get_playbook"))
+    server.registerPrompt(
+      "prepare-project",
+      {
+        description:
+          "Generate a deterministic stack blueprint, compare finalists, and attach relevant problem playbooks before scaffolding code.",
+        argsSchema: {
+          description: z.string(),
+          languages: z.string().optional(),
+          constraints: z.string().optional(),
         },
-      ],
-    }),
-  );
+      },
+      async ({ description, languages, constraints }) => ({
+        messages: [
+          {
+            role: "user",
+            content: {
+              type: "text",
+              text: [
+                `Prepare an evidence-backed architecture blueprint for: "${description}"`,
+                languages ? `Languages: ${languages}` : "",
+                constraints ? `Constraints: ${constraints}` : "",
+                "Workflow:",
+                "1. Call `prepare_project_blueprint` with the project description, languages, and constraints.",
+                "2. Call `compare_resources` on the top 2-3 candidates for any contested layer (never crown a universal winner).",
+                "3. Call `get_playbook` for matching architectural risks (auth, RLS, pooling, billing, RAG, migrations).",
+                "4. Summarize decisions, version pins, security boundaries, and unresolved questions with primary-source URLs.",
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            },
+          },
+        ],
+      }),
+    );
 
-  server.registerPrompt(
-    "compare-candidates",
-    {
-      description:
-        "Run a structured, evidence-first side-by-side comparison without crowning an arbitrary winner.",
-      argsSchema: {
-        first_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
-        second_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
-      },
-    },
-    async ({ first_id, second_id }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text: [
-              `Compare \`${first_id}\` and \`${second_id}\` using ToolChain MCP:`,
-              `1. Call \`compare_resources\` with ids: ["${first_id}", "${second_id}"].`,
-              `2. Call \`get_compatibility\` on both IDs to check shared integrations or conflicts.`,
-              "3. Present factual trade-offs, version posture, license/pricing models, and explicit unknowns. Do not declare a universal winner.",
-            ].join("\n"),
-          },
+  if (enabledTools.has("get_compatibility"))
+    server.registerPrompt(
+      "compare-candidates",
+      {
+        description:
+          "Run a structured, evidence-first side-by-side comparison without crowning an arbitrary winner.",
+        argsSchema: {
+          first_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
+          second_id: completable(z.string(), (val) => prefixComplete(resourceIds, val)),
         },
-      ],
-    }),
-  );
+      },
+      async ({ first_id, second_id }) => ({
+        messages: [
+          {
+            role: "user",
+            content: {
+              type: "text",
+              text: [
+                `Compare \`${first_id}\` and \`${second_id}\` using ToolChain MCP:`,
+                `1. Call \`compare_resources\` with ids: ["${first_id}", "${second_id}"].`,
+                `2. Call \`get_compatibility\` on both IDs to check shared integrations or conflicts.`,
+                "3. Present factual trade-offs, version posture, license/pricing models, and explicit unknowns. Do not declare a universal winner.",
+              ].join("\n"),
+            },
+          },
+        ],
+      }),
+    );
 }
