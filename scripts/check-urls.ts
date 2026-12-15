@@ -41,8 +41,9 @@ async function fetchCode(url: string): Promise<number> {
 
 export async function fetchWithRetry(url: string): Promise<number> {
   let code = await fetchCode(url);
-  if (code === 429 || code === 0 || code >= 500) {
-    await new Promise((r) => setTimeout(r, 1200));
+  for (const delayMs of [1200, 3500, 9000]) {
+    if (code !== 429 && code !== 0 && code < 500) break;
+    await new Promise((r) => setTimeout(r, delayMs));
     code = await fetchCode(url);
   }
   return code;
