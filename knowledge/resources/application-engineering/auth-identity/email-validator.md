@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:email-validator"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "email-validator"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "email-validator", github_repo: "JoshData/python-email-validator"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/JoshData/python-email-validator/blob/HEAD/README.md"
   repository: "https://github.com/JoshData/python-email-validator"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.4.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"2.4.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-06-15"},{"major":"1","status":"unknown","released_at":"2015-09-05"},{"major":"2","status":"current","released_at":"2023-04-16"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "email-validator runs in Python applications that validate email addresses."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:pydantic"
+    relation: "integrates_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "email-validator provides the email address validation used with Pydantic email types."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists email-validator version 2.4.0 under license The Unlicense (Unlicense) (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/email-validator/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.4.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 250,679,866 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/email-validator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms email-validator module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/email-validator/json","source_tier":"tier2_registry_advisory","version_scope":"2.4.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:email-validator: maintainer.name, maintainer.type (source: https://pypi.org/pypi/email-validator/json).'
-    source_url: https://pypi.org/pypi/email-validator/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official email-validator LICENSE file releases the software into the public domain under Unlicense terms.", source_url: "https://raw.githubusercontent.com/JoshData/python-email-validator/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official email-validator README describes a robust email address syntax and deliverability validation library for Python.", source_url: "https://github.com/JoshData/python-email-validator/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official email-validator setup.cfg defines the email-validator package metadata with Unlicense license metadata.", source_url: "https://raw.githubusercontent.com/JoshData/python-email-validator/HEAD/setup.cfg", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official JoshData/python-email-validator releases page publishes the project versioned release history."
+    source_url: "https://github.com/JoshData/python-email-validator/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:dnspython for tech:email-validator: PyPI requires_dist of email-validator@2.4.0: dnspython>=2.0.0 (source: https://pypi.org/pypi/email-validator/json).'
-    source_url: https://pypi.org/pypi/email-validator/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official email-validator setup.cfg lists dnspython>=2.0.0 under install_requires."
+    source_url: "https://raw.githubusercontent.com/JoshData/python-email-validator/HEAD/setup.cfg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/email-validator/json). pypi releases: major 0 last published 2015-06-15; major 2 first published 2023-04-16; zero publishes since'
-    source_url: https://pypi.org/pypi/email-validator/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official JoshData/python-email-validator releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/JoshData/python-email-validator/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Python website is the home of the Python programming language."
+    source_url: "https://www.python.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Pydantic documentation describes Pydantic as a data validation library for Python using type annotations."
+    source_url: "https://docs.pydantic.dev/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

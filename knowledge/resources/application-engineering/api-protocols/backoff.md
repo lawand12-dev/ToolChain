@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:backoff"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "backoff"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "backoff", github_repo: "litl/backoff"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://backoff.readthedocs.io/en/latest/getting-started.html"
   repository: "https://github.com/litl/backoff"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 2.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.2.1", lts: null, tracked_majors: [{"major": "2", "status": "current", "released_at": "2022-04-26"}]}
 fit:
   use_when:
@@ -42,24 +42,50 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:tenacity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "backoff and tenacity both decorate functions with retry and backoff strategies."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:requests"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "backoff decorators can wrap HTTP calls made with requests to add retry behaviour."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists backoff version 2.2.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/backoff/json", "source_tier": "tier2_registry_advisory", "version_scope": "2.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 143,287,052 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/backoff", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (2) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/backoff/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms backoff module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/backoff/json","source_tier":"tier2_registry_advisory","version_scope":"2.2.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:backoff: maintainer.name, maintainer.type (source: https://pypi.org/pypi/backoff/json).'
-    source_url: https://pypi.org/pypi/backoff/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in litl/backoff states MIT license terms for backoff.", source_url: "https://raw.githubusercontent.com/litl/backoff/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "2.2.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in litl/backoff describes backoff as providing function decoration for backoff and retry.", source_url: "https://raw.githubusercontent.com/litl/backoff/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official litl/backoff releases page publishes the version release history for backoff.", source_url: "https://github.com/litl/backoff/releases", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official pyproject.toml in litl/backoff at HEAD lists the backoff package metadata.", source_url: "https://raw.githubusercontent.com/litl/backoff/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "2.2.1", observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official litl/backoff repository is the project home of backoff."
+    source_url: "https://github.com/litl/backoff"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:python for tech:backoff: Search-driven official backoff docs (Getting Started): ''backoff requires Python 3.10 or newer.'' (source: https://backoff.readthedocs.io/en/latest/getting-started.html).'
-    source_url: https://backoff.readthedocs.io/en/latest/getting-started.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official backoff documentation states that backoff requires Python 3.10 or newer."
+    source_url: "https://backoff.readthedocs.io/en/latest/getting-started.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Tenacity documentation is the project home of the tenacity retry library."
+    source_url: "https://tenacity.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official requests documentation is the project home of the requests HTTP library."
+    source_url: "https://requests.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

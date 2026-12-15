@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:schema"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "schema"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "schema", github_repo: "keleshev/schema"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/keleshev/schema/blob/HEAD/README.rst"
   repository: "https://github.com/keleshev/schema"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.7.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.7.8", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2012-08-22"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:pydantic"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both validate data in Python; schema validates arbitrary Python data structures while Pydantic validates typed models with runtime parsing."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:jsonschema"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both validate data in Python; jsonschema validates JSON documents against JSON Schema while schema validates native Python structures."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists schema version 0.7.8 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/schema/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.7.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 22,813,256 PyPI downloads last month (pypistats.org); listed in Google Cloud preinstalled-libraries list (docs.cloud.google.com).", "source_url": "https://pypistats.org/packages/schema", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms schema module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/schema/json","source_tier":"tier2_registry_advisory","version_scope":"0.7.8","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:schema: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/schema/json).'
-    source_url: https://pypi.org/pypi/schema/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official schema setup.py at HEAD declares an MIT license for the schema package.", source_url: "https://raw.githubusercontent.com/keleshev/schema/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official keleshev/schema release v0.7.8 confirms schema version 0.7.8.", source_url: "https://github.com/keleshev/schema/releases/tag/v0.7.8", source_tier: "tier1_official_primary", version_scope: "0.7.8", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official schema pyproject.toml at HEAD declares the schema package build configuration.", source_url: "https://raw.githubusercontent.com/keleshev/schema/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official keleshev/schema repository publishes the schema source code."
+    source_url: "https://github.com/keleshev/schema"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:schema: README: ''**schema** is a library for validating Python data structures, such as those obtained from config-files, forms, external services or command-line parsing, converted from…'
-    source_url: https://raw.githubusercontent.com/keleshev/schema/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official schema README.rst describes schema as a library for validating Python data structures."
+    source_url: "https://raw.githubusercontent.com/keleshev/schema/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/keleshev/schema). README.rst: ''schema is a library for validating Python data structures, such as those obtained from config-files, forms, external services or command-l…'
     source_url: https://github.com/keleshev/schema
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Pydantic repository describes Pydantic as Python data validation using type hints with runtime parsing and JSON Schema generation."
+    source_url: "https://github.com/pydantic/pydantic"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official jsonschema repository describes jsonschema as an implementation of JSON Schema validation for Python."
+    source_url: "https://github.com/python-jsonschema/jsonschema"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

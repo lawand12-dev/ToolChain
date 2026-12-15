@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:chardet"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "chardet"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "chardet", github_repo: "chardet/chardet"}
 links:
   official_site: "https://chardet.readthedocs.io"
-  documentation: null
+  documentation: "https://chardet.readthedocs.io/en/latest/usage.html"
   repository: "https://github.com/chardet/chardet"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 7.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"7.7.0","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2006-12-23"},{"major":"2","status":"eol","released_at":"2012-10-01","snapshot_path":"knowledge/versions/tech-chardet/2.md","migration_url":"https://pypi.org/pypi/chardet/json"},{"major":"3","status":"eol","released_at":"2017-04-11","snapshot_path":"knowledge/versions/tech-chardet/3.md","migration_url":"https://pypi.org/pypi/chardet/json"},{"major":"4","status":"eol","released_at":"2020-12-10","snapshot_path":"knowledge/versions/tech-chardet/4.md","migration_url":"https://pypi.org/pypi/chardet/json"},{"major":"5","status":"eol","released_at":"2022-06-25","snapshot_path":"knowledge/versions/tech-chardet/5.md","migration_url":"https://pypi.org/pypi/chardet/json"},{"major":"6","status":"unknown","released_at":"2026-02-22"},{"major":"7","status":"current","released_at":"2026-03-04"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:requests"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "chardet detects text encodings so HTTP clients such as requests can decode responses correctly."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
+  - target_id: "tech:aiohttp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "chardet can detect encodings for async HTTP response decoding in aiohttp applications."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists chardet version 7.7.0 under license 0BSD (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/chardet/json", "source_tier": "tier2_registry_advisory", "version_scope": "7.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 174,288,684 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/chardet", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms chardet module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/chardet/json","source_tier":"tier2_registry_advisory","version_scope":"7.7.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:chardet: maintainer.name, maintainer.type (source: https://pypi.org/pypi/chardet/json).'
-    source_url: https://pypi.org/pypi/chardet/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in chardet/chardet states 0BSD license terms for chardet.", source_url: "https://raw.githubusercontent.com/chardet/chardet/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "7.7.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in chardet/chardet describes chardet as a universal character encoding detector.", source_url: "https://raw.githubusercontent.com/chardet/chardet/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml in chardet/chardet at HEAD lists the chardet package metadata.", source_url: "https://raw.githubusercontent.com/chardet/chardet/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "7.7.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official chardet/chardet repository is the project home of chardet."
+    source_url: "https://github.com/chardet/chardet"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://pypi.org/pypi/chardet/json). pypi releases: major 1 last published 2012-07-27; major 3 first published 2017-04-11; zero publishes since || pypi releases: major 2 la…'
-    source_url: https://pypi.org/pypi/chardet/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official chardet/chardet releases page publishes the version release history for chardet."
+    source_url: "https://github.com/chardet/chardet/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:chardet: README: ''chardet 7 is a ground-up, 0BSD-licensed rewrite of [chardet](https://github.com/chardet/chardet). Same package name, same public API — drop-in replacement for chardet…'
-    source_url: https://raw.githubusercontent.com/chardet/chardet/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in chardet/chardet at HEAD lists requires-python >=3.10 in its project metadata."
+    source_url: "https://raw.githubusercontent.com/chardet/chardet/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/chardet/chardet). README: ''Universal character encoding detector.'' and ''Same package name, same public API - drop-in replacement for chardet 5.x/6.x, just much faster an…'
     source_url: https://github.com/chardet/chardet
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official requests documentation is the project home of the requests HTTP library."
+    source_url: "https://requests.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official aiohttp documentation is the project home of the aiohttp HTTP library."
+    source_url: "https://docs.aiohttp.org/en/stable/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

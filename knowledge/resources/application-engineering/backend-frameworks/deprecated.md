@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deprecated"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Deprecated"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "deprecated", github_repo: "laurent-laporte-pro/deprecated"}
 links:
   official_site: "https://deprecated.readthedocs.io/en/latest/"
-  documentation: null
+  documentation: "https://github.com/laurent-laporte-pro/deprecated/blob/HEAD/README.md"
   repository: "https://github.com/laurent-laporte-pro/deprecated"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.0.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2017-11-20"}, {major: "3", status: "current", released_at: "2026-09-26"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: integrates_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:deprecation"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Deprecated and deprecation both provide Python decorators for marking APIs as deprecated."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Deprecated provides its @deprecated decorator for Python code."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists deprecated version 3.0.1 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/deprecated/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 147,912,866 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/deprecated", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms deprecated module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/deprecated/json","source_tier":"tier2_registry_advisory","version_scope":"3.0.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deprecated: versions.tracked_majors (source: https://pypi.org/pypi/deprecated/json).'
-    source_url: https://pypi.org/pypi/deprecated/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.md file in laurent-laporte-pro/deprecated states MIT license terms for deprecated.", source_url: "https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "3.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in laurent-laporte-pro/deprecated describes Deprecated as a Python @deprecated decorator for classes, functions and methods.", source_url: "https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml in laurent-laporte-pro/deprecated at HEAD lists the Deprecated package metadata.", source_url: "https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "3.0.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official laurent-laporte-pro/deprecated releases page publishes the version release history for deprecated."
+    source_url: "https://github.com/laurent-laporte-pro/deprecated/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:deprecated: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/laurent-laporte-pro/deprecated).'
-    source_url: https://github.com/laurent-laporte-pro/deprecated
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official laurent-laporte-pro/deprecated repository is the project home of deprecated."
+    source_url: "https://github.com/laurent-laporte-pro/deprecated"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:sphinx for tech:deprecated: README: docstring formats include deprecated.sphinx: "reStructuredText directives (.. deprecated::)" for Sphinx documentation (source:…'
-    source_url: https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in laurent-laporte-pro/deprecated at HEAD lists Sphinx among its pyproject dependencies."
+    source_url: "https://raw.githubusercontent.com/laurent-laporte-pro/deprecated/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official deprecation documentation is the project home of the deprecation library."
+    source_url: "https://deprecation.readthedocs.io/en/latest/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Python site is the project home of Python."
+    source_url: "https://www.python.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

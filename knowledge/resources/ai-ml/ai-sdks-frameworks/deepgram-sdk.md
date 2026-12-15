@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepgram-sdk"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Deepgram SDK"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@deepgram/sdk", github_repo: "deepgram/deepgram-js-sdk"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/deepgram/deepgram-js-sdk/blob/HEAD/README.md"
   repository: "https://github.com/deepgram/deepgram-js-sdk"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.23.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.23.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-05-04"},{"major":"1","status":"eol","released_at":"2021-07-08","snapshot_path":"knowledge/versions/tech-deepgram-sdk/1.md","migration_url":"https://registry.npmjs.org/%40deepgram%2Fsdk"},{"major":"2","status":"eol","released_at":"2023-05-15","snapshot_path":"knowledge/versions/tech-deepgram-sdk/2.md","migration_url":"https://registry.npmjs.org/%40deepgram%2Fsdk"},{"major":"3","status":"unknown","released_at":"2023-11-29"},{"major":"4","status":"unknown","released_at":"2025-05-05"},{"major":"5","status":"current","released_at":"2026-03-04"}]}
 fit:
   use_when:
@@ -43,29 +43,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@deepgram/sdk is the TypeScript SDK for Deepgram speech APIs in Node.js applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @deepgram/sdk version 5.23.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@deepgram%2fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "5.23.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,358,984 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deepgram%2Fsdk", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @deepgram/sdk module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40deepgram%2Fsdk","source_tier":"tier2_registry_advisory","version_scope":"5.23.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:deepgram-sdk: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40deepgram%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40deepgram%2Fsdk
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official deepgram-js-sdk LICENSE file states MIT License terms for the SDK.", source_url: "https://raw.githubusercontent.com/deepgram/deepgram-js-sdk/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official deepgram/deepgram-js-sdk release v5.23.0 confirms @deepgram/sdk version 5.23.0.", source_url: "https://github.com/deepgram/deepgram-js-sdk/releases/tag/v5.23.0", source_tier: "tier1_official_primary", version_scope: "5.23.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @deepgram/sdk package.json at HEAD declares the @deepgram/sdk package.", source_url: "https://raw.githubusercontent.com/deepgram/deepgram-js-sdk/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official deepgram/deepgram-js-sdk repository publishes the Deepgram JavaScript SDK source code."
+    source_url: "https://github.com/deepgram/deepgram-js-sdk"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:ws for tech:deepgram-sdk: npm registry dependencies of @deepgram/sdk@5.23.0: ^8.20.0 (source: https://registry.npmjs.org/%40deepgram%2Fsdk).'
-    source_url: https://registry.npmjs.org/%40deepgram%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @deepgram/sdk package.json at HEAD lists ws among its dependencies."
+    source_url: "https://raw.githubusercontent.com/deepgram/deepgram-js-sdk/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40deepgram%2Fsdk). npm time: major 0 last published 2021-05-11; major 2 first published 2023-05-15; zero publishes since || npm time: major 1 la…'
-    source_url: https://registry.npmjs.org/%40deepgram%2Fsdk
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official deepgram/deepgram-js-sdk releases page publishes the 5.x release history used for tracked majors."
+    source_url: "https://github.com/deepgram/deepgram-js-sdk/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Node.js repository describes Node.js as a cross-platform JavaScript runtime built on V8 and libuv."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

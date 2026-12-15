@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:express-session"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "express-session"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "express-session", github_repo: "expressjs/session"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/expressjs/session/blob/HEAD/README.md"
   repository: "https://github.com/expressjs/session"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.19.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.19.0", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2014-05-12"}]}
 fit:
   use_when:
@@ -42,38 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "express-session adds server-side session middleware to Express applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
   - target_id: tech:debug
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists express-session version 1.19.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/express-session", "source_tier": "tier2_registry_advisory", "version_scope": "1.19.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,560,870 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/express-session", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:express-session: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/session).'
-    source_url: https://github.com/expressjs/session
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official expressjs/session LICENSE contains the license text for express-session.", source_url: "https://raw.githubusercontent.com/expressjs/session/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official expressjs/session release v1.19.0 confirms latest stable express-session version 1.19.0.", source_url: "https://github.com/expressjs/session/releases/tag/v1.19.0", source_tier: "tier1_official_primary", version_scope: "1.19.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official expressjs/session repository hosts the express-session source code."
+    source_url: "https://github.com/expressjs/session"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:cookie for tech:express-session: npm registry dependencies of express-session@1.19.0: cookie ~0.7.2 (source: https://registry.npmjs.org/express-session).'
-    source_url: https://registry.npmjs.org/express-session
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official expressjs/session package.json declares a dependency on cookie for express-session."
+    source_url: "https://raw.githubusercontent.com/expressjs/session/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:express-session: npm registry dependencies of express-session@1.19.0: debug ~2.6.9 (source: https://registry.npmjs.org/express-session).'
-    source_url: https://registry.npmjs.org/express-session
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official expressjs/session package.json declares a dependency on debug for express-session."
+    source_url: "https://raw.githubusercontent.com/expressjs/session/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:express-session: versions.tracked_majors (source: https://github.com/expressjs/session/releases).'
-    source_url: https://github.com/expressjs/session/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official expressjs/session release v1.19.0 is a 1.x release of express-session used for tracked majors."
+    source_url: "https://github.com/expressjs/session/releases/tag/v1.19.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/session). npm registry express-session@1.19.0 (main/types/exports inspected) plus README for expressjs/session describing “Simple session middleware for…'
     source_url: https://github.com/expressjs/session

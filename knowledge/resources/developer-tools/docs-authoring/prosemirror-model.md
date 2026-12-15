@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:prosemirror-model"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "prosemirror-model"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "prosemirror-model"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://prosemirror.net/docs/ref/"
   repository: https://code.haverbeke.berlin/prosemirror/prosemirror-model
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.25.13 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.25.13", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2016-09-21"}, {major: "1", status: "current", released_at: "2017-10-13"}]}
 fit:
   use_when:
@@ -42,39 +42,46 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "prosemirror-model ships TypeScript type declarations for its document model API."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
   - target_id: tech:prosemirror-view
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists prosemirror-model version 1.25.13 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/prosemirror-model", "source_tier": "tier2_registry_advisory", "version_scope": "1.25.13", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 47,911,769 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/prosemirror-model", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms prosemirror-model module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/prosemirror-model","source_tier":"tier2_registry_advisory","version_scope":"1.25.13","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:prosemirror-model: maintainer.name, maintainer.type (source: https://registry.npmjs.org/prosemirror-model).'
-    source_url: https://registry.npmjs.org/prosemirror-model
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official prosemirror/prosemirror-model LICENSE contains the license text for prosemirror-model.", source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model/src/branch/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official prosemirror-model tag 1.25.13 confirms latest stable prosemirror-model version 1.25.13.", source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model/src/tag/1.25.13", source_tier: "tier1_official_primary", version_scope: "1.25.13", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official prosemirror/prosemirror-model package.json declares the package name prosemirror-model with type, main, module, and exports entry fields.", source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model/src/branch/main/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official prosemirror/prosemirror-model repository hosts the prosemirror-model source code."
+    source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: summary enriched from official page (source: https://code.haverbeke.berlin/prosemirror/prosemirror-model). README: ''This module implements ProseMirror''s document model, along with the mechanisms needed to support schemas.'''
     source_url: https://code.haverbeke.berlin/prosemirror/prosemirror-model
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:prosemirror-state for tech:prosemirror-model: Reciprocity draft: reverse of original catalog edge tech:prosemirror-state -requires(unknown)-> tech:prosemirror-model (ev-005 on tech:prosemirror-state);…'
-    source_url: https://registry.npmjs.org/prosemirror-state
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official prosemirror/prosemirror-model README.md states this module implements the ProseMirror document model with mechanisms to support schemas."
+    source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model/src/branch/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:prosemirror-view for tech:prosemirror-model: Reciprocity draft: reverse of original catalog edge tech:prosemirror-view -requires(unknown)-> tech:prosemirror-model (ev-005 on tech:prosemirror-view);…'
-    source_url: https://registry.npmjs.org/prosemirror-view
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official prosemirror/prosemirror-model package.json describes the package as the ProseMirror document model."
+    source_url: "https://code.haverbeke.berlin/prosemirror/prosemirror-model/src/branch/main/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

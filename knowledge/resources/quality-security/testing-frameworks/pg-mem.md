@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pg-mem"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pg-mem"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "pg-mem", github_repo: "oguimbal/pg-mem"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/oguimbal/pg-mem/blob/HEAD/readme.md"
   repository: "https://github.com/oguimbal/pg-mem"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.14 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.0.14", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2024-07-31"}, {major: "3", status: "current", released_at: "2024-08-06"}]}
 fit:
   use_when:
@@ -42,38 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "pg-mem emulates a PostgreSQL database in memory for Node.js applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
   - target_id: tech:moment
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists pg-mem version 3.0.14 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/pg-mem", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.14", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 920,290 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/pg-mem", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:pg-mem: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/oguimbal/pg-mem).'
-    source_url: https://github.com/oguimbal/pg-mem
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official oguimbal/pg-mem LICENSE contains the license text for pg-mem.", source_url: "https://raw.githubusercontent.com/oguimbal/pg-mem/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official oguimbal/pg-mem release 3.0.14 confirms latest stable pg-mem version 3.0.14.", source_url: "https://github.com/oguimbal/pg-mem/releases/tag/3.0.14", source_tier: "tier1_official_primary", version_scope: "3.0.14", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official oguimbal/pg-mem repository hosts the pg-mem source code."
+    source_url: "https://github.com/oguimbal/pg-mem"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:lru-cache for tech:pg-mem: npm registry dependencies of pg-mem@3.0.14: lru-cache ^6.0.0 (source: https://registry.npmjs.org/pg-mem).'
-    source_url: https://registry.npmjs.org/pg-mem
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official oguimbal/pg-mem package.json declares a dependency on lru-cache for pg-mem."
+    source_url: "https://raw.githubusercontent.com/oguimbal/pg-mem/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:moment for tech:pg-mem: npm registry dependencies of pg-mem@3.0.14: moment ^2.27.0 (source: https://registry.npmjs.org/pg-mem).'
-    source_url: https://registry.npmjs.org/pg-mem
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official oguimbal/pg-mem package.json declares a dependency on moment for pg-mem."
+    source_url: "https://raw.githubusercontent.com/oguimbal/pg-mem/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:pg-mem: versions.tracked_majors (source: https://github.com/oguimbal/pg-mem/releases).'
-    source_url: https://github.com/oguimbal/pg-mem/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official oguimbal/pg-mem release 3.0.14 is a 3.x release of pg-mem used for tracked majors."
+    source_url: "https://github.com/oguimbal/pg-mem/releases/tag/3.0.14"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/oguimbal/pg-mem). README for oguimbal/pg-mem describes “A memory version of postgres.” (heading: 📐 Usage); install tokens seen: npm.'
     source_url: https://github.com/oguimbal/pg-mem

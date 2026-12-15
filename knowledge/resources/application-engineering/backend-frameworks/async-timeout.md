@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:async-timeout"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "async-timeout"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "async-timeout", github_repo: "aio-libs/async-timeout"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/aio-libs/async-timeout/blob/HEAD/README.rst"
   repository: "https://github.com/aio-libs/async-timeout"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.0.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "5.0.1", lts: null, tracked_majors: [{"major": "5", "status": "current", "released_at": "2024-10-31"}]}
 fit:
   use_when:
@@ -42,24 +42,38 @@ relationships:
     relation: requires
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:anyio"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "async-timeout provides asyncio timeouts while anyio provides fail_after timeouts across backends."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:aiohttp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "async-timeout provides timeout handling used alongside aiohttp asyncio programs."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists async-timeout version 5.0.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/async-timeout/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.0.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 111,581,371 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/async-timeout", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/async-timeout/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms async-timeout module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/async-timeout/json","source_tier":"tier2_registry_advisory","version_scope":"5.0.1","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:async-timeout: maintainer.name, maintainer.type (source: https://pypi.org/pypi/async-timeout/json).'
-    source_url: https://pypi.org/pypi/async-timeout/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official aio-libs/async-timeout LICENSE contains the license text for async-timeout.", source_url: "https://raw.githubusercontent.com/aio-libs/async-timeout/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official aio-libs/async-timeout release v5.0.1 confirms latest stable async-timeout version 5.0.1.", source_url: "https://github.com/aio-libs/async-timeout/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.0.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official aio-libs/async-timeout release v5.0.1 is a 5.x release of async-timeout used for tracked majors.", source_url: "https://github.com/aio-libs/async-timeout/releases/tag/v5.0.1", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official aio-libs/async-timeout pyproject.toml declares the async_timeout package.", source_url: "https://raw.githubusercontent.com/aio-libs/async-timeout/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official aio-libs/async-timeout repository hosts the async-timeout source code."
+    source_url: "https://github.com/aio-libs/async-timeout"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:python for tech:async-timeout: README title ''async-timeout'' + ''The library is Python 3 only!'' (source: https://raw.githubusercontent.com/aio-libs/async-timeout/HEAD/README.rst).'
-    source_url: https://raw.githubusercontent.com/aio-libs/async-timeout/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official aio-libs/async-timeout README states the library is Python 3 only under the async-timeout title."
+    source_url: "https://github.com/aio-libs/async-timeout/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

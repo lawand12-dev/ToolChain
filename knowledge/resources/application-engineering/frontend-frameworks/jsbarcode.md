@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jsbarcode"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Jsbarcode"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "jsbarcode", github_repo: "lindell/JsBarcode"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/lindell/JsBarcode/blob/HEAD/README.md"
   repository: "https://github.com/lindell/JsBarcode"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.12.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.12.3","lts":null,"tracked_majors":[{"major":"2","status":"eol","released_at":"2016-02-24"},{"major":"3","status":"current","released_at":"2016-04-30"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:qrcode"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both generate scannable codes in JavaScript, while JsBarcode generates barcodes and node-qrcode generates QR codes."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "JsBarcode is used from browser and Node.js JavaScript and TypeScript projects."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists jsbarcode version 3.12.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/jsbarcode", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,772,644 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/jsbarcode", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms jsbarcode module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/jsbarcode","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:jsbarcode: maintainer.name, maintainer.type (source: https://registry.npmjs.org/jsbarcode).'
-    source_url: https://registry.npmjs.org/jsbarcode
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official JsBarcode MIT-LICENSE.txt file states MIT License terms for JsBarcode.", source_url: "https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/MIT-LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "3.12.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official JsBarcode package.json describes JsBarcode as a customizable barcode generator with support for multiple barcode formats.", source_url: "https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.12.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official JsBarcode package.json defines jsbarcode version 3.12.3 with MIT license metadata.", source_url: "https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.12.3", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lindell/JsBarcode releases page publishes the project versioned release history."
+    source_url: "https://github.com/lindell/JsBarcode/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:jsbarcode: README intro: "works in browsers and with Node.js" (source: https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official JsBarcode README states JsBarcode works in browsers and with Node.js."
+    source_url: "https://raw.githubusercontent.com/lindell/JsBarcode/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/jsbarcode). npm time: major 2 last published 2016-03-30; major 4 first published 2019-01-20; zero publishes since'
-    source_url: https://registry.npmjs.org/jsbarcode
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official lindell/JsBarcode releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/lindell/JsBarcode/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official soldair/node-qrcode repository publishes the node-qrcode source code."
+    source_url: "https://github.com/soldair/node-qrcode"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official TypeScript website presents TypeScript as JavaScript with syntax for types."
+    source_url: "https://www.typescriptlang.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

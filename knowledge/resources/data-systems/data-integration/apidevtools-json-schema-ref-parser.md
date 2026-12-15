@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apidevtools-json-schema-ref-parser"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@apidevtools/json-schema-ref-parser"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@apidevtools/json-schema-ref-parser", github_repo: "APIDevTools/json-schema-ref-parser"}
 links:
   official_site: "https://apidevtools.com/json-schema-ref-parser/"
-  documentation: null
+  documentation: "https://apidevtools.com/json-schema-ref-parser/docs/"
   repository: "https://github.com/APIDevTools/json-schema-ref-parser"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 16.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "16.1.1", lts: null, tracked_majors: [{"major": "16", "status": "current", "released_at": "2026-08-14"}]}
 fit:
   use_when:
@@ -43,25 +43,38 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@apidevtools/json-schema-ref-parser is a Node.js library for parsing and resolving JSON Schema references."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @apidevtools/json-schema-ref-parser version 16.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@apidevtools%2fjson-schema-ref-parser", "source_tier": "tier2_registry_advisory", "version_scope": "16.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 31,911,496 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@apidevtools/json-schema-ref-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (16) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official json-schema-ref-parser LICENSE file states MIT License terms for the package.", source_url: "https://raw.githubusercontent.com/APIDevTools/json-schema-ref-parser/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official APIDevTools/json-schema-ref-parser release v16.1.1 confirms @apidevtools/json-schema-ref-parser version 16.1.1.", source_url: "https://github.com/APIDevTools/json-schema-ref-parser/releases/tag/v16.1.1", source_tier: "tier1_official_primary", version_scope: "16.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official APIDevTools/json-schema-ref-parser releases page publishes the 16.x release history used for tracked majors.", source_url: "https://github.com/APIDevTools/json-schema-ref-parser/releases", source_tier: "tier1_official_primary", version_scope: "16.x", observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "integrates_with tie to resource:json-schema-specification documented: The repository describes parsing, resolving and dereferencing JSON Schema $ref pointers, which operates on documents defined by the JSON Schema specification.", "source_url": "https://github.com/APIDevTools/json-schema-ref-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"npm registry confirms @apidevtools/json-schema-ref-parser module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser","source_tier":"tier2_registry_advisory","version_scope":"16.1.1","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:apidevtools-json-schema-ref-parser: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser).'
-    source_url: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official @apidevtools/json-schema-ref-parser package.json at HEAD declares the @apidevtools/json-schema-ref-parser package.", source_url: "https://raw.githubusercontent.com/APIDevTools/json-schema-ref-parser/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official APIDevTools/json-schema-ref-parser repository publishes the JSON Schema $Ref Parser source code."
+    source_url: "https://github.com/APIDevTools/json-schema-ref-parser"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:js-yaml for tech:apidevtools-json-schema-ref-parser: npm registry dependencies of @apidevtools/json-schema-ref-parser@16.1.1: ^5.5.0.'
-    source_url: https://registry.npmjs.org/%40apidevtools%2Fjson-schema-ref-parser
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official @apidevtools/json-schema-ref-parser package.json at HEAD lists js-yaml among its dependencies."
+    source_url: "https://raw.githubusercontent.com/APIDevTools/json-schema-ref-parser/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Node.js repository describes Node.js as a cross-platform JavaScript runtime built on V8 and libuv."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dnd-kit-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Dnd Kit Core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@dnd-kit/core", github_repo: "clauderic/dnd-kit"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/clauderic/dnd-kit/blob/HEAD/README.md"
   repository: "https://github.com/clauderic/dnd-kit"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.3.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.3.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2021-01-02"},{"major":"1","status":"eol","released_at":"2021-01-02","snapshot_path":"knowledge/versions/tech-dnd-kit-core/1.md","migration_url":"https://registry.npmjs.org/%40dnd-kit%2Fcore"},{"major":"2","status":"eol","released_at":"2021-03-25","snapshot_path":"knowledge/versions/tech-dnd-kit-core/2.md","migration_url":"https://registry.npmjs.org/%40dnd-kit%2Fcore"},{"major":"3","status":"unknown","released_at":"2021-04-20"},{"major":"4","status":"unknown","released_at":"2021-09-28"},{"major":"5","status":"unknown","released_at":"2022-01-10"},{"major":"6","status":"current","released_at":"2022-05-21"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "dnd-kit core provides drag-and-drop primitives for React applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:react-beautiful-dnd"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both support drag-and-drop in React apps, while @dnd-kit core is a toolkit of primitives and react-beautiful-dnd ships ready-made React components."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @dnd-kit/core version 6.3.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@dnd-kit%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "6.3.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 47,382,261 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@dnd-kit/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @dnd-kit/core module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40dnd-kit%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"6.3.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:dnd-kit-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40dnd-kit%2Fcore).'
-    source_url: https://registry.npmjs.org/%40dnd-kit%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official clauderic/dnd-kit LICENSE file states MIT License terms for the repository including the @dnd-kit packages.", source_url: "https://raw.githubusercontent.com/clauderic/dnd-kit/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "6.3.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dnd-kit README describes a modern, lightweight, performant, accessible and extensible drag and drop toolkit for the web.", source_url: "https://github.com/clauderic/dnd-kit/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @dnd-kit/core 6.3.1 package manifest defines the @dnd-kit/core package at version 6.3.1.", source_url: "https://raw.githubusercontent.com/clauderic/dnd-kit/@dnd-kit/core@6.3.1/packages/core/package.json", source_tier: "tier1_official_primary", version_scope: "6.3.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official clauderic/dnd-kit releases page publishes the project versioned release history."
+    source_url: "https://github.com/clauderic/dnd-kit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:dnd-kit-core: npm registry dependencies of @dnd-kit/core@6.3.1: ^2.0.0 (source: https://registry.npmjs.org/%40dnd-kit%2Fcore).'
-    source_url: https://registry.npmjs.org/%40dnd-kit%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @dnd-kit/core 6.3.1 package manifest lists tslib ^2.0.0 under dependencies."
+    source_url: "https://raw.githubusercontent.com/clauderic/dnd-kit/@dnd-kit/core@6.3.1/packages/core/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.3.1"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official clauderic/dnd-kit releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/clauderic/dnd-kit/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/%40dnd-kit%2Fcore). npm time: major 0 last published 2021-01-02; major 5 first published 2022-01-04; zero publishes since || npm time: major 1 la…'
-    source_url: https://registry.npmjs.org/%40dnd-kit%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official React website describes React as the library for building user interfaces from components written in JavaScript."
+    source_url: "https://react.dev/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official atlassian/react-beautiful-dnd repository publishes the source of the React Beautiful DnD library."
+    source_url: "https://github.com/atlassian/react-beautiful-dnd"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

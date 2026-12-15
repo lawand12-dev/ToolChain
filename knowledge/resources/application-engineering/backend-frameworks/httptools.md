@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:httptools"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "httptools"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "httptools", github_repo: "MagicStack/httptools"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/MagicStack/httptools/blob/HEAD/README.md"
   repository: "https://github.com/MagicStack/httptools"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.9.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.9.0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2015-10-29"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:aiohttp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both support HTTP in Python, while httptools provides low-level HTTP parsers and aiohttp provides a full async framework."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:fastapi"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "httptools low-level HTTP parsing can serve within Python web stacks such as FastAPI deployments."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists httptools version 0.9.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/httptools/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.9.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 289,417,119 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/httptools", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms httptools module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/httptools/json","source_tier":"tier2_registry_advisory","version_scope":"0.9.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:httptools: versions.tracked_majors (source: https://pypi.org/pypi/httptools/json).'
-    source_url: https://pypi.org/pypi/httptools/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official httptools LICENSE file states MIT License terms for httptools.", source_url: "https://raw.githubusercontent.com/MagicStack/httptools/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.9.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official httptools README describes httptools as a Python binding for the Node.js HTTP parser.", source_url: "https://github.com/MagicStack/httptools/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official httptools pyproject.toml defines the httptools package with MIT license metadata.", source_url: "https://raw.githubusercontent.com/MagicStack/httptools/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official MagicStack/httptools releases page publishes the project versioned release history."
+    source_url: "https://github.com/MagicStack/httptools/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:httptools: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/MagicStack/httptools).'
-    source_url: https://github.com/MagicStack/httptools
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official MagicStack/httptools repository publishes the httptools source code."
+    source_url: "https://github.com/MagicStack/httptools"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:httptools: README: ''httptools is a Python binding for the nodejs HTTP parser.'' (source: https://raw.githubusercontent.com/MagicStack/httptools/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/MagicStack/httptools/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official httptools README describes httptools as a Python binding for the Node.js HTTP parser with request and response parser classes."
+    source_url: "https://raw.githubusercontent.com/MagicStack/httptools/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official aiohttp documentation presents aiohttp as asynchronous HTTP client and server support for Python."
+    source_url: "https://docs.aiohttp.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official FastAPI website presents FastAPI as a high-performance Python web framework."
+    source_url: "https://fastapi.tiangolo.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:valibot"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "valibot"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "valibot", github_repo: "open-circle/valibot"}
 links:
   official_site: "https://valibot.dev"
-  documentation: null
+  documentation: "https://valibot.dev/api/"
   repository: "https://github.com/open-circle/valibot"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.6.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.6.0", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2023-07-12"}, {major: "1", status: "current", released_at: "2025-03-19"}]}
 fit:
   use_when:
@@ -42,34 +42,60 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:zod"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both validate structural data in TypeScript; Valibot is modular and tree-shakeable while Zod derives static types from runtime schemas."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:arktype"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are TypeScript-first schema validators; Valibot composes small modular schemas while ArkType uses concise type-scope syntax."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists valibot version 1.6.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/valibot", "source_tier": "tier2_registry_advisory", "version_scope": "1.6.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,805,225 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/valibot", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:valibot: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/open-circle/valibot).'
-    source_url: https://github.com/open-circle/valibot
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official valibot library package.json at HEAD declares an MIT license for the valibot package.", source_url: "https://raw.githubusercontent.com/open-circle/valibot/HEAD/library/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official open-circle/valibot release v1.6.0 confirms valibot version 1.6.0.", source_url: "https://github.com/open-circle/valibot/releases/tag/v1.6.0", source_tier: "tier1_official_primary", version_scope: "1.6.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official open-circle/valibot repository publishes the Valibot source code."
+    source_url: "https://github.com/open-circle/valibot"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:valibot: versions.tracked_majors (source: https://github.com/open-circle/valibot/releases).'
-    source_url: https://github.com/open-circle/valibot/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official open-circle/valibot releases page publishes the 1.x release history used for tracked majors."
+    source_url: "https://github.com/open-circle/valibot/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official valibot library package.json at HEAD lists typescript as a peer dependency."
+    source_url: "https://raw.githubusercontent.com/open-circle/valibot/HEAD/library/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:typescript for tech:valibot: npm registry marks optional peerDependency typescript@>=5 for valibot@1.6.0 (explicitly supported framework integration) (source: https://registry.npmjs.org/valibot).'
-    source_url: https://registry.npmjs.org/valibot
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/open-circle/valibot). README for open-circle/valibot describes “The modular and type safe schema library for validating structural data.” (heading: Valibot); insta…'
     source_url: https://github.com/open-circle/valibot
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Zod repository describes Zod as a TypeScript-first schema declaration and validation library."
+    source_url: "https://github.com/colinhacks/zod"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ArkType repository describes ArkType as a TypeScript schema validator that parses runtime data and narrows TypeScript types."
+    source_url: "https://github.com/arktypeio/arktype"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

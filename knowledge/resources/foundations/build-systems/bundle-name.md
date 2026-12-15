@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bundle-name"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "bundle-name"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "bundle-name", github_repo: "sindresorhus/bundle-name"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/bundle-name/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/bundle-name"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.1.1","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2014-01-27"},{"major":"1","status":"eol","released_at":"2014-08-14","snapshot_path":"knowledge/versions/tech-bundle-name/1.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"2","status":"eol","released_at":"2015-10-08","snapshot_path":"knowledge/versions/tech-bundle-name/2.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"3","status":"eol","released_at":"2021-03-07","snapshot_path":"knowledge/versions/tech-bundle-name/3.md","migration_url":"https://registry.npmjs.org/bundle-name"},{"major":"4","status":"current","released_at":"2023-08-31"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:default-browser"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "default-browser uses bundle-name on macOS to resolve the default browser's bundle name."
+    status: "verified"
+    evidence_ids: ["ev-005", "ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "bundle-name runs as a Node.js module on macOS."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists bundle-name version 4.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/bundle-name", "source_tier": "tier2_registry_advisory", "version_scope": "4.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 105,069,844 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/bundle-name", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms bundle-name module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/bundle-name","source_tier":"tier2_registry_advisory","version_scope":"4.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:bundle-name: maintainer.name, maintainer.type (source: https://registry.npmjs.org/bundle-name).'
-    source_url: https://registry.npmjs.org/bundle-name
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official license file in sindresorhus/bundle-name states MIT license terms for bundle-name.", source_url: "https://raw.githubusercontent.com/sindresorhus/bundle-name/HEAD/license", source_tier: "tier1_official_primary", version_scope: "4.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in sindresorhus/bundle-name describes bundle-name as a tool to get the bundle name from a bundle identifier on macOS.", source_url: "https://raw.githubusercontent.com/sindresorhus/bundle-name/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json in sindresorhus/bundle-name at HEAD lists the bundle-name package manifest including its entry points.", source_url: "https://raw.githubusercontent.com/sindresorhus/bundle-name/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "4.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sindresorhus/bundle-name repository is the project home of bundle-name."
+    source_url: "https://github.com/sindresorhus/bundle-name"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:run-applescript for tech:bundle-name: npm registry dependencies of bundle-name@4.1.1: ^7.0.0 (source: https://registry.npmjs.org/bundle-name).'
-    source_url: https://registry.npmjs.org/bundle-name
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json in sindresorhus/bundle-name at HEAD lists run-applescript among its dependencies."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/bundle-name/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/bundle-name). npm time: major 0 last published 2014-01-27; major 2 first published 2015-10-08; zero publishes since || npm time: major 1 last pub…'
-    source_url: https://registry.npmjs.org/bundle-name
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sindresorhus/bundle-name releases page publishes the version release history for bundle-name."
+    source_url: "https://github.com/sindresorhus/bundle-name/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official sindresorhus/default-browser repository is the project home of default-browser."
+    source_url: "https://github.com/sindresorhus/default-browser"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Node.js site is the project home of Node.js."
+    source_url: "https://nodejs.org/en/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

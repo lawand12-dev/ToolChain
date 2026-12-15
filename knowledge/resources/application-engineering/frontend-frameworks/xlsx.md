@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xlsx"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "SheetJS CE"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "xlsx", github_repo: "SheetJS/sheetjs"}
 links:
   official_site: "https://sheetjs.com/"
-  documentation: null
+  documentation: "https://docs.sheetjs.com/docs/getting-started/installation/nodejs/"
   repository: "https://github.com/SheetJS/sheetjs"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.18.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.18.5", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2013-12-06"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:exceljs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both read and write Excel workbooks in JavaScript; SheetJS CE parses spreadsheet formats while ExcelJS manages xlsx and csv workbooks."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:papaparse"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both parse tabular data in JavaScript; SheetJS CE handles spreadsheet workbooks while Papa Parse focuses on CSV parsing."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists xlsx version 0.18.5 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/xlsx", "source_tier": "tier2_registry_advisory", "version_scope": "0.18.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 14,443,906 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/xlsx", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms xlsx module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/xlsx","source_tier":"tier2_registry_advisory","version_scope":"0.18.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xlsx: maintainer.name, maintainer.type (source: https://registry.npmjs.org/xlsx).'
-    source_url: https://registry.npmjs.org/xlsx
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official SheetJS LICENSE file states Apache License 2.0 terms for the repository.", source_url: "https://raw.githubusercontent.com/SheetJS/sheetjs/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official SheetJS/sheetjs release v0.18.5 confirms xlsx version 0.18.5.", source_url: "https://github.com/SheetJS/sheetjs/releases/tag/v0.18.5", source_tier: "tier1_official_primary", version_scope: "0.18.5", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official SheetJS package.json at HEAD declares the xlsx package, a SheetJS spreadsheet data parser and writer.", source_url: "https://raw.githubusercontent.com/SheetJS/sheetjs/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official SheetJS/sheetjs releases page publishes the 0.x release history used for tracked majors."
+    source_url: "https://github.com/SheetJS/sheetjs/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official SheetJS NodeJS installation documentation covers installing SheetJS CE in Node.js projects."
+    source_url: "https://docs.sheetjs.com/docs/getting-started/installation/nodejs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:xlsx: Docs page heading ''NodeJS'' under ''SheetJS CE Docs'' + ''npm i --save https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz'' (source:…'
-    source_url: https://docs.sheetjs.com/docs/getting-started/installation/nodejs/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official ExcelJS repository describes ExcelJS as an Excel workbook manager to read and write xlsx and csv files."
+    source_url: "https://github.com/exceljs/exceljs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Papa Parse repository describes Papa Parse as a fast CSV parser for the browser."
+    source_url: "https://github.com/mholt/PapaParse"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

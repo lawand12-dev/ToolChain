@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sinclair-typebox"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@sinclair/typebox"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@sinclair/typebox", github_repo: "sinclairzx81/sinclair-typebox"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sinclairzx81/sinclair-typebox/blob/HEAD/readme.md"
   repository: "https://github.com/sinclairzx81/sinclair-typebox"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.34.52 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.34.52", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2020-03-04"}]}
 fit:
   use_when:
@@ -42,33 +42,40 @@ relationships:
     relation: integrates_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "TypeBox defines JSON Schema types within TypeScript applications."
+    status: "conditional"
+    evidence_ids: ["ev-003"]
   - target_id: tech:fastify
     relation: integrates_with
     status: conditional
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @sinclair/typebox version 0.34.52 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@sinclair%2ftypebox", "source_tier": "tier2_registry_advisory", "version_scope": "0.34.52", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 179,135,367 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@sinclair%2Ftypebox", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @sinclair/typebox module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40sinclair%2Ftypebox","source_tier":"tier2_registry_advisory","version_scope":"0.34.52","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sinclair-typebox: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40sinclair%2Ftypebox).'
-    source_url: https://registry.npmjs.org/%40sinclair%2Ftypebox
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official sinclairzx81/sinclair-typebox package.json declares license MIT for @sinclair/typebox.", source_url: "https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sinclairzx81/sinclair-typebox release 0.34.52 confirms latest stable @sinclair/typebox version 0.34.52.", source_url: "https://github.com/sinclairzx81/sinclair-typebox/releases/tag/0.34.52", source_tier: "tier1_official_primary", version_scope: "0.34.52", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official sinclairzx81/sinclair-typebox package.json declares the package name @sinclair/typebox.", source_url: "https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sinclairzx81/sinclair-typebox repository hosts the @sinclair/typebox source code."
+    source_url: "https://github.com/sinclairzx81/sinclair-typebox"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:drizzle-orm for tech:sinclair-typebox: README Ecosystem table lists drizzle-typebox: "Generates TypeBox types from Drizzle ORM schemas" (source:…'
-    source_url: https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sinclairzx81/sinclair-typebox README ecosystem table lists drizzle-typebox, which generates TypeBox types from Drizzle ORM schemas."
+    source_url: "https://github.com/sinclairzx81/sinclair-typebox/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:fastify for tech:sinclair-typebox: README Ecosystem table (packages offering framework integration support for TypeBox) lists fastify-type-provider-typebox: "Fastify TypeBox integration with the…'
-    source_url: https://raw.githubusercontent.com/sinclairzx81/sinclair-typebox/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official sinclairzx81/sinclair-typebox README ecosystem table lists fastify-type-provider-typebox for Fastify TypeBox integration."
+    source_url: "https://github.com/sinclairzx81/sinclair-typebox/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

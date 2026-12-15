@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:type-fest"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "type-fest"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "type-fest", github_repo: "sindresorhus/type-fest"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/sindresorhus/type-fest/blob/HEAD/readme.md"
   repository: "https://github.com/sindresorhus/type-fest"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.0.3","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2019-03-13"},{"major":"1","status":"eol","released_at":"2021-03-22","snapshot_path":"knowledge/versions/tech-type-fest/1.md","migration_url":"https://registry.npmjs.org/type-fest"},{"major":"2","status":"eol","released_at":"2021-08-06","snapshot_path":"knowledge/versions/tech-type-fest/2.md","migration_url":"https://registry.npmjs.org/type-fest"},{"major":"3","status":"eol","released_at":"2022-09-21","snapshot_path":"knowledge/versions/tech-type-fest/3.md","migration_url":"https://registry.npmjs.org/type-fest"},{"major":"4","status":"unknown","released_at":"2023-07-16"},{"major":"5","status":"unknown","released_at":"2025-09-13"},{"major":"6","status":"current","released_at":"2026-11-16"}]}
 fit:
   use_when:
@@ -39,35 +39,49 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:typescript", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Type-fest is a collection of essential TypeScript types that requires TypeScript >=6 with ESM and strict mode enabled.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:arktype", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are TypeScript-first; type-fest provides compile-time utility types while ArkType validates runtime data and narrows types by construction.", "status": "conditional", "evidence_ids": ["ev-002", "ev-008"]}
+  - {"target_id": "tech:io-ts", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both serve TypeScript type safety; type-fest is type-level utilities only while io-ts also validates runtime data with codecs.", "status": "conditional", "evidence_ids": ["ev-009"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists type-fest version 6.0.3 under license (MIT OR CC0-1.0) (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/type-fest", "source_tier": "tier2_registry_advisory", "version_scope": "6.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 574,291,954 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/type-fest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official type-fest package.json at HEAD declares an MIT OR CC0-1.0 license for type-fest.", source_url: "https://raw.githubusercontent.com/sindresorhus/type-fest/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "6.0.3", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official sindresorhus/type-fest release v6.0.3 confirms type-fest version 6.0.3.", source_url: "https://github.com/sindresorhus/type-fest/releases/tag/v6.0.3", source_tier: "tier1_official_primary", version_scope: "6.0.3", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "requires tie to tech:typescript documented: Type-fest is a collection of essential TypeScript types that requires TypeScript >=6 with ESM and strict mode enabled.", "source_url": "https://github.com/sindresorhus/type-fest", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:type-fest: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/sindresorhus/type-fest).'
-    source_url: https://github.com/sindresorhus/type-fest
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official sindresorhus/type-fest repository publishes the type-fest source code."
+    source_url: "https://github.com/sindresorhus/type-fest"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:type-fest: versions.tracked_majors (source: https://github.com/sindresorhus/type-fest/releases).'
-    source_url: https://github.com/sindresorhus/type-fest/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official sindresorhus/type-fest releases page publishes the 6.x release history used for tracked majors."
+    source_url: "https://github.com/sindresorhus/type-fest/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/sindresorhus/type-fest). npm registry type-fest@6.0.3 (main/types/exports inspected) plus README for sindresorhus/type-fest describing “A collection of essential T…'
     source_url: https://github.com/sindresorhus/type-fest
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/type-fest). npm time: major 0 last published 2021-03-10; major 3 first published 2022-09-21; zero publishes since || npm time: major 1 last publi…'
-    source_url: https://registry.npmjs.org/type-fest
-    source_tier: tier2_registry_advisory
+  - id: "ev-007"
+    claim: "Official type-fest readme.md describes type-fest as a collection of essential TypeScript types."
+    source_url: "https://raw.githubusercontent.com/sindresorhus/type-fest/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official ArkType repository describes ArkType as a TypeScript schema validator that parses runtime data and narrows TypeScript types."
+    source_url: "https://github.com/arktypeio/arktype"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official io-ts repository describes io-ts as a runtime validation and codec library for TypeScript data."
+    source_url: "https://github.com/gcanti/io-ts"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiofiles"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiofiles"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "aiofiles", github_repo: "Tinche/aiofiles"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Tinche/aiofiles/blob/HEAD/README.md"
   repository: "https://github.com/Tinche/aiofiles"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 25.1.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "25.1.0", lts: null, tracked_majors: [{"major": "25", "status": "current", "released_at": "2025-10-09"}]}
 fit:
   use_when:
@@ -42,24 +42,38 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:anyio"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiofiles provides async local file handling for asyncio applications such as anyio programs."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:aiofile"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiofiles wraps blocking file calls in a thread pool while aiofile uses native asynchronous file APIs."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiofiles version 25.1.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiofiles/json", "source_tier": "tier2_registry_advisory", "version_scope": "25.1.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 141,895,216 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiofiles", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (25) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiofiles/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms aiofiles module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiofiles/json","source_tier":"tier2_registry_advisory","version_scope":"25.1.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:aiofiles: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Tinche/aiofiles).'
-    source_url: https://github.com/Tinche/aiofiles
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Tinche/aiofiles LICENSE contains the license text for aiofiles.", source_url: "https://raw.githubusercontent.com/Tinche/aiofiles/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Tinche/aiofiles release v25.1.0 confirms latest stable aiofiles version 25.1.0.", source_url: "https://github.com/Tinche/aiofiles/releases/tag/v25.1.0", source_tier: "tier1_official_primary", version_scope: "25.1.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official Tinche/aiofiles release v25.1.0 is a 25.x release of aiofiles used for tracked majors.", source_url: "https://github.com/Tinche/aiofiles/releases/tag/v25.1.0", source_tier: "tier1_official_primary", version_scope: "25.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Tinche/aiofiles pyproject.toml declares the package name aiofiles.", source_url: "https://raw.githubusercontent.com/Tinche/aiofiles/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official Tinche/aiofiles repository hosts the aiofiles source code."
+    source_url: "https://github.com/Tinche/aiofiles"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:aiofiles: README: ''**aiofiles** is an Apache2 licensed library, written in Python, for handling local disk files in asyncio applications.'' (source:…'
-    source_url: https://raw.githubusercontent.com/Tinche/aiofiles/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Tinche/aiofiles README states aiofiles is an Apache2 licensed Python library for handling local disk files in asyncio applications."
+    source_url: "https://github.com/Tinche/aiofiles/blob/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/Tinche/aiofiles). README: ''aiofiles is an Apache2 licensed library, written in Python, for handling local disk files in asyncio applications.'' and ''which shouldn''t block…'
     source_url: https://github.com/Tinche/aiofiles

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wagmi-core"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Wagmi Core"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@wagmi/core", github_repo: "wevm/wagmi"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/wevm/wagmi/blob/HEAD/packages/core/README.md"
   repository: "https://github.com/wevm/wagmi"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.6.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.6.10", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2022-04-25"}, {major: "1", status: "unknown", released_at: "2023-05-09"}, {major: "2", status: "unknown", released_at: "2023-09-12"}, {major: "3", status: "current", released_at: "2025-11-19"}]}
 fit:
   use_when:
@@ -42,33 +42,40 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:viem"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@wagmi/core builds Ethereum client interactions on viem."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
   - target_id: tech:zustand
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @wagmi/core version 3.6.10 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@wagmi%2fcore", "source_tier": "tier2_registry_advisory", "version_scope": "3.6.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,577,267 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@wagmi/core", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @wagmi/core module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40wagmi%2Fcore","source_tier":"tier2_registry_advisory","version_scope":"3.6.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:wagmi-core: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40wagmi%2Fcore).'
-    source_url: https://registry.npmjs.org/%40wagmi%2Fcore
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official wevm/wagmi LICENSE contains the license text for @wagmi/core.", source_url: "https://raw.githubusercontent.com/wevm/wagmi/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official wevm/wagmi release @wagmi/core@3.6.10 confirms latest stable @wagmi/core version 3.6.10.", source_url: "https://github.com/wevm/wagmi/releases/tag/%40wagmi%2Fcore%403.6.10", source_tier: "tier1_official_primary", version_scope: "3.6.10", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official wevm/wagmi packages/core/package.json declares the package name @wagmi/core.", source_url: "https://raw.githubusercontent.com/wevm/wagmi/HEAD/packages/core/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official wevm/wagmi repository hosts the monorepo package at packages/core for @wagmi/core."
+    source_url: "https://github.com/wevm/wagmi"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:eventemitter3 for tech:wagmi-core: npm registry dependencies of @wagmi/core@3.6.10: 5.0.1 (source: https://registry.npmjs.org/%40wagmi%2Fcore).'
-    source_url: https://registry.npmjs.org/%40wagmi%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official wevm/wagmi packages/core/package.json declares a dependency on eventemitter3 for @wagmi/core."
+    source_url: "https://raw.githubusercontent.com/wevm/wagmi/HEAD/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:zustand for tech:wagmi-core: npm registry dependencies of @wagmi/core@3.6.10: 5.0.0 (source: https://registry.npmjs.org/%40wagmi%2Fcore).'
-    source_url: https://registry.npmjs.org/%40wagmi%2Fcore
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official wevm/wagmi packages/core/package.json declares a dependency on zustand for @wagmi/core."
+    source_url: "https://raw.githubusercontent.com/wevm/wagmi/HEAD/packages/core/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:compare-versions"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "compare-versions"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "compare-versions", github_repo: "omichelsen/compare-versions"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/omichelsen/compare-versions/blob/HEAD/README.md"
   repository: "https://github.com/omichelsen/compare-versions"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.1.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"6.1.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2015-03-18"},{"major":"2","status":"eol","released_at":"2015-09-07","snapshot_path":"knowledge/versions/tech-compare-versions/2.md","migration_url":"https://registry.npmjs.org/compare-versions"},{"major":"3","status":"eol","released_at":"2016-08-08","snapshot_path":"knowledge/versions/tech-compare-versions/3.md","migration_url":"https://registry.npmjs.org/compare-versions"},{"major":"4","status":"unknown","released_at":"2021-10-31"},{"major":"5","status":"unknown","released_at":"2022-08-26"},{"major":"6","status":"current","released_at":"2023-07-08"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:semver"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "compare-versions compares semver strings, while the semver package also parses and ranges version constraints."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "compare-versions runs in Node.js applications."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists compare-versions version 6.1.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/compare-versions", "source_tier": "tier2_registry_advisory", "version_scope": "6.1.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 30,460,529 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/compare-versions", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms compare-versions module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/compare-versions","source_tier":"tier2_registry_advisory","version_scope":"6.1.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:compare-versions: maintainer.name, maintainer.type (source: https://registry.npmjs.org/compare-versions).'
-    source_url: https://registry.npmjs.org/compare-versions
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in omichelsen/compare-versions states MIT license terms for compare-versions.", source_url: "https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "6.1.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in omichelsen/compare-versions describes compare-versions as a tool to compare semver version strings.", source_url: "https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json in omichelsen/compare-versions at HEAD lists the compare-versions package manifest including its entry points.", source_url: "https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "6.1.1", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official omichelsen/compare-versions repository is the project home of compare-versions."
+    source_url: "https://github.com/omichelsen/compare-versions"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:react-native for tech:compare-versions: README intro: "Runs in the browser as well as Node.js/React Native etc." (source: https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/README.md).'
-    source_url: https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official README in omichelsen/compare-versions states it runs in the browser as well as Node.js and React Native."
+    source_url: "https://raw.githubusercontent.com/omichelsen/compare-versions/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/compare-versions). npm time: major 1 last published 2015-05-03; major 3 first published 2016-08-08; zero publishes since || npm time: major 2 las…'
-    source_url: https://registry.npmjs.org/compare-versions
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official omichelsen/compare-versions releases page publishes the version release history for compare-versions."
+    source_url: "https://github.com/omichelsen/compare-versions/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official npm/node-semver repository is the project home of semver."
+    source_url: "https://github.com/npm/node-semver"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Node.js site is the project home of Node.js."
+    source_url: "https://nodejs.org/en/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

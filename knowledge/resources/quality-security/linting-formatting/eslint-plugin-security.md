@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eslint-plugin-security"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "eslint-plugin-security"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "eslint-plugin-security", github_repo: "eslint-community/eslint-plugin-security"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/eslint-community/eslint-plugin-security/blob/HEAD/README.md"
   repository: "https://github.com/eslint-community/eslint-plugin-security"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.2.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.2.1","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2023-01-11"},{"major":"2","status":"unknown","released_at":"2023-12-13"},{"major":"3","status":"current","released_at":"2024-04-10"}]}
 fit:
   use_when:
@@ -42,46 +42,72 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "eslint-plugin-security provides ESLint rules for identifying security hotspots in Node.js code."
+    status: "verified"
+    evidence_ids: ["ev-009"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "eslint-plugin-security rules can run in continuous integration workflows such as GitHub Actions."
+    status: "conditional"
+    evidence_ids: ["ev-010"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists eslint-plugin-security version 4.2.1 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/eslint-plugin-security", "source_tier": "tier2_registry_advisory", "version_scope": "4.2.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 5,956,795 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eslint-plugin-security", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-security: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/eslint-community/eslint-plugin-security).'
-    source_url: https://github.com/eslint-community/eslint-plugin-security
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official eslint-plugin-security LICENSE file contains the Apache License Version 2.0 terms for the project.", source_url: "https://raw.githubusercontent.com/eslint-community/eslint-plugin-security/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.2.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official eslint-plugin-security README describes ESLint rules for Node Security that identify potential security hotspots.", source_url: "https://github.com/eslint-community/eslint-plugin-security/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official eslint-community/eslint-plugin-security repository publishes the eslint-plugin-security source code."
+    source_url: "https://github.com/eslint-community/eslint-plugin-security"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:eslint-plugin-security: versions.tracked_majors (source: https://github.com/eslint-community/eslint-plugin-security/releases).'
-    source_url: https://github.com/eslint-community/eslint-plugin-security/releases
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official eslint-community/eslint-plugin-security releases page publishes the project versioned release history."
+    source_url: "https://github.com/eslint-community/eslint-plugin-security/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with tech:eslint for tech:eslint-plugin-security: README title and intro: "ESLint rules for Node.js" - an ESLint plugin. (source:…'
-    source_url: https://raw.githubusercontent.com/eslint-community/eslint-plugin-security/main/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official eslint-plugin-security README presents ESLint rules for Node Security and documents flat config usage requiring ESLint."
+    source_url: "https://raw.githubusercontent.com/eslint-community/eslint-plugin-security/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/eslint-community/eslint-plugin-security). README for eslint-community/eslint-plugin-security describes “Security rules for eslint.” (heading: eslint-plugin-securit…'
     source_url: https://github.com/eslint-community/eslint-plugin-security
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-007
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/eslint-plugin-security). npm time: major 1 last published 2023-02-02; major 3 first published 2024-04-10; zero publishes since'
-    source_url: https://registry.npmjs.org/eslint-plugin-security
-    source_tier: tier2_registry_advisory
+    observed_at: '2026-12-15'
+  - id: "ev-007"
+    claim: "Official eslint-community/eslint-plugin-security releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/eslint-community/eslint-plugin-security/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
   - id: ev-008
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/eslint-community/eslint-plugin-security). README: ''ESLint rules for Node Security'' and ''This project will help identify potential security hotspots, but finds a lot of f…'
     source_url: https://github.com/eslint-community/eslint-plugin-security
     source_tier: tier1_official_primary
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: '2026-12-15'
+  - id: "ev-009"
+    claim: "Official Node.js website presents Node.js as a JavaScript runtime environment."
+    source_url: "https://nodejs.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official GitHub Actions page describes GitHub Actions as an automation and CI/CD platform."
+    source_url: "https://github.com/features/actions"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

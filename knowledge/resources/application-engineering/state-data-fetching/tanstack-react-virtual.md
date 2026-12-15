@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tanstack-react-virtual"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "@tanstack/react-virtual"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@tanstack/react-virtual", github_repo: "TanStack/virtual"}
 links:
   official_site: "https://tanstack.com/virtual"
-  documentation: null
+  documentation: "https://tanstack.com/virtual/latest/docs/introduction"
   repository: "https://github.com/TanStack/virtual"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.14.34 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.14.34", lts: null, tracked_majors: [{major: "3", status: "current", released_at: "2023-12-01"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:react-window"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both virtualize long React lists; TanStack Virtual is headless and framework-flexible while React Window ships React components."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@tanstack/react-virtual is a TypeScript package used in typed React applications."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @tanstack/react-virtual version 3.14.34 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@tanstack%2freact-virtual", "source_tier": "tier2_registry_advisory", "version_scope": "3.14.34", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 49,900,815 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@tanstack/react-virtual", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms @tanstack/react-virtual module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/%40tanstack%2Freact-virtual","source_tier":"tier2_registry_advisory","version_scope":"3.14.34","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tanstack-react-virtual: maintainer.name, maintainer.type (source: https://registry.npmjs.org/%40tanstack%2Freact-virtual).'
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-virtual
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official TanStack Virtual LICENSE file states MIT License terms for the repository.", source_url: "https://raw.githubusercontent.com/TanStack/virtual/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official TanStack/virtual release @tanstack/react-virtual@3.14.34 confirms @tanstack/react-virtual version 3.14.34.", source_url: "https://github.com/TanStack/virtual/releases/tag/@tanstack/react-virtual@3.14.34", source_tier: "tier1_official_primary", version_scope: "3.14.34", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official @tanstack/react-virtual package.json at HEAD declares the @tanstack/react-virtual package.", source_url: "https://raw.githubusercontent.com/TanStack/virtual/HEAD/packages/react-virtual/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official TanStack/virtual repository publishes the TanStack Virtual source code."
+    source_url: "https://github.com/TanStack/virtual"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:react for tech:tanstack-react-virtual: npm registry peerDependencies of @tanstack/react-virtual@3.15.0: react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 (source:…'
-    source_url: https://registry.npmjs.org/%40tanstack%2Freact-virtual
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official @tanstack/react-virtual package.json at HEAD lists react as a peer dependency."
+    source_url: "https://raw.githubusercontent.com/TanStack/virtual/HEAD/packages/react-virtual/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official React Window repository describes React Window as virtualized list and grid components for React."
+    source_url: "https://github.com/bvaughn/react-window"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official TypeScript repository describes TypeScript as a statically typed superset of JavaScript."
+    source_url: "https://github.com/microsoft/TypeScript"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

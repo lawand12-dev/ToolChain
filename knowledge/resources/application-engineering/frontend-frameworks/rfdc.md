@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rfdc"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "rfdc"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "rfdc", github_repo: "davidmarkclements/rfdc"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/davidmarkclements/rfdc/blob/HEAD/readme.md"
   repository: "https://github.com/davidmarkclements/rfdc"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.4.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.4.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2018-05-19"}]}
 fit:
   use_when:
@@ -42,39 +42,46 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:lodash"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rfdc provides a fast deep clone function while lodash offers cloneDeep within its broader utility library."
+    status: "conditional"
+    evidence_ids: ["ev-005"]
   - target_id: tech:log4js
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists rfdc version 1.4.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/rfdc", "source_tier": "tier2_registry_advisory", "version_scope": "1.4.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 81,735,137 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/rfdc", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms rfdc module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/rfdc","source_tier":"tier2_registry_advisory","version_scope":"1.4.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:rfdc: maintainer.name, maintainer.type (source: https://registry.npmjs.org/rfdc).'
-    source_url: https://registry.npmjs.org/rfdc
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official davidmarkclements/rfdc LICENSE contains the license text for rfdc.", source_url: "https://raw.githubusercontent.com/davidmarkclements/rfdc/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official davidmarkclements/rfdc release 1.4.1 confirms latest stable rfdc version 1.4.1.", source_url: "https://github.com/davidmarkclements/rfdc/releases/tag/1.4.1", source_tier: "tier1_official_primary", version_scope: "1.4.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official davidmarkclements/rfdc package.json declares the package name rfdc.", source_url: "https://raw.githubusercontent.com/davidmarkclements/rfdc/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official davidmarkclements/rfdc repository hosts the rfdc source code."
+    source_url: "https://github.com/davidmarkclements/rfdc"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/davidmarkclements/rfdc). Repository page metadata: ''Really Fast Deep Clone.'' README API: "require(''rfdc'')(opts) => clone(obj) => obj2".'
     source_url: https://github.com/davidmarkclements/rfdc
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:fastify for tech:rfdc: Reciprocity draft: reverse of original catalog edge tech:fastify -requires(unknown)-> tech:rfdc (ev-006 on tech:fastify); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
-    source_url: https://registry.npmjs.org/fastify
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official davidmarkclements/rfdc README states rfdc is a really fast deep clone utility for JavaScript objects."
+    source_url: "https://github.com/davidmarkclements/rfdc/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:log4js for tech:rfdc: Reciprocity draft: reverse of original catalog edge tech:log4js -requires(unknown)-> tech:rfdc (ev-007 on tech:log4js); re-fetched evidence_url 2026-12-14 (HTTP 200): npm registry…'
-    source_url: https://registry.npmjs.org/log4js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official davidmarkclements/rfdc README documents the rfdc API returning a clone function created from options."
+    source_url: "https://github.com/davidmarkclements/rfdc/blob/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

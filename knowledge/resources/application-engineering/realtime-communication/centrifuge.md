@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:centrifuge"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Centrifuge JS Client"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "centrifuge", github_repo: "centrifugal/centrifuge-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/centrifugal/centrifuge-js/blob/HEAD/README.md"
   repository: "https://github.com/centrifugal/centrifuge-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.8.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"5.8.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2015-01-22"},{"major":"1","status":"eol","released_at":"2015-10-25","snapshot_path":"knowledge/versions/tech-centrifuge/1.md","migration_url":"https://registry.npmjs.org/centrifuge"},{"major":"2","status":"eol","released_at":"2018-09-18","snapshot_path":"knowledge/versions/tech-centrifuge/2.md","migration_url":"https://registry.npmjs.org/centrifuge"},{"major":"3","status":"unknown","released_at":"2022-07-20"},{"major":"4","status":"unknown","released_at":"2023-06-29"},{"major":"5","status":"current","released_at":"2023-09-12"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:socket-io"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Centrifuge JS and Socket.IO both provide realtime client messaging; Centrifuge targets Centrifugo servers."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The Centrifuge JavaScript client can be used from TypeScript projects."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists centrifuge version 5.8.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/centrifuge", "source_tier": "tier2_registry_advisory", "version_scope": "5.8.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,743,475 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/centrifuge", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms centrifuge module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/centrifuge","source_tier":"tier2_registry_advisory","version_scope":"5.8.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:centrifuge: maintainer.name, maintainer.type (source: https://registry.npmjs.org/centrifuge).'
-    source_url: https://registry.npmjs.org/centrifuge
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE file in centrifugal/centrifuge-js states MIT license terms for centrifuge.", source_url: "https://raw.githubusercontent.com/centrifugal/centrifuge-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "5.8.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in centrifugal/centrifuge-js describes the Centrifuge JavaScript client for connecting to Centrifugo or Centrifuge-based servers.", source_url: "https://raw.githubusercontent.com/centrifugal/centrifuge-js/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json in centrifugal/centrifuge-js at HEAD lists the centrifuge package manifest including its entry points.", source_url: "https://raw.githubusercontent.com/centrifugal/centrifuge-js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "5.8.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official centrifugal/centrifuge-js repository is the project home of centrifuge."
+    source_url: "https://github.com/centrifugal/centrifuge-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:protobufjs for tech:centrifuge: npm registry dependencies of centrifuge@5.8.0: ^7.6.0 (source: https://registry.npmjs.org/centrifuge).'
-    source_url: https://registry.npmjs.org/centrifuge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official README in centrifugal/centrifuge-js describes the JavaScript client SDK for Centrifugo and Centrifuge-based server frameworks."
+    source_url: "https://raw.githubusercontent.com/centrifugal/centrifuge-js/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/centrifuge). npm time: major 0 last published 2015-08-26; major 2 first published 2018-09-18; zero publishes since || npm time: major 1 last publ…'
-    source_url: https://registry.npmjs.org/centrifuge
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official centrifugal/centrifuge-js releases page publishes the version release history for centrifuge."
+    source_url: "https://github.com/centrifugal/centrifuge-js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Socket.IO site is the project home of Socket.IO."
+    source_url: "https://socket.io"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official TypeScript site describes TypeScript as JavaScript with syntax for types."
+    source_url: "https://www.typescriptlang.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

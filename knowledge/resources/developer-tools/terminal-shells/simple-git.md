@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:simple-git"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "simple-git"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "simple-git", github_repo: "steveukx/git-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/steveukx/git-js/blob/HEAD/simple-git/readme.md"
   repository: "https://github.com/steveukx/git-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.3.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.3.0", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2021-02-06"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Simple Git is a lightweight interface for running git commands from Node.js applications."
+    status: "verified"
+    evidence_ids: ["ev-007", "ev-008"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Simple Git runs in any Node.js application."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists simple-git version 4.3.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/simple-git", "source_tier": "tier2_registry_advisory", "version_scope": "4.3.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 15,115,167 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/simple-git", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:simple-git: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/steveukx/git-js).'
-    source_url: https://github.com/steveukx/git-js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official git-js LICENSE file states MIT License terms for the repository.", source_url: "https://raw.githubusercontent.com/steveukx/git-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official steveukx/git-js release simple-git@4.3.0 confirms simple-git version 4.3.0.", source_url: "https://github.com/steveukx/git-js/releases/tag/simple-git@4.3.0", source_tier: "tier1_official_primary", version_scope: "4.3.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official steveukx/git-js repository publishes the simple-git source code."
+    source_url: "https://github.com/steveukx/git-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:simple-git: npm registry dependencies of simple-git@4.3.0: debug ^4.4.0 (source: https://registry.npmjs.org/simple-git).'
-    source_url: https://registry.npmjs.org/simple-git
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official simple-git package.json at HEAD lists debug among its dependencies."
+    source_url: "https://raw.githubusercontent.com/steveukx/git-js/HEAD/simple-git/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:simple-git: versions.tracked_majors (source: https://github.com/steveukx/git-js/releases).'
-    source_url: https://github.com/steveukx/git-js/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official steveukx/git-js releases page publishes the 4.x release history used for tracked majors."
+    source_url: "https://github.com/steveukx/git-js/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/steveukx/git-js). README for steveukx/git-js describes “Simple GIT interface for node.js.” (heading: Simple Git); install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/steveukx/git-js
@@ -76,6 +90,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official Git repository describes Git as a distributed version control system."
+    source_url: "https://github.com/git/git"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

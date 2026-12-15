@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:handlebars"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "handlebars"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "handlebars", github_repo: "handlebars-lang/handlebars"}
 links:
   official_site: "https://handlebarsjs.com/"
-  documentation: null
+  documentation: "https://handlebarsjs.com/guide/"
   repository: "https://github.com/handlebars-lang/handlebars"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.7.10 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.7.10","lts":null,"tracked_majors":[{"major":"1","status":"eol","released_at":"2012-07-23"},{"major":"2","status":"unknown","released_at":"2014-09-02"},{"major":"3","status":"unknown","released_at":"2015-02-10"},{"major":"4","status":"current","released_at":"2015-09-01"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:ejs"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are JavaScript templating options, while Handlebars uses logic-less templates and EJS embeds JavaScript directly."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Handlebars templates are commonly rendered as views in Express applications."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists handlebars version 4.7.10 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/handlebars", "source_tier": "tier2_registry_advisory", "version_scope": "4.7.10", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 60,490,390 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/handlebars", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms handlebars module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/handlebars","source_tier":"tier2_registry_advisory","version_scope":"4.7.10","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:handlebars: maintainer.name, maintainer.type (source: https://registry.npmjs.org/handlebars).'
-    source_url: https://registry.npmjs.org/handlebars
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official handlebars.js LICENSE file contains MIT-style permission terms for Handlebars.", source_url: "https://raw.githubusercontent.com/handlebars-lang/handlebars.js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.7.10", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Handlebars guide introduces Handlebars templating concepts and usage.", source_url: "https://handlebarsjs.com/guide/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official handlebars 4.7.10 package manifest defines the handlebars package at version 4.7.10 with MIT license metadata.", source_url: "https://raw.githubusercontent.com/handlebars-lang/handlebars.js/v4.7.10/package.json", source_tier: "tier1_official_primary", version_scope: "4.7.10", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official handlebars-lang/handlebars.js releases page publishes the project versioned release history."
+    source_url: "https://github.com/handlebars-lang/handlebars.js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:minimist for tech:handlebars: npm registry dependencies of handlebars@4.7.10: ^1.2.8 (source: https://registry.npmjs.org/handlebars).'
-    source_url: https://registry.npmjs.org/handlebars
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official handlebars 4.7.10 package manifest lists minimist ^1.2.8 under dependencies."
+    source_url: "https://raw.githubusercontent.com/handlebars-lang/handlebars.js/v4.7.10/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.7.10"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official handlebars-lang/handlebars.js releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/handlebars-lang/handlebars.js/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/handlebars). npm time: major 1 last published 2014-01-02; major 3 first published 2015-02-10; zero publishes since'
-    source_url: https://registry.npmjs.org/handlebars
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official EJS website presents EJS as a simple templating language that generates HTML markup with plain JavaScript."
+    source_url: "https://ejs.co/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Express website presents Express as a web application framework for Node.js."
+    source_url: "https://expressjs.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

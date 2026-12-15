@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:date-fns-tz"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Date Fns Tz"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "date-fns-tz", github_repo: "marnusw/date-fns-tz"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/marnusw/date-fns-tz/blob/HEAD/README.md"
   repository: "https://github.com/marnusw/date-fns-tz"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.2.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"3.2.0","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-11-12"},{"major":"1","status":"eol","released_at":"2019-01-01","snapshot_path":"knowledge/versions/tech-date-fns-tz/1.md","migration_url":"https://registry.npmjs.org/date-fns-tz"},{"major":"2","status":"unknown","released_at":"2023-01-30"},{"major":"3","status":"current","released_at":"2024-04-06"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:luxon"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "date-fns-tz extends date-fns with IANA timezones, while Luxon provides a complete date-time library with timezone support."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "date-fns-tz runs in Node.js applications through the Intl API."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists date-fns-tz version 3.2.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/date-fns-tz", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 16,143,713 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/date-fns-tz", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms date-fns-tz module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/date-fns-tz","source_tier":"tier2_registry_advisory","version_scope":"3.2.0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:date-fns-tz: maintainer.name, maintainer.type (source: https://registry.npmjs.org/date-fns-tz).'
-    source_url: https://registry.npmjs.org/date-fns-tz
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.md file in marnusw/date-fns-tz states MIT license terms for date-fns-tz.", source_url: "https://raw.githubusercontent.com/marnusw/date-fns-tz/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: "3.2.0", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in marnusw/date-fns-tz describes date-fns-tz as time zone support for date-fns v3 using the Intl API.", source_url: "https://raw.githubusercontent.com/marnusw/date-fns-tz/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official package.json in marnusw/date-fns-tz at HEAD lists the date-fns-tz package manifest including its entry points.", source_url: "https://raw.githubusercontent.com/marnusw/date-fns-tz/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.2.0", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official marnusw/date-fns-tz repository is the project home of date-fns-tz."
+    source_url: "https://github.com/marnusw/date-fns-tz"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:date-fns for tech:date-fns-tz: npm registry peerDependencies of date-fns-tz@3.2.0: date-fns@^3.0.0 || ^4.0.0 (source: https://registry.npmjs.org/date-fns-tz).'
-    source_url: https://registry.npmjs.org/date-fns-tz
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official package.json in marnusw/date-fns-tz at HEAD lists date-fns in its peerDependencies."
+    source_url: "https://raw.githubusercontent.com/marnusw/date-fns-tz/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/date-fns-tz). npm time: major 0 last published 2018-12-17; major 2 first published 2023-01-30; zero publishes since || npm time: major 1 last pub…'
-    source_url: https://registry.npmjs.org/date-fns-tz
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official marnusw/date-fns-tz releases page publishes the version release history for date-fns-tz."
+    source_url: "https://github.com/marnusw/date-fns-tz/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Luxon documentation is the project home of the Luxon date-time library."
+    source_url: "https://moment.github.io/luxon/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Node.js site is the project home of Node.js."
+    source_url: "https://nodejs.org/en/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

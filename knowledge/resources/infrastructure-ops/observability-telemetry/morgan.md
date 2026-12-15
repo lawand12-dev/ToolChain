@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:morgan"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "morgan"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "morgan", github_repo: "expressjs/morgan"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/expressjs/morgan/blob/HEAD/README.md"
   repository: "https://github.com/expressjs/morgan"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.12.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.12.1", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2014-05-05"}]}
 fit:
   use_when:
@@ -42,38 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:express"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "morgan provides HTTP request logging middleware for Express applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
   - target_id: tech:debug
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists morgan version 1.12.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/morgan", "source_tier": "tier2_registry_advisory", "version_scope": "1.12.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 19,892,947 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/morgan", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:morgan: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/expressjs/morgan).'
-    source_url: https://github.com/expressjs/morgan
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official expressjs/morgan LICENSE contains the license text for morgan.", source_url: "https://raw.githubusercontent.com/expressjs/morgan/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official expressjs/morgan release 1.12.1 confirms latest stable morgan version 1.12.1.", source_url: "https://github.com/expressjs/morgan/releases/tag/1.12.1", source_tier: "tier1_official_primary", version_scope: "1.12.1", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official expressjs/morgan repository hosts the morgan source code."
+    source_url: "https://github.com/expressjs/morgan"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:basic-auth for tech:morgan: npm registry dependencies of morgan@1.12.1: basic-auth ~2.0.1 (source: https://registry.npmjs.org/morgan).'
-    source_url: https://registry.npmjs.org/morgan
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official expressjs/morgan package.json declares a dependency on basic-auth for morgan."
+    source_url: "https://raw.githubusercontent.com/expressjs/morgan/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:debug for tech:morgan: npm registry dependencies of morgan@1.12.1: debug 2.6.9 (source: https://registry.npmjs.org/morgan).'
-    source_url: https://registry.npmjs.org/morgan
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official expressjs/morgan package.json declares a dependency on debug for morgan."
+    source_url: "https://raw.githubusercontent.com/expressjs/morgan/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:morgan: versions.tracked_majors (source: https://github.com/expressjs/morgan/releases).'
-    source_url: https://github.com/expressjs/morgan/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official expressjs/morgan release 1.12.1 is a 1.x release of morgan used for tracked majors."
+    source_url: "https://github.com/expressjs/morgan/releases/tag/1.12.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/expressjs/morgan). npm registry morgan@1.12.1 (main/types/exports inspected) plus README for expressjs/morgan describing “HTTP request logger middleware for node.j…'
     source_url: https://github.com/expressjs/morgan

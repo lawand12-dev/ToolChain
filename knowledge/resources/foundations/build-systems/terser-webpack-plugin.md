@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terser-webpack-plugin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "terser-webpack-plugin"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "terser-webpack-plugin", github_repo: "webpack/minimizer-webpack-plugin"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/webpack/minimizer-webpack-plugin/blob/HEAD/README.md"
   repository: "https://github.com/webpack/minimizer-webpack-plugin"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.6.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "5.6.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: "2018-08-02"}, {major: "2", status: "unknown", released_at: "2019-09-05"}, {major: "3", status: "unknown", released_at: "2020-05-01"}, {major: "4", status: "unknown", released_at: "2020-08-04"}, {major: "5", status: "current", released_at: "2020-10-14"}]}
 fit:
   use_when:
@@ -42,38 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "terser-webpack-plugin minifies JavaScript assets during webpack builds."
+    status: "verified"
+    evidence_ids: ["ev-007"]
   - target_id: tech:terser
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists terser-webpack-plugin version 5.6.1 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/terser-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "5.6.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 55,479,728 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/terser-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:terser-webpack-plugin: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/webpack/minimizer-webpack-plugin).'
-    source_url: https://github.com/webpack/minimizer-webpack-plugin
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official webpack/minimizer-webpack-plugin LICENSE contains the license text for terser-webpack-plugin.", source_url: "https://raw.githubusercontent.com/webpack/minimizer-webpack-plugin/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official webpack/minimizer-webpack-plugin release v5.6.1 confirms latest stable terser-webpack-plugin version 5.6.1.", source_url: "https://github.com/webpack/minimizer-webpack-plugin/releases/tag/v5.6.1", source_tier: "tier1_official_primary", version_scope: "5.6.1", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official webpack/minimizer-webpack-plugin repository hosts the terser-webpack-plugin source code."
+    source_url: "https://github.com/webpack/minimizer-webpack-plugin"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:schema-utils for tech:terser-webpack-plugin: npm registry dependencies of terser-webpack-plugin@5.6.1: schema-utils ^4.3.0 (source: https://registry.npmjs.org/terser-webpack-plugin).'
-    source_url: https://registry.npmjs.org/terser-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official webpack/minimizer-webpack-plugin package.json declares a dependency on schema-utils for terser-webpack-plugin."
+    source_url: "https://raw.githubusercontent.com/webpack/minimizer-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:terser for tech:terser-webpack-plugin: npm registry dependencies of terser-webpack-plugin@5.6.1: terser ^5.31.1 (source: https://registry.npmjs.org/terser-webpack-plugin).'
-    source_url: https://registry.npmjs.org/terser-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official webpack/minimizer-webpack-plugin package.json declares a dependency on terser for terser-webpack-plugin."
+    source_url: "https://raw.githubusercontent.com/webpack/minimizer-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:terser-webpack-plugin: versions.tracked_majors (source: https://github.com/webpack/minimizer-webpack-plugin/releases).'
-    source_url: https://github.com/webpack/minimizer-webpack-plugin/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official webpack/minimizer-webpack-plugin release v5.6.1 is a 5.x release of terser-webpack-plugin used for tracked majors."
+    source_url: "https://github.com/webpack/minimizer-webpack-plugin/releases/tag/v5.6.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/webpack/minimizer-webpack-plugin). README for webpack/minimizer-webpack-plugin describes “Minimizer plugin for webpack.”; install tokens seen: npm, yarn, pnpm.'
     source_url: https://github.com/webpack/minimizer-webpack-plugin

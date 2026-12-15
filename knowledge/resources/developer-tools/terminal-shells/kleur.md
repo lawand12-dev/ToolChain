@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kleur"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "kleur"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "kleur", github_repo: "lukeed/kleur"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/lukeed/kleur/blob/HEAD/readme.md"
   repository: "https://github.com/lukeed/kleur"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 4.1.5 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {"scheme":"semver","latest_stable":"4.1.5","lts":null,"tracked_majors":[{"major":"0","status":"eol","released_at":"2018-07-08"},{"major":"1","status":"eol","released_at":"2018-07-10","snapshot_path":"knowledge/versions/tech-kleur/1.md","migration_url":"https://registry.npmjs.org/kleur"},{"major":"2","status":"eol","released_at":"2018-07-20","snapshot_path":"knowledge/versions/tech-kleur/2.md","migration_url":"https://registry.npmjs.org/kleur"},{"major":"3","status":"eol","released_at":"2018-11-15","snapshot_path":"knowledge/versions/tech-kleur/3.md","migration_url":"https://registry.npmjs.org/kleur"},{"major":"4","status":"current","released_at":"2020-06-17"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:chalk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both format terminal text with ANSI colors, while kleur emphasizes lightweight size and chalk provides a broader styling API."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:picocolors"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are small terminal color libraries, with different trade-offs in API surface and size."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists kleur version 4.1.5 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/kleur", "source_tier": "tier2_registry_advisory", "version_scope": "4.1.5", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 185,130,611 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/kleur", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms kleur module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/kleur","source_tier":"tier2_registry_advisory","version_scope":"4.1.5","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kleur: maintainer.name, maintainer.type (source: https://registry.npmjs.org/kleur).'
-    source_url: https://registry.npmjs.org/kleur
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official kleur license file states MIT License terms for kleur.", source_url: "https://raw.githubusercontent.com/lukeed/kleur/HEAD/license", source_tier: "tier1_official_primary", version_scope: "4.1.5", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official kleur README presents kleur as a Node.js library for formatting terminal text with ANSI colors.", source_url: "https://github.com/lukeed/kleur/blob/HEAD/readme.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official kleur package.json defines kleur version 4.1.5.", source_url: "https://raw.githubusercontent.com/lukeed/kleur/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "4.1.5", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official lukeed/kleur releases page publishes the project versioned release history."
+    source_url: "https://github.com/lukeed/kleur/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: lifecycle status classification from endoflife.date (source: https://registry.npmjs.org/kleur). npm time: major 0 last published 2018-07-08; major 4 first published 2020-06-17; zero publishes since || npm time: major 1 last published…'
-    source_url: https://registry.npmjs.org/kleur
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official lukeed/kleur releases page lists published releases used to track the current release line."
+    source_url: "https://github.com/lukeed/kleur/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:kleur: README kleur logo (alt ''kleur'') + tagline ''The fastest Node.js library for formatting terminal text with ANSI colors~!'' (source:…'
-    source_url: https://raw.githubusercontent.com/lukeed/kleur/HEAD/readme.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official kleur README calls kleur the fastest Node.js library for formatting terminal text with ANSI colors."
+    source_url: "https://raw.githubusercontent.com/lukeed/kleur/HEAD/readme.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official chalk/chalk repository publishes the Chalk terminal styling library source code."
+    source_url: "https://github.com/chalk/chalk"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official alexeyraspopov/picocolors repository publishes the picocolors terminal color library source code."
+    source_url: "https://github.com/alexeyraspopov/picocolors"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

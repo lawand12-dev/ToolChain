@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:html-webpack-plugin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "html-webpack-plugin"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "html-webpack-plugin", github_repo: "jantimon/html-webpack-plugin"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/jantimon/html-webpack-plugin/blob/HEAD/README.md"
   repository: "https://github.com/jantimon/html-webpack-plugin"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.6.8 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "5.6.8", lts: null, tracked_majors: [{major: "2", status: "current", released_at: "2015-06-30"}]}
 fit:
   use_when:
@@ -42,38 +42,45 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "html-webpack-plugin generates HTML files for webpack bundles during the build."
+    status: "verified"
+    evidence_ids: ["ev-007"]
   - target_id: tech:tapable
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists html-webpack-plugin version 5.6.8 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/html-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "5.6.8", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 18,175,032 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/html-webpack-plugin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:html-webpack-plugin: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jantimon/html-webpack-plugin).'
-    source_url: https://github.com/jantimon/html-webpack-plugin
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jantimon/html-webpack-plugin LICENSE contains the license text for html-webpack-plugin.", source_url: "https://raw.githubusercontent.com/jantimon/html-webpack-plugin/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official jantimon/html-webpack-plugin release v5.6.8 confirms latest stable html-webpack-plugin version 5.6.8.", source_url: "https://github.com/jantimon/html-webpack-plugin/releases/tag/v5.6.8", source_tier: "tier1_official_primary", version_scope: "5.6.8", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official jantimon/html-webpack-plugin repository hosts the html-webpack-plugin source code."
+    source_url: "https://github.com/jantimon/html-webpack-plugin"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:lodash for tech:html-webpack-plugin: npm registry dependencies of html-webpack-plugin@5.6.8: lodash ^4.17.21 (source: https://registry.npmjs.org/html-webpack-plugin).'
-    source_url: https://registry.npmjs.org/html-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official jantimon/html-webpack-plugin package.json declares a dependency on lodash for html-webpack-plugin."
+    source_url: "https://raw.githubusercontent.com/jantimon/html-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:tapable for tech:html-webpack-plugin: npm registry dependencies of html-webpack-plugin@5.6.8: tapable ^2.0.0 (source: https://registry.npmjs.org/html-webpack-plugin).'
-    source_url: https://registry.npmjs.org/html-webpack-plugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official jantimon/html-webpack-plugin package.json declares a dependency on tapable for html-webpack-plugin."
+    source_url: "https://raw.githubusercontent.com/jantimon/html-webpack-plugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:html-webpack-plugin: versions.tracked_majors (source: https://github.com/jantimon/html-webpack-plugin/releases).'
-    source_url: https://github.com/jantimon/html-webpack-plugin/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official jantimon/html-webpack-plugin release v5.6.8 is a 5.x release of html-webpack-plugin used for tracked majors."
+    source_url: "https://github.com/jantimon/html-webpack-plugin/releases/tag/v5.6.8"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.x"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jantimon/html-webpack-plugin). README for jantimon/html-webpack-plugin describes “Simplifies creation of HTML files to serve your webpack bundles.”; install tokens…'
     source_url: https://github.com/jantimon/html-webpack-plugin

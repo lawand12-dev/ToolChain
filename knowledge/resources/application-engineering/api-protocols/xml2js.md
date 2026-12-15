@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xml2js"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "xml2js"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "xml2js", github_repo: "Leonidas-from-XIV/node-xml2js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Leonidas-from-XIV/node-xml2js/blob/HEAD/README.md"
   repository: "https://github.com/Leonidas-from-XIV/node-xml2js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.6.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.6.2", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2011-04-20"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:xmltodict"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both convert XML to native objects, xml2js in JavaScript and xmltodict in Python for working with XML like JSON."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:nodejs"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "xml2js is a Node.js library for converting XML to JavaScript objects."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists xml2js version 0.6.2 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/xml2js", "source_tier": "tier2_registry_advisory", "version_scope": "0.6.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 69,600,735 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/xml2js", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms xml2js module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/xml2js","source_tier":"tier2_registry_advisory","version_scope":"0.6.2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:xml2js: maintainer.name, maintainer.type (source: https://registry.npmjs.org/xml2js).'
-    source_url: https://registry.npmjs.org/xml2js
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official xml2js LICENSE file grants permission to use, copy, modify, and distribute the software under its stated terms.", source_url: "https://raw.githubusercontent.com/Leonidas-from-XIV/node-xml2js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Leonidas-from-XIV/node-xml2js release 0.6.2 confirms xml2js version 0.6.2.", source_url: "https://github.com/Leonidas-from-XIV/node-xml2js/releases/tag/0.6.2", source_tier: "tier1_official_primary", version_scope: "0.6.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official xml2js package.json at HEAD declares xml2js as a simple XML to JavaScript object converter.", source_url: "https://raw.githubusercontent.com/Leonidas-from-XIV/node-xml2js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Leonidas-from-XIV/node-xml2js repository publishes the xml2js source code."
+    source_url: "https://github.com/Leonidas-from-XIV/node-xml2js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:sax for tech:xml2js: npm registry dependencies of xml2js@0.6.2: >=0.6.0 (source: https://registry.npmjs.org/xml2js).'
-    source_url: https://registry.npmjs.org/xml2js
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official xml2js package.json at HEAD lists sax among its dependencies."
+    source_url: "https://raw.githubusercontent.com/Leonidas-from-XIV/node-xml2js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official xmltodict repository describes xmltodict as a Python module that makes working with XML feel like working with JSON."
+    source_url: "https://github.com/martinblech/xmltodict"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Node.js repository describes Node.js as a cross-platform JavaScript runtime built on V8 and libuv."
+    source_url: "https://github.com/nodejs/node"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

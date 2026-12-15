@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:colorama"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "colorama"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "colorama", github_repo: "tartley/colorama"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/tartley/colorama/blob/HEAD/README.rst"
   repository: "https://github.com/tartley/colorama"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.4.6 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.4.6", lts: null, tracked_majors: [{major: "0", status: "current", released_at: "2010-04-20"}]}
 fit:
   use_when:
@@ -42,35 +42,61 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-006"]
+  - target_id: "tech:termcolor"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Colorama and termcolor both colour terminal text from Python; colorama chiefly targets Windows ANSI support."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
+  - target_id: "tech:pytest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Colorama enables coloured terminal output in Python test runs under pytest on Windows."
+    status: "conditional"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists colorama version 0.4.6 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/colorama/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.4.6", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 304,201,843 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/colorama", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms colorama module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/colorama/json","source_tier":"tier2_registry_advisory","version_scope":"0.4.6","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:colorama: versions.tracked_majors (source: https://pypi.org/pypi/colorama/json).'
-    source_url: https://pypi.org/pypi/colorama/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.txt file in tartley/colorama states BSD license terms for colorama.", source_url: "https://raw.githubusercontent.com/tartley/colorama/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "0.4.6", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in tartley/colorama describes Colorama as making ANSI escape sequences work on Windows.", source_url: "https://raw.githubusercontent.com/tartley/colorama/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml in tartley/colorama at HEAD lists the colorama package metadata.", source_url: "https://raw.githubusercontent.com/tartley/colorama/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "0.4.6", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official tartley/colorama releases page publishes the version release history for colorama."
+    source_url: "https://github.com/tartley/colorama/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:colorama: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/tartley/colorama).'
-    source_url: https://github.com/tartley/colorama
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official tartley/colorama repository is the project home of colorama."
+    source_url: "https://github.com/tartley/colorama"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:python for tech:colorama: README: ''Colorama makes this work on Windows, too ... providing a simple cross-platform API for printing colored terminal text from Python'' (source:…'
-    source_url: https://raw.githubusercontent.com/tartley/colorama/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official README.rst in tartley/colorama states it provides a simple cross-platform API for printing colored terminal text from Python."
+    source_url: "https://raw.githubusercontent.com/tartley/colorama/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/tartley/colorama). README.rst: ''Makes ANSI escape character sequences (for producing colored terminal text and cursor positioning) work under MS Windows.'''
     source_url: https://github.com/tartley/colorama
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official termcolor/termcolor repository is the project home of termcolor."
+    source_url: "https://github.com/termcolor/termcolor"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official pytest site is the project home of pytest."
+    source_url: "https://pytest.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

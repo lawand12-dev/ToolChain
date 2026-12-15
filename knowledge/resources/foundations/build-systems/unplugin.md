@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:unplugin"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "unplugin"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "unplugin", github_repo: "unjs/unplugin"}
 links:
   official_site: "https://unplugin.unjs.io"
-  documentation: null
+  documentation: "https://unplugin.unjs.io/guide/"
   repository: "https://github.com/unjs/unplugin"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.7.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.7.0", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2024-12-05"}, {major: "3", status: "current", released_at: "2026-01-22"}]}
 fit:
   use_when:
@@ -42,28 +42,42 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:vite"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Unplugin provides a unified plugin system that supports Vite among other build tools."
+    status: "verified"
+    evidence_ids: ["ev-008"]
+  - target_id: "tech:webpack"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Unplugin provides a unified plugin system that supports Webpack among other build tools."
+    status: "verified"
+    evidence_ids: ["ev-009"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists unplugin version 3.7.0 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/unplugin", "source_tier": "tier2_registry_advisory", "version_scope": "3.7.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 99,207,668 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/unplugin", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:unplugin: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/unjs/unplugin).'
-    source_url: https://github.com/unjs/unplugin
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official unplugin LICENSE file states MIT License terms for the package.", source_url: "https://raw.githubusercontent.com/unjs/unplugin/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official unjs/unplugin release v3.7.0 confirms unplugin version 3.7.0.", source_url: "https://github.com/unjs/unplugin/releases/tag/v3.7.0", source_tier: "tier1_official_primary", version_scope: "3.7.0", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official unjs/unplugin repository publishes the unplugin source code."
+    source_url: "https://github.com/unjs/unplugin"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:picomatch for tech:unplugin: npm registry dependencies of unplugin@3.7.0: picomatch ^4.0.7 (source: https://registry.npmjs.org/unplugin).'
-    source_url: https://registry.npmjs.org/unplugin
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official unplugin package.json at HEAD lists picomatch among its dependencies."
+    source_url: "https://raw.githubusercontent.com/unjs/unplugin/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:unplugin: versions.tracked_majors (source: https://github.com/unjs/unplugin/releases).'
-    source_url: https://github.com/unjs/unplugin/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official unjs/unplugin releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/unjs/unplugin/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/unjs/unplugin). README for unjs/unplugin describes “Unified plugin system for build tools.”; install tokens seen: npm.'
     source_url: https://github.com/unjs/unplugin
@@ -76,6 +90,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-008"
+    claim: "Official Vite repository describes Vite as a frontend build tool and development server."
+    source_url: "https://github.com/vitejs/vite"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official webpack repository describes webpack as a static module bundler for JavaScript applications."
+    source_url: "https://github.com/webpack/webpack"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

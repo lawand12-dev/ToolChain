@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:amqp"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "amqp"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "amqp", github_repo: "celery/py-amqp"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/celery/py-amqp/blob/HEAD/README.rst"
   repository: "https://github.com/celery/py-amqp"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 5.4.2 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "5.4.2", lts: null, tracked_majors: [{"major": "5", "status": "current", "released_at": "2020-09-03"}]}
 fit:
   use_when:
@@ -42,24 +42,38 @@ relationships:
     relation: integrates_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:celery"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "py-amqp provides the AMQP transport used by Celery task brokers."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
+  - target_id: "tech:kombu"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "kombu uses the py-amqp client as an AMQP transport for messaging."
+    status: "conditional"
+    evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists amqp version 5.4.2 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/amqp/json", "source_tier": "tier2_registry_advisory", "version_scope": "5.4.2", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 58,461,342 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/amqp", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (5) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/amqp/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms amqp module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/amqp/json","source_tier":"tier2_registry_advisory","version_scope":"5.4.2","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:amqp: maintainer.name, maintainer.type (source: https://pypi.org/pypi/amqp/json).'
-    source_url: https://pypi.org/pypi/amqp/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official celery/py-amqp LICENSE contains the license text for amqp.", source_url: "https://raw.githubusercontent.com/celery/py-amqp/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official celery/py-amqp release v5.4.2 confirms latest stable amqp version 5.4.2.", source_url: "https://github.com/celery/py-amqp/releases/tag/v5.4.2", source_tier: "tier1_official_primary", version_scope: "5.4.2", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official celery/py-amqp release v5.4.2 is a 5.x release of amqp used for tracked majors.", source_url: "https://github.com/celery/py-amqp/releases/tag/v5.4.2", source_tier: "tier1_official_primary", version_scope: "5.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official celery/py-amqp setup.py declares the package name amqp.", source_url: "https://raw.githubusercontent.com/celery/py-amqp/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official celery/py-amqp repository hosts the amqp source code."
+    source_url: "https://github.com/celery/py-amqp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:rabbitmq for tech:amqp: README title: "Python AMQP 0.9.1 client library" with keywords amqp, rabbitmq - AMQP client used with RabbitMQ. (source:…'
-    source_url: https://raw.githubusercontent.com/celery/py-amqp/HEAD/README.rst
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official celery/py-amqp README describes a Python AMQP 0.9.1 client library maintained by the Celery project and used by kombu."
+    source_url: "https://github.com/celery/py-amqp/blob/HEAD/README.rst"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

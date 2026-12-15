@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:why-is-node-running"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "why-is-node-running"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "why-is-node-running", github_repo: "mafintosh/why-is-node-running"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/mafintosh/why-is-node-running/blob/HEAD/README.md"
   repository: "https://github.com/mafintosh/why-is-node-running"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.2.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.2.3", lts: null, tracked_majors: [{major: "2", status: "unknown", released_at: "2024-07-08"}, {major: "3", status: "current", released_at: "2024-07-08"}]}
 fit:
   use_when:
@@ -42,34 +42,60 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:debug"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both aid Node.js diagnosis; why-is-node-running reports hanging handles while debug provides namespace-based log output."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:nodemon"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are used in Node.js development workflows, nodemon to restart changed applications and why-is-node-running to diagnose processes that do not exit."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists why-is-node-running version 3.2.3 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/why-is-node-running", "source_tier": "tier2_registry_advisory", "version_scope": "3.2.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 187,442,275 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/why-is-node-running", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:why-is-node-running: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mafintosh/why-is-node-running).'
-    source_url: https://github.com/mafintosh/why-is-node-running
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official why-is-node-running LICENSE file states MIT License terms for the package.", source_url: "https://raw.githubusercontent.com/mafintosh/why-is-node-running/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mafintosh/why-is-node-running release v3.2.3 confirms why-is-node-running version 3.2.3.", source_url: "https://github.com/mafintosh/why-is-node-running/releases/tag/v3.2.3", source_tier: "tier1_official_primary", version_scope: "3.2.3", observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official mafintosh/why-is-node-running repository publishes the why-is-node-running source code."
+    source_url: "https://github.com/mafintosh/why-is-node-running"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:why-is-node-running: versions.tracked_majors (source: https://github.com/mafintosh/why-is-node-running/releases).'
-    source_url: https://github.com/mafintosh/why-is-node-running/releases
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official mafintosh/why-is-node-running releases page publishes the 3.x release history used for tracked majors."
+    source_url: "https://github.com/mafintosh/why-is-node-running/releases"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/mafintosh/why-is-node-running). README for mafintosh/why-is-node-running describes “Node is running but you don''t know why? why-is-node-running is here to help you…'
     source_url: https://github.com/mafintosh/why-is-node-running
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:why-is-node-running: README: ''Node.js is running but you don''t know why? `why-is-node-running` is here to help you.'' (source:…'
-    source_url: https://raw.githubusercontent.com/mafintosh/why-is-node-running/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official why-is-node-running README.md describes the tool for when Node.js is running but you do not know why."
+    source_url: "https://raw.githubusercontent.com/mafintosh/why-is-node-running/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official debug repository describes debug as a tiny debugging utility with namespace-based log output for Node.js."
+    source_url: "https://github.com/debug-js/debug"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official nodemon repository describes nodemon as a tool that monitors file changes and automatically restarts Node applications during development."
+    source_url: "https://github.com/remy/nodemon"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

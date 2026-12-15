@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:asyncpg"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "asyncpg"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "asyncpg", github_repo: "MagicStack/asyncpg"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/MagicStack/asyncpg/blob/HEAD/README.rst"
   repository: "https://github.com/MagicStack/asyncpg"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.32.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "0.32.0", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": "2016-07-18"}]}
 fit:
   use_when:
@@ -42,24 +42,38 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "asyncpg is a Python asyncio PostgreSQL driver."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:postgresql"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "asyncpg provides an efficient PostgreSQL interface for Python asyncio applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists asyncpg version 0.32.0 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/asyncpg/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.32.0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 162,305,590 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/asyncpg", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (0) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/asyncpg/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms asyncpg module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/asyncpg/json","source_tier":"tier2_registry_advisory","version_scope":"0.32.0","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:asyncpg: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/MagicStack/asyncpg).'
-    source_url: https://github.com/MagicStack/asyncpg
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official MagicStack/asyncpg LICENSE contains the license text for asyncpg.", source_url: "https://raw.githubusercontent.com/MagicStack/asyncpg/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official MagicStack/asyncpg release v0.32.0 confirms latest stable asyncpg version 0.32.0.", source_url: "https://github.com/MagicStack/asyncpg/releases/tag/v0.32.0", source_tier: "tier1_official_primary", version_scope: "0.32.0", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official MagicStack/asyncpg release v0.32.0 is a 0.x release of asyncpg used for tracked majors.", source_url: "https://github.com/MagicStack/asyncpg/releases/tag/v0.32.0", source_tier: "tier1_official_primary", version_scope: "0.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official MagicStack/asyncpg pyproject.toml declares the package name asyncpg.", source_url: "https://raw.githubusercontent.com/MagicStack/asyncpg/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official MagicStack/asyncpg repository hosts the asyncpg source code."
+    source_url: "https://github.com/MagicStack/asyncpg"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:async-timeout for tech:asyncpg: PyPI requires_dist of asyncpg@0.32.0: async_timeout>=4.0.3; python_version < "3.11.0" (source: https://pypi.org/pypi/asyncpg/json).'
-    source_url: https://pypi.org/pypi/asyncpg/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official MagicStack/asyncpg pyproject.toml declares a dependency on async_timeout for asyncpg."
+    source_url: "https://raw.githubusercontent.com/MagicStack/asyncpg/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/MagicStack/asyncpg). README.rst: ''asyncpg is a database interface library designed specifically for PostgreSQL and Python/asyncio.'' and ''asyncpg is an efficient, clean i…'
     source_url: https://github.com/MagicStack/asyncpg

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:biopython"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "biopython"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "biopython", github_repo: "biopython/biopython"}
 links:
   official_site: "https://biopython.org/wiki/Documentation"
-  documentation: null
+  documentation: "https://biopython.org/docs/latest/"
   repository: "https://github.com/biopython/biopython"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 1.88 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.88", lts: null, tracked_majors: [{major: "1", status: "current", released_at: "2009-04-28"}]}
 fit:
   use_when:
@@ -42,29 +42,55 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:rdkit"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Biopython focuses on biological sequence and structure tools, while RDKit focuses on cheminformatics."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:scipy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Biopython workflows can pass numerical sequence and structure data to SciPy for scientific computing."
+    status: "conditional"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists biopython version 1.88 under license LicenseRef-Biopython-License-Agreement (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/biopython/json", "source_tier": "tier2_registry_advisory", "version_scope": "1.88", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 5,376,651 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/biopython", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms biopython module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/biopython/json","source_tier":"tier2_registry_advisory","version_scope":"1.88","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:biopython: versions.tracked_majors (source: https://pypi.org/pypi/biopython/json).'
-    source_url: https://pypi.org/pypi/biopython/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official LICENSE.rst file in biopython/biopython states Biopython License Agreement license terms for biopython.", source_url: "https://raw.githubusercontent.com/biopython/biopython/HEAD/LICENSE.rst", source_tier: "tier1_official_primary", version_scope: "1.88", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official README in biopython/biopython describes Biopython as freely available tools for computational molecular biology.", source_url: "https://raw.githubusercontent.com/biopython/biopython/HEAD/README.rst", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official pyproject.toml in biopython/biopython at HEAD lists the biopython package metadata.", source_url: "https://raw.githubusercontent.com/biopython/biopython/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: "1.88", observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official biopython/biopython releases page publishes the version release history for biopython."
+    source_url: "https://github.com/biopython/biopython/releases"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:biopython: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/biopython/biopython).'
-    source_url: https://github.com/biopython/biopython
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official biopython/biopython repository is the project home of biopython."
+    source_url: "https://github.com/biopython/biopython"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:biopython: PyPI requires_dist of biopython@1.88: numpy (source: https://pypi.org/pypi/biopython/json).'
-    source_url: https://pypi.org/pypi/biopython/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official pyproject.toml in biopython/biopython at HEAD lists numpy among its dependencies."
+    source_url: "https://raw.githubusercontent.com/biopython/biopython/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official rdkit/rdkit repository is the project home of RDKit."
+    source_url: "https://github.com/rdkit/rdkit"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official SciPy site is the project home of SciPy."
+    source_url: "https://scipy.org"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

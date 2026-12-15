@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tweetnacl"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tweetnacl"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "tweetnacl", github_repo: "dchest/tweetnacl-js"}
 links:
   official_site: "https://tweetnacl.js.org"
-  documentation: null
+  documentation: "https://github.com/dchest/tweetnacl-js/blob/HEAD/README.md"
   repository: "https://github.com/dchest/tweetnacl-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 1.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "1.0.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2014-07-08"}, {major: "1", status: "current", released_at: "2017-05-22"}]}
 fit:
   use_when:
@@ -42,23 +42,49 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:libsodium-wrappers"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide modern cryptography in JavaScript; TweetNaCl.js is a small public-domain NaCl port while Libsodium wrappers expose the broader Libsodium API."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
+  - target_id: "tech:node-forge"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both implement cryptography in JavaScript; TweetNaCl.js focuses on NaCl primitives while node-forge covers PKI, ciphers, and network transports."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists tweetnacl version 1.0.3 under license Unlicense (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/tweetnacl", "source_tier": "tier2_registry_advisory", "version_scope": "1.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 55,970,908 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/tweetnacl", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms tweetnacl module formats cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/tweetnacl","source_tier":"tier2_registry_advisory","version_scope":"1.0.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tweetnacl: maintainer.name, maintainer.type (source: https://registry.npmjs.org/tweetnacl).'
-    source_url: https://registry.npmjs.org/tweetnacl
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official tweetnacl LICENSE file states the software is free and unencumbered and released into the public domain.", source_url: "https://raw.githubusercontent.com/dchest/tweetnacl-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official dchest/tweetnacl-js release 1.0.3 confirms tweetnacl version 1.0.3.", source_url: "https://github.com/dchest/tweetnacl-js/releases/tag/1.0.3", source_tier: "tier1_official_primary", version_scope: "1.0.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official tweetnacl package.json at HEAD declares tweetnacl as a port of the TweetNaCl cryptographic library to JavaScript.", source_url: "https://raw.githubusercontent.com/dchest/tweetnacl-js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official dchest/tweetnacl-js repository publishes the TweetNaCl.js source code."
+    source_url: "https://github.com/dchest/tweetnacl-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:nodejs for tech:tweetnacl: README heading ''TweetNaCl.js'' + ''Port of [TweetNaCl](http://tweetnacl.cr.yp.to) / [NaCl](http://nacl.cr.yp.to/) to JavaScript for modern browsers and Node.js. Public domain.''…'
-    source_url: https://raw.githubusercontent.com/dchest/tweetnacl-js/HEAD/README.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official TweetNaCl.js README.md describes TweetNaCl.js as a port of TweetNaCl to JavaScript for modern browsers and Node.js."
+    source_url: "https://raw.githubusercontent.com/dchest/tweetnacl-js/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Libsodium Wrappers repository describes Libsodium Wrappers as wrappers for modern cryptography in JavaScript."
+    source_url: "https://github.com/jedisct1/libsodium.js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official node-forge repository describes node-forge as JavaScript implementations of cryptography, ciphers, PKI, and message digests."
+    source_url: "https://github.com/digitalbazaar/forge"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:livekit-client"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Livekit Client"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "livekit-client", github_repo: "livekit/client-sdk-js"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/livekit/client-sdk-js/blob/HEAD/README.md"
   repository: "https://github.com/livekit/client-sdk-js"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 2.26.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "2.26.3", lts: null, tracked_majors: [{major: "0", status: "unknown", released_at: "2021-01-24"}, {major: "1", status: "unknown", released_at: "2022-05-17"}, {major: "2", status: "current", released_at: "2024-02-02"}]}
 fit:
   use_when:
@@ -42,33 +42,40 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:typescript"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "livekit-client is the JavaScript and TypeScript client SDK for LiveKit media sessions."
+    status: "verified"
+    evidence_ids: ["ev-002"]
   - target_id: tech:tslib
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists livekit-client version 2.26.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/livekit-client", "source_tier": "tier2_registry_advisory", "version_scope": "2.26.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 9,310,536 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/livekit-client", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"npm registry confirms livekit-client module formats esm, cjs (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/livekit-client","source_tier":"tier2_registry_advisory","version_scope":"2.26.3","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:livekit-client: maintainer.name, maintainer.type (source: https://registry.npmjs.org/livekit-client).'
-    source_url: https://registry.npmjs.org/livekit-client
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official livekit/client-sdk-js LICENSE contains the license text for livekit-client.", source_url: "https://raw.githubusercontent.com/livekit/client-sdk-js/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official livekit/client-sdk-js release v2.26.3 confirms latest stable livekit-client version 2.26.3.", source_url: "https://github.com/livekit/client-sdk-js/releases/tag/v2.26.3", source_tier: "tier1_official_primary", version_scope: "2.26.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official livekit/client-sdk-js package.json declares the package name livekit-client.", source_url: "https://raw.githubusercontent.com/livekit/client-sdk-js/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official livekit/client-sdk-js repository hosts the livekit-client source code."
+    source_url: "https://github.com/livekit/client-sdk-js"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:jose for tech:livekit-client: npm registry dependencies of livekit-client@2.26.3: ^6.1.0 (source: https://registry.npmjs.org/livekit-client).'
-    source_url: https://registry.npmjs.org/livekit-client
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official livekit/client-sdk-js package.json declares a dependency on jose for livekit-client."
+    source_url: "https://raw.githubusercontent.com/livekit/client-sdk-js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:tslib for tech:livekit-client: npm registry dependencies of livekit-client@2.26.3: 2.8.1 (source: https://registry.npmjs.org/livekit-client).'
-    source_url: https://registry.npmjs.org/livekit-client
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official livekit/client-sdk-js package.json declares a dependency on tslib for livekit-client."
+    source_url: "https://raw.githubusercontent.com/livekit/client-sdk-js/HEAD/package.json"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

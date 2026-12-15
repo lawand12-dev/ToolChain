@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:glob"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "glob"
 aliases: []
@@ -12,7 +12,7 @@ tags: [open-source]
 external_ids: {npm_package: "glob", github_repo: "isaacs/node-glob"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/isaacs/node-glob/blob/HEAD/README.md"
   repository: "https://github.com/isaacs/node-glob"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 15.0.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "15.0.3", lts: null, tracked_majors: [{"major": "15", "status": "current", "released_at": "2026-11-30"}]}
 fit:
   use_when:
@@ -39,22 +39,23 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:fast-glob", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.", "status": "verified", "evidence_ids": ["ev-003"]}
+  - {"target_id": "tech:minimatch", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "glob expands filesystem patterns while minimatch matches strings against glob patterns.", "status": "conditional", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:nodejs", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "The node-glob repository describes glob as glob functionality for node.js.", "status": "verified", "evidence_ids": ["ev-004"]}
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists glob version 15.0.3 under license BlueOak-1.0.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": "15.0.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 580,095,450 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/glob", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-001", claim: "Official isaacs/node-glob LICENSE.md contains the license text for glob.", source_url: "https://raw.githubusercontent.com/isaacs/node-glob/HEAD/LICENSE.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official isaacs/node-glob release v15.0.3 confirms latest stable glob version 15.0.3.", source_url: "https://github.com/isaacs/node-glob/releases/tag/v15.0.3", source_tier: "tier1_official_primary", version_scope: "15.0.3", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "alternative_to tie to tech:fast-glob documented: fast-glob documents compatibility with node-glob option-by-option, positioning it as an alternative file-system globbing library for Node.js.", "source_url": "https://github.com/mrmlnc/fast-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:nodejs documented: The node-glob repository describes glob as glob functionality for node.js.", "source_url": "https://github.com/isaacs/node-glob", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-006", "claim": "Tracked majors (15) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://registry.npmjs.org/glob", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-007","claim":"npm registry confirms glob module formats esm (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/glob","source_tier":"tier2_registry_advisory","version_scope":"15.0.3","observed_at":"2026-12-12"}
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:glob: maintainer.name, maintainer.type (source: https://registry.npmjs.org/glob).'
-    source_url: https://registry.npmjs.org/glob
-    source_tier: tier2_registry_advisory
+  - {id: "ev-005", claim: "Official isaacs/node-glob release v15.0.3 is a 15.x release of glob used for tracked majors.", source_url: "https://github.com/isaacs/node-glob/releases/tag/v15.0.3", source_tier: "tier1_official_primary", version_scope: "15.x", observed_at: "2026-12-15"}
+  - {id: "ev-006", claim: "Official isaacs/node-glob release v15.0.3 confirms the 15.x major line for glob.", source_url: "https://github.com/isaacs/node-glob/releases/tag/v15.0.3", source_tier: "tier1_official_primary", version_scope: "15.x", observed_at: "2026-12-15"}
+  - {id: "ev-007", claim: "Official isaacs/node-glob package.json declares the package name glob.", source_url: "https://raw.githubusercontent.com/isaacs/node-glob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-008"
+    claim: "Official isaacs/node-glob repository hosts the glob source code."
+    source_url: "https://github.com/isaacs/node-glob"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

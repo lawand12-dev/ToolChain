@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:aiofile"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "aiofile"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "aiofile", github_repo: "mosquito/aiofile"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/mosquito/aiofile/blob/HEAD/README.md"
   repository: "https://github.com/mosquito/aiofile"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.12.3 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.12.3", lts: null, tracked_majors: [{"major": "3", "status": "current", "released_at": "2020-06-25"}]}
 fit:
   use_when:
@@ -42,24 +42,38 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-006"]
+  - target_id: "tech:python"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiofile provides asynchronous file operations for Python asyncio applications."
+    status: "verified"
+    evidence_ids: ["ev-007"]
+  - target_id: "tech:aiofiles"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "aiofile uses native async file APIs while aiofiles runs file operations in a thread pool."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists aiofile version 3.12.3 under license Apache-2.0 (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/aiofile/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.12.3", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 106,680,387 PyPI downloads last month (pypistats.org, fetched 2026-12-12).", "source_url": "https://pypistats.org/packages/aiofile", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id": "ev-003", "claim": "Tracked majors (3) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/aiofile/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-004","claim":"PyPI registry confirms aiofile module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/aiofile/json","source_tier":"tier2_registry_advisory","version_scope":"3.12.3","observed_at":"2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:aiofile: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/mosquito/aiofile).'
-    source_url: https://github.com/mosquito/aiofile
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official mosquito/aiofile pyproject.toml declares license Apache-2.0 for aiofile.", source_url: "https://raw.githubusercontent.com/mosquito/aiofile/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mosquito/aiofile release 3.12.3 confirms latest stable aiofile version 3.12.3.", source_url: "https://github.com/mosquito/aiofile/releases/tag/3.12.3", source_tier: "tier1_official_primary", version_scope: "3.12.3", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official mosquito/aiofile release 3.12.3 is a 3.x release of aiofile used for tracked majors.", source_url: "https://github.com/mosquito/aiofile/releases/tag/3.12.3", source_tier: "tier1_official_primary", version_scope: "3.x", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official mosquito/aiofile pyproject.toml declares the package name aiofile.", source_url: "https://raw.githubusercontent.com/mosquito/aiofile/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-005"
+    claim: "Official mosquito/aiofile repository hosts the aiofile source code."
+    source_url: "https://github.com/mosquito/aiofile"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:caio for tech:aiofile: PyPI requires_dist of aiofile@3.12.3: caio~=0.12.0 (source: https://pypi.org/pypi/aiofile/json).'
-    source_url: https://pypi.org/pypi/aiofile/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official mosquito/aiofile pyproject.toml declares a dependency on caio for aiofile."
+    source_url: "https://raw.githubusercontent.com/mosquito/aiofile/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/mosquito/aiofile). README: ''Real asynchronous file operations with asyncio support.'' and ''Linux uses io_uring or Linux AIO. Windows uses IOCP. macOS uses the Rust thread…'
     source_url: https://github.com/mosquito/aiofile

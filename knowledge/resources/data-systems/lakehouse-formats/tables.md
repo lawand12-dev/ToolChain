@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tables"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "tables"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {pypi_package: "tables", github_repo: "PyTables/PyTables"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/PyTables/PyTables/blob/HEAD/README.rst"
   repository: "https://github.com/PyTables/PyTables"
   changelog: null
   pricing: null
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 3.11.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "3.11.1", lts: null, tracked_majors: [{major: "1", status: "unknown", released_at: null}, {major: "2", status: "unknown", released_at: "2011-09-22"}, {major: "3", status: "current", released_at: "2013-06-01"}]}
 fit:
   use_when:
@@ -42,33 +42,40 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "tech:h5py"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "PyTables and h5py both provide Python access to HDF5 datasets, PyTables with a tabular model emphasis."
+    status: "conditional"
+    evidence_ids: ["ev-007"]
   - target_id: tech:packaging
     relation: requires
     status: verified
     evidence_ids: ["ev-006"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists tables version 3.11.1 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/tables/json", "source_tier": "tier2_registry_advisory", "version_scope": "3.11.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,290,156 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/tables", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms tables module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/tables/json","source_tier":"tier2_registry_advisory","version_scope":"3.11.1","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:tables: versions.tracked_majors, maintainer.name, maintainer.type (source: https://pypi.org/pypi/tables/json).'
-    source_url: https://pypi.org/pypi/tables/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official PyTables/PyTables LICENSE.txt contains the license text for tables.", source_url: "https://raw.githubusercontent.com/PyTables/PyTables/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official PyTables/PyTables release v3.11.1 confirms latest stable tables version 3.11.1.", source_url: "https://github.com/PyTables/PyTables/releases/tag/v3.11.1", source_tier: "tier1_official_primary", version_scope: "3.11.1", observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official PyTables/PyTables pyproject.toml declares the package name tables.", source_url: "https://raw.githubusercontent.com/PyTables/PyTables/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official PyTables/PyTables release v3.11.1 is a 3.x release of tables used for tracked majors."
+    source_url: "https://github.com/PyTables/PyTables/releases/tag/v3.11.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.x"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official PyTables/PyTables pyproject.toml declares a dependency on numpy for tables."
+    source_url: "https://raw.githubusercontent.com/PyTables/PyTables/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:numpy for tech:tables: PyPI requires_dist of tables@3.11.1: numpy>=1.20.0 (source: https://pypi.org/pypi/tables/json).'
-    source_url: https://pypi.org/pypi/tables/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official PyTables/PyTables pyproject.toml declares a dependency on packaging for tables."
+    source_url: "https://raw.githubusercontent.com/PyTables/PyTables/HEAD/pyproject.toml"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:packaging for tech:tables: PyPI requires_dist of tables@3.11.1: packaging (source: https://pypi.org/pypi/tables/json).'
-    source_url: https://pypi.org/pypi/tables/json
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/PyTables/PyTables). README.rst title ''PyTables: hierarchical datasets in Python'' and ''PyTables is a package for managing hierarchical datasets, designed to efficiently c…'
     source_url: https://github.com/PyTables/PyTables
