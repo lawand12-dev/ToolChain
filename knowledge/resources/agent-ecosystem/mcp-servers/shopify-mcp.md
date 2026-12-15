@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:shopify-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Shopify Dev MCP Server
 aliases:
@@ -24,7 +24,7 @@ external_ids:
 links:
   official_site: https://shopify.dev/docs/apps/build/devmcp
   documentation: https://shopify.dev/docs/api/ai-toolkit
-  repository: null
+  repository: https://github.com/Shopify/shopify-ai-toolkit
   changelog: null
   pricing: null
   security_advisories: null
@@ -49,7 +49,7 @@ software_status:
   note: Official Shopify Dev MCP server runs locally over stdio via npx and requires no authentication per Shopify docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
@@ -85,6 +85,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-001
+- target_id: "tech:claude-code"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Shopify news describes the Dev MCP server supporting tools such as Cursor and Claude Code for GraphQL, Functions, and Polaris work."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The Shopify Dev MCP server runs locally over stdio as an MCP server, so it implements the Model Context Protocol specification."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -106,24 +120,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @shopify/dev-mcp latest stable version 1.19.7 and license ISC (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@shopify%2fdev-mcp
-  source_tier: tier2_registry_advisory
-  version_scope: "1.19.7"
-  observed_at: '2026-12-12'
+- id: "ev-003"
+  claim: "Official Shopify Dev MCP documentation describes the local Dev MCP server running over stdio via npx @shopify/dev-mcp without authentication."
+  source_url: "https://shopify.dev/docs/apps/build/devmcp"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Official pricing page states: Local Dev MCP server runs locally and does not require authentication (and no store authentication per record) per official Shopify docs; ISC-licensed package per record licence. (accessed 2026-12-12)."
   source_url: https://shopify.dev/docs/apps/build/devmcp
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-005
-  claim: "Tracked majors (1) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted."
-  source_url: https://registry.npmjs.org/%40shopify%2Fdev-mcp
-  source_tier: tier2_registry_advisory
+- id: "ev-005"
+  claim: "Shopify AI Toolkit documentation describes the Dev MCP server giving coding agents Shopify documentation, API schemas, and GraphQL validation tools."
+  source_url: "https://shopify.dev/docs/api/ai-toolkit"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-006
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://shopify.dev/docs/apps/build/devmcp

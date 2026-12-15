@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:oracle-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Oracle MCP Server
 aliases: []
@@ -56,13 +56,13 @@ software_status:
   note: "Oracle-managed multi-tenant MCP server for Autonomous AI Database / Oracle AI Database; exact endpoints, tool list, and pricing were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your MCP client or agent already uses Oracle AI Database or Autonomous AI Database and needs database tools through MCP.
@@ -85,6 +85,20 @@ relationships:
   conditions: Both are official database MCP servers; Oracle MCP targets Oracle AI Database, the MongoDB MCP Server targets MongoDB and Atlas clusters.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "mcp:snowflake-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-managed MCP servers for enterprise databases; Oracle MCP targets Oracle AI Database, Snowflake MCP targets Snowflake accounts."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:oracle"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The Oracle-managed MCP server runs against Oracle Autonomous AI Database accounts and exposes its database tools to MCP clients."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

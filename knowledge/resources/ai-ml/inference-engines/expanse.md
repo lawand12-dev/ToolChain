@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:expanse"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Expanse"
 aliases: ["Expanse Compute"]
@@ -41,13 +41,13 @@ software_status:
   note: "Deployed inside the customer's network (on-prem or own cloud) alongside SLURM or Kubernetes; models train on local job history."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You run your own SLURM or Kubernetes GPU cluster and jobs are routinely over-requested or killed out of memory."
@@ -104,42 +104,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:expanse: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Expanse site describes predicting GPU, memory, and runtime needs for SLURM and Kubernetes clusters."
+    source_url: "https://expanse.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:expanse: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Expanse documentation explains Expanse runs inside your network with a collector per node and integrates with your existing scheduler."
+    source_url: "https://docs.expanse.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:expanse: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Expanse site describes SOC 2 Type II and on-prem or air-gapped deployment for its platform."
+    source_url: "https://expanse.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:expanse: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Y Combinator directory lists Expanse as a Spring 2026 company."
+    source_url: "https://www.ycombinator.com/companies/expanse"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:expanse: license.spdx (source: https://expanse.sh).'
-    source_url: https://expanse.sh
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Expanse homepage offers on-prem deployment on your own SLURM or Kubernetes clusters."
+    source_url: "https://expanse.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: pricing model set to enterprise from official pricing page (source: https://expanse.sh/). Expanse homepage offers on-prem deployment on your own SLURM/Kubernetes clusters with a Book a discovery call call-to-action, and https://expan…'
-    source_url: https://expanse.sh/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Expanse homepage offers on-prem deployment on SLURM or Kubernetes clusters via a discovery call."
+    source_url: "https://expanse.sh/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-14'
+    observed_at: "2026-12-15"
 unknowns:
   - "Public pricing, exact auth methods, and supported scheduler versions beyond SLURM/Kubernetes/custom were not pinned here."
 spec:

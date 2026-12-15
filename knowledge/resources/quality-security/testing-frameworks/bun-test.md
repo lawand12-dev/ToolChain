@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bun-test"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Bun test runner"
 aliases: ["bun test", "bun:test"]
@@ -13,7 +13,7 @@ maintainer: {"name": "Oven", "type": "company", "url": "https://oven.sh"}
 links:
   official_site: "https://bun.sh"
   documentation: "https://bun.sh/docs/cli/test"
-  repository: null
+  repository: "https://github.com/oven-sh/bun"
   changelog: null
   pricing: null
   security_advisories: null
@@ -27,13 +27,16 @@ software_status:
   note: "Built into Bun: discovers *.test.* files, Jest-like globals or bun:test imports, mocks/spies, snapshots, coverage options per pinned Bun version."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "1.4.5"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "Bun-based TS/JS projects wanting unit tests with no separate framework install and Jest-compatible test/expect APIs."
@@ -47,6 +50,7 @@ fit:
 relationships:
   - {"target_id": "tech:bun", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Bun test ships inside the Bun runtime and runs with Bun's module/native TypeScript support.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:vitest", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Compare Bun test's built-in Jest-compatible runner with Vitest's Vite-integrated testing for JS/TS suites.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:jest", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Official Bun test documentation describes Jest compatibility, so Bun test runs Jest-compatible tests.", "status": "verified", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sciter"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Sciter"
 aliases: ["Sciter SDK", "Sciter.JS"]
@@ -11,7 +11,7 @@ subcategory: "desktop-frameworks"
 tags: ["desktop", "cross-platform", "frontend", "components"]
 maintainer: {name: "Terra Informatica Software", type: "company", url: "https://sciter.com"}
 external_ids: {github_repo: "c-smile/sciter-sdk"}
-links: {official_site: "https://sciter.com", documentation: null, repository: "https://github.com/c-smile/sciter-sdk", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://sciter.com", documentation: "https://github.com/c-smile/sciter-sdk/blob/HEAD/README.md", repository: "https://github.com/c-smile/sciter-sdk", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -39,13 +39,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 6.0.5.8
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "6", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You embed a lightweight HTML/CSS UI engine inside a native C++, Rust, or Go desktop application.", evidence_ids: ["ev-002"]}
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {target_id: "tech:electron", relation: "alternative_to", status: "conditional", conditions: "Electron bundles Chromium and Node.js; Sciter embeds its own lightweight HTML/CSS engine in native apps.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tauri", relation: "alternative_to", status: "conditional", conditions: "Tauri uses OS WebViews with a Rust backend; Sciter embeds its own engine across C++, Rust, and Go hosts.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:qt"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Sciter embeds a lightweight HTML and CSS engine in native apps, while Qt provides a general C++ GUI framework."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-006"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,24 +74,30 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sciter is offered under its own end-user license agreement in the c-smile/sciter-sdk repository, so no single SPDX identifier is claimed here.", source_url: "https://github.com/c-smile/sciter-sdk/blob/HEAD/license.htm", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sciter site presents Sciter as an embeddable HTML/CSS/scripting engine for desktop and mobile user interfaces.", source_url: "https://sciter.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:sciter: license.spdx (source: https://sciter.com/prices/).'
-    source_url: https://sciter.com/prices/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official c-smile/sciter-sdk license.htm sets the end-user licence terms under which Sciter is offered."
+    source_url: "https://github.com/c-smile/sciter-sdk/blob/HEAD/license.htm"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: pricing model set to freemium from official pricing page (source: https://sciter.com/prices/). Sciter''s official Licensing & Prices page lists a Free tier (binary form as published), Indie at $310 lifetime, and Indie+ at $620 lifetime.'
     source_url: https://sciter.com/prices/
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sciter: versions.latest_stable (source: https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags).'
-    source_url: https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official sciter-engine/sciter-js-sdk GitLab tag 6.0.5.8 confirms Sciter JS SDK version 6.0.5.8."
+    source_url: "https://gitlab.com/sciter-engine/sciter-js-sdk/-/tags/6.0.5.8"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.0.5.8"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Qt site presents Qt as a cross-platform software development framework for GUI applications."
+    source_url: "https://www.qt.io/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable SDK version was not verified in this revision; check the official Sciter downloads."
   - "Current commercial pricing and redistribution terms were not verified in this revision."

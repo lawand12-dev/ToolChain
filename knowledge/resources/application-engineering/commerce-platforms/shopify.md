@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:shopify"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Shopify"
 aliases: ["Shopify platform"]
@@ -41,13 +41,16 @@ software_status:
   note: "Shopify is a continuously updated managed SaaS; APIs and plans change by release train and plan tier."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You want a hosted store with checkout, payments, and admin operations handled by Shopify instead of self-hosted servers.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,7 @@ fit:
 relationships:
   - {target_id: "tech:stripe-node", relation: "alternative_to", status: "conditional", conditions: "Stripe Node is a payments SDK and API; Shopify is a full hosted commerce platform including checkout and payments.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:graphql", relation: "works_with", status: "conditional", conditions: "Shopify Admin and Storefront integrations use GraphQL APIs alongside REST endpoints.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:medusa", relation: "alternative_to", conditions: "Both are commerce platforms with store APIs, Shopify as a hosted SaaS platform and Medusa as an open-source headless commerce backend.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "remote_api"
   osv_ecosystem: null

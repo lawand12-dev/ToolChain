@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:databricks
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Databricks"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.databricks.com/product/data-lakehouse"
   documentation: "https://docs.databricks.com/"
-  repository: null
+  repository: "https://github.com/databricks/cli"
 license:
   spdx: Proprietary
   status: unknown
@@ -38,13 +38,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Data teams building Lakehouse architectures on Delta Lake with Spark processing, SQL warehouses, and managed workspaces.", evidence_ids: ["ev-002"]}
@@ -69,18 +69,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Databricks describes its platform as a unified data and AI lakehouse built on lakehouse architecture.", source_url: https://www.databricks.com/product/data-lakehouse, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Databricks documentation covers workspaces, Delta Lake, SQL warehouses, jobs, and Unity Catalog.", source_url: https://docs.databricks.com/, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:databricks: license.spdx (source: https://www.databricks.com/product/data-lakehouse).'
-    source_url: https://www.databricks.com/product/data-lakehouse
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Databricks describes its platform as a unified data and AI lakehouse built on lakehouse architecture."
+    source_url: "https://www.databricks.com/product/data-lakehouse"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:databricks: pricing.tiers (source: https://www.databricks.com/product/pricing/product-pricing/instance-types).'
-    source_url: https://www.databricks.com/product/pricing/product-pricing/instance-types
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Databricks pricing page publishes instance-type pricing for Databricks workspaces."
+    source_url: "https://www.databricks.com/product/pricing/product-pricing/instance-types"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact Databricks DBUs pricing, workspace limits, and regional availability were not verified in this record."

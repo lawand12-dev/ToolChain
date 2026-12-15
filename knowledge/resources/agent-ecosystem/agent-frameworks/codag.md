@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:codag"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Codag"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://codag.ai"
   documentation: "https://codag.ai/docs.html"
-  repository: null
+  repository: "https://github.com/codag-megalith/codag-sdk"
   changelog: null
   pricing: "https://codag.ai/pricing.html"
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "One-command local setup attaches Claude Code/Codex via a per-user local service; model traffic goes through a local proxy straight to your provider."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Coding agents burn tokens reading huge test logs, search results, and file trees that mostly pass through unread value."
@@ -110,36 +110,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:codag: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Codag site describes one-command setup attaching Claude Code and Codex to reduce large eligible tool results locally."
+    source_url: "https://codag.ai"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:codag: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Codag documentation describes reducing large eligible tool results locally with exact retrieval."
+    source_url: "https://codag.ai/docs.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:agentweb for tech:codag: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Codag pricing lists credits at $0.05 each, with 10 free starter credits and a Team plan at $499/month plus usage."
+    source_url: "https://codag.ai/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:codag: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Y Combinator directory lists Codag as a Summer 2026 company."
+    source_url: "https://www.ycombinator.com/companies/codag"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:codag: license.spdx (source: https://codag.ai/pricing.html).'
-    source_url: https://codag.ai/pricing.html
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Codag pricing lists Enterprise pricing as custom."
+    source_url: "https://codag.ai/pricing.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact install package name/channels and the open-source components linked from codag.ai/open-source.html were not pinned here."
 spec:

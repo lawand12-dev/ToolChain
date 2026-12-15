@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pgadmin"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "pgAdmin"
 aliases: ["pgadmin 4"]
@@ -16,6 +16,7 @@ maintainer:
 links:
   official_site: "https://www.pgadmin.org/"
   documentation: "https://www.pgadmin.org/docs/"
+  repository: "https://github.com/pgadmin-org/pgadmin4"
 license:
   spdx: "PostgreSQL"
   status: "verified"
@@ -31,12 +32,15 @@ software_status:
   note: "The standard PostgreSQL GUI admin tool; runs as a desktop app or a web server for teams."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "9.20"
-  tracked_majors: []
+  tracked_majors:
+    - major: "9"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You administer PostgreSQL servers and need dashboards, object browsers, backup/restore, and maintenance wizards.", evidence_ids: ["ev-002"]}
@@ -49,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:postgresql", relation: "works_with", conditions: "pgAdmin administers PostgreSQL servers: connections, objects, query tool, backups, and monitoring dashboards.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dbeaver", relation: "alternative_to", conditions: "Both are database GUIs; pgAdmin is PostgreSQL-specific administration, DBeaver Community is a universal multi-database JDBC client.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tableplus", relation: "alternative_to", conditions: "Both are database GUI clients, pgAdmin as PostgreSQL-specific administration and TablePlus as a lighter native multi-database client.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "mixed"
   permissions_required: ["workspace_filesystem", "outbound_network", "database_credentials", "server_admin_credentials"]

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:freestyle
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Freestyle
 aliases: [Freestyle Computer, freestyle.sh]
@@ -53,13 +53,16 @@ software_status:
   note: "Hosted Freestyle VM service at freestyle.sh; exact pricing, regional availability, and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your agents need a persistent full Linux VM instead of an ephemeral snippet sandbox, for tasks running hours to weeks.
@@ -88,6 +91,13 @@ relationships:
   target_version_range: null
   conditions: Both give agents cloud machines; Freestyle centres clonable/pausable Linux VMs for agents, Namespace centres full-VM Devboxes for builds and coding agents.
   status: conditional
+  evidence_ids: ["ev-001"]
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide managed cloud computers and sandboxes for AI agents, Freestyle with full Linux VMs and Daytona with agent development environments."
+  status: "verified"
   evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api

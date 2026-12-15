@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:free-programming-books"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Free Programming Books (EbookFoundation)"
 aliases: ["free-programming-books", "Ebook Foundation free programming books"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "EbookFoundation/free-programming-books"
 links:
   official_site: "https://ebookfoundation.github.io/free-programming-books/"
-  documentation: null
+  documentation: "https://github.com/EbookFoundation/free-programming-books/blob/HEAD/README.md"
   repository: "https://github.com/EbookFoundation/free-programming-books"
   changelog: null
 license:
@@ -34,12 +34,12 @@ software_status:
   note: "Continuously updated community index with lists by language/topic plus courses and interactive tutorials."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You look for a free book or course on a specific programming language or topic to learn from directly.", evidence_ids: ["ev-001", "ev-002"]}
@@ -51,6 +51,20 @@ fit:
     - {statement: "Breadth of free, categorized resources, traded against uneven quality, duplication, and per-resource licence variation.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "The index includes language-specific book lists, including Python, alongside other languages and topics.", status: "conditional", evidence_ids: ["ev-001"]}
+  - target_id: "resource:roadmapsh"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are free learning resources; this index lists books and courses by language and topic while roadmap.sh guides learners through structured skill paths."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-005"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "The book lists are maintained as files in a Git repository that contributors clone and update through Git."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -58,8 +72,9 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official EbookFoundation/free-programming-books repository publishes community lists of free programming books and courses by language and topic.", source_url: "https://github.com/EbookFoundation/free-programming-books", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Ebook Foundation project site presents the free programming books index for browsing by language/topic.", source_url: "https://ebookfoundation.github.io/free-programming-books/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms EbookFoundation/free-programming-books license CC-BY-4.0 (accessed 2026-12-12).","source_url":"https://github.com/EbookFoundation/free-programming-books/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official EbookFoundation/free-programming-books LICENSE file is the Creative Commons Attribution 4.0 International text.", source_url: "https://raw.githubusercontent.com/EbookFoundation/free-programming-books/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Each file in the repository is licensed under CC BY 4.0 and the list is of freely available programming books, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/EbookFoundation/free-programming-books", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
+  - {id: "ev-005", claim: "Official roadmap.sh site presents developer roadmaps and learning resources.", source_url: "https://roadmap.sh/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Per-resource licence, quality, and availability vary and were not pinned resource-by-resource for this record on 2026-12-11; confirm at each linked source."
   - "List organization and entries change continuously; cite the date/commit consulted if you rely on a specific listing."

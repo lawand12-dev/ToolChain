@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:minicpm"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "MiniCPM"
 aliases: ["MiniCPM-V", "MiniCPM4"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "OpenBMB/MiniCPM"
 links:
   official_site: "https://huggingface.co/openbmb"
-  documentation: null
+  documentation: "https://github.com/OpenBMB/MiniCPM/blob/HEAD/README.md"
   repository: "https://github.com/OpenBMB/MiniCPM"
   changelog: null
   pricing: null
@@ -39,13 +39,13 @@ software_status:
   note: "Small text (MiniCPM4/5) and vision-language (MiniCPM-V) checkpoints from OpenBMB; pin one checkpoint."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: '5.0'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "5", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need a small open-weight LLM you can run on-device or on modest local hardware.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +58,13 @@ fit:
 relationships:
   - {"target_id": "tech:qwen", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Small open-weight LLM family alternative with broader size and context options.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MiniCPM checkpoints are published for the Hugging Face / Transformers ecosystem.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - target_id: "tech:huggingface"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "MiniCPM checkpoints are published on Hugging Face Hub, including MiniCPM4-8B."
+    status: "verified"
+    evidence_ids: ["ev-001", "ev-005"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,13 +74,19 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "OpenBMB publishes MiniCPM checkpoints including the 8B-class MiniCPM4-8B text model on Hugging Face.", "source_url": "https://huggingface.co/openbmb/MiniCPM4-8B", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenBMB/MiniCPM repository presents the MiniCPM model family and its checkpoints.", "source_url": "https://github.com/OpenBMB/MiniCPM", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms OpenBMB/MiniCPM license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/OpenBMB/MiniCPM/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:minicpm: versions.latest_stable (source: https://github.com/OpenBMB/MiniCPM/releases/tag/5.0).'
-    source_url: https://github.com/OpenBMB/MiniCPM/releases/tag/5.0
-    source_tier: tier2_registry_advisory
+  - {id: "ev-003", claim: "Official OpenBMB/MiniCPM LICENSE file is the Apache License, Version 2.0 text.", source_url: "https://raw.githubusercontent.com/OpenBMB/MiniCPM/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official OpenBMB/MiniCPM release 5.0 confirms MiniCPM version 5.0."
+    source_url: "https://github.com/OpenBMB/MiniCPM/releases/tag/5.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Hugging Face site presents the Hub for publishing and sharing machine-learning models and datasets."
+    source_url: "https://huggingface.co/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "context_window_tokens is recorded as 4096, a conservative floor across checkpoints; later releases report far larger windows (131072+), confirm per checkpoint."
   - "Licence is OpenBMB per-checkpoint terms and is not pinned to a single SPDX identifier here."

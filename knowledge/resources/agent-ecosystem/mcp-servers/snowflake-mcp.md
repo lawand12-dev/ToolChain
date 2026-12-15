@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:snowflake-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Snowflake MCP Server
 aliases: []
@@ -50,13 +50,13 @@ software_status:
   note: "Snowflake-managed MCP server (general availability announced in Snowflake release notes, Nov 2025); exact per-account endpoints and pricing were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need to retrieve data from a Snowflake account or invoke Cortex Analyst, Cortex Search, or custom tools through MCP.
@@ -78,6 +78,20 @@ relationships:
   target_version_range: null
   conditions: The Snowflake-managed MCP server runs against a Snowflake account and serves its configured Cortex and SQL tools to MCP clients.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "mcp:oracle-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-managed database MCP servers; Snowflake MCP targets Snowflake accounts, Oracle MCP targets Oracle AI Database."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "The Snowflake-managed MCP server exposes account tools to MCP clients over standard MCP transports."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

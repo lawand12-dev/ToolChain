@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:devin
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Devin (Cognition)
 aliases: [Devin]
@@ -53,13 +53,16 @@ software_status:
   note: "Hosted Devin service from Cognition; exact pricing, session limits, and plan terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: You want to delegate a defined coding task to a hosted autonomous agent that works in its own cloud sessions and reports back.
@@ -88,6 +91,13 @@ relationships:
   target_version_range: null
   conditions: Both are coding agents; Devin is a hosted autonomous service, OpenCode is a self-run open-source coding agent harness.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:claude-code"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are AI coding agents that edit and test code autonomously, Devin in hosted cloud sessions and Claude Code locally in the terminal."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

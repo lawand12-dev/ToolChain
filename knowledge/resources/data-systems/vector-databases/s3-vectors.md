@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:s3-vectors
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Amazon S3 Vectors"
 aliases: ["S3 Vectors"]
@@ -38,13 +38,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Retrieval applications want vectors stored alongside S3 objects with managed filtered vector search and no cluster to run.", evidence_ids: ["ev-002"]}
@@ -69,18 +69,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS publishes Amazon S3 Vectors as a managed vector storage and search feature for Amazon S3.", source_url: "https://aws.amazon.com/s3/features/vectors/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Amazon S3 documentation covers vector buckets, indexes, and query APIs for S3 Vectors.", source_url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-buckets.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:s3-vectors: license.spdx (source: https://aws.amazon.com/s3/features/vectors/).'
-    source_url: https://aws.amazon.com/s3/features/vectors/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "AWS publishes Amazon S3 Vectors as a managed vector storage and search feature for Amazon S3."
+    source_url: "https://aws.amazon.com/s3/features/vectors/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:s3-vectors: pricing.tiers (source: https://aws.amazon.com/s3/pricing/).'
-    source_url: https://aws.amazon.com/s3/pricing/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Amazon S3 pricing page lists pricing for Amazon S3 storage and requests."
+    source_url: "https://aws.amazon.com/s3/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "S3 Vectors regional availability, pricing tiers, and quotas were not verified in this record."

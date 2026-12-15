@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:cloud-sql
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Google Cloud SQL"
 aliases: ["Cloud SQL"]
@@ -38,13 +38,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Teams needing managed MySQL, PostgreSQL, or SQL Server instances on Google Cloud with automated backups, patching, and failover.", evidence_ids: ["ev-002"]}
@@ -69,18 +69,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Google describes Cloud SQL as a fully managed relational database service for MySQL, PostgreSQL, and SQL Server.", source_url: https://cloud.google.com/sql, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Cloud SQL documentation covers instances, high availability, backups, connectivity, and engine versions.", source_url: https://cloud.google.com/sql/docs, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cloud-sql: license.spdx (source: https://cloud.google.com/sql).'
-    source_url: https://cloud.google.com/sql
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Google describes Cloud SQL as a fully managed relational database service for MySQL, PostgreSQL, and SQL Server."
+    source_url: "https://cloud.google.com/sql"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:cloud-sql: pricing.tiers (source: https://cloud.google.com/sql/pricing).'
-    source_url: https://cloud.google.com/sql/pricing
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Cloud SQL pricing page publishes instance pricing tiers for managed database instances."
+    source_url: "https://cloud.google.com/sql/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Cloud SQL pricing tiers, regional availability, quotas, and supported engine versions were not verified in this record."

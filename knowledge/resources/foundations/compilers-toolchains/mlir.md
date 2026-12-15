@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mlir"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "MLIR"
 aliases: ["Multi-Level Intermediate Representation"]
@@ -13,7 +13,7 @@ maintainer: {"name": "LLVM Foundation", "type": "foundation", "url": "https://fo
 links:
   official_site: "https://mlir.llvm.org"
   documentation: "https://mlir.llvm.org/docs/"
-  repository: null
+  repository: "https://github.com/llvm/llvm-project"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Shares the llvm/llvm-project repository with LLVM and Clang; repository link omitted here to keep catalog repository URLs unique."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "23.1", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "23.1", "lts": null, "tracked_majors": [{"major": "23", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build a domain-specific compiler or accelerator backend in C++ and want reusable IR dialects with progressive lowering to LLVM IR."
@@ -40,6 +40,7 @@ fit:
 relationships:
   - {"target_id": "tech:llvm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MLIR is part of the LLVM project and lowers dialects ultimately to LLVM IR for LLVM backends.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:clang", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Clang and MLIR share the LLVM project's infrastructure, build system, and release train.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:triton", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MLIR provides the dialects and lowering infrastructure that GPU compilers such as Triton build on.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "MLIR tooling executes local builds and passes at user privileges; obtain MLIR from LLVM releases or distributions and apply LLVM security updates."}
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT covering MLIR states distribution under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

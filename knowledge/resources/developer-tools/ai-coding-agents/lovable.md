@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:lovable
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Lovable
 aliases:
@@ -61,13 +61,13 @@ software_status:
   note: Hosted prompt-to-app platform with unified credit balance covering build, chat, Cloud backend, AI gateway, connectors, and workflows.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want to generate and iterate full-stack web apps from chat prompts with built-in backend, hosting, and GitHub/GitLab/Bitbucket sync.
@@ -95,6 +95,22 @@ relationships:
   target_version_range: null
   conditions: Both generate apps from prompts in the browser; Lovable includes its own Cloud backend/hosting credits, v0 deploys to Vercel with per-user credit packs.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:cursor"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both generate code with AI in the browser or editor; Lovable builds full-stack apps from prompts with hosted backend and credits, Cursor is an AI-first IDE for existing codebases."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:windsurf"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both accelerate software creation with AI assistants; Lovable is a hosted prompt-to-app builder, Windsurf is a desktop IDE with local and cloud agents."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

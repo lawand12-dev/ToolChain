@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:vapi
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Vapi
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://vapi.ai
   documentation: https://docs.vapi.ai
-  repository: null
+  repository: https://github.com/VapiAI/server-sdk-python
   changelog: null
   pricing: null
   security_advisories: null
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted voice-agent platform; exact pricing, telephony coverage, and model options were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You need a hosted platform to deploy voice agents over phone or web without operating media and telephony infrastructure.
@@ -78,6 +78,20 @@ relationships:
   target_version_range: null
   conditions: Both power realtime voice agents; Vapi is a hosted platform, LiveKit is media infrastructure plus the Agents framework you operate.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:twilio"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide programmable voice infrastructure; Vapi centres hosted AI voice agents, Twilio centres telecom and communications APIs."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:elevenlabs"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both serve voice applications; Vapi is a hosted platform for realtime voice agents, ElevenLabs centres speech synthesis and voice models."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

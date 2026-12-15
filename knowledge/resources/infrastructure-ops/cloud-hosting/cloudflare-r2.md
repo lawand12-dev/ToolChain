@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cloudflare-r2
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Cloudflare R2
 aliases:
@@ -64,13 +64,13 @@ software_status:
   note: Production S3-compatible object store with zero egress fees, presigned URLs, and Workers bindings.
 verification:
   status: verified
-  last_verified_at: 2026-12-11
+  last_verified_at: 2026-12-15
   review_interval_days: 120
 versions:
   scheme: rolling
   latest_stable: GA
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: You serve media, build artifacts, datasets, or user uploads where AWS S3 egress fees would dominate infrastructure costs.

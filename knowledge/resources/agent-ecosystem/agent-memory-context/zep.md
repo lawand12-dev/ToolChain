@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:zep
-record_revision: 2
+record_revision: 3
 kind: cloud_service
 name: Zep
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://www.getzep.com
   documentation: https://help.getzep.com
-  repository: null
+  repository: https://github.com/getzep/zep-python
   changelog: null
   pricing: null
   security_advisories: null
@@ -47,13 +47,16 @@ software_status:
   note: "Hosted Zep memory service with SDKs; exact pricing, retention, and self-hosting terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your agents need managed long-term memory built from conversations, with user context recalled across sessions.

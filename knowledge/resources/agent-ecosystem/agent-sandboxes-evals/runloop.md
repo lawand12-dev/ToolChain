@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:runloop
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Runloop
 aliases: []
@@ -22,7 +22,7 @@ external_ids: {}
 links:
   official_site: https://runloop.ai
   documentation: https://docs.runloop.ai
-  repository: null
+  repository: https://github.com/runloopai/api-client-python
   changelog: https://docs.runloop.ai/changelog
   pricing: null
   security_advisories: null
@@ -56,13 +56,16 @@ software_status:
   note: Managed cloud sandbox platform for agents; exact pricing/limits not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your agents need managed cloud sandboxes for code execution and developer tools via API/SDKs.
@@ -99,6 +102,13 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:freestyle"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide managed cloud sandboxes for AI agents, Runloop through sandbox APIs and Freestyle through full Linux VMs."
+  status: "verified"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

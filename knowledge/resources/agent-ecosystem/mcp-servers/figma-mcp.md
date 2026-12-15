@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:figma-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Figma MCP Server
 aliases: []
@@ -59,13 +59,16 @@ software_status:
   note: 'Official Figma MCP: remote hosted server at https://mcp.figma.com/mcp plus a desktop-app variant with plan/seat requirements.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your coding agent needs official Figma design context (frames, variables, components) from a hosted remote MCP endpoint.
@@ -94,6 +97,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "mcp:canva-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are official MCP servers for design tools, Figma for design-file context and Canva for searching and editing designs."
+  status: "verified"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:miro-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are official MCP servers for visual collaboration, Figma for design files and Miro for online boards."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

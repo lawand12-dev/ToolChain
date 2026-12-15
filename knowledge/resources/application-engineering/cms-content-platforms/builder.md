@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:builder"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Builder.io"
 aliases: ["Builder"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["managed-saas", "api-first", "frontend", "components"]
 maintainer: {name: "Builder.io", type: "company", url: "https://www.builder.io"}
-links: {official_site: "https://www.builder.io", documentation: "https://www.builder.io/c/docs", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.builder.io", documentation: "https://www.builder.io/c/docs", repository: "https://github.com/builderio/builder", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: Proprietary
   status: "unknown"
@@ -40,13 +40,13 @@ software_status:
   note: "Builder.io is a continuously updated managed SaaS; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Marketing teams need a visual editor to compose and publish pages from registered frontend components without developer tickets.", evidence_ids: ["ev-002"]}
@@ -69,18 +69,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "Builder.io presents Builder on builder.io as its managed visual CMS and page-building platform.", source_url: "https://www.builder.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Builder documentation covers the visual editor, registered components, SDKs, content APIs, and publishing workflows.", source_url: "https://www.builder.io/c/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:builder: license.spdx (source: https://www.builder.io/pricing).'
-    source_url: https://www.builder.io/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Builder pricing page lists plans for Builder's managed visual CMS and page-building platform."
+    source_url: "https://www.builder.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:builder: pricing.tiers (source: https://www.builder.io/pricing?_host=www.builder.io).'
-    source_url: https://www.builder.io/pricing?_host=www.builder.io
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Builder pricing page lists subscription plans for its managed visual builder and CMS."
+    source_url: "https://www.builder.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact/latest version does not apply to the hosted service; SDK versions were not pinned in this revision."
   - "Builder pricing, seat limits, bandwidth, and plan-gated features were not verified in this revision."

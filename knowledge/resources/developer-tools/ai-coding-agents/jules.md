@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:jules
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Jules (Google)
 aliases:
@@ -57,13 +57,13 @@ software_status:
   note: Official changelog (Oct 29, 2026) announces Jules wind-down Dec 31, 2026; read-only after Nov 11, 2026.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want to delegate scoped GitHub tasks (fixes, docs, test additions) to a hosted agent that prepares a plan and opens a PR for review.
@@ -91,6 +91,22 @@ relationships:
   target_version_range: null
   conditions: Both are hosted autonomous coding agents opening PRs; Jules is Google's (winding down Dec 2026), Devin is Cognition's ongoing service.
   status: conditional
+  evidence_ids:
+  - ev-001
+- target_id: "tech:windsurf"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are hosted AI coding agents; Jules is Google's cloud agent that opens pull requests, Windsurf is a proprietary AI-first IDE with local and cloud agents."
+  status: "conditional"
+  evidence_ids:
+  - ev-001
+- target_id: "tech:cody"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are hosted coding agents with codebase context; Jules delegates tasks in cloud environments, Cody assists inside editors through Sourcegraph clients."
+  status: "conditional"
   evidence_ids:
   - ev-001
 security:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:google-workspace-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Google Workspace MCP Servers
 aliases: []
@@ -57,13 +57,16 @@ software_status:
   note: 'Official Google Workspace MCP servers: per-service hosted remote endpoints listed in Google''s Workspace MCP configuration guide.'
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your MCP client/agent needs official Google Workspace tools (for example Gmail, Drive, Calendar, Docs) via Google's hosted remote endpoints.
@@ -85,6 +88,8 @@ fit:
     - ev-002
 relationships:
   - {"target_id": "mcp:notion", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official hosted MCP servers for workspace knowledge, Google Workspace MCP for Gmail, Drive, Docs and Calendar and Notion MCP for pages and databases.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Google's Workspace MCP guides describe connecting AI tools to Workspace MCP servers, so MCP clients such as Cursor connect to them.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "resource:mcp-specification", "relation": "requires", "source_version_range": null, "target_version_range": null, "conditions": "Google Workspace MCP servers implement the Model Context Protocol specification for agent tool access.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null

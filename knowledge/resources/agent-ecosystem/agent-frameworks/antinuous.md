@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:antinuous"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Antinuous"
 aliases: []
@@ -15,7 +15,7 @@ maintainer:
   url: "https://antinuous.com"
 links:
   official_site: "https://antinuous.com"
-  documentation: null
+  documentation: "https://antinuous.com/platform"
   repository: https://github.com/api-evangelist/antinuous
   changelog: null
   pricing: "https://antinuous.com/pricing"
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted platform rolls continuously; no pinned service version is recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "A research question can be split into thousands of parallel experiments or simulations whose results must arrive as cited artifacts."
@@ -77,6 +77,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Antinuous is a hosted platform running agent swarms on elastic compute for parallel experiments and simulations, while OpenAI Swarm is an archived educational multi-agent orchestration example."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:crewai"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Antinuous hosts agent swarms on elastic compute, while CrewAI is a framework for building and running multi-agent crews in code."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-006"]
+  - target_id: "tech:mcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Antinuous provides MCP access for external agents to reach hosted agent swarms."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -104,18 +118,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:antinuous: links.repository (source: https://github.com/api-evangelist/antinuous).'
-    source_url: https://github.com/api-evangelist/antinuous
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Antinuous platform page describes its compute and orchestration platform for AI research with agent swarms."
+    source_url: "https://antinuous.com/platform"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:antinuous: license.spdx (source: https://antinuous.com/pricing).'
-    source_url: https://antinuous.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Antinuous pricing page lists subscription plans for the hosted agent-swarm platform."
+    source_url: "https://antinuous.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official CrewAI documentation covers multi-agent systems built with CrewAI."
+    source_url: "https://docs.crewai.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact MCP/A2A authentication methods, API rate limits, and docs portal were not pinned here; check official docs before integrating."
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."

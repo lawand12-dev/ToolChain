@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:gitpod
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Gitpod
 aliases: []
@@ -20,7 +20,7 @@ external_ids: {}
 links:
   official_site: https://www.gitpod.io
   documentation: https://www.gitpod.io/docs
-  repository: null
+  repository: https://github.com/gitpod-io/gitpod
   changelog: null
   pricing: null
   security_advisories: null
@@ -49,13 +49,13 @@ software_status:
   note: Hosted cloud development environment service; exact pricing, quotas, and any self-hosted variants were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your team needs instant, ready-to-code browser workspaces cloned from a Git repository.
@@ -82,6 +82,22 @@ relationships:
   target_version_range: null
   conditions: Both provide hosted code environments; Gitpod provides interactive browser workspaces, CodeSandbox SDK provides programmatic sandboxes.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:codespaces"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud dev environments; Gitpod is a vendor-independent cloud IDE service, Codespaces is GitHub-hosted and VS Code-oriented."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide hosted code environments; Gitpod provides interactive browser workspaces, Daytona focuses on full development environments for agents."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

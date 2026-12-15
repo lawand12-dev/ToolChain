@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:namespace
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Namespace
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://namespace.so
   documentation: https://docs.namespace.so
-  repository: null
+  repository: https://github.com/namespacelabs/typescript-sdk
   changelog: null
   pricing: null
   security_advisories: null
@@ -53,13 +53,13 @@ software_status:
   note: "Hosted Namespace Devbox/build infrastructure; exact pricing, compute limits, and regions were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your coding agents or builds need full-VM cloud devboxes with your dependencies instead of minimal code-execution sandboxes.
@@ -81,6 +81,20 @@ relationships:
   target_version_range: null
   conditions: Both run agent code in the cloud; Namespace gives full-VM Devboxes for builds and coding agents, E2B gives microVM code-execution sandboxes.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:blaxel"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run agent code in cloud machines; Namespace gives full-VM Devboxes for builds and coding agents, Blaxel emphasises resumable microVM sandboxes."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run agent workloads in cloud machines; Namespace gives full-VM Devboxes, Daytona focuses on full development environments and agent sandboxes."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

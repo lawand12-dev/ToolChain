@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:glab"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "glab (GitLab CLI)"
 aliases: ["gitlab cli", "glab"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "gitlab-org/cli"
 links:
   official_site: "https://docs.gitlab.com/cli/"
-  documentation: null
+  documentation: "https://docs.gitlab.com/cli/commands/"
   repository: "https://gitlab.com/gitlab-org/cli"
   changelog: "https://gitlab.com/gitlab-org/cli/-/releases"
 license:
@@ -35,12 +35,12 @@ software_status:
   note: "The `gh`-equivalent for GitLab: merge requests, issues, pipelines, and CI jobs from the shell."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.139.0
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your forge is GitLab and you create/review merge requests, inspect pipelines, or script issue work from the terminal.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,13 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "works_with", conditions: "glab extends a local git working tree with GitLab merge requests, issues, and pipelines.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:gh-cli", relation: "alternative_to", conditions: "glab is the GitLab counterpart of the GitHub CLI: same forge-CLI workflow shape, different host.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:gitlab-ci"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "glab works with GitLab CI/CD pipelines when managing merge requests, issues, and pipeline jobs from the command line."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-004"]
 security:
   execution_model: "local_code"
   permissions_required: ["outbound_network", "api_token_storage"]
@@ -60,12 +67,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "GitLab's official gitlab-org/cli repository publishes glab under the MIT licence.", source_url: "https://gitlab.com/gitlab-org/cli", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official GitLab documentation covers glab installation, authentication, and commands for issues, merge requests, and pipelines.", source_url: "https://docs.gitlab.com/cli/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:glab: versions.latest_stable (source: https://gitlab.com/gitlab-org/cli/-/releases).'
-    source_url: https://gitlab.com/gitlab-org/cli/-/releases
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official gitlab-org/cli release v1.139.0 confirms glab latest stable version 1.139.0."
+    source_url: "https://gitlab.com/gitlab-org/cli/-/releases/v1.139.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.139.0"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official GitLab documentation covers CI/CD pipelines for repositories."
+    source_url: "https://docs.gitlab.com/ci/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitLab releases before citing one."
 spec:

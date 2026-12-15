@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clang-format"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "clang-format"
 aliases: ["clangformat"]
@@ -13,7 +13,7 @@ maintainer: {"name": "LLVM Foundation", "type": "foundation", "url": "https://fo
 links:
   official_site: "https://clang.llvm.org/docs/ClangFormat.html"
   documentation: "https://clang.llvm.org/docs/ClangFormatStyleOptions.html"
-  repository: null
+  repository: "https://github.com/llvm/llvm-project"
   changelog: null
   pricing: null
   security_advisories: null
@@ -27,13 +27,16 @@ software_status:
   note: "Ships with LLVM/Clang; repository link omitted here because clang-format shares the llvm/llvm-project repository already used by LLVM and Clang."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "23.1.7"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "23"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "C/C++ projects wanting one enforced layout (indentation, wrapping, braces) driven by a committed .clang-format in editors and CI."
@@ -47,6 +50,7 @@ fit:
 relationships:
   - {"target_id": "tech:clang", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "clang-format ships with the Clang/LLVM toolchain and formats code compiled by Clang.", "status": "conditional", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:llvm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "clang-format is part of the LLVM project and follows LLVM release/version trains.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:prettier", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both format source code, clang-format with per-project style files for C-family languages and Prettier with opinionated formatting for web languages.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:jetpack-compose"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Jetpack Compose"
 aliases: ["Compose (Android)", "AndroidX Compose"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["mobile", "components", "typed", "frontend"]
 maintainer: {name: "Google AndroidX Team", type: "company", url: "https://developer.android.com/compose"}
-links: {official_site: "https://developer.android.com/compose", documentation: "https://developer.android.com/develop/ui/compose", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://developer.android.com/compose", documentation: "https://developer.android.com/develop/ui/compose", repository: "https://github.com/androidx/androidx", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -28,13 +28,13 @@ software_status:
   note: "Compose library versions are published through the Compose BOM; pin the BOM rather than individual library versions."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '1.13'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a native Android app in Kotlin and want declarative composable UI with state, theming, and previews.", evidence_ids: ["ev-002"]}
@@ -57,12 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "AndroidX sources including Jetpack Compose are distributed under the Apache License 2.0 in the androidx/androidx repository.", source_url: "https://github.com/androidx/androidx", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Android Developers documentation presents Jetpack Compose as the modern declarative toolkit for native Android UI in Kotlin.", source_url: "https://developer.android.com/develop/ui/compose", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:jetpack-compose: versions.latest_stable (source: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release).'
-    source_url: https://developer.android.com/blog/posts/jetpack-compose-november-2026-release
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Android Developers blog states the Jetpack Compose November '26 release is stable, bringing version 1.13 across core Compose modules."
+    source_url: "https://developer.android.com/blog/posts/jetpack-compose-november-2026-release"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current Compose BOM version was not pinned in this revision; check Android Developers Compose release notes."
   - "Exact per-library versions behind the BOM were not pinned; always resolve libraries through the BOM in Gradle."

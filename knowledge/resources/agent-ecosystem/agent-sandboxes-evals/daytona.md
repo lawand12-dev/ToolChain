@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:daytona
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Daytona
 aliases: []
@@ -24,7 +24,7 @@ external_ids: {}
 links:
   official_site: https://www.daytona.io
   documentation: https://www.daytona.io/docs/en/
-  repository: null
+  repository: https://github.com/daytonaio/daytona
   changelog: null
   pricing: null
   security_advisories: null
@@ -51,13 +51,13 @@ software_status:
   note: Managed cloud sandbox platform; the older daytonaio/daytona open-source dev-environment repository is archived and is not this cloud service.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents execute untrusted generated code and need isolated cloud sandboxes with filesystem/terminal access via SDKs.
@@ -79,6 +79,20 @@ relationships:
   target_version_range: null
   conditions: Both provide cloud sandboxes for agent-generated code; Daytona focuses on full development environments, E2B on Firecracker code-interpreter sandboxes.
   status: verified
+  evidence_ids: ["ev-002"]
+- target_id: "tech:namespace"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run agent workloads in cloud machines; Daytona focuses on full development environments, Namespace gives full-VM Devboxes for builds and coding agents."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:blaxel"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud sandboxes for agent code; Daytona focuses on full development environments, Blaxel emphasises resumable microVM sandboxes."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

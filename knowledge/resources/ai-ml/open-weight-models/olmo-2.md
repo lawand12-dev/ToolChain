@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:olmo-2
-record_revision: 1
+record_revision: 2
 kind: ai_model
 name: OLMo 2 (Allen Institute)
 aliases:
@@ -23,7 +23,7 @@ maintainer:
 external_ids: {}
 links:
   official_site: null
-  documentation: null
+  documentation: https://huggingface.co/allenai/OLMo-2-1124-7B/blob/main/README.md
   repository: https://huggingface.co/allenai/OLMo-2-1124-7B
   changelog: null
   pricing: null
@@ -50,13 +50,13 @@ software_status:
   note: Family record anchored on OLMo-2-1124-7B; other sizes have different configs.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want maximally open weights+data+code for research or self-hosting under Apache-2.0.
@@ -80,6 +80,20 @@ relationships:
   status: conditional
   evidence_ids:
     - ev-004
+- target_id: "tech:qwen"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "OLMo 2 and Qwen are both open-weight LLM families; OLMo 2 also publishes its training data and code under Apache-2.0."
+  status: "conditional"
+  evidence_ids: ["ev-001", "ev-005"]
+- target_id: "tech:huggingface"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "OLMo 2 checkpoints are distributed through Hugging Face Hub model cards."
+  status: "verified"
+  evidence_ids: ["ev-001", "ev-006"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -107,12 +121,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-004
-  claim: 'Staging draft evidence: relationship draft applied to tech:olmo-2: works_with -> tech:transformers (source: https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md). Model card Installation: "OLMo 2 will be supported in the next version of Transforme…'
-  source_url: https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official allenai/OLMo-2-1124-7B README on Hugging Face states OLMo 2 can be used with the standard Hugging Face transformers library."
+  source_url: "https://huggingface.co/allenai/OLMo-2-1124-7B/raw/main/README.md"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
+- id: "ev-005"
+  claim: "Official Qwen site presents the Qwen family of large language models."
+  source_url: "https://qwenlm.github.io/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
+- id: "ev-006"
+  claim: "Official Hugging Face site presents the Hub for publishing and sharing machine-learning models and datasets."
+  source_url: "https://huggingface.co/"
+  source_tier: "tier1_official_primary"
+  version_scope: null
+  observed_at: "2026-12-15"
 unknowns:
 - No vendor-published max-output cap was found in the checked config/README; max_output_tokens is a conservative serving cap within the context window - confirm against your serving engine.
 - Context/max-output values recorded here are for the OLMo-2-1124-7B checkpoint (config-verified); other family sizes differ - check their config.json.

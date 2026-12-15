@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:fivetran
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Fivetran"
 summary: "Managed ELT service that replicates data from SaaS, database, and event sources into warehouses and lakes with scheduled syncs."
@@ -45,13 +45,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Your team wants managed connectors replicating SaaS and database sources into a warehouse without operating pipelines.", evidence_ids: ["ev-002"]}
@@ -76,12 +76,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Official Fivetran site describes Fivetran as a managed data integration and ELT service.", source_url: "https://fivetran.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Fivetran documentation describes connectors, destinations, syncs, and warehouse loading.", source_url: "https://docs.fivetran.com", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:fivetran: license.spdx (source: https://www.fivetran.com/pricing).'
-    source_url: https://www.fivetran.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Fivetran pricing page lists plans for its managed data integration and ELT service."
+    source_url: "https://www.fivetran.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Fivetran pricing tiers, credit rules, and connector counts were not verified in this record."

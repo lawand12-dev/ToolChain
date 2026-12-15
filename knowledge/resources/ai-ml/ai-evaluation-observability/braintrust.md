@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:braintrust"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Braintrust"
 aliases: ["Braintrust AI"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.braintrust.dev"
   documentation: "https://www.braintrust.dev/docs"
-  repository: null
+  repository: "https://github.com/braintrustdata/braintrust-sdk-javascript"
   changelog: null
   pricing: "https://www.braintrust.dev/pricing"
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted SaaS for evals/observability; exact plan limits are published on the pricing page and change over time."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need managed dataset evaluations, scoring functions, and production tracing for LLM features in one platform.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -75,12 +75,12 @@ evidence:
   - {"id": "ev-001", "claim": "Braintrust is a hosted platform for AI evaluation, monitoring, and observability per its official site and docs.", "source_url": "https://www.braintrust.dev/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Braintrust documentation covers evals, scorers, datasets, and production tracing/logging for LLM applications.", "source_url": "https://www.braintrust.dev/docs/guides/evals", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Braintrust offers a free starter tier and paid plans with transparent pricing per its official pricing page.", "source_url": "https://www.braintrust.dev/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:braintrust: pricing.tiers (source: https://www.braintrust.dev/pricing).'
-    source_url: https://www.braintrust.dev/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Braintrust pricing page lists a free starter tier and paid plans for its hosted AI evaluation and observability platform."
+    source_url: "https://www.braintrust.dev/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact plan quotas, per-unit pricing, and retention windows were not pinned here; check the pricing page at adoption.", "Data-residency/region options for traces were not verified in this entry."]
 spec:
   service_model: "saas_api"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:datadog-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Datadog MCP Server
 aliases: []
@@ -83,13 +83,16 @@ software_status:
   note: "Official Datadog-hosted remote MCP server, generally available; it forwards the signed-in user's or a service account's own Datadog permissions."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your MCP client or coding agent needs live Datadog metrics, logs, traces, monitors, or dashboards in context.
@@ -118,6 +121,13 @@ relationships:
   target_version_range: null
   conditions: The Datadog MCP Server queries the Datadog platform and forwards the caller's Datadog credentials and permissions.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:cursor"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Datadog's MCP documentation describes the remote server giving AI assistants structured access to observability data, so MCP clients such as Cursor connect to it."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

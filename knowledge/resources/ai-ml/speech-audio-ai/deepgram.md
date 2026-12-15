@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deepgram"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Deepgram"
 aliases: ["Deepgram API"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://deepgram.com"
   documentation: "https://developers.deepgram.com/"
-  repository: null
+  repository: "https://github.com/deepgram/deepgram-python-sdk"
   changelog: null
   pricing: "https://deepgram.com/pricing"
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "Managed STT API (Nova models) for prerecorded files and live WebSocket streams with diarisation options."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You need fast hosted transcription (files or live streams) with diarisation/summarisation features and an SLA.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -76,12 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Deepgram developer documentation describes prerecorded and streaming speech-to-text APIs with diarisation options.", "source_url": "https://developers.deepgram.com/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Deepgram's official site presents its hosted speech-to-text platform and pricing for developers.", "source_url": "https://deepgram.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:deepgram: license.spdx (source: https://deepgram.com/pricing).'
-    source_url: https://deepgram.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Deepgram site presents its hosted speech-to-text platform and pricing for developers."
+    source_url: "https://deepgram.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Model tiers, feature pricing (diarisation/topics), and retention defaults change; verify current rates and settings at adoption."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kotlin-multiplatform"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Kotlin Multiplatform"
 aliases: ["KMP", "Kotlin Multiplatform Mobile", "KMM"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "mobile-frameworks"
 tags: ["open-source", "mobile", "cross-platform", "typed", "frontend"]
 maintainer: {name: "JetBrains", type: "company", url: "https://www.jetbrains.com"}
-links: {official_site: "https://kotlinlang.org/docs/multiplatform.html", documentation: "https://kotlinlang.org/docs/multiplatform/get-started.html", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://kotlinlang.org/docs/multiplatform.html", documentation: "https://kotlinlang.org/docs/multiplatform/get-started.html", repository: "https://github.com/JetBrains/kotlin", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "Apache-2.0"
   status: "verified"
@@ -28,13 +28,13 @@ software_status:
   note: "Kotlin Multiplatform targets and plugins track Kotlin releases; pin Kotlin, Gradle, and target plugin versions together."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 2.5.0
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You share app logic in Kotlin across Android and iOS while keeping SwiftUI and Jetpack Compose native UIs per platform.", evidence_ids: ["ev-002"]}
@@ -57,12 +57,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Kotlin and its multiplatform tooling are distributed under the Apache License 2.0 in the JetBrains/kotlin repository.", source_url: "https://github.com/JetBrains/kotlin", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Kotlin Multiplatform documentation describes sharing Kotlin code across Android, iOS, desktop, and web targets while using platform-specific APIs and UIs.", source_url: "https://kotlinlang.org/docs/multiplatform/get-started.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:kotlin-multiplatform: versions.latest_stable (source: https://kotlinlang.org/docs/releases.html).'
-    source_url: https://kotlinlang.org/docs/releases.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Kotlin releases page lists Kotlin 2.5.0 among the release history for Kotlin Multiplatform tooling."
+    source_url: "https://kotlinlang.org/docs/releases.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.5.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current Kotlin plugin version for new projects was not pinned in this revision; check Kotlin Multiplatform release notes."
   - "Stability status of individual non-Android and non-iOS targets was not pinned per target in this revision."

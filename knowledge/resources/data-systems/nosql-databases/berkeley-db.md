@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:berkeley-db"
-record_revision: 1
+record_revision: 2
 kind: "database_engine"
 name: "Berkeley DB"
 aliases: ["Oracle Berkeley DB", "BDB"]
@@ -35,13 +35,13 @@ software_status:
   note: "Mature legacy embedded library: fetched Oracle docs are the 18.1 line (Library 18.1.32, Feb 2019); treat as maintenance-mode, not a fast-moving release train."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "18.1"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "18", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "An existing or new embedded application needs in-process BTree/Hash/Queue/Recno key-value storage with cursors and secondary indexes under application control.", evidence_ids: ["ev-002"]}
@@ -67,18 +67,18 @@ evidence:
   - {id: "ev-003", claim: "Oracle Berkeley DB 18.1 index lists Library 18.1.32 (February 19, 2019) with C/C++/Java APIs plus transaction-processing and replication guides.", source_url: "https://docs.oracle.com/database/bdb181/html/index.html", source_tier: "tier1_official_primary", version_scope: "18.1.32", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 18.1 confirmed via Oracle Berkeley DB downloads page lists the current product download as 'Berkeley DB 18.1' (V997917-01.zip); the record's docs link is the bdb181 (18.1) manual set. (accessed 2026-12-12).", "source_url": "https://www.oracle.com/database/technologies/related/berkeleydb-downloads.html", "source_tier": "tier1_official_primary", "version_scope": "18.1", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Oracle dual licensing: open source license permits use at no charge under redistribution/source conditions; otherwise purchase a license, pricing by contacting Oracle (no amount on page). (accessed 2026-12-12).", "source_url": "https://www.oracle.com/database/technologies/related/berkeleydb/berkeleydb-licensing.html", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:berkeley-db: license.spdx (source: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE).'
-    source_url: https://raw.githubusercontent.com/berkeleydb/libdb/master/LICENSE
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: context draft applied to tech:berkeley-db: pricing.tiers (source: https://docs.oracle.com/database/bdb181/html/installation/license_change.html).'
-    source_url: https://docs.oracle.com/database/bdb181/html/installation/license_change.html
-    source_tier: tier1_official_primary
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-006"
+    claim: "Oracle Berkeley DB 18.1 license-change page states OTN packages are licensed under AGPL version 3 from 18.1, OSDC packages under the Oracle Master Agreement, and example code under UPL."
+    source_url: "https://docs.oracle.com/database/bdb181/html/installation/license_change.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.1"
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Oracle Berkeley DB 18.1 license-change page distinguishes OTN AGPL packages, OSDC Oracle Master Agreement packages, and UPL example code."
+    source_url: "https://docs.oracle.com/database/bdb181/html/installation/license_change.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "18.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "SPDX is null: from 18.1, OTN packages are AGPL v3 but OSDC packages use the Oracle Master Agreement, and pre-18.1 releases used older terms; confirm exact package terms."
   - "Latest release and support status are not pinned here; fetched docs are 18.1.32 (Feb 2019). Check Oracle downloads/support before new adoption."

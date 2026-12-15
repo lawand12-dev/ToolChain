@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cody
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Sourcegraph Cody
 aliases:
@@ -55,13 +55,13 @@ software_status:
   note: Cody now positioned inside Sourcegraph Enterprise (single-tenant cloud or self-hosted instance); no standalone free/consumer Cody tier was listed on fetched pricing/docs pages.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your organisation already runs Sourcegraph Enterprise and wants chat/autocomplete/editing grounded in cross-repo Sourcegraph search context inside VS Code/JetBrains.
@@ -91,6 +91,22 @@ relationships:
   target_version_range: null
   conditions: Both put AI assistance in editors; Cody is an extension/clients layer on a Sourcegraph Enterprise instance, Cursor is a standalone proprietary IDE.
   status: conditional
+  evidence_ids:
+  - ev-001
+- target_id: "tech:vscode"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Cody provides a VS Code client that connects the editor to Sourcegraph codebase context and assistance."
+  status: "conditional"
+  evidence_ids:
+  - ev-003
+- target_id: "tech:windsurf"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both put AI assistance in editors; Cody layers onto Sourcegraph Enterprise clients, Windsurf is a standalone proprietary AI-first IDE."
+  status: "conditional"
   evidence_ids:
   - ev-001
 security:

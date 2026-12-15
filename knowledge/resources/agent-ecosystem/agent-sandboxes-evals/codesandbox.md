@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:codesandbox
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: CodeSandbox
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://codesandbox.io
   documentation: https://codesandbox.io/docs
-  repository: null
+  repository: https://github.com/codesandbox/codesandbox-client
   changelog: null
   pricing: null
   security_advisories: null
@@ -41,13 +41,16 @@ software_status:
   note: "Hosted CodeSandbox cloud IDE platform; exact pricing, resource limits, and regions were not pinned here. Distinct from the CodeSandbox SDK record."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Developers or agents need a ready-to-run browser IDE and sandbox for a project without local environment setup.
@@ -76,6 +79,13 @@ relationships:
   target_version_range: null
   conditions: Both provide cloud development environments; CodeSandbox centres browser sandboxes and previews, GitHub Codespaces centres GitHub-hosted VS Code workspaces.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:gitpod"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide browser-based development environments, CodeSandbox as a cloud IDE and sandbox platform and Gitpod as ready-to-code repository workspaces."
+  status: "verified"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

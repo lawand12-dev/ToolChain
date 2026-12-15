@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:replit
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Replit
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://replit.com
   documentation: https://docs.replit.com
-  repository: null
+  repository: https://github.com/replit/replit-py
   changelog: null
   pricing: null
   security_advisories: null
@@ -47,13 +47,16 @@ software_status:
   note: "Hosted Replit development and agent platform; exact pricing, compute limits, and deployment terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Developers or agents need a browser workspace to build, run, and deploy an application without local environment setup.
@@ -82,6 +85,13 @@ relationships:
   target_version_range: null
   conditions: Both provide browser workspaces for coding; Replit bundles agent assistance and deployment, Gitpod centres ready-to-code repository workspaces.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:stackblitz"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide browser workspaces for coding, Replit with agent assistance and deployment and StackBlitz with in-browser WebContainer environments."
+  status: "verified"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

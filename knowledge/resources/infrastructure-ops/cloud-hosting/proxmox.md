@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:proxmox"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Proxmox VE"
 aliases: ["Proxmox Virtual Environment"]
@@ -49,13 +49,16 @@ software_status:
   note: "Proxmox VE is self-hosted software recorded as developer_tool per catalog brief; enterprise subscription status is separate from the open-source licence."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "9.3"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "9"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You run a small on-premises cluster and want KVM VMs and LXC containers with clustering, HA, and backups from one web GUI/CLI."
@@ -79,6 +82,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Docker typically runs inside Proxmox VMs or LXC guests; Proxmox itself provides the VM/container layer underneath."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:openstack"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are open-source virtualization and cloud infrastructure platforms, Proxmox VE for integrated KVM and LXC clusters and OpenStack for private cloud services."
     status: "verified"
     evidence_ids: ["ev-002"]
 security:

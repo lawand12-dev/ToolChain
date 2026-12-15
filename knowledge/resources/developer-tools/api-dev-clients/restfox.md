@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:restfox"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "RestFox"
 aliases: ["RestFox API client"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "restfox/restfox"
 links:
   official_site: "https://restfox.dev/"
-  documentation: null
+  documentation: "https://restfox.dev/docs"
   repository: "https://github.com/restfox/restfox"
 license:
   spdx: MIT
@@ -34,12 +34,12 @@ software_status:
   note: "Lightweight offline API dev client positioned against cloud-first tools; collections stay on your machine or in exported files."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.42.0"
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You test APIs offline or in locked-down networks and want a capable client with no account or cloud sync.", evidence_ids: ["ev-002"]}
@@ -52,6 +52,13 @@ fit:
 relationships:
   - {target_id: "tech:bruno", relation: "alternative_to", conditions: "Both are local-first API clients keeping collections in files; Bruno centres Git-friendly .bru files, RestFox centres an offline desktop/web UX.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:hoppscotch", relation: "alternative_to", conditions: "Both test REST/GraphQL APIs; RestFox is offline-first local data, Hoppscotch offers browser/self-hosted team sync options.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:postman"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "RestFox and Postman both test HTTP APIs; RestFox is offline-first with local data while Postman offers a cloud collaboration platform."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-006"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -61,12 +68,18 @@ evidence:
   - {id: "ev-002", claim: "RestFox repository documents RestFox's official product/documentation surface.", source_url: "https://github.com/restfox/restfox", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.42.0 confirmed via Official GitHub flawiddsouza/Restfox release v0.42.0, first on the releases page (record's restfox/restfox repo URL is stale/not found). (accessed 2026-12-12).", "source_url": "https://github.com/flawiddsouza/Restfox/releases/tag/v0.42.0", "source_tier": "tier1_official_primary", "version_scope": "0.42.0", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official Restfox repo (flawiddsouza/Restfox; record repo URL 404s) is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/flawiddsouza/restfox", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:restfox: license.spdx (source: https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official flawiddsouza/Restfox LICENSE file at HEAD is the MIT License text for RestFox."
+    source_url: "https://raw.githubusercontent.com/flawiddsouza/Restfox/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Postman site presents Postman as an API platform for designing, testing, and documenting APIs."
+    source_url: "https://www.postman.com/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check restfox.dev before citing one."
   - "No single SPDX identifier is recorded here; check the RestFox repository licence before redistributing builds."

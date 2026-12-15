@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rollup-plugin-dts"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "rollup-plugin-dts"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "rollup-plugin-dts", github_repo: "Swatinem/rollup-plugin-dts"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://github.com/Swatinem/rollup-plugin-dts/blob/HEAD/README.md"
   repository: "https://github.com/Swatinem/rollup-plugin-dts"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 6.5.1 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.5.1", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "6.5.1", lts: null, tracked_majors: [{"major": "6", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A rollup plugin that will bundle up your .d.ts definition files."
@@ -42,28 +42,54 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-004"]
+  - target_id: "tech:rollup"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rollup-plugin-dts runs as a Rollup plugin inside Rollup builds that emit bundled declaration files."
+    status: "verified"
+    evidence_ids: ["ev-005", "ev-006"]
+  - target_id: "tech:typescript"
+    relation: "requires"
+    source_version_range: null
+    target_version_range: null
+    conditions: "rollup-plugin-dts bundles TypeScript declaration files produced from TypeScript projects."
+    status: "verified"
+    evidence_ids: ["ev-005", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists rollup-plugin-dts version 6.5.1 under license LGPL-3.0-only (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/rollup-plugin-dts", "source_tier": "tier2_registry_advisory", "version_scope": "6.5.1", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 3,157,986 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/rollup-plugin-dts", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:rollup-plugin-dts: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/Swatinem/rollup-plugin-dts).'
-    source_url: https://github.com/Swatinem/rollup-plugin-dts
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official Swatinem/rollup-plugin-dts package.json at HEAD declares version 6.5.1 under the LGPL-3.0-only licence.", source_url: "https://github.com/Swatinem/rollup-plugin-dts/blob/master/package.json", source_tier: "tier1_official_primary", version_scope: "6.5.1", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official Swatinem/rollup-plugin-dts README describes a Rollup plugin that bundles .d.ts definition files.", source_url: "https://github.com/Swatinem/rollup-plugin-dts/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official Swatinem/rollup-plugin-dts repository presents the rollup-plugin-dts package for bundling declaration files."
+    source_url: "https://github.com/Swatinem/rollup-plugin-dts"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:magic-string for tech:rollup-plugin-dts: npm registry dependencies of rollup-plugin-dts@6.5.1: magic-string ^0.30.21 (source: https://registry.npmjs.org/rollup-plugin-dts).'
-    source_url: https://registry.npmjs.org/rollup-plugin-dts
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Swatinem/rollup-plugin-dts package.json at HEAD lists magic-string ^0.30.21 under dependencies."
+    source_url: "https://github.com/Swatinem/rollup-plugin-dts/blob/master/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.5.1"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/Swatinem/rollup-plugin-dts). README for Swatinem/rollup-plugin-dts describes “A rollup plugin that will bundle up your .d.ts definition files.”; install tokens see…'
     source_url: https://github.com/Swatinem/rollup-plugin-dts
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-006"
+    claim: "Official Rollup site presents Rollup as a JavaScript module bundler."
+    source_url: "https://rollupjs.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official TypeScript site presents TypeScript, a typed superset of JavaScript that compiles to plain JavaScript."
+    source_url: "https://www.typescriptlang.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

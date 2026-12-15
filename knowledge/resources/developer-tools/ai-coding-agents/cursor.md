@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:cursor
-record_revision: 2
+record_revision: 3
 kind: developer_tool
 name: Cursor
 aliases:
@@ -22,7 +22,7 @@ external_ids: {}
 links:
   official_site: https://cursor.com
   documentation: https://docs.cursor.com
-  repository: null
+  repository: https://github.com/cursor/cursor
   changelog: https://cursor.com/changelog
   pricing: https://cursor.com/pricing
   security_advisories: null
@@ -67,13 +67,13 @@ software_status:
   note: Continuously updated commercial AI IDE; shipped as rolling desktop releases rather than a pinned semver train.
 verification:
   status: verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: rolling
   latest_stable: '3.34'
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want a GUI AI IDE with agents, codebase-aware chat, and tab autocomplete in one editor (VS Code-compatible extensions/settings).

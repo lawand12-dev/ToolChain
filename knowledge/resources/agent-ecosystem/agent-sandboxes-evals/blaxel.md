@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:blaxel
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Blaxel
 aliases: []
@@ -22,7 +22,7 @@ external_ids: {}
 links:
   official_site: https://blaxel.ai
   documentation: https://blaxel.ai/platform/sandboxes
-  repository: null
+  repository: https://github.com/blaxel-ai/sdk-typescript
   changelog: null
   pricing: https://blaxel.ai/pricing
   security_advisories: null
@@ -65,13 +65,13 @@ software_status:
   note: Hosted agent infrastructure with microVM sandboxes; exact pricing tiers and limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need isolated persistent microVMs that suspend when idle and resume quickly with state intact.
@@ -98,6 +98,22 @@ relationships:
   target_version_range: null
   conditions: Both provide cloud sandboxes for agent code; Blaxel emphasizes persistent resumable microVMs, E2B emphasizes code-interpreter sandboxes.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud sandboxes for agent code; Blaxel emphasises resumable microVM sandboxes, Daytona focuses on full development environments."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:namespace"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both run agent workloads in cloud machines; Blaxel gives sandbox microVMs, Namespace gives full-VM Devboxes for builds and coding agents."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

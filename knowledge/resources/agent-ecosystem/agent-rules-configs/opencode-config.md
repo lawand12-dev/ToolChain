@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: resource:opencode-config
-record_revision: 1
+record_revision: 2
 kind: engineering_resource
 name: OpenCode configuration convention
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://opencode.ai
   documentation: https://opencode.ai/docs/configuration
-  repository: null
+  repository: https://github.com/anomalyco/opencode
   changelog: null
   pricing: null
   security_advisories: null
@@ -42,13 +42,16 @@ software_status:
   note: "Configuration convention for the OpenCode agent; exact keys evolve with OpenCode releases and are validated against its published JSON schema."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-11'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your team uses OpenCode and wants providers, models, MCP servers, and permissions declared in version-controlled JSON config.
@@ -78,6 +81,13 @@ relationships:
   conditions: Both are repository conventions used with coding agents; opencode.json configures OpenCode mechanically, AGENTS.md carries vendor-neutral instructions.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "opencode.json configuration can declare MCP servers, which follow the MCP specification."
+  status: "verified"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: static_reference
   osv_ecosystem: null

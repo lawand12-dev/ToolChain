@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:steadybit"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Steadybit"
 aliases: ["steadybit-platform"]
@@ -26,13 +26,13 @@ software_status:
   note: "Central SaaS platform designs experiments; agents/extensions on hosts, Kubernetes, and cloud environments discover targets and execute faults with guardrails."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 2.8.10
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Platform/SRE teams wanting managed, observable chaos experiments with hypotheses, checks, and approvals across cloud/Kubernetes estates."
@@ -56,24 +56,24 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Steadybit is a commercial chaos-engineering platform with a central SaaS platform and deployed agents; no SPDX licence is pinned here.", "source_url": "https://docs.steadybit.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official Steadybit pages describe plans/pricing for the hosted chaos-engineering platform.", "source_url": "https://www.steadybit.com/pricing", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:steadybit: license.spdx (source: https://www.steadybit.com/pricing).'
-    source_url: https://www.steadybit.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Steadybit pricing page lists plans for its hosted chaos-engineering platform."
+    source_url: "https://steadybit.com/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:steadybit: versions.latest_stable (source: https://changelog.steadybit.com/).'
-    source_url: https://changelog.steadybit.com/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Steadybit changelog publishes releases of the Steadybit platform, agent, and Steadybit-maintained extensions."
+    source_url: "https://changelog.steadybit.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: context draft applied to tech:steadybit: pricing.tiers (source: https://steadybit.com/pricing/).'
-    source_url: https://steadybit.com/pricing/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Steadybit pricing page lists hosted chaos-engineering plans for the SaaS control plane and agents."
+    source_url: "https://steadybit.com/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current pricing, agent counts, and plan-gated features were not pinned here; confirm with Steadybit."
   - "Supported platforms/extensions and experiment types vary by plan/version; verify in the pinned docs before rollout."

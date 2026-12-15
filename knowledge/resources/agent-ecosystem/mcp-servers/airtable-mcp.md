@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:airtable-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Airtable MCP Server
 aliases: []
@@ -56,13 +56,16 @@ software_status:
   note: Official Airtable-hosted MCP server; MCP permissions mirror the connected user's Airtable permission level.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your MCP client or agent needs authorized read and write access to Airtable bases and records.
@@ -91,6 +94,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "tech:cursor"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Airtable's MCP documentation describes querying Airtable data through AI tools, so MCP clients such as Cursor connect to the hosted server."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:asana-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are official hosted MCP servers for work-management data, Airtable for bases and tables and Asana for tasks and projects."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

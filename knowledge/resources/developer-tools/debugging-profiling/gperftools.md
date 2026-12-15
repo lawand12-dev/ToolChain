@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gperftools"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "gperftools"
 aliases: ["google-perftools", "tcmalloc gperftools"]
@@ -17,7 +17,7 @@ external_ids:
   github_repo: "gperftools/gperftools"
 links:
   official_site: null
-  documentation: null
+  documentation: "https://gperftools.github.io/gperftools/"
   repository: "https://github.com/gperftools/gperftools"
 license:
   spdx: "BSD-3-Clause"
@@ -34,12 +34,12 @@ software_status:
   note: "Google-origin performance toolkit centred on tcmalloc, with heap and CPU profilers driven through pprof."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 2.19.3
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "A C++ service shows allocator pressure or contention and you want tcmalloc plus built-in heap and CPU profiling with pprof reports.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,20 @@ fit:
     - {statement: "Allocator improvements and integrated heap/CPU profiling in one library, traded against link-time integration and C++-centric scope.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:valgrind", relation: "alternative_to", conditions: "Both profile native-code memory behaviour; Valgrind simulates execution externally, gperftools links tcmalloc and profilers into the binary itself.", status: "verified", evidence_ids: ["ev-002"]}
+  - target_id: "tech:perf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "gperftools profiles applications through linked-in tcmalloc and heap and CPU profilers, while perf samples kernel and application events with low overhead."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
+  - target_id: "tech:cpp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "tcmalloc and the gperftools profilers are C++ libraries linked into native applications."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-005"]
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -58,12 +72,24 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official gperftools/gperftools repository publishes gperftools under BSD terms in its COPYING file, and describes tcmalloc-based performance tools.", source_url: "https://github.com/gperftools/gperftools", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The gperftools README documents tcmalloc, heap and CPU profilers, and pprof-based profile analysis workflows.", source_url: "https://github.com/gperftools/gperftools#readme", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gperftools: versions.latest_stable (source: https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3).'
-    source_url: https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official gperftools/gperftools release gperftools-2.19.3 confirms gperftools version 2.19.3."
+    source_url: "https://github.com/gperftools/gperftools/releases/tag/gperftools-2.19.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.19.3"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "The Linux perf wiki presents perf, a profiling tool for performance analysis of applications and the kernel."
+    source_url: "https://perf.wiki.kernel.org/index.php/Main_Page"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official C++ standards site presents C++ as a general-purpose programming language standardised by ISO."
+    source_url: "https://isocpp.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check GitHub releases before citing one."
   - "Allocator behaviour interacts with glibc arenas and jemalloc choices; benchmark alternatives on your own workload before switching."

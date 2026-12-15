@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:terser"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "terser"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "terser", github_repo: "terser/terser"}
 links:
   official_site: "https://terser.org"
-  documentation: null
+  documentation: "https://terser.org/docs/api-reference/"
   repository: "https://github.com/terser/terser"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 5.51.4 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "5.51.4", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "5.51.4", lts: null, tracked_majors: [{"major": "5", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: JavaScript parser, mangler/compressor and beautifier toolkit for ES6+."
@@ -46,34 +46,47 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: "tech:esbuild"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Terser and esbuild both minify JavaScript; Terser is a standalone parser and compressor while esbuild is a Go-based bundler with minification."
+    status: "conditional"
+    evidence_ids: ["ev-006", "ev-007"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists terser version 5.51.4 under license BSD-2-Clause (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/terser", "source_tier": "tier2_registry_advisory", "version_scope": "5.51.4", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 124,158,352 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/terser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:terser: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/terser/terser).'
-    source_url: https://github.com/terser/terser
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official terser/terser LICENSE file is the BSD 2-Clause License text.", source_url: "https://raw.githubusercontent.com/terser/terser/main/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official terser/terser README describes Terser as a JavaScript parser, mangler/compressor and beautifier toolkit for ES6+.", source_url: "https://github.com/terser/terser/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official terser/terser repository presents Terser, a JavaScript parser, mangler/compressor and beautifier toolkit."
+    source_url: "https://github.com/terser/terser"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:acorn for tech:terser: npm registry dependencies of terser@5.51.4: acorn ^8.15.0 (source: https://registry.npmjs.org/terser).'
-    source_url: https://registry.npmjs.org/terser
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:commander for tech:terser: npm registry dependencies of terser@5.51.4: commander ^2.20.0 (source: https://registry.npmjs.org/terser).'
-    source_url: https://registry.npmjs.org/terser
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official terser/terser package.json at tag v5.51.4 lists acorn ^8.15.0 under dependencies."
+    source_url: "https://github.com/terser/terser/blob/v5.51.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.51.4"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official terser/terser package.json at tag v5.51.4 lists commander ^2.20.0 under dependencies."
+    source_url: "https://github.com/terser/terser/blob/v5.51.4/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.51.4"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/terser/terser). README for terser/terser describes “JavaScript parser, mangler/compressor and beautifier toolkit for ES6+.” (heading: Command line usage); install…'
     source_url: https://github.com/terser/terser
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official esbuild site presents esbuild as an extremely fast bundler and minifier for JavaScript and CSS."
+    source_url: "https://esbuild.github.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

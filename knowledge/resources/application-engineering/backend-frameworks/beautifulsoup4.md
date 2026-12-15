@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:beautifulsoup4"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "Beautiful Soup"
 aliases: []
@@ -25,7 +25,7 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 4.15.0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
 versions: {scheme: "semver", latest_stable: "4.15.0", lts: null, tracked_majors: [{"major": "4", "status": "current", "released_at": "2013-10-02"}]}
 fit:
   use_when:
@@ -53,41 +53,41 @@ relationships:
     evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists beautifulsoup4 version 4.15.0 under license MIT (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": "4.15.0", "observed_at": "2026-12-12"}
+  - {"id": "ev-001", "claim": "Official Beautiful Soup site states Beautiful Soup is licensed under the MIT license and can be dropped into a Python application or installed with pip.", "source_url": "https://www.crummy.com/software/BeautifulSoup/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-002", "claim": "Demand evidence: 338,833,890 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/beautifulsoup4", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
   - {"id": "ev-003", "claim": "works_with tie to tech:lxml documented: Beautiful Soup documentation lists the lxml parser among its supported third-party parsers and documents installing lxml for XML parsing.", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-004", "claim": "Tracked majors (4) and release dates derived from registry release history (accessed 2026-12-12); older majors without lifecycle evidence omitted.", "source_url": "https://pypi.org/pypi/beautifulsoup4/json", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id":"ev-005","claim":"PyPI registry confirms beautifulsoup4 module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/beautifulsoup4/json","source_tier":"tier2_registry_advisory","version_scope":"4.15.0","observed_at":"2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:soupsieve for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: soupsieve>=1.6.1 (source: https://pypi.org/pypi/beautifulsoup4/json).'
-    source_url: https://pypi.org/pypi/beautifulsoup4/json
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-004", "claim": "Official Beautiful Soup download index lists release directories through 4.15 (2026-06-07), after 4.14 (2025-12-23) and 4.13 (2025-09-27).", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/download/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - {"id": "ev-005", "claim": "Official Beautiful Soup 4.15 download directory lists beautifulsoup4-4.15.0.tar.gz, modified 2026-06-07.", "source_url": "https://www.crummy.com/software/BeautifulSoup/bs4/download/4.15/", "source_tier": "tier1_official_primary", "version_scope": "4.15.0", "observed_at": "2026-12-15"}
+  - id: "ev-006"
+    claim: "Official Beautiful Soup documentation says Soup Sieve is installed at the same time when Beautiful Soup is installed through pip."
+    source_url: "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:chardet for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: chardet; extra == "chardet" (source: https://pypi.org/pypi/beautifulsoup4/json).'
-    source_url: https://pypi.org/pypi/beautifulsoup4/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Beautiful Soup documentation says encoding detection accuracy improves if chardet is installed."
+    source_url: "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: relationship requires tech:lxml for tech:beautifulsoup4: PyPI requires_dist of beautifulsoup4@4.15.0: lxml; extra == "lxml" (source: https://pypi.org/pypi/beautifulsoup4/json).'
-    source_url: https://pypi.org/pypi/beautifulsoup4/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Beautiful Soup documentation documents installing the optional lxml parser, including pip install lxml, for XML parsing."
+    source_url: "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-009
-    claim: 'Staging draft evidence: registry draft applied to tech:beautifulsoup4: links.documentation (source: https://www.crummy.com/software/BeautifulSoup/bs4/doc/).'
-    source_url: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official Beautiful Soup version 4.15.0 documentation documents installation, parsers, tree navigation, and searching Beautiful Soup trees."
+    source_url: "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.15.0"
+    observed_at: "2026-12-15"
+  - id: "ev-010"
+    claim: "Official Beautiful Soup site is part of Crummy, the webspace of Leonard Richardson."
+    source_url: "https://www.crummy.com/software/BeautifulSoup/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-010
-    claim: 'Staging draft evidence: registry draft applied to tech:beautifulsoup4: maintainer.name, maintainer.type, maintainer.url (source: https://www.crummy.com/software/BeautifulSoup/bs4/).'
-    source_url: https://www.crummy.com/software/BeautifulSoup/bs4/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:stripe
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Stripe MCP Server
 aliases:
@@ -53,13 +53,13 @@ software_status:
   note: Hosted remote-only service at mcp.stripe.com; no public server repository was found (candidate stripe/mcp returned 404).
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent must search Stripe API methods or perform reviewed Stripe operations via MCP.
@@ -80,6 +80,22 @@ relationships:
   target_version_range: null
   conditions: Remote Streamable HTTP MCP server operated by Stripe at https://mcp.stripe.com.
   status: verified
+  evidence_ids:
+  - ev-001
+- target_id: "mcp:paypal-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-hosted remote MCP servers for payments; Stripe MCP covers the Stripe API, PayPal MCP covers PayPal commerce tools."
+  status: "conditional"
+  evidence_ids:
+  - ev-001
+- target_id: "mcp:vercel-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-hosted remote MCP servers; Stripe MCP exposes Stripe API tools, Vercel MCP exposes Vercel project tools."
+  status: "conditional"
   evidence_ids:
   - ev-001
 security:

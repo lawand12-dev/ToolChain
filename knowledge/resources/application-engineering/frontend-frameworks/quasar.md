@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:quasar"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Quasar"
 aliases: ["Quasar Framework"]
@@ -11,7 +11,7 @@ subcategory: "frontend-frameworks"
 tags: ["open-source", "vue", "javascript", "typescript", "frontend", "components", "cross-platform", "mobile", "desktop"]
 maintainer: {name: "Quasar contributors", type: "community", url: "https://quasar.dev"}
 external_ids: {npm_package: "quasar", purl: "pkg:npm/quasar", github_repo: "quasarframework/quasar"}
-links: {official_site: "https://quasar.dev", documentation: null, repository: "https://github.com/quasarframework/quasar", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://quasar.dev", documentation: "https://quasar.dev/introduction-to-quasar", repository: "https://github.com/quasarframework/quasar", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.36.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You are building a Vue app that must ship as web plus mobile/desktop shells from one material-design codebase.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:vue", relation: "requires", status: "verified", conditions: "Quasar applications are Vue applications using Vue reactivity and components.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:capacitor", relation: "works_with", status: "conditional", conditions: "Quasar mobile mode can target native shells including Capacitor packaging.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:nuxt"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Quasar and Nuxt are both Vue frameworks; Quasar targets multi-platform app shells from one codebase while Nuxt focuses on Vue web applications with SSR."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: "npm"
@@ -57,7 +64,8 @@ security:
 evidence:
   - {id: "ev-001", claim: "Quasar is distributed under the MIT License in the quasarframework/quasar repository on GitHub.", source_url: "https://github.com/quasarframework/quasar/blob/dev/LICENSE", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Quasar documentation covers the Vue framework, CLI modes (SPA, PWA, mobile, desktop), components, and plugins.", source_url: "https://quasar.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms quasar latest stable version 2.36.0 (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/quasar","source_tier":"tier2_registry_advisory","version_scope":"2.36.0","observed_at":"2026-12-12"}
+  - {id: "ev-003", claim: "Official quasarframework/quasar ui/package.json on dev declares the quasar package at version 2.36.0 under the MIT License.", source_url: "https://github.com/quasarframework/quasar/blob/dev/ui/package.json", source_tier: "tier1_official_primary", version_scope: "2.36.0", observed_at: "2026-12-15"}
+  - {id: "ev-004", claim: "Official Nuxt site presents Nuxt as a Vue framework for building web applications.", source_url: "https://www.nuxt.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check official Quasar releases."
 spec:

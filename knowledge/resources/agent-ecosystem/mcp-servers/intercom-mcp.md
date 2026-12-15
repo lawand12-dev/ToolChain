@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:intercom-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Intercom MCP Server
 aliases: []
@@ -56,13 +56,16 @@ software_status:
   note: Official Intercom-hosted remote MCP server for US and EU hosted workspaces; AU hosted workspaces are not yet supported per Intercom docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your MCP client needs read access to Intercom conversations, contacts, and companies.
@@ -91,6 +94,20 @@ relationships:
   status: conditional
   evidence_ids:
   - ev-002
+- target_id: "mcp:hubspot-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are official MCP servers for customer data, Intercom for support conversations and HubSpot for CRM records."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "resource:mcp-specification"
+  relation: "requires"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Intercom's hosted MCP server implements the Model Context Protocol specification for AI-tool access to Intercom data."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

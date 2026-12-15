@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:vercel-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Vercel MCP Server
 aliases: []
@@ -54,13 +54,13 @@ software_status:
   note: Official hosted Vercel MCP server documented under Vercel Agent Resources; `vercel mcp` CLI helps set up MCP clients.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your MCP client/agent should query or manage Vercel projects, deployments, logs, and analytics through Vercel's official hosted MCP server.
@@ -87,6 +87,22 @@ relationships:
   target_version_range: null
   conditions: Vercel MCP operates on the user's Vercel account/projects documented for the Vercel platform.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Vercel MCP is a hosted remote MCP server that MCP clients connect to for Vercel project tools."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "mcp:stripe"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-hosted remote MCP servers; Vercel MCP exposes Vercel project tools, Stripe MCP exposes Stripe API tools."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

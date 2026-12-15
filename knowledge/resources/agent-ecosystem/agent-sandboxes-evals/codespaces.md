@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:codespaces
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: GitHub Codespaces
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted GitHub Codespaces service; exact pricing, included hours/storage, and machine limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your developers or coding agents need a ready-to-code VS Code workspace in the cloud for a GitHub repository.
@@ -75,6 +75,20 @@ relationships:
   target_version_range: null
   conditions: Both provide cloud dev environments; Codespaces is GitHub-hosted and VS Code-oriented, Gitpod is a vendor-independent cloud IDE service.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:vscode"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "GitHub Codespaces provides a VS Code editing experience hosted in cloud development environments."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:daytona"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud development environments; Codespaces is GitHub-hosted and VS Code-oriented, Daytona focuses on full development environments and agent sandboxes."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:bright-data
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Bright Data Browser API
 aliases: []
@@ -21,7 +21,7 @@ external_ids: {}
 links:
   official_site: https://brightdata.com
   documentation: https://docs.brightdata.com
-  repository: null
+  repository: https://github.com/brightdata/brightdata-typescript-sdk
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,13 +56,13 @@ software_status:
   note: Hosted Browser API service from Bright Data; exact plans, pricing, and endpoint shapes were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents or scrapers need managed browser sessions and page access without running browser fleets.
@@ -89,6 +89,22 @@ relationships:
   target_version_range: null
   conditions: Both provide hosted browser sessions via API; Bright Data Browser API sits in its wider web-data platform, Browserbase focuses on agent browser infrastructure.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:apify"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both supply web data at scale; Bright Data centres proxies and scraping infrastructure, Apify centres runnable Actors and datasets."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:scrapingbee"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both fetch web content at scale through APIs; Bright Data centres proxy and scraping infrastructure, ScrapingBee centres a per-URL scraping API."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

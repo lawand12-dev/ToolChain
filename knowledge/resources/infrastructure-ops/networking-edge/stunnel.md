@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:stunnel"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "stunnel"
 aliases: []
@@ -37,13 +37,16 @@ software_status:
   note: "Long-lived single-maintainer upstream (Michał Trojnara); latest release not pinned — check official stunnel downloads for your platform."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.82"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "A plain-text TCP service (internal admin UI, syslog, database admin port) needs TLS encryption and/or client authentication without code changes or a full reverse proxy."
@@ -67,6 +70,13 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Minimal TLS termination wrapper for a single plain TCP service, where HAProxy instead provides full proxying, routing, and load balancing."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:traefik"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both terminate TLS for services, stunnel as a minimal wrapper for arbitrary TCP and Traefik as an HTTP-aware reverse proxy and ingress."
     status: "verified"
     evidence_ids: ["ev-002"]
 security:

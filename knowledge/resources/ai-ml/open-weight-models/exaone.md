@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:exaone"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "LG EXAONE"
 aliases: ["EXAONE 4.5", "EXAONE MoE", "K-EXAONE", "EXAONE Deep"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://huggingface.co/LGAI-EXAONE"
   documentation: "https://huggingface.co/docs/transformers/model_doc/exaone4_5"
-  repository: null
+  repository: "https://github.com/LG-AI-EXAONE/EXAONE-4.5"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "Generations differ: EXAONE 4.5 and the MoE (K-EXAONE) document 256K context, while EXAONE Deep checkpoints are smaller reasoning models."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want LG's multilingual (including Korean) open-weight checkpoints for reasoning, coding, and tool-use workloads you can self-host.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -66,12 +66,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Hugging Face Transformers documentation for EXAONE MoE describes a 236B MoE (23B active) natively supporting a 256K context window.", "source_url": "https://huggingface.co/docs/transformers/model_doc/exaone_moe", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Hugging Face Transformers documentation for EXAONE 4.5 states the context window supports up to 256K tokens.", "source_url": "https://huggingface.co/docs/transformers/model_doc/exaone4_5", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:exaone: license.spdx (source: https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE).'
-    source_url: https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official EXAONE 3.0 LICENSE file in the LG-AI-EXAONE repository states the EXAONE AI Model License Agreement 1.1 - NC terms."
+    source_url: "https://raw.githubusercontent.com/LG-AI-EXAONE/EXAONE-3.0/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "context_window_tokens is recorded as 262144 for EXAONE 4.5/MoE per Transformers docs; earlier and Deep generations differ, so confirm per checkpoint."
   - "max_output_tokens is recorded conservatively as 8192, not as a hard checkpoint cap; confirm generation limits in your serving stack."

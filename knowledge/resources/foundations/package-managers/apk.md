@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:apk"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "apk-tools"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "Alpine Linux Project", "type": "community", "url": "https:
 links:
   official_site: "https://alpinelinux.org"
   documentation: "https://pkgs.alpinelinux.org/packages"
-  repository: null
+  repository: "https://github.com/alpinelinux/apk-tools"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Canonical source is Alpine GitLab (alpine/apk-tools); repository link omitted in favour of the project site to keep a single canonical URL."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "3.0.12", "lts": null, "tracked_majors": [{"major": "3", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build Alpine container images or embedded systems and need signed packages with minimal disk/memory footprint."
@@ -39,6 +39,8 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:apt", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apt manages Debian packages in larger glibc images; apk manages Alpine (musl) packages with far smaller footprint.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:dnf", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "apk manages Alpine musl packages with a small footprint, while DNF manages RPM packages in Fedora-family distributions.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:docker", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "apk installs signed packages inside Alpine-based Docker images and embedded systems.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "apk installs as root from signed repos; verify repository keys, and audit build dependencies pinned in Dockerfiles for reproducibility."}
 evidence:
   - {"id": "ev-001", "claim": "The Alpine apk-tools COPYING file states apk-tools is distributed under the GNU General Public License version 2.", "source_url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/blob/master/COPYING", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

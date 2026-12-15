@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wireguard"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WireGuard"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.wireguard.com"
   documentation: "https://www.wireguard.com/quickstart/"
-  repository: null
+  repository: "https://git.zx2c4.com/wireguard-tools"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "WireGuard is in the Linux kernel mainline; wireguard-go and platform apps are the userspace implementations. Recorded as developer_tool per catalog brief."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "rolling"
   latest_stable: "1.0.20260223"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need a simple, fast, modern site-to-site or remote-access VPN with static keys and minimal configuration surface."
@@ -62,6 +62,20 @@ relationships:
     conditions: "Tailscale builds its overlay tunnels on the WireGuard protocol while adding coordination, ACLs, and identity."
     status: "verified"
     evidence_ids: ["ev-001", "ev-002"]
+  - target_id: "tech:headscale"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Headscale coordinates a Tailscale-compatible mesh whose tunnels are built on the WireGuard protocol."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:openvpn"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide encrypted VPN tunnels; WireGuard uses a small Noise-based design with static keys, OpenVPN uses a TLS-based client and server configuration."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null

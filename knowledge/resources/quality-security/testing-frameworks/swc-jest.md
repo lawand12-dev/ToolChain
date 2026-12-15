@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:swc-jest"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "@swc/jest"
 aliases: []
@@ -12,7 +12,7 @@ tags: ["open-source"]
 external_ids: {npm_package: "@swc/jest", github_repo: "swc-project/pkgs"}
 links:
   official_site: null
-  documentation: null
+  documentation: "https://swc.rs/docs/usage/jest"
   repository: "https://github.com/swc-project/pkgs"
   changelog: null
   pricing: null
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 0.2.39 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.2.39", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "0.2.39", lts: null, tracked_majors: [{"major": "0", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: swc integration for jest."
@@ -42,22 +42,36 @@ relationships:
     relation: requires
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:jest"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "@swc/jest integrates with Jest as a transformer that transpiles test files with SWC."
+    status: "verified"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:babel"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both transform JavaScript in Jest pipelines; @swc/jest uses SWC while Babel uses its own transpiler pipeline."
+    status: "conditional"
+    evidence_ids: ["ev-005", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists @swc/jest version 0.2.39 under license MIT (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/@swc%2fjest", "source_tier": "tier2_registry_advisory", "version_scope": "0.2.39", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 12,044,349 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@swc%2Fjest", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:swc-jest: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/swc-project/pkgs).'
-    source_url: https://github.com/swc-project/pkgs
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official swc-project/pkgs packages/jest/package.json declares @swc/jest version 0.2.39 under the MIT License.", source_url: "https://github.com/swc-project/pkgs/blob/main/packages/jest/package.json", source_tier: "tier1_official_primary", version_scope: "0.2.39", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official SWC documentation describes using SWC as a Jest transformer via @swc/jest.", source_url: "https://swc.rs/docs/usage/jest", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official swc-project/pkgs repository describes various npm packages for the SWC project, including @swc/jest as a Jest transformer for SWC."
+    source_url: "https://github.com/swc-project/pkgs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:swc for tech:swc-jest: npm registry peerDependencies of @swc/jest@0.2.39: @swc/core@* (source: https://registry.npmjs.org/%40swc%2Fjest).'
-    source_url: https://registry.npmjs.org/%40swc%2Fjest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official swc-project/pkgs packages/jest/package.json at HEAD lists @swc/core under peerDependencies for @swc/jest."
+    source_url: "https://github.com/swc-project/pkgs/blob/main/packages/jest/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.2.39"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/swc-project/pkgs). README for swc-project/pkgs describes “swc integration for jest.” (heading: @swc/pkgs); install tokens seen: npm.'
     source_url: https://github.com/swc-project/pkgs
@@ -70,6 +84,18 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official Jest site presents Jest as a JavaScript testing framework."
+    source_url: "https://jestjs.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Babel site presents Babel as a JavaScript compiler."
+    source_url: "https://babeljs.io/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

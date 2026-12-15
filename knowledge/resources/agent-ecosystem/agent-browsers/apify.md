@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:apify
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Apify
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://apify.com
   documentation: https://docs.apify.com
-  repository: null
+  repository: https://github.com/apify/apify-client-js
   changelog: null
   pricing: null
   security_advisories: null
@@ -53,13 +53,13 @@ software_status:
   note: "Hosted actor/scraping platform; exact pricing, actor-run limits, and proxy terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs structured data from websites without you writing and operating scrapers and proxy infrastructure.
@@ -81,6 +81,20 @@ relationships:
   target_version_range: null
   conditions: Both supply web data at scale; Apify centres runnable Actors and datasets, Bright Data centres proxies and scraping infrastructure.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:scrapingbee"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both fetch web content at scale through APIs; Apify centres runnable Actors and datasets, ScrapingBee centres a per-URL scraping API."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:zenrows"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both supply web data at scale through APIs; Apify centres runnable Actors and datasets, ZenRows centres managed fetching with anti-blocking handling."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gbstudio"
-record_revision: 1
+record_revision: 3
 kind: "developer_tool"
 name: "GB Studio"
 aliases: []
@@ -11,7 +11,7 @@ subcategory: "game-development"
 tags: ["open-source", "desktop", "cross-platform"]
 maintainer: {name: "GB Studio contributors", type: "community", url: "https://www.gbstudio.io"}
 external_ids: {github_repo: "chrismaltby/gbstudio"}
-links: {official_site: "https://www.gbstudio.io", documentation: null, repository: "https://github.com/chrismaltby/gbstudio", changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://www.gbstudio.io", documentation: "https://github.com/chrismaltby/gb-studio/blob/HEAD/README.md", repository: "https://github.com/chrismaltby/gb-studio", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: "MIT"
   status: "verified"
@@ -29,13 +29,13 @@ software_status:
   note: "GB Studio exports Game Boy ROMs; pin the editor version used to build shipped ROMs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.3.3
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "4", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You create retro Game Boy or Game Boy Color games in a visual editor with scenes, actors, and dialogue.", evidence_ids: ["ev-002"]}
@@ -48,6 +48,13 @@ fit:
 relationships:
   - {target_id: "tech:godot", relation: "alternative_to", status: "conditional", conditions: "Godot is a general-purpose open-source engine; GB Studio focuses solely on Game Boy style games.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:defold", relation: "alternative_to", status: "conditional", conditions: "Defold is a general 2D/3D engine; GB Studio exports retro Game Boy ROMs from a visual editor.", evidence_ids: ["ev-002"]}
+  - target_id: "tech:unity"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Unity is a general-purpose commercial 3D engine, while GB Studio is a visual editor focused on retro Game Boy ROM exports."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -57,12 +64,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "The chrismaltby/gbstudio repository distributes GB Studio under the MIT License.", source_url: "https://github.com/chrismaltby/gbstudio", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official GB Studio site presents GB Studio for creating Game Boy games with a visual editor and ROM exports.", source_url: "https://www.gbstudio.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gbstudio: versions.latest_stable (source: https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3).'
-    source_url: https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official chrismaltby/gb-studio release v4.3.3 confirms GB Studio latest stable version 4.3.3."
+    source_url: "https://github.com/chrismaltby/gb-studio/releases/tag/v4.3.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.3.3"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Unity site describes Unity as a real-time 3D engine for games and interactive experiences."
+    source_url: "https://unity.com/products/unity-engine"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable GB Studio version was not pinned in this revision; check official GB Studio releases."
   - "Exact export targets per GB Studio version were not pinned in this revision."

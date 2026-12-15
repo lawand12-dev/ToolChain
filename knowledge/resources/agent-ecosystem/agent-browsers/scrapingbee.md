@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:scrapingbee
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: ScrapingBee
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://www.scrapingbee.com
   documentation: https://www.scrapingbee.com/documentation
-  repository: null
+  repository: https://github.com/ScrapingBee/scrapingbee-python
   changelog: null
   pricing: null
   security_advisories: null
@@ -68,13 +68,13 @@ software_status:
   note: "Hosted scraping API; exact pricing, API credit costs, and headless-browser limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agent needs page HTML or rendered content from JavaScript-heavy sites without operating browsers or proxies.
@@ -96,6 +96,20 @@ relationships:
   target_version_range: null
   conditions: Both fetch web content at scale; ScrapingBee centres a simple per-URL scraping API, Bright Data centres proxy and scraping infrastructure.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:zenrows"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both fetch web content through managed APIs; ScrapingBee centres a per-URL scraping API, ZenRows centres anti-blocking fetching and data extraction."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:apify"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both supply web data through APIs; ScrapingBee centres a per-URL scraping API, Apify centres runnable Actors and datasets."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

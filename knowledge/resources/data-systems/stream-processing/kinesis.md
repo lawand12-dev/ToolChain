@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:kinesis
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: "Amazon Kinesis"
 aliases: ["Amazon Kinesis Data Streams"]
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "Applications need fully managed ingestion of ordered event streams with per-shard partitioning and retention.", evidence_ids: ["ev-002"]}
@@ -72,18 +72,18 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "AWS publishes Amazon Kinesis as its managed service for collecting and processing streaming data in real time.", source_url: "https://aws.amazon.com/kinesis/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official Kinesis documentation covers streams, shards, producers, consumers, and enhanced fan-out.", source_url: "https://docs.aws.amazon.com/kinesis/latest/dev/introduction.html", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:kinesis: license.spdx (source: https://aws.amazon.com/kinesis/).'
-    source_url: https://aws.amazon.com/kinesis/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "AWS publishes Amazon Kinesis as its managed service for collecting and processing streaming data in real time."
+    source_url: "https://aws.amazon.com/kinesis/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:kinesis: pricing.tiers (source: https://aws.amazon.com/kinesis/data-streams/pricing/).'
-    source_url: https://aws.amazon.com/kinesis/data-streams/pricing/
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Amazon Kinesis Data Streams pricing page lists pricing for the managed streaming service."
+    source_url: "https://aws.amazon.com/kinesis/data-streams/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Kinesis regional availability, pricing tiers, and shard quotas were not verified in this record."

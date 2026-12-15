@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:paypal-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: PayPal MCP Server
 aliases: []
@@ -44,13 +44,13 @@ software_status:
   note: "Official PayPal-hosted remote MCP server at mcp.paypal.com; this record pins the hosted server, not the separate local agent toolkit."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your MCP client or agent needs PayPal commerce tools such as invoice creation through natural language.
@@ -72,6 +72,20 @@ relationships:
   target_version_range: null
   conditions: Both are vendor-hosted remote MCP servers for payments; PayPal MCP covers PayPal commerce tools, Stripe MCP covers the Stripe API.
   status: conditional
+  evidence_ids: ["ev-001"]
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "PayPal MCP is a remote Streamable HTTP MCP server operated by PayPal for agent access to PayPal commerce tools."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:salesforce-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-hosted remote MCP servers; PayPal MCP covers PayPal commerce tools, Salesforce MCP covers Salesforce org data and automation."
+  status: "conditional"
   evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api

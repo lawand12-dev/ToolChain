@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:boxes-dev"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Boxes.dev"
 aliases: []
@@ -53,13 +53,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Multiple coding agents need parallel, isolated full computers (not worktrees) with your dev environment preinstalled, reachable after you close your laptop."
@@ -112,36 +112,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:boxes-dev: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Boxes.dev homepage describes every agent getting its own cloud computer steered from desktop, phone, or terminal."
+    source_url: "https://boxes.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:boxes-dev: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Boxes.dev help pages document getting started with cloud devboxes for coding agents."
+    source_url: "https://boxes.dev/help"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:boxes-dev: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Boxes.dev homepage pricing lists Trial at $0 for 20 box-hours and Starter at $19 per user/month."
+    source_url: "https://boxes.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:e2e for tech:boxes-dev: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Y Combinator directory page lists Boxes.dev in the Fall 2026 batch."
+    source_url: "https://www.ycombinator.com/companies/boxesdev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:boxes-dev: license.spdx (source: https://boxes.dev).'
-    source_url: https://boxes.dev
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Boxes.dev homepage states sleeping boxes are free and agents can be triggered from Slack, Linear, schedules, or API."
+    source_url: "https://boxes.dev"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Proprietary service license terms were not pinned here."
   - "Documentation URL uses the official /help getting-started path linked from the homepage footer."

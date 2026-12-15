@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:honeyhive
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Honeyhive
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://www.honeyhive.ai
   documentation: https://docs.honeyhive.ai
-  repository: null
+  repository: https://github.com/honeyhiveai/python-sdk
   changelog: null
   pricing: null
   security_advisories: null
@@ -44,13 +44,13 @@ software_status:
   note: "Hosted Honeyhive evaluation and observability platform with SDK instrumentation; exact pricing, retention, and self-hosting terms were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your LLM or agent application needs traced runs and evaluation scores to debug behaviour and measure quality changes.
@@ -72,6 +72,20 @@ relationships:
   target_version_range: null
   conditions: Both provide hosted observability and evaluation for agents; Honeyhive centres LLM application evaluation, AgentOps centres agent run monitoring.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:langfuse"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide LLM observability and evaluation; Honeyhive centres traced evaluation of agent behaviour, Langfuse centres open-source LLM tracing and analytics."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:openai-api"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Honeyhive traces and evaluates LLM applications that call model APIs such as the OpenAI API."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: mixed

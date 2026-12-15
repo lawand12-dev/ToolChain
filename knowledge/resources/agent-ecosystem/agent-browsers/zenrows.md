@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:zenrows
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: ZenRows
 aliases: []
@@ -17,7 +17,7 @@ external_ids: {}
 links:
   official_site: https://www.zenrows.com
   documentation: https://docs.zenrows.com
-  repository: null
+  repository: https://github.com/ZenRows/zenrows-python-sdk
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,13 +56,13 @@ software_status:
   note: "Hosted ZenRows scraping API; exact plan pricing, credit rates, and limits were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your scrapers or agents need managed fetching that handles blocking, proxies, and JavaScript rendering for them.
@@ -84,6 +84,20 @@ relationships:
   target_version_range: null
   conditions: Both provide hosted web fetching for automation; ZenRows centres a scraping API with anti-blocking, Browserless centres headless Chrome sessions over HTTP/WebSocket.
   status: conditional
+  evidence_ids: ["ev-002"]
+- target_id: "tech:scrapingbee"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both fetch web content through managed APIs; ZenRows centres anti-blocking fetching and data extraction, ScrapingBee centres a per-URL scraping API."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:bright-data"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both supply web data at scale; ZenRows centres a scraping API with anti-blocking handling, Bright Data centres proxies and scraping infrastructure."
+  status: "conditional"
   evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api

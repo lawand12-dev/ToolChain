@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:langsmith"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "LangSmith"
 aliases: ["LangSmith by LangChain"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.langchain.com/langsmith"
   documentation: "https://docs.smith.langchain.com"
-  repository: null
+  repository: "https://github.com/langchain-ai/langsmith-python"
   changelog: null
   pricing: null
   security_advisories: null
@@ -47,13 +47,13 @@ software_status:
   note: "Hosted observability/evaluation SaaS tightly integrated with LangChain/LangGraph instrumentation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You run LangChain/LangGraph agents and want hosted tracing, dataset evaluation, and prompt iteration in one UI.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -76,12 +76,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "LangSmith documentation describes tracing, datasets, and evaluations for LLM applications built with LangChain tooling.", "source_url": "https://docs.smith.langchain.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "LangChain's LangSmith product page presents hosted tracing, evaluation, and monitoring for LLM/agents applications.", "source_url": "https://www.langchain.com/langsmith", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:langsmith: license.spdx (source: https://www.langchain.com/pricing).'
-    source_url: https://www.langchain.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "LangChain's LangSmith product page presents hosted tracing, evaluation, and monitoring for LLM and agent applications."
+    source_url: "https://www.langchain.com/langsmith"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact plan tiers, trace-volume pricing, retention, and any enterprise self-hosting options were not pinned here."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:canva-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Canva MCP Server
 aliases: []
@@ -50,13 +50,16 @@ software_status:
   note: "Official Canva-hosted remote MCP server (AI Connector) using OAuth bearer tokens; capabilities depend on the connected account and assistant."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your AI assistant needs to search Canva content or generate and edit Canva designs from chat.
@@ -73,6 +76,8 @@ fit:
     evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "mcp:figma-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official MCP servers that give AI assistants access to a design tool, Canva MCP for searching and editing Canva designs and Figma MCP for design-file context and canvas tools.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Canva's developer documentation describes its MCP server for AI assistants, so MCP clients such as Cursor connect to it.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "mcp:miro-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official MCP servers for visual collaboration tools, Canva for designs and Miro for boards.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null

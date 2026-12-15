@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gke"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Google Kubernetes Engine"
 aliases: ["GKE"]
@@ -40,13 +40,13 @@ software_status:
   note: "Hosted managed Kubernetes continuously updated; no single product version."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want container workloads on managed Kubernetes in Google Cloud without operating control planes yourself, in Standard (node-managed) or Autopilot (pod-managed) mode.", evidence_ids: ["ev-002"]}
@@ -69,12 +69,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official GKE pricing page explains cluster management fees, compute pricing by mode, and a financially backed SLA; specific current prices are not pinned in this entry.", source_url: "https://cloud.google.com/kubernetes-engine/pricing", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Google Kubernetes Engine documentation covers deploying, managing, and scaling containerized applications on Kubernetes powered by Google Cloud.", source_url: "https://cloud.google.com/kubernetes-engine/docs", source_tier: "tier1_official_primary", version_scope: "rolling", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:gke: license.spdx (source: https://cloud.google.com/kubernetes-engine/pricing).'
-    source_url: https://cloud.google.com/kubernetes-engine/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official GKE pricing page explains cluster management fees and mode-based pricing for Google Kubernetes Engine."
+    source_url: "https://cloud.google.com/kubernetes-engine/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current prices, free-tier credits, SLA tiers, and regional/zone availability differ per cluster mode and change over time; check official GKE pricing before budgeting."
   - "Feature parity between Standard and Autopilot modes and per-release Kubernetes minor-version support windows were not verified in this record."

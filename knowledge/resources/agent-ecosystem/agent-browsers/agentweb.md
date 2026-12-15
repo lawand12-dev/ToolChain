@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agentweb"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "AgentWeb"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.agentweb.us"
   documentation: "https://docs.agentweb.us/quickstart"
-  repository: null
+  repository: "https://github.com/AgentWeb-Labs/agentweb-mcp"
   changelog: null
   pricing: "https://agentweb.us/pricing"
   security_advisories: null
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Your agent must complete supported website tasks (order/book/search/submit) reliably with verified receipts, via MCP (`find_actions`/`run`/`execute`) or REST, instead of brittle browsing."
@@ -100,42 +100,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:agent-relay for tech:agentweb: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official AgentWeb site describes AgentWeb as the action index for the web, with callable verified actions via MCP and API."
+    source_url: "https://www.agentweb.us"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:agentmail for tech:agentweb: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official AgentWeb documentation describes connecting MCP and API clients to verified website actions with proof per step."
+    source_url: "https://docs.agentweb.us/quickstart"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:antinuous for tech:agentweb: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official AgentWeb pricing describes custom pricing with one credit per completed action and failed actions never billed."
+    source_url: "https://agentweb.us/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:codag for tech:agentweb: co-members of collection yc-agent-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Y Combinator directory page lists AgentWeb in the Winter 2027 batch."
+    source_url: "https://www.ycombinator.com/companies/agentweb"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:agentweb: license.spdx (source: https://agentweb.us/pricing).'
-    source_url: https://agentweb.us/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official AgentWeb pricing states reads are free up to 20 per hour and no published per-action price is listed."
+    source_url: "https://agentweb.us/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-009
-    claim: 'Staging draft evidence: context draft applied to tech:agentweb: pricing.tiers (source: https://www.agentweb.us/pricing).'
-    source_url: https://www.agentweb.us/pricing
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-009"
+    claim: "Official AgentWeb pricing page describes custom scoped pricing with failed actions never billed."
+    source_url: "https://www.agentweb.us/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Dollar price per credit/action is custom and unpublished on fetched pages."
   - "Proprietary service license terms were not pinned here."

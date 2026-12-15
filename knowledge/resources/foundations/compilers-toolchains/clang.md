@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:clang"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Clang"
 aliases: []
@@ -13,7 +13,7 @@ maintainer: {"name": "LLVM Foundation", "type": "foundation", "url": "https://fo
 links:
   official_site: "https://clang.llvm.org"
   documentation: "https://clang.llvm.org/docs/"
-  repository: null
+  repository: "https://github.com/llvm/llvm-project"
   changelog: null
   pricing: null
   security_advisories: null
@@ -25,8 +25,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Shares the llvm/llvm-project repository with LLVM; repository link omitted here to keep catalog repository URLs unique."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "23.1.7", "lts": null, "tracked_majors": [{"major": "23", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You compile C/C++/Objective-C with a fast compiler, superior diagnostics, and LLVM backends, especially on macOS or cross-platform C++ teams."
@@ -40,6 +40,7 @@ fit:
 relationships:
   - {"target_id": "tech:llvm", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Clang is the flagship C-family front end built on LLVM IR, optimisers, and code generators.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Clang compiles C programs to native code via LLVM backends for many architectures.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:gcc", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both compile C-family languages, Clang as the LLVM-based front end and GCC as the GNU compiler collection.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Builds execute local code and plugins; obtain Clang from your distribution/Xcode and apply LLVM security updates."}
 evidence:
   - {"id": "ev-001", "claim": "The llvm/llvm-project LICENSE.TXT covering Clang states distribution under Apache-2.0 with the LLVM exception.", "source_url": "https://github.com/llvm/llvm-project/blob/main/LICENSE.TXT", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}

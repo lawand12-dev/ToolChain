@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:browserbase
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Browserbase
 aliases: []
@@ -22,7 +22,7 @@ external_ids: {}
 links:
   official_site: https://www.browserbase.com
   documentation: https://docs.browserbase.com
-  repository: null
+  repository: https://github.com/browserbase/sdk-python
   changelog: null
   pricing: null
   security_advisories: null
@@ -59,13 +59,13 @@ software_status:
   note: Hosted cloud browser service; exact pricing, plans, and session limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need scalable hosted Chromium sessions without operating a browser fleet or proxy infrastructure yourself.
@@ -92,6 +92,22 @@ relationships:
   target_version_range: null
   conditions: Both are managed infrastructure for agents; Browserbase hosts browsers, CodeSandbox SDK hosts cloud development sandboxes.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:anchor-browser"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud browsers for agents; Browserbase focuses on managed agent browser sessions, Anchor Browser differs in session APIs and infrastructure."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:hyperbrowser"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud browser sessions for agents; Browserbase and Hyperbrowser differ in APIs, scraping features, and pricing."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

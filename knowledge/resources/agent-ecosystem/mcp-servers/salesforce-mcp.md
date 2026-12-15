@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:salesforce-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Salesforce MCP Server
 aliases:
@@ -22,7 +22,7 @@ external_ids: {}
 links:
   official_site: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/overview
   documentation: https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html
-  repository: null
+  repository: https://github.com/forcedotcom/mcp-hosted
   changelog: null
   pricing: null
   security_advisories: null
@@ -57,13 +57,13 @@ software_status:
   note: Official Salesforce Hosted MCP Servers are disabled by default and must be activated by an org administrator.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your MCP client needs governed access to Salesforce org data for the authorized user without operating connector infrastructure.
@@ -90,6 +90,22 @@ relationships:
   target_version_range: null
   conditions: Salesforce hosted MCP documentation names compatible clients including Claude, ChatGPT, Cursor, and custom agents.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "resource:mcp-specification"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Salesforce Hosted MCP Servers are remote MCP servers that authorized clients reach over standard MCP transports."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "mcp:snowflake-mcp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are vendor-hosted remote MCP offerings; Salesforce serves org data with per-user OAuth, Snowflake serves account data and Cortex tools."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

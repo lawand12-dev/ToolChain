@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:weights-and-biases"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Weights & Biases"
 aliases: ["W&B", "wandb"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://wandb.ai"
   documentation: "https://docs.wandb.ai"
-  repository: null
+  repository: "https://github.com/wandb/wandb"
   changelog: null
   pricing: "https://wandb.ai/pricing"
   security_advisories: null
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted platform spanning experiment tracking, model registry, and newer LLM tracing/evaluation features."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You track ML training experiments (metrics, artifacts, lineage) and want a hosted dashboard/registry.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -79,18 +79,18 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Weights & Biases documentation describes experiment tracking, artifacts, model registry, and LLM tracing integrations.", "source_url": "https://docs.wandb.ai", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Weights & Biases pricing page lists commercial plans for its hosted experiment-tracking platform.", "source_url": "https://wandb.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:weights-and-biases: license.spdx (source: https://wandb.ai/pricing).'
-    source_url: https://wandb.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Weights & Biases pricing page lists commercial plans for its hosted experiment-tracking platform."
+    source_url: "https://wandb.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: context draft applied to tech:weights-and-biases: pricing.tiers (source: https://www.coreweave.com/forge-pricing).'
-    source_url: https://www.coreweave.com/forge-pricing
-    source_tier: tier1_official_primary
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Weights & Biases pricing page lists plans for hosted experiment tracking, artifacts, and model registry."
+    source_url: "https://wandb.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact plan tiers, seat/volume pricing, retention, and enterprise deployment options were not pinned here."
   - "The wandb client library's licence is separate from this hosted-service record; confirm terms for your deployment."

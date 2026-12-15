@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:amp
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Amp
 aliases:
@@ -63,13 +63,13 @@ software_status:
   note: Frontier-model coding agent with cloud Orb VMs, native apps, CLI/TUI, plugins/skills, and model routing across providers.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want a multi-model agent usable from CLI, desktop/mobile apps, and web, with per-thread cloud machines (Orbs) that keep working after you close your laptop.
@@ -97,6 +97,22 @@ relationships:
   target_version_range: null
   conditions: Both run hosted/cloud coding agents; Amp emphasises multi-model routing, Orbs, and BYOK across CLI/apps, Devin emphasises delegated autonomous cloud sessions.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:cursor"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are AI coding agents with editor and CLI surfaces; Amp emphasises multi-model routing and cloud Orbs, Cursor is an AI-first IDE."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:cody"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both assist developers in editors with codebase context; Amp is a standalone multi-model agent, Cody runs through Sourcegraph clients and Enterprise."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

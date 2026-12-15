@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wget"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Wget"
 aliases: ["GNU Wget"]
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://www.gnu.org/software/wget/"
   documentation: "https://www.gnu.org/software/wget/manual/"
-  repository: null
+  repository: "https://git.savannah.gnu.org/git/wget.git"
   changelog: null
   pricing: null
   security_advisories: null
@@ -37,13 +37,13 @@ software_status:
   note: "Classic GNU Wget 1.x retriever; the separate Wget2 rewrite is tracked in unknowns, not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "1.25.0"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You need non-interactive downloads with resume, retries, and progress in scripts or cron jobs.", evidence_ids: ["ev-002"]}
@@ -55,6 +55,8 @@ fit:
     - {statement: "Robust resumable downloading and mirroring, traded against weak request-shaping compared with curl.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:curl", relation: "alternative_to", status: "conditional", conditions: "Wget downloads web content non-interactively, mirrors sites and resumes interrupted transfers, while curl transfers URLs to probe APIs, download files and script web requests from shell pipelines.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:rsync", relation: "alternative_to", status: "conditional", conditions: "Wget retrieves files over HTTP and FTP with resume and mirroring, while rsync synchronises files and directories efficiently.", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:openssl", relation: "works_with", status: "conditional", conditions: "Wget performs HTTPS downloads through a TLS library such as OpenSSL for encrypted transfers.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null

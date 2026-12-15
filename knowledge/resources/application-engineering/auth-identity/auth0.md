@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:auth0"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Auth0"
 aliases: ["Auth0 by Okta"]
@@ -13,6 +13,7 @@ maintainer: {name: "Okta", type: "company", url: "https://auth0.com"}
 links:
   official_site: "https://auth0.com"
   documentation: "https://auth0.com/docs"
+  repository: "https://github.com/auth0/auth0-cli"
   pricing: "https://auth0.com/pricing"
 license:
   spdx: Proprietary
@@ -43,11 +44,12 @@ software_status:
   note: "Auth0 is a managed SaaS by Okta; features and pricing change by plan."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want hosted login pages, social/enterprise connections, MFA, and user management without operating an identity server.", evidence_ids: ["ev-002"]}
@@ -84,12 +86,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:auth0: license.spdx (source: https://auth0.com/pricing).'
-    source_url: https://auth0.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Auth0 pricing page lists Free, Essentials, Professional and Enterprise plans priced by monthly active users."
+    source_url: "https://auth0.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns: ["Exact latest stable version was not verified in this revision; check official releases.", "Auth0 pricing, MAU limits, and plan-gated features were not verified in this revision; check the official Auth0 pricing page."]
 spec:
   service_model: "saas_api"

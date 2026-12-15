@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cockpit"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Cockpit CMS"
 aliases: ["Cockpit"]
@@ -10,7 +10,7 @@ primary_category: "application-engineering"
 subcategory: "cms-content-platforms"
 tags: ["open-source", "self-hosted", "api-first"]
 maintainer: {name: "Cockpit CMS contributors", type: "community", url: "https://getcockpit.com"}
-links: {official_site: "https://getcockpit.com", documentation: "https://getcockpit.com/documentation/", repository: null, changelog: null, pricing: null, security_advisories: null}
+links: {official_site: "https://getcockpit.com", documentation: "https://getcockpit.com/documentation/", repository: "https://github.com/Cockpit-HQ/Cockpit", changelog: null, pricing: null, security_advisories: null}
 license:
   spdx: MIT
   status: "unknown"
@@ -28,13 +28,13 @@ software_status:
   note: "Cockpit has had multiple major lines; confirm the exact release line and repository for the version you deploy."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2.14.2"
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "2", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You want a self-hosted PHP CMS with an admin interface and structured content collections served through an API.", evidence_ids: ["ev-002"]}
@@ -59,18 +59,18 @@ evidence:
   - {id: "ev-002", claim: "The official Cockpit site describes a PHP CMS with admin interface, collections, and API access to structured content.", source_url: "https://getcockpit.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.14.2 confirmed via Official Cockpit-HQ/Cockpit GitHub latest release tag v2.14.2. (accessed 2026-12-12).", "source_url": "https://github.com/Cockpit-HQ/Cockpit/releases/tag/v2.14.2", "source_tier": "tier1_official_primary", "version_scope": "2.14.2", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official site describes an MIT-licensed core: 'MIT licensed, forever free' and 'Free & open-source'; no price stated. (accessed 2026-12-12).", "source_url": "https://getcockpit.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:cockpit: links.documentation (source: https://getcockpit.com/documentation/).'
-    source_url: https://getcockpit.com/documentation/
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Cockpit documentation page documents the self-hosted PHP CMS with admin interface, collections, and API access."
+    source_url: "https://getcockpit.com/documentation/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:cockpit: license.spdx (source: https://getcockpit.com).'
-    source_url: https://getcockpit.com
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Cockpit-HQ/Cockpit LICENSE file states the MIT License terms for Cockpit Core."
+    source_url: "https://raw.githubusercontent.com/Cockpit-HQ/Cockpit/master/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence terms for the current Cockpit release line were not pinned in this revision; check the official release you download."
   - "Exact latest stable Cockpit version and canonical repository were not verified in this revision; check getcockpit.com releases."

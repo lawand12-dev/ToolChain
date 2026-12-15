@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vectara"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Vectara"
 aliases: ["Vectara RAG platform"]
@@ -50,13 +50,13 @@ software_status:
   note: "Hosted retrieval/generation platform (indexing, hybrid search, summarisation/generation, guardrails) operated by Vectara."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want managed indexing, hybrid retrieval, and grounded generation over private documents without operating a vector stack.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -79,12 +79,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "Vectara documentation describes its RAG platform APIs for indexing corpora and querying with grounded generation.", "source_url": "https://docs.vectara.com", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Vectara pricing page lists commercial plans for its managed RAG platform.", "source_url": "https://www.vectara.com/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:vectara: pricing.tiers (source: https://www.vectara.com/pricing).'
-    source_url: https://www.vectara.com/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Vectara's pricing page lists commercial plans for its managed RAG platform."
+    source_url: "https://www.vectara.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact API versions/endpoints, plan tiers, and per-usage prices change and were not pinned here."
   - "Data retention, residency, and sub-processor terms must be confirmed in Vectara's enterprise terms for your deployment."

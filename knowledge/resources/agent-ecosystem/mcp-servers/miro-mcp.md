@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: mcp:miro-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Miro MCP Server
 aliases: []
@@ -50,13 +50,16 @@ software_status:
   note: "Official Miro-hosted remote MCP server using OAuth 2.1; it respects existing Miro board permissions and workspace MCP controls."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your MCP client or coding agent needs to read Miro boards or create diagrams, documents, and widgets on boards.
@@ -74,6 +77,7 @@ fit:
 relationships:
   - {"target_id": "tech:cursor", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Miro's MCP documentation says the server bridges AI agents including Cursor directly with Miro boards.", "status": "verified", "evidence_ids": ["ev-004"]}
   - {"target_id": "tech:claude-code", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Miro's MCP documentation lists Claude Code among the AI agents bridged directly with Miro boards.", "status": "verified", "evidence_ids": ["ev-004"]}
+  - {"target_id": "mcp:figma-mcp", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are official MCP servers for visual collaboration tools, Miro for boards and Figma for design files.", "status": "verified", "evidence_ids": ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null

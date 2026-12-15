@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:runware"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Runware"
 aliases: []
@@ -16,7 +16,7 @@ maintainer:
 links:
   official_site: "https://runware.ai"
   documentation: "https://runware.ai/docs"
-  repository: null
+  repository: "https://github.com/runware/runware-python"
   changelog: null
   pricing: "https://runware.ai/pricing"
   security_advisories: null
@@ -41,13 +41,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need many image/video/audio/LLM/3D models behind one key/endpoint with per-generation billing, or serverless GPUs for your own containers/models without provisioning."
@@ -96,30 +96,30 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:runware: license.spdx (source: https://runware.ai/pricing).'
-    source_url: https://runware.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Runware pricing describes AI API pricing per generation or per token on one endpoint, with serverless and reserved GPU rates by the second."
+    source_url: "https://runware.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship integrates_with resource:mcp-specification for tech:runware: Search-driven official Runware MCP integration docs: ''Connect your AI agent to Runware over the Model Context Protocol.'' (source:…'
-    source_url: https://runware.ai/docs/tools/mcp
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Runware MCP documentation describes connecting an AI agent to Runware over the Model Context Protocol."
+    source_url: "https://runware.ai/docs/tools/mcp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship integrates_with tech:cursor for tech:runware: Search-driven official Runware MCP integration docs: ''Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'' (source:…'
-    source_url: https://runware.ai/docs/tools/mcp
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Runware MCP documentation describes running Runware tasks from inside MCP clients such as Cursor."
+    source_url: "https://runware.ai/docs/tools/mcp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship integrates_with tech:codex for tech:runware: Search-driven official Runware MCP integration docs: ''Run any Runware task from inside Claude, Cursor, Codex, and other MCP clients.'' (source: https://runware.ai/docs/tools/mcp).'
-    source_url: https://runware.ai/docs/tools/mcp
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Runware MCP documentation describes running Runware tasks from inside MCP clients such as Codex."
+    source_url: "https://runware.ai/docs/tools/mcp"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "No Y Combinator company page was found at ycombinator.com/companies/runware, so no y-combinator tag is applied (Residency001 affiliation not verified on a YC page)."
   - "Proprietary service license terms were not pinned here."

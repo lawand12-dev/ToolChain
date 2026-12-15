@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:relevance-ai
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Relevance AI
 aliases: []
@@ -41,13 +41,16 @@ software_status:
   note: "Hosted Relevance AI agent platform; exact pricing, limits, and regions were not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Non-engineering teams need to build and deploy AI agents or multi-agent workforces without writing agent code.
@@ -77,6 +80,13 @@ relationships:
   conditions: Both are hosted agent platforms; Relevance AI targets general text/task workforces, Vapi targets realtime voice agents over telephony.
   status: conditional
   evidence_ids: ["ev-001"]
+- target_id: "tech:langgraph"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both build AI agents and multi-agent workflows, Relevance AI as a hosted no-code platform and LangGraph as a code-first graph framework."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

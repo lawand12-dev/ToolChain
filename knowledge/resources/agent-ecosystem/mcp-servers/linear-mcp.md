@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:linear-mcp
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Linear MCP Server
 aliases:
@@ -58,13 +58,16 @@ software_status:
   note: Hosted-only official server at mcp.linear.app/mcp; no downloadable server package or versioned release stream.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: An agent must find, create, or update Linear issues, projects, cycles, and comments through official MCP tools.
@@ -101,6 +104,13 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:cursor"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Linear's MCP documentation places the server at mcp.linear.app for AI assistants, so MCP clients such as Cursor connect to it."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: remote_api
   osv_ecosystem: null

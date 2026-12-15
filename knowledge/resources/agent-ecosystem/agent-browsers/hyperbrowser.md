@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:hyperbrowser
-record_revision: 1
+record_revision: 2
 kind: cloud_service
 name: Hyperbrowser
 aliases: []
@@ -21,7 +21,7 @@ external_ids: {}
 links:
   official_site: https://www.hyperbrowser.ai
   documentation: https://docs.hyperbrowser.ai
-  repository: null
+  repository: https://github.com/hyperbrowserai/python-sdk
   changelog: null
   pricing: null
   security_advisories: null
@@ -56,13 +56,13 @@ software_status:
   note: Hosted cloud browser API for agents and scrapers; exact pricing tiers and limits were not pinned here.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: Your agents need managed browser sessions without operating browser infrastructure themselves.
@@ -89,6 +89,22 @@ relationships:
   target_version_range: null
   conditions: Both provide cloud browser sessions for agents; Hyperbrowser and Browserbase differ in APIs, scraping features, and pricing.
   status: conditional
+  evidence_ids:
+  - ev-002
+- target_id: "tech:anchor-browser"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide cloud browser sessions for agents; Hyperbrowser and Anchor Browser differ in session APIs and scraping features."
+  status: "conditional"
+  evidence_ids:
+  - ev-002
+- target_id: "tech:browserless"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both provide hosted browsers for automation; Hyperbrowser focuses on managed agent browser sessions, Browserless centres HTTP and WebSocket browser endpoints with self-hosting."
+  status: "conditional"
   evidence_ids:
   - ev-002
 security:

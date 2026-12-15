@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fluid"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Fluid"
 aliases: []
@@ -47,13 +47,13 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "Long Python GPU jobs (PyTorch/JAX/TensorFlow) that should survive spot reclaims by saving state (random state included) and resuming on cheaper/different GPUs or clouds."
@@ -106,36 +106,36 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:ardent for tech:fluid: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Fluid site describes Fluid as the runtime for AI workloads on spot GPUs with pause and resume across clouds."
+    source_url: "https://fluid.sh"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:boxes-dev for tech:fluid: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Fluid pricing lists per-minute GPU rates and Free, Team, and Dedicated BYO-cloud plans."
+    source_url: "https://fluid.sh/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:cactus-compute for tech:fluid: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Fluid documentation describes running AI workloads on Fluid Compute or your own cloud."
+    source_url: "https://fluid.sh/docs"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:dedalus-labs for tech:fluid: co-members of collection yc-agent-runtime-startups in ToolChain catalog index (co-listing basis only) (source: https://toolchain.run/collections#yc-agent-runtime-startups).'
-    source_url: https://toolchain.run/collections#yc-agent-runtime-startups
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official Y Combinator directory page lists Fluid in the Winter 2027 batch."
+    source_url: "https://www.ycombinator.com/companies/fluid"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-008
-    claim: 'Staging draft evidence: registry draft applied to tech:fluid: license.spdx (source: https://fluid.sh/pricing).'
-    source_url: https://fluid.sh/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Fluid pricing lists Team at $1,200/month and Dedicated BYO-cloud plans with compute allowances."
+    source_url: "https://fluid.sh/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Proprietary service license terms were not pinned here."
 spec:

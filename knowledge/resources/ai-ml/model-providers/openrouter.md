@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openrouter"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OpenRouter"
 aliases: ["OpenRouter.ai"]
@@ -50,13 +50,13 @@ software_status:
   note: "Unified gateway over hosted third-party models; model availability, context limits, and pricing vary per upstream provider."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {"statement": "You want one API key and one OpenAI-compatible endpoint to reach models from many upstream providers without separate vendor accounts.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -78,12 +78,12 @@ evidence:
   - {"id": "ev-001", "claim": "OpenRouter offers a unified API to access models from multiple providers through one OpenAI-compatible interface.", "source_url": "https://openrouter.ai/docs", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The OpenRouter Models API exposes model metadata including capabilities, context limits, pricing, and provider endpoints.", "source_url": "https://openrouter.ai/docs/api_reference/models", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "OpenRouter pricing is usage-based per model and provider endpoint and is listed on the official pricing page.", "source_url": "https://openrouter.ai/pricing", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:openrouter: pricing.tiers (source: https://openrouter.ai/pricing).'
-    source_url: https://openrouter.ai/pricing
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "OpenRouter pricing is usage-based per model and provider endpoint and is listed on the official pricing page."
+    source_url: "https://openrouter.ai/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns: ["Exact per-model prices, context limits, and fallback behaviour change as providers deploy; check the Models API at adoption time.", "Data-retention options depend on the upstream provider selected for each request."]
 spec:
   service_model: "saas_api"

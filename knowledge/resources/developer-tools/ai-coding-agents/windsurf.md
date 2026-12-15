@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:windsurf
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: Windsurf
 aliases:
@@ -64,13 +64,13 @@ software_status:
   note: Windsurf rebranded to Devin Desktop (announced Jun 2, 2026); package/repository names still use transitional windsurf naming per official docs.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: rolling
   latest_stable: 3.12.17
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "3", "status": "current", "released_at": null}]
 fit:
   use_when:
   - statement: You want a full GUI IDE with built-in local and cloud coding agents plus VS Code/Cursor settings import.
@@ -99,6 +99,22 @@ relationships:
   target_version_range: null
   conditions: Both are proprietary AI-first GUI IDEs; Windsurf/Devin Desktop centres multi-agent session management, Cursor centres its own agent/tab UX.
   status: conditional
+  evidence_ids:
+  - ev-003
+- target_id: "tech:amp"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are proprietary AI coding agents; Windsurf centres a GUI IDE with multi-agent session management, Amp emphasises multi-model routing across CLI and apps."
+  status: "conditional"
+  evidence_ids:
+  - ev-003
+- target_id: "tech:cody"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are proprietary AI coding assistants; Windsurf is a standalone GUI IDE, Cody layers onto Sourcegraph Enterprise clients inside existing editors."
+  status: "conditional"
   evidence_ids:
   - ev-003
 security:
