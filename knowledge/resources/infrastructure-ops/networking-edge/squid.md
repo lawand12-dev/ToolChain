@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:squid"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Squid"
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: "Open-source upstream releasing numbered trains; exact license variant (only/or-later) is not pinned here — check official source headers before redistributing."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: '7.8'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "7"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "A client network needs a forward proxy with HTTP/HTTPS CONNECT control, domain/URL ACL filtering, authentication, caching, and detailed access logging you operate yourself."
@@ -71,6 +74,13 @@ relationships:
     conditions: "Forward-proxy alternative to HAProxy L7 routing when the job is client-side filtering, CONNECT policy, authentication, and caching rather than backend load balancing."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:envoy"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are network proxies; Squid focuses on forward-proxy caching and filtering while Envoy focuses on service-mesh and API gateway proxying."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -90,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms squid-cache/squid license GPL-2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/squid-cache/squid/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official squid-cache/squid COPYING file contains the GNU General Public License version 2 text."
+    source_url: "https://raw.githubusercontent.com/squid-cache/squid/HEAD/COPYING"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:squid: versions.latest_stable (source: https://github.com/squid-cache/squid).'
-    source_url: https://github.com/squid-cache/squid
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official squid-cache/squid release SQUID_7_8 confirms Squid version 7.8."
+    source_url: "https://github.com/squid-cache/squid/releases/tag/SQUID_7_8"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.8"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SPDX license expression and latest Squid release are not pinned here; check official source/licence files and release notes before redistribution or upgrades."
 spec:

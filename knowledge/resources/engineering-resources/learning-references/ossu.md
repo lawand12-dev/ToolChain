@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:ossu"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "OSSU Computer Science"
 aliases: ["OSSU", "Open Source Society University CS", "OSSU CS"]
@@ -34,12 +34,15 @@ software_status:
   note: "Community-maintained curriculum roadmap; linked external courses and sequences change over time."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You are a self-directed learner who wants a sequenced, free-course roadmap through computer-science topics instead of picking resources ad hoc.", evidence_ids: ["ev-001"]}
@@ -51,20 +54,22 @@ fit:
     - {statement: "Structured free sequencing across CS, traded against heterogeneous external course quality, availability drift, and no instructor support.", evidence_ids: ["ev-001"]}
 relationships:
   - {target_id: "resource:cs50", relation: "works_with", conditions: "Learners commonly pair a sequenced OSSU foundations path with a structured introductory course such as CS50 for guided lectures/problem sets.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:the-odin-project", relation: "alternative_to", conditions: "Both are free structured learning paths; OSSU sequences university courses by topic while The Odin Project teaches web development through project-based lessons.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:you-dont-know-js", relation: "alternative_to", conditions: "Both are free learning references; OSSU sequences a full computer science curriculum while You Don't Know JS is a book series on JavaScript language mechanisms.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
   trust_notes: "The roadmap links out to third-party courses; verify each provider, price, and terms before enrolling, and never reuse credentials across course sites."
 evidence:
   - {id: "ev-001", claim: "The official ossu/computer-science repository publishes the OSSU Computer Science community curriculum sequencing free courses and texts by topic.", source_url: "https://github.com/ossu/computer-science", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-002","claim":"GitHub latest release confirms ossu/computer-science license MIT (accessed 2026-12-12).","source_url":"https://github.com/ossu/computer-science/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-002", "claim": "Official ossu/computer-science LICENSE file states the MIT license terms.", "source_url": "https://raw.githubusercontent.com/ossu/computer-science/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-003", "claim": "Official pricing page states: Repository is MIT licensed and states all or nearly all course material is available for free (some graded courses may charge), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/ossu/computer-science", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:ossu: links.documentation (source: https://github.com/ossu/computer-science).'
-    source_url: https://github.com/ossu/computer-science
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ossu/computer-science repository publishes the OSSU Computer Science curriculum sequencing free courses by topic."
+    source_url: "https://github.com/ossu/computer-science"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact course sequence, links, and availability change over time and were not pinned for this record on 2026-12-11; cite the repository commit/date you followed."
   - "Licence/cost terms are per linked third-party course and were not pinned as a single expression for this record."

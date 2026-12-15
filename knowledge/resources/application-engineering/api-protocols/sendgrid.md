@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sendgrid"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "SendGrid"
 aliases:
@@ -39,8 +39,8 @@ pricing:
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "Go", "PHP", "Ruby", "Java", "C#"]
 software_status: {state: "active", replaced_by: null, note: "Cloud email API; official SDKs are client libraries for the hosted service, not a self-hostable mail server."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: "8.1.6", lts: null, tracked_majors: []}
+verification: {status: "partially_verified", last_verified_at: "2026-12-15", review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: "8.1.6", lts: null, tracked_majors: [{major: "8", status: "current", released_at: null}]}
 fit:
   use_when:
     - {statement: "Server applications sending transactional mail (verification codes, receipts, password resets, notifications) through a hosted REST API or SMTP relay.", evidence_ids: ["ev-002"]}
@@ -53,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:resend", relation: "alternative_to", status: "conditional", conditions: "Both are hosted transactional email APIs; Resend targets developer-first TypeScript flows, SendGrid targets large-scale transactional plus marketing volume.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:nodejs", relation: "works_with", status: "verified", conditions: "SendGrid provides an official Node.js SDK (@sendgrid/mail) for calling the v3 REST API from server applications.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:postmark", relation: "alternative_to", status: "conditional", conditions: "Both are hosted transactional email services; Postmark focuses on transactional delivery while SendGrid also covers marketing email at scale.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -62,13 +63,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "SendGrid official documentation describes the v3 REST API, SMTP sending, event webhooks, and official open-source SDKs including Node.js.", source_url: "https://www.twilio.com/docs/sendgrid/api-reference", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "SendGrid official site describes transactional and marketing email sending, templates, analytics, and deliverability tooling at scale.", source_url: "https://sendgrid.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms @sendgrid/mail license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/@sendgrid%2fmail","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sendgrid: versions.latest_stable (source: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6).'
-    source_url: https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official sendgrid/sendgrid-nodejs LICENSE file states the MIT license terms.", "source_url": "https://raw.githubusercontent.com/sendgrid/sendgrid-nodejs/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sendgrid/sendgrid-nodejs release 8.1.6 confirms the SendGrid Node.js SDK version 8.1.6."
+    source_url: "https://github.com/sendgrid/sendgrid-nodejs/releases/tag/8.1.6"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.1.6"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:sendgrid: pricing.tiers (source: https://www.twilio.com/en-us/products/email-api/pricing).'
     source_url: https://www.twilio.com/en-us/products/email-api/pricing

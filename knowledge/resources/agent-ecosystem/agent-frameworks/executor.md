@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:executor"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Executor"
 aliases: ["executor.sh", "UsefulSoftwareCo/executor"]
@@ -47,13 +47,16 @@ software_status:
   note: "MIT open-source; same code runs as Executor Cloud, desktop/CLI local server, or self-hosted Docker. Executor runs no AI itself — it extends your agent via one MCP server."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.6.11
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "Every agent client needs the same Gmail/GitHub/Stripe/MCP connections re-wired with separate OAuths and keys."
@@ -74,6 +77,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Both connect SaaS accounts for agents; Executor additionally lets you modify tools and build apps/automations on the connections, Composio is connector-focused."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:mcp"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Executor exposes one MCP server that connects accounts for agents, so MCP clients can call its tools."
+    status: "verified"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:make"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Executor and Make both connect services for automation, with Executor exposing an MCP server for agents while Make provides a visual workflow builder."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -107,12 +124,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:executor: versions.latest_stable (source: https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11).'
-    source_url: https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official UsefulSoftwareCo/executor release v1.6.11 confirms latest stable version 1.6.11."
+    source_url: "https://github.com/UsefulSoftwareCo/executor/releases/tag/v1.6.11"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.11"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted-cloud data residency and SOC 2 status were not pinned here beyond 'on request' on the pricing page."
 spec:

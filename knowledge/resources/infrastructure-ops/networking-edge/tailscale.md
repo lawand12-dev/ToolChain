@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:tailscale"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Tailscale"
 aliases: []
@@ -52,13 +52,13 @@ software_status:
   note: "The tailscale client is open source, but the hosted coordination/identity service is proprietary; self-hosted coordination (e.g. Headscale) is a separate project not recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.106.5
   lts: null
-  tracked_majors: []
+  tracked_majors: [{"major": "1", "status": "current", "released_at": null}]
 fit:
   use_when:
     - statement: "You need private, encrypted connectivity between laptops, servers, and cloud VPCs without running VPN servers or opening inbound ports."
@@ -88,30 +88,42 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms tailscale/tailscale license BSD-3-Clause (accessed 2026-12-12)."
-    source_url: https://github.com/tailscale/tailscale/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official tailscale/tailscale LICENSE file is the BSD 3-Clause License text."
+    source_url: "https://raw.githubusercontent.com/tailscale/tailscale/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: Official Tailscale pricing page lists Personal, Standard, Premium and Enterprise plans priced per user per month (accessed 2026-12-12).
     source_url: https://tailscale.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:tailscale: versions.latest_stable (source: https://github.com/tailscale/tailscale/releases/tag/v1.106.5).'
-    source_url: https://github.com/tailscale/tailscale/releases/tag/v1.106.5
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official tailscale/tailscale release v1.106.5 confirms version 1.106.5."
+    source_url: "https://github.com/tailscale/tailscale/releases/tag/v1.106.5"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.106.5"
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official Tailscale engineering blog states its base layer is the open source WireGuard package, specifically the userspace Go variant wireguard-go."
+    source_url: "https://tailscale.com/blog/how-tailscale-works"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:wireguard for tech:tailscale: Tailscale engineering blog "How Tailscale works": "The data plane: WireGuard" - Tailscale builds its encrypted tunnels on the WireGuard package (userspace Go variant).…'
-    source_url: https://tailscale.com/blog/how-tailscale-works
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official juanfont/headscale repository is an open source, self-hosted implementation of the Tailscale control server."
+    source_url: "https://github.com/juanfont/headscale"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official OpenVPN site presents OpenVPN secure VPN solutions for business and remote access."
+    source_url: "https://openvpn.net/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current pricing, plan limits, and compliance certifications change over time; check official Tailscale pricing/docs before budgeting."
 spec:
@@ -129,6 +141,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-006"]
+  - target_id: "tech:headscale"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Headscale is a self-hosted implementation of the Tailscale control server, while Tailscale provides a hosted coordination service."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-007"]
+  - target_id: "tech:openvpn"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Tailscale and OpenVPN both provide VPN connectivity; Tailscale uses WireGuard tunnels with a hosted control plane while OpenVPN uses its own protocol and server."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-008"]
 ---
 
 # Tailscale

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:php"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "PHP"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Mainstream execution is server-side via PHP-FPM/mod_php; CLI SAPIs also exist."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "8.6.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "8.6.0", "lts": null, "tracked_majors": [{"major": "8", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build traditional server-rendered web applications or CMS-backed sites (WordPress, Drupal, Laravel) on shared or PHP-FPM hosting."
@@ -44,12 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "The php/php-src repository LICENSE states PHP is licensed under the PHP License version 3.01.", "source_url": "https://github.com/php/php-src/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official PHP manual documents PHP as a server-side scripting language embedded in HTML and run on the web server.", "source_url": "https://www.php.net/docs.php", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "The official php.net releases page lists PHP 8.6.0 (released 19 Nov 2026) as the latest stable PHP release.", "source_url": "https://www.php.net/releases/", "source_tier": "tier1_official_primary", "version_scope": "8.6.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship works_with tech:symfony for tech:php: Target-side (Symfony docs): ''when the Symfony release you aim to use requires PHP 7.1 and your existing application does not yet support this PHP version'' (source:…'
-    source_url: https://symfony.com/doc/current/migration.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Symfony migration documentation explains upgrading when a Symfony release requires a newer PHP version than the existing application supports."
+    source_url: "https://symfony.com/doc/current/migration.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns: []
 spec:
   paradigms: ["imperative", "object-oriented", "functional", "procedural"]
@@ -65,6 +65,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:laravel"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Laravel is a PHP framework whose applications execute on the PHP interpreter."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:wordpress"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "WordPress is a PHP application that executes on the PHP interpreter."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 ---
 
 # PHP

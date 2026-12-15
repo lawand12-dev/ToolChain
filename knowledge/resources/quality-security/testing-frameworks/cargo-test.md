@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cargo-test"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Cargo Test"
 aliases: ["cargo test", "rust test"]
@@ -39,13 +39,16 @@ software_status:
   note: "Ships with Cargo; also runs doc-tests compiled from code examples in documentation."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.100.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "A Rust crate or workspace needs unit tests, integration tests under tests/, and doc-tests run by one command."
@@ -62,6 +65,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Cargo test is the standard test command for Rust crates and workspaces."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:cargo"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "cargo test is a Cargo subcommand run through the Cargo tool included with Rust."
+    status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:clippy"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both cargo test and cargo clippy are Cargo subcommands commonly run on Rust projects in local and CI workflows."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:
@@ -83,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:cargo-test: links.repository (source: https://github.com/rust-lang/cargo).'
-    source_url: https://github.com/rust-lang/cargo
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official rust-lang/cargo repository contains the Cargo package manager source that provides the cargo test command."
+    source_url: "https://github.com/rust-lang/cargo"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:cargo-test: versions.latest_stable (source: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/).'
-    source_url: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Rust blog announcement for Rust 1.100.0 documents the release shipping Cargo 1.100.0."
+    source_url: "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.100.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Rust/Cargo version was not pinned in this entry; check rustup release channels before pinning."
   - "Nextest and other external runners evolve separately from cargo test and were not evaluated here."

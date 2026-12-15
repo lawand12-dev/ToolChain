@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graphify"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Graphify"
 aliases: ["Graphify Labs"]
@@ -50,13 +50,16 @@ software_status:
   note: "Open-source engine parses locally with no telemetry; hosted product adds shared Memory, cross-repo graph freshness on push, wikis, and PR review. SOC 2 Type II audit in progress."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.9.130
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "Agents re-read whole repos per question and you want source-linked answers as paths through a persistent typed code graph."
@@ -77,6 +80,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Both build a code knowledge graph for agents over MCP; Graphify adds shared Memory, wikis, and PR review, GitNexus focuses on resolved call chains and blast radius."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:graphiti"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Graphify builds a code graph over repositories while Graphiti builds a temporal knowledge graph for agent memory."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:cody"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Graphify provides a shared code graph across repositories while Cody provides AI assistance grounded in codebase context."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -104,12 +121,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:graphify: versions.latest_stable (source: https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130).'
-    source_url: https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-004"
+    claim: "Official Graphify-Labs/graphify release v0.9.130 confirms latest stable version 0.9.130."
+    source_url: "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.9.130"
+    observed_at: "2026-12-15"
 unknowns:
   - "Formal-verification coverage by language/workflow and hosted retention details were not pinned here."
 spec:

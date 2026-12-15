@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:intellij-idea"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "IntelliJ IDEA"
 aliases: ["idea", "IntelliJ"]
@@ -42,12 +42,15 @@ software_status:
   note: "Proprietary JetBrains IDE; Community and Ultimate editions differ in framework support, so check edition terms before standardising."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.3.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "2026"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You develop Java or Kotlin services and want deep refactoring, navigation, an integrated debugger, and build-tool integration in one GUI.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,8 @@ fit:
     - {statement: "Richest JVM-aware editing and refactoring, traded against a heavier footprint and JetBrains edition/licence terms.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are GUI IDEs/editors; IntelliJ IDEA is JVM-centric, VS Code is language-agnostic via extensions.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:java", relation: "works_with", conditions: "IntelliJ IDEA provides Java development support with editing, refactoring, and debugging tools.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:git", relation: "works_with", conditions: "IntelliJ IDEA integrates Git version control into its editor and project views.", status: "verified", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "terminal_shell", "extension_subprocesses"]
@@ -69,12 +74,12 @@ evidence:
   - {id: "ev-003", claim: "Official JetBrains page listing IntelliJ IDEA release changes and new-version highlights.", source_url: "https://www.jetbrains.com/idea/whatsnew/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-004", "claim": "Latest stable version 2026.3.1 confirmed via Official JetBrains IntelliJ IDEA download page: 'Version: 2026.3.1, Build: 263.8311.190'. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/download/", "source_tier": "tier1_official_primary", "version_scope": "2026.3.1", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Free unified download includes former Community Edition functionality plus 30-day Ultimate trial; Ultimate is a paid subscription per JetBrains pages. (accessed 2026-12-12).", "source_url": "https://www.jetbrains.com/idea/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-006
-    claim: 'Staging draft evidence: registry draft applied to tech:intellij-idea: license.spdx (source: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt).'
-    source_url: https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official JetBrains/intellij-community LICENSE.txt states IntelliJ IDEA open-source builds consist of software subject to the Apache 2.0 License."
+    source_url: "https://raw.githubusercontent.com/JetBrains/intellij-community/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-007
     claim: 'Staging draft evidence: context draft applied to tech:intellij-idea: pricing.tiers (source: https://www.jetbrains.com/idea/buy/?section=commercial&billing=yearly&special-offers=discounts).'
     source_url: https://www.jetbrains.com/idea/buy/?section=commercial&billing=yearly&special-offers=discounts

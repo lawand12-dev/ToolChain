@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nuget"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "NuGet"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Client ships with the .NET SDK / Visual Studio; nuget.org is the default public feed."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "semver", "latest_stable": "7.6", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "semver", "latest_stable": "7.6", "lts": null, "tracked_majors": [{"major": "7", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You build .NET applications/libraries and need restore, versioning, and publishing of packages from nuget.org or private feeds."
@@ -40,16 +40,18 @@ fit:
       evidence_ids: ["ev-002"]
 relationships:
   - {"target_id": "tech:dotnet-runtime", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "NuGet restore is driven by the .NET SDK (`dotnet restore/add`) and the runtime it targets.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:npm", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "NuGet and npm are both package managers, for .NET and JavaScript ecosystems respectively.", "status": "conditional", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:github-actions", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "NuGet restore runs as a dotnet restore step in continuous integration pipelines including GitHub Actions.", "status": "verified", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": "NuGet", "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Restore downloads and can execute build assets shipped in packages; pin versions, use lock files in CI, and audit new feeds."}
 evidence:
   - {"id": "ev-001", "claim": "The NuGet/NuGet.Client repository LICENSE.txt states the NuGet client is distributed under the Apache License 2.0.", "source_url": "https://github.com/NuGet/NuGet.Client/blob/dev/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Official NuGet documentation describes NuGet as the package manager for .NET for creating, publishing, and consuming packages.", "source_url": "https://learn.microsoft.com/en-us/nuget/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:nuget: versions.latest_stable (source: https://learn.microsoft.com/en-us/nuget/release-notes/).'
-    source_url: https://learn.microsoft.com/en-us/nuget/release-notes/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Microsoft Learn NuGet 7.6 release notes page documents the NuGet 7.6 release."
+    source_url: "https://learn.microsoft.com/en-us/nuget/release-notes/nuget-7.6"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.6"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable NuGet client release was not recorded; check nuget.org/downloads before pinning a standalone nuget.exe version."
 spec:

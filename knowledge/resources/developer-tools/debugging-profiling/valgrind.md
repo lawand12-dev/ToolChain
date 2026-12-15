@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:valgrind"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Valgrind"
 aliases: ["memcheck"]
@@ -32,12 +32,15 @@ software_status:
   note: "Sourceware-hosted framework; Memcheck is the flagship tool, with Cachegrind/Callgrind/Helgrind alongside."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: "3.28.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "3"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You hunt use-after-free, uninitialised reads, buffer overflows, or leaks in native C/C++ programs.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,20 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:gdb"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Valgrind provides dynamic instrumentation tools while GDB is an interactive source-level debugger."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:perf"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Valgrind and perf both profile running programs, with Valgrind using instrumentation and perf using sampling counters."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["target_process_execution", "filesystem_read"]
@@ -60,12 +77,12 @@ evidence:
   - {id: "ev-001", claim: "The official valgrind.org site describes Valgrind's tools; the framework is distributed under GPLv2 terms (GPL-2.0-only for the core).", source_url: "https://valgrind.org", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Valgrind manual documents Memcheck, Cachegrind, Callgrind, Helgrind, and suppression files.", source_url: "https://valgrind.org/docs/manual/manual.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.28.1 confirmed via Official Valgrind current releases page: 'Valgrind 3.28.1 ... 12 Dec 2026'. (accessed 2026-12-12).", "source_url": "https://valgrind.org/downloads/current.html", "source_tier": "tier1_official_primary", "version_scope": "3.28.1", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship alternative_to tech:heaptrack for tech:valgrind: Target-side (Heaptrack README): heading ''Comparison to Valgrind''s massif'' + ''The idea to build heaptrack was born out of the pain in working with Valgrind''s massif.''…'
-    source_url: https://github.com/KDE/heaptrack/blob/master/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official KDE/heaptrack README includes a comparison to Valgrind Massif and describes heaptrack as an alternative heap profiler."
+    source_url: "https://github.com/KDE/heaptrack/blob/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check valgrind.org/downloads before citing one."
   - "macOS support varies by OS/architecture version; verify on the target machine before standardising."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:smalltalk"
-record_revision: 1
+record_revision: 2
 kind: "language"
 name: "Smalltalk"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Living implementations include Pharo and Squeak; no single governing body owns the language."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: unversioned, latest_stable: "14.0.0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: unversioned, latest_stable: "14.0.0", lts: null, tracked_majors: [{major: "14", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You prototype GUIs, simulations, or live-programming tools where an inspectable object image and immediate feedback speed iteration."
@@ -41,17 +41,18 @@ fit:
 relationships:
   - {"target_id": "tech:objective-c", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Objective-C borrowed Smalltalk-style messaging for its runtime object model.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:ruby", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Ruby is a pure object-oriented language influenced by Smalltalk, with text-file source instead of an image.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:java", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are object-oriented programming languages; Smalltalk uses live image-based messaging while Java uses compiled classes on the JVM.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Local tooling runs with user privileges; audit third-party inputs before building or executing them."}
 evidence:
   - {"id": "ev-001", "claim": "Pharo Consortium states the licence of Pharo is MIT with some original parts under Apache, showing Smalltalk implementations carry differing licences.", "source_url": "https://consortium.pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Pharo describes itself as a pure object-oriented Smalltalk-inspired language and environment, and its homepage gives a wget installer plus pharo eval example.", "source_url": "https://pharo.org/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/pharo-project/pharo/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:smalltalk: versions.latest_stable (source: https://github.com/pharo-project/pharo/releases/tag/v14.0.0).'
-    source_url: https://github.com/pharo-project/pharo/releases/tag/v14.0.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official pharo-project/pharo LICENSE file states Pharo is licensed under the MIT License with parts under the Apache License.", "source_url": "https://raw.githubusercontent.com/pharo-project/pharo/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pharo-project/pharo release v14.0.0 confirms Pharo version 14.0.0."
+    source_url: "https://github.com/pharo-project/pharo/releases/tag/v14.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "14.0.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/pharo-project/pharo). pharo-project/pharo LICENSE fetched via GitHub MCP is the MIT License.'
     source_url: https://github.com/pharo-project/pharo

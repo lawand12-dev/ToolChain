@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:screen"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GNU Screen"
 aliases: ["screen multiplexer"]
@@ -32,12 +32,15 @@ software_status:
   note: "GNU Project multiplexer and tmux's predecessor; mature and widely packaged, with slower release cadence than tmux."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 5.0.3
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You SSH into servers where GNU Screen is already installed and need detachable, reattachable sessions.", evidence_ids: ["ev-002"]}
@@ -50,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:tmux", relation: "alternative_to", conditions: "Both detach and reattach terminal sessions; Screen is the GNU predecessor, tmux has a larger scripting and community ecosystem.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:zellij", relation: "alternative_to", conditions: "Both are terminal multiplexers; Screen targets plain persistent sessions, Zellij adds layout opinions and plugin panels.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:bash", relation: "works_with", conditions: "GNU Screen runs shell sessions such as Bash inside detachable terminal windows.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -57,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "GNU publishes Screen as GNU software under GPLv3-or-later terms on the project page at gnu.org/software/screen.", source_url: "https://www.gnu.org/software/screen/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GNU Screen manual documents detach/reattach, windows, copy mode, and the ~/.screenrc configuration file.", source_url: "https://www.gnu.org/software/screen/manual/screen.html", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:screen: versions.latest_stable (source: https://fossies.org/linux/screen/ChangeLog).'
-    source_url: https://fossies.org/linux/screen/ChangeLog
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official GNU FTP index for screen lists the screen-5.0.3.tar.gz tarball among GNU Screen releases."
+    source_url: "https://ftp.gnu.org/gnu/screen/"
+    source_tier: "tier1_official_primary"
+    version_scope: "5.0.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check gnu.org/software/screen before citing one."
   - "Detached-session persistence is per-host: sessions do not migrate between machines, unlike SSH-plus-multiplexer workflows planned per host."

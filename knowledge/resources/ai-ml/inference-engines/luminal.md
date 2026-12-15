@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:luminal"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Luminal"
 aliases: ["Luminal AI"]
@@ -43,13 +43,16 @@ software_status:
   note: "Hosted serving API is proprietary; the luminal-ai/luminal compiler SDK is dual-licensed MIT OR Apache-2.0."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: '0.2'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want a hosted per-token inference API on compiled kernels without operating GPU serving infrastructure."
@@ -70,6 +73,20 @@ relationships:
     conditions: "Luminal serves models on GPUs through a compiled inference API with per-token pricing, while vLLM is a high-throughput GPU serving engine using PagedAttention and continuous batching."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:tensorrt-llm"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Luminal is a compiled inference engine while TensorRT-LLM optimizes LLM inference for NVIDIA GPUs."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:text-generation-inference"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Luminal and Text Generation Inference both serve large language models, with different compilation and serving approaches."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -101,12 +118,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:luminal: versions.latest_stable (source: https://github.com/luminal-ai/luminal/releases/tag/0.2).'
-    source_url: https://github.com/luminal-ai/luminal/releases/tag/0.2
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official luminal-ai/luminal release 0.2 confirms latest stable version 0.2."
+    source_url: "https://github.com/luminal-ai/luminal/releases/tag/0.2"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.2"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:luminal: pricing.tiers (source: https://www.luminal.com/pricing).'
     source_url: https://www.luminal.com/pricing

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:open-images"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Open Images"
 aliases: ["Open Images Dataset", "Open Images V7"]
@@ -24,13 +24,16 @@ software_status:
   note: "V7 is the current published edition on the official site; cite the edition and annotation subset with any score."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You benchmark object detection, instance segmentation or visual relationship prediction at large scale on the fixed official splits.", evidence_ids: ["ev-001", "ev-002"]}
@@ -43,6 +46,7 @@ fit:
 relationships:
   - {target_id: "resource:imagenet", relation: "alternative_to", status: "conditional", conditions: "Use Open Images when detection or segmentation annotations matter; ImageNet remains the classification-only yardstick.", evidence_ids: ["ev-001"]}
   - {target_id: "tech:pytorch", relation: "works_with", status: "conditional", conditions: "PyTorch loaders can consume the downloaded image tree together with the official CSV annotation files you convert locally.", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:coco", relation: "alternative_to", status: "conditional", conditions: "Open Images provides large-scale detection annotations while COCO provides detection, segmentation, and captioning annotations.", evidence_ids: ["ev-001"]}
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -52,18 +56,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "Official Open Images V7 page lists 15,851,536 boxes on 600 classes, 2,785,498 segmentations on 350 classes and 3,284,280 relationships.", source_url: "https://storage.googleapis.com/openimages/web/index.html", source_tier: "tier1_official_primary", version_scope: "V7", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official V7 download page provides annotation files covering bounding boxes, segmentations, visual relationships, image labels and point labels.", source_url: "https://storage.googleapis.com/openimages/web/download_v7.html", source_tier: "tier1_official_primary", version_scope: "V7", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:open-images: links.repository (source: https://github.com/quiltdata/open-images).'
-    source_url: https://github.com/quiltdata/open-images
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Open Images V7 download page provides annotation files for bounding boxes, segmentations, visual relationships, and image labels."
+    source_url: "https://storage.googleapis.com/openimages/web/download_v7.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:open-images: license.spdx (source: https://github.com/openimages/dataset/blob/main/LICENSE).'
-    source_url: https://github.com/openimages/dataset/blob/main/LICENSE
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official openimages/dataset LICENSE file states the Apache License 2.0 terms for the dataset repository."
+    source_url: "https://raw.githubusercontent.com/openimages/dataset/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://storage.googleapis.com/openimages/web/download_v7.html). Open Images V7 download page invites downloading training/test/validation images packaged in c…'
     source_url: https://storage.googleapis.com/openimages/web/download_v7.html

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:pusher"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Pusher"
 aliases: ["Pusher Channels"]
@@ -63,13 +63,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 8.6.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "8"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You want hosted WebSocket pub/sub, presence, and client events without running realtime infrastructure.", evidence_ids: ["ev-002"]}
@@ -81,6 +84,8 @@ fit:
     - {statement: "Pusher removes realtime operations, but connections, messages, and bandwidth become metered SaaS usage.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:socket-io", relation: "alternative_to", status: "conditional", conditions: "Socket.IO is a self-hosted library you operate; Pusher Channels is a hosted service with managed connections and presence.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:ably", relation: "alternative_to", status: "conditional", conditions: "Both are hosted realtime pub/sub services; Pusher Channels and Ably differ in pricing models and client SDK ecosystems.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:supabase", relation: "alternative_to", status: "conditional", conditions: "Both provide hosted realtime messaging; Pusher Channels is a dedicated pub/sub service while Supabase Realtime is built on PostgreSQL changes and presence.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -90,13 +95,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Pusher describes its hosted Channels realtime service on the official Pusher site under proprietary SaaS terms; no single SPDX licence expression applies to the hosted service.", source_url: "https://pusher.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Pusher Channels documentation covers channels, presence, events, client libraries, server SDKs, and channel authentication.", source_url: "https://pusher.com/docs/channels/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms pusher/pusher-js license MIT (accessed 2026-12-12).","source_url":"https://github.com/pusher/pusher-js/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:pusher: versions.latest_stable (source: https://github.com/pusher/pusher-js/releases/tag/v8.6.0).'
-    source_url: https://github.com/pusher/pusher-js/releases/tag/v8.6.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official pusher/pusher-js package.json manifest lists the package license as MIT.", "source_url": "https://raw.githubusercontent.com/pusher/pusher-js/HEAD/package.json", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official pusher/pusher-js release v8.6.0 confirms pusher-js version 8.6.0."
+    source_url: "https://github.com/pusher/pusher-js/releases/tag/v8.6.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "8.6.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:pusher: pricing.tiers (source: https://pusher.com/channels/pricing/).'
     source_url: https://pusher.com/channels/pricing/

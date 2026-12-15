@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:swe-gym"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "SWE-Gym"
 aliases: ["SWE-Gym", "SWE Gym"]
@@ -35,12 +35,15 @@ software_status:
   note: "ICML 2025 open environment for training software-engineering agents and verifiers on executable Python tasks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You train a software-engineering agent on executable real-world Python tasks with runtimes and unit tests, not just issue text.", evidence_ids: ["ev-002"]}
@@ -53,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "SWE-Gym task instances are real-world Python software-engineering tasks.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "SWE-Gym provides training tasks/trajectories and verifiers; SWE-bench is the evaluation benchmark the paper measures gains on.", status: "verified", evidence_ids: ["ev-001", "ev-002"]}
+  - {target_id: "resource:commit0", relation: "alternative_to", conditions: "SWE-Gym provides training tasks with verifiers while Commit0 benchmarks implementing libraries from scratch.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -60,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official SWE-Gym/SWE-Gym repository publishes code for the paper Training Software Engineering Agents and Verifiers with SWE-Gym.", source_url: "https://github.com/SWE-Gym/SWE-Gym", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The SWE-Gym paper describes 2,438 real-world Python task instances, each with a codebase, executable runtime, unit tests, and a natural-language task.", source_url: "https://arxiv.org/abs/2412.21139", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms SWE-Gym/SWE-Gym license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/SWE-Gym/SWE-Gym/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official SWE-Gym/SWE-Gym LICENSE file states the Apache License 2.0 terms for the repository.","source_url":"https://raw.githubusercontent.com/SWE-Gym/SWE-Gym/HEAD/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/SWE-Gym/SWE-Gym", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:swe-gym: links.documentation (source: https://github.com/SWE-Gym/SWE-Gym).'
-    source_url: https://github.com/SWE-Gym/SWE-Gym
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SWE-Gym README documents SWE-Gym training tasks and verifiers for software engineering agents."
+    source_url: "https://github.com/SWE-Gym/SWE-Gym/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact dataset access terms and licence expression were not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."
   - "Latest stable dataset revision/split names were not pinned for this record; cite the SWE-Gym split and commit you trained or evaluated on."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:scaleway"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Scaleway"
 aliases: []
@@ -42,13 +42,16 @@ software_status:
   note: "Hosted cloud rolls continuously; scaleway-cli is an open-source client, but the cloud service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 2.68.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "You want European VMs, managed Kubernetes, or serverless containers/functions managed by API or CLI with simpler pricing than a hyperscaler."
@@ -74,6 +77,13 @@ relationships:
     conditions: "Scaleway managed Kubernetes (Kapsule) runs clusters on its instances, managed via API/CLI/Terraform."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:digitalocean"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cloud hosting platforms with compute instances and managed services; Scaleway is EU-focused while DigitalOcean serves a global customer base."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -93,18 +103,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms scaleway/scaleway-cli license Apache-2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/scaleway/scaleway-cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official scaleway/scaleway-cli LICENSE file states the Apache-2.0 license terms."
+    source_url: "https://raw.githubusercontent.com/scaleway/scaleway-cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:scaleway: versions.latest_stable (source: https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0).'
-    source_url: https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official scaleway/scaleway-cli release v2.68.0 confirms Scaleway CLI version 2.68.0."
+    source_url: "https://github.com/scaleway/scaleway-cli/releases/tag/v2.68.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "2.68.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:scaleway: pricing.tiers (source: https://www.scaleway.com/en/pricing/virtual-instances/).'
     source_url: https://www.scaleway.com/en/pricing/virtual-instances/

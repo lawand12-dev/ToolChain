@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:particle"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Particle"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Particle sells current-generation devices and continues Device OS and cloud development."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "unversioned", "latest_stable": "6.6.0", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "unversioned", "latest_stable": "6.6.0", "lts": null, "tracked_majors": [{"major": "6", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You ship connected products on Particle hardware and want cloud device management plus OTA firmware without building your own fleet backend."
@@ -41,23 +41,24 @@ fit:
 relationships:
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr is a vendor-neutral RTOS for arbitrary MCUs; Particle pairs its own hardware and Device OS with a hosted cloud.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a bare RTOS kernel for MCUs; Particle adds devices, firmware tooling, and cloud fleet services on top.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:arduino", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Both are platforms for developing firmware for connected embedded devices; Particle pairs Device OS with cloud services while Arduino focuses on boards and the Arduino IDE ecosystem.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "mixed", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write", "network_outbound"], "trust_notes": "Particle CLI and cloud credentials can flash firmware and call device functions; scope tokens narrowly and rotate them."}
 evidence:
   - {"id": "ev-001", "claim": "Particle documentation spans device firmware, cloud APIs, and hardware terms, showing licensing and pricing vary across the platform rather than one SPDX identifier.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Particle documentation describes the Particle cloud, Device OS, and CLI workflows for provisioning, flashing, and managing devices.", "source_url": "https://docs.particle.io/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "GitHub repository license metadata lists LGPL-3.0 for this project (accessed 2026-12-12).", "source_url": "https://github.com/particle-iot/device-os", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:particle: pricing.tiers (source: https://www.particle.io/pricing/).'
-    source_url: https://www.particle.io/pricing/
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official particle-iot/device-os LICENSE file contains the GNU Lesser General Public License version 3 text.", "source_url": "https://raw.githubusercontent.com/particle-iot/device-os/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Particle pricing page lists plans for connecting and managing Particle devices."
+    source_url: "https://www.particle.io/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:particle: versions.latest_stable (source: https://github.com/particle-iot/device-os/releases/tag/v6.6.0).'
-    source_url: https://github.com/particle-iot/device-os/releases/tag/v6.6.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official particle-iot/device-os release v6.6.0 confirms Device OS version 6.6.0."
+    source_url: "https://github.com/particle-iot/device-os/releases/tag/v6.6.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "6.6.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX identifier was recorded: Device OS, cloud services, and hardware carry different terms."
   - "Exact current Particle cloud pricing tiers were not recorded."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:roadmapsh"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "roadmap.sh"
 aliases: ["roadmap.sh", "roadmapsh"]
@@ -38,12 +38,15 @@ software_status:
   note: "Open-source roadmap website with interactive developer learning-path charts (frontend, backend, full-stack, AI, and more)."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You need a visual map of what to learn next for a role/track and which topics exist at each stage.", evidence_ids: ["ev-002"]}
@@ -55,6 +58,8 @@ fit:
     - {statement: "Broad, navigable topic maps at a glance, traded against shallow per-topic depth and opinionated ordering.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "resource:freecodecamp", relation: "alternative_to", conditions: "Both are public structured learning references; roadmap.sh visualizes paths/topics while freeCodeCamp provides interactive lessons.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:system-design-primer", relation: "alternative_to", conditions: "Both are free developer learning references; roadmap.sh provides role roadmaps while System Design Primer explains system design topics.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:the-odin-project", relation: "alternative_to", conditions: "Both are free structured learning paths; roadmap.sh maps topics visually while The Odin Project teaches with projects and lessons.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -63,12 +68,12 @@ evidence:
   - {id: "ev-001", claim: "The official kamranahmedse/roadmap.sh repository publishes the roadmap.sh website and roadmap content.", source_url: "https://github.com/kamranahmedse/roadmap.sh", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official roadmap.sh roadmaps page lists developer learning-path roadmaps across tracks.", source_url: "https://roadmap.sh/roadmaps", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official premium page states the free plan gives one-time allowances (20 AI chats, 2 AI courses with 5 lessons, 2 guides, 2 roadmaps, 2 quizzes) and Pro removes those limits. (accessed 2026-12-12).", "source_url": "https://roadmap.sh/premium", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:roadmapsh: license.spdx (source: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license).'
-    source_url: https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official developer-roadmap license file states project text and images are protected by copyright and allowed for personal use."
+    source_url: "https://raw.githubusercontent.com/nilbuild/developer-roadmap/master/license"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to resource:roadmapsh: pricing.tiers (source: https://roadmap.sh/teams).'
     source_url: https://roadmap.sh/teams

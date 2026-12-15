@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:sap-hana
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "SAP HANA"
 aliases: []
@@ -41,13 +41,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 2.0 SPS 08
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "SAP S/4HANA and BW/4HANA estates needing an in-memory transactional and analytical platform with SAP support.", evidence_ids: ["ev-002"]}
@@ -59,6 +62,7 @@ fit:
 relationships:
   - {target_id: tech:snowflake, relation: alternative_to, status: conditional, conditions: "Both serve analytical SQL workloads; SAP HANA is an SAP in-memory transactional platform while Snowflake is a cloud separation of storage and compute.", evidence_ids: ["ev-002"]}
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both are relational SQL databases; SAP HANA is proprietary in-memory SAP platform software while PostgreSQL is an open-source disk-based engine.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:oracle, relation: alternative_to, status: conditional, conditions: "Both are enterprise relational databases; SAP HANA is an SAP in-memory platform while Oracle Database is a separate enterprise RDBMS.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -71,24 +75,24 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "SAP publishes SAP HANA as its in-memory database platform for transactional and analytical applications.", source_url: https://www.sap.com/products/technology-platform/hana.html, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official SAP HANA documentation covers SQL, administration, clustering, and SAP application integration.", source_url: https://help.sap.com/docs/hana, source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:sap-hana: links.repository (source: https://github.com/sap-architecture/sap-hana).'
-    source_url: https://github.com/sap-architecture/sap-hana
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The sap-architecture/sap-hana GitHub repository publishes a reference architecture for SAP HANA."
+    source_url: "https://github.com/sap-architecture/sap-hana"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:sap-hana: pricing.tiers (source: https://www.sap.com/products/data-cloud/hana/pricing.html).'
     source_url: https://www.sap.com/products/data-cloud/hana/pricing.html
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:sap-hana: versions.latest_stable (source: https://help.sap.com/docs/SAP_HANA_PLATFORM).'
-    source_url: https://help.sap.com/docs/SAP_HANA_PLATFORM
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official SAP HANA Platform documentation is published on help.sap.com."
+    source_url: "https://help.sap.com/docs/SAP_HANA_PLATFORM"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "Exact SAP HANA license metrics, edition boundaries, and supported release versions were not verified in this record."

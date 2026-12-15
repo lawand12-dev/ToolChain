@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:paradev"
-record_revision: 3
+record_revision: 4
 kind: "developer_tool"
 name: "Paradev"
 aliases: ["ParadevAI"]
@@ -55,13 +55,16 @@ software_status:
   note: "Desktop app runs locally (macOS and Linux AppImage; Windows not yet available per homepage); cloud workspaces are a paid option where your machine need not stay online."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You need to run several CLI coding agents (Claude Code, Codex, OpenCode, any terminal agent) at once on one repo without them editing the same files."
@@ -83,6 +86,20 @@ relationships:
     target_version_range: null
     conditions: "Paradev is a local-first desktop workspace running many CLI coding agents in parallel worktrees, while OpenWork is a desktop app built on OpenCode running agents on local files."
     status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:cursor"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Paradev orchestrates CLI coding agents in desktop workspaces while Cursor is an AI code editor."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:claude-code"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Paradev orchestrates CLI coding agents in separate Git worktrees, a workflow Claude Code sessions can run inside."
+    status: "verified"
     evidence_ids: ["ev-001"]
 security:
   execution_model: "local_code"
@@ -109,12 +126,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:paradev: license.spdx (source: https://github.com/ParadevAI/Paradev).'
-    source_url: https://github.com/ParadevAI/Paradev
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official ParadevAI/Paradev LICENSE.md file states the MIT License terms for the Paradev repository."
+    source_url: "https://raw.githubusercontent.com/ParadevAI/Paradev/main/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact open-source license identifier was not pinned here (record policy) despite open-source claims on the homepage; verify in the GitHub repo before redistribution."
   - "Windows desktop availability was listed as not yet available on the homepage; re-check before planning Windows fleets."

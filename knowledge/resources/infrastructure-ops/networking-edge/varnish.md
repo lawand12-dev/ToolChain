@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:varnish"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Varnish Cache"
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: "BSD-2-Clause upstream; Varnish releases follow numbered trains and are not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 9.1.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "9"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "A dynamic web origin is cacheable enough that a dedicated VCL-programmable HTTP cache in front will raise hit ratio and shield the origin — and you can operate VCL/cache policy."
@@ -71,6 +74,13 @@ relationships:
     conditions: "Cache-centric reverse-proxy alternative to HAProxy L7 load balancing when HTTP response caching, not connection routing, is the bottleneck."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:memcached"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both cache data to reduce backend load; Varnish caches HTTP responses at the edge while Memcached stores key-value objects in memory."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -90,12 +100,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:varnish: versions.latest_stable (source: https://varnish-cache.org/releases/).'
-    source_url: https://varnish-cache.org/releases/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official Varnish releases page lists Varnish 9.1.0 (LTS) dated 2026-09-23."
+    source_url: "https://varnish-cache.org/releases/"
+    source_tier: "tier1_official_primary"
+    version_scope: "9.1.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest stable Varnish release and Enterprise/open-source feature split are not pinned here; check varnishcache/varnish releases and official docs before upgrading."
 spec:

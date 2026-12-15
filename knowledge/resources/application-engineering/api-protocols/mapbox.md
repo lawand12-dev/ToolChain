@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mapbox"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Mapbox"
 aliases:
@@ -36,8 +36,8 @@ pricing:
 platforms: ["cloud", "browser", "ios", "android", "linux", "macos", "windows"]
 languages: ["JavaScript", "TypeScript", "Swift", "Kotlin", "Java"]
 software_status: {state: "active", replaced_by: null, note: "Hosted mapping/location service; map tiles and APIs require a Mapbox access token and are not self-hostable."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: "3.37.0", lts: null, tracked_majors: []}
+verification: {status: "partially_verified", last_verified_at: "2026-12-15", review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: "3.37.0", lts: null, tracked_majors: [{major: "3", status: "current", released_at: null}]}
 fit:
   use_when:
     - {statement: "Web/mobile products embedding styled interactive maps with geocoding, directions, or location search.", evidence_ids: ["ev-002"]}
@@ -50,6 +50,7 @@ fit:
 relationships:
   - {target_id: "tech:typescript", relation: "works_with", status: "conditional", conditions: "Mapbox GL JS ships TypeScript definitions used in typed frontend map code.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:vite", relation: "works_with", status: "conditional", conditions: "Mapbox GL JS is commonly bundled by Vite frontend applications with CSS and worker handling configured.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:leaflet", relation: "alternative_to", status: "conditional", conditions: "Both render interactive maps in the browser; Mapbox GL JS uses vector tiles and a proprietary hosted platform while Leaflet is an open-source mapping library.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -59,13 +60,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Mapbox official documentation covers Maps APIs, GL JS embedded maps, geocoding, directions, and access-token authentication.", source_url: "https://docs.mapbox.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Mapbox official site describes hosted maps, location APIs, navigation, and embedding interactive maps with Mapbox GL JS.", source_url: "https://www.mapbox.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/mapbox/mapbox-gl-js/HEAD/LICENSE.txt", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mapbox: versions.latest_stable (source: https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0).'
-    source_url: https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official mapbox/mapbox-gl-js LICENSE.txt states the software is licensed under the Mapbox TOS.", "source_url": "https://raw.githubusercontent.com/mapbox/mapbox-gl-js/HEAD/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official mapbox/mapbox-gl-js release v3.37.0 confirms Mapbox GL JS version 3.37.0."
+    source_url: "https://github.com/mapbox/mapbox-gl-js/releases/tag/v3.37.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.37.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:mapbox: pricing.tiers (source: https://www.mapbox.com/pricing).'
     source_url: https://www.mapbox.com/pricing

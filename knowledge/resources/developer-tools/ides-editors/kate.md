@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:kate"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Kate"
 aliases: ["KDE Kate"]
@@ -34,12 +34,15 @@ software_status:
   note: "KDE's flagship multi-document editor, actively released with KDE Frameworks and Plasma as the KDE Applications component."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: 26.12.0
-  tracked_majors: []
+  tracked_majors:
+  - major: "26"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You use KDE Plasma and want a fast native editor integrated with KTextEditor highlighting, terminal, and documents.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are extensible GUI code editors with LSP support; Kate is a native KDE C++ editor, VS Code is an Electron extension host.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:sublime-text", relation: "alternative_to", conditions: "Both are fast GUI editors for programmers; Kate is KDE/GPL-family and open source, Sublime Text is proprietary with a paid licence.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are extensible editors with LSP support; Kate is a GUI KDE editor while Neovim is a terminal-based editor.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -60,18 +64,18 @@ evidence:
   - {id: "ev-001", claim: "KDE publishes Kate on apps.kde.org as a fast multi-document, multi-view text editor for programmers with LSP features, under KDE component licences.", source_url: "https://apps.kde.org/kate/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Kate's official site describes highlighting, multiple cursors, an integrated terminal, and language-server support for programmers.", source_url: "https://kate-editor.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: KDE Kate contributions are licensed LGPLv2+ or MIT with SPDX identifiers LGPL-2.0-or-later or MIT per official repository licensing notes. (accessed 2026-12-12).", "source_url": "https://github.com/KDE/kate", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:kate: versions.latest_stable (source: https://apps.kde.org/kate/).'
-    source_url: https://apps.kde.org/kate/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official KDE/kate release v26.12.0 confirms Kate version 26.12.0."
+    source_url: "https://github.com/KDE/kate/releases/tag/v26.12.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "26.12.0"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official KDE/kate README states contributions are licensed under LGPLv2+ or MIT."
+    source_url: "https://raw.githubusercontent.com/KDE/kate/master/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:kate: license.spdx (source: https://raw.githubusercontent.com/KDE/kate/master/README.md).'
-    source_url: https://raw.githubusercontent.com/KDE/kate/master/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable KDE release number was not pinned for this record on 2026-12-11; check apps.kde.org/kate before citing one."
   - "Licences span the GPL/LGPL family across KDE components; no single SPDX identifier is recorded here."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:eas-cli"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "EAS CLI"
 aliases: []
@@ -121,7 +121,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official expo/eas-cli LICENSE file states the MIT License.", source_url: "https://raw.githubusercontent.com/expo/eas-cli/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "28.3.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 2,631,481 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/eas-cli", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Expo EAS documentation covers Expo Application Services and the eas CLI tooling.", source_url: "https://docs.expo.dev/eas/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - id: "ev-003"
     claim: "Official expo/eas-cli repository is maintained by expo."
     source_url: "https://github.com/expo/eas-cli"

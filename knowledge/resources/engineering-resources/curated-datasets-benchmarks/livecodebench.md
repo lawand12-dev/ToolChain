@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:livecodebench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "LiveCodeBench"
 aliases: ["livecodebench", "lcb"]
@@ -35,12 +35,15 @@ software_status:
   note: "Rolling contest-problem benchmark releasing new problem windows over time to limit train/test contamination."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: release_v6
-  tracked_majors: []
+  tracked_majors:
+    - major: "6"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You evaluate code generation/self-repair on recent contest problems not present in older training corpora.", evidence_ids: ["ev-002"]}
@@ -53,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "LiveCodeBench evaluation code and many generation prompts/solutions are Python-centric.", status: "verified", evidence_ids: ["ev-001"]}
   - {target_id: "resource:swe-bench", relation: "works_with", conditions: "LiveCodeBench measures contest code generation, complementing SWE-bench's repository repair slice.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:humaneval", relation: "alternative_to", conditions: "LiveCodeBench uses continuously updated contest problems while HumanEval uses a fixed set of Python function-generation tasks.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "network_access"]
@@ -60,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official LiveCodeBench/LiveCodeBench repository publishes the LiveCodeBench dataset, evaluation code, and leaderboard documentation.", source_url: "https://github.com/LiveCodeBench/LiveCodeBench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The LiveCodeBench README documents continuously updated contest problems, scenarios (generation/self-repair/execution), and evaluation slices.", source_url: "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms LiveCodeBench/LiveCodeBench license MIT (accessed 2026-12-12).","source_url":"https://github.com/LiveCodeBench/LiveCodeBench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official LiveCodeBench/LiveCodeBench LICENSE file states the MIT License terms for the benchmark repository.","source_url":"https://raw.githubusercontent.com/LiveCodeBench/LiveCodeBench/main/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/LiveCodeBench/LiveCodeBench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:livecodebench: versions.latest_stable (source: https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md).'
-    source_url: https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official LiveCodeBench README describes release_v6 as the updated dataset release containing 1055 problems released between May 2023 and Apr 2025."
+    source_url: "https://github.com/LiveCodeBench/LiveCodeBench/blob/main/README.md"
+    source_tier: "tier1_official_primary"
+    version_scope: "release_v6"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for benchmark code and problem data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release and current problem-window dates were not pinned for this record; cite the release/window you evaluated."

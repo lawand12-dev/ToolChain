@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:graylog"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Graylog"
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: "Open-core upstream with enterprise components; exact per-component SPDX/licence boundary is not pinned here — check official Graylog licensing/docs."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 7.2.3
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You run self-hosted log management and want ingestion (syslog/GELF/Beats), pipeline parsing, OpenSearch-backed search/dashboards, and alerting without a SaaS log vendor."
@@ -71,6 +74,13 @@ relationships:
     conditions: "Self-hosted log-platform alternative to Grafana Loki for teams preferring Graylog pipelines/full-text search over Loki's label-indexed model."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:splunk"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Graylog and Splunk are both log management platforms for searching and alerting on machine data."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -90,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:graylog: license.spdx (source: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Graylog2/graylog2-server LICENSE file states the Server Side Public License Version 1 terms."
+    source_url: "https://raw.githubusercontent.com/Graylog2/graylog2-server/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:graylog: versions.latest_stable (source: https://patchletter.com/en/software/graylog).'
-    source_url: https://patchletter.com/en/software/graylog
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Graylog2/graylog2-server release 7.2.3 confirms latest stable version 7.2.3."
+    source_url: "https://github.com/Graylog2/graylog2-server/releases/tag/7.2.3"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.2.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact per-component licence/SPDX (open core vs enterprise), latest stable release, and OpenSearch/Elasticsearch version support are not pinned here; check official Graylog docs/repo."
 spec:

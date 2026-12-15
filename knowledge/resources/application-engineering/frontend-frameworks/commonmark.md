@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:commonmark"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "CommonMark"
 aliases: []
@@ -50,7 +50,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official commonmark/commonmark.js package.json lists commonmark version 0.31.2 under the BSD-2-Clause license.", source_url: "https://github.com/commonmark/commonmark.js/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "0.31.2", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,589,212 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/commonmark", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official CommonMark specification site publishes the CommonMark spec by John MacFarlane under a Creative Commons Attribution-ShareAlike 4.0 license.", source_url: "https://spec.commonmark.org/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official commonmark/commonmark.js package.json defines CJS and ESM entry points for commonmark through its type commonjs setting, main ./dist/commonmark.js and module ./lib/index.js fields, and require/default exports.", source_url: "https://github.com/commonmark/commonmark.js/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "0.31.2", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official commonmark/commonmark.js repository contains the commonmark source and documentation."

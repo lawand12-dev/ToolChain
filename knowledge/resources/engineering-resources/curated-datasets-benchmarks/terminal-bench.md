@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:terminal-bench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Terminal-Bench"
 aliases: ["terminal-bench", "t-bench"]
@@ -35,12 +35,15 @@ software_status:
   note: "Agent benchmark of hand-written terminal tasks run in Docker; task tests verify outcomes after the agent finishes."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.0.0
-  tracked_majors: []
+  tracked_majors:
+  - major: "4"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You evaluate coding/terminal agents (scaffolds, models, Harnesses) on realistic shell, file, and build tasks end-to-end.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,8 @@ fit:
     - {statement: "Realistic agentic terminal work with verifier tests, traded against scaffold sensitivity and Docker runtime cost per task.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:docker", relation: "requires", conditions: "Terminal-Bench tasks run inside Docker containers that isolate each task's filesystem and tooling.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:docker-compose", relation: "works_with", conditions: "Terminal-Bench tasks run in containerized environments that can be defined and launched with Docker tooling.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:bigcodebench", relation: "alternative_to", conditions: "Both are executable-evaluation benchmarks; Terminal-Bench tests terminal agents in containerized tasks while BigCodeBench tests complex function-level code generation.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["docker_daemon", "filesystem_write"]
@@ -59,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official laude-institute/terminal-bench repository publishes Terminal-Bench tasks, the harness, and evaluation documentation.", source_url: "https://github.com/laude-institute/terminal-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Terminal-Bench README documents installation, running agents against tasks, and contributing new tasks.", source_url: "https://github.com/laude-institute/terminal-bench/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms laude-institute/terminal-bench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/laude-institute/terminal-bench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official laude-institute/terminal-bench LICENSE file states the Apache-2.0 license terms.", "source_url": "https://raw.githubusercontent.com/laude-institute/terminal-bench/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/laude-institute/terminal-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:terminal-bench: versions.latest_stable (source: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest).'
-    source_url: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official Harbor dataset page for terminal-bench lists version 4.0.0 as the latest dataset entry."
+    source_url: "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number and CLI command surface were not pinned for this record on 2026-12-11; confirm against the repository README before scripting."
   - "Licence expression was not verified for this record; confirm in the repository LICENSE before redistributing tasks or results."

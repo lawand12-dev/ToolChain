@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:webrtc"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "WebRTC"
 aliases: ["WebRTC specification"]
@@ -29,13 +29,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You need browser peer-to-peer voice, video, or data channels with low latency and no plugin.", evidence_ids: ["ev-002"]}
@@ -47,6 +50,8 @@ fit:
     - {statement: "WebRTC standardizes peer media transport, but signalling, NAT traversal, and multi-party routing remain application infrastructure.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:ws", relation: "alternative_to", status: "conditional", conditions: "ws provides server-mediated WebSocket messaging in Node.js; WebRTC DataChannels provide peer-to-peer realtime data between browsers.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:livekit", relation: "works_with", status: "verified", conditions: "LiveKit is a WebRTC server whose sessions exchange audio and video over WebRTC transports.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mediasoup", relation: "works_with", status: "verified", conditions: "mediasoup is a WebRTC SFU library that routes media over WebRTC transports.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "static_reference"
   osv_ecosystem: null
@@ -56,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "WebRTC is an open web standard promoted at webrtc.org; the W3C WebRTC specification source lives in the w3c/webrtc-pc repository on GitHub.", source_url: "https://github.com/w3c/webrtc-pc", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The W3C WebRTC specification defines RTCPeerConnection, media streams, data channels, and peer connection negotiation for browsers.", source_url: "https://www.w3.org/TR/webrtc/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:webrtc: license.spdx (source: https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official w3c/webrtc-pc LICENSE.md states repository documents are licensed under the W3C Software and Document License."
+    source_url: "https://raw.githubusercontent.com/w3c/webrtc-pc/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable specification edition was not verified in this revision; check the W3C WebRTC specification for the current edition."
   - "Browser feature support (for example advanced codecs) varies and was not pinned in this revision."

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:everything
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Everything MCP Server
 aliases:
@@ -52,14 +52,17 @@ software_status:
   note: Demo/reference server in modelcontextprotocol/servers serving both protocol eras.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "2.4.1"
   recommended_version: "2.4.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: You are building or testing an MCP client and need a feature-complete reference server.
@@ -82,6 +85,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:cursor"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "MCP clients such as Cursor can connect to the Everything server to exercise protocol features."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:memory"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "MCP clients can connect to both the Everything reference server and the Memory server over stdio."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -102,12 +119,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: npm package @modelcontextprotocol/server-everything latest 2.4.1 observed via registry at check time.
-  source_url: https://registry.npmjs.org/@modelcontextprotocol%2fserver-everything
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official package.json for @modelcontextprotocol/server-everything in modelcontextprotocol/servers declares version 2.4.1."
+  source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.4.1"
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-everything

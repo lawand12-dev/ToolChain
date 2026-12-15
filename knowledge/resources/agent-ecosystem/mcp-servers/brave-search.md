@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:brave-search
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Brave Search MCP Server
 aliases:
@@ -51,14 +51,17 @@ software_status:
   note: Official Brave server; stdio is now the default transport and the summarizer tool is deprecated upstream.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "2.2.0"
   recommended_version: "2.2.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: Your agent needs live web/news/local search without scraping pages yourself.
@@ -81,6 +84,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:vscode"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "MCP clients such as VS Code can connect to the Brave Search MCP server for web search tools."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:everything"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Both are Model Context Protocol servers that MCP clients can connect to over stdio."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: mixed
   osv_ecosystem: npm
@@ -102,12 +119,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: npm registry package @brave/brave-search-mcp-server exists (latest observed at check time).
-  source_url: https://registry.npmjs.org/@brave%2fbrave-search-mcp-server
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official brave/brave-search-mcp-server release v2.2.0 publishes version 2.2.0."
+  source_url: "https://github.com/brave/brave-search-mcp-server/releases/tag/v2.2.0"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.2.0"
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://www.npmjs.com/package/@brave/brave-search-mcp-server

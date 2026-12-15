@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:logto"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Logto"
 aliases: ["Logto Cloud"]
@@ -39,13 +39,16 @@ software_status:
   note: "Open-core model: Logto Cloud is proprietary SaaS while a self-hostable core exists; license for cloud parts is recorded as unknown here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.47.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You want consumer identity (OIDC login, organizations, RBAC, MFA/passkeys) from Logto Cloud or self-hosting.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,7 @@ fit:
 relationships:
   - {target_id: "tech:auth0", relation: "alternative_to", status: "conditional", conditions: "Auth0 is managed SaaS identity; Logto offers cloud plus self-hostable core.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:clerk", relation: "alternative_to", status: "conditional", conditions: "Clerk and Logto are both developer-first customer identity platforms with different hosting models.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:keycloak", relation: "alternative_to", status: "conditional", conditions: "Both provide authentication and user management; Logto offers cloud and self-hostable developer-first identity while Keycloak is an open-source self-hosted identity server.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "mixed"
   osv_ecosystem: null
@@ -67,19 +71,19 @@ security:
 evidence:
   - {id: "ev-001", claim: "Logto presents Logto Cloud and self-hostable customer identity on logto.io as its official product site.", source_url: "https://logto.io", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Logto documentation covers getting started, authentication flows, organizations/RBAC, and SDK integration.", source_url: "https://docs.logto.io/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms logto-io/logto license MPL-2.0 (accessed 2026-12-12).","source_url":"https://github.com/logto-io/logto/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:logto: pricing.tiers (source: https://logto.io/pricing).'
-    source_url: https://logto.io/pricing
-    source_tier: tier2_registry_advisory
+  - {"id": "ev-003", "claim": "Official logto-io/logto LICENSE file states the Mozilla Public License Version 2.0 terms.", "source_url": "https://raw.githubusercontent.com/logto-io/logto/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official Logto pricing page lists Logto Cloud plans and pricing tiers."
+    source_url: "https://logto.io/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:logto: versions.latest_stable (source: https://github.com/logto-io/logto/releases/tag/v1.47.0).'
-    source_url: https://github.com/logto-io/logto/releases/tag/v1.47.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official logto-io/logto release v1.47.0 confirms Logto version 1.47.0."
+    source_url: "https://github.com/logto-io/logto/releases/tag/v1.47.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.47.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version was not verified in this revision; check official Logto releases."
   - "Logto Cloud pricing, MAU limits, and the open-core/proprietary feature boundary were not verified in this revision."

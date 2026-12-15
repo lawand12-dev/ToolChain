@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:alembic"
-record_revision: 3
+record_revision: 4
 kind: "developer_tool"
 name: "Alembic"
 aliases: []
@@ -53,7 +53,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official sqlalchemy/alembic pyproject.toml lists alembic under the MIT license.", source_url: "https://github.com/sqlalchemy/alembic/blob/HEAD/pyproject.toml", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 253,231,104 PyPI downloads last month (pypistats.org).", "source_url": "https://pypistats.org/packages/alembic", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Alembic documentation describes Alembic as a lightweight database migration tool for use with the SQLAlchemy toolkit.", source_url: "https://alembic.sqlalchemy.org/en/latest/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official sqlalchemy/alembic releases page publishes the 1.x release history used for tracked majors.", source_url: "https://github.com/sqlalchemy/alembic/releases", source_tier: "tier1_official_primary", version_scope: "1.x", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official sqlalchemy/alembic repository contains the alembic source and documentation."

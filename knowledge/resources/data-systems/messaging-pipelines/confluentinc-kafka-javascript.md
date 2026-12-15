@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:confluentinc-kafka-javascript"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@confluentinc/kafka-javascript"
 aliases: []
@@ -48,7 +48,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official confluentinc/confluent-kafka-javascript package.json lists @confluentinc/kafka-javascript version 1.11.1 under the MIT license.", source_url: "https://github.com/confluentinc/confluent-kafka-javascript/blob/v1.11.1/package.json", source_tier: "tier1_official_primary", version_scope: "1.11.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,814,604 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@confluentinc%2Fkafka-javascript", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official confluentinc/confluent-kafka-javascript release v1.11.1 confirms version 1.11.1 of @confluentinc/kafka-javascript.", source_url: "https://github.com/confluentinc/confluent-kafka-javascript/releases/tag/v1.11.1", source_tier: "tier1_official_primary", version_scope: "1.11.1", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "integrates_with tie to tech:kafka documented: The repository describes confluent-kafka-javascript as Confluent's JavaScript client for Apache Kafka based on librdkafka.", "source_url": "https://github.com/confluentinc/confluent-kafka-javascript", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official confluentinc/confluent-kafka-javascript package.json at v1.11.1 defines the CJS entry point for @confluentinc/kafka-javascript through its main lib/index.js field.", source_url: "https://github.com/confluentinc/confluent-kafka-javascript/blob/v1.11.1/package.json", source_tier: "tier1_official_primary", version_scope: "1.11.1", observed_at: "2026-12-15"}
   - id: "ev-005"

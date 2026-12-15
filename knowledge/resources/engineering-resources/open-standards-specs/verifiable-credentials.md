@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:verifiable-credentials"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Verifiable Credentials"
 aliases: ["vc-data-model", "Verifiable Credentials Data Model v2.0"]
@@ -39,12 +39,12 @@ software_status:
   note: "W3C Recommendation v2.0, 15 May 2025; supersedes the v1.1 data model for new deployments while v1.1 ecosystems persist."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You build issuer, holder (wallet), or verifier systems and need the normative credential/presentation data model and verification algorithm.", evidence_ids: ["ev-001", "ev-002"]}
@@ -59,6 +59,20 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: "resource:openid-connect-specification"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OpenID Connect provides an identity layer over OAuth 2.0 that complements verifiable credential exchange in identity systems."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-007"]
+  - target_id: "resource:oauth-2-specification"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "OAuth 2.0 defines delegated authorization flows, whereas the VC Data Model defines credential formats and verification algorithms."
+    status: "conditional"
+    evidence_ids: ["ev-001", "ev-008"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -66,30 +80,42 @@ security:
 evidence:
   - {id: "ev-001", claim: "The W3C Verifiable Credentials Data Model v2.0 Recommendation (15 May 2025) specifies an extensible credential data model, securing mechanisms, and an issuer-holder-verifier ecosystem.", source_url: "https://www.w3.org/TR/vc-data-model-2.0/", source_tier: "tier1_official_primary", version_scope: "Verifiable Credentials Data Model v2.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The w3c/vc-data-model repository is the W3C Verifiable Credentials v2.0 specification source, linked from the Recommendation feedback/commit history.", source_url: "https://github.com/w3c/vc-data-model", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:verifiable-credentials: links.documentation (source: https://github.com/w3c/vc-data-model).'
-    source_url: https://github.com/w3c/vc-data-model
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The W3C Verifiable Credentials Data Model specification at w3c.github.io/vc-data-model/ defines the credential and presentation data model."
+    source_url: "https://w3c.github.io/vc-data-model/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:verifiable-credentials: license.spdx (source: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official w3c/vc-data-model LICENSE.md states all documents in the repository are licensed under the W3C Software and Document License."
+    source_url: "https://raw.githubusercontent.com/w3c/vc-data-model/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with resource:did-specification for resource:verifiable-credentials: VC Data Model spec: "many verifiable credentials will use DIDs, and software libraries implementing this specification will need to resolve DIDs"…'
-    source_url: https://w3c.github.io/vc-data-model/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The VC Data Model specification states many verifiable credentials will use DIDs and implementing libraries will need to resolve DIDs."
+    source_url: "https://w3c.github.io/vc-data-model/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/w3c/vc-data-model). w3c/vc-data-model LICENSE.md states all documents are licensed under the W3C Software and Document License.'
     source_url: https://github.com/w3c/vc-data-model
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "OpenID Connect Core 1.0 defines OpenID Connect as an identity layer on top of OAuth 2.0 for verifying end-user identity."
+    source_url: "https://openid.net/specs/openid-connect-core-1_0.html"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "RFC 6749 defines the OAuth 2.0 Authorization Framework enabling a third-party application to obtain limited access to an HTTP service."
+    source_url: "https://www.rfc-editor.org/rfc/rfc6749.txt"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Securing mechanisms (for example Data Integrity proofs and JOSE/COSE enveloping proofs) are separate specifications; record which profiles and versions your implementation targets, including v1.1 interop needs."

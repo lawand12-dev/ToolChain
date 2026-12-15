@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:janus"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Janus Gateway"
 aliases: ["Janus"]
@@ -29,13 +29,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.3.3
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You need a deployable WebRTC gateway/server with plugin-based rooms, streaming, SIP, or recording on Linux.", evidence_ids: ["ev-002"]}
@@ -50,6 +53,16 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-003"]
+  - target_id: tech:mediasoup
+    relation: alternative_to
+    conditions: "Both are WebRTC media servers; Janus is a general-purpose gateway with plugins while mediasoup is a Node.js Selective Forwarding Unit library."
+    status: conditional
+    evidence_ids: ["ev-002"]
+  - target_id: tech:livekit
+    relation: alternative_to
+    conditions: "Both provide WebRTC media infrastructure; Janus is an open-source gateway while LiveKit is a platform with managed and self-hosted SFU options."
+    status: conditional
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -59,18 +72,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "Janus Gateway is distributed under the GNU General Public License v2 or later in the meetecho/janus-gateway repository on GitHub.", source_url: "https://github.com/meetecho/janus-gateway/blob/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Janus documentation describes the general-purpose WebRTC server, session plugins, transports, and configuration.", source_url: "https://janus.conf.meetecho.com/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: relationship works_with tech:webrtc for tech:janus: Janus docs title/intro: "Janus - General purpose WebRTC server"; "implementing the means to set up a WebRTC media communication with a browser". (source:…'
-    source_url: https://janus.conf.meetecho.com/docs/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Janus documentation describes Janus as a general purpose WebRTC server for browser media communication."
+    source_url: "https://janus.conf.meetecho.com/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:janus: versions.latest_stable (source: https://janus.conf.meetecho.com/docs/CHANGELOG.html).'
-    source_url: https://janus.conf.meetecho.com/docs/CHANGELOG.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Janus changelog lists version 1.3.3 among Janus releases."
+    source_url: "https://janus.conf.meetecho.com/docs/CHANGELOG.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.3.3"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable patch version was not verified in this revision; check the official Janus releases."
   - "Distribution package availability per Linux distribution was not pinned in this revision."

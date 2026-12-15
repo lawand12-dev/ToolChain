@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sapling"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Sapling"
 aliases: ["sl", "sapling-scm", "eden scm"]
@@ -32,12 +32,15 @@ software_status:
   note: "Mercurial-compatible client evolved at Meta; `sl` works on Sapling-native and Git-backed repositories with commit cloud."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.2.20261103-145137+6282ac56"
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You work in very large monorepos and need lazy fetching, fast status, and commit-cloud backup of draft commits.", evidence_ids: ["ev-002"]}
@@ -50,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:git", relation: "alternative_to", conditions: "Sapling can operate on Git-backed repositories and offers a Git-compatible workflow steered by Meta for large monorepos; Git remains the universal default.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:jujutsu", relation: "alternative_to", conditions: "Both are modern VCS clients with simpler revision workflows over Git/Mercurial-style storage; Sapling targets very large hosted monorepos.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mercurial", relation: "alternative_to", conditions: "Sapling evolved from Mercurial and retains Mercurial-compatible workflows in large repositories.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["workspace_filesystem", "outbound_network", "commit_cloud_sync"]
@@ -59,7 +63,7 @@ evidence:
   - {id: "ev-002", claim: "Official Sapling documentation covers installation, basic `sl` workflows, commit cloud, and Git-backed repositories.", source_url: "https://sapling-scm.com/getting-started", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 0.2.20261103-145137+6282ac56 confirmed via Official Sapling GitHub releases (facebook/sapling redirects to meta/sapling): '0.2.20261103-145137+6282ac56 Latest'. See caveats (continuous-build version). (accessed 2026-12-12).", "source_url": "https://github.com/meta/sapling/releases", "source_tier": "tier1_official_primary", "version_scope": "0.2.20261103-145137+6282ac56", "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Official pricing page states: Meta Sapling main project is GPL-2.0 licensed per official repository (website/ISL MIT); free to use, with some library subprojects under different licences. (accessed 2026-12-12).", "source_url": "https://github.com/facebook/sapling", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - {"id": "ev-005", "claim": "Registry metadata (crates.io) lists MIT for this package (accessed 2026-12-12).", "source_url": "https://crates.io/api/v1/crates/sapling-dag-types", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-005", "claim": "Official LICENSE file in the meta/sapling repository contains the GNU General Public License Version 2 text.", "source_url": "https://raw.githubusercontent.com/meta/sapling/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11."
   - "Licence expression was left unknown and unpinned in this record because the component mix was not verified on 2026-12-11; confirm in the official repository LICENSE before redistributing."

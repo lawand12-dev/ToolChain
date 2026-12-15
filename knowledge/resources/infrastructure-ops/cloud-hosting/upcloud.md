@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:upcloud"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "UpCloud"
 aliases: []
@@ -48,13 +48,16 @@ software_status:
   note: "Hosted cloud rolls continuously under UpCloud branding; upcloud-cli is an open-source client, but the cloud service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 3.37.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "3"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "You want fast European cloud VMs with managed storage, networking, and load balancing managed by API, CLI, or Terraform without a hyperscaler catalogue."
@@ -80,6 +83,13 @@ relationships:
     conditions: "UpCloud servers commonly host clusters directly or via its managed Kubernetes offering (UKS)."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:digitalocean"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cloud hosting platforms offering virtual servers; UpCloud is Finland-based while DigitalOcean serves a global customer base."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -99,18 +109,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms UpCloudLtd/upcloud-cli license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/UpCloudLtd/upcloud-cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official UpCloudLtd/upcloud-cli LICENSE file states the MIT license terms."
+    source_url: "https://raw.githubusercontent.com/UpCloudLtd/upcloud-cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:upcloud: versions.latest_stable (source: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0).'
-    source_url: https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official UpCloudLtd/upcloud-cli release v3.37.0 confirms upcloud-cli version 3.37.0."
+    source_url: "https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.37.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.37.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:upcloud: pricing.tiers (source: https://upcloud.com/pricing/).'
     source_url: https://upcloud.com/pricing/

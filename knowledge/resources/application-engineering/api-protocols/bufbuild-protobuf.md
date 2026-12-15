@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bufbuild-protobuf"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "@bufbuild/protobuf"
 aliases: []
@@ -44,7 +44,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official bufbuild/protobuf-es packages/protobuf/package.json lists @bufbuild/protobuf version 2.17.0 under the (Apache-2.0 AND BSD-3-Clause) license.", source_url: "https://github.com/bufbuild/protobuf-es/blob/HEAD/packages/protobuf/package.json", source_tier: "tier1_official_primary", version_scope: "2.17.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 47,908,392 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@bufbuild%2Fprotobuf", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Protobuf-ES site presents Protobuf-ES as a Protobuf runtime for JavaScript and TypeScript supporting proto2, proto3, and Editions 2026.", source_url: "https://protobufes.com/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:bufbuild-protoc-gen-es documented: The repository packages list pairs the @bufbuild/protobuf runtime library with @bufbuild/protoc-gen-es as the standard Protobuf plugin for TypeScript and JavaScript generation.", "source_url": "https://github.com/bufbuild/protobuf-es", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official bufbuild/protobuf-es packages/protobuf/package.json sets type module with main ./dist/cjs/index.js and exports entry points for @bufbuild/protobuf.", source_url: "https://github.com/bufbuild/protobuf-es/blob/HEAD/packages/protobuf/package.json", source_tier: "tier1_official_primary", version_scope: "2.17.0", observed_at: "2026-12-15"}
   - id: "ev-005"

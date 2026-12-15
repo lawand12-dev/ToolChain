@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:umbraco"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Umbraco"
 aliases: []
@@ -29,13 +29,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "19.0.0"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "19"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You build .NET websites and want a mature backoffice, content types, media, and members without assembling a CMS yourself.", evidence_ids: ["ev-002"]}
@@ -48,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:dotnet-runtime", relation: "requires", status: "verified", conditions: "Umbraco runs on the .NET runtime with a supported database and web server hosting.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wordpress", relation: "alternative_to", status: "conditional", conditions: "WordPress is a PHP CMS with themes and plugins; Umbraco is a .NET CMS built around content types, Razor, and its backoffice.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:drupal", relation: "alternative_to", conditions: "Both are content management systems; Umbraco is .NET-based while Drupal is PHP-based.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: "NuGet"
@@ -57,7 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Umbraco CMS source is published in the umbraco/Umbraco-CMS repository; no SPDX licence is claimed in this record because licence terms were not verified here.", source_url: "https://github.com/umbraco/Umbraco-CMS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Umbraco documentation covers the backoffice, content types and templates, media, members, routing, and the Delivery API on .NET.", source_url: "https://docs.umbraco.com/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms umbraco/Umbraco-CMS license MIT (accessed 2026-12-12).","source_url":"https://github.com/umbraco/Umbraco-CMS/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official LICENSE.md file in umbraco/Umbraco-CMS states the MIT License terms.","source_url":"https://raw.githubusercontent.com/umbraco/Umbraco-CMS/main/LICENSE.md","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 19.0.0 confirmed via Official Umbraco CMS GitHub releases: '19.0.0' marked Latest (tag release-19.0.0; 19.0.0-rc* entries below it are release candidates). (accessed 2026-12-12).", "source_url": "https://github.com/umbraco/Umbraco-CMS/releases", "source_tier": "tier1_official_primary", "version_scope": "19.0.0", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Official site titles Umbraco CMS 'the flexible open-source .NET CMS'; no license name or price in highlights. (accessed 2026-12-12).", "source_url": "https://umbraco.com/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:

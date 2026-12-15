@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:body-parser"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "body-parser"
 aliases: []
@@ -51,7 +51,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official expressjs/body-parser package.json lists body-parser version 2.4.0 under the MIT license.", source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 227,550,274 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/body-parser", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official body-parser README describes body-parser as Node.js body parsing middleware that parses incoming request bodies before handlers.", source_url: "https://github.com/expressjs/body-parser/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: Body-parser is Node.js body parsing middleware that parses incoming request bodies before handlers.", "source_url": "https://github.com/expressjs/body-parser", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "works_with tie to tech:express documented: Body-parser is listed on expressjs.com as Express middleware parsing incoming request bodies in a middleware before handlers.", "source_url": "https://github.com/expressjs/expressjs.com/blob/main/src/content/pages/en/resources/middleware/body-parser.mdx", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-005", claim: "Official expressjs/body-parser package.json defines CJS entry points for body-parser through its type commonjs setting and exports field.", source_url: "https://github.com/expressjs/body-parser/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "2.4.0", observed_at: "2026-12-15"}

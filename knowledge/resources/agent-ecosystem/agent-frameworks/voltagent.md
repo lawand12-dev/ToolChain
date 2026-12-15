@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:voltagent
-record_revision: 1
+record_revision: 2
 kind: framework
 name: VoltAgent
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: "TypeScript agent framework from VoltAgent; exact latest version was not pinned here."
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "2.11.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: You are building TypeScript agents and want tools, memory, multi-agent workflows, and tracing in one framework.
@@ -68,6 +71,20 @@ relationships:
   conditions: Both build tool-using agents; VoltAgent centres a TypeScript agent/workflow stack, the OpenAI Agents SDK centres a Python agent loop.
   status: conditional
   evidence_ids: ["ev-002"]
+- target_id: "tech:langgraph"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "VoltAgent and LangGraph are both agent frameworks, with VoltAgent centred on TypeScript workflows and LangGraph on graph-based agent state."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:crewai"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "VoltAgent and CrewAI are both multi-agent frameworks, with VoltAgent TypeScript-first and CrewAI Python-based."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -87,12 +104,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "npm registry confirms @voltagent/core latest stable version 2.11.1 (accessed 2026-12-12)."
-  source_url: https://registry.npmjs.org/@voltagent%2fcore
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official VoltAgent/voltagent release @voltagent/core@2.11.1 confirms latest stable version 2.11.1 of the core package."
+  source_url: "https://github.com/VoltAgent/voltagent/releases/tag/%40voltagent%2Fcore%402.11.1"
+  source_tier: "tier1_official_primary"
   version_scope: "2.11.1"
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 unknowns:
 - Additional plan, pricing, and limit details were not pinned here.
 spec:

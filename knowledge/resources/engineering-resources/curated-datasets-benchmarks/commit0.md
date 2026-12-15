@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:commit0"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "Commit0"
 aliases: ["commit0", "commit-0"]
@@ -40,12 +40,15 @@ software_status:
   note: "From-scratch library-generation benchmark: agents receive specs/skeletons and must pass the library's own test suite."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 0.1.8
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You evaluate agents on building whole Python libraries from specifications, not patching a single issue.", evidence_ids: ["ev-002"]}
@@ -58,6 +61,7 @@ fit:
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "Commit0 tasks ask agents to implement Python libraries whose pytest suites verify the result.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "resource:terminal-bench", relation: "works_with", conditions: "Both benchmark long-horizon agent work end-to-end (shell, files, tests) rather than single-answer generation.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "Commit0 asks agents to implement libraries from scratch while SWE-bench asks agents to repair existing repositories.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write", "network_access"]
@@ -66,18 +70,18 @@ evidence:
   - {id: "ev-001", claim: "The official commit0/commit0 repository publishes the Commit0 benchmark tasks, harness, and documentation.", source_url: "https://github.com/commit0/commit0", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The Commit0 README documents building Python libraries from scratch against specifications/tests and scoring by unit tests.", source_url: "https://github.com/commit0/commit0/blob/main/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id":"ev-003","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/commit-0/commit0). Official Commit0 repository (commit-0/commit0, found by GitHub search; record lists commit0/commit0 which 404s) LICENSE g…","source_url":"https://github.com/commit-0/commit0","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:commit0: license.spdx (source: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official commit-0/commit0 LICENSE file contains MIT license permission text granting use, copying, modification, and distribution free of charge."
+    source_url: "https://raw.githubusercontent.com/commit-0/commit0/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:commit0: versions.latest_stable (source: https://pypi.org/pypi/commit0/json).'
-    source_url: https://pypi.org/pypi/commit0/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official commit-0/commit0 repository publishes the Commit0 library-generation challenge code and documentation."
+    source_url: "https://github.com/commit-0/commit0"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for benchmark code and task data was not verified for this record on 2026-12-11; confirm in the repository."
   - "Latest stable release, task count, and exact harness commands were not pinned for this record; cite the version you ran."

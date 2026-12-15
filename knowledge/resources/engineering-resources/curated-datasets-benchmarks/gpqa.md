@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:gpqa"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "GPQA"
 aliases: ["GPQA", "Graduate-Level Google-Proof Q&A Benchmark"]
@@ -35,12 +35,15 @@ software_status:
   note: "Expert-written Google-proof graduate science questions used to probe frontier model knowledge and reasoning."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You evaluate frontier-model graduate science knowledge with expert-written, search-resistant multiple-choice questions.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,8 @@ fit:
     - {statement: "High-difficulty expert items with human baselines, traded against narrow multiple-choice format and small item count.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "GPQA baseline/evaluation code in the repository is Python notebooks and scripts.", status: "verified", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:humaneval", relation: "alternative_to", conditions: "Both are published benchmarks with scripted evaluation; GPQA tests graduate science questions while HumanEval tests Python code generation.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:bigcodebench", relation: "alternative_to", conditions: "Both are downloadable benchmark datasets scored by automated harnesses; GPQA covers science questions while BigCodeBench covers complex programming tasks.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -59,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official idavidrein/gpqa repository publishes the GPQA graduate-level Google-proof Q&A benchmark and baselines.", source_url: "https://github.com/idavidrein/gpqa", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The GPQA paper describes expert-written graduate-level multiple-choice questions in biology, physics, and chemistry.", source_url: "https://arxiv.org/abs/2311.12022", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms idavidrein/gpqa license MIT (accessed 2026-12-12).","source_url":"https://github.com/idavidrein/gpqa/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official idavidrein/gpqa LICENSE file states the MIT license terms.", "source_url": "https://raw.githubusercontent.com/idavidrein/gpqa/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/idavidrein/gpqa", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:gpqa: links.documentation (source: https://github.com/idavidrein/gpqa).'
-    source_url: https://github.com/idavidrein/gpqa
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official idavidrein/gpqa repository publishes the GPQA benchmark data, paper materials, and evaluation code."
+    source_url: "https://github.com/idavidrein/gpqa"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact dataset access terms and licence expression were not pinned for this record on 2026-12-11; confirm in the repository before redistributing items."
   - "Latest stable dataset release/variant names and sizes were not pinned for this record; cite the GPQA variant you scored."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:crawlee"
-record_revision: 2
+record_revision: 3
 kind: "framework"
 name: "crawlee"
 aliases: []
@@ -125,7 +125,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official apify/crawlee-python LICENSE file is the Apache License Version 2.0 text.", source_url: "https://raw.githubusercontent.com/apify/crawlee-python/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: "1.11.6", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 856,538 PyPI downloads last month (pypistats.org); named in 2026 web-scraping library roundups (pythonguides.com, webscraping.ai).", "source_url": "https://pypistats.org/packages/crawlee", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Crawlee for Python quick-start documentation covers the quick start for Crawlee Python web crawlers.", source_url: "https://crawlee.dev/python/docs/quick-start", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - id: "ev-003"
     claim: "Official apify/crawlee-python releases page publishes the 0.x release history used for tracked majors."
     source_url: "https://github.com/apify/crawlee-python/releases"

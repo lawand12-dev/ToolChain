@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:postmark"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Postmark"
 aliases:
@@ -38,8 +38,8 @@ pricing:
 platforms: ["cloud", "linux", "macos", "windows"]
 languages: ["TypeScript", "JavaScript", "Python", "Ruby", "PHP", "Go", ".NET", "Java"]
 software_status: {state: "active", replaced_by: null, note: "Transactional-only hosted mail service (message streams separate transactional vs broadcast); not self-hostable."}
-verification: {status: "partially_verified", last_verified_at: "2026-12-11", review_interval_days: 180}
-versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: []}
+verification: {status: "partially_verified", last_verified_at: "2026-12-15", review_interval_days: 180}
+versions: {scheme: "unversioned", latest_stable: null, lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - {statement: "Transactional application mail (auth, receipts, alerts) where delivery speed, stream separation, and searchable message logs matter.", evidence_ids: ["ev-002"]}
@@ -51,6 +51,8 @@ fit:
     - {statement: "Broadcast/marketing mail belongs on its own message stream with separate reputation and suppression handling.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:resend", relation: "alternative_to", status: "conditional", conditions: "Both are developer-focused transactional email APIs; Postmark emphasises delivery speed, stream separation, and long message-log retention.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:sendgrid", relation: "alternative_to", status: "conditional", conditions: "Postmark and SendGrid are both transactional email APIs, with Postmark emphasising delivery speed and separate message streams.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:mailgun", relation: "alternative_to", status: "conditional", conditions: "Postmark and Mailgun are both developer email APIs for sending application mail.", evidence_ids: ["ev-002"]}
 security:
   execution_model: remote_api
   osv_ecosystem: null
@@ -60,7 +62,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Postmark official developer docs describe the HTTP API, SMTP sending, server-side templates, message streams, and webhooks for transactional email.", source_url: "https://postmarkapp.com/developer", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Postmark official site describes fast transactional delivery, deliverability tooling, and separate streams for transactional and broadcast mail.", source_url: "https://postmarkapp.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"npm registry confirms postmark license MIT (accessed 2026-12-12).","source_url":"https://registry.npmjs.org/postmark","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official postmark.js repository LICENSE file states MIT permission terms for the Postmark client library.","source_url":"https://raw.githubusercontent.com/voodootikigod/postmark.js/master/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {id: "ev-004", claim: "Official Postmark pricing page lists Free, Basic, Pro and Platform plans with monthly prices and included email volumes (accessed 2026-12-12).", source_url: "https://postmarkapp.com/pricing", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-12"}
 unknowns:
   - "Exact trial allowance, included monthly volume, and overage rates change with pricing; check the official pricing page."

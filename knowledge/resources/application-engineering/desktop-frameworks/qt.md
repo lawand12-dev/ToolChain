@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:qt"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Qt"
 aliases: ["Qt Framework", "Qt 6"]
@@ -39,11 +39,15 @@ software_status:
   note: "Qt 6 is the current major line; licensing terms differ between open-source modules and commercial offerings."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "6.12.1"
+  tracked_majors:
+    - major: "6"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You are building a high-performance C++ desktop/embedded application that needs native widgets or QML, networking, and multithreading in one framework.", evidence_ids: ["ev-002"]}
@@ -56,6 +60,7 @@ fit:
 relationships:
   - {target_id: "tech:flutter", relation: "alternative_to", conditions: "Qt builds native C++/QML applications; Flutter builds Dart applications rendered by its own engine.", status: "conditional", evidence_ids: ["ev-002"]}
   - {target_id: "tech:tauri", relation: "alternative_to", conditions: "Qt is a native GUI framework; Tauri pairs a web frontend with a Rust backend and OS WebView.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:electron", relation: "alternative_to", conditions: "Both build cross-platform desktop apps; Qt uses native C++ widgets or QML while Electron packages web apps with Chromium.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -85,12 +90,12 @@ evidence:
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:qt: license.spdx (source: https://raw.githubusercontent.com/qt/qtbase/dev/src/corelib/kernel/qobject.cpp).'
-    source_url: https://raw.githubusercontent.com/qt/qtbase/dev/src/corelib/kernel/qobject.cpp
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official Qt licensing page compares Qt commercial, open-source, and educational licensing options."
+    source_url: "https://www.qt.io/licensing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:qt: pricing.tiers (source: https://www.qt.io/development/qt-for-small-business).'
     source_url: https://www.qt.io/development/qt-for-small-business

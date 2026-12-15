@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:nix"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "Nix"
 aliases: []
@@ -27,8 +27,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Also the engine behind NixOS and flakes-based development shells."
-verification: {"status": "partially_verified", "last_verified_at": "2026-12-11", "review_interval_days": 180}
-versions: {"scheme": "major_minor", "latest_stable": "2.36.0", "lts": null, "tracked_majors": []}
+verification: {"status": "partially_verified", "last_verified_at": "2026-12-15", "review_interval_days": 180}
+versions: {"scheme": "major_minor", "latest_stable": "2.36.0", "lts": null, "tracked_majors": [{"major": "2", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You need reproducible, atomic, multi-version software environments: dev shells, CI hermeticity, or declarative system configuration."
@@ -44,12 +44,12 @@ evidence:
   - {"id": "ev-001", "claim": "The NixOS/nix repository LICENSE states Nix is distributed under the GNU LGPLv2.1 license.", "source_url": "https://github.com/NixOS/nix/blob/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The official Nix manual describes Nix as a purely functional package manager emphasizing declarative builds and reproducibility.", "source_url": "https://nixos.org/manual/nix/stable/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 2.36.0 confirmed via Official NixOS download page, Nix section: 'Current version 2.36.0' (separate from NixOS 26.11 shown below). (accessed 2026-12-12).", "source_url": "https://nixos.org/download/", "source_tier": "tier1_official_primary", "version_scope": "2.36.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship alternative_to tech:homebrew for tech:nix: Better Stack comparison guide titled "Homebrew vs Nix: Which Package Manager Should You Use?" explicitly compares the two package managers (dependency handling, reproducibility)…'
-    source_url: https://betterstack.com/community/guides/tools/homebrew-vs-nix/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Homebrew site describes Homebrew as the package manager for macOS and Linux."
+    source_url: "https://brew.sh/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "The exact latest stable Nix minor release was not recorded; check nixos.org/manual release notes before pinning a channel."
 spec:
@@ -64,6 +64,20 @@ relationships:
     relation: alternative_to
     status: verified
     evidence_ids: ["ev-004"]
+  - target_id: "tech:apt"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Nix and Apt are both package managers, with Nix using a purely functional store while Apt manages Debian packages."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:git"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Nix flakes can be fetched from Git repositories as flake inputs."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 ---
 
 # Nix

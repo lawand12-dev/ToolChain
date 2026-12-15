@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:verilator"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Verilator"
 aliases: ["Verilator simulator"]
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "Verilator is actively developed and widely used for open-source RTL simulation in C++ testbenches."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {"scheme": "semver", "latest_stable": "5.054", "lts": null, "tracked_majors": []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {"scheme": "semver", "latest_stable": "5.054", "lts": null, "tracked_majors": [{"major": "5", "status": "current", "released_at": null}]}
 fit:
   use_when:
     - statement: "You verify Verilog or SystemVerilog RTL and want fast cycle simulation from a compiled C++ model and testbench."
@@ -41,11 +41,12 @@ fit:
 relationships:
   - {"target_id": "tech:verilog", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Verilator compiles Verilog and SystemVerilog designs into executable C++ simulation models.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:cpp", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Generated simulation models and C++ testbenches are compiled with a C++ compiler.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:systemc", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Verilator can generate SystemC models from Verilog designs for software co-simulation.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Verilator compiles HDL and C++ testbenches into native executables; build only trusted sources and pin the release."}
 evidence:
   - {"id": "ev-001", "claim": "The verilator/verilator repository is the home of Verilator, converting Verilog and SystemVerilog designs into C++ or SystemC models.", "source_url": "https://github.com/verilator/verilator", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Verilator documentation describes verilating designs into C++ models for fast cycle-based simulation and linting.", "source_url": "https://verilator.org/guide/latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies LGPL-3.0-only terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/verilator/verilator/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official LICENSE file in verilator/verilator contains the GNU Lesser General Public License version 3 text.", "source_url": "https://raw.githubusercontent.com/verilator/verilator/master/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 5.054 confirmed via Official Verilator GitHub tags page: newest tag is v5.054, above v5.052 and earlier tags. (accessed 2026-12-12).", "source_url": "https://github.com/verilator/verilator/tags", "source_tier": "tier1_official_primary", "version_scope": "5.054", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Open License section: Verilator is free software under LGPL Version 3 or Perl Artistic License 2.0; site also mentions commercial support contracts (no prices). (accessed 2026-12-12).", "source_url": "https://www.veripool.org/verilator/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:artillery"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "artillery"
 aliases: []
@@ -121,7 +121,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official artilleryio/artillery LICENSE.txt is the Mozilla Public License Version 2.0 text.", source_url: "https://raw.githubusercontent.com/artilleryio/artillery/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "2.0.34", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 473,874 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/artillery", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Artillery site presents Artillery for load testing, scalable Playwright E2E testing, and production monitoring in one toolkit.", source_url: "https://www.artillery.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official artilleryio/artillery releases page publishes the 2.x release history used for tracked majors.", source_url: "https://github.com/artilleryio/artillery/releases", source_tier: "tier1_official_primary", version_scope: "2.x", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official artilleryio/artillery repository is maintained by artilleryio."

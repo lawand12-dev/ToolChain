@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:oceanbase
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "OceanBase"
 aliases: []
@@ -43,13 +43,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: "4.6.0_CE_BP1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "4"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "A distributed SQL database must scale across nodes while keeping strong consistency and MySQL compatibility.", evidence_ids: ["ev-002"]}
@@ -61,6 +64,7 @@ fit:
 relationships:
   - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both expose MySQL-compatible SQL; OceanBase distributes data across nodes while MySQL typically runs as one primary.", evidence_ids: ["ev-002"]}
   - {target_id: tech:tidb, relation: alternative_to, status: conditional, conditions: "Both are distributed MySQL-compatible SQL databases; OceanBase integrates storage and compute differently from TiDB.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "OceanBase also offers a PostgreSQL dialect mode, while PostgreSQL is the single-node upstream relational engine.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -73,7 +77,7 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "OceanBase GitHub repository publishes the distributed database under the Apache License 2.0.", source_url: "https://github.com/oceanbase/oceanbase", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official OceanBase documentation covers deployment, tenants, SQL compatibility, and distributed transactions.", source_url: "https://docs.oceanbase.com/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms oceanbase/oceanbase latest stable version 4.6.0_CE_BP1 (accessed 2026-12-12).","source_url":"https://github.com/oceanbase/oceanbase/releases/tag/v4.6.0_CE_BP1","source_tier":"tier2_registry_advisory","version_scope":"4.6.0_CE_BP1","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official oceanbase/oceanbase release v4.6.0_CE_BP1 publishes OceanBase 4.6.0_CE_BP1.","source_url":"https://github.com/oceanbase/oceanbase/releases/tag/v4.6.0_CE_BP1","source_tier":"tier1_official_primary","version_scope":"4.6.0_CE_BP1","observed_at":"2026-12-15"}
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:oceanbase: pricing.tiers (source: https://docs.oceanbase.com/oceanbase-database/V4.3.1-differences-between-enterprise-edition-and-community-edition).'
     source_url: https://docs.oceanbase.com/oceanbase-database/V4.3.1-differences-between-enterprise-edition-and-community-edition

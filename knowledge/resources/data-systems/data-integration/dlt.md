@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dlt"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "dlt"
 aliases: []
@@ -177,7 +177,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official dlt-hub/dlt LICENSE.txt at 1.33.0 states Apache-2.0 terms.", source_url: "https://github.com/dlt-hub/dlt/blob/1.33.0/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "1.33.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 6,828,888 PyPI downloads last month (pypistats.org); named in agent-framework provider lists (docs.composio.dev).", "source_url": "https://pypistats.org/packages/dlt", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official dlt documentation at dlthub.com/docs covers getting started with dlt and pipeline extraction from REST APIs and SQL databases.", source_url: "https://dlthub.com/docs", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official dlt-hub/dlt release 1.33.0 confirms version 1.33.0.", source_url: "https://github.com/dlt-hub/dlt/releases/tag/1.33.0", source_tier: "tier1_official_primary", version_scope: "1.33.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official dlt-hub/dlt releases page publishes the 1.x release history used for tracked majors."

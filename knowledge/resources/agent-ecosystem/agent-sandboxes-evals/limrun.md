@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:limrun"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Limrun"
 aliases: []
@@ -50,13 +50,16 @@ software_status:
   note: "Hosted service rolls continuously; no pinned service version is recorded here."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "An agent must build (Xcode/Gradle/Bazel) and self-verify mobile/native apps on simulators, emulators, or macOS/Windows VMs."
@@ -77,6 +80,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Limrun provides serverless iOS, Android, macOS and Windows machines for agents to build and test native apps, while Revyl provides cloud devices and builds for iOS, Android, web and macOS testing."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:e2b"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both provide remote compute environments for agents and developers; Limrun offers full device operating-system machines while E2B offers code-execution sandboxes."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:modal"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are serverless compute platforms; Limrun provides complete mobile and desktop OS machines while Modal runs Python functions and containers on demand."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -104,18 +121,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:limrun: links.repository (source: https://github.com/api-evangelist/limrun).'
-    source_url: https://github.com/api-evangelist/limrun
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Limrun documentation covers building and testing mobile applications on cloud machines."
+    source_url: "https://docs.limrun.com/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:limrun: license.spdx (source: https://limrun.com/pricing).'
-    source_url: https://limrun.com/pricing
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official Limrun pricing page lists commercial plans for its serverless cloud machines."
+    source_url: "https://limrun.com/pricing"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Hosted service license recorded as unknown per record policy; proprietary terms were not evaluated."
   - "Exact CLI/API auth token scopes were not pinned here beyond the official auth guide; check docs.limrun.com before automating."

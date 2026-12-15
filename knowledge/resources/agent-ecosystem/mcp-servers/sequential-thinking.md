@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: mcp:sequential-thinking
-record_revision: 1
+record_revision: 2
 kind: mcp_server
 name: Sequential Thinking MCP Server
 aliases:
@@ -52,14 +52,17 @@ software_status:
   note: Reference server in modelcontextprotocol/servers; thought history lasts for the client connection.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: "2.2.1"
   recommended_version: "2.2.1"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: A model benefits from an explicit step-by-step thinking tool for multi-step debugging or planning.
@@ -82,6 +85,20 @@ relationships:
   status: verified
   evidence_ids:
   - ev-001
+- target_id: "tech:cursor"
+  relation: "integrates_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "MCP clients such as Cursor can connect to the Sequential Thinking server for structured reasoning steps."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
+- target_id: "mcp:everything"
+  relation: "works_with"
+  source_version_range: null
+  target_version_range: null
+  conditions: "MCP clients can connect to both the Sequential Thinking server and the Everything reference server over stdio."
+  status: "conditional"
+  evidence_ids: ["ev-001"]
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -101,12 +118,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: unversioned
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: npm package @modelcontextprotocol/server-sequential-thinking latest 2.2.1 observed via registry at check time.
-  source_url: https://registry.npmjs.org/@modelcontextprotocol%2fserver-sequential-thinking
-  source_tier: tier2_registry_advisory
-  version_scope: unversioned
-  observed_at: '2026-12-11'
+- id: "ev-003"
+  claim: "Official package.json for @modelcontextprotocol/server-sequential-thinking in modelcontextprotocol/servers declares version 2.2.1."
+  source_url: "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/sequentialthinking/package.json"
+  source_tier: "tier1_official_primary"
+  version_scope: "2.2.1"
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: "Version and install guidance confirmed from official registry/repository source (accessed 2026-12-12)."
   source_url: https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking

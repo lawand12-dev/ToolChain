@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:zookeeper
-record_revision: 1
+record_revision: 2
 kind: developer_tool
 name: "Apache ZooKeeper"
 aliases: ["ZooKeeper"]
@@ -36,13 +36,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 3.9.7
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "3"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Distributed systems need leader election, membership, and configuration coordination with strong ordering guarantees.", evidence_ids: ["ev-002"]}
@@ -54,6 +57,7 @@ fit:
 relationships:
   - {target_id: tech:etcd, relation: alternative_to, status: conditional, conditions: "Both coordinate distributed systems; ZooKeeper uses znode recipes and sessions while etcd exposes a Raft-backed KV API with watches.", evidence_ids: ["ev-002"]}
   - {target_id: tech:kafka, relation: works_with, status: conditional, conditions: "Kafka historically used ZooKeeper for broker coordination and controller election in ZooKeeper-mode clusters.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:consul, relation: alternative_to, status: conditional, conditions: "Both coordinate distributed services; ZooKeeper uses znodes and sessions while Consul exposes a service registry with health checks.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -66,12 +70,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "Apache ZooKeeper GitHub repository publishes ZooKeeper under the Apache License 2.0.", source_url: "https://github.com/apache/zookeeper", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official ZooKeeper documentation covers ensembles, znodes, sessions, watches, and coordination recipes.", source_url: "https://zookeeper.apache.org/doc/current/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:zookeeper: versions.latest_stable (source: https://zookeeper.apache.org/releases/).'
-    source_url: https://zookeeper.apache.org/releases/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official apache/zookeeper release release-3.9.7 publishes ZooKeeper 3.9.7."
+    source_url: "https://github.com/apache/zookeeper/releases/tag/release-3.9.7"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.9.7"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "ZooKeeper operational guidance for modern deployments and managed offerings was not verified in this record."

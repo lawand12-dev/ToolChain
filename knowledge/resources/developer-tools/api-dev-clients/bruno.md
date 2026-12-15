@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:bruno"
-record_revision: 2
+record_revision: 3
 kind: "developer_tool"
 name: "Bruno"
 aliases: ["usebruno", "bru-cli", "@usebruno/cli"]
@@ -200,12 +200,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-15"
-  - id: ev-010
-    claim: 'Staging draft evidence: relationship requires tech:csv-parse for tech:bruno: npm registry dependencies of @usebruno/cli@4.4.0: csv-parse ^5.5.6 (source: https://registry.npmjs.org/%40usebruno%2Fcli).'
-    source_url: https://registry.npmjs.org/%40usebruno%2Fcli
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-13"
+  - id: "ev-010"
+    claim: "Official usebruno/bruno packages/bruno-cli/package.json at v4.4.0 declares @usebruno/cli under the MIT license."
+    source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-cli/package.json"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.4.0"
+    observed_at: "2026-12-15"
   - id: "ev-011"
     claim: "Official usebruno/bruno packages/bruno-requests/package.json at v4.4.0 declares debug as a dependency of @usebruno/requests."
     source_url: "https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-requests/package.json"

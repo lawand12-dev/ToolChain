@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:did-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "DID Specification (W3C)"
 aliases: ["did-core", "Decentralized Identifiers (DIDs) v1.0"]
@@ -39,12 +39,15 @@ software_status:
   note: "W3C Recommendation, 19 July 2022 (Decentralized Identifiers (DIDs) v1.0); editor's draft and errata continue in the W3C repository."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You implement a DID resolver, DID URL dereferencer, or a new DID method and need the normative syntax, data model, and operations.", evidence_ids: ["ev-001", "ev-002"]}
@@ -59,6 +62,16 @@ relationships:
     relation: works_with
     status: verified
     evidence_ids: ["ev-005"]
+  - target_id: resource:json-schema-specification
+    relation: works_with
+    conditions: "DID documents and related verifiable data are expressed in JSON that can be described and validated with JSON Schema."
+    status: conditional
+    evidence_ids: ["ev-001"]
+  - target_id: resource:openid-connect-specification
+    relation: works_with
+    conditions: "Both define decentralized and federated identity layers; DIDs identify subjects without a central issuer while OpenID Connect builds authentication on OAuth 2.0 providers."
+    status: conditional
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -66,24 +79,24 @@ security:
 evidence:
   - {id: "ev-001", claim: "The W3C Decentralized Identifiers (DIDs) v1.0 Recommendation (19 July 2022) specifies DID syntax, a common data model, core properties, representations, operations, and resolution.", source_url: "https://www.w3.org/TR/did-core/", source_tier: "tier1_official_primary", version_scope: "Decentralized Identifiers (DIDs) v1.0", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The w3c/did-core repository is the W3C specification source for Decentralized Identifier Specification v1.0, linked from the Recommendation feedback/commit history.", source_url: "https://github.com/w3c/did-core", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:did-specification: links.documentation (source: https://github.com/w3c/did).'
-    source_url: https://github.com/w3c/did
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The w3c/did GitHub repository is the W3C Decentralized Identifier Specification repository."
+    source_url: "https://github.com/w3c/did"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:did-specification: license.spdx (source: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official w3c/did-core LICENSE.md states documents in the repository are licensed under the W3C Software and Document License."
+    source_url: "https://raw.githubusercontent.com/w3c/did-core/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with resource:verifiable-credentials for resource:did-specification: DID Core spec privacy considerations cite Verifiable Credentials [VC-DATA-MODEL] as the means to transmit personal data instead of putting it in…'
-    source_url: https://www.w3.org/TR/did/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "The W3C DID specification page references Verifiable Credentials in the DID ecosystem."
+    source_url: "https://www.w3.org/TR/did/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/w3c/did-core). w3c/did-core LICENSE.md states all documents are licensed under the W3C Software and Document License, and the W3C Recommenda…'
     source_url: https://github.com/w3c/did-core

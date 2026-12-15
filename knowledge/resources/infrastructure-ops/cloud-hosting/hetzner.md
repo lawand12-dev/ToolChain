@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:hetzner"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Hetzner Cloud"
 aliases: ["Hetzner"]
@@ -48,13 +48,16 @@ software_status:
   note: "Hosted cloud rolls continuously; the hcloud CLI client is open source, but the cloud service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.72.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "1"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want inexpensive European VMs, private networking, and load balancers managed by API or Terraform without a hyperscaler feature sprawl."
@@ -80,6 +83,13 @@ relationships:
     conditions: "Cloud servers are plain Linux VMs, commonly running Docker/PaaS installs such as Coolify or Dokku."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:digitalocean"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Hetzner Cloud and DigitalOcean are both cloud providers offering virtual servers for hosting applications."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -99,18 +109,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms hetznercloud/cli license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/hetznercloud/cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official hetznercloud/cli LICENSE file states the MIT License terms for the hcloud CLI."
+    source_url: "https://raw.githubusercontent.com/hetznercloud/cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:hetzner: versions.latest_stable (source: https://github.com/hetznercloud/cli/releases/tag/v1.72.1).'
-    source_url: https://github.com/hetznercloud/cli/releases/tag/v1.72.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official hetznercloud/cli release v1.72.1 confirms latest stable version 1.72.1."
+    source_url: "https://github.com/hetznercloud/cli/releases/tag/v1.72.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.72.1"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:hetzner: pricing.tiers (source: https://www.hetzner.com/news/new-cloud-plans/).'
     source_url: https://www.hetzner.com/news/new-cloud-plans/

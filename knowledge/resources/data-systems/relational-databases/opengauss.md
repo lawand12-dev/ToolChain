@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: tech:opengauss
-record_revision: 1
+record_revision: 2
 kind: database_engine
 name: "openGauss"
 aliases: []
@@ -36,13 +36,16 @@ software_status:
   note: null
 verification:
   status: partially_verified
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: semver
   latest_stable: 7.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Applications needing a PostgreSQL-compatible relational database with ACID transactions and SQL standards coverage.", evidence_ids: ["ev-002"]}
@@ -54,6 +57,7 @@ fit:
 relationships:
   - {target_id: tech:postgresql, relation: alternative_to, status: conditional, conditions: "Both are PostgreSQL-lineage relational databases; openGauss develops its own features and ecosystem beyond upstream PostgreSQL.", evidence_ids: ["ev-002"]}
   - {target_id: tech:oceanbase, relation: alternative_to, status: conditional, conditions: "Both target enterprise relational workloads; openGauss is PostgreSQL-compatible while OceanBase focuses on distributed MySQL-compatible deployment.", evidence_ids: ["ev-002"]}
+  - {target_id: tech:mysql, relation: alternative_to, status: conditional, conditions: "Both are open-source relational databases; openGauss follows PostgreSQL lineage while MySQL uses its own server and replication model.", evidence_ids: ["ev-002"]}
 security:
   execution_model: network_service
   osv_ecosystem: null
@@ -66,12 +70,12 @@ lock_in:
 evidence:
   - {id: ev-001, claim: "openGauss server GitHub repository publishes the server under the Mulan PSL v2 license.", source_url: "https://github.com/opengauss/openGauss-server", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
   - {id: ev-002, claim: "Official openGauss documentation covers installation, SQL, vectorized execution, and distributed deployment options.", source_url: "https://docs.opengauss.org/en/docs/latest/", source_tier: tier1_official_primary, version_scope: current, observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:opengauss: versions.latest_stable (source: https://opengauss.org/en/download/?version=all).'
-    source_url: https://opengauss.org/en/download/?version=all
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official openGauss download page lists openGauss 7.0.0 (LTS) among available versions."
+    source_url: "https://opengauss.org/en/download/?version=all"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.0.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable version not verified in this record; versions.latest_stable is intentionally null."
   - "openGauss distributed-mode feature boundaries and commercial support terms were not verified in this record."

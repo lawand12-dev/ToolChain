@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:rstudio"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "RStudio"
 aliases: ["Posit RStudio", "RStudio IDE"]
@@ -44,12 +44,15 @@ software_status:
   note: "Posit's long-standing IDE for R data science, also supporting Python, Quarto, and Shiny workflows in open-source and commercial editions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2026.11.1"
-  tracked_majors: []
+  tracked_majors:
+    - major: "2026"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "Your daily work is R analysis — scripts, notebooks, plots, and packages — and you want an IDE shaped around it.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,7 @@ fit:
 relationships:
   - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are code editors with debugging and terminals; RStudio is purpose-built for R data work, VS Code is a general-purpose editor.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:python", relation: "works_with", conditions: "RStudio integrates Python via reticulate and supports Python notebooks, so R and Python analysis meet in one IDE.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:git", relation: "works_with", conditions: "RStudio integrates Git version control for R projects.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -71,12 +75,12 @@ evidence:
   - {id: "ev-002", claim: "Official RStudio documentation documents RStudio's official product/documentation surface.", source_url: "https://docs.posit.co/ide/user/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Plans section: Open Source Edition listed Free under AGPL v3, and RStudio Desktop Pro described as a commercial license for organizations that cannot use AGPL software; no amount in highlights. (accessed 2026-12-12).", "source_url": "https://posit.co/products/open-source/rstudio", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {"id": "ev-004", "claim": "Latest stable version 2026.11.1 confirmed via Posit RStudio docs landing: 'You are viewing version 2026.11.1. Verify that this is the latest version.' (official repo tag v2026.11.1+204 agrees). (accessed 2026-12-12).", "source_url": "https://docs.posit.co/ide/user/", "source_tier": "tier1_official_primary", "version_scope": "2026.11.1", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:rstudio: license.spdx (source: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING).'
-    source_url: https://raw.githubusercontent.com/rstudio/rstudio/HEAD/COPYING
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official COPYING file in rstudio/rstudio states RStudio is licensed under the AGPLv3 terms included in the file."
+    source_url: "https://raw.githubusercontent.com/rstudio/rstudio/main/COPYING"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: context draft applied to tech:rstudio: pricing.tiers (source: https://posit.co/pricing).'
     source_url: https://posit.co/pricing

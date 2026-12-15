@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dask"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "dask"
 aliases: []
@@ -109,7 +109,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official dask/dask LICENSE.txt is the BSD 3-Clause License text.", source_url: "https://raw.githubusercontent.com/dask/dask/HEAD/LICENSE.txt", source_tier: "tier1_official_primary", version_scope: "2026.11.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,068,215 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/dask", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Dask site presents Dask as parallel Python for fast and easy parallel computing.", source_url: "https://dask.org/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official dask/dask release 2026.11.0 confirms version 2026.11.0.", source_url: "https://github.com/dask/dask/releases/tag/2026.11.0", source_tier: "tier1_official_primary", version_scope: "2026.11.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official dask/dask releases page publishes the 0.x release history used for tracked majors."

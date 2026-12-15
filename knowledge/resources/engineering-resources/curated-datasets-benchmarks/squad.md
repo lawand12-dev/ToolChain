@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:squad"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "SQuAD"
 aliases: ["Stanford Question Answering Dataset", "SQuAD 1.1", "SQuAD 2.0"]
@@ -35,12 +35,15 @@ software_status:
   note: "Canonical extractive-QA benchmark (Rajpurkar et al. 2016); v2.0 additionally tests abstention on unanswerable questions."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You evaluate extractive question answering over a passage with exact-match and F1 span scoring.", evidence_ids: ["ev-001", "ev-002"]}
@@ -52,6 +55,8 @@ fit:
     - {statement: "Large, fixed, exactly scored reading-comprehension set, traded against passage-given extraction that understates retrieval and reasoning difficulty.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:transformers", relation: "works_with", conditions: "Hugging Face datasets load_dataset('squad') mirrors the official JSON; fine-tuning uses the same passage/question/answer fields.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:huggingface", relation: "works_with", conditions: "Hugging Face datasets mirror SQuAD for loading with the same passage, question, and answer fields.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:python", relation: "works_with", conditions: "SQuAD JSON datasets are loaded and scored from Python evaluation code.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "static_reference"
   permissions_required: ["filesystem_read", "dataset_download"]
@@ -60,12 +65,12 @@ evidence:
   - {id: "ev-001", claim: "The official SQuAD repository/explorer provides train and dev JSON for v1.1 (answerable) and v2.0 (adds unanswerable questions) over Wikipedia passages.", source_url: "https://github.com/rajpurkar/SQuAD", source_tier: "tier1_official_primary", version_scope: "v1.1 / v2.0 datasets", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Rajpurkar et al. (arXiv:1606.05250) introduced SQuAD as 100,000+ crowd-sourced questions on Wikipedia articles with span answers.", source_url: "https://arxiv.org/abs/1606.05250", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official SQuAD site offers dataset downloads distributed under CC BY-SA 4.0 (Training Set v2.0 40 MB, Dev Set v2.0 4 MB), per official site page. (accessed 2026-12-12).", "source_url": "https://rajpurkar.github.io/SQuAD-explorer/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:squad: license.spdx (source: https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md).'
-    source_url: https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official rajpurkar/squad Hugging Face dataset README states the dataset is distributed under the CC BY-SA 4.0 license."
+    source_url: "https://huggingface.co/datasets/rajpurkar/squad/raw/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "A single licence expression covering Wikipedia passages, questions, answers, and repository code was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "Cite v1.1 vs v2.0 explicitly; v2.0 includes unanswerable questions scored differently (HasAns/NoAns), so numbers are not interchangeable."

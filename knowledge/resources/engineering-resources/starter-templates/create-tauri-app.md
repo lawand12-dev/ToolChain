@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:create-tauri-app"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "create-tauri-app"
 aliases: ["create tauri app", "tauri scaffolding"]
@@ -35,12 +35,15 @@ software_status:
   note: "Official project generator for Tauri v2 applications across desktop and mobile targets."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 4.8.1
-  tracked_majors: []
+  tracked_majors:
+    - major: "4"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You start a Tauri desktop or mobile app and want the official Rust backend plus frontend template scaffolded for you.", evidence_ids: ["ev-002"]}
@@ -53,6 +56,7 @@ fit:
 relationships:
   - {target_id: "tech:tauri", relation: "requires", conditions: "create-tauri-app scaffolds applications for the Tauri framework and its Rust core.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:rust", relation: "works_with", conditions: "Generated projects include a Rust backend compiled by Cargo and the Rust toolchain.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:electron", relation: "alternative_to", conditions: "create-tauri-app scaffolds Tauri applications while Electron scaffolds applications on Chromium and Node.js.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -60,14 +64,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official tauri-apps/create-tauri-app repository publishes the Tauri project scaffolding CLI and its templates.", source_url: "https://github.com/tauri-apps/create-tauri-app", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Tauri documentation describes creating a project with create-tauri-app and choosing a frontend stack.", source_url: "https://v2.tauri.app/start/create-project/", source_tier: "tier1_official_primary", version_scope: "Tauri v2 docs", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms tauri-apps/create-tauri-app license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/tauri-apps/create-tauri-app/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official tauri-apps/create-tauri-app LICENSE_APACHE-2.0 file states Apache License 2.0 terms for the scaffolding tool.","source_url":"https://raw.githubusercontent.com/tauri-apps/create-tauri-app/dev/LICENSE_APACHE-2.0","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository shows Apache-2.0 and MIT licenses found (MIT or MIT/Apache 2.0 where applicable), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/tauri-apps/create-tauri-app", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:create-tauri-app: versions.latest_stable (source: https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1).'
-    source_url: https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official tauri-apps/create-tauri-app release create-tauri-app-v4.8.1 confirms latest stable version 4.8.1."
+    source_url: "https://github.com/tauri-apps/create-tauri-app/releases/tag/create-tauri-app-v4.8.1"
+    source_tier: "tier1_official_primary"
+    version_scope: "4.8.1"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for the generator and generated templates was not pinned for this record on 2026-12-11; confirm in the repository LICENSE files."
   - "Latest stable release number and template option list were not pinned for this record; check the generator help for your version."

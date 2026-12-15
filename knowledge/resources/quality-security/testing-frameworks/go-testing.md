@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:go-testing"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Go standard testing"
 aliases: ["package testing", "go test"]
@@ -39,13 +39,16 @@ software_status:
   note: "Built into every Go toolchain; `go test` discovers Test, Benchmark, Example, and Fuzz functions by naming convention."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 1.26.12
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "A Go module needs unit tests, benchmarks, examples, or fuzz targets without adding any test dependency."
@@ -62,6 +65,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "The testing package ships with the Go toolchain and is run by `go test`."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:testify"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Testify provides assertions and suites that run under the standard go test command."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "go test commands run as steps in GitHub Actions workflows for Go projects."
     status: "conditional"
     evidence_ids: ["ev-002"]
 security:
@@ -83,18 +100,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:go-testing: links.repository (source: https://github.com/golang/go).'
-    source_url: https://github.com/golang/go
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official golang/go repository contains the Go toolchain source including the standard testing package."
+    source_url: "https://github.com/golang/go"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:go-testing: versions.latest_stable (source: https://go.dev/dl/).'
-    source_url: https://go.dev/dl/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official Go downloads page lists go1.26.12 among current Go releases."
+    source_url: "https://go.dev/dl/"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.26.12"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable Go version was not pinned in this entry; check go.dev releases before pinning a toolchain."
   - "Newer testing additions (for example synctest helpers) vary by Go release and need per-version verification."

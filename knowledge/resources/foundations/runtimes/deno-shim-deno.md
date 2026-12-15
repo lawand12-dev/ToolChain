@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:deno-shim-deno"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "@deno/shim-deno"
 aliases: []
@@ -47,7 +47,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official denoland/node_shims packages/shim-deno/package.json lists @deno/shim-deno version 0.19.2 under the MIT license.", source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json", source_tier: "tier1_official_primary", version_scope: "0.19.2", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 706,497 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/@deno%2Fshim-deno", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official denoland/node_shims packages/shim-deno/package.json lists which ^4.0.0 as a dependency of @deno/shim-deno.", source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json", source_tier: "tier1_official_primary", version_scope: "0.19.2", observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: The repository provides shims for the Deno namespace that are useful for running Deno-first programs on Node.", "source_url": "https://github.com/denoland/node_deno_shims", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official denoland/node_shims packages/shim-deno/package.json defines the CJS entry point for @deno/shim-deno through its main ./dist/index.cjs field.", source_url: "https://github.com/denoland/node_shims/blob/HEAD/packages/shim-deno/package.json", source_tier: "tier1_official_primary", version_scope: "0.19.2", observed_at: "2026-12-15"}
   - id: "ev-005"

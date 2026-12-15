@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ecos"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "eCos"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: "maintenance"
   replaced_by: null
   note: "eCos development continues on Sourceware at a slow, mature pace."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "3.0", lts: null, tracked_majors: [{major: "3", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build embedded firmware needing a mature configurable RTOS with networking on supported microcontrollers."
@@ -40,23 +40,24 @@ fit:
 relationships:
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a smaller alternative RTOS where eCos's networking and configurability are not needed.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr is a modern alternative RTOS with broader current board and driver support.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:threadx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "eCos and ThreadX are both real-time operating systems for embedded targets.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Firmware runs with hardware privileges on-device; audit eCos packages and enable the strongest available application isolation."}
 evidence:
   - {"id": "ev-001", "claim": "The eCos project site on Sourceware presents eCos as an open-source RTOS for embedded systems.", "source_url": "https://ecos.sourceware.org/", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "eCos documentation describes the eCos kernel, packages, and configuration system for embedded targets.", "source_url": "https://ecos.sourceware.org/docs-latest/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official site: eCos license version 2.0 approved/listed by the Open Source Initiative and conforms to the Open Source Definition; no price stated. (accessed 2026-12-12).", "source_url": "https://ecos.sourceware.org/", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ecos: license.spdx (source: https://ecos.sourceware.org/legal.html).'
-    source_url: https://ecos.sourceware.org/legal.html
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official eCos legal page describes eCos licensing conditions and links the eCos License Overview."
+    source_url: "https://ecos.sourceware.org/legal.html"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:ecos: versions.latest_stable (source: https://ecos.sourceware.org/getstart.html).'
-    source_url: https://ecos.sourceware.org/getstart.html
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official eCos getting started page references the pre-built eCos 3.0 host tools for 32-bit Linux."
+    source_url: "https://ecos.sourceware.org/getstart.html"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "No SPDX identifier was recorded: eCos licensing uses GPL terms with a linking exception that varies by component."
   - "The exact latest eCos release and the target board support you need were not recorded."

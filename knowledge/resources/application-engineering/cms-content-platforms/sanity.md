@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:sanity"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Sanity"
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 7.0.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "7"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You want hosted structured content with GROQ queries, live preview, and a React-based Studio you can customize.", evidence_ids: ["ev-002"]}
@@ -57,6 +60,8 @@ fit:
     - {statement: "Sanity removes CMS operations, but content lives in a hosted content lake with vendor-specific GROQ querying.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:nextjs", relation: "works_with", status: "conditional", conditions: "Sanity client and Studio packages are commonly embedded in Next.js applications for content retrieval and preview.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:strapi", relation: "alternative_to", status: "conditional", conditions: "Both are headless content platforms with APIs and studios; Sanity provides a hosted content lake and GROQ while Strapi is a self-hosted Node.js CMS.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:contentful", relation: "alternative_to", status: "conditional", conditions: "Both are hosted headless CMS platforms; Sanity uses GROQ and a real-time content lake while Contentful uses its REST and GraphQL content APIs.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -66,13 +71,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Sanity describes its hosted content platform on the official Sanity site; the hosted service is proprietary, so no single SPDX licence expression applies to it.", source_url: "https://www.sanity.io", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Sanity documentation covers the content lake, GROQ, datasets, the Studio, client libraries, and real-time listeners.", source_url: "https://www.sanity.io/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sanity-io/sanity license MIT (accessed 2026-12-12).","source_url":"https://github.com/sanity-io/sanity/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:sanity: versions.latest_stable (source: https://github.com/sanity-io/sanity/releases/tag/v7.0.0).'
-    source_url: https://github.com/sanity-io/sanity/releases/tag/v7.0.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official sanity-io/sanity LICENSE file states the MIT license terms.", "source_url": "https://raw.githubusercontent.com/sanity-io/sanity/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official sanity-io/sanity release v7.0.0 confirms Sanity version 7.0.0."
+    source_url: "https://github.com/sanity-io/sanity/releases/tag/v7.0.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "7.0.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:sanity: pricing.tiers (source: https://www.sanity.io/pricing).'
     source_url: https://www.sanity.io/pricing

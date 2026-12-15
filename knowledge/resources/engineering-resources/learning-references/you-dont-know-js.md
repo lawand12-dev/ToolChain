@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:you-dont-know-js"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "You Don't Know JS (book series)"
 aliases: ["You Don't Know JS", "YDKJS", "You-Dont-Know-JS"]
@@ -35,12 +35,15 @@ software_status:
   note: "Book series on the JavaScript language (2 published editions per the repository description), published openly in Markdown."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You already write JavaScript syntax but want deep understanding of scope, closures, this/prototypes, types, and async behaviour.", evidence_ids: ["ev-001"]}
@@ -52,6 +55,8 @@ fit:
     - {statement: "Unusually deep, mechanism-first explanations by a single expert voice, traded against dense long-form reading and overlapping editions to choose between.", evidence_ids: ["ev-001"]}
 relationships:
   - {target_id: "resource:javascript-info", relation: "alternative_to", conditions: "Both are JavaScript learning references; You Don't Know JS dives into language mechanisms as books, while JavaScript.info is a sequenced interactive textbook.", status: "verified", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:the-odin-project", relation: "alternative_to", conditions: "Both are free JavaScript learning paths; You Don't Know JS is a book series on language mechanisms while The Odin Project is a project-based web development curriculum.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:nodejs", relation: "works_with", conditions: "The JavaScript language mechanisms covered in the books apply directly to programming Node.js applications.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -59,18 +64,18 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official getify/You-Dont-Know-JS repository publishes Kyle Simpson's book series (2 published editions) on the JavaScript language.", source_url: "https://github.com/getify/You-Dont-Know-JS", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-002", "claim": "Official pricing page states: Repo states the books can be read online entirely for free and are licensed CC BY-NC-ND 4.0, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/getify/You-Dont-Know-JS", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:you-dont-know-js: links.documentation (source: https://github.com/getify/You-Dont-Know-JS).'
-    source_url: https://github.com/getify/You-Dont-Know-JS
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official getify/You-Dont-Know-JS repository publishes the You Don't Know JS book series."
+    source_url: "https://github.com/getify/You-Dont-Know-JS"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:you-dont-know-js: license.spdx (source: https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt).'
-    source_url: https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official getify/You-Dont-Know-JS LICENSE.txt states the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International terms."
+    source_url: "https://raw.githubusercontent.com/getify/You-Dont-Know-JS/HEAD/LICENSE.txt"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence/access terms vary by edition and format and were not pinned for this record on 2026-12-11; confirm in the repository before redistributing book text."
   - "Which edition's book titles/order to follow was not pinned for this record; check the repository contents for the edition you read."

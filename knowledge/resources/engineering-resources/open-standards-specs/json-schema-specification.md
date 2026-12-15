@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:json-schema-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "JSON Schema Specification"
 aliases: ["json schema", "json-schema-spec"]
@@ -40,12 +40,15 @@ software_status:
   note: "Widely implemented JSON validation standard; core/output vocabularies evolve across numbered drafts/releases."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "2020-12"
-  tracked_majors: []
+  tracked_majors:
+  - major: "2020"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You validate JSON instance structure (types, required fields, ranges, formats) against a declared schema at runtime.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,16 @@ relationships:
     relation: works_with
     status: unknown
     evidence_ids: ["ev-005"]
+  - target_id: tech:zod
+    relation: works_with
+    conditions: "Both validate structured data at runtime; JSON Schema uses declarative schemas while Zod defines TypeScript-first schemas in code."
+    status: conditional
+    evidence_ids: ["ev-002"]
+  - target_id: resource:openapi-specification
+    relation: works_with
+    conditions: "JSON Schema vocabularies are used to describe data structures in OpenAPI documents and related schemas."
+    status: conditional
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -67,14 +80,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official json-schema-org/json-schema-spec repository publishes the JSON Schema specification documents.", source_url: "https://github.com/json-schema-org/json-schema-spec", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official JSON Schema specification page describes JSON Schema as a vocabulary for validating JSON document structure.", source_url: "https://json-schema.org/specification", source_tier: "tier1_official_primary", version_scope: "current spec", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies BSD-3-Clause terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/json-schema-org/json-schema-spec/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official json-schema-org/json-schema-spec LICENSE file states BSD-3-Clause redistribution terms.", "source_url": "https://raw.githubusercontent.com/json-schema-org/json-schema-spec/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 2020-12 confirmed via Official JSON Schema specification page: 'The current version is 2020-12' (previous version 2019-09). (accessed 2026-12-12).", "source_url": "https://json-schema.org/specification", "source_tier": "tier1_official_primary", "version_scope": "2020-12", "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with tech:ajv for resource:json-schema-specification: Official JSON Schema Tools page lists ajv under its validator tooling table: section ''JSON Schema Tooling > Validator'', row ''| ajv | JavaScript | ... | MIT |'' -…'
-    source_url: https://json-schema.org/tools
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official JSON Schema tools page lists ajv in its validator tooling table."
+    source_url: "https://json-schema.org/tools"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/json-schema-org/json-schema-spec). json-schema-org/json-schema-spec LICENSE permits redistribution and use in source and binary forms under…'
     source_url: https://github.com/json-schema-org/json-schema-spec

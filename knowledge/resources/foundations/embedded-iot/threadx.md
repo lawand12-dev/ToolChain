@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:threadx"
-record_revision: 1
+record_revision: 2
 kind: "runtime_toolchain"
 name: "ThreadX"
 aliases: []
@@ -26,8 +26,8 @@ software_status:
   state: "active"
   replaced_by: null
   note: "ThreadX was formerly Azure RTOS and is now maintained as an Eclipse project."
-verification: {status: partially_verified, last_verified_at: '2026-12-11', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "6.5.2.202603b_rel", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "6.5.2.202603b_rel", lts: null, tracked_majors: [{major: "6", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You build deeply embedded products and want a proven small-footprint RTOS with NetX and USB middleware."
@@ -41,11 +41,12 @@ fit:
 relationships:
   - {"target_id": "tech:freertos", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "FreeRTOS is a smaller alternative kernel where ThreadX middleware is not needed.", "status": "verified", "evidence_ids": ["ev-002"]}
   - {"target_id": "tech:zephyr", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Zephyr provides a broader modern RTOS alternative for constrained multi-vendor devices.", "status": "verified", "evidence_ids": ["ev-002"]}
+  - {"target_id": "tech:nuttx", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "NuttX is another RTOS alternative for constrained embedded devices where ThreadX middleware is not needed.", "status": "conditional", "evidence_ids": ["ev-002"]}
 security: {"execution_model": "local_code", "osv_ecosystem": null, "openssf_scorecard": null, "permissions_required": ["filesystem_read_write"], "trust_notes": "Firmware runs with full device privileges; audit NetX/USBX configuration and pin ThreadX releases for security updates."}
 evidence:
   - {"id": "ev-001", "claim": "The eclipse-threadx/threadx repository LICENSE states ThreadX is distributed under the MIT license.", "source_url": "https://github.com/eclipse-threadx/threadx/blob/master/LICENSE.txt", "source_tier": "tier1_official_primary", "version_scope": "all", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "Eclipse ThreadX documentation describes ThreadX as a real-time operating system for deeply embedded applications.", "source_url": "https://eclipse.dev/threadx/", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms eclipse-threadx/threadx latest stable version 6.5.2.202603b_rel (accessed 2026-12-12).","source_url":"https://github.com/eclipse-threadx/threadx/releases/tag/v6.5.2.202603b_rel","source_tier":"tier2_registry_advisory","version_scope":"6.5.2.202603b_rel","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official eclipse-threadx/threadx release v6.5.2.202603b_rel publishes ThreadX 6.5.2.202603b_rel.","source_url":"https://github.com/eclipse-threadx/threadx/releases/tag/v6.5.2.202603b_rel","source_tier":"tier1_official_primary","version_scope":"6.5.2.202603b_rel","observed_at":"2026-12-15"}
 unknowns:
   - "The exact latest ThreadX release minor was not recorded; check eclipse.dev/threadx before pinning a version."
   - "Licensing was recorded for the kernel repository; individual middleware components should be checked separately."

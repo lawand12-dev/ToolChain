@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:class-validator"
-record_revision: 4
+record_revision: 5
 kind: "library"
 name: "class-validator"
 aliases: []
@@ -50,7 +50,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official typestack/class-validator package.json lists class-validator version 0.15.1 under the MIT license.", source_url: "https://github.com/typestack/class-validator/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "0.15.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 19,657,630 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/class-validator", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official class-validator README describes decorator and non-decorator based validation working on browser and Node.js platforms.", source_url: "https://github.com/typestack/class-validator/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {"id": "ev-003", "claim": "works_with tie to tech:nodejs documented: class-validator states it works on both browser and node.js platforms for decorator-based validation.", "source_url": "https://github.com/typestack/class-validator", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
   - {id: "ev-004", claim: "Official typestack/class-validator package.json defines CJS and ESM entry points for class-validator through its main ./cjs/index.js and module ./esm5/index.js fields.", source_url: "https://github.com/typestack/class-validator/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "0.15.1", observed_at: "2026-12-15"}
   - id: "ev-005"

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:tau-bench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "τ-bench"
 aliases: ["tau-bench", "tau bench"]
@@ -35,12 +35,15 @@ software_status:
   note: "Tool-agent-user interaction benchmark with simulated users, domain policies, tools, and database-state checks."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You evaluate conversational agents that must use tools, follow domain policy, and complete tasks with a simulated user.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,8 @@ fit:
     - {statement: "End-to-end task success under policy constraints, traded against simulator-model sensitivity and run cost.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:python", relation: "works_with", conditions: "tau-bench environments, agents, and evaluators are implemented in Python.", status: "verified", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:swe-bench", relation: "alternative_to", conditions: "Both are benchmarks for AI agents; tau-bench simulates customer-service tool conversations while SWE-bench evaluates coding tasks in repositories.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "resource:squad", relation: "alternative_to", conditions: "Both are evaluation benchmarks; tau-bench scores multi-turn tool use against database state while SQuAD scores extractive answer spans.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_write"]
@@ -59,7 +64,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official sierra-research/tau-bench repository publishes the tau-bench tool-agent-user interaction benchmark environments and evaluation code.", source_url: "https://github.com/sierra-research/tau-bench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The tau-bench paper describes benchmarking tool-agent-user interaction in real-world domains.", source_url: "https://arxiv.org/abs/2406.12045", source_tier: "tier1_official_primary", version_scope: "paper", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms sierra-research/tau-bench license MIT (accessed 2026-12-12).","source_url":"https://github.com/sierra-research/tau-bench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official LICENSE file in sierra-research/tau-bench states the MIT License terms.","source_url":"https://raw.githubusercontent.com/sierra-research/tau-bench/main/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license (LICENSE file present), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/sierra-research/tau-bench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:
   - "Exact licence expression for code and task data was not pinned for this record on 2026-12-11; confirm in the repository before redistributing tasks."

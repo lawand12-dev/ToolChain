@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:bigcodebench"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "BigCodeBench"
 aliases: ["BigCodeBench benchmark"]
@@ -38,12 +38,15 @@ software_status:
   note: "GitHub marks the official repository archived and read-only (2026-07-20); remote evaluation is offered via the project evaluator endpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.2.4
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You evaluate whether LLMs can solve practical function-level Python tasks that require composing diverse library calls, not toy algorithmic prompts.", evidence_ids: ["ev-001"]}
@@ -55,6 +58,8 @@ fit:
     - {statement: "Richer, more realistic library-use tasks than HumanEval-style prompts, traded against evaluator-backend variance and an archived upstream repository.", evidence_ids: ["ev-001"]}
 relationships:
   - {target_id: "resource:humaneval", relation: "alternative_to", conditions: "BigCodeBench keeps the HumanEval-like function-level shape but uses much more complex instructions and diverse function calls.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:bfcl", relation: "alternative_to", conditions: "Both are code benchmarks with executable evaluation; BigCodeBench tests complex function-level generation while BFCL tests function calling.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "resource:terminal-bench", relation: "alternative_to", conditions: "Both evaluate model-generated work with automated scoring; BigCodeBench focuses on function-level code tasks while Terminal-Bench tests full terminal-agent workflows.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -63,20 +68,20 @@ security:
   trust_notes: "Evaluation executes model-generated code; run it in a sandbox with no credentials, and note the official repository is archived/read-only."
 evidence:
   - {id: "ev-001", claim: "The official bigcode-project/bigcodebench repository defines BigCodeBench as function-level tasks with complex instructions and diverse function calls, with remote evaluation.", source_url: "https://github.com/bigcode-project/bigcodebench", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-002","claim":"GitHub latest release confirms bigcode-project/bigcodebench license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/bigcode-project/bigcodebench/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-002", "claim": "Official bigcode-project/bigcodebench LICENSE file states the Apache-2.0 license terms.", "source_url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-003", "claim": "Official pricing page states: Official repository is listed under the Apache-2.0 license, per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/bigcode-project/bigcodebench", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:bigcodebench: links.documentation (source: https://github.com/bigcode-project/bigcodebench).'
-    source_url: https://github.com/bigcode-project/bigcodebench
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official bigcode-project/bigcodebench repository publishes the BigCodeBench dataset tasks and evaluation harness."
+    source_url: "https://github.com/bigcode-project/bigcodebench"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:bigcodebench: versions.latest_stable (source: https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4).'
-    source_url: https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official bigcode-project/bigcodebench release v0.2.4 confirms BigCodeBench version 0.2.4."
+    source_url: "https://github.com/bigcode-project/bigcodebench/releases/tag/v0.2.4"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.2.4"
+    observed_at: "2026-12-15"
 unknowns:
   - "A licence expression covering benchmark code, task data, and tests was not pinned in this record; confirm terms in the repository before redistributing data."
   - "The official repository was archived (read-only) in 2026; confirm which dataset mirror and evaluator endpoint remain authoritative for your run."

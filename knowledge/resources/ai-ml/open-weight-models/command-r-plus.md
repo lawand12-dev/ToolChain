@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: tech:command-r-plus
-record_revision: 1
+record_revision: 2
 kind: ai_model
 name: Cohere Command R+
 aliases:
@@ -57,13 +57,16 @@ software_status:
   note: HF weights CC-BY-NC-4.0; Cohere API alias deprecated 2025-09-15, 08-2024 refresh successor.
 verification:
   status: verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 90
 versions:
   scheme: unversioned
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
   - statement: You need a 128K-context RAG/tool-use checkpoint for non-commercial research or prototyping.
@@ -87,6 +90,20 @@ relationships:
   status: verified
   evidence_ids:
     - ev-004
+- target_id: "tech:llama"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Command R+ and Llama models are both large language models used for retrieval and tool-use workloads."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
+- target_id: "tech:qwen"
+  relation: "alternative_to"
+  source_version_range: null
+  target_version_range: null
+  conditions: "Command R+ and Qwen models are both large language models used in retrieval-augmented generation applications."
+  status: "conditional"
+  evidence_ids: ["ev-002"]
 security:
   execution_model: local_code
   osv_ecosystem: null
@@ -114,12 +131,12 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-12'
-- id: ev-004
-  claim: 'Staging draft evidence: relationship draft applied to tech:command-r-plus: works_with -> tech:cohere-api (source: https://docs.cohere.com/docs/models). Cohere models docs table lists Live model command-r-plus-08-2024 ("update of the Command R+ model") served…'
-  source_url: https://docs.cohere.com/docs/models
-  source_tier: tier2_registry_advisory
+- id: "ev-004"
+  claim: "Official Cohere model documentation lists command-r-plus-08-2024 as a Live model delivered in August 2024 through the Cohere API."
+  source_url: "https://docs.cohere.com/docs/models"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
 unknowns:
 - HF checkpoint files return 401 unauthenticated, so config-level fields come from Cohere's official docs table (128k/4k for both R+ variants).
 - Original command-r-plus API alias deprecated 2025-09-15 per Cohere docs; HF weights remain the artifact recorded here.

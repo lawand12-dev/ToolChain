@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:spdx-license-ids"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "spdx-license-ids"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the npm registry at version 3.0.24 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "3.0.24", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "3.0.24", lts: null, tracked_majors: [{major: "3", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You are working on a npm project and need: A list of SPDX license identifiers."
@@ -42,34 +42,60 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: "tech:spdx-expression-parse"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "spdx-expression-parse parses SPDX license expressions whose identifiers come from SPDX license lists such as spdx-license-ids."
+    status: "conditional"
+    evidence_ids: ["ev-007", "ev-005"]
+  - target_id: "tech:spdx-correct"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "spdx-correct loads and processes the spdx-license-ids package when correcting license expressions."
+    status: "verified"
+    evidence_ids: ["ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "npm registry lists spdx-license-ids version 3.0.24 under license CC0-1.0 (accessed 2026-12-12).", "source_url": "https://registry.npmjs.org/spdx-license-ids", "source_tier": "tier2_registry_advisory", "version_scope": "3.0.24", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 66,593,783 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/spdx-license-ids", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:spdx-license-ids: maintainer.name, maintainer.type, maintainer.url (source: https://github.com/jslicense/spdx-license-ids).'
-    source_url: https://github.com/jslicense/spdx-license-ids
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official jslicense/spdx-license-ids package.json lists spdx-license-ids version 3.0.24 under the CC0-1.0 license.", source_url: "https://github.com/jslicense/spdx-license-ids/blob/HEAD/package.json", source_tier: "tier1_official_primary", version_scope: "3.0.24", observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official spdx-license-ids README describes the package as a list of SPDX license identifiers with a Node.js API returning license IDs.", source_url: "https://github.com/jslicense/spdx-license-ids/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-003"
+    claim: "Official jslicense/spdx-license-ids repository contains the SPDX license identifier list as index.json data."
+    source_url: "https://github.com/jslicense/spdx-license-ids"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: spec backfilled from official docs/README (source: https://github.com/jslicense/spdx-license-ids). npm registry spdx-license-ids@3.0.24 (main/types/exports inspected) plus README for jslicense/spdx-license-ids describing “A list of S…'
     source_url: https://github.com/jslicense/spdx-license-ids
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship works_with resource:spdx-specification for tech:spdx-license-ids: README heading ''# spdx-license-ids'' + ''A list of [SPDX license](https://spdx.org/licenses/) identifiers'' (source:…'
-    source_url: https://raw.githubusercontent.com/jslicense/spdx-license-ids/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official spdx-license-ids README describes the package as a list of SPDX license identifiers linking to the SPDX licenses list."
+    source_url: "https://raw.githubusercontent.com/jslicense/spdx-license-ids/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-006
     claim: 'Staging draft evidence: summary enriched from official page (source: https://github.com/jslicense/spdx-license-ids). README: ''A list of SPDX license identifiers'' and the Node.js API returns all license IDs except for the currently deprecated ones.'
     source_url: https://github.com/jslicense/spdx-license-ids
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
+  - id: "ev-007"
+    claim: "Official jslicense/spdx-expression-parse.js repository parses SPDX license expression strings into constituent license terms."
+    source_url: "https://github.com/jslicense/spdx-expression-parse.js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official jslicense/spdx-correct.js README states the package loads and processes the spdx-license-ids package."
+    source_url: "https://github.com/jslicense/spdx-correct.js"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 maintainer:

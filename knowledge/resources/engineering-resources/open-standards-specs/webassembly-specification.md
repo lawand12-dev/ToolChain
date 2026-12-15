@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:webassembly-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "WebAssembly specification"
 aliases: ["WebAssembly", "Wasm spec", "WebAssembly spec"]
@@ -39,12 +39,15 @@ software_status:
   note: "Core WebAssembly specification with reference interpreter and official test suite, published in formatted form online."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "3.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: "3"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You implement or embed a WebAssembly engine, compiler target, or validator and must match validation and execution semantics.", evidence_ids: ["ev-001"]}
@@ -56,6 +59,8 @@ fit:
     - {statement: "Portable, formally specified bytecode with conformance tests, traded against host-interface gaps that embedding specifications must fill.", evidence_ids: ["ev-001", "ev-002"]}
 relationships:
   - {target_id: "tech:wasmtime", relation: "works_with", conditions: "Wasmtime is a runtime that executes WebAssembly modules; module producers/validators target the core specification semantics.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:nodejs", relation: "integrates_with", conditions: "Node.js embeds a WebAssembly engine that executes modules conforming to the core specification.", status: "conditional", evidence_ids: ["ev-001"]}
+  - {target_id: "tech:wasmer", relation: "works_with", conditions: "Wasmer is a WebAssembly runtime that executes modules targeting the core specification semantics.", status: "conditional", evidence_ids: ["ev-001"]}
 security:
   execution_model: "static_reference"
   permissions_required: []
@@ -65,12 +70,12 @@ evidence:
   - {id: "ev-002", claim: "The formatted core specification defines structure, types, instructions, validation, execution, and binary/text formats for WebAssembly.", source_url: "https://webassembly.github.io/spec/core/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 3.0 confirmed via Official WebAssembly core specification page header: 'WebAssembly 3.0 (2026-12-11)' / 'Release 3.0'; repo tag wg-3.0. (accessed 2026-12-12).", "source_url": "https://webassembly.github.io/spec/core/", "source_tier": "tier1_official_primary", "version_scope": "3.0", "observed_at": "2026-12-12"}
   - {"id":"ev-004","claim":"Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/WebAssembly/spec). WebAssembly/spec LICENSE fetched via GitHub MCP is the Apache License, and the official spec site offers browser and PDF…","source_url":"https://github.com/WebAssembly/spec","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-14"}
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to resource:webassembly-specification: license.spdx (source: https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE).'
-    source_url: https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official LICENSE file in WebAssembly/spec directs readers to per-directory licence files, including the W3C Software and Document Notice and License for document/ and specification/."
+    source_url: "https://raw.githubusercontent.com/WebAssembly/spec/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact licence expression for specification text, reference interpreter, and tests was not pinned for this record on 2026-12-11; confirm in the repository before redistributing spec text."
   - "Latest stable specification version was not pinned for this record; declare the WebAssembly version your producers and runtimes target."

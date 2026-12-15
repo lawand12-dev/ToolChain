@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:warp"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Warp Terminal"
 aliases: ["Warp", "Warp terminal AI"]
@@ -44,12 +44,15 @@ software_status:
   note: "Commercial terminal product from Warp; the client codebase is published publicly under mixed licences alongside paid service plans."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.2026.06.03.09.49.stable_00"
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You want a graphical terminal where command output is organised into blocks you can search, copy, and share.", evidence_ids: ["ev-002"]}
@@ -62,6 +65,7 @@ fit:
 relationships:
   - {target_id: "tech:alacritty", relation: "alternative_to", conditions: "Both are GPU terminal emulators; Warp adds blocks and AI assistance as a service, Alacritty is a minimal local-only emulator.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:wezterm", relation: "alternative_to", conditions: "Both are modern cross-platform terminals; WezTerm is a local Lua-configured emulator/multiplexer, Warp is a GUI product with AI features.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are developer-facing terminal and editing environments; Warp focuses on terminal blocks while VS Code is a graphical editor with an integrated terminal.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -69,7 +73,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Warp's official site presents Warp Terminal as an agent-ready terminal with block-based output; the public client repository carries mixed licence terms.", source_url: "https://www.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Warp documentation documents Warp Terminal's official product/documentation surface.", source_url: "https://docs.warp.dev/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms warpdotdev/warp latest stable version 0.2026.06.03.09.49.stable_00 and license AGPL-3.0 (accessed 2026-12-12).","source_url":"https://github.com/warpdotdev/warp/releases/tag/v0.2026.06.03.09.49.stable_00","source_tier":"tier2_registry_advisory","version_scope":"0.2026.06.03.09.49.stable_00","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official warpdotdev/warp release v0.2026.06.03.09.49.stable_00 publishes Warp 0.2026.06.03.09.49.stable_00.","source_url":"https://github.com/warpdotdev/warp/releases/tag/v0.2026.06.03.09.49.stable_00","source_tier":"tier1_official_primary","version_scope":"0.2026.06.03.09.49.stable_00","observed_at":"2026-12-15"}
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:warp: pricing.tiers (source: https://www.warp.dev/pricing).'
     source_url: https://www.warp.dev/pricing

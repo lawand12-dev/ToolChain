@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:fly-io"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Fly.io"
 aliases: []
@@ -72,13 +72,16 @@ software_status:
   note: "Hosted platform continuously updated; flyctl is the open-source CLI client."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.5.33
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "You run containerised APIs, full-stack apps, or background workloads and want them deployed close to users without operating Kubernetes or VMs."
@@ -97,6 +100,20 @@ relationships:
     conditions: "Fly builds and deploys OCI container images; Dockerfiles are the normal packaging format."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:render"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are cloud platforms for deploying containerized applications; Fly.io deploys globally on Machines while Render provides managed web services and static sites."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:heroku"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are platform-as-a-service hosts for applications; Fly.io runs OCI containers on its global Machines platform while Heroku uses dynos and buildpacks."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -116,18 +133,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms superfly/flyctl license Apache-2.0 (accessed 2026-12-12)."
-    source_url: https://github.com/superfly/flyctl/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official superfly/flyctl LICENSE file states the Apache-2.0 license terms."
+    source_url: "https://raw.githubusercontent.com/superfly/flyctl/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:fly-io: versions.latest_stable (source: https://github.com/superfly/flyctl/releases/tag/v0.5.33).'
-    source_url: https://github.com/superfly/flyctl/releases/tag/v0.5.33
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official superfly/flyctl release v0.5.33 confirms flyctl version 0.5.33."
+    source_url: "https://github.com/superfly/flyctl/releases/tag/v0.5.33"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.5.33"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:fly-io: pricing.tiers (source: https://fly.io/pricing/).'
     source_url: https://fly.io/pricing/

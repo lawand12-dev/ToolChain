@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:webauthn-specification"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "WebAuthn (W3C)"
 aliases: ["webauthn", "web authentication specification"]
@@ -39,12 +39,12 @@ software_status:
   note: "Level 2 is the widely deployed Recommendation; Level 3 work continues in the W3C repository behind the TR page."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors: [{"major": "0", "status": "current", "released_at": null}]
 fit:
   use_when:
     - {statement: "You implement passwordless sign-in or passkeys and need the normative browser and authenticator ceremonies.", evidence_ids: ["ev-002"]}
@@ -63,6 +63,13 @@ relationships:
     relation: works_with
     status: conditional
     evidence_ids: ["ev-007"]
+  - target_id: "tech:auth0"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Auth0 passwordless authentication includes passkeys and WebAuthn biometrics built on the WebAuthn ceremonies."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security:
   execution_model: "static_reference"
   permissions_required: ["browser_credential_api"]
@@ -70,36 +77,42 @@ security:
 evidence:
   - {id: "ev-001", claim: "The w3c/webauthn repository is the W3C Web Authentication specification source for the browser credential ceremonies.", source_url: "https://github.com/w3c/webauthn", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The W3C Technical Report page publishes the Web Authentication specification defining create and get credential operations.", source_url: "https://www.w3.org/TR/webauthn/", source_tier: "tier1_official_primary", version_scope: "current TR", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to resource:webauthn-specification: links.documentation (source: https://github.com/w3c/webauthn).'
-    source_url: https://github.com/w3c/webauthn
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official W3C Web Authentication editor's draft is published at w3c.github.io/webauthn/ as Web Authentication Level 3."
+    source_url: "https://w3c.github.io/webauthn/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to resource:webauthn-specification: license.spdx (source: https://raw.githubusercontent.com/w3c/webauthn/HEAD/LICENSE.md).'
-    source_url: https://raw.githubusercontent.com/w3c/webauthn/HEAD/LICENSE.md
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-004"
+    claim: "Official w3c/webauthn LICENSE.md states all documents in the repository are licensed under the W3C Document License."
+    source_url: "https://raw.githubusercontent.com/w3c/webauthn/HEAD/LICENSE.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/w3c/webauthn). w3c/webauthn LICENSE.md states all documents in the repository are licensed under the W3C Document License.'
     source_url: https://github.com/w3c/webauthn
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-14'
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship works_with tech:simplewebauthn-server for resource:webauthn-specification: Search-driven official SimpleWebAuthn docs: ''The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work…'
-    source_url: https://simplewebauthn.dev/docs/
-    source_tier: tier2_registry_advisory
+  - id: "ev-006"
+    claim: "Official SimpleWebAuthn documentation describes @simplewebauthn/server and @simplewebauthn/browser as complimentary libraries for incorporating WebAuthn into a website."
+    source_url: "https://simplewebauthn.dev/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship works_with tech:simplewebauthn-browser for resource:webauthn-specification: Search-driven official SimpleWebAuthn docs: ''The SimpleWebAuthn project contains two complimentary libraries to help reduce the amount of work…'
-    source_url: https://simplewebauthn.dev/docs/
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official SimpleWebAuthn documentation lists the @simplewebauthn/server and @simplewebauthn/browser packages maintained by the SimpleWebAuthn project."
+    source_url: "https://simplewebauthn.dev/docs/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Auth0 passwordless documentation lists passkeys and biometrics (WebAuthn) among its passwordless authentication methods."
+    source_url: "https://auth0.com/docs/authenticate/passwordless"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "No single SPDX licence expression was verified for this specification for this record on 2026-12-11; follow W3C document terms for reproduction."
   - "Level 2 versus Level 3 feature availability varies by browser release; check the TR status page for the revision you target."

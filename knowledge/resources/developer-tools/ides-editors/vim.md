@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:vim"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Vim"
 aliases: ["Vi IMproved"]
@@ -34,12 +34,15 @@ software_status:
   note: "Decades-old modal editor still widely shipped; Vim 9 line is the maintained branch, with Neovim as a separate fork."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "9.2.1514"
-  tracked_majors: []
+  tracked_majors:
+    - major: "9"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You work over SSH or in tmux and want one modal editor available on almost every host without a GUI.", evidence_ids: ["ev-002"]}
@@ -52,6 +55,7 @@ fit:
 relationships:
   - {target_id: "tech:neovim", relation: "alternative_to", conditions: "Both are Vim-family modal editors; Vim is Bram Moolenaar's original line and its own licence, Neovim is a Lua-configured fork.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:emacs", relation: "alternative_to", conditions: "Both are keyboard-driven extensible editors; Vim is a modal terminal editor, Emacs is a Lisp-based environment with Magit-grade tooling.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:vscode", relation: "alternative_to", conditions: "Both are code editors; Vim is a modal terminal editor while VS Code is a graphical extensible IDE.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["filesystem_read", "filesystem_write", "local_process"]
@@ -59,7 +63,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official vim/vim repository publishes Vim under the Vim licence terms, a GPL-compatible licence specific to the project.", source_url: "https://github.com/vim/vim", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official Vim site documents downloads, documentation, and the current Vim 9 development line for all major platforms.", source_url: "https://www.vim.org/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms vim/vim license Vim (accessed 2026-12-12).","source_url":"https://github.com/vim/vim/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official LICENSE file in vim/vim contains the Vim license text.","source_url":"https://raw.githubusercontent.com/vim/vim/master/LICENSE","source_tier":"tier1_official_primary","version_scope":null,"observed_at":"2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 9.2.1514 confirmed via Official Vim GitHub tags page: newest tag is v9.2.1514, above v9.2.1513 and the preceding sequential patch tags (the repo publishes tags, no GitHub Release objects). (accessed 2026-12-12).", "source_url": "https://github.com/vim/vim/tags", "source_tier": "tier1_official_primary", "version_scope": "9.2.1514", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Copying section: Vim is Charityware with no restrictions on using/distributing an unmodified copy and GPL-compatible license summary; donation encouraged, no price stated. (accessed 2026-12-12).", "source_url": "https://github.com/vim/vim", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:

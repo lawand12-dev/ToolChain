@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cheerio"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "cheerio"
 aliases: []
@@ -53,7 +53,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "npm", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official cheeriojs/cheerio package.json lists cheerio version 1.2.0 under the MIT license.", source_url: "https://github.com/cheeriojs/cheerio/blob/v1.2.0/package.json", source_tier: "tier1_official_primary", version_scope: "1.2.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 39,481,529 npm downloads in week 2026-12-05 to 2026-12-11 (api.npmjs.org).", "source_url": "https://api.npmjs.org/downloads/point/last-week/cheerio", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Cheerio documentation introduction covers loading documents, selecting elements, and traversing the DOM with Cheerio.", source_url: "https://cheerio.js.org/docs/intro/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official cheeriojs/cheerio package.json at v1.2.0 defines CJS and ESM entry points for cheerio through its type module setting, main ./dist/commonjs/index.js and module ./dist/esm/index.js fields, and require/import exports.", source_url: "https://github.com/cheeriojs/cheerio/blob/v1.2.0/package.json", source_tier: "tier1_official_primary", version_scope: "1.2.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official cheeriojs/cheerio repository contains the cheerio source and documentation."

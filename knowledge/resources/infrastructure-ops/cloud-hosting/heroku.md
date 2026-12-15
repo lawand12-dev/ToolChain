@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:heroku"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Heroku"
 aliases: []
@@ -57,13 +57,16 @@ software_status:
   note: "Hosted PaaS rolls continuously; heroku CLI is an open-source client, but the hosting service license is recorded as unknown."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 11.15.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "11"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You want a hands-off PaaS for web apps/workers: push source (or container images), set config vars, and let Heroku build, run, and scale dynos with add-ons."
@@ -89,6 +92,13 @@ relationships:
     conditions: "The Heroku Terraform provider manages apps, add-ons, config vars, and pipelines through the Heroku API."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:render"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Heroku and Render are both platform-as-a-service hosts for deploying applications without managing servers."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -108,24 +118,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms heroku/cli license ISC (accessed 2026-12-12)."
-    source_url: https://github.com/heroku/cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official heroku/cli LICENSE file states the ISC License terms for the Heroku CLI."
+    source_url: "https://raw.githubusercontent.com/heroku/cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: Official Heroku pricing page lists Eco, Basic, Standard and Performance dyno types priced per month (accessed 2026-12-12).
     source_url: https://www.heroku.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: '2026-12-12'
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:heroku: versions.latest_stable (source: https://github.com/heroku/cli/releases/tag/v11.15.0).'
-    source_url: https://github.com/heroku/cli/releases/tag/v11.15.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official heroku/cli release v11.15.0 confirms latest stable version 11.15.0 of the CLI."
+    source_url: "https://github.com/heroku/cli/releases/tag/v11.15.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "11.15.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current dyno types, prices, and feature availability change over time; check official Heroku pricing and Dev Center docs before budgeting."
 spec:

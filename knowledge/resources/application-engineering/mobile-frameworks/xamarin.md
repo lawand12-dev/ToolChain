@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:xamarin"
-record_revision: 1
+record_revision: 2
 kind: "framework"
 name: "Xamarin"
 aliases: ["Xamarin.Forms"]
@@ -29,13 +29,16 @@ software_status:
   note: "Xamarin support has ended; Microsoft directs migration to .NET MAUI. Do not start new Xamarin apps."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.0.0-sr17"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You must maintain a legacy Xamarin.iOS, Xamarin.Android, or Xamarin.Forms application during a planned migration.", evidence_ids: ["ev-002"]}
@@ -48,6 +51,7 @@ fit:
 relationships:
   - {target_id: "tech:dotnet-maui", relation: "alternative_to", status: "verified", conditions: ".NET MAUI is Microsoft's supported successor to Xamarin.Forms for C# and XAML cross-platform applications.", evidence_ids: ["ev-002"]}
   - {target_id: "tech:dotnet-runtime", relation: "requires", status: "conditional", conditions: "Historical Xamarin workloads built on .NET and Mono runtimes inside Visual Studio and MSBuild toolchains.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:flutter", relation: "alternative_to", conditions: "Both build cross-platform mobile apps; Xamarin.Forms used C# and XAML while Flutter uses Dart and its own rendering engine.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -57,7 +61,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "Xamarin.Forms source remains visible in the archived xamarin/Xamarin.Forms repository; no SPDX licence is claimed for the Xamarin platform in this record.", source_url: "https://github.com/xamarin/Xamarin.Forms", source_tier: "tier1_official_primary", version_scope: "all", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Microsoft .NET MAUI documentation presents .NET MAUI as the successor path for Xamarin.Forms applications, including migration guidance.", source_url: "https://learn.microsoft.com/dotnet/maui/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id": "ev-003", "claim": "LICENSE file text in the project repository identifies MIT terms (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/xamarin/Xamarin.Forms/HEAD/LICENSE", "source_tier": "tier2_registry_advisory", "version_scope": null, "observed_at": "2026-12-12"}
+  - {"id": "ev-003", "claim": "Official LICENSE file in xamarin/Xamarin.Forms states the MIT License terms.", "source_url": "https://raw.githubusercontent.com/xamarin/Xamarin.Forms/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Latest stable version 5.0.0-sr17 confirmed via Official GitHub xamarin/Xamarin.Forms latest release release-5.0.0-sr17, first on the releases page (final Xamarin.Forms service release; product superseded by .NET MAUI). (accessed 2026-12-12).", "source_url": "https://github.com/xamarin/Xamarin.Forms/releases/tag/release-5.0.0-sr17", "source_tier": "tier1_official_primary", "version_scope": "5.0.0-sr17", "observed_at": "2026-12-12"}
   - {"id": "ev-005", "claim": "Official pricing page states: Repo LICENSE is The MIT License (copyright .NET Foundation Contributors), per official repo LICENSE file. (accessed 2026-12-12).", "source_url": "https://raw.githubusercontent.com/xamarin/Xamarin.Forms/main/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
 unknowns:

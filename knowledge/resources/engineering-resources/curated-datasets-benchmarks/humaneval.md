@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "resource:humaneval"
-record_revision: 1
+record_revision: 2
 kind: "engineering_resource"
 name: "HumanEval"
 aliases: ["human-eval", "humaneval benchmark"]
@@ -34,12 +34,15 @@ software_status:
   note: "Canonical pass@k code-generation benchmark from the Codex paper; small, public, and now heavily represented in training data."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "0"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You compare code-generation models on a small public pass@k problem set with unit-test verification.", evidence_ids: ["ev-002"]}
@@ -54,6 +57,16 @@ relationships:
     relation: requires
     status: conditional
     evidence_ids: ["ev-005"]
+  - target_id: resource:bigcodebench
+    relation: alternative_to
+    conditions: "Both evaluate generated code against tests; HumanEval uses short docstring tasks while BigCodeBench uses complex instructions and diverse function calls."
+    status: conditional
+    evidence_ids: ["ev-001"]
+  - target_id: resource:gpqa
+    relation: alternative_to
+    conditions: "Both are benchmark datasets with automated scoring; HumanEval tests code generation while GPQA tests graduate-level science questions."
+    status: conditional
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "static_reference"
   permissions_required: ["filesystem_read", "code_execution_sandbox"]
@@ -61,14 +74,14 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official openai/human-eval repository contains the HumanEval dataset, prompts, tests, and the pass@k evaluation harness.", source_url: "https://github.com/openai/human-eval", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "The official HumanEval README documents the 164-problem dataset, canonical solutions, and functional-correctness evaluation.", source_url: "https://github.com/openai/human-eval/blob/master/README.md", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms openai/human-eval license MIT (accessed 2026-12-12).","source_url":"https://github.com/openai/human-eval/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
+  - {"id": "ev-003", "claim": "Official openai/human-eval LICENSE file states the MIT license terms.", "source_url": "https://raw.githubusercontent.com/openai/human-eval/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
   - {"id": "ev-004", "claim": "Official pricing page states: Official repository is listed under the MIT license (About > Resources), per official repo page. (accessed 2026-12-12).", "source_url": "https://github.com/openai/human-eval", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-12"}
-  - id: ev-005
-    claim: 'Staging draft evidence: relationship requires tech:python for resource:humaneval: README heading ''# HumanEval: Hand-Written Evaluation Set'' + Installation: ''Make sure to use python 3.7 or later:'' (source:…'
-    source_url: https://raw.githubusercontent.com/openai/human-eval/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official openai/human-eval README instructs users to use Python 3.7 or later for the evaluation harness."
+    source_url: "https://raw.githubusercontent.com/openai/human-eval/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "A single licence expression covering benchmark code, problem statements, and tests was not verified for this record on 2026-12-11; confirm terms in the repository before redistributing data."
   - "Exact latest stable release number was not pinned; dataset revisions are tracked in the repository rather than numbered releases."

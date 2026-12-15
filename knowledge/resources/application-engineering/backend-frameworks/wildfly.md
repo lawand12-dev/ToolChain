@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wildfly"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "WildFly"
 aliases: ["JBoss WildFly", "WildFly Application Server"]
@@ -29,13 +29,16 @@ software_status:
   note: "WildFly releases follow numbered lines tied to Jakarta EE and JDK baselines; exact latest stable is not pinned here."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "42.0.1.Final"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "42"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "A Jakarta EE application needs a full application server daemon with managed services, subsystems, and clustering rather than a servlet container alone.", evidence_ids: ["ev-002"]}
@@ -47,6 +50,7 @@ fit:
 relationships:
   - {target_id: "tech:java", relation: "requires", conditions: "WildFly is a JVM Jakarta EE application server; deployments and applications run on a supported JDK.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:quarkus", relation: "alternative_to", conditions: "Both target Jakarta/JVM workloads from the same ecosystem lineage; WildFly is a full application server for WAR/Jakarta EE deployments while Quarkus builds container-native applications.", status: "conditional", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:tomcat", relation: "alternative_to", conditions: "Both are Java web application servers; WildFly is a full Jakarta EE server while Tomcat is primarily a servlet container.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "Maven"
@@ -56,7 +60,7 @@ security:
 evidence:
   - {id: "ev-001", claim: "The wildfly/wildfly repository LICENSE.txt on main contains the Apache License, Version 2.0 text.", source_url: "https://github.com/wildfly/wildfly/blob/main/LICENSE.txt", source_tier: tier1_official_primary, version_scope: "main", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official WildFly documentation covers server configuration, subsystems, deployment, and administration for the adopted WildFly release.", source_url: "https://docs.wildfly.org/", source_tier: tier1_official_primary, version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms wildfly/wildfly latest stable version 42.0.1.Final (accessed 2026-12-12).","source_url":"https://github.com/wildfly/wildfly/releases/tag/42.0.1.Final","source_tier":"tier2_registry_advisory","version_scope":"42.0.1.Final","observed_at":"2026-12-12"}
+  - {"id":"ev-003","claim":"Official wildfly/wildfly release 42.0.1.Final publishes WildFly 42.0.1.Final.","source_url":"https://github.com/wildfly/wildfly/releases/tag/42.0.1.Final","source_tier":"tier1_official_primary","version_scope":"42.0.1.Final","observed_at":"2026-12-15"}
 unknowns:
   - "Exact latest stable WildFly release and its Jakarta EE/JDK baseline are not pinned here; check the adopted release's official documentation."
   - "Component and distribution licence files can differ from the main repository text; verify the licence files shipped in the adopted distribution before redistributing it."

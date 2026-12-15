@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cellpose"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "cellpose"
 aliases: []
@@ -77,7 +77,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official MouseLand/cellpose LICENSE at tag v4.2.1.1 states BSD redistribution terms for cellpose under the three BSD conditions.", source_url: "https://github.com/MouseLand/cellpose/blob/v4.2.1.1/LICENSE", source_tier: "tier1_official_primary", version_scope: "4.2.1.1", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 247,650 PyPI downloads last month (pypistats.org); no dedicated bioinformatics page returned by combined Context search; demand via pypistats.org.", "source_url": "https://pypistats.org/packages/cellpose", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official MouseLand/cellpose README presents Cellpose-SAM for cell and nucleus segmentation with superhuman generalization.", source_url: "https://github.com/MouseLand/cellpose/blob/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official MouseLand/cellpose release v4.2.1.1 confirms latest stable version 4.2.1.1.", source_url: "https://github.com/MouseLand/cellpose/releases/tag/v4.2.1.1", source_tier: "tier1_official_primary", version_scope: "4.2.1.1", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official MouseLand/cellpose repository contains the cellpose source code."

@@ -1,7 +1,7 @@
 ---
 schema_version: 2.0.0
 id: plugin:opencode-plugins
-record_revision: 1
+record_revision: 2
 kind: plugin_extension
 name: OpenCode Plugins
 aliases:
@@ -55,13 +55,16 @@ software_status:
   note: Plugin format for OpenCode (host_product_id tech:opencode); individual plugins carry their own licenses/versions.
 verification:
   status: partially_verified
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: unversioned
   latest_stable: 2.5.1
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "2"
+    status: "current"
+    released_at: null
 fit:
   use_when:
   - statement: You are extending OpenCode with custom tools, hooks, providers, or event handlers for your team.
@@ -85,6 +88,22 @@ relationships:
   status: verified
   evidence_ids:
     - ev-005
+- target_id: tech:typescript
+  relation: works_with
+  source_version_range: null
+  target_version_range: null
+  conditions: 'OpenCode plugins are npm packages or local directories configured in opencode.json and are commonly written in TypeScript.'
+  status: verified
+  evidence_ids:
+    - ev-001
+- target_id: tech:claude-code
+  relation: alternative_to
+  source_version_range: null
+  target_version_range: null
+  conditions: 'Both are terminal coding agents that users extend with plugins and configuration; OpenCode loads plugins through opencode.json.'
+  status: conditional
+  evidence_ids:
+    - ev-002
 security:
   execution_model: local_code
   osv_ecosystem: npm
@@ -104,24 +123,24 @@ evidence:
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-11'
-- id: ev-003
-  claim: "GitHub latest release confirms anomalyco/opencode license MIT (accessed 2026-12-12)."
-  source_url: https://github.com/anomalyco/opencode/releases/latest
-  source_tier: tier2_registry_advisory
+- id: "ev-003"
+  claim: "Official anomalyco/opencode LICENSE file states the MIT license terms."
+  source_url: "https://raw.githubusercontent.com/anomalyco/opencode/HEAD/LICENSE"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-12'
+  observed_at: "2026-12-15"
 - id: ev-004
   claim: 'Staging draft evidence: pricing model set to open_source_free from official pricing page (source: https://github.com/anomalyco/opencode). anomalyco/opencode LICENSE fetched via GitHub MCP is the MIT License, and plugins load as local or npm packages with no…'
   source_url: https://github.com/anomalyco/opencode
   source_tier: tier1_official_primary
   version_scope: null
   observed_at: '2026-12-14'
-- id: ev-005
-  claim: 'Staging draft evidence: relationship draft applied to plugin:opencode-plugins: integrates_with -> tech:opencode (source: https://opencode.ai/docs/plugins/). OpenCode plugins docs (opencode.ai/docs/plugins): "Add npm packages or local plugin directories to Ope…'
-  source_url: https://opencode.ai/docs/plugins/
-  source_tier: tier2_registry_advisory
+- id: "ev-005"
+  claim: "Official OpenCode plugin documentation describes adding npm packages or local plugin directories to opencode.json."
+  source_url: "https://opencode.ai/docs/plugins/"
+  source_tier: "tier1_official_primary"
   version_scope: null
-  observed_at: '2026-12-14'
+  observed_at: "2026-12-15"
 unknowns:
 - Individual plugin packages/licenses vary; this record covers the OpenCode plugin format/host integration, not any single plugin.
 - Exact latest stable OpenCode plugin API version was not pinned here; check anomalyco/opencode releases/docs at install time.

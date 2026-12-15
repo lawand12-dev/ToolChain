@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:agnost"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Agnost AI"
 aliases: ["Agnost"]
@@ -47,13 +47,16 @@ software_status:
   note: "Hosted cloud (EU Frankfurt data by default; US/EU or own VPC on Enterprise); some GitHub SDKs/tools from AgnostAI are MIT but the platform is proprietary."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You need production agent conversations judged whole, with patterns for failures, frustration, and unmet demand."
@@ -74,6 +77,20 @@ relationships:
     source_version_range: null
     target_version_range: null
     conditions: "Both observe/evaluate LLM agents from traces; Agnost adds whole-conversation judging, eval drafting from production, and PR fixes, Langfuse is broader self-hostable tracing."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:helicone"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Agnost and Helicone both monitor AI applications, with Agnost focusing on agent conversations and evaluation workflows."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:langsmith"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "LangSmith and Agnost both trace and evaluate LLM applications, with Agnost centred on production agents."
     status: "conditional"
     evidence_ids: ["ev-001"]
 security:
@@ -101,12 +118,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:agnost: license.spdx (source: https://agnost.ai/pricing/).'
-    source_url: https://agnost.ai/pricing/
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official Agnost pricing page lists Free, Pro at $499 a month, and custom Enterprise plans for the agent monitoring platform."
+    source_url: "https://agnost.ai/pricing/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact SOC 2 scope and per-plan retention beyond Free 30d/Pro 90d were not pinned here; platform licence recorded unknown despite MIT SDK repos."
 spec:

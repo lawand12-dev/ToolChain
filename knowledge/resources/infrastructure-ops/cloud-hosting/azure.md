@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:azure"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Microsoft Azure"
 aliases: []
@@ -42,13 +42,16 @@ software_status:
   note: "Hosted cloud continuously updated; the Azure CLI client is open source but the cloud is proprietary."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: null
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You need Azure compute, containers (AKS/Container Apps), managed data services, or Microsoft Entra identity with CLI/SDK automation."
@@ -67,6 +70,20 @@ relationships:
     conditions: "Terraform/OpenTofu provision Azure resources through the AzureRM provider."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:aws"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Azure and AWS are both public cloud platforms offering compute, storage, and networking services."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
+  - target_id: "tech:gcp"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Azure and Google Cloud are both public cloud platforms for running applications and data services."
+    status: "conditional"
+    evidence_ids: ["ev-001"]
 security:
   execution_model: "remote_api"
   osv_ecosystem: null
@@ -86,12 +103,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms Azure/azure-cli license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/Azure/azure-cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official Azure/azure-cli LICENSE file states the Azure CLI is distributed under the MIT License."
+    source_url: "https://raw.githubusercontent.com/Azure/azure-cli/main/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:azure: pricing.tiers (source: https://azure.microsoft.com/en-us/pricing).'
     source_url: https://azure.microsoft.com/en-us/pricing

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mpt"
-record_revision: 1
+record_revision: 2
 kind: "ai_model"
 name: "MPT"
 aliases: ["MPT-30B", "MosaicML MPT"]
@@ -39,13 +39,16 @@ software_status:
   note: "Base MPT checkpoints are documented with 8192-token context; longer-context and instruct variants exist as separate checkpoints."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 0.22.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You want an Apache-2.0 base LLM family with an 8192-token context for self-hosting, research, or fine-tuning.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Transformers can load MPT checkpoints (with trust_remote_code where the checkpoint requires it).", "status": "conditional", "evidence_ids": ["ev-001"]}
   - {"target_id": "tech:trl", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "TRL can fine-tune MPT checkpoints as part of an SFT/DPO post-training pipeline.", "status": "conditional", "evidence_ids": ["ev-001"]}
+  - {"target_id": "tech:huggingface", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "MPT checkpoints are distributed through Hugging Face Hub model cards.", "status": "conditional", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,12 +71,12 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "MosaicML's MPT-30B model card describes an 8k-token context window and Apache-2.0 open-weight release.", "source_url": "https://huggingface.co/mosaicml/mpt-30b", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "MosaicML LLM Foundry is the training codebase for MPT models, covering fine-tuning and deployment workflows.", "source_url": "https://github.com/mosaicml/llm-foundry", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:mpt: versions.latest_stable (source: https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0).'
-    source_url: https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official mosaicml/llm-foundry release v0.22.0 publishes LLM Foundry 0.22.0."
+    source_url: "https://github.com/mosaicml/llm-foundry/releases/tag/v0.22.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.22.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "max_output_tokens is set conservatively equal to the 8192-token context; base checkpoints have no separate documented API output cap."
   - "Base MPT context is recorded as 8192; longer-context variants (for example 8K-trained or extended checkpoints) differ per checkpoint and were not asserted here."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:dependabot"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Dependabot"
 aliases: ["github-dependabot"]
@@ -49,13 +49,16 @@ software_status:
   note: "Configured via .github/dependabot.yml; version-update PRs plus vulnerability alerts grouped by ecosystem."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: 0.408.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "A GitHub-hosted repo wants automated dependency-update PRs and vulnerability alerts without operating an update bot."
@@ -81,6 +84,13 @@ relationships:
     conditions: "Compare Dependabot alerts/updates with Snyk CLI dependency testing."
     status: "conditional"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Dependabot opens update pull requests for GitHub Actions dependencies declared in workflow files."
+    status: "verified"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -100,24 +110,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:dependabot: versions.latest_stable (source: https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0).'
-    source_url: https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official dependabot/dependabot-core release v0.408.0 confirms latest stable version 0.408.0."
+    source_url: "https://github.com/dependabot/dependabot-core/releases/tag/v0.408.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "0.408.0"
+    observed_at: "2026-12-15"
   - id: ev-004
     claim: 'Staging draft evidence: context draft applied to tech:dependabot: pricing.tiers (source: https://github.com/pricing).'
     source_url: https://github.com/pricing
     source_tier: tier1_official_primary
     version_scope: null
     observed_at: "2026-12-14"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:dependabot: license.spdx (source: https://raw.githubusercontent.com/dependabot/dependabot-core/HEAD/LICENSE).'
-    source_url: https://raw.githubusercontent.com/dependabot/dependabot-core/HEAD/LICENSE
-    source_tier: tier2_registry_advisory
+  - id: "ev-005"
+    claim: "Official dependabot/dependabot-core LICENSE file states the MIT License terms for Dependabot Core."
+    source_url: "https://raw.githubusercontent.com/dependabot/dependabot-core/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest Dependabot behaviour/limits were not pinned here; check GitHub docs for your plan."
   - "Private-repository Dependabot availability/pricing depends on GitHub plan; confirm before rollout."

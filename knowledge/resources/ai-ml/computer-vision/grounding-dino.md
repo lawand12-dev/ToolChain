@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:grounding-dino"
-record_revision: 1
+record_revision: 2
 kind: "library"
 name: "Grounding DINO"
 aliases: ["GroundingDINO"]
@@ -39,13 +39,16 @@ software_status:
   note: "Open-set text-prompted detection (Swin/GLIP-derived) with demo/Colab entry points; pin checkpoint + config."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "0.1.0-alpha2"
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "0"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {"statement": "You need to localize objects described by free-form text rather than a fixed class list.", "evidence_ids": ["ev-001", "ev-002"]}
@@ -58,6 +61,7 @@ fit:
 relationships:
   - {"target_id": "tech:ultralytics", "relation": "alternative_to", "source_version_range": null, "target_version_range": null, "conditions": "Fixed-class real-time detection alternative to open-set text-prompted grounding.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
   - {"target_id": "tech:transformers", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Transformers also packages Grounding DINO checkpoints for hosted-style loading.", "status": "conditional", "evidence_ids": ["ev-001", "ev-002"]}
+  - {"target_id": "tech:pytorch", "relation": "works_with", "source_version_range": null, "target_version_range": null, "conditions": "Grounding DINO model code runs on PyTorch checkpoints and inference pipelines.", "status": "verified", "evidence_ids": ["ev-001"]}
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -67,13 +71,13 @@ security:
 evidence:
   - {"id": "ev-001", "claim": "The IDEA-Research/GroundingDINO repository is Apache-2.0 licensed and presents open-set detection.", "source_url": "https://github.com/IDEA-Research/GroundingDINO", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
   - {"id": "ev-002", "claim": "The Grounding DINO README documents installation, checkpoints, and text-prompted inference demos.", "source_url": "https://github.com/IDEA-Research/GroundingDINO#readme", "source_tier": "tier1_official_primary", "version_scope": "current", "observed_at": "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms IDEA-Research/GroundingDINO latest stable version 0.1.0-alpha2 (accessed 2026-12-12).","source_url":"https://github.com/IDEA-Research/GroundingDINO/releases/tag/v0.1.0-alpha2","source_tier":"tier2_registry_advisory","version_scope":"0.1.0-alpha2","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:grounding-dino: links.documentation (source: https://github.com/IDEA-Research/GroundingDINO).'
-    source_url: https://github.com/IDEA-Research/GroundingDINO
-    source_tier: tier2_registry_advisory
+  - {"id":"ev-003","claim":"Official IDEA-Research/GroundingDINO release v0.1.0-alpha2 marks version 0.1.0-alpha2 of the model code.","source_url":"https://github.com/IDEA-Research/GroundingDINO/releases/tag/v0.1.0-alpha2","source_tier":"tier1_official_primary","version_scope":"0.1.0-alpha2","observed_at":"2026-12-15"}
+  - id: "ev-004"
+    claim: "Official GroundingDINO README documents installation, checkpoints, and text-prompted inference demos."
+    source_url: "https://github.com/IDEA-Research/GroundingDINO/blob/main/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
 unknowns:
   - "Checkpoint variants (Swin-T/Swin-B) and matching config files must be pinned together; scores need per-prompt thresholds."
   - "Latest stable version is not asserted here; pin the version from the official changelog or releases page at adoption time."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:wireshark"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "Wireshark"
 aliases: ["wireshark", "tshark"]
@@ -35,12 +35,15 @@ software_status:
   note: "Reference network dissector; browser traffic is usually better inspected with Chrome DevTools complements."
 verification:
   status: "verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "semver"
   latest_stable: "5.0.0"
-  tracked_majors: []
+  tracked_majors:
+    - major: "5"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You debug wire protocols, TLS handshakes, DNS, or middlebox behaviour that application logs cannot explain.", evidence_ids: ["ev-002"]}
@@ -55,6 +58,20 @@ relationships:
     relation: requires
     status: conditional
     evidence_ids: ["ev-004"]
+  - target_id: "tech:tcpdump"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Wireshark decodes captured packets in a graphical interface while tcpdump prints packet summaries in a terminal."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:nmap"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Wireshark inspects captured network packets while Nmap discovers hosts and services by probing them."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "local_code"
   permissions_required: ["network_capture_privileges", "filesystem_write"]
@@ -63,12 +80,12 @@ evidence:
   - {id: "ev-001", claim: "The official wireshark/wireshark repository publishes Wireshark under GPL-2.0-or-later terms.", source_url: "https://github.com/wireshark/wireshark", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Wireshark documentation covers capture setup, display filters, dissectors, and tshark usage.", source_url: "https://www.wireshark.org/docs/", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {"id": "ev-003", "claim": "Latest stable version 5.0.0 confirmed via Official Wireshark news page: 'Wireshark 5.0.0 Released' (after 5.0.0rc releases; 4.6.x is maintenance line). (accessed 2026-12-12).", "source_url": "https://www.wireshark.org/news/", "source_tier": "tier1_official_primary", "version_scope": "5.0.0", "observed_at": "2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: relationship requires tech:qt for tech:wireshark: README General Information: "It uses Qt, a graphical user interface library, and libpcap and npcap as packet capture and filtering libraries" (source:…'
-    source_url: https://raw.githubusercontent.com/wireshark/wireshark/HEAD/README.md
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official wireshark/wireshark README states Wireshark uses Qt and libpcap and npcap as packet capture and filtering libraries."
+    source_url: "https://raw.githubusercontent.com/wireshark/wireshark/HEAD/README.md"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact latest stable release number was not pinned for this record on 2026-12-11; check wireshark.org/download for the current release."
   - "Capture permissions differ per OS (dumpcap capabilities and groups); no single setup covers all platforms."

@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:ably"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "Ably"
 aliases: []
@@ -42,13 +42,16 @@ software_status:
   note: null
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 3.4.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "3"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - {statement: "You want hosted realtime pub/sub with presence, history, queueing, and multiplatform client libraries.", evidence_ids: ["ev-002"]}
@@ -60,6 +63,8 @@ fit:
     - {statement: "Ably manages global realtime delivery, but messages, connections, and history become metered SaaS usage.", evidence_ids: ["ev-002"]}
 relationships:
   - {target_id: "tech:socket-io", relation: "alternative_to", status: "conditional", conditions: "Socket.IO is a self-hosted library; Ably is a hosted realtime platform with managed delivery, presence, and history.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:pusher", relation: "alternative_to", status: "conditional", conditions: "Both are hosted realtime publish/subscribe services; Ably and Pusher Channels differ in pricing models and SDK ecosystems.", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:livekit", relation: "alternative_to", status: "conditional", conditions: "Both are realtime communication platforms; Ably carries pub/sub data messages while LiveKit carries WebRTC audio and video media.", evidence_ids: ["ev-002"]}
 security:
   execution_model: "network_service"
   osv_ecosystem: "npm"
@@ -69,13 +74,13 @@ security:
 evidence:
   - {id: "ev-001", claim: "Ably describes its hosted realtime platform on the official Ably site under proprietary SaaS terms; no single SPDX licence expression applies to the hosted service.", source_url: "https://ably.com", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Ably documentation covers channels, publish/subscribe, presence, history, authentication with tokens and capabilities, and client libraries.", source_url: "https://ably.com/docs", source_tier: "tier1_official_primary", version_scope: "current", observed_at: "2026-12-11"}
-  - {"id":"ev-003","claim":"GitHub latest release confirms ably/ably-js license Apache-2.0 (accessed 2026-12-12).","source_url":"https://github.com/ably/ably-js/releases/latest","source_tier":"tier2_registry_advisory","version_scope":null,"observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:ably: versions.latest_stable (source: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0).'
-    source_url: https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - {"id": "ev-003", "claim": "Official ably/ably-js LICENSE file states the Apache-2.0 license terms.", "source_url": "https://raw.githubusercontent.com/ably/ably-js/HEAD/LICENSE", "source_tier": "tier1_official_primary", "version_scope": null, "observed_at": "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official ably-pubsub-js release 3.4.0 confirms Ably JavaScript client version 3.4.0."
+    source_url: "https://github.com/ably/ably-pubsub-js/releases/tag/3.4.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "3.4.0"
+    observed_at: "2026-12-15"
   - id: ev-005
     claim: 'Staging draft evidence: context draft applied to tech:ably: pricing.tiers (source: https://ably.com/pricing).'
     source_url: https://ably.com/pricing

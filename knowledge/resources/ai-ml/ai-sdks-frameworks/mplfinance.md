@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:mplfinance"
-record_revision: 2
+record_revision: 3
 kind: "library"
 name: "mplfinance"
 aliases: []
@@ -25,8 +25,8 @@ software_status:
   state: active
   replaced_by: null
   note: "Listed on the PyPI registry at version 0.12.10b0 (accessed 2026-12-12); maintenance cadence not independently verified."
-verification: {status: partially_verified, last_verified_at: '2026-12-12', review_interval_days: 180}
-versions: {scheme: "semver", latest_stable: "0.12.10b0", lts: null, tracked_majors: []}
+verification: {status: partially_verified, last_verified_at: '2026-12-15', review_interval_days: 180}
+versions: {scheme: "semver", latest_stable: "0.12.10b0", lts: null, tracked_majors: [{major: "0", status: "current", released_at: null}]}
 fit:
   use_when:
     - statement: "You are working on a pypi project and need: Utilities for the visualization, and visual analysis, of financial data."
@@ -46,35 +46,48 @@ relationships:
     relation: requires
     status: unknown
     evidence_ids: ["ev-007"]
+  - target_id: "tech:plotly"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "mplfinance and Plotly both chart financial data; mplfinance renders static matplotlib charts while Plotly produces interactive web charts from Python."
+    status: "conditional"
+    evidence_ids: ["ev-002", "ev-008"]
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
-  - {"id": "ev-001", "claim": "PyPI registry lists mplfinance version 0.12.10b0 under license BSD License (accessed 2026-12-12).", "source_url": "https://pypi.org/pypi/mplfinance/json", "source_tier": "tier2_registry_advisory", "version_scope": "0.12.10b0", "observed_at": "2026-12-12"}
-  - {"id": "ev-002", "claim": "Demand evidence: 413,711 PyPI downloads last month (pypistats.org); named in 2026 quant-finance library roundups (dataloopr.com).", "source_url": "https://pypistats.org/packages/mplfinance", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
-  - {"id":"ev-003","claim":"PyPI registry confirms mplfinance module formats wheel, sdist (accessed 2026-12-12).","source_url":"https://pypi.org/pypi/mplfinance/json","source_tier":"tier2_registry_advisory","version_scope":"0.12.10b0","observed_at":"2026-12-12"}
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:mplfinance: maintainer.name, maintainer.type (source: https://pypi.org/pypi/mplfinance/json).'
-    source_url: https://pypi.org/pypi/mplfinance/json
-    source_tier: tier2_registry_advisory
+  - {id: "ev-001", claim: "Official matplotlib/mplfinance LICENSE file is a license agreement between the Matplotlib Development Team and licensees granting a royalty-free license.", source_url: "https://raw.githubusercontent.com/matplotlib/mplfinance/HEAD/LICENSE", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-002", claim: "Official mplfinance README describes mplfinance as matplotlib utilities for visualization and visual analysis of financial data, requiring matplotlib and pandas.", source_url: "https://raw.githubusercontent.com/matplotlib/mplfinance/HEAD/README.md", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - {id: "ev-003", claim: "Official matplotlib/mplfinance setup.py describes mplfinance as utilities for the visualization and visual analysis of financial data.", source_url: "https://github.com/matplotlib/mplfinance/blob/HEAD/setup.py", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
+  - id: "ev-004"
+    claim: "Official matplotlib/mplfinance setup.py lists MPL Developers as the package author for mplfinance."
+    source_url: "https://github.com/matplotlib/mplfinance/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:mplfinance: links.documentation (source: https://github.com/matplotlib/mplfinance).'
-    source_url: https://github.com/matplotlib/mplfinance
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official matplotlib/mplfinance repository contains the mplfinance source code and README documentation."
+    source_url: "https://github.com/matplotlib/mplfinance"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-006
-    claim: 'Staging draft evidence: relationship requires tech:matplotlib for tech:mplfinance: PyPI requires_dist of mplfinance@0.12.10b0: matplotlib (source: https://pypi.org/pypi/mplfinance/json).'
-    source_url: https://pypi.org/pypi/mplfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-006"
+    claim: "Official matplotlib/mplfinance setup.py lists matplotlib in install_requires for mplfinance."
+    source_url: "https://github.com/matplotlib/mplfinance/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-007
-    claim: 'Staging draft evidence: relationship requires tech:pandas for tech:mplfinance: PyPI requires_dist of mplfinance@0.12.10b0: pandas (source: https://pypi.org/pypi/mplfinance/json).'
-    source_url: https://pypi.org/pypi/mplfinance/json
-    source_tier: tier2_registry_advisory
+    observed_at: "2026-12-15"
+  - id: "ev-007"
+    claim: "Official matplotlib/mplfinance setup.py lists pandas in install_requires for mplfinance."
+    source_url: "https://github.com/matplotlib/mplfinance/blob/HEAD/setup.py"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
+    observed_at: "2026-12-15"
+  - id: "ev-008"
+    claim: "Official Plotly financial charts documentation covers candlestick, OHLC, waterfall and funnel chart tutorials for Python."
+    source_url: "https://plotly.com/python/financial-charts/"
+    source_tier: "tier1_official_primary"
+    version_scope: null
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact maintenance cadence, API stability, and security posture were not independently verified beyond the registry listing and demand evidence cited."
 spec:

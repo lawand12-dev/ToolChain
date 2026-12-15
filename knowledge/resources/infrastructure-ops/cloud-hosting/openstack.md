@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:openstack"
-record_revision: 1
+record_revision: 2
 kind: "cloud_service"
 name: "OpenStack"
 aliases: []
@@ -39,13 +39,16 @@ software_status:
   note: "OpenStack ships semiannual codenamed releases; pin a specific release and follow its upgrade path rather than tracking latest blindly."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: '2026.2'
   lts: null
-  tracked_majors: []
+  tracked_majors:
+    - major: "2026"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - statement: "You need an on-premises or sovereign IaaS cloud with provider APIs (Nova, Neutron, Cinder) that your team operates yourself."
@@ -71,6 +74,13 @@ relationships:
     conditions: "OpenStack Magnum provisions Kubernetes clusters, and Nova hosts the VMs Kubernetes nodes run on."
     status: "verified"
     evidence_ids: ["ev-002"]
+  - target_id: "tech:ansible"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Ansible can automate OpenStack deployment and configuration tasks through its OpenStack modules."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
 security:
   execution_model: "network_service"
   osv_ecosystem: null
@@ -90,12 +100,12 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:openstack: versions.latest_stable (source: https://releases.openstack.org/).'
-    source_url: https://releases.openstack.org/
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-003"
+    claim: "Official OpenStack releases page lists the 2026.2 Hibiscus release."
+    source_url: "https://releases.openstack.org/"
+    source_tier: "tier1_official_primary"
+    version_scope: "2026.2"
+    observed_at: "2026-12-15"
 unknowns:
   - "Latest OpenStack codenamed release number is not pinned here; check releases.openstack.org and the release lifecycle before pinning."
 spec:

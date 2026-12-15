@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:perf"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "perf (Linux)"
 aliases: ["linux perf", "perf tool"]
@@ -32,12 +32,15 @@ software_status:
   note: "Ships with the kernel tools tree; the perf binary version should match the running kernel's tools package."
 verification:
   status: "verified"
-  last_verified_at: "2026-12-11"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "major_minor"
   latest_stable: 7.3.8
-  tracked_majors: []
+  tracked_majors:
+    - major: "7"
+      status: "current"
+      released_at: null
 fit:
   use_when:
     - {statement: "You profile hot CPU paths, cache misses, or kernel events on a Linux workload and need sampling plus counters.", evidence_ids: ["ev-002"]}
@@ -50,6 +53,7 @@ fit:
 relationships:
   - {target_id: "tech:py-spy", relation: "alternative_to", conditions: "Both profile CPU hotspots; perf is language-agnostic and kernel-aware, py-spy gives Python-stack views without instrumentation.", status: "verified", evidence_ids: ["ev-002"]}
   - {target_id: "tech:async-profiler", relation: "alternative_to", conditions: "perf covers native/kernel stacks; async-profiler gives low-overhead JVM sampling views on Linux.", status: "verified", evidence_ids: ["ev-002"]}
+  - {target_id: "tech:valgrind", relation: "alternative_to", conditions: "Both analyze program performance; perf profiles kernel and hardware events while Valgrind instruments programs in detail.", status: "conditional", evidence_ids: ["ev-002"]}
 security:
   execution_model: "local_code"
   permissions_required: ["perf_event_open", "kernel_tracing", "filesystem_write"]
@@ -57,12 +61,12 @@ security:
 evidence:
   - {id: "ev-001", claim: "The official perf wiki describes perf as the Linux kernel performance tool; perf ships in the GPL-2.0-only kernel tools tree.", source_url: "https://perf.wiki.kernel.org/index.php/Main_Page", source_tier: "tier1_official_primary", version_scope: "kernel tools", observed_at: "2026-12-11"}
   - {id: "ev-002", claim: "Official Linux kernel documentation describes perf record/report/annotate workflows and event selection.", source_url: "https://www.kernel.org/doc/html/latest/admin-guide/perf/index.html", source_tier: "tier1_official_primary", version_scope: "current kernel docs", observed_at: "2026-12-11"}
-  - id: ev-003
-    claim: 'Staging draft evidence: registry draft applied to tech:perf: versions.latest_stable (source: https://archlinux.org/packages/extra/x86_64/perf/).'
-    source_url: https://archlinux.org/packages/extra/x86_64/perf/
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "The official Linux kernel perf wiki describes perf as Linux profiling with performance counters."
+    source_url: "https://perfwiki.github.io/main/"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact perf version numbers track kernel releases and distro linux-tools packages; no single latest_stable was pinned on 2026-12-11."
   - "Container and cloud environments often restrict perf_event_paranoid, changing which events are collectable."

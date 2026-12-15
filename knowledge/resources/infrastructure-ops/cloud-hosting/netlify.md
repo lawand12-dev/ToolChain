@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:netlify"
-record_revision: 2
+record_revision: 3
 kind: "cloud_service"
 name: "Netlify"
 aliases: []
@@ -52,13 +52,16 @@ software_status:
   note: "Hosted platform continuously updated; the Netlify CLI client is open source but the hosting service is proprietary."
 verification:
   status: "partially_verified"
-  last_verified_at: '2026-12-12'
+  last_verified_at: '2026-12-15'
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 27.29.0
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "27"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "You deploy a static site, SPA, or Jamstack app and want Git-connected production and preview deployments plus edge/serverless functions."
@@ -76,6 +79,20 @@ relationships:
     target_version_range: null
     conditions: "Both are Git-connected web hosting platforms; Netlify centres on static/Jamstack sites and functions, Vercel on framework deployments."
     status: "verified"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:cloudflare-pages"
+    relation: "alternative_to"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Both are Git-connected static hosting platforms with functions; Netlify centers on Jamstack builds while Cloudflare Pages deploys to the Cloudflare edge network."
+    status: "conditional"
+    evidence_ids: ["ev-002"]
+  - target_id: "tech:github-actions"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "Netlify deployments are triggered by Git repository changes and can be integrated into GitHub-based delivery workflows."
+    status: "conditional"
     evidence_ids: ["ev-002"]
 security:
   execution_model: "remote_api"
@@ -96,24 +113,24 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: "rolling"
     observed_at: "2026-12-11"
-  - id: ev-003
-    claim: "GitHub latest release confirms netlify/cli license MIT (accessed 2026-12-12)."
-    source_url: https://github.com/netlify/cli/releases/latest
-    source_tier: tier2_registry_advisory
+  - id: "ev-003"
+    claim: "Official netlify/cli LICENSE file states the MIT license terms."
+    source_url: "https://raw.githubusercontent.com/netlify/cli/HEAD/LICENSE"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: '2026-12-12'
+    observed_at: "2026-12-15"
   - id: "ev-004"
     claim: "Official Netlify pricing page lists Free, Personal, Pro and Enterprise plans with monthly prices and usage credits (accessed 2026-12-12)."
     source_url: "https://www.netlify.com/pricing"
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:netlify: versions.latest_stable (source: https://github.com/netlify/cli/releases/tag/v27.29.0).'
-    source_url: https://github.com/netlify/cli/releases/tag/v27.29.0
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+  - id: "ev-005"
+    claim: "Official netlify/cli release v27.29.0 confirms Netlify CLI version 27.29.0."
+    source_url: "https://github.com/netlify/cli/releases/tag/v27.29.0"
+    source_tier: "tier1_official_primary"
+    version_scope: "27.29.0"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact current pricing, build-minute allowances, and function limits change by plan; check official Netlify pricing docs before budgeting."
 spec:

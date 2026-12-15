@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:gitnexus"
-record_revision: 1
+record_revision: 2
 kind: "developer_tool"
 name: "GitNexus"
 aliases: ["Akon Labs GitNexus"]
@@ -47,13 +47,16 @@ software_status:
   note: "Open-source engine runs locally via npx; Akon Labs also sells managed/self-hosted Enterprise and a private-beta Nexus Agent."
 verification:
   status: "partially_verified"
-  last_verified_at: "2026-12-12"
+  last_verified_at: "2026-12-15"
   review_interval_days: 180
 versions:
   scheme: "unversioned"
   latest_stable: 1.6.12
   lts: null
-  tracked_majors: []
+  tracked_majors:
+  - major: "1"
+    status: "current"
+    released_at: null
 fit:
   use_when:
     - statement: "Your coding agent greps file-by-file through a large repo and misses callers, callees, and cross-repo impact."
@@ -76,6 +79,20 @@ relationships:
     conditions: "Both build a code knowledge graph for agents over MCP; GitNexus resolves compiler-grade call chains and blast radius locally, Graphify adds shared memory/wiki/PR review."
     status: "conditional"
     evidence_ids: ["ev-001"]
+  - target_id: "tech:claude-code"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GitNexus setup detects Claude Code and registers its MCP tools and hooks for coding-agent workflows."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
+  - target_id: "tech:cursor"
+    relation: "works_with"
+    source_version_range: null
+    target_version_range: null
+    conditions: "GitNexus setup detects Cursor and configures MCP integration so coding agents can query its code graph."
+    status: "conditional"
+    evidence_ids: ["ev-004"]
 security:
   execution_model: "local_code"
   osv_ecosystem: null
@@ -101,18 +118,18 @@ evidence:
     source_tier: "tier1_official_primary"
     version_scope: null
     observed_at: "2026-12-12"
-  - id: ev-004
-    claim: 'Staging draft evidence: registry draft applied to tech:gitnexus: links.documentation (source: https://github.com/abhigyanpatwari/GitNexus).'
-    source_url: https://github.com/abhigyanpatwari/GitNexus
-    source_tier: tier2_registry_advisory
+  - id: "ev-004"
+    claim: "Official abhigyanpatwari/GitNexus repository documents GitNexus code-graph indexing and MCP integration for coding agents."
+    source_url: "https://github.com/abhigyanpatwari/GitNexus"
+    source_tier: "tier1_official_primary"
     version_scope: null
-    observed_at: "2026-12-13"
-  - id: ev-005
-    claim: 'Staging draft evidence: registry draft applied to tech:gitnexus: versions.latest_stable (source: https://github.com/abhigyanpatwari/GitNexus/releases/tag/v1.6.12).'
-    source_url: https://github.com/abhigyanpatwari/GitNexus/releases/tag/v1.6.12
-    source_tier: tier2_registry_advisory
-    version_scope: null
-    observed_at: "2026-12-14"
+    observed_at: "2026-12-15"
+  - id: "ev-005"
+    claim: "Official abhigyanpatwari/GitNexus release v1.6.12 confirms GitNexus version 1.6.12."
+    source_url: "https://github.com/abhigyanpatwari/GitNexus/releases/tag/v1.6.12"
+    source_tier: "tier1_official_primary"
+    version_scope: "1.6.12"
+    observed_at: "2026-12-15"
 unknowns:
   - "Exact language coverage moved between pages (13 vs 18+); check the GitHub README for the current list before relying on a specific language."
 spec:

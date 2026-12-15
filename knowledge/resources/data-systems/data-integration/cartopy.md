@@ -1,7 +1,7 @@
 ---
 schema_version: "2.0.0"
 id: "tech:cartopy"
-record_revision: 3
+record_revision: 4
 kind: "library"
 name: "Cartopy"
 aliases: []
@@ -93,7 +93,7 @@ relationships:
 security: {execution_model: "local_code", osv_ecosystem: "PyPI", openssf_scorecard: null, permissions_required: [], trust_notes: "Install-time trust applies: pin the exact version, review the registry page, and track advisories for this package."}
 evidence:
   - {id: "ev-001", claim: "Official SciTools/cartopy LICENSE at tag v0.26.0 states Cartopy is distributed under BSD-3-Clause terms.", source_url: "https://github.com/SciTools/cartopy/blob/v0.26.0/LICENSE", source_tier: "tier1_official_primary", version_scope: "0.26.0", observed_at: "2026-12-15"}
-  - {"id": "ev-002", "claim": "Demand evidence: 1,410,155 PyPI downloads last month (pypistats.org); named in 2026 geospatial library roundups (docodehere.com, geoapify.com).", "source_url": "https://pypistats.org/packages/cartopy", "source_tier": "tier2_registry_advisory", "version_scope": "current", "observed_at": "2026-12-12"}
+  - {id: "ev-002", claim: "Official Cartopy documentation describes Cartopy as a Python package for geospatial data processing to produce maps and geospatial data analyses.", source_url: "https://cartopy.readthedocs.io/", source_tier: "tier1_official_primary", version_scope: null, observed_at: "2026-12-15"}
   - {id: "ev-003", claim: "Official SciTools/cartopy release v0.26.0 confirms latest stable version 0.26.0.", source_url: "https://github.com/SciTools/cartopy/releases/tag/v0.26.0", source_tier: "tier1_official_primary", version_scope: "0.26.0", observed_at: "2026-12-15"}
   - id: "ev-004"
     claim: "Official SciTools/cartopy repository contains the Cartopy source code."
